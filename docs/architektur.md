@@ -52,6 +52,10 @@ Aufgaben, Geräte, Mitgliederbereich, Verbund und die Anmeldung für andere Dien
 ihrer `signals.py` an. Ebenso melden die Fachmodule ihre Einrichtungspunkte in ihrer `apps.py`
 bei `organizations/setup_status.py` an (`setup.py` je Modul).
 
+Was alle Schichten brauchen, liegt im Kern: der Kontext der Änderungsverfolgung
+(`core/change_context.py`; das Mitschreiben selbst bleibt im Bereich `changes`) und der private
+Speicher für Dateien (`core/privatefiles.py`).
+
 ### Wächter
 
 `backend/tests/test_architektur.py` hält den heutigen Stand der Importe gegen die
