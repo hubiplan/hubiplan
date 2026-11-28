@@ -7,4 +7,8 @@ class EventsConfig(AppConfig):
     verbose_name = "Termine"
 
     def ready(self):
-        from . import signals  # noqa: F401
+        from organizations import setup_status
+
+        from . import setup, signals  # noqa: F401
+
+        setup_status.register("events", setup.points)
