@@ -332,7 +332,9 @@ class BookingSerializer(ModelCleanMixin, serializers.ModelSerializer):
             return None
         return {
             "lead": {"id": lead.pk, "number": lead.display_number},
-            "parts": [{"id": p.pk, "number": p.display_number, "amount": p.amount} for p in parts],
+            "parts": [
+                {"id": p.pk, "number": p.display_number, "amount": f"{p.amount:.2f}"} for p in parts
+            ],
             "is_lead": lead.pk == obj.pk,
         }
 
