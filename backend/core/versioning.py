@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from django.db import connection, models
 from django.utils.translation import gettext
-from rest_framework.exceptions import APIException
+from rest_framework.exceptions import APIException, ParseError
 
 MISSING = object()
 
@@ -43,7 +43,13 @@ class Versioned(models.Model):
 
 def sent_version(request):
     """Mitgeschickte Fassung aus dem Rumpf (auch bei DELETE) oder ``?version=``."""
-    data = request.data
+    try:
+        data = request.data
+    except ParseError:
+        # DELETE mit JSON-Kopfzeile, aber leerem oder unlesbarem Rumpf: wie „keine Fassung“
+        if request.method != "DELETE":
+            raise
+        data = None
     if hasattr(data, "get") and "version" in data:
         return data.get("version")
     return request.query_params.get("version", MISSING)

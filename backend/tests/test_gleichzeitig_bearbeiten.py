@@ -218,6 +218,12 @@ def test_buchung_ohne_fassung_wie_bisher(c, club, buchung):
     assert c.delete(url).status_code == 204
 
 
+def test_loeschen_mit_json_kopfzeile_und_leerem_rumpf(c, club, buchung):
+    """Manche Clients schicken DELETE mit JSON-Kopfzeile, aber ohne Rumpf: wie ohne Fassung."""
+    url = f"/api/orgs/{club.pk}/finance/bookings/{buchung.pk}/"
+    assert c.delete(url, content_type=JSON).status_code == 204
+
+
 # --- Fassung selbst -----------------------------------------------------------------------
 
 
