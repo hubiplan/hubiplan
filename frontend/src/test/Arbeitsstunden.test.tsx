@@ -64,10 +64,8 @@ describe('Arbeitsstunden', () => {
     expect(JSON.parse(String(put.init?.body))).toEqual({
       min_age: null,
       max_age: 65,
-      rows: [
-        { member_type: 1, hours: '10', rate: '15' },
-        { member_type: 2, hours: '2.5', rate: null },
-      ],
+      // Nur die geänderte Mitgliedsart: Wer gleichzeitig eine andere ändert, bleibt erhalten
+      rows: [{ member_type: 2, hours: '2.5', rate: null }],
     })
     await user.click(screen.getByText('Stand je Mitglied'))
     expect(await screen.findByText('Muster, Erika')).toBeInTheDocument()

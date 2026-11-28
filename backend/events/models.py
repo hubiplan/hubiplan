@@ -28,6 +28,7 @@ from django.utils import timezone
 from django.utils.translation import gettext, gettext_lazy
 
 from core.privatefiles import PrivateFileField, private_storage
+from core.versioning import Versioned
 from organizations.terms import fill
 
 MAX_ATTACHMENT_BYTES = 15 * 1024 * 1024
@@ -61,7 +62,10 @@ class EventCategory(models.Model):
         return self.name
 
 
-class Event(models.Model):
+class Event(Versioned):
+    # Fassung zählt nur hoch: nicht protokollieren, nicht zurückspielen (core/versioning.py)
+    derived_fields = ("version",)
+
     class Visibility(models.TextChoices):
         PUBLIC = "public", gettext_lazy("nach außen öffentlich")
         MEMBERS = "members", gettext_lazy("Mitglieder")
