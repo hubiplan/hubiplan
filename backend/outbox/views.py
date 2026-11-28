@@ -76,7 +76,7 @@ def _attachment_response(mail: OutgoingMail, index: int) -> FileResponse:
     path = (root / item["path"]).resolve()
     if root not in path.parents or not path.exists():
         raise Http404
-    from exchange.models import private_storage
+    from core.privatefiles import private_storage
 
     return FileResponse(
         # Über den privaten Speicher: entschlüsselt Anhänge aus Rundschreiben

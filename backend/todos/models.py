@@ -6,8 +6,7 @@ from django.db.models import Q
 from django.utils import timezone as django_timezone
 
 from core.encfields import EncryptedCharField, EncryptedJSONField, EncryptedTextField
-from core.privatefiles import PrivateFileField
-from exchange.models import private_storage
+from core.privatefiles import PrivateFileField, private_storage
 
 
 class Todo(models.Model):

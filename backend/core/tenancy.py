@@ -110,7 +110,7 @@ def set_rls(
     todo_portal_id: int | None = None,
 ) -> None:
     """Setzt die RLS-Sitzungsvariablen der aktuellen Datenbankverbindung."""
-    from changes.tracking import active
+    from core.change_context import active
 
     ctx = active()
     _apply(

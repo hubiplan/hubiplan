@@ -7,39 +7,11 @@ Hochgeladene und erzeugte Dateien liegen im privaten Speicher (nicht unter
 from __future__ import annotations
 
 from django.conf import settings
-from django.core.signals import setting_changed
 from django.db import models
-from django.dispatch import receiver
-from django.utils.functional import LazyObject, empty
 from django.utils.translation import gettext_lazy
 
-from core.privatefiles import PrivateFileField
-
-
-class PrivateStorage(LazyObject):
-    def _setup(self):
-        from core.privatefiles import EncryptedStorage
-
-        # Verschlüsselt mit dem Schlüssel des Vereins (core/crypto.py)
-        self._wrapped = EncryptedStorage(location=settings.PRIVATE_ROOT, base_url=None)
-
-
-_private = PrivateStorage()
-
-
-@receiver(setting_changed)
-def _reset_private(*, setting, **kwargs):
-    # Tests setzen PRIVATE_ROOT je Test um; sonst bliebe der erste Pfad hängen
-    # und parallele Testläufe teilten sich ein Verzeichnis.
-    if setting == "PRIVATE_ROOT":
-        _private._wrapped = empty
-
-
-def private_storage():
-    """Privater Speicher. Als Funktion übergeben, damit Migrationen keinen
-    rechnerabhängigen Pfad enthalten (Django ruft sie beim Anlegen des Felds auf)."""
-    return _private
-
+# private_storage bleibt hier erreichbar: Migrationen vieler Bereiche nennen es unter diesem Namen
+from core.privatefiles import PrivateFileField, private_storage  # noqa: F401
 
 # Aufbewahrung (Gesamtaudit 30.10.a, B-S03): erzeugte Listen 7 Tage, hochgeladene
 # Importdateien samt Vorschau und Rückgängig-Journal 30 Tage nach Abschluss

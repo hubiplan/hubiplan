@@ -75,7 +75,7 @@ def gate(user, perms: set[str], *, platform: bool = False) -> set[str]:
     now = timezone.now()
     due = user.mfa_required_by
     if due is None:
-        from changes.tracking import suppress
+        from core.change_context import suppress
 
         from .models import User
 

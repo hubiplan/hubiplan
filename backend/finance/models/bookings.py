@@ -13,8 +13,7 @@ from django.utils.translation import gettext, gettext_lazy
 
 from core.encfields import EncryptedCharField, EncryptedJSONField
 from core.i18n import date_text
-from core.privatefiles import PrivateFileField
-from exchange.models import private_storage
+from core.privatefiles import PrivateFileField, private_storage
 
 from .base import Account, Category, VatRate
 

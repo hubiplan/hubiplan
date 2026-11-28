@@ -441,7 +441,7 @@ def recheck_quarantine(limit: int = 200) -> dict:
     if not enabled():
         counts["waiting"] = pending.count()
         return counts
-    from exchange.models import private_storage
+    from core.privatefiles import private_storage
 
     storage = private_storage()
     # Gesperrte Funde, deren Datei inzwischen gelöscht ist, fallen weg

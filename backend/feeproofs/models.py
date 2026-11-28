@@ -26,8 +26,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from core.encfields import EncryptedCharField, EncryptedJSONField
-from core.privatefiles import PrivateFileField
-from exchange.models import private_storage
+from core.privatefiles import PrivateFileField, private_storage
 
 DEFAULT_KINDS = [
     "Immatrikulationsbescheinigung",

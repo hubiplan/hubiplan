@@ -71,7 +71,7 @@ class Command(BaseCommand):
 
     def _outbox(self) -> None:
         """Anhänge im Postausgang (nur die eigenen unter outbox/, keine Dokumente)."""
-        from exchange.models import private_storage
+        from core.privatefiles import private_storage
         from outbox.models import OutgoingMail
 
         seen: set[str] = set()

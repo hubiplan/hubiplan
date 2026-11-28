@@ -13,7 +13,7 @@ from django.utils import translation
 from django.utils.functional import Promise
 from django.utils.translation import gettext_noop
 
-from changes.tracking import current_set_id
+from core.change_context import current_set_id
 from core.tenancy import tenant_context
 
 from .models import AuditEntry
