@@ -27,14 +27,13 @@ def expire_initial_passwords() -> int:
 
 def retire_initial_password(user) -> None:
     """Startpasswort unbrauchbar machen; App-Geräte und offene Links hingen daran."""
-    from devices.signals import revoke_devices
-
     from .security import revoke_links
+    from .signals import devices_revoked
 
     user.set_unusable_password()
     user.initial_password_expires = None
     user.save(update_fields=["password", "initial_password_expires"])
-    revoke_devices(user)
+    devices_revoked.send(sender=type(user), user=user)
     revoke_links(user)
 
 
@@ -56,10 +55,8 @@ def convert_initial_passwords() -> tuple[int, int]:
 
 @shared_task
 def purge_orphaned_accounts() -> dict[str, int]:
-    """Täglich: Konten ohne Zugang nach 90 Tagen löschen, zwei Wochen vorher Hinweismail;
-    App-Geräte nach 180 Tagen ohne Nutzung abmelden (Gesamtaudit 15.11., PF-02)."""
-    from .deletion import orphan_run, retire_idle_devices
+    """Täglich: Konten ohne Zugang nach 90 Tagen löschen, zwei Wochen vorher Hinweismail
+    (Gesamtaudit 15.11., PF-02). Ungenutzte App-Geräte meldet ``devices.tasks`` ab."""
+    from .deletion import orphan_run
 
-    counts = orphan_run()
-    counts["geraete"] = retire_idle_devices()
-    return counts
+    return orphan_run()

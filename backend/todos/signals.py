@@ -22,8 +22,23 @@ def erase_private(sender, instance, **kwargs):
         TodoSeries.objects.filter(owner=instance, occurrences__isnull=True).delete()
 
 
+def delete_personal(sender, user, **kwargs):
+    """Konto wird gelöscht: Persönliche Aufgaben (nicht geteilt) gehören nur der Person."""
+    from django.db.models import Q
+
+    from .models import Todo
+
+    for todo in Todo.objects.filter(
+        Q(owner=user) | Q(created_by=user), shared=False
+    ).select_for_update():
+        todo.delete()
+
+
 def connect():
     from accounts.models import User
+    from accounts.signals import account_deleting
+
+    account_deleting.connect(delete_personal, dispatch_uid="todos_delete_personal")
     from events.models import Event
 
     from .event_links import detach_deleted_event

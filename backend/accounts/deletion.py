@@ -78,49 +78,19 @@ def delete_account(user, *, reason: str) -> None:
     """Konto und alles, was nur an ihm hängt, endgültig löschen."""
     from access.models import RoleAssignment
     from changes.tracking import suppress
-    from todos.models import Todo
+
+    from .signals import account_deleting
 
     with suppress(), rls_bypass():
-        # Persönliche Aufgaben (nicht geteilt) gehören nur der Person
-        for todo in Todo.objects.filter(
-            Q(owner=user) | Q(created_by=user), shared=False
-        ).select_for_update():
-            todo.delete()
         # Ämterchronik: Ämter mit Akte bleiben ohne Konto stehen; ohne Akte bliebe nur das
         # Konto als Inhaber, sie gehen mit ihm
         RoleAssignment.objects.filter(user=user).filter(
             Q(person__isnull=False) | Q(membership__isnull=False)
         ).update(user=None)
-        _disable_nextcloud_after_commit(user)
+        # Persönliche Aufgaben, Nextcloud-Konten: Die Bereiche räumen selbst auf
+        account_deleting.send(sender=type(user), user=user)
         user.delete()
     logger.info("Konto gelöscht (%s)", reason)
-
-
-def _disable_nextcloud_after_commit(user) -> None:
-    """Nextcloud-Konten des Kontos nach dem Löschen deaktivieren, wo der Dienst das darf
-    („Konten automatisch deaktivieren“); sonst bleibt es Sache der Nextcloud-Verwaltung."""
-    from oidc.models import Account
-
-    pending = list(
-        Account.objects.filter(
-            user=user, client__manage_accounts=True, client__is_active=True
-        ).values_list("client_id", "nc_user")
-    )
-    if not pending:
-        return
-
-    def start():
-        from oidc.tasks import disable_deleted
-
-        for client_id, nc_user in pending:
-            try:
-                disable_deleted.delay(client_id, nc_user)
-            except Exception:  # noqa: BLE001 – das Löschen ist geschehen
-                logger.exception(
-                    "Deaktivieren in Nextcloud nicht angestoßen (Dienst %s)", client_id
-                )
-
-    transaction.on_commit(start)
 
 
 def orphan_run(now: datetime.datetime | None = None) -> dict[str, int]:
@@ -197,26 +167,3 @@ def _notify(user, when: datetime.datetime) -> None:
             + "\n"
         )
     mail.send(user.email, subject, body, kind="konto", language=user_language(user))
-
-
-DEVICE_IDLE_DAYS = 180
-
-
-def retire_idle_devices(now: datetime.datetime | None = None) -> int:
-    """App-Geräte nach 180 Tagen ohne Nutzung abmelden und ihre Push-Adresse löschen
-    (docs/aufbewahrung.md: „nach 180 Tagen ohne Nutzung abgemeldet“)."""
-    from devices.models import Device
-
-    now = now or timezone.now()
-    with rls_bypass():
-        return Device.objects.filter(
-            revoked_at__isnull=True,
-            last_seen_at__lt=now - datetime.timedelta(days=DEVICE_IDLE_DAYS),
-        ).update(
-            revoked_at=now,
-            revoked_reason="180 Tage ohne Nutzung",
-            push_kind=Device.Push.NONE,
-            push_endpoint="",
-            push_p256dh="",
-            push_auth="",
-        )
