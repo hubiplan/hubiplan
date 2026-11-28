@@ -9,7 +9,9 @@ stichworte: [E-invoice, XRechnung, business partner, customer invoice, EN16931]
 
 Create a customer under **Business partners** first. Membership is not
 required. Under **Invoices** → **Customer invoices**, enter the income category, service
-period, addresses, buyer reference and payment IBAN. Enter net prices in EUR.
+period, addresses and payment IBAN. Enter net prices in EUR. Fill in the buyer reference only
+if the recipient gives you one (public authorities: routing ID); otherwise the invoice carries
+the order reference or “n/a”.
 
 Choose the tax treatment explicitly. Exempt, zero-rated and outside the scope of VAT
 are different categories. Exempt, reverse-charge and out-of-scope items require a
