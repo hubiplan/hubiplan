@@ -110,9 +110,103 @@ def mitglieder() -> dict[str, tuple[str, list]]:
     }
 
 
+def termine() -> dict[str, tuple[str, list]]:
+    """Antworten des Bereichs Termine: Name → (Typ, Antworten)."""
+    import datetime
+
+    from django.utils import timezone
+
+    from . import feldabgleich_termine
+
+    club, client = _demoverein()
+    heute = timezone.localdate()
+    von = (heute - datetime.timedelta(days=200)).isoformat()
+    bis = (heute + datetime.timedelta(days=400)).isoformat()
+    feldabgleich_termine.fuelle(client, club, von, bis)
+    liste = _hole(client, club, f"events/?from={von}&to={bis}")
+    ids = list(dict.fromkeys(o["event_id"] for o in liste["items"]))
+    einzeln = [_hole(client, club, f"events/{pk}/") for pk in ids]
+    # die Liste der Rückmeldungen gibt es nur, wo der Termin sie anbietet
+    mit_liste = [e["id"] for e in einzeln if e["rsvp"].get("can_view_list")]
+    return {
+        "kategorien": ("EventCategory[]", [_hole(client, club, "events/categories/")]),
+        "liste": ("EventList", [{**liste, "items": _auswahl(liste["items"])}]),
+        "termine": ("EventDetail", _auswahl(einzeln)),
+        "rueckmeldungen": (
+            "ResponseList",
+            _auswahl([_hole(client, club, f"events/{pk}/responses/") for pk in mit_liste]),
+        ),
+        "fremde_kalender": ("ExternalCalendar[]", [_hole(client, club, "events/external/")]),
+        "veroeffentlichung": ("Publication", [_hole(client, club, "events/publication/")]),
+        "freigabe": ("Sharing", [_hole(client, club, "events/sharing/")]),
+    }
+
+
+def finanzen() -> dict[str, tuple[str, list]]:
+    """Antworten des Bereichs Finanzen (Kassenbuch und Auswertungen): Name → (Typ, Antworten)."""
+    from django.utils import timezone
+
+    from . import feldabgleich_finanzen
+
+    club, client = _demoverein()
+    feldabgleich_finanzen.fuelle(client, club)
+    jahr = timezone.localdate().year
+
+    def hole(pfad: str):
+        return _hole(client, club, f"finance/{pfad}")
+
+    buchungen, ids = _seiten(client, club, "finance/bookings/", "page_size=25")
+    pruefungen = hole("audits/")
+    projekte = hole("projects/")
+    reihen = hole("series/")
+    belege, beleg_ids = _seiten(client, club, "finance/cash-receipts/", "page_size=2")
+    return {
+        "einstellungen": ("FinanceSettings", [hole("settings/")]),
+        "abschluesse": ("Closings", [hole("closings/")]),
+        "ueberblick": ("Overview", [hole(f"overview/?jahr={j}") for j in (jahr, jahr - 1)]),
+        "vermoegen": ("NetAssets", [hole(f"net-assets/?jahr={jahr}")]),
+        "umsatzsteuer": ("VatReport", [hole(f"vat/?jahr={jahr}&art=year&zeitraum=1")]),
+        "haushalt": ("BudgetReport", [hole(f"budget/?jahr={j}") for j in (jahr, jahr + 1)]),
+        "mittelverwendung": ("UseOfFunds", [hole(f"use-of-funds/?jahr={jahr}")]),
+        "kuenstlersozial": ("ArtistFeeReport", [hole(f"artist-fees/?jahr={jahr}")]),
+        "pauschalen": ("AllowanceReport", [hole(f"allowances/?jahr={jahr}")]),
+        "steuer": ("TaxReport", [hole(f"tax/?jahr={jahr}")]),
+        "konten": ("Account[]", [hole("accounts/")]),
+        "kategorien": ("Category[]", [hole("categories/")]),
+        "vorlagen": ("CategoryTemplate[]", [hole("categories/templates/")]),
+        "buchungen": ("Page<Booking>", buchungen),
+        "buchung": ("Booking", _auswahl([hole(f"bookings/{pk}/") for pk in ids])),
+        "anlagen": ("AssetRegister", [hole(f"assets/?jahr={jahr}")]),
+        "kassenpruefungen": ("CashAuditSummary[]", [pruefungen]),
+        "kassenpruefung": (
+            "CashAudit",
+            _auswahl([hole(f"audits/{p['id']}/") for p in pruefungen]),
+        ),
+        "veranstaltungen": ("Project[]", [projekte]),
+        "auswertung": (
+            "ProjectEvaluation",
+            _auswahl([hole(f"projects/{p['id']}/evaluation/") for p in projekte]),
+        ),
+        "reihen": ("ProjectSeries[]", [reihen]),
+        "reihenvergleich": (
+            "SeriesComparison",
+            _auswahl([hole(f"series/{r['id']}/comparison/") for r in reihen]),
+        ),
+        "quittungen": ("Page<CashReceipt>", belege),
+        "quittung": (
+            "CashReceipt",
+            _auswahl([hole(f"cash-receipts/{pk}/") for pk in beleg_ids]),
+        ),
+        "ruecklagen": ("ReserveOverview", [hole("reserves/")]),
+        "ruecklagengrenzen": ("ReserveLimits", [hole(f"reserves/limits/?jahr={jahr}")]),
+    }
+
+
 # Bereich → (Quelle der Typen in der Oberfläche, Funktion mit den Antworten)
 BEREICHE = {
     "mitglieder": ("../../api/members.ts", mitglieder),
+    "termine": ("../../api/events.ts", termine),
+    "finanzen": ("../../api/finance.ts", finanzen),
 }
 
 
@@ -131,6 +225,30 @@ OHNE_BEISPIEL = {
         "akten[].managed_by": "Verbund zweier Instanzen",
         # nur in der Antwort auf das Vergeben eines Amts (beendete Vorgänger), sonst leer
         "akten[].department_roles[].ended": "nur beim Speichern",
+    },
+    "termine": {
+        # Videoraum: braucht eine verbundene Nextcloud mit Talk
+        "liste[].items[].video": "Nextcloud Talk",
+        "termine[].video": "Nextcloud Talk",
+        # setzt erst der Versand des Rundschreibens bzw. der nächtliche Erinnerungslauf
+        "termine[].circulars[].sent_at": "erst nach dem Versand",
+        "termine[].reminded_at": "Erinnerungslauf",
+    },
+    "finanzen": {
+        # Der Demoverein hat nur das laufende Geschäftsjahr; abschließen lässt sich erst ein
+        # abgelaufenes
+        "abschluesse[].years[].changes": "abgeschlossenes Geschäftsjahr",
+        "abschluesse[].years[].closed_at": "abgeschlossenes Geschäftsjahr",
+        "abschluesse[].years[].closed_by": "abgeschlossenes Geschäftsjahr",
+        "abschluesse[].years[].reopen_request": "abgeschlossenes Geschäftsjahr",
+        "abschluesse[].years[].reopened": "abgeschlossenes Geschäftsjahr",
+        "abschluesse[].years[].retention": "abgeschlossenes Geschäftsjahr",
+        # Untereinheiten mit eigener Kasse, die in die Auswertung der Einheit einfließen
+        "pauschalen[].units": "Untereinheit mit eigener Kasse",
+        "steuer[].units": "Untereinheit mit eigener Kasse",
+        "umsatzsteuer[].units": "Untereinheit mit eigener Kasse",
+        # freigegebene, noch nicht ausgezahlte Auslage (Bereich Auslagen)
+        "vermoegen[].liabilities.items": "Auslagen",
     },
 }
 

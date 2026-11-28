@@ -1,6 +1,8 @@
 // Kasse: Konten, Kategorien, Buchungen, Belege, Jahresübersicht.
 import { api } from './client.ts'
 import type { Page } from './members.ts'
+
+export type { Page }
 import type { ClosingInput } from '../learning/checks.ts'
 import { locale, t } from '../i18n/index.ts'
 
@@ -137,6 +139,8 @@ export interface Booking {
   cancels: { id: number; number: string } | null
   cancel_reason: string
   cancelled_by: { id: number; number: string; reason: string; date: string } | null
+  /** Zahlungseingang zu einer Rechnung, falls die Buchung daraus stammt */
+  invoice: { id: number; number: string } | null
   /** Splitbuchung: erster Teil (Belege, Kontoumsatz) und weitere Teile */
   /** Aufwandsvergütung an eine Person (Übungsleiterfreibetrag bzw. Ehrenamtspauschale) */
   allowance?: AllowanceKind | ''
@@ -282,6 +286,8 @@ export interface TaxReport {
   label: string
   start_date: string
   end_date: string
+  /** Tag der Auswertung */
+  today: string
   /** Veranlagungszeitraum (Kalenderjahr, in dem das Geschäftsjahr endet) */
   period: number
   enabled: boolean
@@ -324,6 +330,8 @@ export interface TaxReport {
     known: boolean
     text: string
     due?: boolean
+    /** letztes vom Finanzamt geprüftes Jahr */
+    checked_until?: number
     next_from?: number
     next_to?: number
   } | null
@@ -334,6 +342,8 @@ export interface FinanceSettings {
   cash_counts_enabled?: boolean
   /** Abschluss aufheben nur zu zweit (Vier-Augen-Prinzip) */
   reopen_four_eyes?: boolean
+  /** Diesen Schalter darf ändern, wer Rollen verwaltet */
+  can_edit_four_eyes?: boolean
   /** Rücklagen nach § 62 AO (zuschaltbar) */
   reserves_enabled?: boolean
   /** Satzung erlaubt Vergütung des Vorstands (§ 27 Abs. 3 BGB) */
@@ -1080,9 +1090,12 @@ export interface CashReceipt extends CashReceiptInput {
   cancel_reason: string
   cancelled_at: string | null
   cancel_number: string | null
+  /** Prüfsumme des Stornobelegs (leer ohne Storno) */
+  cancel_sha256: string
   sent_at: string | null
   source: string
   created_at: string
+  updated_at: string
 }
 
 export const signatureApi = {
