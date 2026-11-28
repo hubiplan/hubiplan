@@ -585,7 +585,9 @@ export function CommercialForm({
           />
           <Field
             label={t('Käuferreferenz / Leitweg-ID')}
-            required
+            hint={t(
+              'Nur ausfüllen, wenn der Empfänger eine nennt (Behörden: Leitweg-ID). Sonst steht dort die Bestellreferenz oder „n/a“.',
+            )}
             value={value.buyer_reference}
             onChange={(e) => update('buyer_reference', e.target.value)}
           />

@@ -116,6 +116,16 @@ def tax_category(parent, name, category, rate, reason=""):
     element(element(node, "cac:TaxScheme"), "cbc:ID", "VAT")
 
 
+def buyer_reference(data):
+    """Käuferreferenz (BT-10): In der XRechnung Pflicht, aber nur Behörden nennen eine Leitweg-ID.
+    Ohne Angabe steht dort die Bestellreferenz, sonst „n/a“ (z. B. Rechnung an einen Sponsor)."""
+    return (
+        (data.get("buyer_reference") or "").strip()
+        or (data.get("order_reference") or "").strip()
+        or "n/a"
+    )
+
+
 def generate(invoice):
     from .advances import notes
 
@@ -136,7 +146,7 @@ def generate(invoice):
         root, "cbc:Note", "\n".join(filter(None, [invoice.subject, invoice.note, notes(invoice)]))
     )
     element(root, "cbc:DocumentCurrencyCode", "EUR")
-    element(root, "cbc:BuyerReference", data["buyer_reference"])
+    element(root, "cbc:BuyerReference", buyer_reference(data))
     period = element(root, "cac:InvoicePeriod")
     element(period, "cbc:StartDate", data["service_start"])
     element(period, "cbc:EndDate", data["service_end"])

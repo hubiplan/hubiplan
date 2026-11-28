@@ -9,8 +9,8 @@ stichworte: [E-Rechnung, XRechnung, Geschäftspartner, Leistungsrechnung, EN1693
 
 Lege zunächst einen Kunden unter **Geschäftspartner** an. Eine Mitgliedschaft
 ist nicht erforderlich. Unter **Rechnungen** → **Leistungsrechnungen** erfasst du eine
-Rechnung mit Einnahmekategorie, Leistungszeitraum, Rechnungsanschriften, Käuferreferenz
-und Zahlungs-IBAN. Preise sind netto und werden in EUR eingegeben.
+Rechnung mit Einnahmekategorie, Leistungszeitraum, Rechnungsanschriften und Zahlungs-IBAN.
+Preise sind netto und werden in EUR eingegeben.
 
 Wähle die steuerliche Behandlung ausdrücklich. Steuerbefreit, Nullsatz und nicht
 steuerbar sind unterschiedliche Angaben. Bei Befreiung, Reverse Charge oder
@@ -23,6 +23,9 @@ Kontakt, Kennung und IBAN des Vereins vorbelegt, so weit sie in den Einstellunge
 fehlt etwas, nennt die Meldung beim Speichern alle fehlenden Angaben auf einmal. Kontaktperson, Telefon, Kennung und Steuernummer hinterlegt ihr dauerhaft unter Finanzen › Einrichten › Rechnung & Zahlung („Angaben des Rechnungsstellers“).
 
 ## Im Einzelnen
+
+**Käuferreferenz / Leitweg-ID** füllst du nur aus, wenn der Empfänger eine nennt (Behörden:
+Leitweg-ID). Sonst steht in der Rechnung die Bestellreferenz oder „n/a“.
 
 **E-Rechnung prüfen** zeigt Fehler und Hinweise. **Prüfen und festschreiben** prüft
 erneut und vergibt nur bei Erfolg die endgültige Rechnungsnummer. Danach bleiben
