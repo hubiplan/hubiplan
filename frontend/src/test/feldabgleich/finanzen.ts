@@ -64,7 +64,8 @@ export const anlagen: (AssetRegister)[] = [
      "book_start": "210.00",
      "depreciation": "165.00",
      "residual": "45.00"
-    }
+    },
+    "version": 1
    },
    {
     "acquired_on": "2026-11-28",
@@ -90,7 +91,8 @@ export const anlagen: (AssetRegister)[] = [
      "book_start": "0.00",
      "depreciation": "100.00",
      "residual": "0.00"
-    }
+    },
+    "version": 1
    }
   ],
   "end_date": "2026-12-31",
@@ -135,7 +137,8 @@ export const auswertung: (ProjectEvaluation)[] = [
    "expense": "0.00",
    "income": "0.00",
    "result": "0.00"
-  }
+  },
+  "version": 1
  },
  {
   "booking_count": 11,
@@ -386,7 +389,8 @@ export const auswertung: (ProjectEvaluation)[] = [
    "expense": "12885.60",
    "income": "13460.50",
    "result": "574.90"
-  }
+  },
+  "version": 1
  }
 ]
 
@@ -432,6 +436,7 @@ export const buchung: (Booking)[] = [
   "to_account": null,
   "to_account_name": null,
   "vat_rate": "",
+  "version": 1,
   "year": 2026
  },
  {
@@ -489,6 +494,7 @@ export const buchung: (Booking)[] = [
   "to_account": null,
   "to_account_name": null,
   "vat_rate": "",
+  "version": 1,
   "year": 2026
  },
  {
@@ -546,6 +552,7 @@ export const buchung: (Booking)[] = [
   "to_account": null,
   "to_account_name": null,
   "vat_rate": "",
+  "version": 1,
   "year": 2026
  },
  {
@@ -605,6 +612,7 @@ export const buchung: (Booking)[] = [
   "to_account": null,
   "to_account_name": null,
   "vat_rate": "",
+  "version": 1,
   "year": 2026
  },
  {
@@ -659,6 +667,7 @@ export const buchung: (Booking)[] = [
   "to_account": null,
   "to_account_name": null,
   "vat_rate": "19",
+  "version": 1,
   "year": 2026
  },
  {
@@ -702,6 +711,7 @@ export const buchung: (Booking)[] = [
   "to_account": null,
   "to_account_name": null,
   "vat_rate": "",
+  "version": 1,
   "year": 2026
  },
  {
@@ -758,6 +768,7 @@ export const buchung: (Booking)[] = [
   "to_account": null,
   "to_account_name": null,
   "vat_rate": "",
+  "version": 1,
   "year": 2026
  },
  {
@@ -835,6 +846,7 @@ export const buchung: (Booking)[] = [
   "to_account": null,
   "to_account_name": null,
   "vat_rate": "",
+  "version": 1,
   "year": 2026
  },
  {
@@ -878,6 +890,7 @@ export const buchung: (Booking)[] = [
   "to_account": 374,
   "to_account_name": "Sparkonto Rücklage",
   "vat_rate": "",
+  "version": 1,
   "year": 2026
  }
 ]
@@ -929,6 +942,7 @@ export const buchungen: (Page<Booking>)[] = [
     "to_account": null,
     "to_account_name": null,
     "vat_rate": "",
+    "version": 1,
     "year": 2026
    },
    {
@@ -986,6 +1000,7 @@ export const buchungen: (Page<Booking>)[] = [
     "to_account": null,
     "to_account_name": null,
     "vat_rate": "",
+    "version": 1,
     "year": 2026
    },
    {
@@ -1043,6 +1058,7 @@ export const buchungen: (Page<Booking>)[] = [
     "to_account": null,
     "to_account_name": null,
     "vat_rate": "",
+    "version": 1,
     "year": 2026
    },
    {
@@ -1102,6 +1118,7 @@ export const buchungen: (Page<Booking>)[] = [
     "to_account": null,
     "to_account_name": null,
     "vat_rate": "",
+    "version": 1,
     "year": 2026
    },
    {
@@ -1156,6 +1173,7 @@ export const buchungen: (Page<Booking>)[] = [
     "to_account": null,
     "to_account_name": null,
     "vat_rate": "19",
+    "version": 1,
     "year": 2026
    },
    {
@@ -1199,6 +1217,7 @@ export const buchungen: (Page<Booking>)[] = [
     "to_account": null,
     "to_account_name": null,
     "vat_rate": "",
+    "version": 1,
     "year": 2026
    },
    {
@@ -1255,6 +1274,7 @@ export const buchungen: (Page<Booking>)[] = [
     "to_account": null,
     "to_account_name": null,
     "vat_rate": "",
+    "version": 1,
     "year": 2026
    },
    {
@@ -1332,6 +1352,7 @@ export const buchungen: (Page<Booking>)[] = [
     "to_account": null,
     "to_account_name": null,
     "vat_rate": "",
+    "version": 1,
     "year": 2026
    },
    {
@@ -1375,6 +1396,7 @@ export const buchungen: (Page<Booking>)[] = [
     "to_account": 374,
     "to_account_name": "Sparkonto Rücklage",
     "vat_rate": "",
+    "version": 1,
     "year": 2026
    }
   ]
@@ -4949,7 +4971,8 @@ export const veranstaltungen: (Project[])[] = [
    "series_name": null,
    "starts_on": "2026-11-28",
    "status": "planned",
-   "status_label": "geplant"
+   "status_label": "geplant",
+   "version": 1
   },
   {
    "booking_count": 11,
@@ -4969,7 +4992,8 @@ export const veranstaltungen: (Project[])[] = [
    "series_name": "Schützenfest",
    "starts_on": "2026-08-23",
    "status": "done",
-   "status_label": "abgeschlossen"
+   "status_label": "abgeschlossen",
+   "version": 1
   }
  ]
 ]
