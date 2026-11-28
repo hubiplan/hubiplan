@@ -9,6 +9,8 @@ stichworte:
 
 Hier speicherst du Orte, die immer wieder vorkommen, etwa Vereinsheim, Sportplatz oder Probenraum. In Terminen, Wettbewerben, Helferdiensten und Versammlungen wählst du sie dann im Feld **Ort** aus, statt sie jedes Mal einzutippen.
 
+Hat inzwischen jemand anderes denselben Ort geändert, meldet HUBIplan „Der Eintrag wurde inzwischen geändert. Bitte neu laden.“
+
 ## Im Einzelnen
 
 - **Neuer Ort**: Name, Anschrift und **Anfahrt und Hinweise** (z. B. Parkplatz oder Eingang). Unter **Genauer Kartenpunkt (optional)** trägst du Breite und Länge ein, wenn die Anschrift nicht reicht.

@@ -10,6 +10,8 @@ Eine Rolle legt für jeden Bereich fest, was ihre Inhaber dürfen: **kein Zugrif
 
 In der Rollenliste stehen die Bereiche nach Stufe zusammengefasst, zum Beispiel „Bearbeiten: Kasse, Beiträge“ und „Lesen: Mitglieder“. Bereiche ohne Stufen erscheinen als einzelne Kennzeichen; „(teilweise)“ heißt, dass nur einige ihrer Rechte vergeben sind. Unter **Einzelne Rechte** klappst du alle Rechte der Rolle auf.
 
+Hat inzwischen jemand anderes dieselbe Rolle geändert, meldet HUBIplan „Der Eintrag wurde inzwischen geändert. Bitte neu laden.“
+
 ## Im Einzelnen
 
 Hat jemand mehrere Rollen, gilt je Bereich die höchste Stufe. Besetzt wird unter Mitglieder › Ämter mit **Besetzen**; dort endet auf Wunsch gleich die Amtszeit des Vorgängers. Alle Konten mit ihren Rollen stehen unter Einstellungen › Konten; ohne Mitgliederverwaltung besetzt du eine Rolle dort unter **Amtszeiten**, auch befristet. Hat die Rolle Rechte und die Person noch kein Konto, bekommt sie eine Einladung per E-Mail.

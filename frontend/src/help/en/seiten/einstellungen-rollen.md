@@ -10,6 +10,8 @@ For each area, a role sets what its holders may do: **no access**, **read** or *
 
 In the role list, areas are grouped by level, for example “Edit: Cash book, Dues” and “Read: Members”. Areas without levels appear as single tags; “(partly)” means only some of their rights are granted. **Individual permissions** expands all rights of the role.
 
+If someone else has changed the same role in the meantime, HUBIplan reports “The entry has been changed in the meantime. Please reload.”
+
 ## In detail
 
 If someone has several roles, the highest level per area applies. Roles are assigned under Members › Offices with **Assign**; there the predecessor’s term can end in the same step. All accounts with their roles are listed under Settings › Accounts; without member management you assign a role there under **Terms of office**, optionally for a limited time. If the role has permissions and the person has no account yet, they receive an invitation by email.

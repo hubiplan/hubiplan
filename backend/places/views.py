@@ -12,6 +12,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
+from core.versioning import lock_and_check
 
 from . import access
 from .models import Place, join_name
@@ -34,6 +35,7 @@ class PlaceSerializer(serializers.ModelSerializer):
             "latitude",
             "longitude",
             "is_active",
+            "version",
         ]
 
     def validate_name(self, value):
@@ -182,6 +184,7 @@ class DetailView(Base):
     def patch(self, request, pk: int, **kwargs):
         access.require_manage(self.scope)
         place = self.own(pk)
+        lock_and_check(request, place)
         before = snapshot(place)
         data = PlaceSerializer(
             place, data=request.data, partial=True, context={"org": self.scope.org}
@@ -197,6 +200,7 @@ class DetailView(Base):
     def delete(self, request, pk: int, **kwargs):
         access.require_manage(self.scope)
         place = self.own(pk)
+        lock_and_check(request, place)
         record(self.scope.org, request.user, "delete", place, diff(snapshot(place), {}))
         place.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)

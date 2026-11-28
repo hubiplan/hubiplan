@@ -58,6 +58,7 @@ class FieldDefinitionSerializer(ModelCleanMixin, serializers.ModelSerializer):
             "inherited",
             "owner_name",
             "in_use",
+            "version",
         ]
 
     def get_inherited(self, obj) -> bool:

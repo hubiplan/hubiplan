@@ -21,6 +21,8 @@ stichworte:
 
 Here you save places that come up again and again, such as the clubhouse, sports ground or rehearsal room. In events, competitions, volunteer duties and meetings you then choose them in the **Place** field instead of typing them every time.
 
+If someone else has changed the same place in the meantime, HUBIplan reports “The entry has been changed in the meantime. Please reload.”
+
 ## In detail
 
 - **New place**: name, address and **Directions and notes** (e.g. parking or entrance). Under **Exact map point (optional)** you enter latitude and longitude if the address is not enough.

@@ -100,7 +100,8 @@ Versenden) und Mailverteiler, auf der Webseite Seiten, Beiträge unter „Aktuel
 Veranstaltungen, Anlagen und Zuwendungen, außerdem Chronik (Würden und Amtszeiten), frühere
 Amtsinhaber unter „Ämter“, Verbandsmitglieder und Qualifikationen samt ihren Arten, in der Musik
 Instrumente, Uniformen, Auftrittsarten und Abwesenheiten sowie die Einrichtung der Anmeldung an
-einem Termin (dort heißt das Feld der Antwort `setup_version`).
+einem Termin (dort heißt das Feld der Antwort `setup_version`), in den Einstellungen Orte, Rollen,
+Zusatzfelder und die Ermäßigungen der Beitragsnachweise.
 
 Bewusst ohne Fassung bleiben Formulare, die nur das gerade geänderte Feld speichern und deren
 Datensatz auch von Abläufen fortgeschrieben wird (Stammdaten eines Wettbewerbs, Ausschreibung

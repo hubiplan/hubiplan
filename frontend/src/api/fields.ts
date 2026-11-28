@@ -52,6 +52,7 @@ export interface Subfield {
 }
 
 export interface FieldDefinition {
+  version?: number
   id: number
   label: string
   key: string

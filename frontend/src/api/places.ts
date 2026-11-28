@@ -11,6 +11,7 @@ export interface PlacePick {
 }
 
 export interface Place {
+  version?: number
   id: number
   /** Gesetzt: Raum in diesem Ort (Gebäude) */
   parent: number | null

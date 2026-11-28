@@ -403,6 +403,7 @@ export type DepartmentChoice = Pick<
 >
 
 export interface Role {
+  version?: number
   id: number
   name: string
   description: string

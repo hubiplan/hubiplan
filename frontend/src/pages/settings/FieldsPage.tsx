@@ -385,7 +385,7 @@ function FieldForm({
       dropValues.current = false
       return saved
     },
-    { enabled: field !== null },
+    { enabled: field !== null, version: field?.version },
   )
 
   async function removeSub(index: number) {
