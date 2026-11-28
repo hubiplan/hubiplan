@@ -114,6 +114,23 @@ def issued(c, base, payload):
     return response.json()
 
 
+def test_buyer_reference_is_optional(c, base, payload):
+    """Ohne Käuferreferenz (z. B. Rechnung an einen Sponsor) bleibt die XRechnung gültig:
+    BT-10 trägt dann die Bestellreferenz, sonst „n/a“."""
+    payload["buyer_reference"] = ""
+    item = issued(c, base, payload)
+    path = f"{base}/electronic/{item['id']}"
+    assert b"<cbc:BuyerReference>n/a</cbc:BuyerReference>" in c.get(f"{path}/xml/").content
+    report = c.post(f"{path}/validate/", {}, content_type=JSON).json()
+    assert report["status"] == "valid", report
+
+    del payload["buyer_reference"]
+    payload["order_reference"] = "BESTELLUNG-7"
+    item = issued(c, base, payload)
+    xml = c.get(f"{base}/electronic/{item['id']}/xml/").content
+    assert b"<cbc:BuyerReference>BESTELLUNG-7</cbc:BuyerReference>" in xml
+
+
 def test_official_validation_archive_and_cancellation(c, base, payload, club):
     item = issued(c, base, payload)
     assert item["total"] == "404.55"

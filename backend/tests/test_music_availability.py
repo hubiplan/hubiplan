@@ -84,7 +84,7 @@ def test_absence_crud_and_atomic_batch(c, club, staffing):
     assert response.status_code == 201, response.content
     pk = response.json()["id"]
     assert c.post(url, data, content_type=JSON, HTTP_IDEMPOTENCY_KEY=key).json()["id"] == pk
-    assert set(response.json()) == {"id", "musician", "starts_at", "ends_at"}
+    assert set(response.json()) == {"id", "musician", "starts_at", "ends_at", "version"}
     assert (
         c.patch(f"{url}{pk}/", {"ends_at": data["starts_at"]}, content_type=JSON).status_code == 400
     )

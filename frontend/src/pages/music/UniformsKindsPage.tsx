@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { EditAt, EditSlot, editKey } from '../../components/EditInPlace.tsx'
-import { api } from '../../api/client.ts'
+import { api, sendingVersion } from '../../api/client.ts'
 import { errorMessage, useLoad } from '../../components/forms.ts'
 import { confirmDialog } from '../../components/dialog.ts'
 import { Alert, Loading } from '../../components/ui.tsx'
@@ -10,6 +10,7 @@ import { t } from '../../i18n/index.ts'
 import { MusicEmptyState, MusicHeader } from './MusicLayout.tsx'
 
 export type Uniform = {
+  version?: number
   id: number
   name: string
   description: string
@@ -18,6 +19,7 @@ export type Uniform = {
   active: boolean
 }
 export type PerformanceKind = {
+  version?: number
   id: number
   name: string
   formation: string
@@ -111,7 +113,9 @@ export function UniformsKindsPage() {
                 await act(() =>
                   editUniform === 'new'
                     ? api.post(`${base}uniforms/`, values)
-                    : api.patch(`${base}uniforms/${editUniform.id}/`, values),
+                    : sendingVersion(editUniform.version, () =>
+                        api.patch(`${base}uniforms/${editUniform.id}/`, values),
+                      ),
                 )
               )
                 setEditUniform(null)
@@ -209,7 +213,9 @@ export function UniformsKindsPage() {
                 await act(() =>
                   editKind === 'new'
                     ? api.post(`${base}performance-kinds/`, values)
-                    : api.patch(`${base}performance-kinds/${editKind.id}/`, values),
+                    : sendingVersion(editKind.version, () =>
+                        api.patch(`${base}performance-kinds/${editKind.id}/`, values),
+                      ),
                 )
               )
                 setEditKind(null)

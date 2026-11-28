@@ -15,7 +15,8 @@ from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy
 
-from core.privatefiles import PrivateFileField, private_storage
+from core.privatefiles import PrivateFileField
+from exchange.models import private_storage
 
 
 def photo_path(instance, filename: str) -> str:

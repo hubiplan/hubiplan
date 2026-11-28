@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { api } from '../../api/client.ts'
+import { api, sendingVersion } from '../../api/client.ts'
 import { errorMessage, useLoad } from '../../components/forms.ts'
 import { confirmDialog } from '../../components/dialog.ts'
 import { Alert, Loading } from '../../components/ui.tsx'
@@ -76,7 +76,11 @@ export function InstrumentsPage() {
       onCancel={() => setEditing(null)}
       onSave={async (values) => {
         if (
-          await act(() => (item ? api.patch(`${base}${item.id}/`, values) : api.post(base, values)))
+          await act(() =>
+            item
+              ? sendingVersion(item.version, () => api.patch(`${base}${item.id}/`, values))
+              : api.post(base, values),
+          )
         )
           setEditing(null)
       }}

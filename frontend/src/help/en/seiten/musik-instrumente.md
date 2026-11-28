@@ -9,6 +9,8 @@ stichworte: [Instrument, instrument list, wind band, drum and fife corps, sectio
 
 Here you define which instruments exist in your unit. You choose from this list wherever an instrument is asked for: for musicians, in the required line-up, in instrumentation templates, for sheet music parts and for instruments in the equipment. That way the spelling is the same everywhere and matching musicians are reliably found when assigning. Editing requires music editing permission.
 
+If someone else has changed the same instrument in the meantime, HUBIplan reports “The entry has been changed in the meantime. Please reload.”
+
 ## Preset list
 
 HUBIplan comes with a comprehensive choice for wind bands, grouped into woodwind, brass, percussion, drum and fife corps, and other. Use **Hide** for anything you do not need; it then no longer appears in the choice but stays on existing entries. **Show** brings it back.

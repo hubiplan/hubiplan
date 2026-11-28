@@ -5216,6 +5216,7 @@
   "Leistungsbeginn": "Service start",
   "Leistungsende": "Service end",
   "Käuferreferenz / Leitweg-ID": "Buyer reference / routing ID",
+  "Nur ausfüllen, wenn der Empfänger eine nennt (Behörden: Leitweg-ID). Sonst steht dort die Bestellreferenz oder „n/a“.": "Only fill this in if the recipient gives you one (public authorities: routing ID). Otherwise the order reference or “n/a” is used.",
   "Bestellreferenz": "Order reference",
   "IBAN für die Zahlung": "Payment IBAN",
   "Rechnungssteller": "Supplier",

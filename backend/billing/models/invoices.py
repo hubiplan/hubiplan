@@ -15,8 +15,9 @@ from core.encfields import (
     EncryptedJSONField,
     EncryptedTextField,
 )
-from core.privatefiles import PrivateFileField, private_storage
+from core.privatefiles import PrivateFileField
 from core.versioning import Versioned
+from exchange.models import private_storage
 
 from .settings import ZERO, FeeRun
 

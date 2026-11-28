@@ -11,7 +11,8 @@ den Eingang strukturierter Rechnungen. Ein Musikmodul ist dafür nicht erforderl
   behalten ihre eigenen Anschriften. Für eine Rechnung müssen Anschrift und E-Mail vollständig
   sein; das prüft erst der Rechnungsentwurf.
 - **Rechnungen → Leistungsrechnungen**: Kunde, Einnahmekategorie, Leistungszeitraum,
-  Rechnungssteller, Käuferreferenz, IBAN und Positionen erfassen. Preise sind netto,
+  Rechnungssteller, IBAN und Positionen erfassen. Die Käuferreferenz ist freiwillig (Behörden:
+  Leitweg-ID); ohne Angabe trägt die XRechnung die Bestellreferenz oder „n/a“. Preise sind netto,
   Zu-/Abschläge absolute Nettobeträge je Position. Der Steuersatz wird ausdrücklich
   gewählt: regulär, Nullsatz, steuerbefreit, Reverse Charge oder nicht steuerbar.
 - **Prüfen und festschreiben**: KoSIT prüft die XRechnung vor der Freigabe. Bei Fehlern

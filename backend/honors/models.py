@@ -18,9 +18,10 @@ from django.utils.translation import gettext
 
 from core.encfields import EncryptedCharField
 from core.plural import guess_plural  # noqa: F401  (hier weiter importierbar)
-from core.privatefiles import PrivateFileField, private_storage
+from core.privatefiles import PrivateFileField
 from core.versioning import Versioned
 from core.webslug import WebSlugMixin
+from exchange.models import private_storage
 
 
 class Dignity(WebSlugMixin, Versioned):

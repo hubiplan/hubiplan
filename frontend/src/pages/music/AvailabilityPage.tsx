@@ -1,6 +1,6 @@
 import { EditAt, EditSlot, editKey } from '../../components/EditInPlace.tsx'
 import { useState } from 'react'
-import { api, newRequestKey } from '../../api/client.ts'
+import { api, newRequestKey, sendingVersion } from '../../api/client.ts'
 import { errorMessage, formatDateTime, useLoad } from '../../components/forms.ts'
 import { confirmLeave, useDraftGuard } from '../../components/leaveGuard.ts'
 import { confirmDialog } from '../../components/dialog.ts'
@@ -10,7 +10,13 @@ import { t } from '../../i18n/index.ts'
 import { PageHeader } from '../../components/PageHeader.tsx'
 import { MusicHeader, MusicEmptyState } from './MusicLayout.tsx'
 
-type Absence = { id: number; musician: number; starts_at: string; ends_at: string }
+type Absence = {
+  id: number
+  musician: number
+  starts_at: string
+  ends_at: string
+  version?: number
+}
 type Musician = { id: number; display_name: string; active: boolean }
 type Values = { musician?: number; starts_at: string; ends_at: string }
 
@@ -84,7 +90,10 @@ export function AvailabilityPage() {
             onClose={() => setSelected(null)}
             onSave={async (values, key) => {
               if (selected === 'new') await api.post(base + 'absences/', values, key)
-              else await api.patch(`${base}absences/${selected.id}/`, values)
+              else
+                await sendingVersion(selected.version, () =>
+                  api.patch(`${base}absences/${selected.id}/`, values),
+                )
               await load.reload()
               setSelected(null)
             }}

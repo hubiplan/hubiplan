@@ -92,7 +92,8 @@ class CommercialInvoiceSerializer(serializers.Serializer):
     project = serializers.IntegerField(allow_null=True, default=None)
     seller = PartySerializer()
     buyer = PartySerializer()
-    buyer_reference = serializers.CharField(max_length=200)
+    # Nur Behörden nennen eine Leitweg-ID; ohne Angabe füllt einvoice_xml.buyer_reference das Feld
+    buyer_reference = serializers.CharField(max_length=200, allow_blank=True, default="")
     order_reference = serializers.CharField(max_length=200, allow_blank=True, default="")
     service_start = serializers.DateField()
     service_end = serializers.DateField()

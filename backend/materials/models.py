@@ -8,7 +8,8 @@ from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
 from core.encfields import EncryptedCharField, EncryptedJSONField, EncryptedTextField
-from core.privatefiles import PrivateFileField, private_storage
+from core.privatefiles import PrivateFileField
+from exchange.models import private_storage
 
 
 def photo_path(instance, filename):

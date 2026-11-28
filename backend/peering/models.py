@@ -22,7 +22,8 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy
 
 from core.encfields import EncryptedJSONField
-from core.privatefiles import PrivateFileField, private_storage
+from core.privatefiles import PrivateFileField
+from exchange.models import private_storage
 
 
 class OwnUnitEncryption:

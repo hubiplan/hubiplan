@@ -23,6 +23,7 @@ from core.encfields import (
     EncryptedJSONField,
     EncryptedTextField,
 )
+from core.versioning import Versioned
 
 MAX_PERSONS = 20
 MAX_PRICES = 12
@@ -33,8 +34,11 @@ MAX_QUESTIONS = 10
 MAX_GUARDIANS = 2
 
 
-class RegistrationSetup(models.Model):
+class RegistrationSetup(Versioned):
     """Anmeldeverfahren an einem Termin."""
+
+    # Fassung zählt nur hoch: nicht protokollieren, nicht zurückspielen (core/versioning.py)
+    derived_fields = ("version",)
 
     organization = models.ForeignKey(
         "organizations.Organization", on_delete=models.CASCADE, related_name="+"
