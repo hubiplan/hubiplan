@@ -5,7 +5,7 @@ Wer mit einer veralteten Fassung speichert, bekommt 409. Erfundene Daten."""
 import pytest
 
 from .test_anmeldungen import JSON, einrichten, fest, prices, soon  # noqa: F401  (Fixture)
-from .test_m9_billing import _private, c, club, setup  # noqa: F401  (Fixtures)
+from .test_m9_billing import _private, base, c, club, setup, zug  # noqa: F401  (Fixtures)
 
 pytestmark = pytest.mark.django_db
 
