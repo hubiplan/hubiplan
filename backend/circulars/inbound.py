@@ -1070,3 +1070,13 @@ def _fetch_inbound_locked() -> int:
     except (OSError, imaplib.IMAP4.error):
         logger.exception("Verteiler: Sammelpostfach nicht erreichbar")
     return done
+
+
+def purge_inbound(now: datetime.datetime | None = None) -> int:
+    """Eingänge an Mailverteiler (Absender, Empfänger, Betreff) nach der längeren Frist des
+    Postausgangs löschen, wie in docs/aufbewahrung.md zugesagt (Gesamtaudit 15.11., PF-04)."""
+    days = getattr(settings, "OUTBOX_FAILED_RETENTION_DAYS", 90)
+    cutoff = (now or timezone.now()) - datetime.timedelta(days=days)
+    with rls_bypass():
+        count, _ = InboundMail.objects.filter(received_at__lt=cutoff).delete()
+    return count

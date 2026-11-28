@@ -29,18 +29,6 @@ SHORT_RETENTION_KINDS = ("website-contact",)
 SUBJECT_EMPTIED = "(Betreff entfernt)"
 
 
-def purge_inbound(now: datetime.datetime | None = None) -> int:
-    """Eingänge an Mailverteiler (Absender, Empfänger, Betreff) nach der längeren Frist des
-    Postausgangs löschen, wie in docs/aufbewahrung.md zugesagt (Gesamtaudit 15.11., PF-04)."""
-    from circulars.models import InboundMail
-
-    days = getattr(settings, "OUTBOX_FAILED_RETENTION_DAYS", 90)
-    cutoff = (now or timezone.now()) - datetime.timedelta(days=days)
-    with rls_bypass():
-        count, _ = InboundMail.objects.filter(received_at__lt=cutoff).delete()
-    return count
-
-
 def purge_sent(now: datetime.datetime | None = None) -> int:
     days = getattr(settings, "OUTBOX_RETENTION_DAYS", 30)
     cutoff = (now or timezone.now()) - datetime.timedelta(days=days)

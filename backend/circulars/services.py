@@ -19,6 +19,7 @@ from core.tenancy import rls_bypass
 from members.personsearch import ordered
 from organizations.addresses import base_url
 from outbox import mail
+from outbox import rate as mail_rate
 
 from . import recipients as rcp
 from . import text
@@ -425,12 +426,7 @@ def _after_sending(circular: Circular) -> None:
     packet_circulars.after_sending(circular)
 
 
-RATE_RESERVE = 0.1
 RATE_RETRY_SECONDS = 5 * 60
-
-
-# Sperrschlüssel für die instanzweite Stundengrenze (Audit 02.11., BP-S02)
-MAIL_LOCK = (0, 410_000_001)
 
 
 def mail_budget() -> int | None:
@@ -444,20 +440,15 @@ def mail_budget() -> int | None:
     limit = settings.MAIL_RATE_PER_HOUR
     if not limit:
         return None
-    return max(0, _mail_room(limit))
+    return max(0, mail_rate.room(limit))
 
 
-def _mail_room(limit: int) -> int:
-    """Freie Plätze der Stunde; negativ, wenn schon zu viel beansprucht ist."""
-    from outbox.models import OutgoingMail
-
-    since = timezone.now() - datetime.timedelta(hours=1)
-    with rls_bypass():
-        used = OutgoingMail.objects.filter(created_at__gte=since).count()
-        used += CircularRecipient.objects.filter(
-            status=CircularRecipient.Status.SENDING, sent_at__gte=since
-        ).count()
-    return int(limit * (1 - RATE_RESERVE)) - used
+def pending_recipients(since: datetime.datetime) -> int:
+    """Beanspruchte Empfänger, deren Mail noch unterwegs ist; zählen zur Stundengrenze des
+    Postausgangs mit (angemeldet in ``apps.py``)."""
+    return CircularRecipient.objects.filter(
+        status=CircularRecipient.Status.SENDING, sent_at__gte=since
+    ).count()
 
 
 def mail_room_for_claimed() -> bool:
@@ -472,8 +463,8 @@ def mail_room_for_claimed() -> bool:
 
     with transaction.atomic():
         with connection.cursor() as cursor:
-            cursor.execute("SELECT pg_advisory_xact_lock(%s, %s)", list(MAIL_LOCK))
-        return _mail_room(limit) >= 0
+            cursor.execute("SELECT pg_advisory_xact_lock(%s, %s)", list(mail_rate.LOCK))
+        return mail_rate.room(limit) >= 0
 
 
 def claim(recipient_pk: int, *, mail: bool = True) -> bool | None:
@@ -492,7 +483,7 @@ def claim(recipient_pk: int, *, mail: bool = True) -> bool | None:
             from django.db import connection
 
             with connection.cursor() as cursor:
-                cursor.execute("SELECT pg_advisory_xact_lock(%s, %s)", list(MAIL_LOCK))
+                cursor.execute("SELECT pg_advisory_xact_lock(%s, %s)", list(mail_rate.LOCK))
             if mail_budget() <= 0:
                 return None
         # Erst vermerken, dann senden: lieber eine Mail zu wenig als doppelt

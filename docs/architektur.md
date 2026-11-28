@@ -41,7 +41,7 @@ Von unten nach oben; eine Schicht importiert nur gleiche und tiefere:
 | Schicht | Bereiche | Inhalt |
 | --- | --- | --- |
 | Kern | `core` | Mandantentrennung, Verschlüsselung, Dateien, gemeinsame Bausteine |
-| Grundlagen | `organizations`, `accounts`, `access`, `audit` | Einheiten, Konten, Rechte, Protokoll |
+| Grundlagen | `organizations`, `accounts`, `access`, `audit`, `outbox` | Einheiten, Konten, Rechte, Protokoll, Postausgang |
 | Fachmodule | alle übrigen | Mitglieder, Kasse, Termine … |
 | Zusammenführung | `config`, `datatransfer`, `demodaten`, `mcpserver`, `partnerapi` | Adressen, Schnittstellen nach außen, Datenübernahme, Demovereine |
 
@@ -50,7 +50,8 @@ Braucht eine tiefere Schicht etwas aus einer höheren, meldet sich die höhere b
 `accounts/signals.py` sendet „Konto wird gelöscht“, „Links entwerten“ und „Geräte abmelden“;
 Aufgaben, Geräte, Mitgliederbereich, Verbund und die Anmeldung für andere Dienste hängen sich in
 ihrer `signals.py` an. Ebenso melden die Fachmodule ihre Einrichtungspunkte in ihrer `apps.py`
-bei `organizations/setup_status.py` an (`setup.py` je Modul).
+bei `organizations/setup_status.py` an (`setup.py` je Modul), und die Rundschreiben melden dem
+Postausgang ihre zugesagten Mails für die Stundengrenze (`outbox/rate.py`).
 
 Was alle Schichten brauchen, liegt im Kern: der Kontext der Änderungsverfolgung
 (`core/change_context.py`; das Mitschreiben selbst bleibt im Bereich `changes`) und der private

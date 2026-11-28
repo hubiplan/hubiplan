@@ -22,7 +22,7 @@ STAND = Path(__file__).resolve().parent / "data" / "architektur_stand.json"
 # Schichten von unten nach oben. Eine Schicht darf nur gleiche und tiefere importieren.
 # Alles, was hier nicht steht, ist ein Fachmodul (Schicht 2).
 KERN = {"core"}
-GRUNDLAGEN = {"access", "accounts", "audit", "organizations"}
+GRUNDLAGEN = {"access", "accounts", "audit", "organizations", "outbox"}
 # Führen Fachmodule zusammen (Adressen, Schnittstellen nach außen, Datenübernahme)
 ZUSAMMENFUEHRUNG = {"config", "datatransfer", "demodaten", "mcpserver", "partnerapi"}
 

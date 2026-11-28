@@ -456,6 +456,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "outbox.tasks.purge_sent_mails",
         "schedule": taeglich(4, 0),
     },
+    "verteiler-eingaenge-aufraeumen": {
+        "task": "circulars.tasks.purge_inbound",
+        "schedule": taeglich(4, 3),
+    },
     # Frühere Erneuerungsschlüssel beendeter KI-Verbindungen (Gesamtaudit 15.11., MCP-04)
     "ki-erneuerungen-aufraeumen": {
         "task": "mcpserver.tasks.purge_retired_refresh",
