@@ -46,7 +46,10 @@ Von unten nach oben; eine Schicht importiert nur gleiche und tiefere:
 | Zusammenführung | `config`, `datatransfer`, `demodaten`, `mcpserver`, `partnerapi` | Adressen, Schnittstellen nach außen, Datenübernahme, Demovereine |
 
 Braucht eine tiefere Schicht etwas aus einer höheren, meldet sich die höhere bei ihr an
-(Verzeichnis, Signal, Rückruf), statt dass die tiefere sie importiert.
+(Verzeichnis, Signal, Rückruf), statt dass die tiefere sie importiert. Beispiel:
+`accounts/signals.py` sendet „Konto wird gelöscht“, „Links entwerten“ und „Geräte abmelden“;
+Aufgaben, Geräte, Mitgliederbereich, Verbund und die Anmeldung für andere Dienste hängen sich in
+ihrer `signals.py` an.
 
 ### Wächter
 

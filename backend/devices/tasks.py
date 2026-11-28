@@ -32,3 +32,11 @@ def notify_membership(membership_id: int, title: str, text: str) -> int:
         title = gettext(title)
     data = {"v": 1, "t": "info", "access": access[0], "title": title, "text": text}
     return send_to_user(access[1], data)
+
+
+@shared_task
+def retire_idle_devices() -> int:
+    """Täglich: App-Geräte nach 180 Tagen ohne Nutzung abmelden (Gesamtaudit 15.11., PF-02)."""
+    from .signals import retire_idle_devices as retire
+
+    return retire()

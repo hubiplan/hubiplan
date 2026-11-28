@@ -17,18 +17,19 @@ from django.utils import timezone
 from core.tenancy import rls_bypass
 
 
-def revoke_links(user) -> None:
+def revoke_links(user, *, recovery: bool = False) -> None:
     from accounts.models import EmailChange
-    from devices.models import PairingCode
-    from portal.models import LoginLink
+
+    from .signals import links_revoked
 
     if user is None or user.pk is None:
         return
     now = timezone.now()
     with rls_bypass():
-        LoginLink.objects.filter(user=user, used_at__isnull=True).update(used_at=now)
         EmailChange.objects.filter(user=user, used_at__isnull=True).delete()
-        PairingCode.objects.filter(user=user, used_at__isnull=True).update(used_at=now)
+        # Anmeldelinks (Mitgliederbereich), Kopplungscodes (App), bei einer Wiederherstellung
+        # auch Anmeldeverknüpfungen anderer Instanzen (Verbund)
+        links_revoked.send(sender=type(user), user=user, now=now, recovery=recovery)
 
 
 def secure_account(user, *, devices: bool, request=None, recovery: bool = False) -> None:
@@ -47,15 +48,11 @@ def secure_account(user, *, devices: bool, request=None, recovery: bool = False)
         locked = User.objects.select_for_update().get(pk=user.pk)
         user.auth_version = locked.auth_version + 1
         User.objects.filter(pk=user.pk).update(auth_version=user.auth_version)
-        revoke_links(user)
-        if recovery:
-            from peering.models import LoginLink
-
-            LoginLink.objects.filter(user=user).delete()
+        revoke_links(user, recovery=recovery)
     if devices:
-        from devices.signals import revoke_devices
+        from .signals import devices_revoked
 
-        revoke_devices(user)
+        devices_revoked.send(sender=type(user), user=user)
     if request is not None and request.user == user:
         update_session_auth_hash(request, user)
 

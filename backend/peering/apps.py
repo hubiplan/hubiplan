@@ -18,4 +18,7 @@ class PeeringConfig(AppConfig):
             packet_todos,
             packet_unit,
             packet_unit_members,
+            signals,
         )
+
+        signals.connect()

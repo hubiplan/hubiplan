@@ -14,6 +14,7 @@ from accounts import deletion
 from accounts.models import StoredSignature, User
 from core.tenancy import tenant_context
 from devices.models import Device
+from devices.signals import retire_idle_devices
 from mcpserver.models import McpClient, McpGrant
 from portal.models import PortalAccess
 from todos.models import Todo
@@ -175,7 +176,7 @@ def test_geraete_nach_180_tagen_abgemeldet():
         last_seen_at=timezone.now() - datetime.timedelta(days=181)
     )
     fresh = Device.objects.create(user=user, name="Neues Telefon", token_hash="2" * 64)
-    assert deletion.retire_idle_devices() == 1
+    assert retire_idle_devices() == 1
     old.refresh_from_db()
     fresh.refresh_from_db()
     assert old.revoked_at is not None and old.push_endpoint == ""

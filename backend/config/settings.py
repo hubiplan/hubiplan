@@ -510,6 +510,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "accounts.tasks.purge_orphaned_accounts",
         "schedule": crontab(minute=55, hour=4),
     },
+    "geraete-aufraeumen": {
+        "task": "devices.tasks.retire_idle_devices",
+        "schedule": crontab(minute=57, hour=4),
+    },
     # Mailverteiler: Sammelpostfach abholen (ohne IMAP-Zugang: nichts zu tun)
     "verteiler-abholen": {"task": "circulars.tasks.fetch_inbound", "schedule": 60},
     # Backup-Stand prüfen, Alarm-Mail bei Fehler oder Lücke (ohne Statusordner: nichts)
