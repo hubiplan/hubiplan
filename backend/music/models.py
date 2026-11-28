@@ -11,6 +11,7 @@ from django.utils import timezone
 
 from core.encfields import EncryptedCharField, EncryptedJSONField
 from core.privatefiles import PrivateFileField
+from core.versioning import Versioned
 from exchange.models import private_storage
 
 
@@ -104,7 +105,10 @@ class PayoutItem(models.Model):
         return f"Zahlungslaufposten {self.pk}"
 
 
-class MusicianAbsence(models.Model):
+class MusicianAbsence(Versioned):
+    # Fassung zählt nur hoch: nicht protokollieren, nicht zurückspielen (core/versioning.py)
+    derived_fields = ("version",)
+
     organization = models.ForeignKey("organizations.Organization", on_delete=models.CASCADE)
     musician = models.ForeignKey(Musician, on_delete=models.PROTECT, related_name="absences")
     starts_at = models.DateTimeField()
@@ -132,13 +136,16 @@ INSTRUMENT_GROUPS = [
 ]
 
 
-class Instrument(models.Model):
+class Instrument(Versioned):
     """Instrument aus der festen Liste der Einheit (konzepte/instrumente.md).
 
     Fähigkeiten, Sollbesetzung, Vorlagen, Notenstimmen und Material speichern weiter den Namen;
     die Liste sorgt dafür, dass überall dieselbe Schreibweise steht. Umbenennen zieht alle
     Verwendungen mit.
     """
+
+    # Fassung zählt nur hoch: nicht protokollieren, nicht zurückspielen (core/versioning.py)
+    derived_fields = ("version",)
 
     organization = models.ForeignKey("organizations.Organization", on_delete=models.CASCADE)
     name = models.CharField(max_length=100)
@@ -218,8 +225,11 @@ def uniform_image_path(instance, filename):
     return f"music-uniforms/{instance.organization_id}/{uuid.uuid4().hex}.jpg"
 
 
-class Uniform(models.Model):
+class Uniform(Versioned):
     """Uniform der Einheit zur Auswahl am Auftritt (Issue #712)."""
+
+    # Fassung zählt nur hoch: nicht protokollieren, nicht zurückspielen (core/versioning.py)
+    derived_fields = ("version",)
 
     organization = models.ForeignKey("organizations.Organization", on_delete=models.CASCADE)
     name = models.CharField(max_length=100)
@@ -239,8 +249,11 @@ class Uniform(models.Model):
         return self.name
 
 
-class PerformanceKind(models.Model):
+class PerformanceKind(Versioned):
     """Auftrittsart wie Umzug, Konzert oder Zapfenstreich (Issue #713)."""
+
+    # Fassung zählt nur hoch: nicht protokollieren, nicht zurückspielen (core/versioning.py)
+    derived_fields = ("version",)
 
     organization = models.ForeignKey("organizations.Organization", on_delete=models.CASCADE)
     name = models.CharField(max_length=100)

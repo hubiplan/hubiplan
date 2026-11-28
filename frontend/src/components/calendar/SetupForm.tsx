@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { sendingVersion } from '../../api/client.ts'
 import type { CalendarBase, EventDetail } from '../../api/events.ts'
 import { registrationApi } from '../../api/registrations.ts'
 import type {
@@ -49,6 +50,8 @@ export function SetupForm({
   onSaved: (data: BoardRegistrations) => void
 }) {
   const offer = data.offer
+  // Fassung beim Öffnen: Eine im Hintergrund neu geladene Liste zählt nicht
+  const fassung = useRef(data.setup_version)
   const orgId = Number(/\/api\/orgs\/(\d+)\//.exec(base)?.[1] ?? 0)
   const categories = useLoad(
     () => (orgId ? financeApi.categories(orgId) : Promise.resolve([])),
@@ -150,7 +153,11 @@ export function SetupForm({
       })),
     }
     try {
-      onSaved(await registrationApi.save(base, event.id, input))
+      onSaved(
+        await sendingVersion(fassung.current ?? undefined, () =>
+          registrationApi.save(base, event.id, input),
+        ),
+      )
     } catch (err) {
       setError(errorMessage(err))
     } finally {
