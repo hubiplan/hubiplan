@@ -23,7 +23,7 @@ from .views import MusicViewSet, ScopedSerializer
 class AbsenceSerializer(ScopedSerializer):
     class Meta:
         model = MusicianAbsence
-        fields = ["id", "musician", "starts_at", "ends_at"]
+        fields = ["id", "musician", "starts_at", "ends_at", "version"]
 
     def validate(self, attrs):
         attrs = super().validate(attrs)

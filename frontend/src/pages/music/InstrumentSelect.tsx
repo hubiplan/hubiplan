@@ -5,6 +5,7 @@ import './music.css'
 
 /** Eintrag der Instrumentenliste der Einheit (Einstellungen › Musik › Instrumente) */
 export type Instrument = {
+  version?: number
   id: number
   name: string
   group: string

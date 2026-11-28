@@ -221,6 +221,8 @@ export interface Registration {
 
 export interface BoardRegistrations {
   event_id: number
+  /** Fassung der Einrichtung (gleichzeitiges Bearbeiten); null, solange es keine gibt */
+  setup_version?: number | null
   offer: Offer | null
   summary?: {
     registrations: number

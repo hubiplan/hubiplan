@@ -29,6 +29,7 @@ from access.catalog import (
     REGISTRATIONS_VIEW,
 )
 from audit.log import record
+from core.versioning import lock_and_check
 from events.models import Event
 from events.views import OrgCalendarMixin, PortalCalendarMixin
 from exchange.export import safe_cell
@@ -482,6 +483,7 @@ class _OrgRegistrationMixin(OrgCalendarMixin):
         waitlist = {pk: place for place, pk in enumerate(waiting, start=1)}
         return {
             "event_id": event.pk,
+            "setup_version": setup.version if setup is not None else None,
             "offer": services.offer_data(setup, full=True),
             "summary": services.summary(setup),
             "can_edit": REGISTRATIONS_EDIT in self.viewer.perms and self.viewer.can_edit(event),
@@ -529,6 +531,13 @@ class SetupView(_OrgRegistrationMixin, APIView):
         data.is_valid(raise_exception=True)
         v = data.validated_data
         setup = services.setup_of(event)
+        if setup is not None:
+            # Wer die Anmeldung inzwischen anders eingerichtet hat, wird nicht überschrieben
+            lock_and_check(
+                request,
+                setup,
+                gettext("Die Anmeldung wurde inzwischen geändert. Bitte neu laden."),
+            )
         paid = any(s["amount"] > 0 for p in v["prices"] for s in p["steps"])
         old_paid = (
             setup is not None

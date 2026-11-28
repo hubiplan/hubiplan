@@ -68,7 +68,7 @@ class UniformSerializer(ScopedSerializer):
 
     class Meta:
         model = Uniform
-        fields = ["id", "name", "description", "checklist", "has_image", "active"]
+        fields = ["id", "name", "description", "checklist", "has_image", "active", "version"]
 
 
 class PerformanceKindSerializer(ScopedSerializer):
@@ -78,7 +78,7 @@ class PerformanceKindSerializer(ScopedSerializer):
 
     class Meta:
         model = PerformanceKind
-        fields = ["id", "name", "formation", "uniform", "on_website", "active"]
+        fields = ["id", "name", "formation", "uniform", "on_website", "active", "version"]
 
 
 class NamedViewSet(MusicViewSet):

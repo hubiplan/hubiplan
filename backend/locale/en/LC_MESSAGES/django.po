@@ -8456,6 +8456,9 @@ msgstr "The album has been changed in the meantime. Please reload."
 msgid "Die Rechnung wurde inzwischen geändert. Bitte neu laden."
 msgstr "The invoice has been changed in the meantime. Please reload."
 
+msgid "Die Anmeldung wurde inzwischen geändert. Bitte neu laden."
+msgstr "The registration has been changed in the meantime. Please reload."
+
 msgid "Die Mitgliedsdaten wurden inzwischen geändert. Bitte neu laden."
 msgstr "The member data has been changed in the meantime. Please reload."
 

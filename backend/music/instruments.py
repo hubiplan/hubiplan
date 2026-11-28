@@ -40,7 +40,7 @@ class InstrumentSerializer(ScopedSerializer):
 
     class Meta:
         model = Instrument
-        fields = ["id", "name", "group", "position", "active", "used"]
+        fields = ["id", "name", "group", "position", "active", "used", "version"]
         read_only_fields = ["position"]
 
 
