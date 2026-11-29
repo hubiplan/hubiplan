@@ -156,7 +156,31 @@
   "count": "zahl",
   "next": "null",
   "previous": "null",
-  "results": []
+  "results": [
+   {
+    "bic": "text",
+    "club": "null",
+    "created_at": "text",
+    "expired": "bool",
+    "holder": "text",
+    "household": "null",
+    "iban": "null",
+    "iban_masked": "text",
+    "id": "zahl",
+    "last_used_on": "null",
+    "membership": "zahl",
+    "payer_name": "text",
+    "reference": "text",
+    "revoked_on": "null",
+    "scheme": "text",
+    "scheme_label": "text",
+    "signed_on": "text",
+    "source": "text",
+    "source_label": "text",
+    "status": "text",
+    "status_label": "text"
+   }
+  ]
  },
  "/api/app/v1/admin/u/<einheit>/billing/partners/": [],
  "/api/app/v1/admin/u/<einheit>/billing/settings/": {
@@ -687,7 +711,7 @@
      "id": "zahl",
      "name": "text"
     },
-    "changed_at": "null",
+    "changed_at": "null|text",
     "department_id": "null|zahl",
     "ends_at": "text",
     "event_id": "zahl",
@@ -702,7 +726,7 @@
     "original_start": "text",
     "own": "bool",
     "owner": "text",
-    "rsvp_deadline": "null",
+    "rsvp_deadline": "null|text",
     "rsvp_enabled": "bool",
     "source": "null|text",
     "starts_at": "text",
@@ -725,9 +749,28 @@
  "/api/app/v1/admin/u/<einheit>/events/<id>/": {
   "address": "text",
   "all_day": "bool",
-  "attachments": [],
-  "bookings": [],
-  "can_circular": "bool|fehlt",
+  "attachments": [
+   {
+    "available": "bool",
+    "content_type": "text",
+    "document": "null|zahl",
+    "file_name": "text",
+    "id": "zahl",
+    "kind": "text",
+    "name": "text",
+    "on_website": "bool",
+    "size": "zahl",
+    "url": "text"
+   }
+  ],
+  "bookings": [
+   {
+    "id": "zahl",
+    "item": "text",
+    "status_label": "text"
+   }
+  ],
+  "can_circular": "bool",
   "can_create_helper_plan": "bool",
   "can_edit": "bool",
   "can_hide": "bool",
@@ -738,88 +781,129 @@
    "id": "zahl",
    "name": "text"
   },
-  "changed_at": "null",
-  "circulars": {
-   "?": "fehlt",
-   "?liste": []
-  },
-  "created_at": "fehlt|text",
-  "created_by": "fehlt|text",
+  "changed_at": "null|text",
+  "circulars": [
+   {
+    "id": "zahl",
+    "sent_at": "null",
+    "status": "text",
+    "status_label": "text",
+    "subject": "text"
+   }
+  ],
+  "created_at": "text",
+  "created_by": "text",
   "department_id": "null",
   "description": "text",
   "directions": "text",
   "ends_at": "text",
-  "exceptions": [
+  "exceptions": [],
+  "from_mail": "bool",
+  "helper_plans": [
    {
-    "ends_at": "null|text",
-    "is_cancelled": "bool",
-    "note": "text",
-    "original_start": "text",
-    "starts_at": "null|text"
+    "id": "zahl",
+    "status_label": "text",
+    "title": "text"
    }
   ],
-  "from_mail": "bool",
-  "helper_plans": [],
   "hide_end_time": "bool",
   "id": "zahl",
   "is_cancelled": "bool",
-  "latitude": "null",
+  "latitude": "null|zahl",
   "level": "text",
   "location": "text",
-  "longitude": "null",
-  "map_links": {},
-  "meeting": "null",
+  "longitude": "null|zahl",
+  "map_links": {
+   "google": "text",
+   "osm": "text"
+  },
+  "meeting": {
+   "?": "null",
+   "id": "zahl",
+   "status_label": "text"
+  },
   "owner": "text",
   "programme": "text",
-  "project": "null",
-  "registration": {
+  "project": {
    "?": "null",
+   "id": "zahl",
+   "name": "text"
+  },
+  "registration": {
    "can_setup": "bool",
    "enabled": "bool"
   },
-  "remind_days": "fehlt|null",
-  "reminded_at": "fehlt|null",
+  "remind_days": "zahl",
+  "reminded_at": "null",
   "repeat": "text",
   "repeat_interval": "zahl",
   "repeat_label": "text",
-  "repeat_until": "null|text",
+  "repeat_until": "null",
   "rsvp": {
-   "capacity": "null",
-   "deadline": "null",
+   "can_enter": "bool",
+   "can_view_list": "bool",
+   "capacity": "null|zahl",
+   "deadline": "null|text",
    "enabled": "bool",
+   "free": "fehlt|zahl",
    "guests_allowed": "bool",
    "max_guests": "zahl",
    "maybe_allowed": "bool",
    "note_allowed": "bool",
-   "note_question": "text"
+   "note_question": "text",
+   "summary": {
+    "guests": "zahl",
+    "maybe": "zahl",
+    "no": "zahl",
+    "persons": "zahl",
+    "yes": "zahl"
+   }
   },
   "share_defaults": {
-   "?": "fehlt",
    "down": "bool",
    "up": "bool"
   },
-  "share_down": "fehlt|null",
-  "share_up": "fehlt|null",
-  "source": {
-   "?": "null",
-   "kind": "text",
-   "kind_label": "text",
-   "name": "text"
-  },
+  "share_down": "bool|null",
+  "share_up": "bool|null",
+  "source": "null",
   "starts_at": "text",
   "title": "text",
   "version": "zahl",
   "video": "null",
-  "video_available": "bool|fehlt",
+  "video_available": "bool",
   "video_url": "text",
   "visibility": "text",
-  "visibility_label": "text"
+  "visibility_label": "text",
+  "web_page": {
+   "?": "fehlt",
+   "id": "zahl",
+   "is_published": "bool",
+   "title": "text"
+  }
  },
  "/api/app/v1/admin/u/<einheit>/events/<id>/responses/": {
-  "capacity": "null",
+  "capacity": "null|zahl",
   "event_id": "zahl",
-  "items": [],
-  "open": [],
+  "items": [
+   {
+    "club_number": "text",
+    "departments": "text",
+    "guests": "zahl",
+    "membership_id": "zahl",
+    "name": "text",
+    "note": "text",
+    "source": "text",
+    "status": "text",
+    "updated_at": "text"
+   }
+  ],
+  "open": [
+   {
+    "departments": "text",
+    "membership_id": "zahl",
+    "name": "text"
+   }
+  ],
   "scope": "text",
   "summary": {
    "guests": "zahl",
@@ -1171,10 +1255,17 @@
   ],
   "person_id": "zahl",
   "photo": {
-   "approved": "null",
+   "approved": {
+    "?": "null",
+    "source": "text",
+    "source_label": "text",
+    "thumbnail_url": "text",
+    "uploaded_at": "text",
+    "url": "text"
+   },
    "pending": "null"
   },
-  "photo_consent_at": "null",
+  "photo_consent_at": "null|text",
   "photo_consent_source": "text",
   "purge_due": "null",
   "purged": "bool",
@@ -1183,7 +1274,7 @@
    "account": {
     "app": "bool",
     "has_access": "bool",
-    "last_login": "null",
+    "last_login": "null|text",
     "mfa": "bool"
    },
    "invoices": {
