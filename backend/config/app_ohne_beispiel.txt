@@ -1,4 +1,7 @@
 /api/app/v1/admin/.departments[]
+/api/app/v1/admin/u/<einheit>/admission/.results[]
+/api/app/v1/admin/u/<einheit>/admission/.rule.pool[]
+/api/app/v1/admin/u/<einheit>/admission/.rule.roles[]
 /api/app/v1/admin/u/<einheit>/billing/invoices/.next
 /api/app/v1/admin/u/<einheit>/billing/invoices/.previous
 /api/app/v1/admin/u/<einheit>/billing/invoices/.results[].club
@@ -49,6 +52,7 @@
 /api/app/v1/admin/u/<einheit>/billing/settings/.club_rate_active
 /api/app/v1/admin/u/<einheit>/billing/settings/.club_rate_passive
 /api/app/v1/admin/u/<einheit>/billing/settings/.clubs[]
+/api/app/v1/admin/u/<einheit>/bookings/.requests[]
 /api/app/v1/admin/u/<einheit>/change-requests/[].decided_at
 /api/app/v1/admin/u/<einheit>/competitions/<id>/.awards[]
 /api/app/v1/admin/u/<einheit>/competitions/<id>/.certificate_template
@@ -68,6 +72,7 @@
 /api/app/v1/admin/u/<einheit>/competitions/<id>/.scorings[].target_info
 /api/app/v1/admin/u/<einheit>/competitions/<id>/.scorings[].tie_breaks[]
 /api/app/v1/admin/u/<einheit>/competitions/<id>/.total_shots
+/api/app/v1/admin/u/<einheit>/competitions/<id>/stand-access/[]
 /api/app/v1/admin/u/<einheit>/competitions/[].certificate_template
 /api/app/v1/admin/u/<einheit>/competitions/[].details[]
 /api/app/v1/admin/u/<einheit>/competitions/[].event
@@ -113,6 +118,22 @@
 /api/app/v1/admin/u/<einheit>/home-tiles/.tiles[].content.figures[].tone
 /api/app/v1/admin/u/<einheit>/honorary-titles/[]
 /api/app/v1/admin/u/<einheit>/jubilees/.results[]
+/api/app/v1/admin/u/<einheit>/meetings/<id>/.agenda[].resolutions[]
+/api/app/v1/admin/u/<einheit>/meetings/<id>/.chair_confirmed
+/api/app/v1/admin/u/<einheit>/meetings/<id>/.circular
+/api/app/v1/admin/u/<einheit>/meetings/<id>/.invited_at
+/api/app/v1/admin/u/<einheit>/meetings/<id>/.minutes_document
+/api/app/v1/admin/u/<einheit>/meetings/<id>/.motions[].agenda_item
+/api/app/v1/admin/u/<einheit>/meetings/<id>/.motions[].decided_at
+/api/app/v1/admin/u/<einheit>/meetings/<id>/.released_at
+/api/app/v1/admin/u/<einheit>/meetings/<id>/.taker_confirmed
+/api/app/v1/admin/u/<einheit>/meetings/<id>/attendance/.rows[].also_represents[]
+/api/app/v1/admin/u/<einheit>/meetings/<id>/attendance/.rows[].delegates[]
+/api/app/v1/admin/u/<einheit>/meetings/<id>/attendance/.rows[].id
+/api/app/v1/admin/u/<einheit>/meetings/<id>/attendance/.rows[].represented_by
+/api/app/v1/admin/u/<einheit>/meetings/<id>/live/.polls[]
+/api/app/v1/admin/u/<einheit>/meetings/[].circular
+/api/app/v1/admin/u/<einheit>/meetings/[].invited_at
 /api/app/v1/admin/u/<einheit>/members/.previous
 /api/app/v1/admin/u/<einheit>/members/.results[].exit_date
 /api/app/v1/admin/u/<einheit>/members/.results[].honorary_titles[]
@@ -145,6 +166,7 @@
 /api/app/v1/admin/u/<einheit>/members/<id>/fields/[].value[]
 /api/app/v1/admin/u/<einheit>/members/<id>/honorary-titles/[]
 /api/app/v1/admin/u/<einheit>/members/<id>/qualifications/[]
+/api/app/v1/admin/u/<einheit>/members/duplicates/[]
 /api/app/v1/admin/u/<einheit>/obligations/.items[]
 /api/app/v1/admin/u/<einheit>/qualifications/[]
 /api/app/v1/admin/u/<einheit>/todos/.items[].deleted_at

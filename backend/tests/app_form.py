@@ -185,6 +185,10 @@ VERWALTUNG_LISTEN = (
     "billing/settings/",
     "billing/partners/",
     "competitions/",
+    "admission/?status=offen",
+    "bookings/?start={von}",
+    "meetings/",
+    "members/duplicates/?name=Muster&vorname=Erika&geburtsdatum=1980-01-01",
 )
 # Einzelansichten: Liste, Schlüssel der Einträge, Adressen je Eintrag (höchstens zwei Einträge)
 VERWALTUNG_EINZELN = (
@@ -200,11 +204,21 @@ VERWALTUNG_EINZELN = (
             "billing/mandates/?mitglied=<id>",
         ),
     ),
-    ("events/", "items", ("events/<id>/", "events/<id>/responses/")),
+    (
+        "events/",
+        "items",
+        ("events/<id>/", "events/<id>/responses/"),
+    ),
     ("finance/bookings/", "results", ("finance/bookings/<id>/",)),
     ("finance/cash-receipts/", "results", ("finance/cash-receipts/<id>/",)),
     ("billing/invoices/", "results", ("billing/invoices/<id>/",)),
-    ("competitions/", "", ("competitions/<id>/",)),
+    ("competitions/", "", ("competitions/<id>/", "competitions/<id>/stand-access/")),
+    ("admission/", "results", ("admission/<id>/",)),
+    (
+        "meetings/",
+        "",
+        ("meetings/<id>/", "meetings/<id>/attendance/", "meetings/<id>/live/"),
+    ),
 )
 JE_LISTE = 2
 
