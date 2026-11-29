@@ -91,6 +91,14 @@ einmal zu machen.
   Auslagen, Prüfauftrag und Prüfpunkte der Kassenprüfung) schicken mit
   `changedOnly(geladen, jetzt)` aus `frontend/src/api/client.ts` ebenfalls nur Geändertes.
   Die Ansicht dazu muss Teilangaben annehmen (`partial=True` oder Feld für Feld).
+- Abschnitte der Webseiten-Startseite liegen als ganze Liste im Entwurf. Die Oberfläche schickt
+  den geladenen Stand mit (`draft_base.home_sections`, beim Recht „Inhalte bearbeiten“
+  `home_sections_base`), und `website.home.merge` gleicht je Abschnitt ab: Änderungen an
+  verschiedenen Abschnitten bleiben beide erhalten, derselbe Abschnitt auf beiden Seiten gibt
+  409. Ohne geladenen Stand gilt wie bisher die zuletzt gespeicherte Liste.
+- Ein einzelner Serientermin (`occurrence/`) hat keine eigene Fassung. Die Oberfläche schickt
+  die Abweichung mit, die sie angezeigt hat (`seen`, `null` für „keine“); weicht der
+  gespeicherte Stand davon ab, gibt es 409. Ohne `seen` (ältere App) wird nicht geprüft.
 
 Mit Fassung: Aufgaben, Material, Pinnwand, Dienstplan, Training, Auslagen, Bestellungen,
 Versammlungen, Haushaltsplan, Rechnungsposten, Belegungen, Umfragen, Pflichten, seit November

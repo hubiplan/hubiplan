@@ -1,5 +1,5 @@
 // Zustand und Abläufe von WebsiteAdmin (WebsiteAdmin.tsx); die Darstellung steht dort.
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { DRAFT_FIELDS, websiteApi } from '../../api/website.ts'
 import type { DesignDraft, Website, WebsiteData, WebsiteSettings } from '../../api/website.ts'
@@ -87,9 +87,19 @@ export function useWebsiteAdmin({ data, website, onChange, reload }: WebsiteAdmi
   const org = useActiveOrg()
   const form = useForm(pick(website))
   const { values: v, set, errors } = form
+  // Stand der Startseite, auf dem dieses Formular aufbaut: der Server gleicht damit je
+  // Abschnitt ab, was andere inzwischen am Entwurf geändert haben
+  const homeBase = useRef(pick(website).home_sections)
   const auto = useAutoSave(
     form,
-    (changes) => websiteApi.save(org.id, splitDraft(website, changes)),
+    async (changes) => {
+      const data: Parameters<typeof websiteApi.save>[1] = splitDraft(website, changes)
+      const sent = data.draft?.home_sections
+      if (sent) data.draft_base = { home_sections: homeBase.current }
+      const saved = await websiteApi.save(org.id, data)
+      if (sent) homeBase.current = sent
+      return saved
+    },
     {
       enabled: data.can_manage,
       onSaved: (saved) => onChange(saved as WebsiteData),

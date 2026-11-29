@@ -99,3 +99,5 @@ With the “Edit content” permission you change the content of the custom sect
 **Edit** opens a section, **Apply** saves the change to the draft. Visitors keep seeing the previous version until you choose **Publish**.
 
 If the draft also changes the design, for example a different design, only the website managers can publish it. Your content changes stay in the draft and go online with it.
+
+If two people work on the home page at the same time, both changes are kept as long as they concern different sections. If both changed the same section, HUBIplan does not save the later input and reports that the section has been changed in the meantime. Reload the page and enter the change again.

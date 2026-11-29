@@ -44,7 +44,7 @@ Im Termindialog stehen zuerst Titel, Zeit und Ort, danach Kategorie und **Wer si
 
 Beim Bearbeiten speichert der Dialog jede Änderung sofort: **Fertig** unten führt zurück zur Terminansicht, **Schließen** oben schließt den Dialog. Im Feld **Ort** öffnet sich beim Tippen, per Klick oder mit Pfeil nach unten die Liste der gespeicherten Orte; mit den Pfeiltasten und Eingabe wählst du, Esc schließt nur die Liste. „nach außen öffentlich“ heißt: auf der Webseite und ohne Anmeldung zu sehen. In HUBIplan selbst sehen den Termin die Mitglieder der Ebene, die ihn anlegt; andere Einheiten sehen ihn nur, wenn er nach oben oder unten weitergegeben wird.
 
-Hat inzwischen jemand anderes den Termin geändert, wird deine Änderung nicht gespeichert, und der Dialog meldet „Der Termin wurde inzwischen geändert. Bitte neu laden.“ Schließe dann den Dialog, öffne den Termin neu und trage die Änderung noch einmal ein.
+Hat inzwischen jemand anderes den Termin (auch einen einzelnen einer Serie) geändert, wird deine Änderung nicht gespeichert, und der Dialog meldet „Der Termin wurde inzwischen geändert. Bitte neu laden.“ Schließe dann den Dialog, öffne den Termin neu und trage die Änderung noch einmal ein.
 
 Termine „nur Vorstand“ sehen die Mitglieder mit einer Vorstandsrolle der Einheit, in der Verwaltung, unter **Meine Termine** und in der App. Ins persönliche Kalender-Abo kommen sie nicht; dafür gibt es unter Termine › Kalender-Abo das eigene **Vorstands-Abo**.
 

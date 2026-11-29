@@ -577,12 +577,21 @@ const base = (org: number) => `/api/orgs/${org}/website/`
 export const websiteApi = {
   get: (org: number) => api.get<WebsiteData>(base(org)),
   setup: (org: number) => api.post<WebsiteData>(base(org)),
-  save: (org: number, data: Partial<WebsiteSettings & WebsitePrivacy> & { draft?: DesignDraft }) =>
-    api.put<WebsiteData>(base(org), data),
+  save: (
+    org: number,
+    data: Partial<WebsiteSettings & WebsitePrivacy> & {
+      draft?: DesignDraft
+      /** Geladener Stand der Startseite: der Server gleicht je Abschnitt ab */
+      draft_base?: { home_sections: HomeSection[] }
+    },
+  ) => api.put<WebsiteData>(base(org), data),
   publishDesign: (org: number) => api.post<WebsiteData>(`${base(org)}design/publish/`),
   /** F7: nur Inhalte vorhandener Abschnitte der Startseite, auch mit „Inhalte bearbeiten“ */
-  saveHomeContent: (org: number, home_sections: HomeSection[]) =>
-    api.put<WebsiteData>(`${base(org)}home-content/`, { home_sections }),
+  saveHomeContent: (org: number, home_sections: HomeSection[], loaded?: HomeSection[]) =>
+    api.put<WebsiteData>(`${base(org)}home-content/`, {
+      home_sections,
+      ...(loaded ? { home_sections_base: loaded } : {}),
+    }),
   publishHomeContent: (org: number) => api.post<WebsiteData>(`${base(org)}home-content/publish/`),
   discardDesign: (org: number) => api.post<WebsiteData>(`${base(org)}design/discard/`),
   restoreDesign: (org: number, id: number) =>

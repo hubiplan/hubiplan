@@ -963,6 +963,60 @@ def skeleton(sections) -> list[tuple]:
     ]
 
 
+class Clash(ValueError):
+    """Zwei Personen haben denselben Abschnitt geändert; ``key`` nennt ihn."""
+
+    def __init__(self, key: str):
+        super().__init__(key)
+        self.key = key
+
+
+def merge(base: list[dict], current: list[dict], mine: list[dict]) -> list[dict]:
+    """Gleichzeitiges Bearbeiten der Startseite: Abgleich je Abschnitt.
+
+    Die Abschnitte werden als ganze Liste gespeichert. ``base`` ist der Stand, den die Person
+    geladen hat, ``mine`` ihr neuer Stand, ``current`` der gespeicherte. Übernommen wird aus
+    ``mine`` nur, was die Person selbst geändert hat; alles andere bleibt, wie es inzwischen
+    gespeichert ist. Haben beide denselben Abschnitt verschieden geändert, wirft das ``Clash``.
+
+    Reihenfolge: Hat die Person nichts umgestellt, hinzugefügt oder entfernt, gilt die
+    gespeicherte; sonst ihre, mit inzwischen von anderen ergänzten Abschnitten am Ende.
+    Alle drei Listen müssen gleich aufbereitet sein (``validate`` oder ``normalize``).
+    """
+    b = {s["key"]: s for s in base}
+    c = {s["key"]: s for s in current}
+    m = {s["key"]: s for s in mine}
+    if list(m) == list(b):
+        order = list(c)
+    else:
+        order = [*m, *(k for k in c if k not in b and k not in m)]
+    result = []
+    for key in order:
+        was, now, own = b.get(key), c.get(key), m.get(key)
+        if own is None and was is not None:
+            continue  # von dieser Person entfernt (Prüfung unten)
+        if was is None:
+            # Neu: von dieser Person oder inzwischen von jemand anderem
+            if own is not None and now is not None and own != now:
+                raise Clash(key)
+            result.append(own if own is not None else now)
+        elif now is None:
+            continue  # inzwischen von jemand anderem entfernt (Prüfung unten)
+        elif own == was or own == now:
+            result.append(now)
+        elif now == was:
+            result.append(own)
+        else:
+            raise Clash(key)
+    # Eine Seite hat den Abschnitt entfernt, die andere hat ihn inzwischen geändert
+    for key, was in b.items():
+        if key not in m and key in c and c[key] != was:
+            raise Clash(key)
+        if key not in c and key in m and m[key] != was:
+            raise Clash(key)
+    return result
+
+
 PAGE_BUILTINS = ("body",)
 
 

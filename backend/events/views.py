@@ -32,7 +32,7 @@ from access.catalog import DEPT_EVENTS_MANAGE, DOCS_VIEW, EVENTS_MANAGE, EVENTS_
 from audit.log import diff, record, snapshot
 from core.listing import page_of
 from core.tenancy import rls_bypass, scope_of, set_rls
-from core.versioning import check_request
+from core.versioning import Conflict, check_request
 from members.models import DepartmentMembership, Membership, today
 from oidc import nc_talk
 from organizations.models import Organization
@@ -80,6 +80,7 @@ from .serializers import (
     CategorySerializer,
     EventWriteSerializer,
     ExceptionSerializer,
+    SeenExceptionSerializer,
 )
 
 ATTACHMENT_TYPES = {
@@ -572,7 +573,36 @@ class _EventOccurrence(APIView):
             raise serializers.ValidationError(
                 {"original_start": gettext("Zu diesem Zeitpunkt gibt es keinen Termin der Serie.")}
             )
+        self._check_seen(request, event, original)
         return event, data.validated_data, original
+
+    def _check_seen(self, request, event, original) -> None:
+        """Mit ``seen`` (Abweichung, wie die Oberfläche sie zeigte, oder ``null``) überschreibt
+        die Anfrage keine Änderung, die jemand anderes inzwischen am selben Termin gemacht hat.
+        Ohne ``seen`` (ältere App) wird nicht geprüft."""
+        if not isinstance(request.data, dict) or "seen" not in request.data:
+            return
+        # Serie sperren: zwei Anfragen zum selben Termin laufen nacheinander
+        list(Event._base_manager.select_for_update().filter(pk=event.pk).values_list("pk"))
+        current = EventException.objects.filter(event=event, original_start=original).first()
+        seen = request.data["seen"]
+        if seen is not None:
+            check = SeenExceptionSerializer(data=seen)
+            check.is_valid(raise_exception=True)
+            seen = check.validated_data
+        same = (seen is None) == (current is None) and (
+            current is None
+            or (
+                seen.get("is_cancelled", False) == current.is_cancelled
+                and seen.get("starts_at") == current.starts_at
+                and seen.get("ends_at") == current.ends_at
+                and seen.get("note", "") == current.note
+            )
+        )
+        if not same:
+            raise Conflict(
+                gettext("Dieser Termin der Serie wurde inzwischen geändert. Bitte neu laden.")
+            )
 
     @transaction.atomic
     def put(self, request, pk: int, **kwargs):

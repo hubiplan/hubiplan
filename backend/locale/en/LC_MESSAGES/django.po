@@ -18499,3 +18499,14 @@ msgstr "New membership application"
 
 msgid "Neue Belegungsanfrage"
 msgstr "New booking request"
+
+#, python-format
+msgid ""
+"Der Abschnitt „%(name)s“ der Startseite wurde inzwischen von jemand anderem "
+"geändert. Bitte neu laden."
+msgstr ""
+"The section “%(name)s” of the home page has been changed by someone else in "
+"the meantime. Please reload."
+
+msgid "Dieser Termin der Serie wurde inzwischen geändert. Bitte neu laden."
+msgstr "This occurrence of the series has been changed in the meantime. Please reload."

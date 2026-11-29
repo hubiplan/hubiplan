@@ -25,6 +25,7 @@ from access.catalog import (
 )
 from access.modules import module_on
 from audit.log import diff, record, snapshot
+from core.versioning import Conflict
 from members.models import Membership
 from members.views import _ClubMixin
 from organizations.models import Organization
@@ -262,9 +263,16 @@ class WebsiteView(_WebsiteMixin, APIView):
                 raise ValidationError({"draft": [gettext("Unbekannte Angaben im Entwurf.")]})
             check = WebsiteSerializer(website, data=given, partial=True, context={"org": self.org})
             check.is_valid(raise_exception=True)
-            website.draft = clean_draft(
-                website, {**clean_draft(website, website.draft), **check.validated_data}
-            )
+            values = dict(check.validated_data)
+            base = request.data.get("draft_base")
+            if "home_sections" in values and isinstance(base, dict) and "home_sections" in base:
+                # Zwei Personen am Entwurf: je Abschnitt abgleichen statt überschreiben
+                lock_draft(website)
+                values["home_sections"] = merged_home(
+                    website, base["home_sections"], values["home_sections"]
+                )
+            data = {k: v for k, v in data.items() if k != "draft_base"}
+            website.draft = clean_draft(website, {**clean_draft(website, website.draft), **values})
             website.save(update_fields=["draft", "updated_at"])
         ser = WebsiteSerializer(website, data=data, partial=True, context={"org": self.org})
         ser.is_valid(raise_exception=True)
@@ -297,6 +305,55 @@ class WebsiteView(_WebsiteMixin, APIView):
         return Response(self.payload(None))
 
 
+def lock_draft(website: Website) -> None:
+    """Sperrt die Webseite bis zum Ende der Anfrage und liest den Entwurf frisch."""
+    Website.objects.select_for_update().filter(pk=website.pk).first()
+    website.refresh_from_db(fields=["draft", "home_sections"])
+
+
+def _home_form(website: Website, value) -> list[dict]:
+    """Abschnitte in der geprüften Form, damit sich Stände Feld für Feld vergleichen lassen."""
+    try:
+        return home.validate(value, website, HOME_SECTIONS, DEFAULT_HOME_OFF)
+    except home.Invalid:
+        return home.normalize(
+            value if isinstance(value, list) else [], HOME_SECTIONS, DEFAULT_HOME_OFF
+        )
+
+
+def _home_name(key: str, *lists) -> str:
+    """Name eines Abschnitts für die Meldung: Überschrift, sonst Art oder fester Name."""
+    if key in HOME_SECTIONS:
+        return gettext(HOME_SECTIONS[key])
+    for sections in lists:
+        for s in sections:
+            if s["key"] == key:
+                title = (s.get("data") or {}).get("title")
+                return title if title else str(home.KINDS.get(s.get("kind"), key))
+    return key
+
+
+def merged_home(website: Website, base, mine: list[dict]) -> list[dict]:
+    """Eigene Abschnitte der Startseite mit dem inzwischen gespeicherten Entwurf abgleichen.
+
+    ``base`` ist der Stand, den die Person geladen hatte. Änderungen anderer an anderen
+    Abschnitten bleiben erhalten; derselbe Abschnitt auf beiden Seiten gibt 409."""
+    stored = clean_draft(website, website.draft).get(
+        "home_sections", normalize_home_sections(website.home_sections)
+    )
+    was, now = _home_form(website, base), _home_form(website, stored)
+    try:
+        return home.merge(was, now, mine)
+    except home.Clash as exc:
+        raise Conflict(
+            gettext(
+                "Der Abschnitt „%(name)s“ der Startseite wurde inzwischen von jemand "
+                "anderem geändert. Bitte neu laden."
+            )
+            % {"name": _home_name(exc.key, now, mine, was)}
+        ) from exc
+
+
 class DesignPublishView(WebsiteView):
     """POST: Entwurf der Gestaltung veröffentlichen; die Fassung kommt in den Verlauf."""
 
@@ -322,13 +379,19 @@ class HomeContentView(WebsiteView):
     def put(self, request, org_id: int):
         website = self.website()
         given = request.data.get("home_sections") if isinstance(request.data, dict) else None
+        base = request.data.get("home_sections_base") if isinstance(request.data, dict) else None
+        if base is not None:
+            lock_draft(website)
         draft = clean_draft(website, website.draft)
         current = draft.get("home_sections", normalize_home_sections(website.home_sections))
         try:
             value = home.validate(given, website, HOME_SECTIONS, DEFAULT_HOME_OFF)
         except home.Invalid as exc:
             raise ValidationError({"home_sections": [str(exc)]}) from exc
-        if home.skeleton(value) != home.skeleton(current):
+        # Mit geladenem Stand zählt der: Aufbau, den inzwischen die Verwaltung geändert hat,
+        # übernimmt der Abgleich unten
+        loaded = current if base is None else _home_form(website, base)
+        if home.skeleton(value) != home.skeleton(loaded):
             raise ValidationError(
                 {
                     "home_sections": [
@@ -339,6 +402,8 @@ class HomeContentView(WebsiteView):
                     ]
                 }
             )
+        if base is not None:
+            value = merged_home(website, base, value)
         website.draft = clean_draft(website, {**draft, "home_sections": value})
         website.save(update_fields=["draft", "updated_at"])
         record(
