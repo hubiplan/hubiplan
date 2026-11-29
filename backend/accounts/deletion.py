@@ -77,7 +77,7 @@ def blockers(user) -> list[str]:
 def delete_account(user, *, reason: str) -> None:
     """Konto und alles, was nur an ihm hängt, endgültig löschen."""
     from access.models import RoleAssignment
-    from changes.tracking import suppress
+    from core.change_context import suppress
 
     from .signals import account_deleting
 

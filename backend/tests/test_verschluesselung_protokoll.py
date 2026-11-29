@@ -13,8 +13,8 @@ from audit.models import AuditEntry
 from changes.models import ChangeRecord
 from core import crypto
 from core.models import DataKey
+from core.privatefiles import private_storage
 from core.tenancy import rls_bypass
-from exchange.models import private_storage
 from outbox.mail import send
 from outbox.models import EMPTIED, OutgoingMail
 from outbox.purge import purge_sent

@@ -18,10 +18,14 @@ import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
 
+from django.conf import settings
 from django.core.files import File
 from django.core.files.storage import FileSystemStorage
+from django.core.signals import setting_changed
 from django.db import models
 from django.db.models.fields.files import FieldFile
+from django.dispatch import receiver
+from django.utils.functional import LazyObject, empty
 from django.utils.translation import gettext
 
 from . import crypto
@@ -172,7 +176,28 @@ def local_copy(fieldfile, suffix: str = "") -> Iterator[str]:
 
 def read_private(relative_name: str) -> bytes:
     """Inhalt einer Datei im privaten Speicher (entschlüsselt, falls nötig)."""
-    from exchange.models import private_storage
-
     with private_storage().open(relative_name, "rb") as handle:
         return handle.read()
+
+
+class PrivateStorage(LazyObject):
+    def _setup(self):
+        # Verschlüsselt mit dem Schlüssel des Vereins (core/crypto.py)
+        self._wrapped = EncryptedStorage(location=settings.PRIVATE_ROOT, base_url=None)
+
+
+_private = PrivateStorage()
+
+
+@receiver(setting_changed)
+def _reset_private(*, setting, **kwargs):
+    # Tests setzen PRIVATE_ROOT je Test um; sonst bliebe der erste Pfad hängen
+    # und parallele Testläufe teilten sich ein Verzeichnis.
+    if setting == "PRIVATE_ROOT":
+        _private._wrapped = empty
+
+
+def private_storage():
+    """Privater Speicher. Als Funktion übergeben, damit Migrationen keinen
+    rechnerabhängigen Pfad enthalten (Django ruft sie beim Anlegen des Felds auf)."""
+    return _private

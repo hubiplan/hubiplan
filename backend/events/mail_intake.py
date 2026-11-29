@@ -192,7 +192,7 @@ def find_event(ml, uid: str) -> Event | None:
 def _stash_pdfs(msg: EmailMessage, org) -> tuple[list[dict], list[str]]:
     """PDF-Anhänge der Einladung geprüft im privaten Speicher ablegen."""
     from core import crypto
-    from exchange.models import private_storage
+    from core.privatefiles import private_storage
 
     files, skipped, total = [], [], 0
     for part in msg.iter_attachments():
@@ -223,7 +223,7 @@ def _stash_pdfs(msg: EmailMessage, org) -> tuple[list[dict], list[str]]:
 
 
 def _drop_stash(entry) -> None:
-    from exchange.models import private_storage
+    from core.privatefiles import private_storage
 
     for item in (entry.event_data or {}).get("files") or []:
         try:
@@ -521,8 +521,7 @@ def _fill(event: Event, invitation: imip.Invitation, data: dict) -> None:
 
 
 def _attach(event: Event, files: list[dict], user) -> None:
-    from core.privatefiles import read_private
-    from exchange.models import private_storage
+    from core.privatefiles import private_storage, read_private
 
     room = MAX_ATTACHMENTS - event.attachments.count()
     for item in files:

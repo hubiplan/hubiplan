@@ -40,7 +40,7 @@ def _store_attachments(message, org_id: int | None) -> list[dict]:
     from django.core.files.base import ContentFile
 
     from core import crypto
-    from exchange.models import private_storage
+    from core.privatefiles import private_storage
     from organizations.models import Organization
 
     stored = []

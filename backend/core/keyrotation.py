@@ -159,7 +159,7 @@ class Rotation:
                 "Eine vorhandene Plattform, einen Dachverband oder Verein "
                 "als Schlüsselinhaber angeben."
             )
-        from exchange.models import private_storage
+        from core.privatefiles import private_storage
 
         self.storage = private_storage()
         self.root = Path(self.storage.location).resolve()

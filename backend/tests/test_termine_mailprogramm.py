@@ -402,7 +402,7 @@ class TestEinladungAnVerteiler:
         assert "winmail.dat" in last_note(board_a, "Nicht übernommen").body
 
     def test_verwerfen_loescht_anhaenge(self, cal, board_a, members, api):
-        from exchange.models import private_storage
+        from core.privatefiles import private_storage
 
         create_list(api(board_a), base(cal["a"]))
         entry = inbound.process_message(invitation(ics(), pdf=PDF))

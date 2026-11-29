@@ -49,7 +49,12 @@ Braucht eine tiefere Schicht etwas aus einer höheren, meldet sich die höhere b
 (Verzeichnis, Signal, Rückruf), statt dass die tiefere sie importiert. Beispiel:
 `accounts/signals.py` sendet „Konto wird gelöscht“, „Links entwerten“ und „Geräte abmelden“;
 Aufgaben, Geräte, Mitgliederbereich, Verbund und die Anmeldung für andere Dienste hängen sich in
-ihrer `signals.py` an.
+ihrer `signals.py` an. Ebenso melden die Fachmodule ihre Einrichtungspunkte in ihrer `apps.py`
+bei `organizations/setup_status.py` an (`setup.py` je Modul).
+
+Was alle Schichten brauchen, liegt im Kern: der Kontext der Änderungsverfolgung
+(`core/change_context.py`; das Mitschreiben selbst bleibt im Bereich `changes`) und der private
+Speicher für Dateien (`core/privatefiles.py`).
 
 ### Wächter
 

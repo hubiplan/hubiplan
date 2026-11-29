@@ -13,14 +13,7 @@ from drf_spectacular.utils import extend_schema
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.catalog import (
-    BILLING_VIEW,
-    EVENTS_MANAGE,
-    FINANCE_VIEW,
-    MEMBERS_VIEW,
-    SETTINGS_VIEW,
-    THEME_VIEW,
-)
+from access.catalog import SETTINGS_VIEW, THEME_VIEW
 from core.api_base import OrgScopedMixin
 
 from .models import Organization
@@ -31,7 +24,21 @@ OVERVIEW = "/einstellungen/einrichtung"
 NOT_IN_TASKS = {"/einstellungen/impressum"}
 
 
-def _point(required: bool, done: bool, count: int | None = None, missing=None) -> dict:
+# Einrichtungspunkte der Fachmodule: Jedes Modul meldet seine Punkte in seiner ``apps.py`` an
+# (docs/architektur.md, „Schichten“), statt dass dieser Bereich die Module importiert.
+# Die Reihenfolge ist die der Übersicht.
+ORDER = ("places", "members", "events", "finance")
+_parts: dict = {}
+
+
+def register(name: str, part) -> None:
+    """``part(org, perms)`` liefert die Punkte des Moduls: Pfad der Seite → ``point(…)``."""
+    if name not in ORDER:
+        raise ValueError(f"Einrichtungspunkte „{name}“ fehlen in ORDER")
+    _parts[name] = part
+
+
+def point(required: bool, done: bool, count: int | None = None, missing=None) -> dict:
     point = {"required": required, "done": done}
     if count is not None:
         point["count"] = count
@@ -40,8 +47,8 @@ def _point(required: bool, done: bool, count: int | None = None, missing=None) -
     return point
 
 
-def _counted(required: bool, count: int) -> dict:
-    return _point(required, count > 0, count)
+def counted(required: bool, count: int) -> dict:
+    return point(required, count > 0, count)
 
 
 def _general(org: Organization, perms: set[str]) -> dict[str, dict]:
@@ -50,91 +57,16 @@ def _general(org: Organization, perms: set[str]) -> dict[str, dict]:
     points: dict[str, dict] = {}
     if SETTINGS_VIEW in perms:
         address = bool(org.street and org.postal_code and org.city)
-        points["/einstellungen/organisation"] = _point(
+        points["/einstellungen/organisation"] = point(
             True, address, missing=[] if address else [gettext("Anschrift")]
         )
         owner, effective = imprint_service.owner_of(org)
         missing = imprint_service.missing(owner, effective)
-        points["/einstellungen/impressum"] = _point(True, not missing, missing=missing)
+        points["/einstellungen/impressum"] = point(True, not missing, missing=missing)
     if THEME_VIEW in perms:
-        points["/einstellungen/erscheinungsbild"] = _point(
+        points["/einstellungen/erscheinungsbild"] = point(
             False, bool(org.primary_color or org.logo)
         )
-    from places.access import EDITORS
-    from places.models import Place
-
-    if SETTINGS_VIEW in perms or EDITORS & perms:
-        points["/einstellungen/orte"] = _counted(
-            False, Place.objects.filter(organization=org, is_active=True).count()
-        )
-    return points
-
-
-def _members(org: Organization, perms: set[str]) -> dict[str, dict]:
-    from customfields.models import FieldDefinition
-    from members.models import HonoraryTitle, MemberType
-
-    if MEMBERS_VIEW not in perms or "members" not in (org.enabled_modules or []):
-        return {}
-    points = {
-        "/mitglieder/einrichtung/zusatzfelder": _counted(
-            False, FieldDefinition.objects.filter(organization=org).count()
-        ),
-    }
-    if org.keeps_members:
-        points["/mitglieder/einrichtung/mitgliedsarten"] = _counted(
-            True, MemberType.objects.filter(organization=org).count()
-        )
-    if "awards" in (org.enabled_modules or []):
-        points["/mitglieder/einrichtung/ehrungen"] = _counted(
-            False, HonoraryTitle.objects.filter(organization=org).count()
-        )
-    return points
-
-
-def _events(org: Organization, perms: set[str]) -> dict[str, dict]:
-    from events.models import EventCategory
-
-    if EVENTS_MANAGE not in perms or "events" not in (org.enabled_modules or []):
-        return {}
-    return {
-        "/termine/einrichtung/kategorien": _counted(
-            False, EventCategory.objects.filter(organization=org, is_active=True).count()
-        )
-    }
-
-
-def _finance(org: Organization, perms: set[str]) -> dict[str, dict]:
-    from billing.models import BillingSettings, DunningLevel, FeeRate
-    from finance.models import Account, Category, DonationSettings
-
-    modules = set(org.enabled_modules or [])
-    points: dict[str, dict] = {}
-    finance = FINANCE_VIEW in perms and "finance" in modules
-    billing = BILLING_VIEW in perms and "billing" in modules
-    if finance:
-        points["/finanzen/einrichtung/konten"] = _counted(
-            True, Account.objects.filter(organization=org, is_active=True).count()
-        )
-        points["/finanzen/einrichtung/kategorien"] = _counted(
-            True, Category.objects.filter(organization=org, is_active=True).count()
-        )
-        if "donations" in modules:
-            ds = DonationSettings.objects.filter(organization=org).first()
-            enabled = bool(ds and ds.enabled)
-            filled = bool(ds and ds.tax_office and ds.tax_number and ds.notice_date)
-            # Pflicht nur, wenn der Verein Zuwendungsbestätigungen ausstellen will
-            points["/finanzen/einrichtung/zuwendungen"] = _point(enabled, filled)
-    if billing:
-        if org.keeps_members:
-            points["/finanzen/einrichtung/beitraege"] = _counted(
-                True, FeeRate.objects.filter(organization=org).count()
-            )
-        points["/finanzen/einrichtung/mahnstufen"] = _counted(
-            True, DunningLevel.objects.filter(organization=org).count()
-        )
-        bs = BillingSettings.objects.filter(organization=org).first()
-        points["/finanzen/einrichtung/rechnung"] = _point(True, bool(bs and bs.account_id))
     return points
 
 
@@ -143,7 +75,7 @@ def setup_status(org: Organization, perms: set[str]) -> dict[str, dict]:
     if org.type not in (Organization.Type.CLUB, Organization.Type.FEDERATION):
         return {}
     points: dict[str, dict] = {}
-    for part in (_general, _members, _events, _finance):
+    for part in (_general, *(_parts[name] for name in ORDER if name in _parts)):
         points.update(part(org, perms))
     return points
 
