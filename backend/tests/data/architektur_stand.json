@@ -1,6 +1,0 @@
-{
-  "rueckwaerts": [
-    "core -> organizations",
-    "organizations -> members"
-  ]
-}

@@ -47,6 +47,7 @@ from rest_framework.views import APIView
 from core import alarm, ratelimit
 from core.tenancy import rls_bypass
 
+from . import facts, steps
 from .models import DecoyHit, Organization
 from .views import IsPlatformAdmin
 
@@ -130,21 +131,6 @@ def _platform_id() -> int | None:
     )
 
 
-def _memberships():
-    from members.models import Membership
-
-    return (
-        Membership.objects.filter(organization__type=Organization.Type.PLATFORM)
-        .select_related("person")
-        .order_by("pk")
-    )
-
-
-def _email_of(membership) -> str:
-    contact = membership.person.contacts.order_by("pk").first()
-    return (contact.email or "").strip().lower() if contact else ""
-
-
 def current() -> dict:
     """Nummern und Adressmarken der Köder; kurz zwischengespeichert, ohne Klartext."""
     found = cache.get(CACHE_KEY)
@@ -152,11 +138,11 @@ def current() -> dict:
         return found
     with rls_bypass():
         ids, marks = set(), {}
-        for membership in _memberships():
-            ids.add(membership.pk)
-            email = _email_of(membership)
+        for decoy in facts.ask("members.decoys"):
+            ids.add(decoy["id"])
+            email = (decoy["email"] or "").strip().lower()
             if email:
-                marks[_mark(email)] = membership.pk
+                marks[_mark(email)] = decoy["id"]
     found = {"ids": ids, "marks": marks}
     cache.set(CACHE_KEY, found, CACHE_SECONDS)
     return found
@@ -295,16 +281,12 @@ class DecoyMiddleware:
 
 
 def _local(first: str, last: str) -> str:
-    from . import facts
-
     return re.sub(r"[^a-z0-9.]", "", facts.ask("circulars.local_part", f"{first}.{last}"))
 
 
 def _free_address(first: str, last: str) -> str:
     """Adresse an der Verteiler-Domain, die kein Verteiler und kein Konto benutzt."""
     from django.contrib.auth import get_user_model
-
-    from . import facts
 
     domain = _domain()
     if not domain:
@@ -351,19 +333,10 @@ def _check_address(value: str) -> str:
 @transaction.atomic
 def create(email: str = "") -> int:
     """Legt einen Köder an und gibt seine Nummer zurück."""
-    from members.models import (
-        ContactDetails,
-        Membership,
-        MembershipPeriod,
-        MemberType,
-        MemberTypeAssignment,
-        Person,
-    )
-
     platform = Organization.platform()
     forget()
     with rls_bypass():
-        if _memberships().count() >= MAX_DECOYS:
+        if len(facts.ask("members.decoys")) >= MAX_DECOYS:
             raise serializers.ValidationError(
                 {"detail": gettext("Mehr als fünf Köder sind nicht vorgesehen.")}
             )
@@ -383,73 +356,42 @@ def create(email: str = "") -> int:
         entry = today - datetime.timedelta(days=400 + secrets.randbelow(4000))
         birth = datetime.date(1950 + secrets.randbelow(45), 1 + secrets.randbelow(12), 1)
         birth += datetime.timedelta(days=secrets.randbelow(27))
-        person = Person.objects.create(
-            scope=platform, last_name=last, first_name=first, birth_date=birth, gender=gender
-        )
         postal_code, city = secrets.choice(PLACES)
-        ContactDetails.objects.create(
-            scope=platform,
-            person=person,
-            organization=None,
-            email=address,
-            street=f"{secrets.choice(STREETS)} {1 + secrets.randbelow(60)}",
-            postal_code=postal_code,
-            city=city,
-        )
-        member_type, _ = MemberType.objects.get_or_create(organization=platform, name="Mitglied")
-        membership = Membership.objects.create(
-            organization=platform,
-            scope=platform,
-            person=person,
-            club_number=str(100 + secrets.randbelow(900)),
-        )
-        MembershipPeriod.objects.create(
-            organization=platform, membership=membership, entry_date=entry
-        )
-        MemberTypeAssignment.objects.create(
-            organization=platform, membership=membership, member_type=member_type, valid_from=entry
+        pk = steps.run(
+            "members.create_decoy",
+            platform,
+            {
+                "first_name": first,
+                "last_name": last,
+                "gender": gender,
+                "birth_date": birth,
+                "email": address,
+                "street": f"{secrets.choice(STREETS)} {1 + secrets.randbelow(60)}",
+                "postal_code": postal_code,
+                "city": city,
+                "club_number": str(100 + secrets.randbelow(900)),
+                "entry_date": entry,
+            },
         )
     forget()
     # nach dem Festschreiben noch einmal: Eine Anfrage dazwischen hätte den alten Stand gemerkt
     transaction.on_commit(forget)
-    return membership.pk
+    return pk
 
 
 @transaction.atomic
 def delete(pk: int) -> None:
-    from members.models import ContactDetails
-
     with rls_bypass():
-        membership = _memberships().filter(pk=pk).first()
-        if membership is None:
+        if not steps.run("members.delete_decoy", pk):
             return
-        person = membership.person
-        membership.delete()
-        if not person.memberships.exists():
-            ContactDetails.objects.filter(person=person).delete()
-            person.delete()
     forget()
     transaction.on_commit(forget)
 
 
 def state() -> dict:
     with rls_bypass():
-        decoys = []
-        names = {}
-        for membership in _memberships():
-            person = membership.person
-            contact = person.contacts.order_by("pk").first()
-            name = f"{person.first_name} {person.last_name}".strip()
-            names[membership.pk] = name
-            decoys.append(
-                {
-                    "id": membership.pk,
-                    "name": name,
-                    "email": contact.email if contact else "",
-                    "place": f"{contact.postal_code} {contact.city}" if contact else "",
-                    "created": membership.created_at.date().isoformat(),
-                }
-            )
+        decoys = facts.ask("members.decoys")
+        names = {decoy["id"]: decoy["name"] for decoy in decoys}
         hits = [
             {
                 "id": h.pk,

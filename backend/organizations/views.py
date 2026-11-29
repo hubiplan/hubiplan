@@ -40,9 +40,8 @@ from audit.log import diff, record, snapshot
 from core import update_check, virenscan
 from core.ratelimit import too_many
 from core.tenancy import rls_bypass, set_rls, tenant_context
-from members import services as member_services
 
-from . import homepage_preview
+from . import facts, homepage_preview, steps
 from .addresses import forget_hosts
 from .models import Department, DepartmentRole, InstanceAddress, Organization, PlatformSettings
 from .serializers import (
@@ -215,10 +214,6 @@ class DepartmentViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
     @action(detail=True, methods=["post"])
     def manager(self, request, *args, **kwargs):
         """Ersten Verwalter einrichten: Rolle „Leitung“ mit allen Rechten + Zugang."""
-        from members.models import Membership
-
-        from . import steps
-
         if ROLES_EDIT not in self.org_permissions:
             from rest_framework.exceptions import PermissionDenied
 
@@ -228,9 +223,7 @@ class DepartmentViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
         _not_remote(unit)
         member_id = request.data.get("member")
         membership = (
-            Membership.objects.filter(organization=self.org, pk=member_id).first()
-            if str(member_id).isdigit()
-            else None
+            facts.ask("members.record", self.org, member_id) if str(member_id).isdigit() else None
         )
         if membership is None:
             raise serializers.ValidationError({"member": gettext("Unbekanntes Mitglied.")})
@@ -292,8 +285,6 @@ class DepartmentViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
                     instance,
                 )
             )
-        from . import facts
-
         if what := facts.ask("finance.records_of", instance):
             raise serializers.ValidationError(
                 fill(
@@ -469,7 +460,7 @@ class DepartmentRoleViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
     @transaction.atomic
     def perform_destroy(self, instance):
         # Die Rolle verschwindet auch bei ihren (früheren) Inhabern
-        member_services.remove_role_holders(self.org, self.request.user, instance)
+        steps.run("members.remove_role_holders", self.org, self.request.user, instance)
         super().perform_destroy(instance)
 
 

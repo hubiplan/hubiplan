@@ -19,6 +19,7 @@ from django.db import IntegrityError, transaction
 
 from core.tenancy import rls_bypass
 
+from . import facts
 from .models import Imprint, Organization
 
 
@@ -52,8 +53,6 @@ def owner_of(org: Organization) -> tuple[Organization, Imprint]:
 def _show_titles(org: Organization) -> bool:
     """Ob die Webseite der Einheit Titel vor dem Namen nennt (Webseite › Menü und
     Bereiche › Personen). Ohne Webseite: nein."""
-    from . import facts
-
     return facts.ask("website.shows_titles", org)
 
 
@@ -65,7 +64,6 @@ def representatives(org: Organization) -> list[dict]:
     davor („Dr. Vera Vorsitz“, Ralf 14.11.); das braucht eine mit der Akte verknüpfte Rolle.
     """
     from access.models import RoleAssignment
-    from members.models import with_title
 
     with rls_bypass():
         titles = _show_titles(org)
@@ -79,7 +77,9 @@ def representatives(org: Organization) -> list[dict]:
         for row in rows:
             if row.person_id:
                 title = row.person.title if titles else ""
-                name = with_title(title, row.person.first_name, row.person.last_name)
+                name = facts.ask(
+                    "members.titled_name", title, row.person.first_name, row.person.last_name
+                )
             elif row.user_id:
                 name = row.user.get_full_name() or ""
             else:

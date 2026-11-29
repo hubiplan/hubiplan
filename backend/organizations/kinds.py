@@ -20,6 +20,7 @@ from __future__ import annotations
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext
 
+from . import facts
 from .models import DEFAULT_LABELS, Organization
 
 T = Organization.Type
@@ -79,8 +80,6 @@ def apply_keeps_members(org: Organization, value: bool) -> bool:
     Eine Art wechselt nur, solange die Einheit leer ist: keine Mitglieder, keine
     Untereinheiten. So geht nie etwas verloren.
     """
-    from members.models import Membership
-
     if value == org.keeps_members:
         return False
     if not can_switch_members(org):
@@ -91,7 +90,7 @@ def apply_keeps_members(org: Organization, value: bool) -> bool:
                 )
             }
         )
-    has_members = Membership.objects.filter(organization=org).exists()
+    has_members = facts.ask("members.has_any", org)
     if not value and has_members:
         raise ValidationError(
             {

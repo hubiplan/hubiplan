@@ -89,14 +89,9 @@ def scope_of(org_id: int | None) -> int | None:
     """Verbandsbereich einer Organisation (Organisationen haben kein RLS)."""
     if org_id is None:
         return None
-    from organizations.models import Organization
+    from . import orgtree
 
-    org = Organization.objects.filter(pk=org_id).select_related("parent").first()
-    if org is None:
-        return None
-    if org.type == Organization.Type.CLUB and org.parent and org.parent.type == "federation":
-        return org.parent_id
-    return org.pk
+    return orgtree.scope(org_id)
 
 
 def set_rls(
@@ -165,9 +160,9 @@ def tenant_context(
 def federation_access(org) -> str:
     """Freigabe der Plattform für einen Dachverband auf Mitgliedsdaten seiner Vereine
     (``read``/``write``), sonst leer. Gilt für Anfragen und Hintergrundaufträge gleich."""
-    from organizations.models import Organization
+    from . import orgtree
 
-    if org.type == Organization.Type.FEDERATION and org.federation_member_access != "none":
+    if org.type == orgtree.FEDERATION and org.federation_member_access != "none":
         return org.federation_member_access
     return ""
 
