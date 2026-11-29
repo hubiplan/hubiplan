@@ -17,6 +17,10 @@ stichworte: [e-invoice, XRechnung, ZUGFeRD, incoming invoice, approval]
 6. Transfer the amount through your bank as usual; the approval pays nothing.
 7. After payment, link the matching entry from the cash book.
 
+File an ordinary invoice as a PDF or photo in the same way. Instead of the technical
+validation, in step 3 enter the supplier and amount under **Invoice details** and choose
+**Save details**.
+
 Importing the same file again does not create a second invoice. If the invoice arrives through
 the invoice mailbox, skip step 2: it appears in incoming invoices by itself after about a
 minute.

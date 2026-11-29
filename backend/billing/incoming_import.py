@@ -1,8 +1,12 @@
-"""Eine eingehende E-Rechnung in den Rechnungseingang übernehmen.
+"""Eine eingehende Rechnung in den Rechnungseingang übernehmen.
 
 Gemeinsamer Weg für das Hochladen (einvoice_views.py) und das Rechnungspostfach
 (incoming_mail.py): Original speichern, XML auslesen, Dublettenschutz je Verein über den
 SHA-256 der Datei, KoSIT-Prüfung im Hintergrund (incoming_check.py).
+
+Gewöhnliche Rechnungen (PDF ohne eingebettete Rechnungsdaten, Foto oder Scan) werden nur beim
+Hochladen angenommen (``plain=True``). Sie haben keine technische Prüfung; Rechnungssteller,
+Nummer und Betrag trägt jemand von Hand ein (``PLAIN_FIELDS`` in ``data``).
 """
 
 from __future__ import annotations
@@ -14,6 +18,7 @@ from django.db import connection
 from django.utils.translation import gettext
 
 from audit.log import record
+from core import filecheck
 from finance import einvoice
 from finance.services import lock_bank_sources
 
@@ -24,12 +29,43 @@ from .models import IncomingInvoice
 MAX_BYTES = 15 * 1024 * 1024
 
 
+# Dateiarten gewöhnlicher Rechnungen (wie Belege der Kasse) und ihre Endung im Speicher
+PLAIN_TYPES = {
+    "application/pdf": "pdf",
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+    "image/heic": "heic",
+}
+
+# Angaben, die bei einer gewöhnlichen Rechnung von Hand eingetragen werden
+PLAIN_FIELDS = ("seller", "number", "date", "due_date", "payable", "credit_note")
+
+
+def plain_report() -> dict:
+    """Gewöhnliche Rechnung: nichts technisch zu prüfen."""
+    return {"status": "plain", "validator": "", "messages": []}
+
+
+def is_plain(item: IncomingInvoice) -> bool:
+    return (item.report or {}).get("status") == "plain"
+
+
+def extension(content_type: str) -> str:
+    return PLAIN_TYPES.get(content_type, "xml")
+
+
 def safe_name(name: str) -> str:
     return (name or "").rsplit("/", 1)[-1].rsplit("\\", 1)[-1].strip()[:200] or "rechnung"
 
 
-def store(org, raw: bytes, name: str, user=None, mail=None) -> tuple[IncomingInvoice, bool]:
+def store(
+    org, raw: bytes, name: str, user=None, mail=None, *, plain: bool = False
+) -> tuple[IncomingInvoice, bool]:
     """Datei übernehmen. Gibt den Eingang zurück und ob er neu angelegt wurde.
+
+    Mit ``plain`` wird ein PDF ohne Rechnungsdaten oder ein Foto als gewöhnliche Rechnung
+    abgelegt; sonst entsteht daraus wie bisher ein Eingang mit fehlgeschlagener Prüfung.
 
     Nur innerhalb einer Transaktion im Kontext des Vereins aufrufen.
     """
@@ -42,17 +78,25 @@ def store(org, raw: bytes, name: str, user=None, mail=None) -> tuple[IncomingInv
     if existing:
         return existing, False
     content_type = "application/pdf" if raw.startswith(b"%PDF") else "application/xml"
+    sniffed = filecheck.sniff(raw)
+    if plain and sniffed in PLAIN_TYPES and sniffed != "application/pdf":
+        content_type = sniffed
     data, xml = {}, b""
     report, report_xml = einvoice_validator.failed(
         gettext("Keine unterstützte E-Rechnung erkannt.")
     )
-    try:
-        xml = einvoice.xml_from_pdf(raw) if content_type == "application/pdf" else raw
-        if xml:
-            data = einvoice.as_json(einvoice.parse_xml(xml))
-            report, report_xml = incoming_check.pending_report(), b""
-    except (einvoice.EInvoiceError, ValueError, RuntimeError) as exc:
-        report, report_xml = einvoice_validator.failed(str(exc))
+    if content_type.startswith("image/"):
+        data, report = {"currency": "EUR"}, plain_report()
+    else:
+        try:
+            xml = einvoice.xml_from_pdf(raw) if content_type == "application/pdf" else raw
+            if xml:
+                data = einvoice.as_json(einvoice.parse_xml(xml))
+                report, report_xml = incoming_check.pending_report(), b""
+            elif plain and content_type == "application/pdf":
+                data, report = {"currency": "EUR"}, plain_report()
+        except (einvoice.EInvoiceError, ValueError, RuntimeError) as exc:
+            report, report_xml = einvoice_validator.failed(str(exc))
     pending = report["status"] == "pending"
     item = IncomingInvoice.objects.create(
         organization=org,
@@ -65,11 +109,7 @@ def store(org, raw: bytes, name: str, user=None, mail=None) -> tuple[IncomingInv
         created_by=user if user is not None and user.is_authenticated else None,
         mail=mail,
     )
-    item.original.save(
-        "original.pdf" if content_type == "application/pdf" else "original.xml",
-        ContentFile(raw),
-        save=False,
-    )
+    item.original.save(f"original.{extension(content_type)}", ContentFile(raw), save=False)
     if xml:
         item.xml.save("invoice.xml", ContentFile(xml), save=False)
     if report_xml:

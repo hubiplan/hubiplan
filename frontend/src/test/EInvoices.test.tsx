@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
@@ -57,6 +57,46 @@ describe('E-Rechnungseingang', () => {
     expect(calls.some((call) => call.key.startsWith('POST'))).toBe(false)
   })
 
+  it('nimmt bei einer gewöhnlichen Rechnung die Angaben von Hand und gibt erst mit Betrag frei', async () => {
+    const plain: IncomingInvoice = {
+      ...item,
+      name: 'rechnung-getraenke.pdf',
+      content_type: 'application/pdf',
+      plain: true,
+      data: { currency: 'EUR' },
+      report: { status: 'plain', validator: '', messages: [] },
+    }
+    const saved = {
+      ...plain,
+      data: { currency: 'EUR', seller: 'Getränke Muster GmbH', payable: '84.50' },
+    }
+    const calls = fakeApi({
+      [incoming + '1']: () => ({ status: 200, body: page([plain]) }),
+      'POST /api/orgs/7/finance/incoming/1/details/': () => ({ status: 200, body: saved }),
+    })
+    show()
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: 'rechnung-getraenke.pdf' }))
+    expect(screen.getByText(/Gewöhnliche Rechnung ohne E-Rechnungsdaten/)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Erneut prüfen' })).not.toBeInTheDocument()
+    await user.type(screen.getByLabelText('Prüfvermerk'), 'Lieferung geprüft')
+    expect(screen.getByRole('button', { name: 'Fachlich freigeben' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Angaben speichern' })).toBeDisabled()
+    await user.type(screen.getByLabelText('Rechnungssteller'), 'Getränke Muster GmbH')
+    await user.type(screen.getByLabelText(/Betrag in Euro/), '84,50')
+    await user.click(screen.getByRole('button', { name: 'Angaben speichern' }))
+    const call = calls.find((c) => c.key === 'POST /api/orgs/7/finance/incoming/1/details/')
+    expect(JSON.parse(String(call?.init?.body))).toMatchObject({
+      seller: 'Getränke Muster GmbH',
+      payable: '84.50',
+      date: null,
+      credit_note: false,
+    })
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Fachlich freigeben' })).toBeEnabled(),
+    )
+  })
+
   it('zeigt Leserinnen nur die Originale und keine Schreibaktionen', async () => {
     fakeApi({
       [incoming + '1']: () => ({ status: 200, body: page([{ ...item, has_report: true }]) }),
@@ -68,7 +108,9 @@ describe('E-Rechnungseingang', () => {
       '/api/orgs/7/finance/incoming/1/download/?part=original',
     )
     expect(screen.getByRole('link', { name: 'Prüfbericht herunterladen' })).toBeInTheDocument()
-    expect(screen.queryByLabelText('E-Rechnung importieren')).not.toBeInTheDocument()
+    expect(
+      screen.queryByLabelText('Rechnung ablegen (E-Rechnung, PDF oder Foto)'),
+    ).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Fachlich freigeben' })).not.toBeInTheDocument()
   })
 

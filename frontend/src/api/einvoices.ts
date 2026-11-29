@@ -69,7 +69,7 @@ export type CommercialInvoice = Omit<Invoice, 'electronic_data' | 'lines'> & {
   lines: { electronic_data: CommercialLine }[]
 }
 export interface ValidationReport {
-  status: 'valid' | 'invalid' | 'unavailable' | 'pending'
+  status: 'valid' | 'invalid' | 'unavailable' | 'pending' | 'plain'
   validator: string
   messages: { level: string; code?: string; text: string }[]
 }
@@ -89,6 +89,15 @@ export interface IncomingMailbox {
   enabled: boolean
   address: string
 }
+/** Von Hand eingetragene Angaben einer gewöhnlichen Rechnung. */
+export interface PlainDetails {
+  seller: string
+  number: string
+  date: string | null
+  due_date: string | null
+  payable: string
+  credit_note: boolean
+}
 export interface IncomingInvoice {
   id: number
   name: string
@@ -100,6 +109,7 @@ export interface IncomingInvoice {
     seller?: string
     buyer?: string
     date?: string
+    due_date?: string
     currency?: string
     payable?: string
     iban?: string
@@ -108,6 +118,8 @@ export interface IncomingInvoice {
   }
   report: ValidationReport
   status: 'review' | 'approved' | 'rejected'
+  /** Gewöhnliche Rechnung (PDF, Foto): keine technische Prüfung, Angaben von Hand. */
+  plain?: boolean
   /** Technische Prüfung läuft im Hintergrund ('pending') oder ist fertig. */
   validation?: 'pending' | 'done'
   review_note: string
@@ -194,6 +206,8 @@ export const einvoiceApi = {
     }),
   assignPartner: (org: number, id: number, partner: number | null) =>
     api.post<IncomingInvoice>(`${base(org)}/finance/incoming/${id}/partner/`, { partner }),
+  details: (org: number, id: number, values: PlainDetails) =>
+    api.post<IncomingInvoice>(`${base(org)}/finance/incoming/${id}/details/`, values),
   createPartner: (org: number, id: number) =>
     api.post<IncomingInvoice>(`${base(org)}/finance/incoming/${id}/create-partner/`, {}),
   link: (org: number, id: number, booking: number) =>

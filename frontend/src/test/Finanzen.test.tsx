@@ -248,7 +248,9 @@ describe('Finanzen', () => {
     await user.click(nav.getByRole('link', { name: 'Rechnungseingang' }))
     expect(await screen.findByText('Noch keine Eingangsrechnungen vorhanden.')).toBeInTheDocument()
     expect(screen.getByTestId('where')).toHaveTextContent('/finanzen/rechnungen/eingang')
-    expect(screen.queryByLabelText('E-Rechnung importieren')).not.toBeInTheDocument()
+    expect(
+      screen.queryByLabelText('Rechnung ablegen (E-Rechnung, PDF oder Foto)'),
+    ).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Leistungsrechnungen' })).not.toBeInTheDocument()
   })
 

@@ -5,7 +5,7 @@ import { einvoiceApi } from '../../api/einvoices.ts'
 import type { IncomingInvoice, IncomingMail } from '../../api/einvoices.ts'
 import { financeApi } from '../../api/finance.ts'
 import { confirmDialog } from '../../components/dialog.ts'
-import { errorMessage, formatDateTime, useLoad } from '../../components/forms.ts'
+import { errorMessage, formatDate, formatDateTime, useLoad } from '../../components/forms.ts'
 import { Alert, Checkbox, Field, SelectField } from '../../components/ui.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { Why } from '../../learning/Aids.tsx'
@@ -47,15 +47,15 @@ export function IncomingInvoicesPage({ canEdit }: { canEdit: boolean }) {
     <div className="stack">
       <p>
         {t(
-          'XML- und ZUGFeRD-Rechnungen werden im Original gespeichert. Ein Import erzeugt keine Buchung und keine Zahlung.',
+          'Rechnungen werden im Original gespeichert: E-Rechnungen (XML, ZUGFeRD) ebenso wie gewöhnliche Rechnungen als PDF oder Foto. Das Ablegen erzeugt keine Buchung und keine Zahlung; die Buchung ordnest du später zu.',
         )}
       </p>
       {(error || load.error) && <Alert kind="error">{error || load.error}</Alert>}
       {canEdit && (
         <Field
-          label={t('E-Rechnung importieren')}
+          label={t('Rechnung ablegen (E-Rechnung, PDF oder Foto)')}
           type="file"
-          accept=".xml,.pdf,application/xml,application/pdf"
+          accept=".xml,.pdf,.jpg,.jpeg,.png,.webp,.heic,application/xml,application/pdf,image/jpeg,image/png,image/webp,image/heic"
           disabled={busy}
           onChange={async (e) => {
             const file = e.target.files?.[0]
@@ -120,9 +120,7 @@ export function IncomingInvoicesPage({ canEdit }: { canEdit: boolean }) {
                       </>
                     )}
                   </td>
-                  <td>
-                    {item.data.payable} {item.data.currency}
-                  </td>
+                  <td>{item.data.payable ? `${item.data.payable} ${item.data.currency}` : '—'}</td>
                   <td>
                     {item.booking
                       ? t('Zugeordnet')
@@ -203,7 +201,15 @@ function IncomingDetail({
         </button>
       </div>
       {error && <Alert kind="error">{error}</Alert>}
-      <ValidationResult report={value.report} />
+      {value.plain ? (
+        <Alert kind="info">
+          {t(
+            'Gewöhnliche Rechnung ohne E-Rechnungsdaten: Es gibt keine technische Prüfung. Trage Rechnungssteller und Betrag selbst ein.',
+          )}
+        </Alert>
+      ) : (
+        <ValidationResult report={value.report} />
+      )}
       {value.mail && !value.mail.sender_known && (
         <Alert kind="info">
           {t(
@@ -222,17 +228,35 @@ function IncomingDetail({
         )}
         <dt>{t('Rechnungssteller')}</dt>
         <dd>{value.data.seller || '—'}</dd>
-        <dt>{t('Empfänger')}</dt>
-        <dd>{value.data.buyer || '—'}</dd>
-        <dt>{t('Betrag')}</dt>
-        <dd>
-          {value.data.payable} {value.data.currency}
-        </dd>
-        <dt>{t('IBAN')}</dt>
-        <dd>{value.data.iban || '—'}</dd>
+        {value.plain ? (
+          <>
+            <dt>{t('Rechnungsnummer')}</dt>
+            <dd>{value.data.number || '—'}</dd>
+            <dt>{t('Rechnungsdatum')}</dt>
+            <dd>{value.data.date ? formatDate(value.data.date) : '—'}</dd>
+            <dt>{t('Fällig am')}</dt>
+            <dd>{value.data.due_date ? formatDate(value.data.due_date) : '—'}</dd>
+            <dt>{value.data.credit_note ? t('Betrag (Gutschrift)') : t('Betrag')}</dt>
+            <dd>{value.data.payable ? `${value.data.payable} ${value.data.currency}` : '—'}</dd>
+          </>
+        ) : (
+          <>
+            <dt>{t('Empfänger')}</dt>
+            <dd>{value.data.buyer || '—'}</dd>
+            <dt>{t('Betrag')}</dt>
+            <dd>
+              {value.data.payable} {value.data.currency}
+            </dd>
+            <dt>{t('IBAN')}</dt>
+            <dd>{value.data.iban || '—'}</dd>
+          </>
+        )}
         <dt>{t('Geschäftspartner')}</dt>
         <dd>{value.partner_name || '—'}</dd>
       </dl>
+      {value.plain && canEdit && value.status === 'review' && !value.booking && (
+        <PlainDetailsForm value={value} busy={busy} act={act} />
+      )}
       <PartnerChoice value={value} canEdit={canEdit} busy={busy} act={act} />
       {value.iban_changed && !value.booking && (
         <Alert kind="error">
@@ -245,7 +269,7 @@ function IncomingDetail({
         <a className="button button-ghost" href={einvoiceApi.download(org.id, value.id)}>
           {t('Original herunterladen')}
         </a>
-        {value.data.number && (
+        {value.data.number && !value.plain && (
           <a className="button button-ghost" href={einvoiceApi.download(org.id, value.id, 'view')}>
             {t('Lesbare Ansicht')}
           </a>
@@ -262,9 +286,13 @@ function IncomingDetail({
       {canEdit && !value.booking && (
         <>
           <p>
-            {t(
-              'Vor der Freigabe Empfänger, Leistung, Betrag und Bankverbindung anhand der Vereinbarung prüfen. Technische Gültigkeit bestätigt diese Angaben nicht.',
-            )}
+            {value.plain
+              ? t(
+                  'Vor der Freigabe Empfänger, Leistung, Betrag und Bankverbindung anhand der Vereinbarung prüfen.',
+                )
+              : t(
+                  'Vor der Freigabe Empfänger, Leistung, Betrag und Bankverbindung anhand der Vereinbarung prüfen. Technische Gültigkeit bestätigt diese Angaben nicht.',
+                )}
           </p>
           <Why k="incoming_approval" />
           <Field
@@ -287,7 +315,7 @@ function IncomingDetail({
               disabled={
                 busy ||
                 !note.trim() ||
-                value.report.status !== 'valid' ||
+                (value.plain ? !value.data.payable : value.report.status !== 'valid') ||
                 (!!value.iban_changed && !ibanConfirmed)
               }
               onClick={() =>
@@ -305,7 +333,7 @@ function IncomingDetail({
             >
               {t('Ablehnen')}
             </button>
-            {value.status === 'review' && value.report.status !== 'pending' && (
+            {value.status === 'review' && value.report.status !== 'pending' && !value.plain && (
               <button
                 className="button button-ghost"
                 disabled={busy}
@@ -396,6 +424,94 @@ function IncomingDetail({
         </Link>
       )}
     </div>
+  )
+}
+
+/** Angaben einer gewöhnlichen Rechnung (PDF, Foto) von Hand eintragen. */
+function PlainDetailsForm({
+  value,
+  busy,
+  act,
+}: {
+  value: IncomingInvoice
+  busy: boolean
+  act: (action: () => Promise<IncomingInvoice>) => Promise<void>
+}) {
+  const org = useActiveOrg()
+  const [seller, setSeller] = useState(value.data.seller ?? '')
+  const [number, setNumber] = useState(value.data.number ?? '')
+  const [date, setDate] = useState(value.data.date ?? '')
+  const [due, setDue] = useState(value.data.due_date ?? '')
+  const [payable, setPayable] = useState((value.data.payable ?? '').replace('.', ','))
+  const [credit, setCredit] = useState(!!value.data.credit_note)
+  const amount = payable.trim().replace(',', '.')
+  const amountOk = /^\d+(\.\d{1,2})?$/.test(amount) && Number(amount) > 0
+  return (
+    <form
+      className="subcard stack"
+      onSubmit={(e) => {
+        e.preventDefault()
+        void act(() =>
+          einvoiceApi.details(org.id, value.id, {
+            seller: seller.trim(),
+            number: number.trim(),
+            date: date || null,
+            due_date: due || null,
+            payable: amount,
+            credit_note: credit,
+          }),
+        )
+      }}
+    >
+      <h3>{t('Angaben zur Rechnung')}</h3>
+      <Field
+        label={t('Rechnungssteller')}
+        value={seller}
+        maxLength={200}
+        disabled={busy}
+        onChange={(e) => setSeller(e.target.value)}
+      />
+      <Field
+        label={t('Rechnungsnummer')}
+        value={number}
+        maxLength={100}
+        disabled={busy}
+        onChange={(e) => setNumber(e.target.value)}
+      />
+      <Field
+        label={t('Rechnungsdatum')}
+        type="date"
+        value={date}
+        disabled={busy}
+        onChange={(e) => setDate(e.target.value)}
+      />
+      <Field
+        label={t('Fällig am')}
+        type="date"
+        value={due}
+        disabled={busy}
+        onChange={(e) => setDue(e.target.value)}
+      />
+      <Field
+        label={t('Betrag in Euro')}
+        value={payable}
+        inputMode="decimal"
+        required
+        disabled={busy}
+        onChange={(e) => setPayable(e.target.value)}
+      />
+      <Checkbox
+        label={t('Gutschrift (Geld kommt zurück)')}
+        checked={credit}
+        disabled={busy}
+        onChange={setCredit}
+      />
+      <div className="actions">
+        <button className="button button-primary" type="submit" disabled={busy || !amountOk}>
+          {t('Angaben speichern')}
+        </button>
+      </div>
+    </form>
   )
 }
 
@@ -636,7 +752,7 @@ function MailboxCard({ canEdit }: { canEdit: boolean }) {
           </ul>
           <p className="muted small">
             {t(
-              'Diese Mails liegen weiter im Postfach. Eine gewöhnliche PDF-Rechnung kannst du als Beleg in der Kasse ablegen.',
+              'Diese Mails liegen weiter im Postfach. Eine gewöhnliche PDF-Rechnung kannst du speichern und oben unter „Rechnung ablegen“ hochladen.',
             )}
           </p>
         </>

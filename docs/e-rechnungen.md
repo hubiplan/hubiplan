@@ -28,6 +28,11 @@ den Eingang strukturierter Rechnungen. Ein Musikmodul ist dafür nicht erforderl
   Das Original bleibt erhalten. Den Stornobeleg herunterladen und dem Empfänger
   übermitteln; ein Storno versendet nicht automatisch eine Nachricht.
 - **Rechnungen → Rechnungseingang**: XML oder PDF mit eingebettetem XML hochladen.
+  Ein PDF ohne eingebettetes XML oder ein Foto (JPEG, PNG, WebP, HEIC) wird als gewöhnliche
+  Rechnung abgelegt (`report.status = "plain"`): keine technische Prüfung, Rechnungssteller,
+  Nummer, Datum und Betrag trägt jemand von Hand ein (`POST …/incoming/<id>/details/`),
+  Freigabe erst mit Betrag. Sie lässt sich wie eine E-Rechnung später einer Buchung zuordnen
+  und wird nicht nach 90 Tagen gelöscht. Das Rechnungspostfach übernimmt weiter nur E-Rechnungen.
   Original, extrahierte Daten und Prüfbericht werden auch bei fehlerhaften Rechnungen
   aufbewahrt. Identische Dateien werden je Organisation nur einmal aufgenommen.
   Erneute technische Prüfungen erhalten frühere Prüfberichte im Prüfexport.

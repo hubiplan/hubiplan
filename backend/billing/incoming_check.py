@@ -138,7 +138,9 @@ def _deletable(item: IncomingInvoice, cutoff: datetime.datetime) -> bool:
     if item.status == "rejected":
         return item.reviewed_at is not None and item.reviewed_at < cutoff
     # Nicht lesbar: keine Rechnungsdaten, also keine E-Rechnung. Lesbare, aber fehlerhafte
-    # Rechnungen bleiben, bis jemand sie ablehnt.
+    # Rechnungen bleiben, bis jemand sie ablehnt; ebenso gewöhnliche Rechnungen (PDF, Foto).
+    if (item.report or {}).get("status") == "plain":
+        return False
     return item.validation == "done" and not item.data and item.created_at < cutoff
 
 

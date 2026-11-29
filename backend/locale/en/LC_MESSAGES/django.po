@@ -5778,8 +5778,19 @@ msgstr ""
 msgid "Festgeschriebene E-Rechnungen sind unveränderbar."
 msgstr "Issued e-invoices cannot be changed."
 
-msgid "Bitte eine XML- oder PDF-Datei mit höchstens 15 MB wählen."
-msgstr "Please select an XML or PDF file of up to 15 MB."
+msgid ""
+"Bitte eine XML- oder PDF-Datei oder ein Foto mit höchstens 15 MB wählen."
+msgstr "Please select an XML or PDF file or a photo of up to 15 MB."
+
+msgid "Bitte zuerst den Betrag der Rechnung eintragen."
+msgstr "Please enter the invoice amount first."
+
+msgid ""
+"Angaben lassen sich nur bei gewöhnlichen Rechnungen eintragen, die noch zu "
+"prüfen sind."
+msgstr ""
+"Details can only be entered for ordinary invoices that are still to be "
+"reviewed."
 
 msgid "Keine unterstützte E-Rechnung erkannt."
 msgstr "No supported e-invoice detected."
