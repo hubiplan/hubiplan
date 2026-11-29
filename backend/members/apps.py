@@ -17,6 +17,15 @@ class MembersConfig(AppConfig):
 
         member_lookup.register(person=_person_of_record, record=_latest_record)
 
+        from organizations import facts, steps
+
+        from . import for_units
+
+        for name, source in for_units.FACTS.items():
+            facts.register(name, source)
+        for name, step in for_units.STEPS.items():
+            steps.register(name, step)
+
 
 def _person_of_record(org, membership_id):
     from .models import Membership

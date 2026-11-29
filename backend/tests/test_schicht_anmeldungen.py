@@ -5,7 +5,7 @@ Test fest."""
 from access import elsewhere, member_lookup, module_gate, modules
 from accounts import member_access
 from audit import undo
-from core import alarm
+from core import alarm, orgtree
 from members import auskunft
 from organizations import facts, setup_status, steps
 from outbox import rate
@@ -71,3 +71,9 @@ def test_aemter_in_untereinheiten_und_mitgliedsakten_sind_angemeldet():
     assert elsewhere._office_clubs is not None
     assert member_lookup._person is not None
     assert member_lookup._record is not None
+
+
+def test_baum_der_einheiten_ist_beim_kern_angemeldet():
+    assert orgtree._node is not None
+    assert orgtree._scope is not None
+    assert orgtree._platform_id is not None

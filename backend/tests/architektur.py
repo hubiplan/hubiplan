@@ -1,23 +1,18 @@
 """Messwerte zur Architektur (docs/architektur.md), ohne Django lauffähig.
 
-``tests/data/architektur_stand.json`` hält als Bestand fest:
+``rueckwaerts()`` nennt Importe gegen die Schichtrichtung (untere Schicht importiert obere).
+Es gibt keine mehr, und ``test_architektur.py`` hält das fest. Zum Nachsehen::
 
-- ``rueckwaerts``: Importe gegen die Schichtrichtung (untere Schicht importiert obere).
-
-Der Bestand darf nur kleiner werden. Nach einer Verbesserung neu schreiben::
-
-    python tests/architektur.py --schreiben
+    python tests/architektur.py
 """
 
 from __future__ import annotations
 
 import ast
 import json
-import sys
 from pathlib import Path
 
 BACKEND = Path(__file__).resolve().parent.parent
-STAND = Path(__file__).resolve().parent / "data" / "architektur_stand.json"
 
 # Schichten von unten nach oben. Eine Schicht darf nur gleiche und tiefere importieren.
 # Alles, was hier nicht steht, ist ein Fachmodul (Schicht 2).
@@ -82,15 +77,5 @@ def messen() -> dict:
     return {"rueckwaerts": rueckwaerts()}
 
 
-def bestand() -> dict:
-    return json.loads(STAND.read_text(encoding="utf-8"))
-
-
 if __name__ == "__main__":
-    if "--schreiben" in sys.argv:
-        STAND.write_text(
-            json.dumps(messen(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-        )
-        print(f"geschrieben: {STAND}")
-    else:
-        print(json.dumps(messen(), indent=2, ensure_ascii=False))
+    print(json.dumps(messen(), indent=2, ensure_ascii=False))

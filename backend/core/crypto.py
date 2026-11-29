@@ -246,17 +246,16 @@ def key_owner_id(org_id: int) -> int:
     cached = _owner_cache.get(org_id)
     if cached is not None:
         return cached
-    from organizations.models import Organization
-
+    from . import orgtree
     from .tenancy import rls_bypass
 
     node_id = org_id
     with rls_bypass():
         for _ in range(50):
-            row = Organization.objects.filter(pk=node_id).values("type", "parent_id").first()
-            if row is None or row["type"] != Organization.Type.UNIT or not row["parent_id"]:
+            row = orgtree.node(node_id)
+            if row is None or row[0] != orgtree.UNIT or not row[1]:
                 break
-            node_id = row["parent_id"]
+            node_id = row[1]
     _owner_cache[org_id] = node_id
     return node_id
 
@@ -404,9 +403,9 @@ def current_key() -> tuple[int, bytes]:
             raise ImproperlyConfigured("Datei ohne Verein gespeichert (crypto.owner fehlt).")
         # Lieber mit dem Schlüssel der Plattform verschlüsseln als im Klartext ablegen
         logger.warning("Private Datei ohne Verein: verschlüsselt mit dem Plattformschlüssel")
-        from organizations.models import Organization
+        from . import orgtree
 
-        org_id = Organization.platform().pk
+        org_id = orgtree.platform_id()
     return key_for_org(org_id)
 
 

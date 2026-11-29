@@ -66,12 +66,10 @@ def effective_contact(org: Organization) -> dict:
             email = holder.user.email
         if holder:
             if holder.person_id:
-                from members.services import contact_for
-
                 name = f"{holder.person.first_name} {holder.person.last_name}"
-                contact = contact_for(holder.person, org)
+                contact = facts.ask("members.contact", holder.person, org)
                 if contact:
-                    email, phone = contact.email, contact.phone
+                    email, phone = contact
         return {
             "source": "role",
             "role": org.contact_role.name,
@@ -286,9 +284,7 @@ class OrganizationSerializer(KeepsMembersMixin, ModelCleanMixin, serializers.Mod
                 )
             )
         if not value and org.direct_members:
-            from members.models import Membership
-
-            if Membership.objects.filter(organization=org).exists():
+            if facts.ask("members.has_any", org):
                 raise serializers.ValidationError(
                     gettext("Es gibt schon eigene Mitglieder. Bitte diese zuerst entfernen.")
                 )
@@ -842,10 +838,9 @@ class DepartmentSerializer(ModelCleanMixin, serializers.ModelSerializer):
 
 def _has_memberships(org: Organization) -> bool:
     from core.tenancy import rls_bypass
-    from members.models import Membership
 
     with rls_bypass():
-        return Membership.objects.filter(organization=org).exists()
+        return facts.ask("members.has_any", org)
 
 
 class DepartmentChoiceSerializer(DepartmentSerializer):

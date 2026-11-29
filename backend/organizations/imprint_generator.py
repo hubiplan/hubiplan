@@ -78,17 +78,14 @@ def _platform_name() -> str:
 def _facts(org: Organization) -> dict:
     """Was die Einheit eingeschaltet hat (ohne Mitgliederdaten)."""
     from access.modules import EXTRA_BY_ID, extra_on
-    from members.models import Membership, MemberType
 
     modules = set(org.enabled_modules or [])
     with rls_bypass():
         sepa = "billing" in modules and extra_on(org, EXTRA_BY_ID["sepa"])
-        reported = MemberType.objects.filter(organization=org, reported=True).exists()
+        reported = facts.ask("members.reports_types", org)
         has_fields = facts.ask("customfields.in_use", org)
         has_units = Department.objects.filter(organization=org, is_active=True).exists()
-        has_org_members = Membership.objects.filter(
-            organization=org, person__kind="organization"
-        ).exists()
+        has_org_members = facts.ask("members.has_org_members", org)
     parent = org.parent if org.parent and org.parent.type == Organization.Type.FEDERATION else None
     return {
         "application": facts.ask("admission.privacy", org),

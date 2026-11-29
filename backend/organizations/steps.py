@@ -13,6 +13,11 @@ from collections.abc import Callable
 # Name -> wozu
 NAMES = {
     "finance.release_unit": "Schreibschutz der Bücher für das Löschen einer ganzen Einheit lösen",
+    "members.create_decoy": "Köder als erfundenes Mitglied der Plattform anlegen",
+    "members.delete_decoy": "Köder löschen",
+    "members.erase_orphans": "Personen ohne Mitgliedschaft nach dem Löschen einer Einheit löschen",
+    "members.note_erased_unit": "gelöschte Einheit auf die Löschliste setzen",
+    "members.remove_role_holders": "Inhaber einer Rolle aus den Mitgliedsakten entfernen",
     "portal.setup_unit_manager": "ersten Verwalter einer Untereinheit einrichten",
 }
 

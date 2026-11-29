@@ -43,7 +43,7 @@ Von unten nach oben; eine Schicht importiert nur gleiche und tiefere:
 | Kern | `core` | Mandantentrennung, Verschlüsselung, Dateien, gemeinsame Bausteine |
 | Grundlagen | `organizations`, `accounts`, `access`, `audit`, `outbox` | Einheiten, Konten, Rechte, Protokoll, Postausgang |
 | Fachmodule | alle übrigen | Mitglieder, Kasse, Termine … |
-| Zusammenführung | `config`, `datatransfer`, `demodaten`, `mcpserver`, `partnerapi` | Adressen, Schnittstellen nach außen, Datenübernahme, Demovereine |
+| Zusammenführung | `config`, `datakeys`, `datatransfer`, `demodaten`, `mcpserver`, `partnerapi` | Adressen, Schnittstellen nach außen, Datenübernahme, Schlüsselwechsel, Demovereine |
 
 Braucht eine tiefere Schicht etwas aus einer höheren, meldet sich die höhere bei ihr an
 (Verzeichnis, Signal, Rückruf), statt dass die tiefere sie importiert. Beispiel:
@@ -68,22 +68,20 @@ Was zu einem Fachmodul gehört, liegt auch dort, selbst wenn es Rollen oder Kont
 Ämter-Import bei den Mitgliedern (`members/office_import.py`), die Kontenliste beim
 Mitgliederbereich (`portal/accounts_view.py`).
 
+Die Einheiten fragen Fachmodule über `organizations/facts.py` (Auskünfte) und
+`organizations/steps.py` (Abläufe, etwa beim Löschen einer Einheit); der Kern fragt den Baum der
+Einheiten über `core/orgtree.py`. Abläufe, die durch die Daten aller Bereiche gehen, liegen in
+der Zusammenführung: der Schlüsselwechsel im Bereich `datakeys`.
+
 Was alle Schichten brauchen, liegt im Kern: der Kontext der Änderungsverfolgung
 (`core/change_context.py`; das Mitschreiben selbst bleibt im Bereich `changes`) und der private
 Speicher für Dateien (`core/privatefiles.py`).
 
 ### Wächter
 
-`backend/tests/test_architektur.py` hält den heutigen Stand der Importe gegen die
-Schichtrichtung fest (`backend/tests/data/architektur_stand.json`): Es dürfen keine neuen
-dazukommen.
-
-Der Bestand ist Altlast und wird Bereich für Bereich abgebaut. Wer ihn verbessert, schreibt
-ihn neu, damit die Verbesserung hält:
-
-```bash
-cd backend && python tests/architektur.py --schreiben
-```
+`backend/tests/test_architektur.py` schlägt bei jedem Import gegen die Schichtrichtung fehl; es
+gibt keine Ausnahmen. `backend/tests/test_schicht_anmeldungen.py` hält fest, dass jede Anmeldung
+einer höheren Schicht bei einer tieferen vorhanden ist: Fehlte eine, fiele eine Prüfung still weg.
 
 ## Web-Oberfläche (`frontend/src/`)
 
