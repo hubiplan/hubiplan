@@ -53,6 +53,7 @@ def test_rolle_im_bereich_der_untereinheit(api, club, zug, kassierer):
     neu = resp.json()["version"]
     assert neu > alt
     _stale(c.patch(one, {"permissions": ["dept.members.edit"], "version": alt}, content_type=JSON))
-    assert DepartmentRole.objects.get(pk=role["id"]).permissions == ["dept.members.view"]
+    # Gespeichert wird das Recht ohne die Vorsilbe „dept.“
+    assert DepartmentRole.objects.get(pk=role["id"]).permissions == ["members.view"]
     _stale(c.delete(one, {"version": alt}, content_type=JSON))
     assert c.delete(one, {"version": neu}, content_type=JSON).status_code == 204
