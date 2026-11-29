@@ -4,11 +4,9 @@
 /api/app/v1/me/.portal[].theme.logo_dark_url
 /api/app/v1/me/.portal[].theme.logo_url
 /api/portal/<zugang>/.cancellation.planned_exit
-/api/portal/<zugang>/.cancellation.requests[]
-/api/portal/<zugang>/.change_requests[]
-/api/portal/<zugang>/bookings/.items[]
+/api/portal/<zugang>/.change_requests[].decided_at
+/api/portal/<zugang>/bookings/.items[].facility
 /api/portal/<zugang>/bookings/.occurrences[]
-/api/portal/<zugang>/bookings/.own[]
 /api/portal/<zugang>/card/.display.federation
 /api/portal/<zugang>/card/.display.federation_label
 /api/portal/<zugang>/card/.display.logo_url
@@ -59,7 +57,6 @@
 /api/portal/<zugang>/mandate/.mandate.household
 /api/portal/<zugang>/mandate/.mandate.last_used_on
 /api/portal/<zugang>/mandate/.mandate.revoked_on
-/api/portal/<zugang>/meetings/.minutes[]
 /api/portal/<zugang>/music/absences/.items[]
 /api/portal/<zugang>/music/folders/.events[]
 /api/portal/<zugang>/music/folders/.folders[]
@@ -82,6 +79,8 @@
 /api/portal/<zugang>/start/.next_event.video
 /api/portal/<zugang>/surveys/.surveys[].follow_event
 /api/portal/<zugang>/surveys/.surveys[].results.questions[].options[].maybe_names[]
+/api/portal/<zugang>/surveys/.surveys[].results.questions[].values.abstain.names[]
+/api/portal/<zugang>/surveys/.surveys[].results.questions[].values.no.names[]
 /api/portal/<zugang>/todos/.items[].attachments[].deleted_at
 /api/portal/<zugang>/todos/.items[].attachments[].document
 /api/portal/<zugang>/todos/<id>/.attachments[].deleted_at

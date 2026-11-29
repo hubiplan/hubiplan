@@ -56,6 +56,13 @@ def fuelle(club, vorstand: Client, mitglied: Client, access) -> None:
         )
     # Änderung der eigenen Daten melden, Foto hochladen
     sende(mitglied, "post", f"{p}change-requests/", {"phone": "0123 456789", "message": "Neu"})
+    # Ein neuer Name gilt erst, wenn der Vorstand ihn übernimmt: Die Meldung bleibt sichtbar
+    sende(
+        mitglied,
+        "post",
+        f"{p}change-requests/",
+        {"last_name": "Muster-Beispiel", "message": "Heirat"},
+    )
     from .feldabgleich_mitglieder import _foto
 
     sende(mitglied, "post", f"{p}photo/", {"file": _foto(), "consent": "true"}, multipart=True)
@@ -104,6 +111,15 @@ def fuelle(club, vorstand: Client, mitglied: Client, access) -> None:
                         {"starts_at": in_tagen(47, 10), "ends_at": in_tagen(47, 18)},
                     ],
                 },
+                {"kind": "yesno", "text": "Soll ein Bus fahren?", "required": False},
+                {
+                    "kind": "quantity",
+                    "text": "Wie viele Plätze brauchst du?",
+                    "max_choices": 4,
+                    "required": False,
+                    "options": [{"label": "Erwachsene"}, {"label": "Kinder"}],
+                },
+                {"kind": "text", "text": "Was sollen wir noch wissen?", "required": False},
             ],
         },
     )
@@ -125,6 +141,12 @@ def fuelle(club, vorstand: Client, mitglied: Client, access) -> None:
                             "question": fragen[2]["id"],
                             "dates": {str(fragen[2]["options"][0]["id"]): "yes"},
                         },
+                        {"question": fragen[3]["id"], "value": "yes"},
+                        {
+                            "question": fragen[4]["id"],
+                            "quantities": {str(fragen[4]["options"][0]["id"]): 2},
+                        },
+                        {"question": fragen[5]["id"], "text": "Ich komme etwas später."},
                     ]
                 },
             )
@@ -328,4 +350,84 @@ def fuelle(club, vorstand: Client, mitglied: Client, access) -> None:
             f"{p}meetings/{kommend['id']}/motions/",
             {"title": "Neue Fahne", "text": "Die alte ist verschlissen."},
         )
+    # Kündigung: eingereicht und wieder zurückgenommen
+    sende(vorstand, "patch", b, {"member_cancellation_enabled": True})
+    gekuendigt = sende(mitglied, "post", f"{p}cancellation/", {"confirm": True, "message": "Umzug"})
+    if gekuendigt:
+        sende(mitglied, "delete", f"{p}cancellation/{gekuendigt['id']}/")
+    # Vergangene Versammlung mit freigegebenem Protokoll
+    if arten:
+        sende(vorstand, "patch", b, {"minutes_four_eyes": False})
+        sende(vorstand, "patch", f"{b}meetings/kinds/{arten[0]['id']}/", {"minutes_for": "voters"})
+        alt = sende(
+            vorstand,
+            "post",
+            f"{b}meetings/",
+            {"kind": arten[0]["id"], "starts_at": in_tagen(-20), "ends_at": in_tagen(-20, 22)},
+        )
+        alt = alt and sende(
+            vorstand,
+            "patch",
+            f"{b}meetings/{alt['id']}/",
+            {"status": "held", "chair": "Erika Vorsitz", "minute_taker": "Max Schrift"},
+        )
+        alt = alt and sende(
+            vorstand,
+            "put",
+            f"{b}meetings/{alt['id']}/minutes/",
+            {
+                "version": alt["version"],
+                "items": [{"id": alt["agenda"][0]["id"], "minutes": "Begrüßung."}],
+            },
+        )
+        for rolle in ("chair", "taker"):
+            alt = alt and sende(
+                vorstand,
+                "post",
+                f"{b}meetings/{alt['id']}/minutes/confirm/",
+                {"version": alt["version"], "role": rolle},
+            )
+    # Belegung: Raum mit Buchungskalender, das Mitglied fragt an, der Vorstand bestätigt
+    raum = sende(
+        vorstand,
+        "post",
+        f"{b}facilities/",
+        {
+            "title": "Gemeinschaftsraum",
+            "description": "Raum im Erdgeschoss mit Küche",
+            "location_kind": "address",
+            "address": {
+                "street": "Musterweg 1",
+                "postal_code": "12345",
+                "city": "Musterstadt",
+                "country": "Deutschland",
+            },
+            "booking_rules": {"enabled": True, "portal": True, "horizon_days": 90},
+        },
+    )
+    if raum:
+        sende(
+            mitglied,
+            "post",
+            f"{p}bookings/",
+            {
+                "item": raum["id"],
+                "title": "Geburtstag",
+                "note": "Etwa 20 Gäste",
+                "starts_at": in_tagen(2, 10),
+                "ends_at": in_tagen(2, 14),
+            },
+        )
+        eigene = sende(mitglied, "get", f"{p}bookings/") or {"own": []}
+        reihe = eigene["own"]
+        anfrage = next((x for x in reihe if x.get("title") == "Geburtstag"), None)
+        if anfrage:
+            sende(
+                vorstand,
+                "post",
+                f"{b}bookings/{anfrage['id']}/decision/",
+                {"version": anfrage["version"], "action": "confirm"},
+            )
+        else:
+            fehler.append("Belegung: Anfrage des Mitglieds nicht gefunden")
     assert not fehler, "\n".join(fehler)
