@@ -59,6 +59,13 @@ def fuelle(club, vorstand: Client, mitglied: Client, access) -> None:
     from .feldabgleich_mitglieder import _foto
 
     sende(mitglied, "post", f"{p}photo/", {"file": _foto(), "consent": "true"}, multipart=True)
+    # Der Vorstand gibt das Foto frei: Es erscheint auf dem Ausweis
+    sende(
+        vorstand,
+        "post",
+        f"{b}members/{access.membership_id}/photo/approve/",
+        {"decision": "approve"},
+    )
 
     # Umfrage, läuft
     umfrage = sende(
@@ -68,17 +75,59 @@ def fuelle(club, vorstand: Client, mitglied: Client, access) -> None:
         {
             "title": "Ausflug im Sommer",
             "closes_at": (jetzt + datetime.timedelta(days=7)).isoformat(),
+            "event": mit_rsvp["event_id"] if mit_rsvp else None,
+            "results": "always",
+            "names": "open",
             "questions": [
                 {
                     "kind": "single",
                     "text": "Wohin?",
                     "options": [{"label": "See"}, {"label": "Berge"}],
-                }
+                },
+                {
+                    "kind": "multiple",
+                    "text": "Was bringst du mit?",
+                    "max_choices": 2,
+                    "required": False,
+                    "options": [
+                        {"label": "Salat", "capacity": 5},
+                        {"label": "Kuchen", "capacity": 4},
+                        {"label": "Getränke"},
+                    ],
+                },
+                {
+                    "kind": "dates",
+                    "text": "Wann passt es?",
+                    "required": False,
+                    "options": [
+                        {"starts_at": in_tagen(40, 10), "ends_at": in_tagen(40, 18)},
+                        {"starts_at": in_tagen(47, 10), "ends_at": in_tagen(47, 18)},
+                    ],
+                },
             ],
         },
     )
     if umfrage:
         sende(vorstand, "post", f"{b}surveys/{umfrage['id']}/start/")
+        # Das Mitglied antwortet: eigene Antwort und Zwischenstand werden sichtbar
+        offen = sende(mitglied, "get", f"{p}surveys/{umfrage['id']}/")
+        if offen:
+            fragen = offen["questions"]
+            sende(
+                mitglied,
+                "post",
+                f"{p}surveys/{umfrage['id']}/answer/",
+                {
+                    "answers": [
+                        {"question": fragen[0]["id"], "options": [fragen[0]["options"][0]["id"]]},
+                        {"question": fragen[1]["id"], "options": [fragen[1]["options"][1]["id"]]},
+                        {
+                            "question": fragen[2]["id"],
+                            "dates": {str(fragen[2]["options"][0]["id"]): "yes"},
+                        },
+                    ]
+                },
+            )
     # Versammlung: eine kommende mit Einladung, eine mit freigegebenem Protokoll
     arten = sende(vorstand, "get", f"{b}meetings/kinds/") or []
     kommend = None
@@ -99,19 +148,46 @@ def fuelle(club, vorstand: Client, mitglied: Client, access) -> None:
             from meetings.models import Meeting
 
             Meeting.objects.filter(pk=kommend["id"]).update(status="invited")
-    # Aushang mit Ablauf
-    sende(
+    # Aushang mit Ablauf und Foto, danach geändert
+    aushang = sende(
         vorstand,
         "post",
         f"{b}pinboard/",
         {
             "text": "Fundsache: Schlüssel",
             "visible_until": (heute + datetime.timedelta(days=9)).isoformat(),
+            "photos": _foto(),
+        },
+        multipart=True,
+    )
+    if aushang:
+        sende(
+            vorstand,
+            "patch",
+            f"{b}pinboard/{aushang['id']}/",
+            {"version": aushang.get("version", 1), "text": "Fundsache: Schlüsselbund"},
+        )
+    # Aufgabe für das Mitglied, mit Frist und Anhang
+    aufgabe = sende(
+        vorstand,
+        "post",
+        f"{b}todos/",
+        {
+            "title": "Fahne abholen",
+            "due_date": (heute + datetime.timedelta(days=5)).isoformat(),
+            "due_time": "18:00",
         },
     )
-    # Aufgabe für das Mitglied
-    aufgabe = sende(vorstand, "post", f"{b}todos/", {"title": "Fahne abholen"})
     if aufgabe:
+        anhang = sende(
+            vorstand,
+            "post",
+            f"{b}todos/{aufgabe['id']}/attachments/",
+            {"version": aufgabe.get("version", 1), "file": _foto()},
+            multipart=True,
+        )
+        if anhang:
+            aufgabe = sende(vorstand, "get", f"{b}todos/{aufgabe['id']}/") or aufgabe
         sende(
             vorstand,
             "put",
@@ -167,10 +243,61 @@ def fuelle(club, vorstand: Client, mitglied: Client, access) -> None:
         multipart=True,
         kopf={"HTTP_IDEMPOTENCY_KEY": str(uuid.uuid4())},
     )
+    # Der Vorstand gibt die Auslage gekürzt frei und zahlt sie aus
+    auslagen = sende(vorstand, "get", f"{b}expenses/") or {}
+    liste = auslagen.get("claims", auslagen) if isinstance(auslagen, dict) else auslagen
+    offene = next((c for c in liste if c.get("purpose") == "Uniformteile für die Jugend"), None)
+    konten = sende(vorstand, "get", f"{b}finance/accounts/") or []
+    kategorien = sende(vorstand, "get", f"{b}finance/categories/") or []
+    ausgabe = next((k for k in kategorien if k.get("kind") in ("expense", "both")), None)
+    if offene and konten and ausgabe:
+        frei = sende(
+            vorstand,
+            "post",
+            f"{b}expenses/{offene['id']}/approve/",
+            {"version": offene.get("version"), "amount": "40.00", "reason": "Ein Hemd privat"},
+        )
+        if frei:
+            sende(
+                vorstand,
+                "post",
+                f"{b}expenses/{offene['id']}/pay/",
+                {
+                    "version": frei.get("version"),
+                    "account": konten[0]["id"],
+                    "date": heute.isoformat(),
+                    "categories": {str(z["id"]): ausgabe["id"] for z in frei["lines"]},
+                },
+                kopf={"HTTP_IDEMPOTENCY_KEY": str(uuid.uuid4())},
+            )
+    # Sammelbestellung: Das Mitglied bestellt
+    bestellungen = sende(mitglied, "get", f"{p}orders/") or {"campaigns": []}
+    offen_b = next((c for c in bestellungen["campaigns"] if c["state"] == "open"), None)
+    if offen_b:
+        einzeln = sende(mitglied, "get", f"{p}orders/{offen_b['id']}/")
+        if einzeln and einzeln["articles"]:
+            artikel = einzeln["articles"][0]
+            sende(
+                mitglied,
+                "put",
+                f"{p}orders/{offen_b['id']}/order/",
+                {
+                    "lines": [
+                        {
+                            "article": artikel["id"],
+                            "quantity": 1,
+                            "variant": (artikel["variants"] or [""])[0],
+                        }
+                    ],
+                    "note": "Bitte zur Versammlung mitbringen",
+                },
+            )
     # Dienstplan mit Schichten, veröffentlicht; das Mitglied trägt sich ein
-    plan = sende(vorstand, "post", f"{b}helpers/", {"title": "Sommerfest"})
+    plan = sende(vorstand, "post", f"{b}helpers/", {"title": "Sommerfest", "max_shifts": 2})
     if plan:
-        dienst = sende(vorstand, "post", f"{b}helpers/{plan['id']}/duties/", {"name": "Theke"})
+        dienst = sende(
+            vorstand, "post", f"{b}helpers/{plan['id']}/duties/", {"name": "Theke", "min_age": 16}
+        )
         tag = (heute + datetime.timedelta(days=20)).isoformat()
         schichten = dienst and sende(
             vorstand,
