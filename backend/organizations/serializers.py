@@ -222,12 +222,13 @@ class OrganizationSerializer(KeepsMembersMixin, ModelCleanMixin, serializers.Mod
     imprint_key = serializers.SerializerMethodField()
 
     def validate_shooting_facilities(self, value):
-        from competitions.targets import FACILITIES
+        from . import facts
 
+        facilities = facts.ask("competitions.facilities")
         if value is None or value == "infrastructure":
             return value
         if not isinstance(value, list) or any(
-            not isinstance(key, str) or key not in FACILITIES for key in value
+            not isinstance(key, str) or key not in facilities for key in value
         ):
             raise serializers.ValidationError(gettext("Bitte gültige Schießmöglichkeiten wählen."))
         return sorted(set(value))
@@ -1099,8 +1100,7 @@ class InstanceAddressSerializer(serializers.ModelSerializer):
         from django.conf import settings
         from django.core.exceptions import ValidationError as DjangoValidationError
 
-        from website.models import WebsiteDomain
-
+        from . import facts
         from .addresses import clean_hostname
 
         try:
@@ -1115,7 +1115,7 @@ class InstanceAddressSerializer(serializers.ModelSerializer):
 
         # Domains der Vereinswebseiten liegen im Datenbereich der Vereine (RLS)
         with rls_bypass():
-            taken_by_website = WebsiteDomain.objects.filter(hostname__iexact=host).exists()
+            taken_by_website = facts.ask("website.domain_taken", host)
         if taken_by_website:
             raise serializers.ValidationError(
                 gettext("Diese Adresse gehört schon zu einer Vereinswebseite.")

@@ -10,18 +10,12 @@
     "core -> members",
     "core -> organizations",
     "core -> outbox",
-    "organizations -> admission",
     "organizations -> billing",
-    "organizations -> changes",
     "organizations -> circulars",
-    "organizations -> competitions",
-    "organizations -> customfields",
     "organizations -> expenses",
     "organizations -> finance",
-    "organizations -> letterhead",
     "organizations -> members",
     "organizations -> music",
-    "organizations -> portal",
-    "organizations -> website"
+    "organizations -> portal"
   ]
 }

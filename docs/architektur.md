@@ -56,7 +56,8 @@ Rollen (Mitgliederbereich, Anmeldung für andere Dienste, KI-Assistenten) melden
 `access/elsewhere.py` an, der Mitgliederbereich seine Zugänge bei den Konten
 (`accounts/member_access.py`) und die Datenübernahme den Export für die Ausgliederung beim Verbund. Die Modulverwaltung
 (`access/modules.py`) erfährt von den Fachmodulen, ob eine Anbindung eingerichtet ist und wo ein
-Schalter liegt. Fehlt eine Anmeldung, fiele eine Prüfung still weg; deshalb hält
+Schalter liegt. Was Impressum, Datenschutztext und Eingabeprüfungen der Einheiten von den
+Fachmodulen wissen müssen, steht als benannte Auskunft in `organizations/facts.py`. Fehlt eine Anmeldung, fiele eine Prüfung still weg; deshalb hält
 `backend/tests/test_schicht_anmeldungen.py` fest, wer sich wo anmeldet.
 
 Was alle Schichten brauchen, liegt im Kern: der Kontext der Änderungsverfolgung

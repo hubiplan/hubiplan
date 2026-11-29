@@ -5,7 +5,7 @@ Test fest."""
 from access import elsewhere, modules
 from accounts import member_access
 from members import auskunft
-from organizations import setup_status
+from organizations import facts, setup_status
 from outbox import rate
 from peering import spinoff
 from website import upload_views
@@ -46,3 +46,7 @@ def test_fachmodule_melden_schalter_und_anbindungen_an():
     assert set(modules._services) == {e.needs_service for e in modules.EXTRAS if e.needs_service}
     assert set(modules._stores) == {e.store for e in modules.EXTRAS if e.store != "org"}
     assert set(modules._org_flags) == {"donations_enabled", "fee_proofs_enabled"}
+
+
+def test_jede_auskunft_an_die_einheiten_ist_angemeldet():
+    assert facts.registered() == set(facts.NAMES)

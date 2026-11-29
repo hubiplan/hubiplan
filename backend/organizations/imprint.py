@@ -52,9 +52,9 @@ def owner_of(org: Organization) -> tuple[Organization, Imprint]:
 def _show_titles(org: Organization) -> bool:
     """Ob die Webseite der Einheit Titel vor dem Namen nennt (Webseite › Menü und
     Bereiche › Personen). Ohne Webseite: nein."""
-    from website.models import Website
+    from . import facts
 
-    return Website.objects.filter(organization=org, show_titles=True).exists()
+    return facts.ask("website.shows_titles", org)
 
 
 def representatives(org: Organization) -> list[dict]:
