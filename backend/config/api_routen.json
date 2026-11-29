@@ -958,6 +958,7 @@
 "^api/orgs/([0-9]+)/finance/incoming/$",
 "^api/orgs/([0-9]+)/finance/incoming/([^/.]+)/$",
 "^api/orgs/([0-9]+)/finance/incoming/([^/.]+)/create-partner/$",
+"^api/orgs/([0-9]+)/finance/incoming/([^/.]+)/details/$",
 "^api/orgs/([0-9]+)/finance/incoming/([^/.]+)/download/$",
 "^api/orgs/([0-9]+)/finance/incoming/([^/.]+)/link/$",
 "^api/orgs/([0-9]+)/finance/incoming/([^/.]+)/partner/$",

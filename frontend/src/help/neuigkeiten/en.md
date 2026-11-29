@@ -59,6 +59,7 @@ November 2026:
 
 #### Finance
 
+- Finance › Incoming invoices: **File ordinary invoices without a booking.** Besides e-invoices, incoming invoices now also accept ordinary invoices as a PDF or photo, for example a paper invoice that is not yet paid. You enter the supplier, number, date and amount yourself, approve the invoice and link the cash book entry after payment; the original then also appears as the receipt of that entry. The invoice is retained like a receipt. This also works when HUBIplan is used as a cash book only.
 - Finance › Bank statements: **Fetch transactions directly from the bank.** Where the operator has set up the bank connection and the club switches it on under Settings › Modules, HUBIplan fetches the transactions from the bank itself via FinTS: set up the bank access once, then fetch with your PIN and the bank’s approval. The PIN is not stored. Transactions already imported are not added twice. Importing a file remains possible.
 - Finance › Set up › Fee rates: **Work hours with a substitute fee.** Set required hours per year and a substitute fee per missing hour for each membership type, optionally with age limits. Volunteer shifts ticked as done count. Missing hours are added to the invoice as a separate item in the first fee run of the following financial year; the status per member can be viewed beforehand.
 - Finance: **Expense claims.** Members claim what they paid for the club themselves in the member area and the app, with a photo of the receipt, including mileage and advances.

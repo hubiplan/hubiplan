@@ -4,11 +4,12 @@ titel: Finanzen › Rechnungseingang
 modul: finance
 rechte: [finance.view]
 routen: [/finanzen/rechnungen/eingang]
-stichworte: [E-Rechnung, ZUGFeRD, Eingang, Freigabe, XML]
+stichworte: [E-Rechnung, ZUGFeRD, Eingang, Freigabe, XML, PDF, Foto, Rechnung ablegen, ohne Buchung]
 ---
 
-Importiere XML-Rechnungen oder ZUGFeRD/Factur-X-PDFs. HUBIplan speichert das Original
-auch bei fehlerhaften Rechnungen. Ein erneuter Import derselben Datei erzeugt keinen
+Lege hier eingehende Rechnungen ab, auch bevor sie bezahlt und gebucht sind: E-Rechnungen
+(XML, ZUGFeRD/Factur-X-PDF) und gewöhnliche Rechnungen als PDF oder Foto. HUBIplan speichert
+das Original auch bei fehlerhaften Rechnungen. Ein erneuter Import derselben Datei erzeugt keinen
 zweiten Eingang. Andere Dateien mit derselben Rechnungsnummer musst du selbst auf
 Dubletten prüfen.
 
@@ -21,8 +22,17 @@ wie beim Import. Beim Eingang steht dann **Per Mail von** mit dem Absender. Pass
 zu keinem Geschäftspartner (E-Mail-Adresse unter Verwaltung › Geschäftspartner), erscheint
 **Absender unbekannt**; prüfe dann Rechnungssteller und Bankverbindung besonders genau.
 Mails ohne E-Rechnung, etwa mit einer gewöhnlichen PDF-Rechnung, Spam oder Schadsoftware,
-stehen unter **Hinweise aus dem Postfach**, bis du **Erledigt** wählst. **Neue Adresse vergeben**
+stehen unter **Hinweise aus dem Postfach**, bis du **Erledigt** wählst. Eine gewöhnliche
+PDF-Rechnung aus einer Mail speicherst du und lädst sie oben selbst hoch. **Neue Adresse vergeben**
 macht die bisherige Adresse ungültig, etwa wenn sie Spam bekommt.
+
+**Angaben zur Rechnung**: Ein PDF ohne E-Rechnungsdaten oder ein Foto
+(JPEG, PNG, WebP, HEIC, bis 15 MB) legt HUBIplan als gewöhnliche Rechnung ab. Eine technische
+Prüfung gibt es dafür nicht. Trage unter „Angaben zur Rechnung“ Rechnungssteller,
+Rechnungsnummer, Datum, Fälligkeit und Betrag ein und wähle **Angaben speichern**; bei einer
+Gutschrift setzt du das Häkchen **Gutschrift (Geld kommt zurück)**. Freigeben kannst du, sobald
+der Betrag eingetragen ist; danach sind die Angaben fest. Die Rechnung bleibt wie ein Beleg
+aufbewahrt, auch wenn noch keine Buchung dazu gehört, und wird nicht nach 90 Tagen gelöscht.
 
 **Geschäftspartner**: HUBIplan schlägt zu jeder Rechnung einen Geschäftspartner vor, erkannt
 an der USt-IdNr., der IBAN, dem Absender der Mail (auch die E-Mail-Adressen der
@@ -50,7 +60,8 @@ Nutze die **Lesbare Ansicht** der strukturierten Daten zur Prüfung.
 
 Prüfe vor der Freigabe Empfänger, Leistung, Betrag und Bankverbindung. Trage einen
 Prüfvermerk ein und wähle **Fachlich freigeben** oder **Ablehnen**. Eine Freigabe ist
-nur nach erfolgreicher technischer Prüfung möglich. Erneute Prüfungen erhalten
+nur nach erfolgreicher technischer Prüfung möglich, bei gewöhnlichen Rechnungen mit
+eingetragenem Betrag. Erneute Prüfungen erhalten
 vorherige Prüfberichte im Prüfexport.
 
 Der Import und die Freigabe führen keine Überweisung aus. Nach tatsächlicher Zahlung

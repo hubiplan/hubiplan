@@ -18,6 +18,7 @@ from rest_framework.response import Response
 
 from audit.log import record
 from changes import idempotency
+from core import filecheck
 from core.versioning import check_request
 from finance import einvoice
 from finance.models import Booking, Category, Project, Receipt
@@ -269,6 +270,7 @@ class IncomingSerializer(serializers.ModelSerializer):
     partner_name = serializers.SerializerMethodField()
     suggested_partner = serializers.SerializerMethodField()
     iban_changed = serializers.SerializerMethodField()
+    plain = serializers.SerializerMethodField()
 
     def get_has_report(self, obj) -> bool:
         return bool(obj.report_xml)
@@ -288,6 +290,9 @@ class IncomingSerializer(serializers.ModelSerializer):
     def get_suggested_partner(self, obj):
         partner, by = self._suggestion(obj)
         return {"id": partner.pk, "name": partner.name, "by": by} if partner else None
+
+    def get_plain(self, obj) -> bool:
+        return incoming_import.is_plain(obj)
 
     def get_iban_changed(self, obj) -> bool:
         partner = obj.partner if obj.partner_id else self._suggestion(obj)[0]
@@ -314,8 +319,20 @@ class IncomingSerializer(serializers.ModelSerializer):
             "partner_name",
             "suggested_partner",
             "iban_changed",
+            "plain",
         ]
         read_only_fields = fields
+
+
+class PlainDetailsSerializer(serializers.Serializer):
+    """Von Hand eingetragene Angaben einer gewöhnlichen Rechnung (PDF, Foto)."""
+
+    seller = serializers.CharField(max_length=200, allow_blank=True, default="")
+    number = serializers.CharField(max_length=100, allow_blank=True, default="")
+    date = serializers.DateField(allow_null=True, default=None)
+    due_date = serializers.DateField(allow_null=True, default=None)
+    payable = serializers.DecimalField(max_digits=12, decimal_places=2, min_value=Decimal("0.01"))
+    credit_note = serializers.BooleanField(default=False)
 
 
 class IncomingInvoiceViewSet(FinanceMixin, viewsets.ReadOnlyModelViewSet):
@@ -375,9 +392,17 @@ class IncomingInvoiceViewSet(FinanceMixin, viewsets.ReadOnlyModelViewSet):
         upload = request.FILES.get("file")
         if not upload or upload.size > incoming_import.MAX_BYTES:
             raise serializers.ValidationError(
-                gettext("Bitte eine XML- oder PDF-Datei mit höchstens 15 MB wählen.")
+                gettext("Bitte eine XML- oder PDF-Datei oder ein Foto mit höchstens 15 MB wählen.")
             )
-        item, created = incoming_import.store(self.org, upload.read(), upload.name, request.user)
+        raw = upload.read()
+        if (upload.content_type or "").lower().startswith("image/") and (
+            filecheck.sniff(raw) not in incoming_import.PLAIN_TYPES
+        ):
+            # Nicht der Angabe des Geräts trauen; ein Bild wird sonst als XML gelesen
+            raise serializers.ValidationError(
+                gettext("Erlaubt sind PDF, Fotos (JPEG, PNG, WebP, HEIC) und E-Rechnungen (XML).")
+            )
+        item, created = incoming_import.store(self.org, raw, upload.name, request.user, plain=True)
         if not created:
             return Response(self.get_serializer(item).data)
         return Response(self.get_serializer(item).data, status=status.HTTP_201_CREATED)
@@ -397,7 +422,12 @@ class IncomingInvoiceViewSet(FinanceMixin, viewsets.ReadOnlyModelViewSet):
             raise serializers.ValidationError(
                 gettext("Die Rechnung ist bereits einer Buchung zugeordnet.")
             )
-        if decision == "approved" and item.report.get("status") != "valid":
+        if decision == "approved" and incoming_import.is_plain(item):
+            if not item.data.get("payable"):
+                raise serializers.ValidationError(
+                    gettext("Bitte zuerst den Betrag der Rechnung eintragen.")
+                )
+        elif decision == "approved" and item.report.get("status") != "valid":
             raise serializers.ValidationError(
                 gettext("Nur erfolgreich geprüfte E-Rechnungen können freigegeben werden.")
             )
@@ -449,6 +479,49 @@ class IncomingInvoiceViewSet(FinanceMixin, viewsets.ReadOnlyModelViewSet):
                 {"IBAN": [_tail(before), _tail(partner.bank["iban"])]},
             )
         return changes
+
+    @action(detail=True, methods=["post"])
+    @transaction.atomic
+    def details(self, request, org_id, pk):
+        """Angaben einer gewöhnlichen Rechnung von Hand eintragen, solange sie zu prüfen ist."""
+        lock_bank_sources(self.org)
+        item = get_object_or_404(self.get_queryset().select_for_update(of=("self",)), pk=pk)
+        if not incoming_import.is_plain(item) or item.status != "review" or item.booking_id:
+            raise serializers.ValidationError(
+                gettext(
+                    "Angaben lassen sich nur bei gewöhnlichen Rechnungen eintragen, "
+                    "die noch zu prüfen sind."
+                )
+            )
+        form = PlainDetailsSerializer(data=request.data)
+        form.is_valid(raise_exception=True)
+        values = form.validated_data
+        new = {
+            "seller": values["seller"].strip(),
+            "number": values["number"].strip(),
+            "date": values["date"].isoformat() if values["date"] else "",
+            "due_date": values["due_date"].isoformat() if values["due_date"] else "",
+            "payable": f"{values['payable']:.2f}",
+            "credit_note": values["credit_note"],
+        }
+        labels = {
+            "seller": "Rechnungssteller",
+            "number": "Rechnungsnummer",
+            "date": "Rechnungsdatum",
+            "due_date": "Fällig am",
+            "payable": "Betrag",
+            "credit_note": "Gutschrift",
+        }
+        changes = {
+            labels[key]: [item.data.get(key) or None, value or None]
+            for key, value in new.items()
+            if (item.data.get(key) or None) != (value or None)
+        }
+        item.data = {"currency": "EUR", **{k: v for k, v in new.items() if v not in ("", False)}}
+        item.save(update_fields=["data"])
+        if changes:
+            record(self.org, request.user, "update", item, changes)
+        return Response(self.get_serializer(item).data)
 
     @action(detail=True, methods=["post"], url_path="partner")
     @transaction.atomic
@@ -597,11 +670,12 @@ class IncomingInvoiceViewSet(FinanceMixin, viewsets.ReadOnlyModelViewSet):
             content_type=item.content_type,
             size=item.original.size,
             uploaded_by=request.user,
-            einvoice=item.data,
+            # Von Hand eingetragene Angaben sind keine ausgelesene E-Rechnung
+            einvoice={} if incoming_import.is_plain(item) else item.data,
         )
         with item.original.open("rb") as stream:
             receipt.file.save(
-                "invoice.pdf" if item.content_type == "application/pdf" else "invoice.xml",
+                f"invoice.{incoming_import.extension(item.content_type)}",
                 ContentFile(stream.read()),
                 save=False,
             )
@@ -625,7 +699,7 @@ class IncomingInvoiceViewSet(FinanceMixin, viewsets.ReadOnlyModelViewSet):
                 return file_response(stream.read(), "application/xml", "validation.xml")
         which = request.query_params.get("part", "original")
         if which == "view":
-            if not item.data:
+            if not item.data or incoming_import.is_plain(item):
                 raise NotFound()
             return file_response(
                 einvoice.render(item.data, self.org.display_name),
@@ -643,5 +717,5 @@ class IncomingInvoiceViewSet(FinanceMixin, viewsets.ReadOnlyModelViewSet):
             raise PermissionDenied(gettext("Die Prüfsumme des Rechnungsoriginals stimmt nicht."))
         content_type = item.content_type if which == "original" else "application/xml"
         return file_response(
-            raw, content_type, "invoice.pdf" if content_type == "application/pdf" else "invoice.xml"
+            raw, content_type, f"invoice.{incoming_import.extension(content_type)}"
         )

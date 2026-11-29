@@ -84,6 +84,8 @@ def anonymize(org, start, end):
 def export_table(org, start, end, add_file):
     from finance.gobd_export import Table, _columns, _stamp
 
+    from .incoming_import import extension
+
     table = Table(
         "erechnungen.csv",
         "E-Rechnungen",
@@ -122,10 +124,7 @@ def export_table(org, start, end, add_file):
     for row in incoming_for_period(org, start, end):
         prefix = f"erechnungen/eingang/{row.pk}"
         original = (
-            add_file(
-                f"{prefix}/original.{'pdf' if row.content_type == 'application/pdf' else 'xml'}",
-                row.original,
-            )
+            add_file(f"{prefix}/original.{extension(row.content_type)}", row.original)
             if row.original
             else ""
         )
