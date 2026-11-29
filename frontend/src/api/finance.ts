@@ -1065,6 +1065,8 @@ export interface CashReceiptInput {
 
 export interface CashReceipt extends CashReceiptInput {
   id: number
+  /** Fassung gegen gleichzeitiges Bearbeiten */
+  version?: number
   direction_label: string
   status: CashReceiptStatus
   status_label: string

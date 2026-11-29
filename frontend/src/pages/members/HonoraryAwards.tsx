@@ -1,3 +1,4 @@
+import { sendingVersion } from '../../api/client.ts'
 // Ehrungen in der Mitgliederakte: verliehene Ehrungen mit Zeitraum, verleihen,
 // nachträglich bearbeiten (Ralf 31.10.), beenden und falsche Einträge löschen.
 // Ehrungen mit „nur Jahr der Verleihung“ haben statt von–bis nur ein Jahr.
@@ -260,7 +261,10 @@ export function HonoraryAwards({
       ),
       confirmLabel: t('Löschen'),
     })
-    if (ok) await run(() => memberApi.deleteAward(orgId, memberId, a.id, federation))
+    if (ok)
+      await run(() =>
+        sendingVersion(a.version, () => memberApi.deleteAward(orgId, memberId, a.id, federation)),
+      )
   }
 
   return (
@@ -280,7 +284,9 @@ export function HonoraryAwards({
                 onCancel={() => setEditing(null)}
                 onSave={(data) =>
                   void run(() =>
-                    memberApi.updateAward(orgId, memberId, a.id, data, federation),
+                    sendingVersion(a.version, () =>
+                      memberApi.updateAward(orgId, memberId, a.id, data, federation),
+                    ),
                   ).then((ok) => ok && setEditing(null))
                 }
               />

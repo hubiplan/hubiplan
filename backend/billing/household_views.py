@@ -17,6 +17,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
+from core.versioning import lock_and_check
 from members.models import Household, Membership
 from organizations.models import Organization
 
@@ -107,6 +108,7 @@ class HouseholdFeeRuleSerializer(serializers.ModelSerializer):
             "adult_required",
             "second_percent",
             "third_percent",
+            "version",
         ]
 
     def validate(self, attrs):
@@ -230,6 +232,8 @@ class HouseholdFeeRulesView(BillingMixin, APIView):
         if kind not in Household.Kind.values:
             raise serializers.ValidationError({"kind": gettext("Bitte Familie oder Firma wählen.")})
         rule = HouseholdFeeRule.objects.filter(organization=self.org, kind=kind).first()
+        if rule is not None:
+            lock_and_check(request, rule)
         ser = HouseholdFeeRuleSerializer(rule, data=request.data, context={"org": self.org})
         ser.is_valid(raise_exception=True)
         before = snapshot(rule) if rule else {}

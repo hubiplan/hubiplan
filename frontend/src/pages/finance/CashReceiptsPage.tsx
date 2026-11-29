@@ -1,3 +1,4 @@
+import { sendingVersion } from '../../api/client.ts'
 // Quittungen mit Unterschrift: vorbereiten, beide unterschreiben lassen (Gegenseite im
 // Vollbild auf dem Telefon), abschließen mit Belegnummer aus dem Kassenbuch.
 // Konzept: konzepte/digitale-quittung.md
@@ -192,7 +193,9 @@ function CashReceiptForm({
     const data = { ...v, amount: parseAmount(amountText), vat_rate: vat ? v.vat_rate : null }
     try {
       const saved = initial
-        ? await financeApi.updateCashReceipt(org.id, initial.id, data)
+        ? await sendingVersion(initial.version, () =>
+            financeApi.updateCashReceipt(org.id, initial.id, data),
+          )
         : await financeApi.createCashReceipt(org.id, data)
       draft.markSaved()
       if (onSaved) onSaved(saved)
@@ -497,7 +500,7 @@ function CashReceiptDetail({ canEdit }: { canEdit: boolean }) {
   async function discard() {
     if (!r) return
     try {
-      await financeApi.deleteCashReceipt(org.id, r.id)
+      await sendingVersion(r.version, () => financeApi.deleteCashReceipt(org.id, r.id))
       navigate('/finanzen/quittungen')
     } catch (err) {
       setNotice({ kind: 'error', text: errorMessage(err) })

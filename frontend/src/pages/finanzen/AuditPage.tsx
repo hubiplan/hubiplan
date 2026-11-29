@@ -1,9 +1,10 @@
 // Finanzen › Jahresabschluss › Kassenprüfung: Prüfauftrag je Geschäftsjahr,
 // Stichproben, Kontenabgleich, Prüfpunkte und Prüfbericht (Konzept vereinskasse-steuern, S6).
 // Die Kasse legt den Auftrag an; abhaken dürfen nur Kassenprüfer (Kasse lesen, nicht führen).
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { changedOnly } from '../../api/client.ts'
 import { euro, financeApi } from '../../api/finance.ts'
 import type {
   AuditRecommendation,
@@ -138,16 +139,21 @@ function SettingsCard({ audit, onSaved }: { audit: CashAudit; onSaved: (a: CashA
     meeting: String(audit.meeting ?? ''),
   })
   const { values: v, errors, set } = form
+  // Stand, den das Formular zuletzt geladen oder gespeichert hat
+  const sent = useRef({ auditors: audit.auditors, due_on: audit.due_on, meeting: audit.meeting })
 
   async function save(e: FormEvent) {
     e.preventDefault()
+    // Nur Geändertes schicken: Was die Kassenprüfer inzwischen eingetragen haben, bleibt stehen
+    const now = {
+      auditors: v.auditors,
+      due_on: v.due_on || null,
+      meeting: v.meeting ? Number(v.meeting) : null,
+    }
     const saved = await form.submit(() =>
-      financeApi.updateAudit(org.id, audit.id, {
-        auditors: v.auditors,
-        due_on: v.due_on || null,
-        meeting: v.meeting ? Number(v.meeting) : null,
-      }),
+      financeApi.updateAudit(org.id, audit.id, changedOnly(sent.current, now)),
     )
+    if (saved) sent.current = now
     if (saved) onSaved(saved as CashAudit)
   }
 
@@ -362,6 +368,11 @@ function ChecksCard({
     recommendation: audit.recommendation as string,
   })
   const { values: v, errors, set } = form
+  // Stand, den das Formular zuletzt geladen oder gespeichert hat
+  const sent = useRef({
+    checks: v.checks,
+    texts: { findings: v.findings, recommendation: v.recommendation },
+  })
 
   function setCheck(key: string, field: 'result' | 'note', value: string) {
     set('checks', { ...v.checks, [key]: { ...v.checks[key], [field]: value } })
@@ -369,13 +380,17 @@ function ChecksCard({
 
   async function save(e: FormEvent) {
     e.preventDefault()
+    // Nur geänderte Prüfpunkte und Texte schicken: Zwei Prüfer, die gleichzeitig an
+    // verschiedenen Punkten arbeiten, überschreiben sich so nicht.
+    const checks = changedOnly(sent.current.checks, v.checks)
+    const texts = { findings: v.findings, recommendation: v.recommendation }
     const saved = await form.submit(() =>
       financeApi.updateAudit(org.id, audit.id, {
-        checks: v.checks,
-        findings: v.findings,
-        recommendation: v.recommendation,
+        ...(Object.keys(checks).length ? { checks } : {}),
+        ...changedOnly(sent.current.texts, texts),
       }),
     )
+    if (saved) sent.current = { checks: v.checks, texts }
     if (saved) onSaved(saved as CashAudit)
   }
 

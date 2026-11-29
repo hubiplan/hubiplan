@@ -7,12 +7,13 @@ from django.db import models
 from django.utils.translation import gettext_lazy
 
 from core.encfields import EncryptedCharField
+from core.versioning import Versioned
 
 from .base import Account, Category
 from .bookings import Booking, Receipt
 
 
-class CashReceipt(models.Model):
+class CashReceipt(Versioned):
     """Quittung mit zwei Unterschriften (Kassierer und Gegenseite), siehe
     konzepte/digitale-quittung.md.
 
@@ -20,6 +21,9 @@ class CashReceipt(models.Model):
     Beleg an der Buchung) → ggf. storniert (Gegenbuchung, neues PDF). Abgeschlossene
     Quittungen werden nie geändert oder gelöscht.
     """
+
+    # Fassung zählt nur hoch: nicht protokollieren, nicht zurückspielen (core/versioning.py)
+    derived_fields = ("version",)
 
     class Direction(models.TextChoices):
         IN = "in", gettext_lazy("Verein erhält Geld")

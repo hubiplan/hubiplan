@@ -191,6 +191,8 @@ export interface DeptRole {
   name: string
   permissions: string[]
   holder_count: number
+  /** Fassung gegen gleichzeitiges Bearbeiten */
+  version?: number
 }
 
 export interface Holder {

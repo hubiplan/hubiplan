@@ -87,6 +87,10 @@ einmal zu machen.
 - Tabellen, die als Liste gespeichert werden (Beitragssätze, Arbeitsstunden), und die
   Abrechnungseinstellungen schicken nur geänderte Zeilen und Felder. Zwei Personen
   überschreiben sich dort nur, wenn sie denselben Wert ändern.
+- Einstellungsformulare mit „Speichern“ ohne eigene Fassung (Glückwünsche, Zuwendungen,
+  Auslagen, Prüfauftrag und Prüfpunkte der Kassenprüfung) schicken mit
+  `changedOnly(geladen, jetzt)` aus `frontend/src/api/client.ts` ebenfalls nur Geändertes.
+  Die Ansicht dazu muss Teilangaben annehmen (`partial=True` oder Feld für Feld).
 
 Mit Fassung: Aufgaben, Material, Pinnwand, Dienstplan, Training, Auslagen, Bestellungen,
 Versammlungen, Haushaltsplan, Rechnungsposten, Belegungen, Umfragen, Pflichten, seit November

@@ -1,3 +1,4 @@
+import { sendingVersion } from '../../api/client.ts'
 import { EditAt, editKey } from '../../components/EditInPlace.tsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -65,10 +66,17 @@ export function DepartmentRolesPanel({
             onSave={(data) =>
               roleEdit === 'new'
                 ? orgApi.createDepartmentRole(orgId, dep.id, data)
-                : orgApi.updateDepartmentRole(orgId, roleEdit.id, data)
+                : sendingVersion(roleEdit.version, () =>
+                    orgApi.updateDepartmentRole(orgId, roleEdit.id, data),
+                  )
             }
             onDelete={
-              roleEdit === 'new' ? undefined : () => orgApi.deleteDepartmentRole(orgId, roleEdit.id)
+              roleEdit === 'new'
+                ? undefined
+                : () =>
+                    sendingVersion(roleEdit.version, () =>
+                      orgApi.deleteDepartmentRole(orgId, roleEdit.id),
+                    )
             }
             confirmDelete={
               roleEdit === 'new'

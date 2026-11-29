@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
-import { saveBlob } from '../../api/client.ts'
+import { changedOnly, saveBlob } from '../../api/client.ts'
 import { expenseApi } from '../../api/expenses.ts'
 import type { ExpenseLink, ExpenseSettings } from '../../api/expenses.ts'
 import { confirmDialog } from '../../components/dialog.ts'
@@ -334,6 +334,23 @@ function SettingsPage() {
   return <SettingsForm key={JSON.stringify(load.data)} value={load.data} onSaved={load.reload} />
 }
 
+// Was gespeichert wird; nur Geändertes geht an den Server (gleichzeitiges Bearbeiten)
+function settingsPayload(v: ExpenseSettings) {
+  return {
+    submitters: v.submitters,
+    self_limit: amountText(v.self_limit) || '0',
+    second_from: v.second_from ? amountText(v.second_from) : null,
+    hint_months: Number(v.hint_months),
+    confirm_departments: v.confirm_departments,
+    mileage_enabled: v.mileage_enabled,
+    km_rate: amountText(v.km_rate) || '0',
+    advances_enabled: v.advances_enabled,
+    links_enabled: v.links_enabled,
+    waiver_basis: v.waiver_basis,
+    waiver_basis_date: v.waiver_basis_date || null,
+  }
+}
+
 function SettingsForm({ value, onSaved }: { value: ExpenseSettings; onSaved: () => void }) {
   const org = useActiveOrg()
   const [v, setV] = useState(value)
@@ -348,19 +365,7 @@ function SettingsForm({ value, onSaved }: { value: ExpenseSettings; onSaved: () 
     setFailure('')
     setNotice('')
     try {
-      await expenseApi.saveSettings(org.id, {
-        submitters: v.submitters,
-        self_limit: amountText(v.self_limit) || '0',
-        second_from: v.second_from ? amountText(v.second_from) : null,
-        hint_months: Number(v.hint_months),
-        confirm_departments: v.confirm_departments,
-        mileage_enabled: v.mileage_enabled,
-        km_rate: amountText(v.km_rate) || '0',
-        advances_enabled: v.advances_enabled,
-        links_enabled: v.links_enabled,
-        waiver_basis: v.waiver_basis,
-        waiver_basis_date: v.waiver_basis_date || null,
-      })
+      await expenseApi.saveSettings(org.id, changedOnly(settingsPayload(value), settingsPayload(v)))
       setNotice(t('Gespeichert.'))
       onSaved()
     } catch (err) {

@@ -1,3 +1,4 @@
+import { sendingVersion } from '../../api/client.ts'
 // Abteilungsbereich: was Inhaber von Abteilungsrollen sehen und tun dürfen.
 import { useEffect, useRef, useState } from 'react'
 import { SortHint } from '../../components/Sortable.tsx'
@@ -445,6 +446,8 @@ function DeptRolesPage({ dept, canEdit }: { dept: DeptSummary; canEdit: boolean 
   const holders = useLoad(() => portalApi.holders(dept.id), [dept.id])
   const [error, setError] = useState<string | null>(null)
   const [newRole, setNewRole] = useState('')
+  const saved = useRef(new Map<number, DeptRole>())
+  const queue = useRef<Promise<void>>(Promise.resolve())
   const sort = useSortable({
     items: roles.data?.roles ?? [],
     id: (r) => r.id,
@@ -471,12 +474,33 @@ function DeptRolesPage({ dept, canEdit }: { dept: DeptSummary; canEdit: boolean 
     }
   }
 
+  // Zuletzt gespeicherter Stand je Rolle: Schnelle Klicks hintereinander bauen aufeinander
+  // auf und schicken die jeweils neue Fassung mit, statt sich gegenseitig zu überschreiben.
+  function current(role: DeptRole): DeptRole {
+    const known = saved.current.get(role.id)
+    return known && (known.version ?? 0) >= (role.version ?? 0) ? known : role
+  }
+
+  function change(role: DeptRole, next: (now: string[]) => string[]) {
+    queue.current = queue.current.then(() =>
+      run(async () => {
+        const now = current(role)
+        const result = await sendingVersion(now.version, () =>
+          portalApi.updateDeptRole(dept.id, role.id, { permissions: next(now.permissions) }),
+        )
+        saved.current.set(role.id, result)
+      }),
+    )
+  }
+
   function save(role: DeptRole, next: string[]) {
-    void run(() => portalApi.updateDeptRole(dept.id, role.id, { permissions: next }))
+    change(role, () => next)
   }
 
   function toggle(role: DeptRole, code: string, on: boolean) {
-    save(role, on ? [...role.permissions, code] : role.permissions.filter((c) => c !== code))
+    change(role, (now) =>
+      on ? [...now.filter((c) => c !== code), code] : now.filter((c) => c !== code),
+    )
   }
 
   return (
@@ -550,7 +574,9 @@ function DeptRolesPage({ dept, canEdit }: { dept: DeptSummary; canEdit: boolean 
                   onClick={async () => {
                     if (!(await confirmRoleRemoval(r.name, r.holder_count))) return
                     try {
-                      await portalApi.deleteDeptRole(dept.id, r.id)
+                      await sendingVersion(current(r).version, () =>
+                        portalApi.deleteDeptRole(dept.id, r.id),
+                      )
                       await roles.reload()
                     } catch (err) {
                       await alertDialog({

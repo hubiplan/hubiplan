@@ -22,6 +22,7 @@ from rest_framework.views import APIView
 from accounts.models import StoredSignature
 from audit.log import current_via, record
 from changes import idempotency
+from core.versioning import lock_and_check
 from members.models import Membership
 from members.personsearch import name_ids
 
@@ -93,6 +94,7 @@ class CashReceiptSerializer(serializers.ModelSerializer):
             "confirmation_text",
             "missing",
             "has_stored_signature",
+            "version",
             "number",
             "receipt_date",
             "booking",
@@ -227,6 +229,10 @@ class CashReceiptSerializer(serializers.ModelSerializer):
         return attrs
 
 
+def stale_receipt() -> str:
+    return gettext("Die Quittung wurde inzwischen geändert. Bitte neu laden.")
+
+
 class CashReceiptViewSet(
     FinanceMixin,
     mixins.ListModelMixin,
@@ -295,8 +301,7 @@ class CashReceiptViewSet(
         # Erst sperren, dann gegen den frischen Stand neu prüfen: Eine Änderung, die vor
         # einem parallelen Abschluss geprüft wurde, darf die Quittung danach nicht mehr ändern.
         inst = serializer.instance
-        CashReceipt.objects.select_for_update().filter(pk=inst.pk).values_list("pk").first()
-        inst.refresh_from_db()
+        lock_and_check(self.request, inst, stale_receipt())
         serializer = self._revalidate(serializer)
         data = serializer.validated_data
         changed = [k for k in SIGNED_FIELDS if k in data and data[k] != getattr(inst, k)]
@@ -317,8 +322,7 @@ class CashReceiptViewSet(
 
     @transaction.atomic
     def perform_destroy(self, instance):
-        CashReceipt.objects.select_for_update().filter(pk=instance.pk).values_list("pk").first()
-        instance.refresh_from_db()
+        lock_and_check(self.request, instance, stale_receipt())
         if instance.status != CashReceipt.Status.DRAFT:
             raise serializers.ValidationError(
                 gettext("Abgeschlossene Quittungen werden nicht gelöscht. Bitte stornieren.")
