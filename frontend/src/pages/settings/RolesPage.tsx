@@ -1,3 +1,4 @@
+import { sendingVersion } from '../../api/client.ts'
 import { EditAt, editKey } from '../../components/EditInPlace.tsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -79,7 +80,9 @@ export function RolesPage() {
               onSave={(data) =>
                 editing === 'new'
                   ? orgApi.createRole(org.id, data)
-                  : orgApi.updateRole(org.id, editing.id, data)
+                  : sendingVersion(editing.version, () =>
+                      orgApi.updateRole(org.id, editing.id, data),
+                    )
               }
               onDelete={editing === 'new' ? undefined : () => orgApi.deleteRole(org.id, editing.id)}
               confirmDelete={

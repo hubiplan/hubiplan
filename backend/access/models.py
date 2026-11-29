@@ -26,7 +26,7 @@ class OrgRoleManager(models.Manager):
         return super().get_queryset().filter(department__isnull=True)
 
 
-class Role(models.Model):
+class Role(Versioned):
     """Rolle einer Einheit, z. B. „Kassierer“ im Verein A oder „Zugführer“ im Zug B.
 
     Es gibt nur eine Rollenart. Rollen einer Untereinheit ohne eigenen Arbeitsbereich
@@ -35,6 +35,9 @@ class Role(models.Model):
     (``RoleAssignment.membership``). ``Role.objects`` liefert nur die übrigen Rollen,
     ``organizations.DepartmentRole`` nur die der Untereinheiten.
     """
+
+    # Fassung zählt nur hoch: nicht protokollieren, nicht zurückspielen (core/versioning.py)
+    derived_fields = ("version",)
 
     organization = models.ForeignKey(
         "organizations.Organization", on_delete=models.CASCADE, related_name="roles"

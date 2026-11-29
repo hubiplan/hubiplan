@@ -19,6 +19,7 @@ from django.utils.text import slugify
 from django.utils.translation import gettext
 
 from core.encfields import EncryptedJSONField
+from core.versioning import Versioned
 
 TYPES = (
     ("text", "Text"),
@@ -40,7 +41,10 @@ def make_key(label: str) -> str:
     )
 
 
-class FieldDefinition(models.Model):
+class FieldDefinition(Versioned):
+    # Fassung zählt nur hoch: nicht protokollieren, nicht zurückspielen (core/versioning.py)
+    derived_fields = ("version",)
+
     organization = models.ForeignKey(
         "organizations.Organization", on_delete=models.CASCADE, related_name="field_definitions"
     )

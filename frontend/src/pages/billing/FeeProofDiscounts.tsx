@@ -3,7 +3,7 @@
 import { EditAt, EditSlot, editKey } from '../../components/EditInPlace.tsx'
 import { Fragment, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ApiError } from '../../api/client.ts'
+import { ApiError, sendingVersion } from '../../api/client.ts'
 import { euro, parseAmount } from '../../api/finance.ts'
 import { feeProofApi } from '../../api/feeProofs.ts'
 import type { DiscountInput, ProofDiscount } from '../../api/feeProofs.ts'
@@ -114,7 +114,10 @@ export function FeeProofDiscountsCard({ orgId, canEdit }: { orgId: number; canEd
     setErrors({})
     try {
       if (editing === 'new') await feeProofApi.createDiscount(orgId, data)
-      else if (editing !== null) await feeProofApi.updateDiscount(orgId, editing, data)
+      else if (editing !== null)
+        await sendingVersion(list.data?.find((x) => x.id === editing)?.version, () =>
+          feeProofApi.updateDiscount(orgId, editing, data),
+        )
       setEditing(null)
       await reload()
     } catch (err) {

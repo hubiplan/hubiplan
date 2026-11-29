@@ -35,6 +35,7 @@ class RoleSerializer(serializers.ModelSerializer):
             "position",
             "in_chronicle",
             "assignment_count",
+            "version",
         ]
         # Reihenfolge nur per Ziehen (…/roles/reorder/)
         read_only_fields = ["position"]

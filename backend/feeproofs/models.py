@@ -27,6 +27,7 @@ from django.utils.translation import gettext_lazy as _
 
 from core.encfields import EncryptedCharField, EncryptedJSONField
 from core.privatefiles import PrivateFileField
+from core.versioning import Versioned
 from exchange.models import private_storage
 
 DEFAULT_KINDS = [
@@ -45,7 +46,10 @@ def file_path(instance, filename: str) -> str:
     return f"feeproofs/{instance.organization_id}/{stamp}-{filename}"
 
 
-class ProofDiscount(models.Model):
+class ProofDiscount(Versioned):
+    # Fassung zählt nur hoch: nicht protokollieren, nicht zurückspielen (core/versioning.py)
+    derived_fields = ("version",)
+
     organization = models.ForeignKey(
         "organizations.Organization", on_delete=models.CASCADE, related_name="+"
     )

@@ -34,6 +34,7 @@ from access.catalog import BILLING_EDIT, MEMBERS_EDIT, MEMBERS_VIEW
 from audit.log import diff, record, snapshot
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import rls_bypass, scope_of, set_rls, user_view
+from core.versioning import lock_and_check
 from members.models import Membership, MemberType, today
 from organizations.models import Organization
 
@@ -85,6 +86,7 @@ class ProofDiscountSerializer(serializers.ModelSerializer):
             "is_archived",
             "sort_order",
             "in_use",
+            "version",
         ]
         read_only_fields = ["sort_order"]
 
@@ -171,6 +173,7 @@ class DiscountViewSet(_ModuleMixin, OrgScopedMixin, viewsets.ModelViewSet):
 
     @transaction.atomic
     def perform_update(self, serializer):
+        lock_and_check(self.request, serializer.instance)
         before = snapshot(serializer.instance)
         obj = serializer.save()
         record(self.org, self.request.user, "update", obj, diff(before, snapshot(obj)))
@@ -178,6 +181,7 @@ class DiscountViewSet(_ModuleMixin, OrgScopedMixin, viewsets.ModelViewSet):
     @transaction.atomic
     def destroy(self, request, *args, **kwargs):
         obj = self.get_object()
+        lock_and_check(request, obj)
         if obj.assignments.exists() or obj.proofs.exists():
             return Response(
                 {

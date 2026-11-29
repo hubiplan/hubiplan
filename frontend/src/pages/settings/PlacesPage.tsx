@@ -75,10 +75,13 @@ function PlaceForm({
   submitLabel,
   onSubmit,
   onAutoSave,
+  version,
   onCancel,
   buildings = [],
   showActive = false,
 }: {
+  /** Fassung des geöffneten Orts (gleichzeitiges Bearbeiten) */
+  version?: number
   initial: Draft
   /** Neuanlage: Beschriftung des Knopfs */
   submitLabel?: string
@@ -101,7 +104,7 @@ function PlaceForm({
   const auto = useAutoSave(
     { values: d, setErrors, setValues: setD },
     (_changes, values) => onAutoSave!(inputOf(values)),
-    { enabled: !!onAutoSave && !!d.name.trim() },
+    { enabled: !!onAutoSave && !!d.name.trim(), version },
   )
   return (
     <form
@@ -343,6 +346,7 @@ export function PlacesPage() {
               roomsOf(p.id).length ? [] : buildings.filter((b) => b.id !== p.id && b.is_active)
             }
             onCancel={() => setEditing(null)}
+            version={p.version}
             onAutoSave={async (input) => replace(await placeApi.update(base, p.id, input))}
           />
         </EditAt>

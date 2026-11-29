@@ -7,6 +7,7 @@ export type ProofChannel = 'portal' | 'app' | 'link' | 'mail' | 'application' | 
 export type YearStateKind = 'accepted' | 'pending' | 'question' | 'open' | 'missing'
 
 export interface ProofDiscount {
+  version?: number
   id: number
   name: string
   member_type: number | null

@@ -8,3 +8,5 @@ stichworte: [custom field, field, own data]
 ---
 
 Custom fields are your own data items that HUBIplan doesn't have otherwise, such as clothing size or instrument. They appear in the record and can be shown as a column in the list and exported. Only create what you really need (data minimisation).
+
+If someone else has changed the same custom field in the meantime, HUBIplan reports “The entry has been changed in the meantime. Please reload.”
