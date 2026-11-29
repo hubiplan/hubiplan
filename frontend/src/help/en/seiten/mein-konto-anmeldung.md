@@ -16,7 +16,9 @@ as a full export HUBIplan asks for a code again (guide “Set up two-factor auth
 A new address under **Change sign-in email** only takes effect once you have confirmed it with the link sent to the new
 address. If you have no password of your own and only sign in with links, you also have to confirm
 the change with the link sent to your previous address. After the change your other browsers are
-signed out; the app stays connected.
+signed out; the app stays connected. With two-factor sign-in, HUBIplan also asks for a fresh code
+or passkey when you change your password or sign-in email. You set a first password of your own
+within 10 minutes of signing in with a link.
 
 To confirm, HUBIplan asks for your HUBIplan password, not the password of your email mailbox.
 You have five attempts per hour for the sign-in email and ten for the password. After that the

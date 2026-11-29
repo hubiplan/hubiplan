@@ -111,7 +111,10 @@ def profile(client: Client, user) -> Profile:
             membership = None
         units: list = []
         unit_roles: list = []
-        if membership is not None:
+        # Einheiten und Ämter gehören dem Mitglied selbst: Ansprechpartner und
+        # Erziehungsberechtigte erben sie nicht (wie portal.services.department_contexts,
+        # Sicherheitsprüfung 29.11.2026, H-03)
+        if membership is not None and access.contact_person_id is None:
             units = [
                 dm.department
                 for dm in DepartmentMembership.objects.filter(
