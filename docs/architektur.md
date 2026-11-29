@@ -174,3 +174,26 @@ schreibt beide Dateien neu und zieht die Kopien in `hubiplan-website` nach (dort
 ```bash
 cd backend && WEBSEITE_SCHNITTSTELLE_SCHREIBEN=1 pytest tests/test_webseite_form.py
 ```
+
+### Antworten für die Apps
+
+Die Apps für Android und iOS (`hubiplan-android`, `hubiplan-ios`) schreiben die Typen der
+Antworten von Hand. Damit sie zum Server passen, hält der Server fest, was die Apps im
+Mitgliederbereich lesen (`/api/app/v1/…`, `/api/portal/<Zugang>/…`):
+
+- `backend/config/app_schnittstelle.json`: welche Felder jede dieser Antworten hat (Feldnamen
+  und Arten der Werte, keine Inhalte).
+- `backend/config/app_antworten.json`: die echten Antworten für die Zugänge des Demovereins,
+  abgerufen mit dem Geräteschlüssel wie von der App. Die Apps lesen daraus in ihren Tests jede
+  Antwort mit ihren Typen.
+- `backend/config/app_ohne_beispiel.txt`: Felder, die noch kein Beispiel belegt (leere Listen,
+  Werte, die immer leer sind). Die Liste soll kürzer werden.
+
+`backend/tests/app_pruefmitglied.py` füllt den Demoverein vorher über die Schnittstelle
+(Rückmeldung, Umfrage, Versammlung mit Antrag, Aushang, Aufgabe, Rechnung, Mandat, Auslage,
+Dienstplan, Rundschreiben). `backend/tests/test_app_form.py` hält die Dateien aktuell. Wer eine
+dieser Antworten ändert, schreibt sie neu und zieht die Kopien in den Apps nach:
+
+```bash
+cd backend && APP_SCHNITTSTELLE_SCHREIBEN=1 pytest tests/test_app_form.py
+```
