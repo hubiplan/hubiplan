@@ -3,7 +3,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 from django.db.models import Q
-from django.utils.translation import gettext
+from django.utils.translation import gettext, gettext_lazy
 from rest_framework import serializers
 
 from access.api_base import ModelCleanMixin
@@ -179,6 +179,12 @@ class ReceiptSerializer(serializers.ModelSerializer):
 
 class OrgRelatedField(serializers.PrimaryKeyRelatedField):
     """Nur Objekte der eigenen Organisation zulassen."""
+
+    # Statt „Ungültiger pk …“: Die App zeigt die Meldung an abgelehnten Entwürfen (z. B. wenn
+    # eine Kategorie inzwischen gelöscht wurde).
+    default_error_messages = {
+        "does_not_exist": gettext_lazy("Diese Auswahl gibt es nicht mehr. Bitte neu wählen."),
+    }
 
     def get_queryset(self):
         return self.queryset.model.objects.filter(organization=self.context["org"])
@@ -365,6 +371,17 @@ class BookingSerializer(ModelCleanMixin, serializers.ModelSerializer):
         ):
             # Ohne eigenen Freitext steht der Name des Partners an der Buchung
             attrs["counterparty"] = partner.name[:200]
+        new_category = attrs.get("category")
+        if (
+            new_category is not None
+            and not new_category.is_active
+            and (not self.instance or self.instance.category_id != new_category.pk)
+        ):
+            # Im Browser steht eine archivierte Kategorie nicht mehr zur Wahl; ein Entwurf aus
+            # der App kann sie noch tragen. Bestehende Buchungen behalten ihre Kategorie.
+            raise serializers.ValidationError(
+                {"category": gettext("Diese Kategorie ist archiviert. Bitte eine andere wählen.")}
+            )
         new_earmark = attrs.get("earmark")
         if (
             new_earmark is not None
