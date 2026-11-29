@@ -10,6 +10,7 @@ Hand. Damit sie zum Server passen, hält der Server zwei Dateien fest:
 
 Beispiele sind die beiden Zugänge des Demovereins (``seed_demoverein``): ein Funktionsträger
 einer Untereinheit und ein einfaches Mitglied. ``app_pruefmitglied`` füllt den Verein vorher.
+Dazu kommt die Verwaltung in der App (``/api/app/v1/admin/…``) für den Vorstand des Demovereins.
 """
 
 from __future__ import annotations
@@ -159,18 +160,184 @@ def abrufe(access, client: Client) -> list[tuple[str, str, object]]:
     return out
 
 
+# Verwaltung in der App (``/api/app/v1/admin/u/<Einheit>/…``): Listen, die die Apps lesen.
+# Hinter „?“ steht die Abfrage, wie die Apps sie senden; zur Adresse gehört sie nicht.
+VERWALTUNG = "/api/app/v1/admin/"
+VERWALTUNG_LISTEN = (
+    "tasks/",
+    "home-tiles/",
+    "todos/",
+    "members/?status=aktiv&page=1&page_size=50",
+    "member-types/",
+    "departments/",
+    "change-requests/",
+    "birthdays/?von={von}&bis={bis}",
+    "jubilees/?von={von}&bis={bis}",
+    "honorary-titles/",
+    "qualifications/",
+    "obligations/",
+    "events/?from={von}&to={jahr}",
+    "finance/accounts/",
+    "finance/categories/",
+    "finance/bookings/?page=1&page_size=30",
+    "finance/cash-receipts/?page=1&page_size=30",
+    "billing/invoices/?page=1",
+    "billing/settings/",
+    "billing/partners/",
+    "competitions/",
+    "admission/?status=offen",
+    "bookings/?start={von}",
+    "meetings/",
+    "members/duplicates/?name=Muster&vorname=Erika&geburtsdatum=1980-01-01",
+)
+# Einzelansichten: Liste, Schlüssel der Einträge, Adressen je Eintrag (höchstens zwei Einträge)
+VERWALTUNG_EINZELN = (
+    ("todos/", "", ("todos/<id>/",)),
+    (
+        "members/",
+        "results",
+        (
+            "members/<id>/",
+            "members/<id>/fields/",
+            "members/<id>/honorary-titles/",
+            "members/<id>/qualifications/",
+            "billing/mandates/?mitglied=<id>",
+        ),
+    ),
+    (
+        "events/",
+        "items",
+        ("events/<id>/", "events/<id>/responses/"),
+    ),
+    ("finance/bookings/", "results", ("finance/bookings/<id>/",)),
+    ("finance/cash-receipts/", "results", ("finance/cash-receipts/<id>/",)),
+    ("billing/invoices/", "results", ("billing/invoices/<id>/",)),
+    ("competitions/", "", ("competitions/<id>/", "competitions/<id>/stand-access/")),
+    ("admission/", "results", ("admission/<id>/",)),
+    (
+        "meetings/",
+        "",
+        ("meetings/<id>/", "meetings/<id>/attendance/", "meetings/<id>/live/"),
+    ),
+)
+JE_LISTE = 2
+
+
+def vorstand_app(club) -> tuple[Client, Client]:
+    """Clients der App für den Vorstand des Demovereins: mit Geräteschlüssel und mit
+    freigeschalteter Verwaltung (Vorstandsschlüssel)."""
+    from allauth.mfa.totp.internal.auth import TOTP, generate_totp_secret
+    from django.core.cache import cache
+
+    from accounts.models import User
+    from demodaten import korps
+
+    from .test_app_devices import APP, app, pair, pairing_code
+    from .test_app_verwaltung import fresh_code
+
+    cache.clear()
+    user = User.objects.get(email=korps.USERS[0][0])
+    secret = generate_totp_secret()
+    TOTP.activate(user, secret)
+    browser = Client()
+    browser.force_login(user)
+    gekoppelt = pair(pairing_code(browser))
+    assert gekoppelt.status_code == 201, gekoppelt.content
+    geraet = app(gekoppelt.json()["token"])
+    frei = geraet.post(
+        f"{APP}admin/unlock/",
+        {"password": "Test-Passwort-123", "code": fresh_code(secret)},
+        content_type="application/json",
+    )
+    assert frei.status_code == 201, frei.content
+    return geraet, app(frei.json()["token"])
+
+
+def verwaltung(club, mitglied: int) -> list[tuple[str, str, object]]:
+    """(Adresse mit Platzhaltern, echter Pfad, Antwort) für die Verwaltung des Vorstands.
+    ``mitglied``: das Prüfmitglied; seine Akte zeigt Mandat und Foto."""
+    geraet, client = vorstand_app(club)
+    out: list[tuple[str, str, object]] = []
+
+    def hole(name: str, pfad: str, wer: Client = client):
+        antwort = wer.get(pfad, HTTP_ACCEPT="application/json")
+        assert antwort.status_code in (200, 403, 404), f"{pfad}: {antwort.status_code}"
+        if antwort.status_code != 200:
+            return None
+        daten = antwort.json()
+        out.append((name.split("?")[0], pfad, daten))
+        return daten
+
+    # Der Überblick gehört zum Gerät: Er zeigt, ob die Verwaltung freigeschaltet ist
+    hole(VERWALTUNG, VERWALTUNG, geraet)
+    hole(VERWALTUNG + "send/", VERWALTUNG + "send/")
+    basis = f"{VERWALTUNG}u/{club.pk}/"
+    muster = f"{VERWALTUNG}u/<einheit>/"
+    heute = timezone.localdate()
+    zeit = {
+        "von": heute.isoformat(),
+        "bis": (heute + datetime.timedelta(days=45)).isoformat(),
+        "jahr": (heute + datetime.timedelta(days=365)).isoformat(),
+    }
+    listen = {}
+    for pfad in VERWALTUNG_LISTEN:
+        listen[pfad.split("?")[0]] = hole(muster + pfad, basis + pfad.format(**zeit))
+    for liste, schluessel, adressen in VERWALTUNG_EINZELN:
+        nummern = _nummern(listen.get(liste), schluessel)
+        if liste == "members/":
+            nummern = [mitglied, *nummern]
+        elif liste == "events/":
+            # Termine mit Rückmeldung zuerst: Ihre Einzelansicht zeigt die meisten Felder
+            mit = _nummern(
+                {"items": [t for t in listen[liste]["items"] if t.get("rsvp_enabled")]}, "items"
+            )
+            nummern = [*mit, *(n for n in nummern if n not in mit)]
+        for nummer in nummern[:JE_LISTE]:
+            for einzeln in adressen:
+                hole(muster + einzeln, basis + einzeln.replace("<id>", str(nummer)))
+    return out
+
+
 def alle_abrufe() -> list[tuple[str, str, str, object]]:
-    return [
+    beispiele = zugaenge()
+    out = [
         (beispiel, name, re.sub(r"/portal/\d+/", "/portal/<zugang>/", pfad), antwort)
-        for beispiel, access, client in zugaenge()
+        for beispiel, access, client in beispiele
         for name, pfad, antwort in abrufe(access, client)
     ]
+    club = beispiele[0][1].organization
+    out += [
+        (
+            "demoverein-vorstand",
+            name,
+            re.sub(r"/admin/u/\d+/", "/admin/u/<einheit>/", pfad),
+            antwort,
+        )
+        for name, pfad, antwort in verwaltung(club, beispiele[0][1].membership_id)
+    ]
+    return out
+
+
+def _ohne_nummern(f):
+    """Karten, deren Schlüssel Nummern sind (Antwort je Auswahl): Die Nummern wechseln von
+    Lauf zu Lauf und gehören nicht zur Form. Sie stehen gemeinsam unter ``<id>``."""
+    if isinstance(f, list):
+        return [_ohne_nummern(v) for v in f]
+    if not isinstance(f, dict):
+        return f
+    out: dict[str, object] = {}
+    for k, v in f.items():
+        v = _ohne_nummern(v)
+        k = "<id>" if k.isdigit() else k
+        out[k] = vereinen(out[k], v) if k in out else v
+    return out
 
 
 def formen(abrufe_: list[tuple[str, str, str, object]]) -> dict[str, object]:
     out: dict[str, object] = {}
     for _beispiel, name, _pfad, antwort in abrufe_:
-        out[name] = vereinen(out[name], form(antwort)) if name in out else form(antwort)
+        neu = _ohne_nummern(form(antwort))
+        out[name] = vereinen(out[name], neu) if name in out else neu
     return dict(sorted(out.items()))
 
 

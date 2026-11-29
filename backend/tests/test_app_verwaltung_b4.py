@@ -112,6 +112,41 @@ class TestKasse:
         with tenant_context(kasse["club"].pk):
             assert Booking.objects.count() == 1
 
+    def test_entwurf_mit_archivierter_oder_geloeschter_kategorie(self, kasse, api):
+        """Ein Entwurf vom Telefon kann eine Kategorie tragen, die es so nicht mehr gibt."""
+        from finance.models import Category
+
+        club = kasse["club"]
+        alt = buchen(kasse).json()["id"]
+        with tenant_context(club.pk):
+            Category.objects.filter(pk=kasse["fest"]).update(is_active=False)
+        archiviert = buchen(kasse)
+        assert archiviert.status_code == 400
+        assert (
+            "Diese Kategorie ist archiviert. Bitte eine andere wählen."
+            in archiviert.content.decode()
+        )
+        # Eine bestehende Buchung behält ihre archivierte Kategorie und bleibt änderbar
+        web = api(kasse["user"])
+        geaendert = web.patch(
+            f"/api/orgs/{club.pk}/finance/bookings/{alt}/",
+            {"text": "Getränke Zugversammlung", "category": kasse["fest"]},
+            content_type=JSON,
+        )
+        assert geaendert.status_code == 200, geaendert.json()
+        # Gelöscht: ein verständlicher Satz statt „Ungültiger pk …“
+        with tenant_context(club.pk):
+            weg = Category.objects.create(organization=club, name="Weg")
+            pk = weg.pk
+            weg.delete()
+        geloescht = buchen(kasse, category=pk)
+        assert geloescht.status_code == 400
+        text = geloescht.content.decode()
+        assert "Diese Auswahl gibt es nicht mehr. Bitte neu wählen." in text
+        assert "pk" not in text
+        with tenant_context(club.pk):
+            assert Booking.objects.count() == 1
+
     def test_nur_mit_beleg_und_schluessel(self, kasse):
         resp = buchen(kasse, file="")
         assert resp.status_code == 400

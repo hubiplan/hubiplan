@@ -9926,6 +9926,12 @@ msgstr "Only expenses can be earmarked."
 msgid "Diese Zweckbindung ist archiviert."
 msgstr "This earmark is archived."
 
+msgid "Diese Kategorie ist archiviert. Bitte eine andere wählen."
+msgstr "This category is archived. Please choose another one."
+
+msgid "Diese Auswahl gibt es nicht mehr. Bitte neu wählen."
+msgstr "This choice no longer exists. Please choose again."
+
 msgid "Diesen Zweck gibt es schon."
 msgstr "This purpose already exists."
 

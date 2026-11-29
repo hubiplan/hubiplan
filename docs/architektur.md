@@ -179,13 +179,15 @@ cd backend && WEBSEITE_SCHNITTSTELLE_SCHREIBEN=1 pytest tests/test_webseite_form
 
 Die Apps für Android und iOS (`hubiplan-android`, `hubiplan-ios`) schreiben die Typen der
 Antworten von Hand. Damit sie zum Server passen, hält der Server fest, was die Apps im
-Mitgliederbereich lesen (`/api/app/v1/…`, `/api/portal/<Zugang>/…`):
+Mitgliederbereich und in der Verwaltung lesen (`/api/app/v1/…`, `/api/portal/<Zugang>/…`,
+`/api/app/v1/admin/u/<Einheit>/…`):
 
 - `backend/config/app_schnittstelle.json`: welche Felder jede dieser Antworten hat (Feldnamen
   und Arten der Werte, keine Inhalte).
 - `backend/config/app_antworten.json`: die echten Antworten für die Zugänge des Demovereins,
-  abgerufen mit dem Geräteschlüssel wie von der App. Die Apps lesen daraus in ihren Tests jede
-  Antwort mit ihren Typen.
+  abgerufen mit dem Geräteschlüssel wie von der App, und die Antworten der Verwaltung für den
+  Vorstand des Demovereins, abgerufen mit dem Vorstandsschlüssel nach dem Freischalten. Die
+  Apps lesen daraus in ihren Tests jede Antwort mit ihren Typen.
 - `backend/config/app_ohne_beispiel.txt`: Felder, die noch kein Beispiel belegt (leere Listen,
   Werte, die immer leer sind). Die Liste soll kürzer werden.
 
