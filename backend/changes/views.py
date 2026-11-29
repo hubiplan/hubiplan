@@ -9,6 +9,7 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import (
     AUDIT_VIEW,
     BILLING_EDIT,
@@ -23,7 +24,6 @@ from access.catalog import (
     ORG_EDIT,
     THEME_EDIT,
 )
-from core.api_base import OrgScopedMixin
 from portal.views import DepartmentScopedMixin
 
 from . import tracking

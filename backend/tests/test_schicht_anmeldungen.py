@@ -4,6 +4,7 @@ Test fest."""
 
 from access import elsewhere, modules
 from accounts import member_access
+from core import alarm
 from members import auskunft
 from organizations import facts, setup_status
 from outbox import rate
@@ -50,3 +51,7 @@ def test_fachmodule_melden_schalter_und_anbindungen_an():
 
 def test_jede_auskunft_an_die_einheiten_ist_angemeldet():
     assert facts.registered() == set(facts.NAMES)
+
+
+def test_versand_der_alarm_mails_ist_angemeldet():
+    assert alarm._sender is not None

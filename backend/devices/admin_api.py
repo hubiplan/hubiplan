@@ -22,6 +22,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import (
     BILLING_EDIT,
     BILLING_VIEW,
@@ -51,7 +52,6 @@ from accounts.mfa_policy import has_mfa
 from accounts.passkeys import usable_here
 from audit.log import current_via
 from changes import tracking
-from core.api_base import OrgScopedMixin
 from core.ratelimit import TooMany, too_many
 from members.open_tasks import booking_tasks, event_tasks, incoming_tasks, member_tasks
 from organizations import menu_layout

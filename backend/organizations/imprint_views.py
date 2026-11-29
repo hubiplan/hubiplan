@@ -11,9 +11,9 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import ModelCleanMixin, OrgScopedMixin
 from access.catalog import ORG_EDIT, SETTINGS_VIEW
 from audit.log import diff, record, snapshot
-from core.api_base import ModelCleanMixin, OrgScopedMixin
 
 from . import imprint as service
 from .imprint_generator import privacy_for

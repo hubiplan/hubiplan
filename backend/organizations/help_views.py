@@ -22,10 +22,10 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import LEGACY_TO_NEW, ORG_EDIT, ROLES_MANAGE, catalog_for, effective
 from access.models import Role
 from audit.log import record
-from core.api_base import OrgScopedMixin
 
 from .models import Organization
 

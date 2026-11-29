@@ -20,7 +20,7 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from core.api_base import OrgScopedMixin
+from access.api_base import OrgScopedMixin
 from core.tenancy import scope_of, set_rls, user_view
 
 from . import org_tiles, portal_tiles

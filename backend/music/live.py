@@ -19,8 +19,8 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import AuditMixin, OrgScopedMixin
 from access.permissions import permissions_in
-from core.api_base import AuditMixin, OrgScopedMixin
 from core.tenancy import tenant_context
 from portal.views import _portal_access
 

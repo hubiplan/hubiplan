@@ -6,8 +6,8 @@ from django.db.models import Q
 from django.utils.translation import gettext
 from rest_framework import serializers
 
+from access.api_base import ModelCleanMixin
 from billing.models import BusinessPartner
-from core.api_base import ModelCleanMixin
 from members.models import Membership
 from organizations.models import Department
 

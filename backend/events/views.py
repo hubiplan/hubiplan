@@ -27,9 +27,9 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin, has_needed
 from access.catalog import DEPT_EVENTS_MANAGE, DOCS_VIEW, EVENTS_MANAGE, EVENTS_VIEW
 from audit.log import diff, record, snapshot
-from core.api_base import OrgScopedMixin, has_needed
 from core.listing import page_of
 from core.tenancy import rls_bypass, scope_of, set_rls
 from core.versioning import check_request

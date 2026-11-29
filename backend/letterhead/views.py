@@ -15,9 +15,9 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import ModelCleanMixin, OrgScopedMixin
 from access.catalog import DOCS_MANAGE, ORG_EDIT, SETTINGS_VIEW
 from audit.log import diff, record, snapshot
-from core.api_base import ModelCleanMixin, OrgScopedMixin
 from core.tenancy import rls_bypass
 from organizations.models import Department, Organization
 from organizations.theme import contrast

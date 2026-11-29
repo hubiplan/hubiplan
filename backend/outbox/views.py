@@ -12,9 +12,9 @@ from rest_framework import generics, serializers
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import AUDIT_VIEW, ORG_EDIT
 from audit.log import diff, record, snapshot
-from core.api_base import OrgScopedMixin
 from core.listing import ListPagination, search
 from core.tenancy import rls_bypass
 from organizations.views import IsPlatformAdmin

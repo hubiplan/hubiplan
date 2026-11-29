@@ -11,7 +11,7 @@ from django.utils.translation import gettext
 from django.utils.translation import gettext as _
 from rest_framework import serializers
 
-from core.api_base import ModelCleanMixin
+from access.api_base import ModelCleanMixin
 from core.tenancy import rls_bypass
 
 from . import designs, home, menu, services, style, variants

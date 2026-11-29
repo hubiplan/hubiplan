@@ -15,10 +15,10 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import DEPT_DOCS_MANAGE, DOCS_MANAGE, DOCS_VIEW
 from audit.log import record
 from core import virenscan
-from core.api_base import OrgScopedMixin
 from core.tenancy import rls_bypass, scope_of, set_rls
 from members.models import DepartmentMembership, today
 from organizations.models import Department, Organization

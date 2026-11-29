@@ -5,8 +5,8 @@ from __future__ import annotations
 from django.utils.translation import gettext
 from rest_framework import serializers, viewsets
 
+from access.api_base import AuditMixin, ModelCleanMixin, OrgScopedMixin
 from access.catalog import ORG_EDIT
-from core.api_base import AuditMixin, ModelCleanMixin, OrgScopedMixin
 
 from .models import Organization, SocialLink
 

@@ -17,9 +17,9 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import COMPETITIONS_MANAGE, COMPETITIONS_RESULTS, MEMBERS_EDIT, MEMBERS_VIEW
 from audit.log import diff, record, snapshot
-from core.api_base import AuditMixin, OrgScopedMixin
 from core.webslug import take_from_attrs
 from members.models import Membership
 from organizations.models import Organization

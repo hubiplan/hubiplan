@@ -22,9 +22,9 @@ from rest_framework import serializers, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
+from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
 from audit.log import diff, record, snapshot
-from core.api_base import AuditMixin, OrgScopedMixin
 from organizations.models import Organization
 
 from . import households

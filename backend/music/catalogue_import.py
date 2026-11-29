@@ -14,9 +14,9 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from audit.log import record
 from changes import idempotency
-from core.api_base import OrgScopedMixin
 from organizations.models import Organization
 
 from .instrument_list import canonical

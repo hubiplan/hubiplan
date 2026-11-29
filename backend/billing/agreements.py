@@ -22,6 +22,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import (
     PARTNERS_EDIT,
     PARTNERS_VIEW,
@@ -31,7 +32,6 @@ from access.catalog import (
     WEBSITE_VIEW,
 )
 from audit.log import record
-from core.api_base import AuditMixin, OrgScopedMixin
 
 from .models import BusinessPartner, PartnerAgreement
 from .partners import PartnerAccess

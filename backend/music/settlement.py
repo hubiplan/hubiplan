@@ -13,13 +13,13 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import AuditMixin, OrgScopedMixin
 from access.modules import module_on
 from audit.log import record
 from billing.einvoice_views import ElectronicInvoiceViewSet
 from billing.models import Invoice
 from billing.serializers import InvoiceDetailSerializer
 from changes import idempotency
-from core.api_base import AuditMixin, OrgScopedMixin
 from finance.models import Booking
 from finance.services import ensure_open, lock_bank_sources
 

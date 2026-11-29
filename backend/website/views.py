@@ -12,6 +12,7 @@ from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import (
     CHRONICLE_EDIT,
     CHRONICLE_VIEW,
@@ -24,7 +25,6 @@ from access.catalog import (
 )
 from access.modules import module_on
 from audit.log import diff, record, snapshot
-from core.api_base import OrgScopedMixin
 from members.models import Membership
 from members.views import _ClubMixin
 from organizations.models import Organization

@@ -175,7 +175,7 @@ class WebsiteText(Versioned):
 
     def save(self, *args, **kwargs):
         if self.kind == self.Kind.PAGE:
-            from core.reorder import append_if_new
+            from access.reorder import append_if_new
 
             append_if_new(
                 self,
@@ -438,7 +438,7 @@ class GalleryAlbum(Versioned):
         return self.title
 
     def save(self, *args, **kwargs):
-        from core.reorder import append_if_new
+        from access.reorder import append_if_new
 
         append_if_new(
             self,

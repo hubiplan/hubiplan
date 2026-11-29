@@ -16,9 +16,9 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
 from audit.log import diff, record, snapshot
-from core.api_base import OrgScopedMixin
 
 from . import services
 from .models import Membership, MembershipPeriod, MemberTypeAssignment, today

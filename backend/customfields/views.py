@@ -11,9 +11,9 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import AuditMixin, ModelCleanMixin, OrgScopedMixin
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW, ORG_EDIT, SETTINGS_VIEW
 from audit.log import diff, record, snapshot
-from core.api_base import AuditMixin, ModelCleanMixin, OrgScopedMixin
 from members.models import Membership
 
 from .models import TYPE_KEYS, FieldDefinition, FieldValue, clean_value, make_key

@@ -10,6 +10,7 @@ from django.utils.translation import gettext
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
+from access.api_base import ModelCleanMixin
 from access.catalog import (
     DEFAULT_MODULES,
     DEPARTMENT_CODES,
@@ -19,7 +20,6 @@ from access.catalog import (
 )
 from access.models import Role, RoleAssignment
 from access.modules import apply_release, released_of, with_requirements
-from core.api_base import ModelCleanMixin
 
 from . import theme
 from .models import Department, DepartmentRole, InstanceAddress, Organization, PlatformSettings

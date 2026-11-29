@@ -746,7 +746,7 @@ class Department(Organization):
             self.enabled_modules = sorted({*(self.enabled_modules or []), *WORKSPACE_MODULES})
         if self.parent_id is None:
             self.parent_id = self.organization_id
-        from core.reorder import append_if_new
+        from access.reorder import append_if_new
 
         append_if_new(self, "sort_order", Organization.objects.filter(parent_id=self.parent_id))
         if self._state.adding and self.parent_id and not self.label:

@@ -12,6 +12,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import (
     BILLING_EDIT,
     BILLING_VIEW,
@@ -24,7 +25,6 @@ from access.catalog import (
 )
 from access.permissions import permissions_in
 from accounts import step_up
-from core.api_base import OrgScopedMixin
 from events.models import Event
 from organizations.views import IsPlatformAdmin
 

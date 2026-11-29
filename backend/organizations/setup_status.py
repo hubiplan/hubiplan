@@ -13,8 +13,8 @@ from drf_spectacular.utils import extend_schema
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import SETTINGS_VIEW, THEME_VIEW
-from core.api_base import OrgScopedMixin
 
 from .models import Organization
 

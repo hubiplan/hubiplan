@@ -12,9 +12,9 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.permissions import permissions_in
 from audit.log import record
-from core.api_base import OrgScopedMixin
 from core.i18n import language_of
 from core.tenancy import rls_bypass, tenant_context
 from todos.models import Todo

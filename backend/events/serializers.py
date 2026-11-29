@@ -8,7 +8,7 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers
 
-from core.api_base import ModelCleanMixin
+from access.api_base import ModelCleanMixin
 
 from .models import Event, EventCategory, EventException
 

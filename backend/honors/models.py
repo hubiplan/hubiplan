@@ -64,7 +64,7 @@ class Dignity(WebSlugMixin, Versioned):
         return self.name
 
     def save(self, *args, **kwargs):
-        from core.reorder import append_if_new
+        from access.reorder import append_if_new
 
         # Neue Würden kommen ans Ende der Würden ihrer Einheit
         siblings = Dignity.objects.filter(
