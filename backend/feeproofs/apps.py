@@ -20,3 +20,17 @@ class FeeproofsConfig(AppConfig):
 
         post_delete.connect(drop, sender=FeeProof, dispatch_uid="feeproof-file")
         post_delete.connect(drop, sender=ApplicationProof, dispatch_uid="application-proof-file")
+
+        from access import modules
+
+        modules.register_org_flag("fee_proofs_enabled", _fee_proofs_enabled)
+
+
+def _fee_proofs_enabled(org) -> bool:
+    """Menüpunkt Beitragsnachweise: Modul an und eine Ermäßigung mit Nachweis eingerichtet."""
+    from .models import ProofDiscount
+    from .services import module_on
+
+    return module_on(org) and (
+        ProofDiscount.objects.filter(organization=org, is_archived=False).exists()
+    )

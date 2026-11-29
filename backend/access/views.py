@@ -595,38 +595,38 @@ def organization_summary(org: Organization, perms: set[str]) -> dict:
 
 def _fee_proofs_enabled(org: Organization) -> bool:
     from core.tenancy import tenant_context
-    from feeproofs.models import ProofDiscount
-    from feeproofs.services import module_on
 
-    if not module_on(org):
-        return False
+    from .modules import org_flag
+
     with tenant_context(org.pk):
-        return ProofDiscount.objects.filter(organization=org, is_archived=False).exists()
+        return org_flag("fee_proofs_enabled", org)
 
 
 def _donations_enabled(org: Organization) -> bool:
     from core.tenancy import tenant_context
-    from finance.donations import is_enabled
+
+    from .modules import org_flag
 
     with tenant_context(org.pk):
-        return is_enabled(org)
+        return org_flag("donations_enabled", org)
 
 
 def _bank_access_enabled(org) -> bool:
-    from finance.bankweg import fints_available
+    from .modules import service_available
 
-    return bool(org.bank_access_enabled) and org.type != "platform" and fints_available()
+    return bool(org.bank_access_enabled) and org.type != "platform" and service_available("fints")
 
 
 def _sepa_enabled(org: Organization) -> bool:
     """SEPA-Lastschrift eingeschaltet (Einstellung unter Finanzen)."""
     if org.type == Organization.Type.PLATFORM or "billing" not in (org.enabled_modules or []):
         return False
-    from billing.models import BillingSettings
     from core.tenancy import tenant_context
 
+    from .modules import EXTRA_BY_ID, extra_on
+
     with tenant_context(org.pk):
-        return BillingSettings.objects.filter(organization=org, sepa_enabled=True).exists()
+        return extra_on(org, EXTRA_BY_ID["sepa"])
 
 
 @api_view(["GET"])

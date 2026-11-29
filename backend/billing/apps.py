@@ -5,3 +5,20 @@ class BillingConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "billing"
     verbose_name = "Beiträge und Rechnungen"
+
+    def ready(self):
+        from access import modules
+
+        modules.register_store("billing", target=_settings, is_on=_setting_on)
+
+
+def _settings(org):
+    from .services import settings_for
+
+    return settings_for(org)
+
+
+def _setting_on(org, field: str) -> bool:
+    from .models import BillingSettings
+
+    return BillingSettings.objects.filter(organization=org, **{field: True}).exists()
