@@ -1,0 +1,58 @@
+"""Die eingecheckte Form der Antworten, die die Apps lesen, passt zum Code.
+
+Schlägt ``test_form_ist_aktuell`` fehl, hat sich eine Antwort unter ``/api/app/v1/`` oder
+``/api/portal/`` geändert (Feld neu, entfernt oder von anderer Art). Dann beide Dateien neu
+schreiben und in den Apps die Kopie nachziehen (dort ``scripts/schnittstelle.sh``)::
+
+    APP_SCHNITTSTELLE_SCHREIBEN=1 pytest tests/test_app_form.py
+
+Schlägt ``test_unbelegte_felder`` fehl, belegt ein Beispiel ein Feld neu (dann aus
+``config/app_ohne_beispiel.txt`` streichen) oder ein neues Feld hat noch kein Beispiel
+(dann im Prüfmitglied ``tests/app_pruefmitglied.py`` ergänzen).
+"""
+
+import json
+import os
+
+import pytest
+
+from . import app_form as af
+
+pytestmark = [pytest.mark.django_db, pytest.mark.langsam]
+OHNE_BEISPIEL = af.CONFIG / "app_ohne_beispiel.txt"
+
+
+@pytest.fixture
+def abrufe():
+    return af.alle_abrufe()
+
+
+def test_form_ist_aktuell(abrufe):
+    daten = af.formen(abrufe)
+    if os.environ.get("APP_SCHNITTSTELLE_SCHREIBEN"):
+        af.DATEI.write_text(af.text(daten), encoding="utf-8")
+        af.ANTWORTEN.write_text(af.text(af.aufzeichnung(abrufe)), encoding="utf-8")
+        OHNE_BEISPIEL.write_text("\n".join(af.unbelegt(daten)) + "\n", encoding="utf-8")
+    assert json.loads(af.DATEI.read_text(encoding="utf-8")) == daten, (
+        "config/app_schnittstelle.json ist veraltet (siehe Kopf dieses Tests)"
+    )
+
+
+def test_unbelegte_felder(abrufe):
+    erwartet = OHNE_BEISPIEL.read_text(encoding="utf-8").split()
+    assert af.unbelegt(af.formen(abrufe)) == erwartet
+
+
+def test_eingecheckte_antworten_haben_die_eingecheckte_form():
+    """Die Aufzeichnung für die Apps ist so aktuell wie die Form."""
+    aufzeichnung = json.loads(af.ANTWORTEN.read_text(encoding="utf-8"))["antworten"]
+    abrufe = [(e["beispiel"], e["adresse"], e["pfad"], e["antwort"]) for e in aufzeichnung]
+    assert af.formen(abrufe) == json.loads(af.DATEI.read_text(encoding="utf-8"))
+
+
+def test_jede_gelesene_adresse_antwortet(abrufe):
+    """Jede Liste, die die Apps lesen, kommt in mindestens einem Beispiel vor."""
+    gefunden = {name for _b, name, _p, _a in abrufe}
+    erwartet = {*af.ALLGEMEIN, *(f"/api/portal/<zugang>/{pfad}" for pfad in af.LISTEN)}
+    fehlt = {name.removeprefix("/api/portal/<zugang>/") for name in erwartet - gefunden}
+    assert fehlt == set(af.OHNE_ZUGANG)

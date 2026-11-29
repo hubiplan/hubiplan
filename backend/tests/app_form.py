@@ -1,0 +1,210 @@
+"""Antworten, die die Apps lesen (``/api/app/v1/…`` und ``/api/portal/<Zugang>/…``).
+
+Die Apps für Android und iOS (eigene Repositories) schreiben die Typen dieser Antworten von
+Hand. Damit sie zum Server passen, hält der Server zwei Dateien fest:
+
+- ``config/app_schnittstelle.json``: die „Form“ jeder Antwort (Feldnamen und Arten der Werte,
+  keine Inhalte).
+- ``config/app_antworten.json``: die echten Antworten für die Demovereine. Die Apps lesen
+  daraus in ihren Tests jede Antwort mit ihren Typen.
+
+Beispiele sind die beiden Zugänge des Demovereins (``seed_demoverein``): ein Funktionsträger
+einer Untereinheit und ein einfaches Mitglied. ``app_pruefmitglied`` füllt den Verein vorher.
+"""
+
+from __future__ import annotations
+
+import datetime
+import io
+import re
+from pathlib import Path
+
+from django.core.management import call_command
+from django.test import Client
+from django.utils import timezone
+
+from .webseite_form import form, text, vereinen
+
+CONFIG = Path(__file__).resolve().parent.parent / "config"
+DATEI = CONFIG / "app_schnittstelle.json"
+ANTWORTEN = CONFIG / "app_antworten.json"
+
+__all__ = ["ANTWORTEN", "DATEI", "alle_abrufe", "aufzeichnung", "formen", "text"]
+
+# Adressen ohne Zugang im Pfad
+ALLGEMEIN = (
+    "/api/app/v1/instance/",
+    "/api/app/v1/me/",
+    "/api/app/v1/me/language/",
+    "/api/app/v1/send/",
+)
+
+# Listen des Mitgliederbereichs: Adresse hinter ``/api/portal/<Zugang>/``
+LISTEN = (
+    "",
+    "start/",
+    "home-tiles/",
+    "todos/",
+    "card/",
+    "photo/",
+    "invoices/",
+    "mandate/",
+    "meetings/",
+    "documents/",
+    "company/",
+    "entries/",
+    "results/",
+    "rankings/",
+    "expenses/",
+    "fee-proofs/",
+    "training/",
+    "training/manage/",
+    "pinboard/",
+    "orders/",
+    "surveys/",
+    "helpers/",
+    "circulars/",
+    "music/absences/",
+    "music/folders/",
+)
+# Listen, die die Apps lesen, für die der Demoverein aber noch keinen passenden Zugang hat
+# (Firmenmitglied mit Ansprechpartner, Übungsleitung). Bis dahin ohne aufgezeichnete Antwort.
+OHNE_ZUGANG = ("company/", "training/manage/")
+# Einzelansichten: Liste, Schlüssel der Einträge in der Antwort (leer: die Antwort ist die
+# Liste), Adresse der Einzelansicht
+EINZELN = (
+    ("todos/", "", "todos/<id>/"),
+    ("events/", "items", "events/<id>/"),
+    ("events/", "items", "events/<id>/registration/"),
+    ("meetings/", "", "meetings/<id>/live/"),
+    ("rankings/", "", "rankings/<id>/"),
+    ("expenses/", "", "expenses/<id>/"),
+    ("training/manage/", "", "training/manage/<id>/"),
+    ("orders/", "", "orders/<id>/"),
+    ("circulars/", "", "circulars/<id>/"),
+)
+
+
+def zugaenge() -> list[tuple[str, object, Client]]:
+    """(Beispiel, Zugang, Client der App) für die Zugänge des Demovereins. Vorher füllt
+    ``app_pruefmitglied`` den Verein, damit die Antworten möglichst jedes Feld zeigen."""
+    from accounts.models import User
+    from demodaten import korps
+    from portal.models import PortalAccess
+
+    from . import app_pruefmitglied
+    from .test_app_devices import app, pair, pairing_code
+
+    call_command("seed_demoverein", password="Test-Passwort-123", stdout=io.StringIO())
+    out = []
+    for nr, access in enumerate(
+        PortalAccess.objects.filter(organization__name=korps.CLUB_NAME)
+        .select_related("user", "organization")
+        .order_by("user__email"),
+        start=1,
+    ):
+        browser = Client()
+        browser.force_login(access.user)
+        gekoppelt = pair(pairing_code(browser))
+        assert gekoppelt.status_code == 201, gekoppelt.content
+        out.append((f"demoverein-{nr}", access, app(gekoppelt.json()["token"])))
+    vorstand = Client()
+    vorstand.force_login(User.objects.get(email=korps.USERS[0][0]))
+    _name, access, mitglied = out[0]
+    app_pruefmitglied.fuelle(access.organization, vorstand, mitglied, access)
+    return out
+
+
+def _nummern(antwort, schluessel: str) -> list:
+    """Nummern der Einträge einer Liste (Termine nennen sie ``event_id``), ohne Doppelte."""
+    if schluessel:
+        antwort = antwort.get(schluessel) if isinstance(antwort, dict) else None
+    if isinstance(antwort, dict):
+        antwort = next((v for v in antwort.values() if isinstance(v, list)), [])
+    gefunden = []
+    for eintrag in antwort or []:
+        nummer = eintrag.get("event_id", eintrag.get("id")) if isinstance(eintrag, dict) else None
+        if nummer is not None and nummer not in gefunden:
+            gefunden.append(nummer)
+    return gefunden
+
+
+def abrufe(access, client: Client) -> list[tuple[str, str, object]]:
+    """(Adresse mit Platzhaltern, echter Pfad, Antwort) für einen Zugang."""
+    out: list[tuple[str, str, object]] = []
+
+    def hole(name: str, pfad: str):
+        antwort = client.get(pfad, HTTP_ACCEPT="application/json")
+        # 403/404: Das Modul oder die Ansicht gibt es für diesen Zugang nicht
+        assert antwort.status_code in (200, 403, 404), f"{pfad}: {antwort.status_code}"
+        if antwort.status_code != 200:
+            return None
+        daten = antwort.json()
+        out.append((name, pfad, daten))
+        return daten
+
+    for pfad in ALLGEMEIN:
+        hole(pfad, pfad)
+    basis = f"/api/portal/{access.pk}/"
+    muster = "/api/portal/<zugang>/"
+    heute = timezone.localdate()
+    bis = heute + datetime.timedelta(days=365)
+    listen = {pfad: hole(muster + pfad, basis + pfad) for pfad in LISTEN}
+    listen["events/"] = hole(muster + "events/", f"{basis}events/?from={heute}&to={bis}")
+    montag = heute - datetime.timedelta(days=heute.weekday())
+    hole(muster + "bookings/", f"{basis}bookings/?start={montag}")
+    for liste, schluessel, einzeln in EINZELN:
+        for nummer in _nummern(listen.get(liste), schluessel):
+            hole(muster + einzeln, basis + einzeln.replace("<id>", str(nummer)))
+    return out
+
+
+def alle_abrufe() -> list[tuple[str, str, str, object]]:
+    return [
+        (beispiel, name, re.sub(r"/portal/\d+/", "/portal/<zugang>/", pfad), antwort)
+        for beispiel, access, client in zugaenge()
+        for name, pfad, antwort in abrufe(access, client)
+    ]
+
+
+def formen(abrufe_: list[tuple[str, str, str, object]]) -> dict[str, object]:
+    out: dict[str, object] = {}
+    for _beispiel, name, _pfad, antwort in abrufe_:
+        out[name] = vereinen(out[name], form(antwort)) if name in out else form(antwort)
+    return dict(sorted(out.items()))
+
+
+def aufzeichnung(abrufe_: list[tuple[str, str, str, object]]) -> dict:
+    return {
+        "stand": timezone.now().isoformat(timespec="seconds"),
+        "antworten": [
+            {"beispiel": beispiel, "adresse": name, "pfad": pfad, "antwort": antwort}
+            for beispiel, name, pfad, antwort in abrufe_
+        ],
+    }
+
+
+def unbelegt(daten: dict[str, object]) -> list[str]:
+    """Felder, die kein Beispiel belegt: leere Listen und Werte, die immer ``null`` sind.
+    Die Apps können ihre Typen dafür nicht an einer echten Antwort prüfen."""
+    out: list[str] = []
+
+    def lauf(f, weg: str):
+        if isinstance(f, dict):
+            for k, v in f.items():
+                # „?“: Das Objekt darf auch ``null`` sein; belegt ist es trotzdem
+                if k == "?liste":
+                    lauf(v, weg)
+                elif k != "?":
+                    lauf(v, f"{weg}.{k}")
+        elif isinstance(f, list):
+            if f:
+                lauf(f[0], f"{weg}[]")
+            else:
+                out.append(f"{weg}[]")
+        elif f == "null":
+            out.append(weg)
+
+    for name, f in daten.items():
+        lauf(f, name)
+    return sorted(out)
