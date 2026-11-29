@@ -33,3 +33,12 @@ def access_unit(access_id):
 
     access = PortalAccess.objects.select_related("organization").filter(pk=access_id).first()
     return access.organization if access else None
+
+
+def office_clubs(user, rights_only):
+    """Vereine, in denen das Konto über ein Amt in einer Untereinheit arbeitet."""
+    from .services import department_contexts
+
+    return [
+        ctx.club for ctx in department_contexts(user).values() if ctx.permissions or not rights_only
+    ]

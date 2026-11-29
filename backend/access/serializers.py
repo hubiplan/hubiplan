@@ -147,17 +147,13 @@ class AssignmentSerializer(serializers.ModelSerializer):
         """Mitgliedsakte der Person in dieser Einheit (für die Auswahl beim Bearbeiten)."""
         if not obj.person_id:
             return None
-        from members.models import Membership
+        from . import member_lookup
 
-        membership = (
-            Membership.objects.filter(organization=self.context["org"], person_id=obj.person_id)
-            .order_by("-pk")
-            .first()
-        )
-        if membership is None:
+        record = member_lookup.record_id(self.context["org"], obj.person_id)
+        if record is None:
             return None
         return {
-            "id": membership.pk,
+            "id": record,
             "first_name": obj.person.first_name,
             "last_name": obj.person.last_name,
         }
@@ -165,20 +161,16 @@ class AssignmentSerializer(serializers.ModelSerializer):
     def validate_member(self, value):
         if value is None:
             return None
-        from members.models import Membership
+        from . import member_lookup
 
-        membership = (
-            Membership.objects.filter(organization=self.context["org"], pk=value)
-            .select_related("person")
-            .first()
-        )
-        if membership is None:
+        person = member_lookup.person_of(self.context["org"], value)
+        if person is None:
             raise serializers.ValidationError(gettext("Unbekanntes Mitglied."))
-        if membership.person.is_organization:
+        if person.is_organization:
             raise serializers.ValidationError(
                 gettext("Ein Amt hat immer ein Mensch, keine Organisation.")
             )
-        return membership.person
+        return person
 
     def get_invited(self, obj) -> bool:
         return getattr(obj, "_invited", False)

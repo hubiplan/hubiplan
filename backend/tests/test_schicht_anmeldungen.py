@@ -2,12 +2,12 @@
 (docs/architektur.md). Fehlt eine Anmeldung, fiele eine Prüfung still weg; das hält dieser
 Test fest."""
 
-from access import elsewhere, module_gate, modules
+from access import elsewhere, member_lookup, module_gate, modules
 from accounts import member_access
 from audit import undo
 from core import alarm
 from members import auskunft
-from organizations import facts, setup_status
+from organizations import facts, setup_status, steps
 from outbox import rate
 from peering import spinoff
 from website import upload_views
@@ -61,3 +61,13 @@ def test_versand_der_alarm_mails_ist_angemeldet():
 def test_modulsperre_und_rueckgaengig_im_protokoll_sind_angemeldet():
     assert module_gate._access_unit is not None
     assert undo._lookup is not None
+
+
+def test_jeder_ablauf_fuer_die_einheiten_ist_angemeldet():
+    assert steps.registered() == set(steps.NAMES)
+
+
+def test_aemter_in_untereinheiten_und_mitgliedsakten_sind_angemeldet():
+    assert elsewhere._office_clubs is not None
+    assert member_lookup._person is not None
+    assert member_lookup._record is not None

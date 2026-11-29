@@ -4,9 +4,9 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import connection
 
 from core import crypto
-from core.keyinventory import retire
-from core.keyrotation import rotation_lock
 from core.tenancy import rls_bypass
+from datakeys.keyinventory import retire
+from datakeys.keyrotation import rotation_lock
 
 
 class Command(BaseCommand):

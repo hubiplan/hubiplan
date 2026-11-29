@@ -14,6 +14,7 @@ class PortalConfig(AppConfig):
         from access import elsewhere
 
         elsewhere.register("portal", signals.access_org_ids)
+        elsewhere.register_office_clubs(signals.office_clubs)
 
         from accounts import member_access
 
@@ -22,3 +23,13 @@ class PortalConfig(AppConfig):
         from access import module_gate
 
         module_gate.register_access_unit(signals.access_unit)
+
+        from organizations import steps
+
+        steps.register("portal.setup_unit_manager", _setup_unit_manager)
+
+
+def _setup_unit_manager(club, unit, membership, actor):
+    from .unit_manager import setup_unit_manager
+
+    return setup_unit_manager(club, unit, membership, actor)

@@ -158,8 +158,6 @@ def _has_rights_elsewhere(target, org) -> bool:
 
     if target.is_staff or target.is_superuser or is_platform_admin(target):
         return True
-    from portal.services import department_contexts
-
     today = timezone.localdate()
     with user_view(target.pk):
         # Aktive UND zukünftige (noch nicht beendete) Rollenzuweisungen zählen mit
@@ -170,7 +168,7 @@ def _has_rights_elsewhere(target, org) -> bool:
         )
         # Rechte über Ämter in Untereinheiten anderer Vereine (Zugführer usw.) zählen mit;
         # sie hängen an der Mitgliedschaft, nicht an einer Rollenzuweisung (Audit 03.11. GA-S02)
-        org_ids |= {ctx.club.pk for ctx in department_contexts(target).values() if ctx.permissions}
+        org_ids |= {club.pk for club in elsewhere.office_clubs(target, rights_only=True)}
     with rls_bypass():
         # Mitgliederbereich, Anmeldung für andere Dienste, KI-Assistenten (access/elsewhere.py)
         org_ids |= elsewhere.org_ids(target)
@@ -479,11 +477,11 @@ def _catalog_org(request: Request) -> Organization | None:
     for org, _perms in organizations_for(request.user):
         if org.pk == org_id:
             return org
-    from portal.services import department_contexts
+    from . import elsewhere
 
-    for ctx in department_contexts(request.user).values():
-        if ctx.club.pk == org_id:
-            return ctx.club
+    for club in elsewhere.office_clubs(request.user):
+        if club.pk == org_id:
+            return club
     return None
 
 

@@ -4,9 +4,9 @@ import json
 
 from django.core.management.base import BaseCommand
 
-from core.keyinventory import KeyInventory
-from core.keyrotation import rotation_lock
 from core.tenancy import rls_bypass
+from datakeys.keyinventory import KeyInventory
+from datakeys.keyrotation import rotation_lock
 
 
 class Command(BaseCommand):

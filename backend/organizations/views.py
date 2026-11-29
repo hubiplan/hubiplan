@@ -216,7 +216,8 @@ class DepartmentViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
     def manager(self, request, *args, **kwargs):
         """Ersten Verwalter einrichten: Rolle „Leitung“ mit allen Rechten + Zugang."""
         from members.models import Membership
-        from portal.unit_manager import setup_unit_manager
+
+        from . import steps
 
         if ROLES_EDIT not in self.org_permissions:
             from rest_framework.exceptions import PermissionDenied
@@ -233,7 +234,7 @@ class DepartmentViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
         )
         if membership is None:
             raise serializers.ValidationError({"member": gettext("Unbekanntes Mitglied.")})
-        result = setup_unit_manager(self.org, unit, membership, request.user)
+        result = steps.run("portal.setup_unit_manager", self.org, unit, membership, request.user)
         return Response(
             {
                 "email": result.email,
@@ -291,9 +292,9 @@ class DepartmentViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
                     instance,
                 )
             )
-        from finance.services import finance_records_of
+        from . import facts
 
-        if what := finance_records_of(instance):
+        if what := facts.ask("finance.records_of", instance):
             raise serializers.ValidationError(
                 fill(
                     "{e_Diese} hat " + what + " und kann deshalb nicht gelöscht werden "

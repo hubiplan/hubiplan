@@ -11,8 +11,8 @@ from django.db import transaction
 from django.utils import timezone
 
 from core import crypto
-from core.keyrotation import Rotation
 from core.models import DataKey, DataKeyRotation
+from datakeys.keyrotation import Rotation
 from organizations.models import Organization
 
 

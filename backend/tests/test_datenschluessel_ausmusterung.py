@@ -17,9 +17,9 @@ from django.db.migrations.executor import MigrationExecutor
 from core import crypto
 from core.encfields import encrypt_text_with_key
 from core.fieldcompat import require_key_rotation_support
-from core.keyinventory import KeyInventory
 from core.models import DataKey, DataKeyRotation
 from core.tenancy import rls_bypass
+from datakeys.keyinventory import KeyInventory
 from exchange.models import ImportJob, private_storage
 from members.models import Person
 
