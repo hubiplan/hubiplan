@@ -154,6 +154,10 @@ function OccurrencePanel({
     (x) => new Date(x.original_start).getTime() === new Date(occurrence.original_start).getTime(),
   )
 
+  // Was hier angezeigt wird, geht mit: hat inzwischen jemand anderes diesen Termin geändert,
+  // lehnt der Server ab, statt dessen Änderung zu überschreiben
+  const seen = exception ?? null
+
   async function run(action: () => Promise<EventDetail>) {
     setError(null)
     try {
@@ -207,6 +211,7 @@ function OccurrencePanel({
                     starts_at: toApi(date, event.all_day ? '00:00' : start),
                     ends_at: event.all_day ? null : toApi(date, end),
                     note,
+                    seen,
                   }),
                 )
               }
@@ -240,6 +245,7 @@ function OccurrencePanel({
                     original_start: original,
                     is_cancelled: true,
                     note: reason,
+                    seen,
                   }),
                 )
               }}
@@ -251,7 +257,7 @@ function OccurrencePanel({
             <button
               type="button"
               className="button button-ghost"
-              onClick={() => run(() => eventApi.resetOccurrence(base, event.id, original))}
+              onClick={() => run(() => eventApi.resetOccurrence(base, event.id, original, seen))}
             >
               {t('Wie in der Serie')}
             </button>

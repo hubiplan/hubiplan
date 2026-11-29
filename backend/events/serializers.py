@@ -157,6 +157,15 @@ class EventWriteSerializer(ModelCleanMixin, serializers.ModelSerializer):
         return super().validate(attrs)
 
 
+class SeenExceptionSerializer(serializers.Serializer):
+    """Abweichung, wie die Oberfläche sie zuletzt gesehen hat (Schutz vor Überschreiben)."""
+
+    is_cancelled = serializers.BooleanField(default=False)
+    starts_at = serializers.DateTimeField(required=False, allow_null=True)
+    ends_at = serializers.DateTimeField(required=False, allow_null=True)
+    note = serializers.CharField(max_length=300, required=False, allow_blank=True)
+
+
 class ExceptionSerializer(serializers.Serializer):
     original_start = serializers.DateTimeField()
     is_cancelled = serializers.BooleanField(default=False)

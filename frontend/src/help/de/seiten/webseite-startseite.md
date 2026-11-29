@@ -100,3 +100,5 @@ Mit dem Recht „Inhalte bearbeiten“ ändert ihr den Inhalt der eigenen Abschn
 **Bearbeiten** öffnet einen Abschnitt, **Übernehmen** speichert die Änderung in den Entwurf. Besucher sehen weiter den bisherigen Stand, bis ihr **Veröffentlichen** wählt.
 
 Enthält der Entwurf auch Änderungen an der Gestaltung, etwa ein anderes Design, kann ihn nur die Webseitenverwaltung veröffentlichen. Eure Änderungen am Inhalt bleiben im Entwurf und gehen dann mit online.
+
+Arbeiten zwei Personen gleichzeitig an der Startseite, bleiben beide Änderungen erhalten, solange sie verschiedene Abschnitte betreffen. Haben beide denselben Abschnitt geändert, speichert HUBIplan die spätere Eingabe nicht und meldet, dass der Abschnitt inzwischen geändert wurde. Ladet dann die Seite neu und tragt die Änderung noch einmal ein.

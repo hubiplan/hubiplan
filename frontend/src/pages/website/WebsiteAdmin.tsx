@@ -47,7 +47,7 @@ function HomeContentCard({
   async function save(next: HomeSection[]) {
     setError(null)
     try {
-      onReset(await websiteApi.saveHomeContent(org.id, next))
+      onReset(await websiteApi.saveHomeContent(org.id, next, value))
     } catch (err) {
       setError(errorMessage(err))
     }

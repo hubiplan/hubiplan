@@ -424,10 +424,20 @@ export const eventApi = {
       starts_at?: string | null
       ends_at?: string | null
       note?: string
+      /** Abweichung, wie sie angezeigt wurde (null = keine): Schutz vor Überschreiben */
+      seen?: SeriesException | null
     },
   ) => api.put<EventDetail>(`${base}events/${id}/occurrence/`, data),
-  resetOccurrence: (base: CalendarBase, id: number, originalStart: string) =>
-    api.delWith<EventDetail>(`${base}events/${id}/occurrence/`, { original_start: originalStart }),
+  resetOccurrence: (
+    base: CalendarBase,
+    id: number,
+    originalStart: string,
+    seen?: SeriesException | null,
+  ) =>
+    api.delWith<EventDetail>(`${base}events/${id}/occurrence/`, {
+      original_start: originalStart,
+      ...(seen === undefined ? {} : { seen }),
+    }),
   upload: (base: CalendarBase, id: number, file: File) => {
     const form = new FormData()
     form.append('file', file)

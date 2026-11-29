@@ -464,6 +464,8 @@ class TestSerien:
             content_type=JSON,
         )
         assert resp.status_code == 200, resp.json()
+        seen = dict(resp.json()["exceptions"][0])
+        seen.pop("original_start")
         resp = c.put(
             url,
             {
@@ -492,6 +494,30 @@ class TestSerien:
             (26, False, False),
         ]
         assert items[1]["note"] == "Feiertag"
+        # Gleichzeitiges Bearbeiten: wer noch „keine Abweichung“ sieht, überschreibt nichts
+        stale = {"original_start": "2026-05-12T19:00:00", "is_cancelled": True, "seen": None}
+        resp = c.put(url, stale, content_type=JSON)
+        assert resp.status_code == 409
+        resp = c.delete(
+            url,
+            {
+                "original_start": "2026-05-12T19:00:00",
+                "seen": {"is_cancelled": True, "starts_at": None, "ends_at": None, "note": "alt"},
+            },
+            content_type=JSON,
+        )
+        assert resp.status_code == 409
+        resp = c.put(
+            url,
+            {
+                "original_start": "2026-05-12T19:00:00",
+                "is_cancelled": True,
+                "note": "Feiertag",
+                "seen": seen,
+            },
+            content_type=JSON,
+        )
+        assert resp.status_code == 200, resp.json()
         # Zurücksetzen
         resp = c.delete(url, {"original_start": "2026-05-12T19:00:00"}, content_type=JSON)
         assert resp.status_code == 200
