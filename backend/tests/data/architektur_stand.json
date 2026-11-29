@@ -1,11 +1,7 @@
 {
   "rueckwaerts": [
-    "access -> billing",
-    "access -> cards",
     "access -> changes",
     "access -> exchange",
-    "access -> feeproofs",
-    "access -> finance",
     "access -> honors",
     "access -> members",
     "access -> portal",
@@ -16,7 +12,6 @@
     "core -> outbox",
     "organizations -> admission",
     "organizations -> billing",
-    "organizations -> cards",
     "organizations -> changes",
     "organizations -> circulars",
     "organizations -> competitions",

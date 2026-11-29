@@ -2,7 +2,7 @@
 (docs/architektur.md). Fehlt eine Anmeldung, fiele eine Prüfung still weg; das hält dieser
 Test fest."""
 
-from access import elsewhere
+from access import elsewhere, modules
 from accounts import member_access
 from members import auskunft
 from organizations import setup_status
@@ -40,3 +40,9 @@ def test_mitgliederzugaenge_sind_bei_den_konten_angemeldet():
 
 def test_export_fuer_die_ausgliederung_ist_angemeldet():
     assert spinoff._exporter is not None
+
+
+def test_fachmodule_melden_schalter_und_anbindungen_an():
+    assert set(modules._services) == {e.needs_service for e in modules.EXTRAS if e.needs_service}
+    assert set(modules._stores) == {e.store for e in modules.EXTRAS if e.store != "org"}
+    assert set(modules._org_flags) == {"donations_enabled", "fee_proofs_enabled"}

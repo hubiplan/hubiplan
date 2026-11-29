@@ -377,9 +377,9 @@ class MemberSettingsSerializer(OrganizationSerializer):
 
     def get_wallet_available(self, obj) -> bool:
         """Hat der Betreiber Apple oder Google Wallet eingerichtet?"""
-        from cards import apple, wallet
+        from access.modules import service_available
 
-        return wallet.enabled() or apple.enabled()
+        return service_available("wallet")
 
 
 class ThemeSerializer(serializers.ModelSerializer):

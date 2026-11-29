@@ -430,32 +430,56 @@ EXTRAS: tuple[Extra, ...] = (
 EXTRA_BY_ID: dict[str, Extra] = {e.id: e for e in EXTRAS}
 
 
+# Die Fachmodule melden in ihrer ``apps.py`` an, was die Modulverwaltung von ihnen wissen muss:
+# ob eine Anbindung auf der Instanz eingerichtet ist (``needs_service``), wo ein Schalter liegt,
+# der nicht an der Einheit selbst steht (``store``), und Angaben zur Einheit für die Oberfläche.
+_services: dict = {}
+_stores: dict = {}
+_org_flags: dict = {}
+
+
+def register_service(name: str, available) -> None:
+    """``available()``: Ist die Anbindung auf dieser Instanz eingerichtet?"""
+    _services[name] = available
+
+
+def register_store(name: str, *, target, is_on) -> None:
+    """``target(org)``: Objekt, an dem der Schalter steht. ``is_on(org, field)``: Ist er an?"""
+    _stores[name] = (target, is_on)
+
+
+def register_org_flag(name: str, flag) -> None:
+    """``flag(org)``: Angabe zur Einheit; der Aufrufer hat den Zeilenschutz gesetzt."""
+    _org_flags[name] = flag
+
+
+def service_available(name: str) -> bool:
+    """Ohne Anmeldung gilt die Anbindung als nicht eingerichtet."""
+    available = _services.get(name)
+    return bool(available and available())
+
+
+def org_flag(name: str, org) -> bool:
+    flag = _org_flags.get(name)
+    return bool(flag and flag(org))
+
+
 def extra_available(extra: Extra) -> bool:
     """Gibt es die Zusatzfunktion auf dieser Instanz (Anbindung eingerichtet)?"""
-    if extra.needs_service == "wallet":
-        from cards import apple, wallet
-
-        return wallet.enabled() or apple.enabled()
-    if extra.needs_service == "fints":
-        from finance.bankweg import fints_available
-
-        return fints_available()
+    if extra.needs_service:
+        return service_available(extra.needs_service)
     return True
 
 
 def _extra_target(org, extra: Extra):
-    if extra.store == "billing":
-        from billing.services import settings_for
-
-        return settings_for(org)
+    if extra.store != "org":
+        return _stores[extra.store][0](org)
     return org
 
 
 def extra_on(org, extra: Extra) -> bool:
-    if extra.store == "billing":
-        from billing.models import BillingSettings
-
-        return BillingSettings.objects.filter(organization=org, **{extra.field: True}).exists()
+    if extra.store != "org":
+        return bool(_stores[extra.store][1](org, extra.field))
     return bool(getattr(org, extra.field))
 
 
