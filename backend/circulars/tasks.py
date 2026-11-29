@@ -23,6 +23,14 @@ def fetch_inbound() -> int:
 
 
 @shared_task
+def purge_inbound() -> int:
+    """Täglich: alte Eingänge an Mailverteiler löschen."""
+    from . import inbound
+
+    return inbound.purge_inbound()
+
+
+@shared_task
 def resume_stalled() -> int:
     """Hängengebliebene Rundschreiben weiterversenden (alle 15 Minuten)."""
     return services.resume_stalled()

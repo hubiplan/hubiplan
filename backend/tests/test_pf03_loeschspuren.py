@@ -13,6 +13,7 @@ import pytest
 from django.utils import timezone
 
 from admission.services import store_pdf
+from circulars.inbound import purge_inbound
 from circulars.models import Circular, CircularRecipient, InboundMail
 from core.tenancy import rls_bypass, tenant_context
 from events.models import Event, EventResponse
@@ -20,7 +21,7 @@ from helpers.models import Duty, HelperPlan, Shift, ShiftAssignment
 from members.models import Membership
 from members.workflows import NAME_PURGED, purge_membership
 from outbox.models import EMPTIED, OutgoingMail
-from outbox.purge import SUBJECT_EMPTIED, purge_inbound, purge_sent
+from outbox.purge import SUBJECT_EMPTIED, purge_sent
 from qualifications.models import Qualification, QualificationType
 
 from .factories import make_member, make_org
