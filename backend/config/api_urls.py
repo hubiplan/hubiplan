@@ -1,7 +1,7 @@
 from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
-from access import accounts_view, module_views, office_views
+from access import module_views
 from access import views as access_views
 from access.module_gate import gate, gate_names, needs_module
 from accounts import (
@@ -62,6 +62,7 @@ from members import (
     federation_views,
     household_views,
     jubilee_views,
+    office_views,
     open_tasks,
     photo_views,
     statistics_views,
@@ -118,6 +119,7 @@ from outbox import views as outbox_views
 from partnerapi import urls as partner_urls
 from peering import urls as peering_urls
 from pinboard import portal as pinboard_portal
+from portal import accounts_view
 from portal import start as portal_start
 from portal import views as portal_views
 from qualifications import views as qualification_views

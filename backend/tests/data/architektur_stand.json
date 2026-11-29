@@ -1,15 +1,11 @@
 {
   "rueckwaerts": [
-    "access -> changes",
-    "access -> exchange",
-    "access -> honors",
     "access -> members",
     "access -> portal",
     "core -> members",
     "core -> organizations",
     "core -> outbox",
     "organizations -> billing",
-    "organizations -> circulars",
     "organizations -> expenses",
     "organizations -> finance",
     "organizations -> members",

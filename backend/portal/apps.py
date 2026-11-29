@@ -18,3 +18,7 @@ class PortalConfig(AppConfig):
         from accounts import member_access
 
         member_access.register(user_ids=signals.access_user_ids, org_ids=signals.access_org_ids)
+
+        from access import module_gate
+
+        module_gate.register_access_unit(signals.access_unit)

@@ -443,10 +443,9 @@ class AuditEntrySerializer(serializers.ModelSerializer):
 
 
 def change_set_map(entries) -> dict:
-    from changes.models import ChangeSet
+    from audit import undo
 
-    ids = {e.change_set for e in entries if e.change_set}
-    return {cs.pk: cs for cs in ChangeSet.objects.filter(pk__in=ids)}
+    return undo.change_sets(entries)
 
 
 class AuditListView(_OrgContextMixin, OrgScopedMixin, generics.ListAPIView):

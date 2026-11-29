@@ -12,3 +12,20 @@ class CircularsConfig(AppConfig):
         from .services import pending_recipients
 
         rate.register_pending(pending_recipients)
+
+        from organizations import facts
+
+        facts.register("circulars.address_in_use", _address_in_use)
+        facts.register("circulars.local_part", _local_part)
+
+
+def _address_in_use(local: str) -> bool:
+    from .inbound import lists_with
+
+    return lists_with(local).exists()
+
+
+def _local_part(value: str) -> str:
+    from .inbound import plain_local
+
+    return plain_local(value)

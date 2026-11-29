@@ -15,8 +15,18 @@ class ChangesConfig(AppConfig):
 
         facts.register("changes.retention_days", _retention_days)
 
+        from audit import undo
+
+        undo.register_lookup(_change_sets)
+
 
 def _retention_days() -> int:
     from .models import RETENTION_DAYS
 
     return RETENTION_DAYS
+
+
+def _change_sets(ids) -> dict:
+    from .models import ChangeSet
+
+    return {cs.pk: cs for cs in ChangeSet.objects.filter(pk__in=ids)}

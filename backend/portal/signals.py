@@ -25,3 +25,11 @@ def access_user_ids():
     from .models import PortalAccess
 
     return PortalAccess.objects.values("user_id")
+
+
+def access_unit(access_id):
+    """Einheit eines Zugangs zum Mitgliederbereich (für die Modulsperre der Pfade)."""
+    from .models import PortalAccess
+
+    access = PortalAccess.objects.select_related("organization").filter(pk=access_id).first()
+    return access.organization if access else None
