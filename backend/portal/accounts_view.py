@@ -18,12 +18,11 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin, has_needed
+from access.catalog import LOGINS_EDIT, LOGINS_VIEW, ROLES_EDIT, ROLES_MANAGE, ROLES_VIEW
+from access.models import RoleAssignment
 from accounts.mfa_policy import has_mfa
 from accounts.tokens import INVITATION_DAYS, is_invitation
 from audit.log import record
-
-from .catalog import LOGINS_EDIT, LOGINS_VIEW, ROLES_EDIT, ROLES_MANAGE, ROLES_VIEW
-from .models import RoleAssignment
 
 ROLES_WRITE = (ROLES_MANAGE, ROLES_EDIT)
 MAX_RESEND = 200
@@ -36,7 +35,8 @@ def _name(person) -> str:
 def collect(org, perms: set[str]) -> dict[int, dict]:
     """Konten der Einheit, je Konto eine Zeile (intern mit Rolle und Zugang)."""
     from members.models import Membership
-    from portal.models import PortalAccess
+
+    from .models import PortalAccess
 
     rows: dict[int, dict] = {}
 
@@ -142,7 +142,8 @@ class AccountsResendView(OrgScopedMixin, APIView):
     @transaction.atomic
     def post(self, request, org_id: int):
         from accounts.invitations import send_invitation
-        from portal.services import send_access_mail
+
+        from .services import send_access_mail
 
         data = ResendSerializer(data=request.data)
         data.is_valid(raise_exception=True)

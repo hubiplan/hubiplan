@@ -16,20 +16,25 @@ from django.utils.translation import gettext
 
 from .modules import module_on
 
+# Einheit zu einem Zugang des Mitgliederbereichs (``access_id`` im Pfad): Der Mitgliederbereich
+# meldet die Auflösung in seiner ``apps.py`` an. Ohne Anmeldung gibt es keine Einheit, der
+# Pfad antwortet dann mit 404.
+_access_unit = None
+
+
+def register_access_unit(resolver) -> None:
+    """``resolver(access_id)`` liefert die Einheit des Zugangs oder ``None``."""
+    global _access_unit
+    _access_unit = resolver
+
 
 def _unit_of(kwargs):
     from core.tenancy import rls_bypass
     from organizations.models import Organization
-    from portal.models import PortalAccess
 
     with rls_bypass():
         if "access_id" in kwargs:
-            access = (
-                PortalAccess.objects.select_related("organization")
-                .filter(pk=kwargs["access_id"])
-                .first()
-            )
-            return access.organization if access else None
+            return _access_unit(kwargs["access_id"]) if _access_unit else None
         pk = kwargs.get("org_id", kwargs.get("dept_id"))
         if pk is None:
             return None

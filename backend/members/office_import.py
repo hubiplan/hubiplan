@@ -19,12 +19,12 @@ import datetime
 from django.db.models import Q
 from django.utils.translation import gettext
 
+from access.models import Role, RoleAssignment
 from exchange.reading import ReadError, read_table
 from honors.importer import Matcher, _plain, _too_long, _year
-from members.models import today
 from organizations.terms import department_terms
 
-from .models import Role, RoleAssignment
+from .models import today
 
 MAX_ROWS = 3000
 NAME_MAX = 200

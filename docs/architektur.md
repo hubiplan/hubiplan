@@ -64,6 +64,10 @@ Der Kern selbst importiert keine Rechte, kein Protokoll und keinen Postausgang: 
 Anfragen (`access/api_base.py`, `access/reorder.py`) liegen bei den Rechten, und der Postausgang
 meldet den Versand der Alarm-Mails bei `core/alarm.py` an.
 
+Was zu einem Fachmodul gehört, liegt auch dort, selbst wenn es Rollen oder Konten berührt: der
+Ämter-Import bei den Mitgliedern (`members/office_import.py`), die Kontenliste beim
+Mitgliederbereich (`portal/accounts_view.py`).
+
 Was alle Schichten brauchen, liegt im Kern: der Kontext der Änderungsverfolgung
 (`core/change_context.py`; das Mitschreiben selbst bleibt im Bereich `changes`) und der private
 Speicher für Dateien (`core/privatefiles.py`).

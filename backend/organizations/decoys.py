@@ -295,16 +295,16 @@ class DecoyMiddleware:
 
 
 def _local(first: str, last: str) -> str:
-    from circulars.inbound import plain_local
+    from . import facts
 
-    return re.sub(r"[^a-z0-9.]", "", plain_local(f"{first}.{last}"))
+    return re.sub(r"[^a-z0-9.]", "", facts.ask("circulars.local_part", f"{first}.{last}"))
 
 
 def _free_address(first: str, last: str) -> str:
     """Adresse an der Verteiler-Domain, die kein Verteiler und kein Konto benutzt."""
     from django.contrib.auth import get_user_model
 
-    from circulars import inbound
+    from . import facts
 
     domain = _domain()
     if not domain:
@@ -313,7 +313,7 @@ def _free_address(first: str, last: str) -> str:
     for suffix in ("", *(str(secrets.randbelow(90) + 10) for _ in range(5))):
         address = f"{local}{suffix}@{domain}"
         taken = (
-            inbound.lists_with(f"{local}{suffix}").exists()
+            facts.ask("circulars.address_in_use", f"{local}{suffix}")
             or get_user_model().objects.filter(email__iexact=address).exists()
             or decoy_for_address(address) is not None
         )

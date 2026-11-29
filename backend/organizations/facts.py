@@ -14,6 +14,8 @@ from collections.abc import Callable
 NAMES = {
     "admission.privacy": "Pflichtangaben des Online-Mitgliedsantrags (dict oder None)",
     "changes.retention_days": "Aufbewahrung des Rückgängig-Speichers in Tagen",
+    "circulars.address_in_use": "Adressteil vor dem @ gehört zu einem Mailverteiler",
+    "circulars.local_part": "Adressteil vor dem @, klein und ohne Umlaute",
     "competitions.facilities": "gültige Kennungen der Schießmöglichkeiten",
     "customfields.in_use": "Einheit hat eigene Felder",
     "letterhead.shows_board": "Briefbogen nennt Funktionsträger",

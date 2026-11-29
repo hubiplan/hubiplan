@@ -221,7 +221,8 @@ class RoleAssignment(Versioned):
     valid_from = models.DateField("von", default=timezone.localdate)
     valid_until = models.DateField("bis", null=True, blank=True)
     # Früherer Amtsinhaber ohne Konto und ohne Mitgliedschaft (Ralf 2026-10-31): nur Name,
-    # Zeitraum jahresgenau (1. 1. von bis 1. 1. bis), immer abgeschlossen. Siehe access/offices.py.
+    # Zeitraum jahresgenau (1. 1. von bis 1. 1. bis), immer abgeschlossen.
+    # Siehe members/office_import.py.
     name = EncryptedCharField("Name (früherer Inhaber)", max_length=200, blank=True, strict=True)
     # Freie Namen ohne Akte erscheinen auf der Webseite nur mit Häkchen (FQ-19, Ralf 01.11.).
     name_public = models.BooleanField(

@@ -16,7 +16,7 @@ Mitgliedschaft), optional mit einer Mitgliedsakte verknüpft (auch ehemalige Mit
 - Heutige Inhaber vergibt man wie bisher unter Einstellungen › Rollen bzw. bei der
   Untereinheit; sie sind unter Ämter nur zu sehen, nicht zu ändern.
 - Rechte: lesen mit „Mitglieder ansehen“, ändern und importieren mit „Mitglieder bearbeiten“.
-- Code: `backend/access/offices.py`, `backend/access/office_views.py`,
+- Code: `backend/members/office_import.py`, `backend/members/office_views.py`,
   `frontend/src/pages/members/OfficesPage.tsx`.
 
 ## Import

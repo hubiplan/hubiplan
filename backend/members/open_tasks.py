@@ -372,8 +372,8 @@ def bookkeeping_tasks(org: Organization, perms: set[str]) -> list[dict]:
 
 def account_tasks(org: Organization, perms: set[str]) -> list[dict]:
     """Konten, deren Einladung abgelaufen ist (Menüprüfung 2, N-03)."""
-    from access.accounts_view import account_data, collect
     from access.catalog import ROLES_MANAGE
+    from portal.accounts_view import account_data, collect
 
     if ROLES_MANAGE not in perms:
         return []

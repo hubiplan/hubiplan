@@ -18,15 +18,15 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
+from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
+from access.models import Role
 from audit.log import diff, record, snapshot
 from changes import idempotency
 from core.versioning import check_request, stale_text
-from members.models import Membership, Person
 from organizations.models import Department, Organization
 
-from . import offices
-from .catalog import MEMBERS_EDIT, MEMBERS_VIEW
-from .models import Role
+from . import office_import as offices
+from .models import Membership, Person
 
 
 class _OfficesMixin(OrgScopedMixin):
