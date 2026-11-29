@@ -176,7 +176,7 @@ VERWALTUNG_LISTEN = (
     "honorary-titles/",
     "qualifications/",
     "obligations/",
-    "events/?from={von}&to={bis}",
+    "events/?from={von}&to={jahr}",
     "finance/accounts/",
     "finance/categories/",
     "finance/bookings/?page=1&page_size=30",
@@ -239,8 +239,9 @@ def vorstand_app(club) -> tuple[Client, Client]:
     return geraet, app(frei.json()["token"])
 
 
-def verwaltung(club) -> list[tuple[str, str, object]]:
-    """(Adresse mit Platzhaltern, echter Pfad, Antwort) für die Verwaltung des Vorstands."""
+def verwaltung(club, mitglied: int) -> list[tuple[str, str, object]]:
+    """(Adresse mit Platzhaltern, echter Pfad, Antwort) für die Verwaltung des Vorstands.
+    ``mitglied``: das Prüfmitglied; seine Akte zeigt Mandat und Foto."""
     geraet, client = vorstand_app(club)
     out: list[tuple[str, str, object]] = []
 
@@ -259,12 +260,25 @@ def verwaltung(club) -> list[tuple[str, str, object]]:
     basis = f"{VERWALTUNG}u/{club.pk}/"
     muster = f"{VERWALTUNG}u/<einheit>/"
     heute = timezone.localdate()
-    zeit = {"von": heute.isoformat(), "bis": (heute + datetime.timedelta(days=45)).isoformat()}
+    zeit = {
+        "von": heute.isoformat(),
+        "bis": (heute + datetime.timedelta(days=45)).isoformat(),
+        "jahr": (heute + datetime.timedelta(days=365)).isoformat(),
+    }
     listen = {}
     for pfad in VERWALTUNG_LISTEN:
         listen[pfad.split("?")[0]] = hole(muster + pfad, basis + pfad.format(**zeit))
     for liste, schluessel, adressen in VERWALTUNG_EINZELN:
-        for nummer in _nummern(listen.get(liste), schluessel)[:JE_LISTE]:
+        nummern = _nummern(listen.get(liste), schluessel)
+        if liste == "members/":
+            nummern = [mitglied, *nummern]
+        elif liste == "events/":
+            # Termine mit Rückmeldung zuerst: Ihre Einzelansicht zeigt die meisten Felder
+            mit = _nummern(
+                {"items": [t for t in listen[liste]["items"] if t.get("rsvp_enabled")]}, "items"
+            )
+            nummern = [*mit, *(n for n in nummern if n not in mit)]
+        for nummer in nummern[:JE_LISTE]:
             for einzeln in adressen:
                 hole(muster + einzeln, basis + einzeln.replace("<id>", str(nummer)))
     return out
@@ -285,7 +299,7 @@ def alle_abrufe() -> list[tuple[str, str, str, object]]:
             re.sub(r"/admin/u/\d+/", "/admin/u/<einheit>/", pfad),
             antwort,
         )
-        for name, pfad, antwort in verwaltung(club)
+        for name, pfad, antwort in verwaltung(club, beispiele[0][1].membership_id)
     ]
     return out
 
