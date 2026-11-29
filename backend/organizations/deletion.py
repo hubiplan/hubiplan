@@ -19,7 +19,6 @@ import logging
 
 from django.apps import apps
 from django.db import models, transaction
-from django.db.models import Max, Min
 from django.db.models.deletion import Collector
 from django.utils import timezone
 from django.utils.translation import gettext
@@ -27,8 +26,8 @@ from rest_framework import serializers
 
 from core.files import delete_on_commit
 from core.tenancy import rls_bypass
-from finance import gobd
 
+from . import facts, steps
 from .models import Organization
 
 logger = logging.getLogger(__name__)
@@ -75,79 +74,22 @@ def subtree(org) -> list[Organization]:
     return [org, *(units[pk] for pk in ids if pk in units)]
 
 
-def _finance_dates(org) -> tuple[datetime.date | None, datetime.date | None]:
-    """Frühester und spätester Tag mit Finanzdaten der Einheit (eigener Datenbereich)."""
-    from billing.models import DebitRun, Dunning, IncomingInvoice, Invoice
-    from expenses.models import ExpenseClaim
-    from finance import bank_originals
-    from finance.models import (
-        Booking,
-        CashCount,
-        CashReceipt,
-        Donation,
-        DonationStatement,
-        ReserveMovement,
-    )
-    from music.models import EngagementDocument, PayoutRun, PerformanceAccount
-
-    sources = [
-        (Booking, "date"),
-        (Invoice, "date"),
-        (Dunning, "date"),
-        (DebitRun, "collection_date"),
-        (IncomingInvoice, "created_at__date"),
-        (CashCount, "date"),
-        (CashReceipt, "receipt_date"),
-        (Donation, "date"),
-        (DonationStatement, "issued_on"),
-        (ReserveMovement, "date"),
-        (ExpenseClaim, "created_at__date"),
-        (EngagementDocument, "created_at__date"),
-        (PayoutRun, "execution_date"),
-        (PerformanceAccount, "date"),
-    ]
-    days: list[datetime.date] = []
-    for model, field in sources:
-        found = model._base_manager.filter(organization=org).aggregate(
-            first=Min(field), last=Max(field)
-        )
-        days.extend(d for d in found.values() if d)
-    statements = (
-        bank_originals.queryset(org)
-        .exclude(source="")
-        .aggregate(first=Min("original_first_day"), last=Max("original_last_day"))
-    )
-    days.extend(d for d in statements.values() if d)
-    days = [d.date() if isinstance(d, datetime.datetime) else d for d in days]
-    if not days:
-        return None, None
-    return min(days), max(days)
-
-
 def retention(org) -> dict:
     """Bis wann Bücher und Belege der Einheit und ihrer Untereinheiten aufzubewahren sind.
 
     ``until`` ist der erste Tag, an dem alle Fristen abgelaufen sind (``None``: keine
-    Finanzdaten). ``holds`` nennt Geschäftsjahre mit Löschsperre."""
-    from finance.models import YearClosing
-    from finance.retention import due_dates
-
+    Finanzdaten). ``holds`` nennt Geschäftsjahre mit Löschsperre. Die Fristen selbst kennt
+    die Kasse (``finance.retention.erase_retention``)."""
     until: datetime.date | None = None
     holds: list[dict] = []
     with rls_bypass():
         for unit in subtree(org):
-            first, last = _finance_dates(unit)
-            years = set(
-                YearClosing.objects.filter(organization=unit).values_list("year", flat=True)
-            )
-            if first and last:
-                years |= set(range(unit.fiscal_year_of(first), unit.fiscal_year_of(last) + 1))
-            for year in sorted(years):
-                documents_from, records_from = due_dates(unit, year)
-                end = max(documents_from, records_from)
+            end, hold_years = facts.ask("finance.erase_retention", unit)
+            if end is not None:
                 until = end if until is None else max(until, end)
-            for closing in YearClosing.objects.filter(organization=unit).exclude(retention_hold=""):
-                holds.append({"unit": unit.name, "year": unit.fiscal_label(closing.year)})
+            holds.extend(
+                {"unit": unit.name, "year": unit.fiscal_label(year)} for year in hold_years
+            )
     return {"until": until, "holds": holds}
 
 
@@ -308,7 +250,7 @@ def _erase_one(org) -> None:
             fields = [f for f in model._meta.fields if isinstance(f, models.FileField)]
             for instance in instances:
                 delete_on_commit(*(getattr(instance, f.name) for f in fields))
-        gobd.release_unit(org.pk)
+        steps.run("finance.release_unit", org.pk)
         collector.delete()
     except (models.ProtectedError, models.RestrictedError) as exc:
         raise serializers.ValidationError(

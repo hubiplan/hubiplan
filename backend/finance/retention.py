@@ -26,7 +26,7 @@ import datetime
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
-from django.db.models import CharField, Max
+from django.db.models import CharField, Max, Min
 from django.db.models.functions import Cast
 from django.utils import timezone
 from django.utils.translation import gettext
@@ -611,3 +611,74 @@ def purge(org, year: int, user) -> dict:
         },
     )
     return {"done": what, "counts": counts}
+
+
+def record_days(org) -> tuple[datetime.date | None, datetime.date | None]:
+    """Frühester und spätester Tag mit Finanzdaten der Einheit (eigener Datenbereich)."""
+    from billing.models import DebitRun, Dunning, IncomingInvoice, Invoice
+    from expenses.models import ExpenseClaim
+    from music.models import EngagementDocument, PayoutRun, PerformanceAccount
+
+    from .models import (
+        Booking,
+        CashCount,
+        CashReceipt,
+        Donation,
+        DonationStatement,
+        ReserveMovement,
+    )
+
+    sources = [
+        (Booking, "date"),
+        (Invoice, "date"),
+        (Dunning, "date"),
+        (DebitRun, "collection_date"),
+        (IncomingInvoice, "created_at__date"),
+        (CashCount, "date"),
+        (CashReceipt, "receipt_date"),
+        (Donation, "date"),
+        (DonationStatement, "issued_on"),
+        (ReserveMovement, "date"),
+        (ExpenseClaim, "created_at__date"),
+        (EngagementDocument, "created_at__date"),
+        (PayoutRun, "execution_date"),
+        (PerformanceAccount, "date"),
+    ]
+    days: list[datetime.date] = []
+    for model, field in sources:
+        found = model._base_manager.filter(organization=org).aggregate(
+            first=Min(field), last=Max(field)
+        )
+        days.extend(d for d in found.values() if d)
+    statements = (
+        bank_originals.queryset(org)
+        .exclude(source="")
+        .aggregate(first=Min("original_first_day"), last=Max("original_last_day"))
+    )
+    days.extend(d for d in statements.values() if d)
+    days = [d.date() if isinstance(d, datetime.datetime) else d for d in days]
+    if not days:
+        return None, None
+    return min(days), max(days)
+
+
+def erase_retention(unit) -> tuple[datetime.date | None, list[int]]:
+    """Für das Löschen einer Einheit: erster Tag, an dem alle Aufbewahrungsfristen abgelaufen
+    sind (``None``: keine Finanzdaten), und die Geschäftsjahre mit Löschsperre.
+
+    Der Aufrufer liest ohne Zeilenschutz (``organizations.deletion.retention``)."""
+    from .models import YearClosing
+
+    until: datetime.date | None = None
+    first, last = record_days(unit)
+    years = set(YearClosing.objects.filter(organization=unit).values_list("year", flat=True))
+    if first and last:
+        years |= set(range(unit.fiscal_year_of(first), unit.fiscal_year_of(last) + 1))
+    for year in sorted(years):
+        end = max(due_dates(unit, year))
+        until = end if until is None else max(until, end)
+    holds = [
+        closing.year
+        for closing in YearClosing.objects.filter(organization=unit).exclude(retention_hold="")
+    ]
+    return until, holds

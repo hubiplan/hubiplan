@@ -4,8 +4,8 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import connection
 
 from core.crypto import KeyUnavailable
-from core.keyrotation import Rotation, rotation_lock
 from core.tenancy import rls_bypass
+from datakeys.keyrotation import Rotation, rotation_lock
 
 
 class Command(BaseCommand):

@@ -28,3 +28,18 @@ def org_ids(user) -> set[int]:
     for source in _sources.values():
         found |= set(source(user))
     return found
+
+
+_office_clubs: Callable | None = None
+
+
+def register_office_clubs(source: Callable) -> None:
+    """``source(user, rights_only)`` liefert die Vereine, in denen das Konto über ein Amt in
+    einer Untereinheit arbeitet (``rights_only``: nur Ämter mit Rechten)."""
+    global _office_clubs
+    _office_clubs = source
+
+
+def office_clubs(user, *, rights_only: bool = False) -> list:
+    """Vereine über Ämter in Untereinheiten. Ohne Anmeldung ein Programmfehler."""
+    return _office_clubs(user, rights_only)

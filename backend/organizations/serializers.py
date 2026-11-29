@@ -21,7 +21,7 @@ from access.catalog import (
 from access.models import Role, RoleAssignment
 from access.modules import apply_release, released_of, with_requirements
 
-from . import theme
+from . import facts, theme
 from .models import Department, DepartmentRole, InstanceAddress, Organization, PlatformSettings
 from .terms import department_terms, fill
 
@@ -222,8 +222,6 @@ class OrganizationSerializer(KeepsMembersMixin, ModelCleanMixin, serializers.Mod
     imprint_key = serializers.SerializerMethodField()
 
     def validate_shooting_facilities(self, value):
-        from . import facts
-
         facilities = facts.ask("competitions.facilities")
         if value is None or value == "infrastructure":
             return value
@@ -265,9 +263,7 @@ class OrganizationSerializer(KeepsMembersMixin, ModelCleanMixin, serializers.Mod
             attrs.get("fiscal_start_month", org.fiscal_start_month) != org.fiscal_start_month
             or attrs.get("fiscal_start_day", org.fiscal_start_day) != org.fiscal_start_day
         ):
-            from finance.models import Booking
-
-            if Booking.objects.filter(organization=org).exists():
+            if facts.ask("finance.has_bookings", org):
                 raise serializers.ValidationError(
                     {
                         "fiscal_start_month": gettext(
@@ -1100,7 +1096,6 @@ class InstanceAddressSerializer(serializers.ModelSerializer):
         from django.conf import settings
         from django.core.exceptions import ValidationError as DjangoValidationError
 
-        from . import facts
         from .addresses import clean_hostname
 
         try:

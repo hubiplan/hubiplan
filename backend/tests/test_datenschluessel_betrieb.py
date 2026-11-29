@@ -9,9 +9,9 @@ from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
 from core import crypto
-from core.keyrotation import Rotation
 from core.models import DataKey, DataKeyRotation
 from core.tenancy import rls_bypass
+from datakeys.keyrotation import Rotation
 from exchange.models import ImportJob
 
 

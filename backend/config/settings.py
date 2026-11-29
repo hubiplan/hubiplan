@@ -107,6 +107,7 @@ INSTALLED_APPS = [
     "portal",
     "finance",
     "datatransfer",
+    "datakeys",
     "billing",
     "cards",
     "statutes",

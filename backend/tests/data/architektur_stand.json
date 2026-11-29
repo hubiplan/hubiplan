@@ -1,15 +1,6 @@
 {
   "rueckwaerts": [
-    "access -> members",
-    "access -> portal",
-    "core -> members",
     "core -> organizations",
-    "core -> outbox",
-    "organizations -> billing",
-    "organizations -> expenses",
-    "organizations -> finance",
-    "organizations -> members",
-    "organizations -> music",
-    "organizations -> portal"
+    "organizations -> members"
   ]
 }

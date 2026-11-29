@@ -20,11 +20,12 @@ from django.db.migrations.executor import MigrationExecutor
 from audit.chain import seal, verify
 from audit.models import AuditEntry
 from changes.models import ChangeRecord, ChangeSet
-from core import crypto, keyrotation
+from core import crypto
 from core.encfields import encrypt_text_with_key
 from core.fieldcompat import require_key_rotation_support
 from core.models import DataKey, DataKeyRotation
 from core.tenancy import rls_bypass
+from datakeys import keyrotation
 from exchange.models import ImportJob, private_storage
 from members import personmarks, services
 from members.models import ContactDetails, Person
@@ -342,7 +343,7 @@ def test_datei_wird_vor_atomarem_austausch_vollstaendig_geprueft(orgs):
             )
             return replace(source, destination)
 
-        with patch("core.keyrotation.os.replace", inspect):
+        with patch("datakeys.keyrotation.os.replace", inspect):
             start(org)
 
 
@@ -557,7 +558,7 @@ def test_beschaedigter_zwischenspeicher_wird_nicht_als_fertige_datei_ersetzt(org
                     chunk = chunk[:-1] + bytes([chunk[-1] ^ 1])
                 yield chunk
 
-        with patch("core.keyrotation.crypto.encrypt_chunks", corrupted):
+        with patch("datakeys.keyrotation.crypto.encrypt_chunks", corrupted):
             with pytest.raises(CommandError, match="nicht vollständig lesbar"):
                 start(org)
         assert path.read_bytes() == before
@@ -577,7 +578,7 @@ def test_geaenderte_datei_wird_nicht_mit_einem_alten_stand_ersetzt(orgs):
             yield from original(*args)
             path.write_bytes(newer)
 
-        with patch("core.keyrotation.crypto.encrypt_chunks", concurrent):
+        with patch("datakeys.keyrotation.crypto.encrypt_chunks", concurrent):
             with pytest.raises(CommandError, match="Datei während"):
                 start(org)
         assert path.read_bytes() == newer
