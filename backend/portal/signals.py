@@ -11,3 +11,10 @@ def connect() -> None:
     from accounts.signals import links_revoked
 
     links_revoked.connect(_on_links_revoked, dispatch_uid="portal-links-revoked")
+
+
+def access_org_ids(user):
+    """Einheiten, in denen das Konto einen Zugang zum Mitgliederbereich hat."""
+    from .models import PortalAccess
+
+    return PortalAccess.objects.filter(user=user).values_list("organization_id", flat=True)

@@ -51,7 +51,10 @@ Braucht eine tiefere Schicht etwas aus einer höheren, meldet sich die höhere b
 Aufgaben, Geräte, Mitgliederbereich, Verbund und die Anmeldung für andere Dienste hängen sich in
 ihrer `signals.py` an. Ebenso melden die Fachmodule ihre Einrichtungspunkte in ihrer `apps.py`
 bei `organizations/setup_status.py` an (`setup.py` je Modul), und die Rundschreiben melden dem
-Postausgang ihre zugesagten Mails für die Stundengrenze (`outbox/rate.py`).
+Postausgang ihre zugesagten Mails für die Stundengrenze (`outbox/rate.py`). Zugänge außerhalb der
+Rollen (Mitgliederbereich, Anmeldung für andere Dienste, KI-Assistenten) melden ihre Bereiche bei
+`access/elsewhere.py` an. Fehlt eine Anmeldung, fiele eine Prüfung still weg; deshalb hält
+`backend/tests/test_schicht_anmeldungen.py` fest, wer sich wo anmeldet.
 
 Was alle Schichten brauchen, liegt im Kern: der Kontext der Änderungsverfolgung
 (`core/change_context.py`; das Mitschreiben selbst bleibt im Bereich `changes`) und der private

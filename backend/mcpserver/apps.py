@@ -5,3 +5,14 @@ class McpServerConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "mcpserver"
     verbose_name = "KI-Schnittstelle (MCP)"
+
+    def ready(self) -> None:
+        from access import elsewhere
+        from members import auskunft
+        from website import upload_views
+
+        from . import hooks
+
+        elsewhere.register("mcpserver", hooks.access_org_ids)
+        auskunft.register_account_part("ki_assistenten", hooks.account_part)
+        upload_views.register_grant_check(hooks.upload_link_ok)

@@ -7,4 +7,8 @@ class OidcConfig(AppConfig):
     verbose_name = "Anmeldung für andere Dienste (OpenID Connect)"
 
     def ready(self) -> None:
-        from . import signals  # noqa: F401
+        from access import elsewhere
+
+        from . import signals
+
+        elsewhere.register("oidc", signals.access_org_ids)

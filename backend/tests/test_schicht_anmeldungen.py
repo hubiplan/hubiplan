@@ -1,0 +1,31 @@
+"""Bereiche melden sich bei tieferen Schichten an, statt von ihnen importiert zu werden
+(docs/architektur.md). Fehlt eine Anmeldung, fiele eine Prüfung still weg; das hält dieser
+Test fest."""
+
+from access import elsewhere
+from members import auskunft
+from organizations import setup_status
+from outbox import rate
+from website import upload_views
+
+
+def test_zugaenge_ausserhalb_der_rollen_sind_angemeldet():
+    assert elsewhere.registered() == ("mcpserver", "oidc", "portal")
+
+
+def test_auskunft_kennt_die_ki_assistenten():
+    assert "ki_assistenten" in auskunft._account_parts
+
+
+def test_hochladelinks_der_assistenten_werden_geprueft():
+    assert upload_views._grant_checks
+
+
+def test_hochladelink_ohne_pruefung_gilt_nicht(monkeypatch):
+    monkeypatch.setattr(upload_views, "_grant_checks", [])
+    assert upload_views._grant_ok(object()) is False
+
+
+def test_einrichtungspunkte_und_stundengrenze_sind_angemeldet():
+    assert set(setup_status._parts) == set(setup_status.ORDER)
+    assert rate._pending

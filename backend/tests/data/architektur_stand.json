@@ -7,9 +7,7 @@
     "access -> feeproofs",
     "access -> finance",
     "access -> honors",
-    "access -> mcpserver",
     "access -> members",
-    "access -> oidc",
     "access -> portal",
     "accounts -> portal",
     "core -> access",
@@ -17,7 +15,6 @@
     "core -> members",
     "core -> organizations",
     "core -> outbox",
-    "members -> mcpserver",
     "organizations -> admission",
     "organizations -> billing",
     "organizations -> cards",
@@ -32,7 +29,6 @@
     "organizations -> music",
     "organizations -> portal",
     "organizations -> website",
-    "peering -> datatransfer",
-    "website -> mcpserver"
+    "peering -> datatransfer"
   ]
 }
