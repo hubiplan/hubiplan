@@ -53,7 +53,8 @@ ihrer `signals.py` an. Ebenso melden die Fachmodule ihre Einrichtungspunkte in i
 bei `organizations/setup_status.py` an (`setup.py` je Modul), und die Rundschreiben melden dem
 Postausgang ihre zugesagten Mails für die Stundengrenze (`outbox/rate.py`). Zugänge außerhalb der
 Rollen (Mitgliederbereich, Anmeldung für andere Dienste, KI-Assistenten) melden ihre Bereiche bei
-`access/elsewhere.py` an. Fehlt eine Anmeldung, fiele eine Prüfung still weg; deshalb hält
+`access/elsewhere.py` an, der Mitgliederbereich seine Zugänge bei den Konten
+(`accounts/member_access.py`) und die Datenübernahme den Export für die Ausgliederung beim Verbund. Fehlt eine Anmeldung, fiele eine Prüfung still weg; deshalb hält
 `backend/tests/test_schicht_anmeldungen.py` fest, wer sich wo anmeldet.
 
 Was alle Schichten brauchen, liegt im Kern: der Kontext der Änderungsverfolgung

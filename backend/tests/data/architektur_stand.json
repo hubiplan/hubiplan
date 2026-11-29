@@ -9,7 +9,6 @@
     "access -> honors",
     "access -> members",
     "access -> portal",
-    "accounts -> portal",
     "core -> access",
     "core -> audit",
     "core -> members",
@@ -28,7 +27,6 @@
     "organizations -> members",
     "organizations -> music",
     "organizations -> portal",
-    "organizations -> website",
-    "peering -> datatransfer"
+    "organizations -> website"
   ]
 }

@@ -91,7 +91,8 @@ def _gehoert_zu(user, unit) -> bool:
     from access.models import RoleAssignment
     from core.tenancy import rls_bypass
     from organizations.models import Organization
-    from portal.models import PortalAccess
+
+    from . import member_access
 
     if user is None or getattr(user, "pk", None) is None:
         return False
@@ -99,7 +100,7 @@ def _gehoert_zu(user, unit) -> bool:
         ids = set(
             RoleAssignment.objects.filter(user=user).values_list("organization_id", flat=True)
         )
-        ids |= set(PortalAccess.objects.filter(user=user).values_list("organization_id", flat=True))
+        ids |= member_access.org_ids(user)
         return any(unit in org.ancestors() for org in Organization.objects.filter(pk__in=ids))
 
 

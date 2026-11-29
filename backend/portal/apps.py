@@ -14,3 +14,7 @@ class PortalConfig(AppConfig):
         from access import elsewhere
 
         elsewhere.register("portal", signals.access_org_ids)
+
+        from accounts import member_access
+
+        member_access.register(user_ids=signals.access_user_ids, org_ids=signals.access_org_ids)
