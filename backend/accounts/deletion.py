@@ -45,14 +45,16 @@ def _active_roles(on: datetime.date | None = None):
 
 def with_access():
     """Konten mit Zugang: Superuser, Mitgliederzugang oder laufende bzw. künftige Rolle."""
-    from portal.models import PortalAccess
-
+    from . import member_access
     from .models import User
 
+    member = Q()
+    for query in member_access.user_id_queries():
+        member |= Q(pk__in=query)
     return User.objects.filter(
         Q(is_superuser=True)
         | Q(is_staff=True)
-        | Q(pk__in=PortalAccess.objects.values("user_id"))
+        | member
         | Q(pk__in=_active_roles().values("user_id"))
     )
 

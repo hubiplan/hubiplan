@@ -3,9 +3,11 @@
 Test fest."""
 
 from access import elsewhere
+from accounts import member_access
 from members import auskunft
 from organizations import setup_status
 from outbox import rate
+from peering import spinoff
 from website import upload_views
 
 
@@ -29,3 +31,12 @@ def test_hochladelink_ohne_pruefung_gilt_nicht(monkeypatch):
 def test_einrichtungspunkte_und_stundengrenze_sind_angemeldet():
     assert set(setup_status._parts) == set(setup_status.ORDER)
     assert rate._pending
+
+
+def test_mitgliederzugaenge_sind_bei_den_konten_angemeldet():
+    # sonst gälten Konten, die nur einen Mitgliederzugang haben, als verwaist
+    assert member_access.registered()
+
+
+def test_export_fuer_die_ausgliederung_ist_angemeldet():
+    assert spinoff._exporter is not None

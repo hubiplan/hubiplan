@@ -18,3 +18,10 @@ def access_org_ids(user):
     from .models import PortalAccess
 
     return PortalAccess.objects.filter(user=user).values_list("organization_id", flat=True)
+
+
+def access_user_ids():
+    """Konten mit Zugang zum Mitgliederbereich (Abfrage für ``pk__in``)."""
+    from .models import PortalAccess
+
+    return PortalAccess.objects.values("user_id")

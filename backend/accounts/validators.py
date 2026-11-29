@@ -42,16 +42,13 @@ def _org_words(user) -> set[str]:
         return set()
     from access.models import RoleAssignment
     from core.tenancy import rls_bypass
-    from portal.models import PortalAccess
+    from organizations.models import Organization
+
+    from . import member_access
 
     with rls_bypass():
         orgs = [a.organization for a in RoleAssignment.objects.filter(user=user)]
-        orgs += [
-            a.membership.organization
-            for a in PortalAccess.objects.filter(user=user).select_related(
-                "membership__organization"
-            )
-        ]
+        orgs += list(Organization.objects.filter(pk__in=member_access.org_ids(user)))
     words: set[str] = set()
     for org in orgs:
         for value in (org.name, org.short_name, org.city):

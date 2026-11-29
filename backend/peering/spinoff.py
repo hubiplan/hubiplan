@@ -71,12 +71,22 @@ def check_unit(club, unit) -> None:
         )
 
 
+# Export der Untereinheit: Die Datenübernahme meldet ihn in ihrer ``apps.py`` an
+_exporter = None
+
+
+def register_exporter(exporter) -> None:
+    """``exporter(club, user, unit, *, with_files, extra)`` startet den Export, gibt den Auftrag."""
+    global _exporter
+    _exporter = exporter
+
+
 def prepare(club, unit, user, *, way: str, cutoff, checklist: dict, with_files: bool):
     """Code und Export erstellen. Gibt die Ausgliederung zurück (Export läuft im Hintergrund)."""
-    from datatransfer.models import TransferJob
-    from datatransfer.views import start_export
-
     from . import services
+
+    if _exporter is None:
+        raise RuntimeError("Für die Ausgliederung ist kein Export angemeldet.")
 
     check_unit(club, unit)
     if way not in SpinOff.Way.values:
@@ -90,12 +100,11 @@ def prepare(club, unit, user, *, way: str, cutoff, checklist: dict, with_files: 
         raise ValidationError(gettext("Bitte einen Stichtag angeben."))
     with transaction.atomic():
         text, code = services.create_code(club, user, valid=CODE_VALID)
-        job = start_export(
+        job = _exporter(
             club,
             user,
-            kind=TransferJob.Kind.DEPARTMENT,
+            unit,
             with_files=with_files,
-            department=unit,
             # Der Code kommt nur in die Exportdatei; danach behält die Datenbank nur die Prüfsumme
             extra={"spin_off": {"way": way, "cutoff": cutoff.isoformat(), "code": text}},
         )
