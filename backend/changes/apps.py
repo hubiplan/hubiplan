@@ -10,3 +10,13 @@ class ChangesConfig(AppConfig):
         from . import tracking
 
         tracking.connect()
+
+        from organizations import facts
+
+        facts.register("changes.retention_days", _retention_days)
+
+
+def _retention_days() -> int:
+    from .models import RETENTION_DAYS
+
+    return RETENTION_DAYS

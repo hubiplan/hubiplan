@@ -17,6 +17,7 @@ from django.utils import timezone
 
 from core.tenancy import rls_bypass
 
+from . import facts
 from . import imprint as service
 from .models import Department, Imprint, Organization, PlatformSettings
 
@@ -76,25 +77,21 @@ def _platform_name() -> str:
 
 def _facts(org: Organization) -> dict:
     """Was die Einheit eingeschaltet hat (ohne Mitgliederdaten)."""
-    from billing.models import BillingSettings
-    from customfields.models import FieldDefinition
+    from access.modules import EXTRA_BY_ID, extra_on
     from members.models import Membership, MemberType
 
     modules = set(org.enabled_modules or [])
     with rls_bypass():
-        sepa = (
-            "billing" in modules
-            and BillingSettings.objects.filter(organization=org, sepa_enabled=True).exists()
-        )
+        sepa = "billing" in modules and extra_on(org, EXTRA_BY_ID["sepa"])
         reported = MemberType.objects.filter(organization=org, reported=True).exists()
-        has_fields = FieldDefinition.objects.filter(organization=org, is_archived=False).exists()
+        has_fields = facts.ask("customfields.in_use", org)
         has_units = Department.objects.filter(organization=org, is_active=True).exists()
         has_org_members = Membership.objects.filter(
             organization=org, person__kind="organization"
         ).exists()
     parent = org.parent if org.parent and org.parent.type == Organization.Type.FEDERATION else None
     return {
-        "application": _application_required(org),
+        "application": facts.ask("admission.privacy", org),
         "modules": modules,
         "sepa": sepa,
         "reported": reported and parent is not None,
@@ -103,27 +100,6 @@ def _facts(org: Organization) -> dict:
         "has_units": has_units,
         "has_org_members": has_org_members,
         "keeps_members": org.keeps_members or org.type == Organization.Type.UNIT,
-    }
-
-
-def _application_required(org: Organization) -> dict | None:
-    """Pflichtangaben des Online-Mitgliedsantrags, wenn er eingeschaltet ist."""
-    from admission.models import ApplicationForm
-    from admission.public import FIELD_KEYS, sepa_state
-
-    with rls_bypass():
-        form = ApplicationForm.objects.filter(organization=org, enabled=True).first()
-        if form is None:
-            return None
-        sepa, _ = sepa_state(form)
-    fields = {k: (form.fields or {}).get(k, "off") for k in FIELD_KEYS}
-    required = {k for k, state in fields.items() if state == "required"}
-    return {
-        "required": required,
-        "birth_date_off": fields["birth_date"] == "off",
-        "sepa": sepa == "required",
-        "minors": form.minors,
-        "min_age": form.min_age,
     }
 
 
@@ -254,10 +230,7 @@ def unit_privacy(org: Organization) -> str:
         "(Art. 6 Abs. 1 lit. b und f DSGVO)"
     )
     if org.type != Organization.Type.PLATFORM:
-        from letterhead.data import owner_of as letterhead_owner
-
-        _, letterhead = letterhead_owner(org)
-        if letterhead.show_board:
+        if facts.ask("letterhead.shows_board", org):
             purposes.append(
                 "Briefbogen: Name und Funktion der Vertretungsberechtigten und weiterer "
                 "Funktionsträger stehen in der Fußzeile unserer Schreiben; eigene private "
@@ -265,9 +238,7 @@ def unit_privacy(org: Organization) -> str:
                 "(Art. 6 Abs. 1 lit. b und f DSGVO)"
             )
     if org.type in (Organization.Type.CLUB, Organization.Type.FEDERATION):
-        from website.services import module_enabled, website_of
-
-        if module_enabled(org) and website_of(org) is not None:
+        if facts.ask("website.published", org):
             purposes.append(
                 "Veröffentlichung auf unserer Webseite: Name und Funktion von Vorstand und "
                 "Ansprechpartnern sowie Würden und Chronik (Art. 6 Abs. 1 lit. f DSGVO, "
@@ -392,7 +363,7 @@ def platform_privacy() -> str:
     keep_days = os.environ.get("BACKUP_KEEP_DAYS", "30")
     session_hours = settings.SESSION_COOKIE_AGE // 3600
     months = PlatformSettings.load().deletion_period_months
-    from changes.models import RETENTION_DAYS
+    retention_days = facts.ask("changes.retention_days")
 
     mail = (
         f"Mails gehen über den Mailserver {settings.EMAIL_HOST} hinaus [Name des Mail-Anbieters]."
@@ -470,7 +441,7 @@ def platform_privacy() -> str:
             "Die Datenbank wird täglich verschlüsselt gesichert; Sicherungen werden nach "
             f"{keep_days} Tagen gelöscht.",
             "Änderungen an Daten werden zum Rückgängigmachen "
-            f"{RETENTION_DAYS} Tage aufbewahrt. Daten ausgetretener Mitglieder löschen die "
+            f"{retention_days} Tage aufbewahrt. Daten ausgetretener Mitglieder löschen die "
             f"Einheiten nach {months} Monaten, soweit keine Aufbewahrungspflicht besteht.",
             "Einmal am Tag fragt der Server bei GitHub (GitHub Inc., USA) nach, ob es eine "
             "neuere Version von HUBIplan gibt. Dabei werden keine Daten über Nutzer oder "

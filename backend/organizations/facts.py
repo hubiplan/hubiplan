@@ -1,0 +1,40 @@
+"""Auskünfte der Fachmodule, die die Einheiten brauchen.
+
+Impressum, Datenschutztext und einige Eingabeprüfungen der Einheiten hängen davon ab, was in
+einem Fachmodul eingerichtet ist (Webseite, Mitgliedsantrag, Briefbogen …). Die Fachmodule
+melden diese Auskünfte in ihrer ``apps.py`` unter einem Namen an; die Einheiten importieren
+sie nicht. ``NAMES`` nennt alle erwarteten Auskünfte, ein Test hält sie fest.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+# Name -> wozu
+NAMES = {
+    "admission.privacy": "Pflichtangaben des Online-Mitgliedsantrags (dict oder None)",
+    "changes.retention_days": "Aufbewahrung des Rückgängig-Speichers in Tagen",
+    "competitions.facilities": "gültige Kennungen der Schießmöglichkeiten",
+    "customfields.in_use": "Einheit hat eigene Felder",
+    "letterhead.shows_board": "Briefbogen nennt Funktionsträger",
+    "website.domain_taken": "Adresse gehört schon zu einer Vereinswebseite",
+    "website.published": "Einheit hat eine Webseite",
+    "website.shows_titles": "Webseite nennt Titel vor dem Namen",
+}
+
+_sources: dict[str, Callable] = {}
+
+
+def register(name: str, source: Callable) -> None:
+    if name not in NAMES:
+        raise ValueError(f"Unbekannte Auskunft: {name}")
+    _sources[name] = source
+
+
+def registered() -> set[str]:
+    return set(_sources)
+
+
+def ask(name: str, *args):
+    """Auskunft holen. Eine fehlende Anmeldung ist ein Programmfehler, kein „nein“."""
+    return _sources[name](*args)
