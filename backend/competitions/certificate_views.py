@@ -18,8 +18,8 @@ from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import AuditMixin
 from audit.log import record
-from core.api_base import AuditMixin
 from core.filecheck import BILD_FEHLER
 
 from . import certificates

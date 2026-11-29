@@ -12,8 +12,8 @@ from rest_framework import serializers
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from audit.log import record
-from core.api_base import OrgScopedMixin
 
 from .catalog import SETTINGS_EDIT, SETTINGS_VIEW
 from .modules import (

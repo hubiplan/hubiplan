@@ -15,8 +15,8 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from audit.log import record
-from core.api_base import OrgScopedMixin
 
 from . import menu_layout
 

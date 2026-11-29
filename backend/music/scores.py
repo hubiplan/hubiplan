@@ -15,10 +15,10 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import MUSIC_VIEW, SCORES_EDIT, SCORES_VIEW
 from access.modules import module_on
 from audit.log import record
-from core.api_base import OrgScopedMixin
 from documents import services as documents
 from documents.models import Document
 from documents.notation import find_part

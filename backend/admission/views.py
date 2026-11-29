@@ -18,9 +18,9 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
 from audit.log import record
-from core.api_base import OrgScopedMixin
 from feeproofs import admission as proof_admission
 from members.models import Gender, MemberType, Person
 from members.serializers import OptionalDateField

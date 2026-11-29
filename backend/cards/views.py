@@ -23,9 +23,9 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin, has_needed
 from access.catalog import CARDS_MANAGE, CARDS_VIEW, DEPT_CARDS_MANAGE
 from audit.log import record
-from core.api_base import OrgScopedMixin, has_needed
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import rls_bypass, tenant_context
 from members.federation_views import federation_queryset, filter_federation

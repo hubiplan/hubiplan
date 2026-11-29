@@ -17,10 +17,10 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin, has_needed
 from accounts.mfa_policy import has_mfa
 from accounts.tokens import INVITATION_DAYS, is_invitation
 from audit.log import record
-from core.api_base import OrgScopedMixin, has_needed
 
 from .catalog import LOGINS_EDIT, LOGINS_VIEW, ROLES_EDIT, ROLES_MANAGE, ROLES_VIEW
 from .models import RoleAssignment

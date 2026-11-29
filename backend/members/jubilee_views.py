@@ -10,7 +10,7 @@ from rest_framework import serializers
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from core.api_base import OrgScopedMixin
+from access.api_base import OrgScopedMixin
 from organizations.jubilees import unit_jubilees
 from organizations.models import Organization
 

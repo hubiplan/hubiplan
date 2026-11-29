@@ -17,11 +17,11 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import CLUBS_MANAGE, DATA_EXPORT, DEPT_EXPORT, ORG_EDIT
 from accounts import step_up
 from audit.log import diff, record, snapshot
 from core import jobquota
-from core.api_base import OrgScopedMixin
 from core.tasks import enqueue
 from organizations.models import Department, Organization
 from organizations.views import IsPlatformAdmin

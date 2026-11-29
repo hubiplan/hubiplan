@@ -14,6 +14,7 @@ from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import (
     CIRCULARS_SEND,
     DOCS_MANAGE,
@@ -25,7 +26,6 @@ from access.catalog import (
     WEBSITE_CONTENT,
     WEBSITE_MANAGE,
 )
-from core.api_base import OrgScopedMixin
 from core.tenancy import rls_bypass
 
 from . import nc_files

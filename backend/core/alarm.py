@@ -13,12 +13,20 @@ from __future__ import annotations
 import logging
 
 from django.conf import settings
-from django.db.models.signals import post_save
 from django.utils import timezone
 
 logger = logging.getLogger(__name__)
 
 KIND = "sicherheit"
+
+# Versand: Der Postausgang meldet sich in seiner ``apps.py`` an (der Kern importiert ihn nicht)
+_sender = None
+
+
+def register_sender(send) -> None:
+    """``send(to, subject, body, *, kind, fail_silently)`` verschickt die Alarm-Mail."""
+    global _sender
+    _sender = send
 
 
 def recipients() -> list[str]:
@@ -47,8 +55,9 @@ def send_alert(subject: str, lines: list[str]) -> None:
         if not to:
             logger.warning("Sicherheitsalarm ohne Empfänger: %s", subject)
             return
-        from outbox.mail import send
-
+        if _sender is None:
+            logger.error("Sicherheitsalarm ohne angemeldeten Versand: %s", subject)
+            return
         body = "\n".join(
             [
                 f"{subject}",
@@ -60,7 +69,7 @@ def send_alert(subject: str, lines: list[str]) -> None:
                 "Protokoll prüfen (Notfallplan in docs/betrieb.md).",
             ]
         )
-        send(to, f"[HUBIplan-Sicherheit] {subject}", body, kind=KIND, fail_silently=True)
+        _sender(to, f"[HUBIplan-Sicherheit] {subject}", body, kind=KIND, fail_silently=True)
     except Exception:  # noqa: BLE001
         logger.exception("Sicherheitsalarm konnte nicht gesendet werden: %s", subject)
 
@@ -80,29 +89,14 @@ def export_finished(organization, user, what: str, count: int | None) -> None:
     )
 
 
-def _role_assigned(sender, instance, created, **kwargs) -> None:
-    from organizations.models import Organization
-
-    if not created or instance.user_id is None:
-        return
-    role = instance.role
-    if role.organization.type != Organization.Type.PLATFORM:
-        return
-    send_alert(
-        "Neuer Plattformzugang",
-        [f"Benutzer: {_who(instance.user)}", f"Rolle: {role.name}"],
-    )
-
-
 def _user_saved(sender, instance, created, **kwargs) -> None:
     if created and instance.is_superuser:
         send_alert("Neuer Superuser angelegt", [f"Benutzer: {_who(instance)}"])
 
 
 def connect() -> None:
+    """Neue Superuser melden. Neue Plattformzugänge meldet die Rechteverwaltung (access/apps.py)."""
     from django.contrib.auth import get_user_model
+    from django.db.models.signals import post_save
 
-    from access.models import RoleAssignment
-
-    post_save.connect(_role_assigned, sender=RoleAssignment, dispatch_uid="alarm-rolle")
     post_save.connect(_user_saved, sender=get_user_model(), dispatch_uid="alarm-superuser")

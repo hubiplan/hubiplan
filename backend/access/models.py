@@ -112,7 +112,7 @@ class Role(models.Model):
         return f"{self.name} ({self.department if self.department_id else self.organization})"
 
     def save(self, *args, **kwargs):
-        from core.reorder import append_if_new
+        from access.reorder import append_if_new
 
         if self.department_id:
             self.organization_id = self.department.organization_id

@@ -19,6 +19,7 @@ from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 
+from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import (
     BILLING_EDIT,
     BILLING_VIEW,
@@ -28,7 +29,6 @@ from access.catalog import (
     PARTNERS_VIEW,
 )
 from audit.log import diff, record, snapshot
-from core.api_base import AuditMixin, OrgScopedMixin
 
 from .models import BusinessPartner, PartnerContact
 from .partner_excel import PartnerImport, export_workbook

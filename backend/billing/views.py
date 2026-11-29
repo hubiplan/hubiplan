@@ -21,10 +21,10 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import BILLING_EDIT, BILLING_VIEW, FINANCE_VIEW
 from audit.log import diff, record, snapshot
 from changes import idempotency
-from core.api_base import OrgScopedMixin
 from core.versioning import check_request, lock_and_check
 from finance import services as finance_services
 from finance.models import Account, Category

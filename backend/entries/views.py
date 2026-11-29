@@ -21,6 +21,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import (
     CALLS_VIEW,
     DEPT_ENTRIES_SUBMIT,
@@ -32,7 +33,6 @@ from access.catalog import (
     MEMBERS_VIEW,
 )
 from audit.log import diff, record, snapshot
-from core.api_base import OrgScopedMixin
 from core.tenancy import scope_of, set_rls
 from members.models import Membership
 from members.personsearch import filter_names, ordered

@@ -8,7 +8,7 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers, viewsets
 from rest_framework.exceptions import ValidationError
 
-from core.api_base import AuditMixin
+from access.api_base import AuditMixin
 
 from . import target_views, targets
 from .models import Competition, Score, Scoring, ShootingProgram

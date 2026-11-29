@@ -8,8 +8,8 @@ from rest_framework.decorators import action
 from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 
+from access.api_base import AuditMixin, OrgScopedMixin
 from billing.models import BusinessPartner
-from core.api_base import AuditMixin, OrgScopedMixin
 from events import services
 
 from .availability import ensure_performance

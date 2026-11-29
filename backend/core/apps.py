@@ -24,7 +24,7 @@ class CoreConfig(AppConfig):
 
         bilder_haerten()
 
-        # Alarm-Mails bei neuen Plattformzugängen und Superusern
+        # Alarm-Mails bei neuen Superusern
         from .alarm import connect
 
         connect()

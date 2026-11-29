@@ -17,9 +17,9 @@ from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from audit.log import diff, record, snapshot
 from changes import idempotency
-from core.api_base import OrgScopedMixin
 from core.versioning import check_request, stale_text
 from members.models import Membership, Person
 from organizations.models import Department, Organization

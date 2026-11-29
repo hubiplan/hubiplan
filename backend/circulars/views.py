@@ -22,10 +22,10 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import CIRCULARS_SEND, CIRCULARS_VIEW, DEPT_CIRCULARS_SEND
 from access.models import Role
 from audit.log import record
-from core.api_base import OrgScopedMixin
 from core.files import delete_on_commit
 from core.listing import page_of
 from core.tenancy import rls_bypass, scope_of, set_rls

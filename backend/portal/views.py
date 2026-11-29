@@ -26,6 +26,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import has_needed
 from access.catalog import (
     DEPT_ACCESS_MANAGE,
     DEPT_MEMBERS_EDIT,
@@ -40,7 +41,6 @@ from access.catalog import (
 from access.modules import MODULE_IDS, module_on
 from accounts.models import User
 from audit.log import diff, record, snapshot
-from core.api_base import has_needed
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import scope_of, set_rls, tenant_context
 from members import services as member_services
@@ -644,7 +644,7 @@ class DepartmentRoleOrderView(DepartmentScopedMixin, APIView):
     write_permission = DEPT_ROLES_MANAGE
 
     def post(self, request, dept_id: int):
-        from core.reorder import reorder_response
+        from access.reorder import reorder_response
 
         return reorder_response(
             request,

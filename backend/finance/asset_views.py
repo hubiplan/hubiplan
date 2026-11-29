@@ -12,8 +12,8 @@ from rest_framework.decorators import action
 from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 
+from access.api_base import AuditMixin, ModelCleanMixin
 from access.modules import module_on
-from core.api_base import AuditMixin, ModelCleanMixin
 
 from . import assets
 from .models import Booking, FixedAsset

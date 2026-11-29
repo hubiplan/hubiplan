@@ -3,7 +3,7 @@ from __future__ import annotations
 from django.utils.translation import gettext
 from rest_framework import serializers
 
-from core.api_base import ModelCleanMixin
+from access.api_base import ModelCleanMixin
 from finance.models import Account, Category
 from members.models import MemberType
 

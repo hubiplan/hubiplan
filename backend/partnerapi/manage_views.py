@@ -19,10 +19,10 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import API_MANAGE
 from accounts import step_up
 from audit.log import diff, record, snapshot
-from core.api_base import OrgScopedMixin
 
 from . import notify, webhooks
 from . import scopes as sc

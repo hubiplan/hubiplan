@@ -14,10 +14,9 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from access.catalog import effective, enabled_codes_for
 from access.permissions import allowed_codes, permissions_in
 from audit.log import diff, record, snapshot
+from core.tenancy import federation_access, scope_of, set_rls
+from core.versioning import Versioned, check_request, stale_text
 from organizations.models import Organization
-
-from .tenancy import federation_access, scope_of, set_rls
-from .versioning import Versioned, check_request, stale_text
 
 
 def has_needed(perms: set[str], needed: str | tuple[str, ...] | None) -> bool:

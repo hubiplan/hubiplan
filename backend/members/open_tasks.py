@@ -16,6 +16,7 @@ from drf_spectacular.utils import extend_schema
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import (
     BILLING_EDIT,
     BILLING_VIEW,
@@ -26,7 +27,6 @@ from access.catalog import (
     PHOTOS_MANAGE,
     WEBSITE_MANAGE,
 )
-from core.api_base import OrgScopedMixin
 from core.i18n import date_text
 from organizations.models import Organization
 

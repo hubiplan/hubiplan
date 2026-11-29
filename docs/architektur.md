@@ -31,7 +31,7 @@ gemeinsam gespeichert werden oder gar nicht. Dienste prüfen keine Rechte; sie b
 Organisation übergeben und werden nur von Stellen aufgerufen, die Rechte und Zeilenschutz
 schon geprüft haben.
 
-Jede Anfrage innerhalb einer Organisation läuft über `core/api_base.py` (`OrgScopedMixin`):
+Jede Anfrage innerhalb einer Organisation läuft über `access/api_base.py` (`OrgScopedMixin`):
 Organisation laden, Rechte prüfen, erst dann den Zeilenschutz der Datenbank setzen.
 
 ### Schichten
@@ -59,6 +59,10 @@ Rollen (Mitgliederbereich, Anmeldung für andere Dienste, KI-Assistenten) melden
 Schalter liegt. Was Impressum, Datenschutztext und Eingabeprüfungen der Einheiten von den
 Fachmodulen wissen müssen, steht als benannte Auskunft in `organizations/facts.py`. Fehlt eine Anmeldung, fiele eine Prüfung still weg; deshalb hält
 `backend/tests/test_schicht_anmeldungen.py` fest, wer sich wo anmeldet.
+
+Der Kern selbst importiert keine Rechte, kein Protokoll und keinen Postausgang: Die Bausteine für
+Anfragen (`access/api_base.py`, `access/reorder.py`) liegen bei den Rechten, und der Postausgang
+meldet den Versand der Alarm-Mails bei `core/alarm.py` an.
 
 Was alle Schichten brauchen, liegt im Kern: der Kontext der Änderungsverfolgung
 (`core/change_context.py`; das Mitschreiben selbst bleibt im Bereich `changes`) und der private

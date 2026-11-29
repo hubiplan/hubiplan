@@ -11,11 +11,11 @@ from rest_framework import serializers
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import CIRCULARS_SEND, CIRCULARS_VIEW
 from audit.log import record
 from circulars import recipients as rcp
 from circulars import text
-from core.api_base import OrgScopedMixin
 from members.models import today
 from organizations.models import Organization
 

@@ -59,7 +59,7 @@ class QualificationType(Versioned):
         return self.name
 
     def save(self, *args, **kwargs):
-        from core.reorder import append_if_new
+        from access.reorder import append_if_new
 
         append_if_new(
             self,

@@ -5,8 +5,6 @@
     "access -> honors",
     "access -> members",
     "access -> portal",
-    "core -> access",
-    "core -> audit",
     "core -> members",
     "core -> organizations",
     "core -> outbox",

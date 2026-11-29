@@ -18,9 +18,9 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
 from access.catalog import ORG_EDIT, SETTINGS_VIEW
 from audit.log import record
-from core.api_base import OrgScopedMixin
 from core.tenancy import rls_bypass
 from organizations.models import Department, Organization
 
