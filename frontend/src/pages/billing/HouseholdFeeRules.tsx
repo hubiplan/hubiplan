@@ -2,7 +2,7 @@
 // Summe der Einzelbeiträge einer Rechnung an einen Haushalt bzw. eine Firma.
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { ApiError } from '../../api/client.ts'
+import { ApiError, sendingVersion } from '../../api/client.ts'
 import { parseAmount } from '../../api/finance.ts'
 import { householdBillingApi } from '../../api/households.ts'
 import type { FeeRuleMode, HouseholdFeeRule } from '../../api/households.ts'
@@ -65,15 +65,17 @@ function RuleForm({
     setMessage(null)
     setErrors({})
     try {
-      const saved = await householdBillingApi.saveFeeRule(orgId, {
-        kind: rule.kind,
-        mode,
-        amount: amount.trim() ? parseAmount(amount) : null,
-        min_persons: Number(minPersons) || 1,
-        adult_required: adult,
-        second_percent: second.trim() ? parseAmount(second) : '0',
-        third_percent: third.trim() ? parseAmount(third) : '0',
-      })
+      const saved = await sendingVersion(rule.version, () =>
+        householdBillingApi.saveFeeRule(orgId, {
+          kind: rule.kind,
+          mode,
+          amount: amount.trim() ? parseAmount(amount) : null,
+          min_persons: Number(minPersons) || 1,
+          adult_required: adult,
+          second_percent: second.trim() ? parseAmount(second) : '0',
+          third_percent: third.trim() ? parseAmount(third) : '0',
+        }),
+      )
       onSaved(saved)
       setMessage({ kind: 'success', text: t('Gespeichert.') })
     } catch (err) {

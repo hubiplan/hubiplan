@@ -334,6 +334,19 @@ export function sendingVersion<T>(
 }
 
 /** Fassung aus einer Antwort, wenn sie den gespeicherten Datensatz selbst zeigt. */
+/**
+ * Nur die Angaben aus ``now``, die sich gegenüber ``loaded`` geändert haben. Für Formulare
+ * ohne Fassung, die mit „Speichern“ sichern: Was jemand anderes inzwischen an den übrigen
+ * Feldern geändert hat, bleibt stehen, statt mit dem alten Stand überschrieben zu werden.
+ */
+export function changedOnly<T extends object>(loaded: T, now: T): Partial<T> {
+  const out: Partial<T> = {}
+  for (const key of Object.keys(now) as (keyof T)[]) {
+    if (JSON.stringify(now[key]) !== JSON.stringify(loaded[key])) out[key] = now[key]
+  }
+  return out
+}
+
 export function versionOf(body: unknown): number | undefined {
   const version = (body as { version?: unknown } | null | undefined)?.version
   return typeof version === 'number' ? version : undefined

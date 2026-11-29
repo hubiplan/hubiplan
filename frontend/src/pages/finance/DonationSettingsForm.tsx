@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { changedOnly } from '../../api/client.ts'
 import type { FormEvent } from 'react'
 import { donationApi } from '../../api/donations.ts'
 import type { DonationSettings } from '../../api/donations.ts'
@@ -61,9 +62,25 @@ function SimplifiedProof() {
   )
 }
 
+// Was gespeichert wird; nur Geändertes geht an den Server (gleichzeitiges Bearbeiten)
+function payload(v: DonationSettings) {
+  return {
+    purposes: v.purposes,
+    notice: v.notice,
+    tax_office: v.tax_office,
+    tax_number: v.tax_number,
+    notice_date: v.notice_date || null,
+    assessment_period: v.assessment_period,
+    fees_allowed: v.fees_allowed,
+    place: v.place,
+  }
+}
+
 function SettingsEditor({ initial, canEdit }: { initial: DonationSettings; canEdit: boolean }) {
   const org = useActiveOrg()
   const [v, setV] = useState(initial)
+  // Stand, den das Formular zuletzt geladen oder gespeichert hat
+  const sent = useRef(payload(initial))
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [message, setMessage] = useState<{ kind: 'success' | 'error'; text: string } | null>(null)
   const [busy, setBusy] = useState(false)
@@ -79,16 +96,8 @@ function SettingsEditor({ initial, canEdit }: { initial: DonationSettings; canEd
     setErrors({})
     setMessage(null)
     try {
-      const saved = await donationApi.saveSettings(org.id, {
-        purposes: v.purposes,
-        notice: v.notice,
-        tax_office: v.tax_office,
-        tax_number: v.tax_number,
-        notice_date: v.notice_date || null,
-        assessment_period: v.assessment_period,
-        fees_allowed: v.fees_allowed,
-        place: v.place,
-      })
+      const saved = await donationApi.saveSettings(org.id, changedOnly(sent.current, payload(v)))
+      sent.current = payload(saved)
       setV(saved)
       guard.markSaved()
       setMessage({ kind: 'success', text: t('Gespeichert.') })

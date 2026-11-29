@@ -908,7 +908,7 @@ class HonoraryTitle(models.Model):
         return ""
 
 
-class HonoraryTitleAward(models.Model):
+class HonoraryTitleAward(Versioned):
     """Verliehene Ehrung mit Zeitraum (Verlauf bleibt erhalten).
 
     ``organization`` ist die verleihende Organisation (Verein oder Dachverband).
@@ -916,6 +916,9 @@ class HonoraryTitleAward(models.Model):
     ein Dachverband an Mitglieder seiner Vereine. Vereine sehen die Ehrungen des
     Dachverbands ihrer Mitglieder.
     """
+
+    # Fassung zählt nur hoch: nicht protokollieren, nicht zurückspielen (core/versioning.py)
+    derived_fields = ("version",)
 
     organization = models.ForeignKey(
         "organizations.Organization", on_delete=models.CASCADE, related_name="+"

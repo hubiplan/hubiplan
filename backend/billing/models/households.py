@@ -9,6 +9,7 @@ from core.encfields import (
     EncryptedCharField,
     EncryptedEmailField,
 )
+from core.versioning import Versioned
 from members.models import Household
 
 from .partners import BusinessPartner
@@ -73,7 +74,7 @@ class HouseholdPayer(models.Model):
         return f"Zahler {self.pk}"
 
 
-class HouseholdFeeRule(models.Model):
+class HouseholdFeeRule(Versioned):
     """Familien- bzw. Firmenbeitrag (H3): wirkt auf die Summe der Einzelbeiträge einer
     Haushalts- oder Firmenrechnung. Die Einzelbeiträge rechnet der Beitragslauf wie bisher.
 
@@ -82,6 +83,9 @@ class HouseholdFeeRule(models.Model):
     - ``stagger``: zweite Person ``second_percent`` % weniger, ab der dritten
       ``third_percent`` % weniger (teuerste Beiträge zuerst)
     """
+
+    # Fassung zählt nur hoch: nicht protokollieren, nicht zurückspielen (core/versioning.py)
+    derived_fields = ("version",)
 
     class Mode(models.TextChoices):
         NONE = "none", gettext_lazy("keine Ermäßigung")

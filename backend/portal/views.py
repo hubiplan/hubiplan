@@ -43,6 +43,7 @@ from accounts.models import User
 from audit.log import diff, record, snapshot
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import scope_of, set_rls, tenant_context
+from core.versioning import lock_and_check
 from members import services as member_services
 from members.models import (
     DepartmentMembership,
@@ -589,7 +590,7 @@ class DeptRoleSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = DepartmentRole
-        fields = ["id", "name", "permissions", "holder_count"]
+        fields = ["id", "name", "permissions", "holder_count", "version"]
 
     def get_holder_count(self, obj) -> int:
         on = today()
@@ -689,6 +690,7 @@ class DepartmentRoleDetailView(DepartmentScopedMixin, APIView):
     @transaction.atomic
     def patch(self, request, dept_id: int, pk: int):
         role = self.get_role(pk)
+        lock_and_check(request, role)
         data = DeptRoleSerializer(
             role, data=request.data, partial=True, context={"dept": self.dept}
         )
@@ -708,6 +710,7 @@ class DepartmentRoleDetailView(DepartmentScopedMixin, APIView):
     @transaction.atomic
     def delete(self, request, dept_id: int, pk: int):
         role = self.get_role(pk)
+        lock_and_check(request, role)
         if not self._keeps_own_admin(role, None):
             raise serializers.ValidationError(
                 gettext("Du kannst dir die Rollenverwaltung nicht selbst entziehen.")

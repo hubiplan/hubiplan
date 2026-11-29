@@ -28,6 +28,7 @@ from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW, ORG_EDIT
 from access.reorder import reorder_response
 from audit.log import diff, record, snapshot
+from core.versioning import lock_and_check
 from organizations.models import Organization
 
 from .models import HonoraryTitle, HonoraryTitleAward, Membership, overlaps, today
@@ -277,6 +278,7 @@ class AwardSerializer(serializers.ModelSerializer):
             "note",
             "display_title",
             "year_only",
+            "version",
         ]
 
     def get_fields(self):
@@ -331,6 +333,10 @@ def awards_of(person_id: int, org: Organization) -> dict:
     return data
 
 
+def stale_award() -> str:
+    return gettext("Die Ehrung wurde inzwischen geändert. Bitte neu laden.")
+
+
 class _AwardViewSet(viewsets.ModelViewSet):
     serializer_class = AwardSerializer
     http_method_names = ["get", "post", "patch", "delete", "options", "head"]
@@ -363,14 +369,18 @@ class _AwardViewSet(viewsets.ModelViewSet):
         instance = serializer.save(organization=self.org, person_id=membership.person_id)
         self._record("create", instance, diff({}, snapshot(instance)))
 
+    @transaction.atomic
     def perform_update(self, serializer):
+        lock_and_check(self.request, serializer.instance, stale_award())
         before = snapshot(serializer.instance)
         instance = serializer.save()
         changes = diff(before, snapshot(instance))
         if changes:
             self._record("update", instance, changes)
 
+    @transaction.atomic
     def perform_destroy(self, instance):
+        lock_and_check(self.request, instance, stale_award())
         self._record("delete", instance, diff(snapshot(instance), {}))
         instance.delete()
 

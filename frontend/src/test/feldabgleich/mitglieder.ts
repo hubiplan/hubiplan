@@ -114,6 +114,7 @@ export const akten: (MemberDetail)[] = [
      "title_name": "Ehrenmitglied",
      "valid_from": "2025-10-24",
      "valid_until": null,
+     "version": 1,
      "year_only": false
     }
    ]
@@ -284,6 +285,7 @@ export const akten: (MemberDetail)[] = [
      "title_name": "Ehrenmitglied",
      "valid_from": "2025-10-24",
      "valid_until": "2026-11-28",
+     "version": 1,
      "year_only": false
     }
    ]

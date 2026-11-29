@@ -300,6 +300,8 @@ export interface DepartmentRoleHolderInfo {
 
 export interface DepartmentRole {
   id: number
+  /** Fassung gegen gleichzeitiges Bearbeiten */
+  version?: number
   department: number
   name: string
   position: number

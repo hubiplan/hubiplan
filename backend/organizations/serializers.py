@@ -525,6 +525,7 @@ class DepartmentRoleSerializer(serializers.ModelSerializer):
             "contact_email",
             "on_website",
             "holders",
+            "version",
         ]
         extra_kwargs = {"position": {"required": False}}
 

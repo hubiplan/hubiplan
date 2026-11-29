@@ -137,6 +137,8 @@ export interface HouseholdFeeRule {
   adult_required: boolean
   second_percent: string
   third_percent: string
+  /** Fassung gegen gleichzeitiges Bearbeiten; fehlt, solange die Regel nie gespeichert wurde */
+  version?: number
 }
 
 const billing = (org: number) => `/api/orgs/${org}/billing/`

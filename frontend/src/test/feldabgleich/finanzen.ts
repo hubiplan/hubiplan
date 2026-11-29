@@ -3897,7 +3897,8 @@ export const quittung: (CashReceipt)[] = [
   },
   "treasurer_signed_at": "2026-11-28T21:42:47.812372+01:00",
   "updated_at": "2026-11-28T21:42:47.946593+01:00",
-  "vat_rate": null
+  "vat_rate": null,
+  "version": 1
  },
  {
   "account": 373,
@@ -3944,7 +3945,8 @@ export const quittung: (CashReceipt)[] = [
   "treasurer_signature": null,
   "treasurer_signed_at": null,
   "updated_at": "2026-11-28T21:42:47.638315+01:00",
-  "vat_rate": null
+  "vat_rate": null,
+  "version": 1
  },
  {
   "account": 373,
@@ -4014,7 +4016,8 @@ export const quittung: (CashReceipt)[] = [
   },
   "treasurer_signed_at": "2026-11-28T21:42:47.425555+01:00",
   "updated_at": "2026-11-28T21:42:47.609073+01:00",
-  "vat_rate": null
+  "vat_rate": null,
+  "version": 1
  },
  {
   "account": 373,
@@ -4084,7 +4087,8 @@ export const quittung: (CashReceipt)[] = [
   },
   "treasurer_signed_at": "2026-11-28T21:42:46.974820+01:00",
   "updated_at": "2026-11-28T21:42:47.136327+01:00",
-  "vat_rate": "19.0"
+  "vat_rate": "19.0",
+  "version": 1
  }
 ]
 
@@ -4162,7 +4166,8 @@ export const quittungen: (Page<CashReceipt>)[] = [
     },
     "treasurer_signed_at": "2026-11-28T21:42:47.812372+01:00",
     "updated_at": "2026-11-28T21:42:47.946593+01:00",
-    "vat_rate": null
+    "vat_rate": null,
+    "version": 1
    },
    {
     "account": 373,
@@ -4209,7 +4214,8 @@ export const quittungen: (Page<CashReceipt>)[] = [
     "treasurer_signature": null,
     "treasurer_signed_at": null,
     "updated_at": "2026-11-28T21:42:47.638315+01:00",
-    "vat_rate": null
+    "vat_rate": null,
+    "version": 1
    },
    {
     "account": 373,
@@ -4279,7 +4285,8 @@ export const quittungen: (Page<CashReceipt>)[] = [
     },
     "treasurer_signed_at": "2026-11-28T21:42:47.425555+01:00",
     "updated_at": "2026-11-28T21:42:47.609073+01:00",
-    "vat_rate": null
+    "vat_rate": null,
+    "version": 1
    },
    {
     "account": 373,
@@ -4349,7 +4356,8 @@ export const quittungen: (Page<CashReceipt>)[] = [
     },
     "treasurer_signed_at": "2026-11-28T21:42:46.974820+01:00",
     "updated_at": "2026-11-28T21:42:47.136327+01:00",
-    "vat_rate": "19.0"
+    "vat_rate": "19.0",
+    "version": 1
    }
   ]
  },

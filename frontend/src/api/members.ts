@@ -50,6 +50,8 @@ export interface HonoraryTitle {
 /** Verliehene Ehrung mit Zeitraum. */
 export interface HonoraryAward {
   id: number
+  /** Fassung gegen gleichzeitiges Bearbeiten */
+  version?: number
   title: number
   title_name: string
   fee_text: string

@@ -3,7 +3,7 @@
 // Mail hinaus, von selbst oder nach Freigabe. Mitglieder können widersprechen.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ApiError } from '../../api/client.ts'
+import { ApiError, changedOnly } from '../../api/client.ts'
 import { greetingApi } from '../../api/greetings.ts'
 import type { GreetingBatch, GreetingOccasion, GreetingSettings } from '../../api/greetings.ts'
 import { confirmDialog } from '../dialog.ts'
@@ -58,6 +58,26 @@ function localToday() {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
+// Was gespeichert wird; nur Geändertes geht an den Server (gleichzeitiges Bearbeiten)
+function payload(form: GreetingSettings) {
+  return {
+    birthdays: form.birthdays,
+    round_ages: form.round_ages,
+    every_year_from: Number(form.every_year_from) || 0,
+    jubilees: form.jubilees,
+    approval: form.approval,
+    lead_days: Number(form.lead_days) || 0,
+    send_hour: Number(form.send_hour) || 9,
+    via_app: form.via_app,
+    also_mail: form.also_mail,
+    reply_to: form.reply_to,
+    birthday_subject: form.birthday_subject,
+    birthday_body: form.birthday_body,
+    jubilee_subject: form.jubilee_subject,
+    jubilee_body: form.jubilee_body,
+  }
+}
+
 export function GreetingsArea({ orgId }: { orgId: number }) {
   const data = useLoad(() => greetingApi.overview(orgId), [orgId])
   // Ungespeicherte Änderungen; ohne Änderung gilt die geladene Einstellung
@@ -86,22 +106,7 @@ export function GreetingsArea({ orgId }: { orgId: number }) {
     setErrors({})
     setNotice(null)
     try {
-      await greetingApi.save(orgId, {
-        birthdays: form.birthdays,
-        round_ages: form.round_ages,
-        every_year_from: Number(form.every_year_from) || 0,
-        jubilees: form.jubilees,
-        approval: form.approval,
-        lead_days: Number(form.lead_days) || 0,
-        send_hour: Number(form.send_hour) || 9,
-        via_app: form.via_app,
-        also_mail: form.also_mail,
-        reply_to: form.reply_to,
-        birthday_subject: form.birthday_subject,
-        birthday_body: form.birthday_body,
-        jubilee_subject: form.jubilee_subject,
-        jubilee_body: form.jubilee_body,
-      })
+      await greetingApi.save(orgId, changedOnly(payload(data.data!.settings), payload(form)))
       setNotice(t('Gespeichert. Die Entwürfe der nächsten Tage sind angepasst.'))
       await data.reload()
       setForm(null)

@@ -15,6 +15,6 @@ Die Namenssuche unterscheidet nicht zwischen Groß- und Kleinschreibung. Unicode
 
 ## Im Einzelnen
 
-Die Angaben einer neuen Quittung werden mit **Weiter zur Unterschrift** gespeichert. Änderst du Angaben und brichst ab oder verlässt die Seite, fragt HUBIplan vor dem Verwerfen nach. **Weiter bearbeiten** behält deine Eingaben. Die automatisch vorgewählte einzige Barkasse löst allein keine Warnung aus.
+Die Angaben einer neuen Quittung werden mit **Weiter zur Unterschrift** gespeichert. Änderst du Angaben und brichst ab oder verlässt die Seite, fragt HUBIplan vor dem Verwerfen nach. **Weiter bearbeiten** behält deine Eingaben. Die automatisch vorgewählte einzige Barkasse löst allein keine Warnung aus. Hat inzwischen jemand anderes denselben Entwurf geändert oder unterschreiben lassen, meldet HUBIplan „Die Quittung wurde inzwischen geändert. Bitte neu laden.“ und speichert nichts.
 
 Kann die Quittungsliste oder die Auswahl von Konten und Kategorien nicht geladen werden, nutze **Erneut laden**. Eine fehlgeschlagene Auswahlabfrage verwirft bereits eingegebene Quittungsangaben nicht.
