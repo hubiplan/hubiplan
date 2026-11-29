@@ -167,10 +167,26 @@ def alle_abrufe() -> list[tuple[str, str, str, object]]:
     ]
 
 
+def _ohne_nummern(f):
+    """Karten, deren Schlüssel Nummern sind (Antwort je Auswahl): Die Nummern wechseln von
+    Lauf zu Lauf und gehören nicht zur Form. Sie stehen gemeinsam unter ``<id>``."""
+    if isinstance(f, list):
+        return [_ohne_nummern(v) for v in f]
+    if not isinstance(f, dict):
+        return f
+    out: dict[str, object] = {}
+    for k, v in f.items():
+        v = _ohne_nummern(v)
+        k = "<id>" if k.isdigit() else k
+        out[k] = vereinen(out[k], v) if k in out else v
+    return out
+
+
 def formen(abrufe_: list[tuple[str, str, str, object]]) -> dict[str, object]:
     out: dict[str, object] = {}
     for _beispiel, name, _pfad, antwort in abrufe_:
-        out[name] = vereinen(out[name], form(antwort)) if name in out else form(antwort)
+        neu = _ohne_nummern(form(antwort))
+        out[name] = vereinen(out[name], neu) if name in out else neu
     return dict(sorted(out.items()))
 
 

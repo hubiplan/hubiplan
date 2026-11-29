@@ -1299,7 +1299,7 @@
      "?liste": [
       {
        "dates": {
-        "173": "text",
+        "<id>": "text",
         "?": "fehlt"
        },
        "options": {
@@ -1309,7 +1309,7 @@
         ]
        },
        "quantities": {
-        "175": "zahl",
+        "<id>": "zahl",
         "?": "fehlt"
        },
        "question": "zahl",
