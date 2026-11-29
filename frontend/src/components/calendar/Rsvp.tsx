@@ -70,7 +70,19 @@ export function MyResponsePanel({
     }
   }, [notice])
 
+  // Während des Speicherns sind die Knöpfe gesperrt, und der Browser nimmt einem gesperrten
+  // Knopf den Fokus. Danach steht er wieder auf dem Knopf, der gedrückt wurde.
+  const pressed = useRef<HTMLElement | null>(null)
+  useLayoutEffect(() => {
+    if (busy) return
+    const button = pressed.current
+    pressed.current = null
+    const lost = !document.activeElement || document.activeElement === document.body
+    if (button?.isConnected && lost) button.focus()
+  }, [busy])
+
   async function run(action: () => Promise<EventDetail>, success: string, withdrawing = false) {
+    pressed.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
     setBusy(true)
     setError(null)
     setNotice('')

@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import { useState } from 'react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { setCatalogForTest } from '../i18n/index.ts'
 import en from '../i18n/en.json'
 import { AuthProvider } from '../auth/AuthContext.tsx'
@@ -160,6 +160,13 @@ describe('Zu- und Absagen', () => {
         body: detail({ mine, can_respond: true, reason: '' }, { can_edit: false }),
       }),
     })
+    // Die Antwort braucht einen Moment: Solange sind die Knöpfe gesperrt, und der Browser nimmt
+    // einem gesperrten Knopf den Fokus. Danach muss er wieder auf „Zusagen“ stehen.
+    const answer = vi.mocked(globalThis.fetch).getMockImplementation()!
+    vi.mocked(globalThis.fetch).mockImplementation(async (input, init) => {
+      if (init?.method === 'PUT') await new Promise((resolve) => setTimeout(resolve, 150))
+      return answer(input, init)
+    })
     render(
       <MemoryRouter>
         <AuthProvider>
@@ -178,11 +185,11 @@ describe('Zu- und Absagen', () => {
     await user.clear(guests)
     await user.type(guests, '2')
     await user.click(within(dialog).getByRole('button', { name: 'Zusagen' }))
-    const put = calls.find((c) => c.key === `PUT ${base}events/1/response/`)
-    expect(JSON.parse(String(put?.init?.body))).toEqual({ status: 'yes', guests: 2, note: '' })
     expect(
       await within(dialog).findByText('mit 2 Begleitpersonen', { exact: false }),
     ).toBeInTheDocument()
+    const put = calls.find((c) => c.key === `PUT ${base}events/1/response/`)
+    expect(JSON.parse(String(put?.init?.body))).toEqual({ status: 'yes', guests: 2, note: '' })
     expect(
       within(dialog).getByRole('button', { name: 'Rückmeldung zurücknehmen' }),
     ).toBeInTheDocument()
