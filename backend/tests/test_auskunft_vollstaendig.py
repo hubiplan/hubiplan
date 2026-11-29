@@ -100,7 +100,10 @@ def _konto_modelle():
 
 
 def test_jeder_bestand_zum_konto_ist_in_der_auskunft():
-    source = inspect.getsource(auskunft)
+    # samt der Teile, die höhere Bereiche zur Auskunft anmelden (KI-Assistenten)
+    source = inspect.getsource(auskunft) + "".join(
+        inspect.getsource(part) for part in auskunft._account_parts.values()
+    )
     fehlend = [
         label
         for label, name in _konto_modelle()

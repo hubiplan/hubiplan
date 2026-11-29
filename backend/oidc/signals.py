@@ -102,3 +102,10 @@ def _disable_after_account_deleted(sender, user, **kwargs):
 
 
 account_deleting.connect(_disable_after_account_deleted, dispatch_uid="oidc_account_deleting")
+
+
+def access_org_ids(user):
+    """Einheiten, bei deren Diensten das Konto angemeldet ist."""
+    from .models import Account
+
+    return Account.objects.filter(user=user).values_list("client__organization_id", flat=True)

@@ -114,18 +114,24 @@ def _open_link(token: str) -> ImageUploadLink:
     return link
 
 
+# Prüfung für Links, die ein KI-Assistent angelegt hat; die KI-Schnittstelle meldet sie an
+_grant_checks: list = []
+
+
+def register_grant_check(check) -> None:
+    if check not in _grant_checks:
+        _grant_checks.append(check)
+
+
 def _grant_ok(link: ImageUploadLink) -> bool:
     """Link eines KI-Assistenten (Gesamtaudit 15.11., MCP-06): Verbindung aktiv, Modul
-    „KI-Assistenten“ an und die Person darf noch Inhalte der Webseite bearbeiten."""
+    „KI-Assistenten“ an und die Person darf noch Inhalte der Webseite bearbeiten.
+    Ohne angemeldete Prüfung gilt kein solcher Link."""
     from access.catalog import WEBSITE_CONTENT
     from access.permissions import permissions_in
     from core.tenancy import user_view
-    from mcpserver.models import McpGrant
-    from mcpserver.oauth import MODULE
 
-    with rls_bypass():
-        grant = McpGrant.objects.filter(pk=link.grant_id).first()
-    if grant is None or not grant.is_active or not module_on(link.organization, MODULE):
+    if not _grant_checks or not all(check(link) for check in _grant_checks):
         return False
     with user_view(link.created_by_id):
         return WEBSITE_CONTENT in permissions_in(link.created_by, link.organization)

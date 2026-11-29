@@ -468,6 +468,16 @@ def _host(url: str) -> str:
     return urlsplit(url).hostname or "" if url else ""
 
 
+# Angaben zum Konto aus Bereichen oberhalb der Fachmodule (KI-Schnittstelle): Sie melden in
+# ihrer ``apps.py`` an, was sie zum Konto speichern; ``part(user, org_ids)`` läuft ohne
+# Zeilenschutz und grenzt selbst auf Konto und Einheiten ein.
+_account_parts: dict = {}
+
+
+def register_account_part(name: str, part) -> None:
+    _account_parts[name] = part
+
+
 def _account(user, org_ids: list[int]) -> dict:
     """Alles, was am Anmeldekonto hängt (Gesamtaudit 15.11., PF-02/PF-20).
 
@@ -482,7 +492,6 @@ def _account(user, org_ids: list[int]) -> dict:
     from accounts.models import EmailChange, StoredSignature
     from devices.models import Device
     from letterhead.models import LetterheadChoice
-    from mcpserver.models import McpGrant
     from music.models import MusicReminderPreference
     from oidc.models import Account
     from peering.models import RemoteAccount
@@ -516,9 +525,7 @@ def _account(user, org_ids: list[int]) -> dict:
         nextcloud = list(
             Account.objects.filter(user=user, organization_id__in=org_ids).select_related("client")
         )
-        grants = list(
-            McpGrant.objects.filter(user=user, organization_id__in=org_ids).select_related("client")
-        )
+        extra = {name: part(user, org_ids) for name, part in _account_parts.items()}
         letterheads = _rows(
             LetterheadChoice.objects.filter(user=user, unit_id__in=org_ids), {"user", "unit"}
         )
@@ -588,17 +595,7 @@ def _account(user, org_ids: list[int]) -> dict:
             }
             for a in nextcloud
         ],
-        "ki_assistenten": [
-            {
-                "assistent": g.client.name,
-                "rechte": g.scopes,
-                "verbunden": g.created_at,
-                "zuletzt_benutzt": g.last_used_at,
-                "gültig_bis": g.expires_at,
-                "getrennt": g.revoked_at,
-            }
-            for g in grants
-        ],
+        **extra,
         "andere_instanzen": [
             {"instanz": r.peer.base_url, "angelegt": r.created_at, "zuletzt": r.last_used_at}
             for r in RemoteAccount.objects.filter(user=user).select_related("peer")

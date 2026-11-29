@@ -153,9 +153,8 @@ def _has_rights_elsewhere(target, org) -> bool:
 
     from access.permissions import is_platform_admin
     from core.tenancy import rls_bypass, user_view
-    from mcpserver.models import McpGrant
-    from oidc.models import Account as OidcAccount
-    from portal.models import PortalAccess
+
+    from . import elsewhere
 
     if target.is_staff or target.is_superuser or is_platform_admin(target):
         return True
@@ -173,19 +172,8 @@ def _has_rights_elsewhere(target, org) -> bool:
         # sie hängen an der Mitgliedschaft, nicht an einer Rollenzuweisung (Audit 03.11. GA-S02)
         org_ids |= {ctx.club.pk for ctx in department_contexts(target).values() if ctx.permissions}
     with rls_bypass():
-        org_ids |= set(
-            PortalAccess.objects.filter(user=target).values_list("organization_id", flat=True)
-        )
-        org_ids |= set(
-            OidcAccount.objects.filter(user=target).values_list(
-                "client__organization_id", flat=True
-            )
-        )
-        org_ids |= set(
-            McpGrant.objects.filter(user=target, revoked_at__isnull=True).values_list(
-                "organization_id", flat=True
-            )
-        )
+        # Mitgliederbereich, Anmeldung für andere Dienste, KI-Assistenten (access/elsewhere.py)
+        org_ids |= elsewhere.org_ids(target)
     org_ids.discard(org.pk)
     if not org_ids:
         return False

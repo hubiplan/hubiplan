@@ -10,3 +10,7 @@ class PortalConfig(AppConfig):
         from . import signals
 
         signals.connect()
+
+        from access import elsewhere
+
+        elsewhere.register("portal", signals.access_org_ids)
