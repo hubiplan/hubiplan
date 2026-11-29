@@ -2695,6 +2695,7 @@
   "text": "text"
  },
  "/api/portal/<zugang>/meetings/": {
+  "can_represent": "bool",
   "minutes": [
    {
     "id": "zahl",

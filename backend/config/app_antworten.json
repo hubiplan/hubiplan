@@ -1035,6 +1035,7 @@
   {
    "adresse": "/api/portal/<zugang>/meetings/",
    "antwort": {
+    "can_represent": true,
     "minutes": [
      {
       "id": 331,
@@ -4964,6 +4965,7 @@
   {
    "adresse": "/api/portal/<zugang>/meetings/",
    "antwort": {
+    "can_represent": true,
     "minutes": [
      {
       "id": 331,
