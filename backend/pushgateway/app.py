@@ -94,6 +94,9 @@ def _b64(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
 
 
+_B64URL = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")
+
+
 def _unb64(text: str) -> bytes:
     return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
 
@@ -118,7 +121,14 @@ def check_vapid(header: str, audience: str, now: float | None = None) -> str:
         params[name.strip()] = value.strip()
     token, key = params.get("t", ""), params.get("k", "")
     try:
+        # Streng b64url und genau ein unkomprimierter Punkt: sonst ergäben verschiedene
+        # Schreibweisen desselben Schlüssels verschiedene Absender (Sicherheitsprüfung
+        # 29.11.2026, M-09)
+        if not key or not set(key) <= _B64URL:
+            raise ValueError("k")
         raw_key = _unb64(key)
+        if len(raw_key) != 65 or _b64(raw_key) != key:
+            raise ValueError("k")
         public = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), raw_key)
         head, body, sig = token.split(".")
         claims = json.loads(_unb64(body))
@@ -166,7 +176,10 @@ class RateLimit:
         now = time.monotonic() if now is None else now
         with self.lock:
             if len(self.hits) > 10_000:
-                self.hits.clear()
+                # Nur abgelaufene Einträge entfernen; ein Leeren aller Zähler hob die Grenze
+                # für alle Absender auf (M-09)
+                for name in [k for k, q in self.hits.items() if not q or q[-1] < now - 60]:
+                    del self.hits[name]
             q = self.hits.setdefault(key, deque())
             while q and q[0] < now - 60:
                 q.popleft()
@@ -459,7 +472,7 @@ class Gateway:
         if self.allowed_keys and key_id(sender) not in self.allowed_keys:
             # Nur eingetragene Instanzen (PG-S01)
             return 403, {"reason": "Absender nicht freigegeben"}
-        if not self.limit.allow(sender) or not self.limit_token.allow(f"t:{token}"):
+        if not self.limit.allow(key_id(sender)) or not self.limit_token.allow(f"t:{token}"):
             return 429, {}
         service = self.fcm if way == "fcm" else self.apns
         if service is None:
@@ -485,7 +498,7 @@ class Gateway:
         if environ.get("CONTENT_TYPE"):
             headers["content-type"] = environ["CONTENT_TYPE"]
         try:
-            length = int(environ.get("CONTENT_LENGTH") or 0)
+            length = max(0, int(environ.get("CONTENT_LENGTH") or 0))
         except ValueError:
             length = 0
         body = environ["wsgi.input"].read(min(length, MAX_BODY + 1)) if length else b""

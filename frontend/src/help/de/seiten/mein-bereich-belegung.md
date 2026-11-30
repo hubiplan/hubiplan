@@ -12,4 +12,5 @@ Unter **Anfrage stellen** wählst du Objekt, Zweck und Zeit und schickst die Anf
 **Anfrage senden**. Die Verwaltung bestätigt sie oder lehnt sie ab; du bekommst dann eine
 E-Mail. Unter **Meine Anfragen und Buchungen** siehst du den Stand und kannst mit
 **Buchung stornieren** absagen. Dort stehen auch Buchungen, die die Verwaltung für dich
-eingetragen hat.
+eingetragen hat. Hat eine Buchung schon begonnen, ist Material ausgegeben oder ist sie
+abgerechnet, sagt nur noch die Verwaltung ab.

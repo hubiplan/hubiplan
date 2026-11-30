@@ -56,6 +56,9 @@ IGNORED_MODELS = {
     "exchange.exporttemplate",
     "organizations.platformsettings",
     "core.datakey",
+    # Bankzugang und -dialoge nicht 30 Tage im Verlauf (Sicherheitsprüfung 29.11.2026, M-11)
+    "finance.bankaccess",
+    "finance.banktask",
 }
 
 # Schreiben hier sperrt das Paket – mit diesem Grund

@@ -30,15 +30,10 @@
 	import caddy/site.caddy
 }
 
-# Weitere Adressen aus „Adressen je Einheit“ (White Label W7c): Zertifikate holt Caddy erst
-# beim ersten Aufruf, und nur wenn das Backend die Adresse in seiner Liste hat. Ohne
-# HUBIPLAN_ADRESSEN_AUS_LISTE=1 lehnt das Backend jede Anfrage ab, es gibt also kein Zertifikat.
-https:// {
-	tls {
-		on_demand
-	}
-	import caddy/site.caddy
-}
+# Weitere Adressen aus „Adressen je Einheit“ (White Label W7c): nur mit
+# HUBIPLAN_ADRESSEN_AUS_LISTE=1. Sonst fragte jeder fremde Servername beim Verbindungsaufbau
+# das Backend, obwohl es immer ablehnt (Sicherheitsprüfung 29.11.2026, M-16).
+import caddy/weitere-adressen-{$HUBIPLAN_ADRESSEN_AUS_LISTE:0}.caddy
 
 # Nur im Docker-Netz „web“ (kein Port nach außen): Die Vereinswebseite holt Logos und
 # Bilder hier ab (HUBIPLAN_MEDIA_URL=http://web:8081). Über die eigene öffentliche

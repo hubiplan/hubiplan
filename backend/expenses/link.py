@@ -143,13 +143,15 @@ class PublicLinkView(APIView):
             raise TooMany(key, "aufrufe")
         invalid = gettext("Dieser Link ist ungültig oder abgelaufen.")
         with rls_bypass():
-            qs = ExpenseLink.objects.select_related("organization")
+            qs = ExpenseLink.objects.select_related("organization", "membership")
             if lock:
                 qs = qs.select_for_update(of=("self",))
             link = qs.filter(token_hash=digest(token or "")).first()
             if (
                 link is None
                 or link.revoked_at
+                # Gelöschtes Mitglied: Link gilt nicht mehr (Sicherheitsprüfung 29.11.2026, M-14)
+                or (link.membership_id and link.membership.purged_at)
                 or link.valid_until < timezone.localdate()
                 or not services.enabled(link.organization)
                 or not services.settings_for(link.organization).links_enabled

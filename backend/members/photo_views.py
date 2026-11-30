@@ -509,17 +509,15 @@ class PortalPhotoView(_PortalPhotoMixin, APIView):
                 Membership.objects.filter(pk=m.pk).update(
                     photo_consent_at=timezone.localdate(), photo_consent_source="app"
                 )
-            record(
-                self.club,
-                request.user,
-                "update",
-                m,
-                {
-                    "Foto": [None, "vom Mitglied in der App hochgeladen (wartet auf Freigabe)"],
-                    "Foto-Einwilligung": [None, f"{timezone.localdate():%d.%m.%Y} (Mitglied, App)"],
-                },
-                person=m.person,
-            )
+            changes = {"Foto": [None, "vom Mitglied in der App hochgeladen (wartet auf Freigabe)"]}
+            # Einwilligung nur vermerken, wenn sie hier gesetzt wurde: nicht bei Kindern unter 16
+            # (Sicherheitsprüfung 29.11.2026, L-11)
+            if not child:
+                changes["Foto-Einwilligung"] = [
+                    None,
+                    f"{timezone.localdate():%d.%m.%Y} (Mitglied, App)",
+                ]
+            record(self.club, request.user, "update", m, changes, person=m.person)
         return Response(self.state(), status=status.HTTP_201_CREATED)
 
     def delete(self, request, access_id: int):

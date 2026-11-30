@@ -110,7 +110,7 @@ def test_aenderung_und_loeschung_fallen_auf(c, fin, club, setup):
         entries[2].changes = original
         entries[2].save(update_fields=["changes"])
     assert verify(club.pk)["ok"]
-    with rls_bypass():
+    with rls_bypass(), ohne_siegelschutz():
         AuditEntry.objects.filter(pk=entries[1].pk).delete()
     result = verify(club.pk)
     assert not result["ok"]
@@ -135,7 +135,8 @@ def test_taegliche_pruefung_meldet_einmal(c, fin, club, setup, monkeypatch):
     check_chains()
     with rls_bypass():
         assert AuditCheck.objects.get(organization=club).ok
-        AuditEntry.objects.filter(organization=club).order_by("seq").first().delete()
+        with ohne_siegelschutz():
+            AuditEntry.objects.filter(organization=club).order_by("seq").first().delete()
     assert sent == []
     check_chains()
     with rls_bypass():

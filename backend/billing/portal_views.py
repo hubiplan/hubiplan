@@ -125,6 +125,9 @@ class PortalInvoicePdfView(APIView):
         if not _can_see_invoices(access, request.user):
             raise Http404
         club = access.organization
+        # Wie die Liste: ohne Modul „Rechnungen“ keine PDFs (Sicherheitsprüfung 29.11.2026, M-05)
+        if not _billing_on(club):
+            raise Http404
         for issuer in portal_issuers(club) or [club]:
             with tenant_context(issuer.pk, request.user.pk):
                 invoice = _own(issuer, access).filter(pk=pk).first()

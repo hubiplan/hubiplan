@@ -380,6 +380,10 @@ def scan(link: ScanLink, scanned: str = "", participant: str | None = None) -> d
                 p.save(update_fields=["checked_in_at", "checked_in_by", "checked_in_via"])
                 result, when = "ok", now
         else:
+            # Zusatzleistungen der ganzen Anmeldung lösen mehrere Teilnehmer ein: Anmeldung
+            # sperren, sonst scheitert ein gleichzeitiger zweiter Scan mit Fehler 500
+            # (Sicherheitsprüfung 29.11.2026, M-15)
+            Registration.objects.select_for_update().filter(pk=reg.pk).first()
             mine = [b for b in _bookings(p) if b.choice.addon_id == link.addon_id]
             if not mine:
                 result = "not_booked"
@@ -439,6 +443,9 @@ def take_cash(link: ScanLink, participant: str, request_key, amount: Decimal | N
         ).first()
         p.registration.invoice.refresh_from_db()
     done = CashTake.objects.filter(link=link, request_key=request_key).first()
+    if done is not None and done.participant_id != p.pk:
+        # Derselbe Schlüssel für jemand anderen: nicht als bezahlt melden (M-15)
+        raise ValidationError(_("Diese Zahlung gehört zu einer anderen Karte."))
     if done is None:
         inv = p.registration.invoice
         if inv is None or not cashable(inv, link):

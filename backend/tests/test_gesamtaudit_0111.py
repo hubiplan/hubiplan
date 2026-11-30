@@ -198,6 +198,8 @@ def test_protokollkette_erkennt_geloeschtes_ende(orgs, board_a):
     from audit.tasks import check_chains
     from core.tenancy import rls_bypass, tenant_context
 
+    from .test_protokollkette import ohne_siegelschutz
+
     club = orgs["a"]
     with tenant_context(club.pk):
         for i in range(3):
@@ -205,13 +207,13 @@ def test_protokollkette_erkennt_geloeschtes_ende(orgs, board_a):
     seal(club.pk)
     assert verify(club.pk)["ok"]
     head = AuditCheck.objects.get(organization=club).head_seq
-    with rls_bypass():
+    with rls_bypass(), ohne_siegelschutz():
         AuditEntry.objects.filter(organization=club, seq=head).delete()
     result = verify(club.pk)
     assert not result["ok"] and "Ende der Kette" in " ".join(result["problems"])
     assert AuditCheck.objects.get(organization=club).head_seq == head  # Kopf bleibt
     # Alles weg: die tägliche Prüfung schaut trotzdem hin
-    with rls_bypass():
+    with rls_bypass(), ohne_siegelschutz():
         AuditEntry.objects.filter(organization=club).delete()
     check_chains()
     check = AuditCheck.objects.get(organization=club)

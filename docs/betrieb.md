@@ -391,8 +391,8 @@ Schlüssel übernimmt, kann auch die verschlüsselten Inhalte lesen.
   Schlüsseln je Inhaber vor jeder Schemaänderung abgewiesen. Für den unveränderten
   Ein-Generationen-Bestand bleibt sie möglich.
 - **Hauptschlüssel:** Datei `DATA_KEY_FILE` (Standard `/opt/hubiplan-geheim/datenschluessel`,
-  UID 1000, Gruppe 70, Rechte 0440), als Docker-Secret nur in Backend, Worker, Beat und
-  Backup. Er steht nicht in der `.env`. `deploy/server-setup.sh` legt ihn beim ersten
+  UID 1000, Gruppe 70, Rechte 0440; der Standardordner gehört root mit Rechten 0700), als
+  Docker-Secret nur in Backend, Worker, Beat und Backup. Er steht nicht in der `.env`. `deploy/server-setup.sh` legt ihn beim ersten
   Ausrollen an und überschreibt ihn nie.
 - **Kopie des Hauptschlüssels:** Das Backup legt bei jedem Lauf `datenschluessel_STAMP.age`
   neben die Backups, verschlüsselt mit dem öffentlichen Backup-Schlüssel. Sie geht mit

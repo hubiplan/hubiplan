@@ -11,6 +11,9 @@ nur sie deren CSS und Vorlagen kennt.
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+
 from django.db import transaction
 from django.http import HttpResponse
 from django.utils import timezone
@@ -72,6 +75,16 @@ def unit_package_data(package: DesignPackage) -> dict:
         "created_at": package.created_at,
         "updated_at": package.updated_at,
     }
+
+
+@contextmanager
+def installation_write(needed: bool) -> Iterator[None]:
+    """Paket der Installation schreiben; nur nach ``require_admin`` aufrufen."""
+    if not needed:
+        yield
+        return
+    with rls_bypass():
+        yield
 
 
 def key_taken(website, key: str, package: DesignPackage | None = None) -> bool:
@@ -208,17 +221,20 @@ class DesignPackageListView(_PackageMixin, APIView):
             "templates": package.templates,
             "content_hash": package.content_hash,
         }
-        if existing is None:
-            obj = DesignPackage.objects.create(
-                key=package.key, organization=owner, created_by=request.user, **fields
-            )
-            action = "create"
-        else:
-            obj = existing
-            for k, v in fields.items():
-                setattr(obj, k, v)
-            obj.save()
-            action = "update"
+        # Pakete der Installation (ohne Einheit) schreibt die Datenbank nur am Zeilenschutz
+        # vorbei; hier dürfen das nur Plattformverwalter (Sicherheitsprüfung 29.11.2026, M-10)
+        with installation_write(owner is None):
+            if existing is None:
+                obj = DesignPackage.objects.create(
+                    key=package.key, organization=owner, created_by=request.user, **fields
+                )
+                action = "create"
+            else:
+                obj = existing
+                for k, v in fields.items():
+                    setattr(obj, k, v)
+                obj.save()
+                action = "update"
         obj.websites.add(website)
         # Aus einem Standarddesign exportiert: dessen Farbzuordnung dieser Webseite übernehmen
         # (das alte Klassisch sieht als „Hubertus“ genauso aus)
@@ -292,7 +308,8 @@ class DesignPackageDetailView(_PackageMixin, APIView):
         if package.websites.filter(design=package.key).exists():
             raise ValidationError({"key": [_(IN_USE)]})
         record(self.org, request.user, "delete", package, {"Designpaket": [package.label, None]})
-        package.delete()
+        with installation_write(package.organization_id is None):
+            package.delete()
         return Response(status=204)
 
 

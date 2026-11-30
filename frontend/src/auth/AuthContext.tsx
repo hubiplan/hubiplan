@@ -11,6 +11,7 @@ import {
   clearStandCache,
   isStandNetworkError,
   pendingStandInputs,
+  purgeExpiredStandCache,
   removeLegacyStandCache,
   suspendStandUser,
 } from '../api/standCache.ts'
@@ -49,6 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
+    purgeExpiredStandCache()
     const lost = removeLegacyStandCache()
     if (lost)
       queueMicrotask(
