@@ -228,9 +228,7 @@ def verify(request, challenge_id: str, credential, user=None):
     new_counter = getattr(auth_data, "counter", None)
     if isinstance(new_counter, int) and new_counter >= 0:
         with transaction.atomic():
-            locked = (
-                Authenticator.objects.select_for_update().filter(pk=authenticator.pk).first()
-            )
+            locked = Authenticator.objects.select_for_update().filter(pk=authenticator.pk).first()
             if locked is None:
                 raise _failed()
             data = dict(locked.data or {})

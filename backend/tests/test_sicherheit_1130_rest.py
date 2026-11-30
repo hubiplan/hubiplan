@@ -39,9 +39,7 @@ def test_verbund_zeit_ohne_zone(settings):
         }.items()
     }
     body = json.dumps({"from": "00000000-0000-4000-8000-000000000001"})
-    resp = Client().post(
-        "/api/peering/v1/inbox/", body, content_type="application/json", **headers
-    )
+    resp = Client().post("/api/peering/v1/inbox/", body, content_type="application/json", **headers)
     assert resp.status_code == 400
 
 
