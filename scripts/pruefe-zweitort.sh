@@ -101,11 +101,11 @@ exec /bin/date "$@"
 EOF
     printf '#!/bin/sh\nshift\nexec "$@"\n' > "$W/bin/ionice"
     printf '#!/bin/sh\necho test.example.org\n' > "$W/bin/hostname"
-    printf '#!/bin/sh\n{ echo "BETREFF: $2"; cat; } >> "$HUBIPLAN_RESTIC_TESTWURZEL/mail.aus"\n' > "$W/bin/mail"
+    printf '#!/bin/sh\n{ echo "BETREFF: $2"; echo "AN: $3"; cat; } >> "$HUBIPLAN_RESTIC_TESTWURZEL/mail.aus"\n' > "$W/bin/mail"
     chmod +x "$W/bin/"*
 }
 restic_lauf() { # Rückgabewert des Skripts; Umgebung als Argumente
-    env HUBIPLAN_RESTIC_TESTWURZEL="$W" MAILTO=test@example.org "$@" \
+    env HUBIPLAN_RESTIC_TESTWURZEL="$W" MAILTO=root RESTIC_MAILTO=test@example.org "$@" \
         bash "$ROOT/deploy/hestia/hubiplan-restic-backup.sh" ${ARG:-}
 }
 konf() { printf '%s\n' "$@" > "$W/root/.config/restic/hubiplan.conf"; }
@@ -145,6 +145,13 @@ if grep -q 'WARNUNG' "$LOGD"; then fail "aus: Warnung ohne Grenze"; fi
 [ -e "$W/var/lib/hubiplan-restic.last-ok" ] || fail "aus: last-ok fehlt"
 grep -q 'BETREFF: HUBIplan-Sicherung OK' "$W/mail.aus" || fail "aus: Monatsmail fehlt/nicht OK"
 grep -q 'Speicherstand: 2.5 GB' "$W/mail.aus" || fail "aus: Speicherstand nicht in der Monatsmail"
+# Empfänger: RESTIC_MAILTO, nicht das MAILTO=root aus dem Zeitplan
+grep -q '^AN: test@example.org$' "$W/mail.aus" || fail "aus: Mail nicht an RESTIC_MAILTO"
+# Adresse in hubiplan.mailto gilt vor beidem
+rm "$W/mail.aus"
+echo kasse@example.org > "$W/root/.config/restic/hubiplan.mailto"
+restic_lauf FAKE_TAG=01 || fail "mailto: Rückgabewert $?"
+grep -q '^AN: kasse@example.org$' "$W/mail.aus" || fail "mailto: Datei überdeckt"
 
 # Warngrenze überschritten: WARNUNG im Protokoll und in der Monatsmail, aber kein Fehler
 neu_wurzel

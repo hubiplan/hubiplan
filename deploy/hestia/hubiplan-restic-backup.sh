@@ -56,9 +56,12 @@ PASSDATEI=$RESTIC_PASSWORD_FILE
 export RESTIC_REPOSITORY=${RESTIC_REPOSITORY:-sftp:storagebox:restic-hubiplan}
 AUFBEWAHRUNG=${RESTIC_AUFBEWAHRUNG:-an}
 WARNGRENZE_GB=${RESTIC_WARNGRENZE_GB:-}
-# Empfänger der Fehlermeldungen: eine Adresse in MAILDATEI (nur auf dem Server), sonst root
+# Empfänger der Fehlermeldungen: eine Adresse in MAILDATEI (nur auf dem Server), sonst
+# RESTIC_MAILTO, sonst root. Nicht MAILTO: das setzt cron für die eigene Ausgabe (MAILTO=root
+# im Zeitplan) und würde die Adresse aus MAILDATEI sonst immer überdecken.
 MAILDATEI=$R/root/.config/restic/hubiplan.mailto
-MAILTO=${MAILTO:-$(head -n1 "$MAILDATEI" 2>/dev/null || echo root)}
+EMPFAENGER=$(head -n1 "$MAILDATEI" 2>/dev/null || true)
+EMPFAENGER=${EMPFAENGER:-${RESTIC_MAILTO:-root}}
 LOG=$R/var/log/hubiplan-restic.log
 BACKUPS=$R/opt/hubiplan-backups
 ENVDATEI=$R/opt/hubiplan/.env
@@ -293,7 +296,7 @@ sichern() {
     # Mail nur bei Fehlern und am Monatsersten, damit das Postfach ruhig bleibt
     if [ $FEHLER != 0 ] || [ "$(date +%d)" = "01" ]; then
         S="HUBIplan-Sicherung $( [ $FEHLER = 0 ] && echo OK || echo FEHLER ) $(hostname -s) $(date +%F)"
-        mail -s "$S" "$MAILTO" < "$REP" || true
+        mail -s "$S" "$EMPFAENGER" < "$REP" || true
     fi
     rm -f "$REP"
     return $FEHLER
