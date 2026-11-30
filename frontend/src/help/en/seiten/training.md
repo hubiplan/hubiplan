@@ -58,7 +58,9 @@ they shoot regularly:
   enough.
 
 Entries come about in three ways: a session marked as a shooting date records everyone
-present with discipline and firearm. The board adds entries to a member's shooting log by hand.
+present with discipline and firearm. Anyone who checks in themselves by QR code is unconfirmed
+at first: the supervisor confirms in the session with **Confirm shooting log** or **Confirm all**
+that the person actually shot. People the supervisor records count at once. The board adds entries to a member's shooting log by hand.
 Members report sessions outside training in the member area; the board confirms or rejects them
 under **Reported shooting dates**.
 

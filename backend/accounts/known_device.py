@@ -53,6 +53,23 @@ def _read(request) -> dict:
     return data
 
 
+def _versioned(user) -> str:
+    """Konto samt Fassung der Anmeldedaten: Nach Passwort-Reset oder „Konto absichern“
+    (``auth_version``) gilt jedes Gerät wieder als neu (Sicherheitsprüfung 29.11.2026, L-05)."""
+    return _account(f"{getattr(user, 'email', '')}\x00{getattr(user, 'auth_version', 0) or 0}")
+
+
+def known_for_notice(request, user) -> bool:
+    """Hat sich dieses Konto mit seinen jetzigen Anmeldedaten hier schon angemeldet?"""
+    data = _read(request)
+    if not data:
+        return False
+    if "v" in data:
+        return _versioned(user) in data.get("v") or []
+    # Cookie von vor L-05: gilt nur, solange das Konto nie abgesichert oder zurückgesetzt wurde
+    return not getattr(user, "auth_version", 0) and device_for(request, user.email) is not None
+
+
 def device_for(request, email: str) -> str | None:
     """Kennung des Geräts, wenn sich dieses Konto hier schon erfolgreich angemeldet hat."""
     data = _read(request)
@@ -73,9 +90,9 @@ def remember(sender=None, request=None, user=None, **kwargs) -> None:
     """Nach erfolgreicher Anmeldung (auch mit zweitem Faktor): Gerät für das Konto merken."""
     email = getattr(user, "email", "")
     if request is not None and email:
-        if not getattr(request, _SKIP, False) and device_for(request, email) is None:
+        if not getattr(request, _SKIP, False) and not known_for_notice(request, user):
             notify_new_device(request, user)
-        setattr(request, _ATTR, email)
+        setattr(request, _ATTR, (email, _versioned(user)))
 
 
 def describe_client(user_agent: str) -> str:
@@ -156,12 +173,15 @@ class KnownDeviceMiddleware:
 
     def __call__(self, request):
         response = self.get_response(request)
-        email = getattr(request, _ATTR, "")
-        if email:
+        remembered = getattr(request, _ATTR, None)
+        if remembered:
+            email, versioned = remembered
             data = _read(request) or {"i": secrets.token_urlsafe(16), "a": []}
             account = _account(email)
             accounts = [a for a in data["a"] if a != account] + [account]
             data["a"] = accounts[-MAX_ACCOUNTS:]
+            marks = data.get("v") if isinstance(data.get("v"), list) else []
+            data["v"] = ([m for m in marks if m != versioned] + [versioned])[-MAX_ACCOUNTS:]
             response.set_cookie(
                 COOKIE,
                 signing.dumps(data, salt=_SALT, compress=True),

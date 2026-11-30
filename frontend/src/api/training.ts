@@ -37,6 +37,8 @@ export interface AttendanceRow {
   present: boolean
   source: 'hand' | 'code' | null
   shooting: boolean
+  /** Schießbuch-Eintrag aus dem Check-in, noch nicht bestätigt */
+  shooting_open?: boolean
 }
 
 export interface SessionDetail extends TrainingSession {
@@ -253,6 +255,8 @@ export const trainingApi = {
     api.post<SessionDetail>(`${base}${id}/attendance/`, { membership, present }),
   setMany: (base: string, id: number, members: number[], present: boolean) =>
     api.post<SessionDetail>(`${base}${id}/attendance/`, { members, present }),
+  confirmShooting: (base: string, id: number, membership: number | 'all') =>
+    api.post<SessionDetail>(`${base}${id}/attendance/`, { confirm_shooting: membership }),
   checkin: (base: string, id: number, open: boolean) =>
     api.post<SessionDetail>(`${base}${id}/checkin/`, { open }),
   code: (base: string, id: number) => api.get<CheckinCode>(`${base}${id}/checkin/`),

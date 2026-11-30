@@ -159,6 +159,42 @@ def _german(value: Any) -> Any:
     return value
 
 
+_PERSONAL_TARGETS = {("members", "person"), ("members", "membership")}
+
+
+def personal(model) -> bool:
+    """Trägt das Modell personenbezogene Daten (Konto, verschlüsselte Felder oder Bezug auf
+    eine Person oder Mitgliedschaft)? Dann steht im Protokoll kein Name. Verweise auf ein
+    Konto wie „angelegt von“ zählen nicht."""
+    from core.encfields import EncryptedMixin
+
+    if (model._meta.app_label, model._meta.model_name) == ("accounts", "user"):
+        return True
+    for field in model._meta.get_fields():
+        if isinstance(field, EncryptedMixin):
+            return True
+        target = getattr(field, "related_model", None)
+        if (
+            target is not None
+            and getattr(field, "many_to_one", False)
+            and (target._meta.app_label, target._meta.model_name) in _PERSONAL_TARGETS
+        ):
+            return True
+    return False
+
+
+def describe(instance: models.Model) -> str:
+    """Bezeichnung im Protokoll. Personenbezogene Objekte nur mit Art und Nummer: Das Protokoll
+    ist unverschlüsselt und liegt in jeder Sicherung (Sicherheitsprüfung 29.11.2026, M-12;
+    Ralf 30.11.). Wer den Namen braucht, öffnet das Objekt über die Nummer."""
+    if instance._meta.app_label == "todos":
+        return "Aufgabe"
+    if personal(type(instance)):
+        label = instance._meta.verbose_name
+        return f"{label} {instance.pk}"[:200]
+    return str(instance)[:200]
+
+
 def record(
     organization,
     user,
@@ -188,7 +224,7 @@ def record(
             action=action,
             object_type=OBJECT_TYPES.get(model, model),
             object_id=str(instance.pk),
-            object_repr=("Aufgabe" if instance._meta.app_label == "todos" else str(instance))[:200],
+            object_repr=describe(instance),
             changes=_german(changes or {}),
             person_id=getattr(person, "pk", None),
             change_set=current_set_id(),

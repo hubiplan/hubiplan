@@ -2,8 +2,9 @@
 
 Der Postausgang hält Mailtexte mit Mitgliederdaten (Rechnungen, Mahnungen,
 Rundschreiben). Nach der Zustellung braucht man davon nur noch den Nachweis: an wen,
-wann, welcher Betreff, welche Art. Text und Anhänge werden deshalb nach
-``OUTBOX_RETENTION_DAYS`` Tagen geleert. Nicht zugestellte Mails bleiben länger
+wann, welche Art. Text, Anhänge, Betreff und „Antwort an“ werden deshalb nach
+``OUTBOX_RETENTION_DAYS`` Tagen geleert (Betreffe nennen oft Namen oder Beträge,
+Sicherheitsprüfung 29.11.2026, M-12). Nicht zugestellte Mails bleiben länger
 vollständig, damit sie sich erneut senden lassen, aber nicht unbegrenzt: nach
 ``OUTBOX_FAILED_RETENTION_DAYS`` Tagen (Standard 90) werden auch sie geleert
 (Fachfrage FQ14, Audit 02.11.).
@@ -44,7 +45,7 @@ def purge_sent(now: datetime.datetime | None = None) -> int:
         # Nicht zugestellt oder nur gespeichert: nach der längeren Frist
         other = ~Q(status=OutgoingMail.Status.SENT) & Q(created_at__lt=failed_cutoff)
         old = OutgoingMail.objects.filter(sent | other).exclude(
-            Q(body=EMPTIED) & (~Q(kind__in=SHORT_RETENTION_KINDS) | Q(reply_to=""))
+            body=EMPTIED, subject=SUBJECT_EMPTIED, reply_to=""
         )
         paths: set[str] = set()
         count = 0
@@ -52,15 +53,11 @@ def purge_sent(now: datetime.datetime | None = None) -> int:
             paths.update(a.get("path", "") for a in mail.attachments or [])
             mail.body = EMPTIED
             mail.attachments = []
-            fields = ["body", "attachments"]
-            if mail.kind in SHORT_RETENTION_KINDS:
-                # Absender (Antwort an) und frei eingegebener Betreff des Kontaktformulars
-                # gehören zur Nachricht; die Datenschutzhinweise sagen „höchstens 7 Tage“
-                # (Gesamtaudit 15.11., PF-19)
-                mail.reply_to = ""
-                mail.subject = SUBJECT_EMPTIED
-                fields += ["reply_to", "subject"]
-            mail.save(update_fields=fields)
+            # Betreff und „Antwort an“ gehören zum Inhalt (Kontaktformular: höchstens
+            # 7 Tage, Gesamtaudit 15.11., PF-19; sonst nach der Frist, M-12)
+            mail.reply_to = ""
+            mail.subject = SUBJECT_EMPTIED
+            mail.save(update_fields=["body", "attachments", "reply_to", "subject"])
             count += 1
         # Nur eigene Anhangdateien des Postausgangs löschen (nicht z. B. Dokumente,
         # die ein Rundschreiben mitgeschickt hat) und nur, wenn keine andere Mail sie

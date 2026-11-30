@@ -234,12 +234,25 @@ def membership_in(session: TrainingSession, raw) -> Membership:
     return membership
 
 
+def confirm_requested(session, request) -> bool:
+    """``confirm_shooting``: ``"all"`` oder die Mitgliedschaft; bestätigt gemeldete Einträge
+    aus dem Check-in (Sicherheitsprüfung 29.11.2026, M-15)."""
+    raw = request.data.get("confirm_shooting")
+    if raw in (None, "", False):
+        return False
+    target = None if raw == "all" else membership_in(session, raw).pk
+    services.confirm_shooting(session, request.user, target)
+    return True
+
+
 class AttendanceView(Base):
     @transaction.atomic
     def post(self, request, pk, **kwargs):
         """Ein Mitglied an- oder abhaken; mit ``members`` (Liste) mehrere auf einmal anhaken."""
         access.require_edit(self.scope)
         session = self.session(pk, lock=True)
+        if confirm_requested(session, request):
+            return Response(detail_data(session, can_edit=True))
         present = services.as_bool(request.data.get("present", True))
         many = request.data.get("members")
         if isinstance(many, list):
