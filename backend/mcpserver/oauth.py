@@ -245,6 +245,9 @@ def redirect_ok(client: McpClient, uri: str) -> bool:
     parts = urlsplit(uri)
     if parts.scheme != "http" or not _loopback(parts.hostname):
         return False
+    # Wie bei der Anmeldung: kein Fragment, keine Zugangsdaten (Sicherheitsprüfung, L-10)
+    if parts.fragment or parts.username or parts.password:
+        return False
     # Rückleitung an den eigenen Rechner: Port darf wechseln (RFC 8252, 7.3)
     for known in client.redirect_uris:
         k = urlsplit(known)

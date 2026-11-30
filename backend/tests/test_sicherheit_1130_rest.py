@@ -57,3 +57,13 @@ def test_umfrage_antwort_nicht_hashbar(kind, row):
     q = SimpleNamespace(kind=kind, allow_maybe=False, max_choices=0)
     with pytest.raises(ValidationError):
         surveys._parse_one(q, row, {1: object()}, None, None)
+
+
+def test_mcp_rueckleitung_ohne_fragment_und_zugangsdaten():
+    """L-10: wechselnder Port am eigenen Rechner, aber kein Fragment und keine Zugangsdaten."""
+    from mcpserver.oauth import redirect_ok
+
+    client = SimpleNamespace(redirect_uris=["http://127.0.0.1:3000/cb"])
+    assert redirect_ok(client, "http://127.0.0.1:4711/cb")
+    assert not redirect_ok(client, "http://127.0.0.1:4711/cb#x")
+    assert not redirect_ok(client, "http://nutzer:pw@127.0.0.1:4711/cb")

@@ -359,8 +359,8 @@ class PortalCardPdfView(APIView):
 RATE = (60, 600)  # 60 Aufrufe je 10 Minuten und IP
 
 
-def _limit(request) -> None:
-    key = f"card:{client_ip(request)}"
+def _limit(request, kind: str = "card") -> None:
+    key = f"{kind}:{client_ip(request)}"
     if too_many(key, RATE[0], RATE[1]):
         raise TooMany(key, "aufrufe")
 
@@ -385,6 +385,8 @@ class PublicCardPhotoView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request, token: str):
+        # Eigene Grenze, damit das Bild nicht die Abfragen des Ausweises mitzählt (L-10)
+        _limit(request, "card-foto")
         card = services.find_valid(token)
         if card is None:
             raise Http404
