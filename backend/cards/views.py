@@ -338,7 +338,9 @@ class PortalCardPdfView(APIView):
                 .filter(membership_id=access.membership_id, revoked_at__isnull=True)
                 .first()
             )
-            if card is None:
+            # Nur für Mitglieder: nach Austritt oder Löschung kein druckbarer Ausweis mehr
+            # (Sicherheitsprüfung 29.11.2026, M-07)
+            if card is None or card.membership.purged_at or not card.membership.current_period():
                 raise NotFound()
             entries = services.card_entries([card])
         return _pdf_response(services.render_pdf(entries), "mitgliedsausweis.pdf")

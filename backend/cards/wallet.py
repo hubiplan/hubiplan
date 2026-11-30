@@ -212,10 +212,15 @@ def inactive_payload() -> dict:
 
 def offered(card) -> bool:
     """Darf dieser Ausweis gerade als Wallet-Pass gelten?"""
+    from access.modules import module_on
+
+    # Auch das Modul „Ausweise“: abgeschaltet gelten Pässe nicht mehr (Sicherheitsprüfung
+    # 29.11.2026, M-07)
     return bool(
         not card.revoked_at
         and not card.membership.purged_at
         and card.organization.is_active
+        and module_on(card.organization, "cards")
         and card.organization.card_wallet_enabled
         and card.membership.current_period()
     )

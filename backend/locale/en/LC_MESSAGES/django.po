@@ -18531,3 +18531,13 @@ msgstr ""
 
 msgid "Du darfst die Organisation in Versammlungen nicht vertreten."
 msgstr "You may not represent the organisation at meetings."
+
+msgid ""
+"Diese Buchung hat schon begonnen oder ist abgerechnet. Bitte wende dich an "
+"die Verwaltung."
+msgstr ""
+"This booking has already started or has been invoiced. Please contact the "
+"administration."
+
+msgid "Diese Zahlung gehört zu einer anderen Karte."
+msgstr "This payment belongs to a different card."

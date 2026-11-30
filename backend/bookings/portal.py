@@ -36,6 +36,9 @@ def portal_access(user, access_id):
     set_rls(access.organization_id, user.pk, scope_id=scope_of(access.organization_id))
     if not access.membership.current_period():
         raise NotFound()
+    # Ohne Modul „Belegung“ auch keine eigenen Buchungen (Sicherheitsprüfung 29.11.2026, M-06)
+    if "bookings" not in (access.organization.enabled_modules or []):
+        raise NotFound()
     return access
 
 
@@ -211,8 +214,34 @@ class CancelView(Base):
 
             expected(booking, request.data.get("version"))
         if booking.status in (Booking.Status.REQUESTED, Booking.Status.CONFIRMED):
+            # Begonnene, ausgegebene oder abgerechnete Buchungen storniert nur die Verwaltung
+            # (Sicherheitsprüfung 29.11.2026, M-06)
+            if (
+                booking.starts_at <= timezone.now()
+                or booking.handed_out_at is not None
+                or booking.invoice_id is not None
+            ):
+                raise ValidationError(
+                    {
+                        "detail": _(
+                            "Diese Buchung hat schon begonnen oder ist abgerechnet. "
+                            "Bitte wende dich an die Verwaltung."
+                        )
+                    }
+                )
+            before = booking.status
             booking.status = Booking.Status.CANCELLED
             booking.version += 1
             booking.save()
             services.rebuild(booking)
+            from audit.log import record
+
+            record(
+                self.org,
+                request.user,
+                "update",
+                booking,
+                {"Status": [before, booking.status]},
+                person=self.access.membership.person,
+            )
         return Response(own_data(booking))

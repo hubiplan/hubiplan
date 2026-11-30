@@ -681,6 +681,41 @@ def _purge_traces(membership: Membership) -> None:
     update_encrypted(
         ShiftAssignment.objects.filter(membership=membership), name=NAME_PURGED, phone=""
     )
+    _purge_newer_traces(membership)
+
+
+def _purge_newer_traces(membership: Membership) -> None:
+    """Spuren in Noten, Auslagen, Belegung und Pinnwand (Sicherheitsprüfung 29.11.2026, M-14).
+
+    - Noten: Name und Kontakt des Musikers leeren, Musiker inaktiv.
+    - Auslagen: persönliche Links sperren; Entwürfe verlieren Name, E-Mail und Bankdaten.
+      Eingereichte und ausgezahlte Anträge bleiben (Aufbewahrung nach § 147 AO).
+    - Belegung: Notizen der Buchungen für das Mitglied leeren.
+    - Pinnwand: Lesestand löschen.
+    """
+    from bookings.models import Booking
+    from expenses.models import ExpenseClaim, ExpenseLink
+    from music.models import Musician
+    from pinboard.models import NoticeSeen
+
+    update_encrypted(
+        Musician.objects.filter(membership=membership),
+        name=NAME_PURGED,
+        contact="",
+        guest_email="",
+    )
+    Musician.objects.filter(membership=membership).update(active=False)
+    ExpenseLink.objects.filter(membership=membership, revoked_at__isnull=True).update(
+        revoked_at=timezone.now()
+    )
+    update_encrypted(
+        ExpenseClaim.objects.filter(membership=membership, status=ExpenseClaim.Status.DRAFT),
+        name="",
+        email="",
+        payee={},
+    )
+    update_encrypted(Booking.objects.filter(member=membership), note="")
+    NoticeSeen.objects.filter(membership=membership).delete()
 
 
 def _purge_household_payers(homes: list[int]) -> None:
