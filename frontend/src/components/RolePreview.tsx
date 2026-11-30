@@ -5,6 +5,7 @@ import { rolePreviewApi } from '../api/orgs.ts'
 import type { OrgSummary, RolePreviewRole } from '../api/orgs.ts'
 import { ApiError } from '../api/client.ts'
 import { alertDialog } from './dialog.ts'
+import { confirmLeave } from './leaveGuard.ts'
 import { t } from '../i18n/index.ts'
 
 async function report(err: unknown) {
@@ -46,6 +47,9 @@ export function RolePreviewSelect({
   if (!available) return null
 
   async function choose(value: string) {
+    // Erst speichern, was noch offen ist: In der Ansicht als Rolle darf nichts mehr gespeichert
+    // werden (Sicherheitsprüfung 29.11.2026, L-14)
+    if (!(await confirmLeave())) return
     setBusy(true)
     try {
       if (value === '') await rolePreviewApi.stop(org.id)

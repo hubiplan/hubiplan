@@ -4,6 +4,7 @@ import * as api from '../api/auth.ts'
 import type { User } from '../api/auth.ts'
 import { nextAuthGeneration, sessionLostListeners } from '../api/client.ts'
 import { clearShared } from '../components/shared.ts'
+import { forgetTarget } from './loginTarget.ts'
 import { bindUndoToUser, clearUndo } from '../components/undo.ts'
 import { lang, switchLanguage, t } from '../i18n/index.ts'
 import {
@@ -141,6 +142,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await api.logout()
     clearUndo()
     clearShared()
+    forgetTarget()
     clearStandCache()
     setUser(null)
     return true

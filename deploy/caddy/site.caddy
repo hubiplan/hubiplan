@@ -37,6 +37,15 @@ route {
 	# Nur die Vollübernahme (Datenimport) braucht bis 500 MB (Gesamtaudit 31.10.b, INF-S02);
 	# alles andere höchstens 64 MB (Rundschreiben mit Anhängen, Verbundpakete bis 48 MB).
 	# So belegt kein anderer Pfad mit Riesenanfragen Speicher und Platte (Gesamtaudit 05.11. GA-09).
+	# Dateien unter /static/ (Verwaltungsoberfläche des Backends) liefert WhiteNoise vor den
+	# Django-Kopfzeilen aus: hier Rahmen und Inhalte fest verbieten (Sicherheitsprüfung
+	# 29.11.2026, L-13)
+	@static path /static/*
+	header @static {
+		X-Frame-Options "DENY"
+		Cross-Origin-Opener-Policy "same-origin"
+		Content-Security-Policy "default-src 'none'; img-src 'self' data:; style-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+	}
 	@grossupload path_regexp ^/api/(orgs/[0-9]+/|platform/)datatransfer/imports/$
 	@normalupload not path_regexp ^/api/(orgs/[0-9]+/|platform/)datatransfer/imports/$
 	handle @backend {

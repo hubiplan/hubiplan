@@ -37,3 +37,13 @@ export function rememberedTarget(take = false): string {
     return '/'
   }
 }
+
+/** Beim Abmelden vergessen: Das nächste Konto auf dem Gerät landet nicht auf dem alten Ziel
+ * (Sicherheitsprüfung 29.11.2026, L-14). */
+export function forgetTarget(): void {
+  try {
+    localStorage.removeItem(KEY)
+  } catch {
+    // ohne Speicher gibt es nichts zu vergessen
+  }
+}
