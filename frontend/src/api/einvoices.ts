@@ -5,6 +5,7 @@ import type { Page } from './members.ts'
 export interface Party {
   name: string
   street: string
+  address_extra?: string
   postcode: string
   city: string
   country: string

@@ -202,11 +202,115 @@ def finanzen() -> dict[str, tuple[str, list]]:
     }
 
 
+def _mit_mitglied() -> tuple[Organization, Client, Client, object]:
+    """Demoverein, gefüllt wie für die Apps (``app_pruefmitglied``): Vorstand und ein Mitglied
+    legen über die Schnittstelle Rechnung, Mandat, Auslage, Versammlung mit Antrag und
+    Protokoll an. Das Mitglied meldet sich im Browser an."""
+    from portal.models import PortalAccess
+
+    from . import app_pruefmitglied
+
+    club, client = _demoverein()
+    access = (
+        PortalAccess.objects.filter(organization=club)
+        .select_related("user")
+        .order_by("user__email")
+        .first()
+    )
+    mitglied = Client()
+    mitglied.force_login(access.user)
+    app_pruefmitglied.fuelle(club, client, mitglied, access)
+    return club, client, mitglied, access
+
+
+def versammlungen() -> dict[str, tuple[str, list]]:
+    """Antworten des Bereichs Versammlungen: Name → (Typ, Antworten)."""
+    from . import feldabgleich_versammlungen
+
+    club, client, mitglied, access = _mit_mitglied()
+    feldabgleich_versammlungen.fuelle(client, mitglied, club, access)
+
+    def hole(pfad: str):
+        return _hole(client, club, f"meetings/{pfad}")
+
+    liste = hole("")
+    ids = [m["id"] for m in liste]
+    return {
+        "arten": ("MeetingKind[]", [hole("kinds/")]),
+        "liste": ("Meeting[]", [liste]),
+        "versammlung": ("Meeting", _auswahl([hole(f"{pk}/") for pk in ids])),
+        "anwesenheit": ("AttendanceList", _auswahl([hole(f"{pk}/attendance/") for pk in ids])),
+        "leitung": ("LiveState", _auswahl([hole(f"{pk}/live/") for pk in ids])),
+        "beschluesse": ("Book", [hole("resolutions/")]),
+    }
+
+
+def auslagen() -> dict[str, tuple[str, list]]:
+    """Antworten des Bereichs Auslagen: Name → (Typ, Antworten)."""
+    from django.utils import timezone
+
+    from . import feldabgleich_auslagen
+
+    club, client, _mitglied, access = _mit_mitglied()
+    feldabgleich_auslagen.fuelle(client, club, access)
+    jahr = timezone.localdate().year
+
+    def hole(pfad: str):
+        return _hole(client, club, f"expenses/{pfad}")
+
+    ansichten = [
+        hole(f"?ansicht={a}&jahr={jahr}")
+        for a in ("review", "approved", "done", "unreviewed", "drafts")
+    ]
+    ids = list(dict.fromkeys(c["id"] for a in ansichten for c in a["claims"]))
+    return {
+        "liste": ("ExpenseList", _auswahl(ansichten)),
+        "auslage": ("ExpenseClaim", _auswahl([hole(f"{pk}/") for pk in ids])),
+        "einstellungen": ("ExpenseSettings", [hole("settings/")]),
+        "ueberweisungen": ("TransferOverview", [hole("transfers/")]),
+    }
+
+
+def rechnungen() -> dict[str, tuple[str, list]]:
+    """Antworten des Bereichs Rechnungen und Beiträge: Name → (Typ, Antworten)."""
+    from django.utils import timezone
+
+    from . import feldabgleich_rechnungen
+
+    club, client, _mitglied, access = _mit_mitglied()
+    feldabgleich_rechnungen.fuelle(client, club, access)
+    jahr = timezone.localdate().year
+
+    def hole(pfad: str):
+        return _hole(client, club, f"billing/{pfad}")
+
+    # kleine Seiten, damit auch ``next`` und ``previous`` belegt sind
+    rechnungen_, ids = _seiten(client, club, "billing/invoices/", "page_size=5")
+    mandate, _ = _seiten(client, club, "billing/mandates/", "page_size=2")
+    laeufe = hole("runs/")
+    return {
+        "ueberblick": ("BillingOverview", [hole("overview/")]),
+        "einstellungen": ("BillingSettings", [hole("settings/")]),
+        "beitraege": ("FeeRateRow[]", [hole("fees/")]),
+        "altersstufen": ("AgeRate[]", [hole("age-rates/")]),
+        "laeufe": ("FeeRun[]", [laeufe]),
+        "lauf": ("FeeRun", _auswahl([hole(f"runs/{r['id']}/") for r in laeufe])),
+        "rechnungen": ("Page<InvoiceRow>", rechnungen_),
+        "rechnung": ("Invoice", _auswahl([hole(f"invoices/{pk}/") for pk in ids])),
+        "mahnstufen": ("DunningLevel[]", [hole("dunning-levels/")]),
+        "mandate": ("Page<Mandate>", mandate),
+        "arbeitsstunden": ("WorkHourBalance", [hole(f"work-hours/balance/?jahr={jahr}")]),
+    }
+
+
 # Bereich → (Quelle der Typen in der Oberfläche, Funktion mit den Antworten)
 BEREICHE = {
     "mitglieder": ("../../api/members.ts", mitglieder),
     "termine": ("../../api/events.ts", termine),
     "finanzen": ("../../api/finance.ts", finanzen),
+    "versammlungen": ("../../api/meetings.ts", versammlungen),
+    "auslagen": ("../../api/expenses.ts", auslagen),
+    "rechnungen": ("../../api/billing.ts", rechnungen),
 }
 
 
@@ -249,6 +353,20 @@ OHNE_BEISPIEL = {
         "umsatzsteuer[].units": "Untereinheit mit eigener Kasse",
         # freigegebene, noch nicht ausgezahlte Auslage (Bereich Auslagen)
         "vermoegen[].liabilities.items": "Auslagen",
+    },
+    "versammlungen": {},
+    "auslagen": {},
+    "rechnungen": {
+        # Beiträge an den Dachverband und Rechnungen eines Verbands an seine Vereine
+        "einstellungen[].club_base_amount": "Dachverband",
+        "einstellungen[].club_rate_active": "Dachverband",
+        "einstellungen[].club_rate_passive": "Dachverband",
+        "einstellungen[].clubs": "Dachverband",
+        "mandate[].results[].club": "Dachverband",
+        "rechnung[].club": "Dachverband",
+        "rechnung[].club_name": "Dachverband",
+        "rechnungen[].results[].club": "Dachverband",
+        "rechnungen[].results[].club_name": "Dachverband",
     },
 }
 

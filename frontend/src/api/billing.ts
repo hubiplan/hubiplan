@@ -2,6 +2,8 @@
 import { api, newRequestKey } from './client.ts'
 import type { Party } from './einvoices.ts'
 import type { Page, PickedMember } from './members.ts'
+
+export type { Page }
 import type { DeptTerms } from '../org/terms.ts'
 
 export type Rhythm = 'yearly' | 'halfyearly' | 'quarterly' | 'monthly'
@@ -128,6 +130,8 @@ export interface RunSummary {
   totals: Record<InvoiceStatus, string>
   members: number
   departments: number
+  /** Rechnungen an Haushalte und Firmen */
+  households: number
   paid: string
   unsent_with_email: number
   without_email: number
@@ -207,6 +211,8 @@ export interface InvoiceLine {
   member_name?: string | null
   is_fee?: boolean
   is_dunning_fee?: boolean
+  /** Angaben der E-Rechnung zum Posten (Menge, Einzelpreis, Steuerkategorie) */
+  electronic_data?: Record<string, unknown> | null
 }
 
 export interface DunningLevel {
@@ -255,10 +261,18 @@ export interface InvoiceRow {
   number: string
   status: InvoiceStatus
   status_label: string
-  recipient_kind: 'member' | 'department' | 'club' | 'anonymized' | 'partner'
+  recipient_kind:
+    'member' | 'department' | 'club' | 'anonymized' | 'partner' | 'household' | 'registration'
+  /** Geschäftspartner (E-Rechnung) */
+  partner?: number | null
+  /** Kategorie der Zahlungen (E-Rechnung) */
+  payment_category?: number | null
   recipient_name: string
   recipient_email: string
   membership: number | null
+  /** Haushalt oder Firma als Empfänger (Beitragslauf) */
+  household?: number | null
+  household_name?: string | null
   department: number | null
   department_name: string | null
   club: number | null
@@ -291,6 +305,10 @@ export interface CreditTarget {
 }
 
 export interface Invoice extends InvoiceRow {
+  /** verrechnete Anzahlungsrechnungen (Schlussrechnung) */
+  advance_invoices?: number[]
+  has_hybrid?: boolean
+  has_cancellation_hybrid?: boolean
   electronic_data?: Record<string, unknown>
   recipient_address: string
   note: string

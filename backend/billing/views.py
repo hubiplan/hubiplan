@@ -389,7 +389,9 @@ class FeeRunViewSet(BillingMixin, viewsets.ReadOnlyModelViewSet):
         return FeeRun.objects.filter(organization=self.org)
 
     def _detail(self, run: FeeRun, extra: dict | None = None) -> dict:
-        return {**FeeRunSerializer(run).data, "summary": services.run_summary(run), **(extra or {})}
+        # Beträge als Text wie überall in der Schnittstelle (der Feldabgleich prüft das)
+        summary = finance_services._money(services.run_summary(run))
+        return {**FeeRunSerializer(run).data, "summary": summary, **(extra or {})}
 
     def list(self, request, *args, **kwargs):
         return Response([self._detail(r) for r in self.get_queryset()])

@@ -11349,5 +11349,6 @@
   "{n} Schießbuch-Einträge aus dem Check-in sind noch nicht bestätigt. Bitte bestätigen, wer wirklich geschossen hat.": "{n} shooting log entries from check-in are not confirmed yet. Please confirm who actually shot.",
   "Alle bestätigen": "Confirm all",
   "Schießbuch bestätigen": "Confirm shooting log",
-  "per QR-Code, Schießbuch noch nicht bestätigt": "by QR code, shooting log not confirmed yet"
+  "per QR-Code, Schießbuch noch nicht bestätigt": "by QR code, shooting log not confirmed yet",
+  "Haushaltsplan {category}: geplant {plan}, gebucht {actual}, offen freigegeben {open}, mit dieser Auslage {total}": "Budget {category}: planned {plan}, booked {actual}, approved but unpaid {open}, with this claim {total}"
 }
