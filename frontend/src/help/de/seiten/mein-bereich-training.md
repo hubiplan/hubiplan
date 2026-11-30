@@ -20,6 +20,7 @@ Führt dein Verein das Schießbuch, siehst du hier deine Schießtermine und den 
 für den Erwerb (letzte zwölf Monate) und den Besitz (letzte 24 Monate, je Kurz- und Langwaffe).
 
 Termine außerhalb der Trainings, etwa in einem anderen Verein oder bei einem Wettkampf, meldest du
-unter **Schießtermin melden**. Sie zählen erst, wenn der Verein sie bestätigt hat. Eine noch nicht
+unter **Schießtermin melden**. Meldest du dich im Training per QR-Code an, zählt der Termin, sobald
+die Aufsicht ihn bestätigt hat. Gemeldete Termine zählen ebenfalls erst, wenn der Verein sie bestätigt hat. Eine noch nicht
 bestätigte Meldung kannst du mit **Zurückziehen** zurücknehmen. Die Bestätigung für den Antrag beim Verband stellt
 der Vorstand aus.

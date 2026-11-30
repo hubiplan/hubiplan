@@ -16,6 +16,7 @@ Wem ein Wert gehört, steht in ``encryption_org_id()`` des Modells, sonst in
 from __future__ import annotations
 
 import base64
+import contextvars
 import datetime
 import json
 import logging
@@ -58,6 +59,10 @@ def encrypt_text_with_key(text: str, field, key_id: int, key: bytes) -> str:
 
 
 def decrypt_text(value: str, field) -> str:
+    return _decrypt(value, field)[0]
+
+
+def _decrypt(value: str, field) -> tuple[str, int]:
     try:
         raw = base64.b64decode(value[len(PREFIX) :])
         key_id = struct.unpack(">Q", raw[:8])[0]
@@ -65,9 +70,82 @@ def decrypt_text(value: str, field) -> str:
         raise crypto.DecryptionError(gettext("Verschlüsselter Wert ist beschädigt.")) from exc
     key = crypto.key_by_id(key_id)
     try:
-        return AESGCM(key).decrypt(raw[8:20], raw[20:], _aad(field)).decode()
+        return AESGCM(key).decrypt(raw[8:20], raw[20:], _aad(field)).decode(), key_id
     except InvalidTag as exc:
         raise crypto.DecryptionError(gettext("Verschlüsselter Wert ist verändert.")) from exc
+
+
+# Zuletzt entschlüsselter Wert je Feld mit seiner Schlüsselnummer. Django wandelt eine Zeile
+# um und baut sofort danach das Objekt (from_db); erst dort steht fest, wem die Zeile gehört.
+_seen: contextvars.ContextVar[dict | None] = contextvars.ContextVar(
+    "hubiplan_enc_seen", default=None
+)
+
+
+def _remember(field, value, key_id: int) -> None:
+    seen = _seen.get()
+    if seen is None:
+        seen = {}
+        _seen.set(seen)
+    seen[field] = (value, key_id)
+
+
+def check_owner(instance) -> None:
+    """Gehört der Schlüssel jedes gerade entschlüsselten Werts dem Inhaber der Zeile?
+
+    Sonst hat jemand mit Schreibzugriff auf die Datenbank das Chiffrat aus einer Zeile
+    eines anderen Vereins hierher kopiert (Sicherheitsprüfung 29.11.2026, H-08). Der Wert
+    gilt dann wie ein veränderter Wert als nicht lesbar. Abfragen mit ``values()`` bauen
+    kein Objekt und bleiben ungeprüft."""
+    seen = _seen.get()
+    if not seen:
+        return
+    org_id = holder = None
+    for field in instance._meta.concrete_fields:
+        if not isinstance(field, EncryptedMixin):
+            continue
+        entry = seen.pop(field, None)
+        if entry is None or instance.__dict__.get(field.attname) is not entry[0]:
+            continue
+        if org_id is None:
+            if {"organization_id", "scope_id"} & instance.get_deferred_fields():
+                return
+            org_id = owner_org_id(instance)
+            if org_id is None:
+                return
+        key_holder = crypto.key_holder(entry[1])
+        # Meist gehört der Schlüssel der Organisation selbst; nur sonst (Untereinheit) den
+        # Inhaber nachschlagen
+        if key_holder == org_id:
+            continue
+        if holder is None:
+            holder = crypto.key_owner_id(org_id)
+        if key_holder == holder:
+            continue
+        if field.strict:
+            raise crypto.DecryptionError(gettext("Verschlüsselter Wert ist verändert."))
+        logger.warning("Wert in %s mit fremdem Schlüssel", field.model._meta.label)
+        instance.__dict__[field.attname] = field._broken()
+
+
+def install_owner_check() -> None:
+    """``from_db`` aller Modelle mit verschlüsselten Feldern um ``check_owner`` ergänzen."""
+    from django.apps import apps
+
+    for model in apps.get_models():
+        if not any(isinstance(f, EncryptedMixin) for f in model._meta.concrete_fields):
+            continue
+        original = model.from_db.__func__
+        if getattr(original, "_owner_check", False):
+            continue
+
+        def from_db(cls, db, field_names, values, _original=original):
+            instance = _original(cls, db, field_names, values)
+            check_owner(instance)
+            return instance
+
+        from_db._owner_check = True
+        model.from_db = classmethod(from_db)
 
 
 def owner_org_id(instance) -> int | None:
@@ -174,13 +252,16 @@ class EncryptedMixin:
         if not is_encrypted(value):
             return value
         try:
-            return self._text_to_plain(decrypt_text(value, self))
+            text, key_id = _decrypt(value, self)
+            plain = self._text_to_plain(text)
         except crypto.DecryptionError:
             if self.strict:
                 raise
             # Schlüssel gelöscht (Verein entfernt) oder Wert verändert
             logger.warning("Wert in %s nicht lesbar", self.model._meta.label)
             return self._broken()
+        _remember(self, plain, key_id)
+        return plain
 
     def get_lookup(self, lookup_name):
         if lookup_name not in ALLOWED_LOOKUPS:

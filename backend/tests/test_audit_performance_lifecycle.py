@@ -25,7 +25,7 @@ def test_search_decrypts_visible_emails_once_for_all_words():
     make_member(org, "Otto", "Anders", email="otto@demo.invalid")
     other = make_org("Fremdverein")
     make_member(other, "Fremd", "Muster", email="fremd@demo.invalid")
-    original = encfields.decrypt_text
+    original = encfields._decrypt
     calls = []
 
     def decrypt(value, field):
@@ -33,7 +33,7 @@ def test_search_decrypts_visible_emails_once_for_all_words():
             calls.append(value)
         return original(value, field)
 
-    with as_app_role(), tenant_context(org.pk), patch.object(encfields, "decrypt_text", decrypt):
+    with as_app_role(), tenant_context(org.pk), patch.object(encfields, "_decrypt", decrypt):
         with CaptureQueriesContext(connection) as queries:
             qs = filter_members(
                 member_queryset(org), {"suche": "ERIKA @demo.invalid @DEMO.invalid"}, org

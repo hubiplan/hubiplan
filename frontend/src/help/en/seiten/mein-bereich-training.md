@@ -21,6 +21,7 @@ section 14 of the German Weapons Act (WaffG) for acquisition (last twelve months
 (last 24 months, for handguns and long guns).
 
 Report dates outside training, for example at another club or at a competition, under
-**Report a shooting date**. They only count once the club has confirmed them. A report that has not been
+**Report a shooting date**. If you check in to a training session by QR code, the session counts once
+the supervisor has confirmed it. Reported dates also only count once the club has confirmed them. A report that has not been
 confirmed yet can be taken back with **Withdraw**. The board issues the confirmation for the application to the
 association.

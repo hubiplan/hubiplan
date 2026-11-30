@@ -25,6 +25,7 @@ from django.utils.translation import gettext
 from openpyxl import Workbook
 
 from access.models import Role, RoleAssignment
+from audit.log import describe
 from audit.models import AuditEntry
 from core.i18n import date_text
 from customfields.models import FieldDefinition, FieldValue, clean_scalar
@@ -1211,7 +1212,7 @@ def run(job, user) -> dict:
                 action="create",
                 object_type="Mitgliedschaft",
                 object_id=str(membership.pk),
-                object_repr=str(person)[:200],
+                object_repr=describe(membership),
                 changes={"Import": [None, job.file_name]},
                 person_id=person.pk,
             )

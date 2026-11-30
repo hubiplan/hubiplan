@@ -324,6 +324,11 @@ def attendance_rows(session: TrainingSession) -> list[dict]:
                 "present": att is not None,
                 "source": att.source if att else None,
                 "shooting": bool(att and hasattr(att, "shooting")),
+                "shooting_open": bool(
+                    att
+                    and hasattr(att, "shooting")
+                    and att.shooting.status == ShootingEntry.Status.REPORTED
+                ),
             }
         )
     return rows
@@ -334,7 +339,24 @@ def _shooting_from(session: TrainingSession, att: Attendance, user) -> None:
         return
     if ShootingEntry.objects.filter(attendance=att).exists():
         return
+    # Per QR-Code eingecheckt: nur gemeldet, die Aufsicht bestätigt. Ein abfotografierter Code
+    # ist kein Nachweis nach § 14 WaffG (Sicherheitsprüfung 29.11.2026, M-15)
+    if att.source == Attendance.Source.CODE:
+        ShootingEntry.objects.create(
+            **_shooting_fields(session, att), status=ShootingEntry.Status.REPORTED
+        )
+        return
     ShootingEntry.objects.create(
+        **_shooting_fields(session, att),
+        status=ShootingEntry.Status.CONFIRMED,
+        confirmed_by=user,
+        confirmed_by_name=user_name(user, session.organization) if user else "",
+        confirmed_at=timezone.now(),
+    )
+
+
+def _shooting_fields(session: TrainingSession, att: Attendance) -> dict:
+    return dict(
         organization=session.organization,
         membership_id=att.membership_id,
         attendance=att,
@@ -345,12 +367,22 @@ def _shooting_from(session: TrainingSession, att: Attendance, user) -> None:
         permit_required=session.permit_required,
         competition=session.kind == TrainingSession.Kind.COMPETITION,
         place=session.location,
-        status=ShootingEntry.Status.CONFIRMED,
         source=ShootingEntry.Source.TRAINING,
-        confirmed_by=user,
-        confirmed_by_name=user_name(user, session.organization) if user else "",
-        confirmed_at=timezone.now(),
     )
+
+
+def confirm_shooting(session: TrainingSession, user, membership_id=None) -> int:
+    """Gemeldete Schießbuch-Einträge aus diesem Training bestätigen (alle oder eines Mitglieds)."""
+    entries = ShootingEntry.objects.filter(
+        attendance__session=session, status=ShootingEntry.Status.REPORTED
+    ).select_for_update()
+    if membership_id is not None:
+        entries = entries.filter(membership_id=membership_id)
+    done = 0
+    for entry in entries:
+        decide_entry(entry, user, True)
+        done += 1
+    return done
 
 
 def sync_shooting(session: TrainingSession, user) -> None:

@@ -75,6 +75,25 @@ def finalize(ctx: tracking.Context) -> ChangeSet | None:
         )
 
 
+def _live_name(entry) -> str:
+    """Name des geänderten Objekts für die Rückmeldung an die Person, die es eben geändert
+    hat. Das Protokoll nennt Personen nur mit Nummer (Sicherheitsprüfung 29.11.2026, M-12);
+    die Rückmeldung zeigt den Namen aus dem Objekt selbst, solange es noch da ist."""
+    from audit.log import OBJECT_TYPES
+
+    for model in apps.get_models():
+        name = model._meta.model_name
+        if OBJECT_TYPES.get(name, name) != entry.object_type:
+            continue
+        try:
+            obj = model._default_manager.filter(pk=entry.object_id).first()
+        except (ValueError, TypeError):
+            continue
+        if obj is not None:
+            return str(obj)[:200]
+    return entry.object_repr
+
+
 def label(change_set: ChangeSet) -> str:
     """Kurze Beschreibung für die Liste der letzten Schritte."""
     with tracking.suppress(), rls_bypass():
@@ -86,7 +105,7 @@ def label(change_set: ChangeSet) -> str:
 
             kind = ui_word(type_label(first.object_type), change_set.organization)
             text = gettext("{kind} „{name}“ {action}").format(
-                kind=kind, name=first.object_repr, action=first.get_action_display()
+                kind=kind, name=_live_name(first), action=first.get_action_display()
             )
             if len(entries) > 1:
                 text += f" (+{len(entries) - 1})"

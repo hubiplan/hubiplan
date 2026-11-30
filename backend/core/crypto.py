@@ -221,6 +221,7 @@ def reset() -> None:
     _providers = None
     _keys_by_id.clear()
     _owner_cache.clear()
+    _holder_by_id.clear()
     for conn in connections.all(initialized_only=True):
         getattr(conn, "_crypto_pending_keys", {}).clear()
 
@@ -234,6 +235,8 @@ def reset() -> None:
 _keys_by_id: dict[int, tuple[bytes, float]] = {}
 # Organisation → Schlüsselinhaber (ändert sich nicht: Untereinheiten bleiben in ihrem Verein)
 _owner_cache: dict[int, int] = {}
+# Schlüsselnummer → Inhaber (eine Nummer wechselt nie den Inhaber)
+_holder_by_id: dict[int, int] = {}
 
 
 def _context(owner_id: int) -> str:
@@ -293,6 +296,7 @@ def _load(key_id: int) -> bytes:
             gettext("Datenschlüssel {key_id} wurde ausgemustert.").format(key_id=key_id)
         )
     key = unwrap_key(row["wrapped"], _context(row["organization_id"]))
+    _holder_by_id[key_id] = row["organization_id"]
     # Das Lesen einer alten Generation ändert niemals die aktive Schreibgeneration.
     _cache_after_commit(key_id, key)
     return key
@@ -322,6 +326,18 @@ def _cached(key_id: int) -> bytes | None:
 def key_by_id(key_id: int) -> bytes:
     key = _cached(key_id)
     return key if key is not None else _load(key_id)
+
+
+def key_holder(key_id: int) -> int | None:
+    """Wem gehört der Schlüssel mit dieser Nummer? (Sicherheitsprüfung 29.11.2026, H-08)"""
+    holder = _holder_by_id.get(key_id)
+    if holder is None:
+        from .models import DataKey
+
+        holder = DataKey.objects.filter(pk=key_id).values_list("organization_id", flat=True).first()
+        if holder is not None:
+            _holder_by_id[key_id] = holder
+    return holder
 
 
 def active_key_id(owner_id: int) -> int | None:
@@ -371,6 +387,7 @@ def key_for_owner(owner_id: int) -> tuple[int, bytes]:
     # Nicht vor dem äußeren Commit cachen: Eine zurückgerollte Anlage darf keine
     # Schlüssel hinterlassen, die nur noch aus dem Prozessspeicher lesbar wären.
     _cache_after_commit(obj.pk, key)
+    _holder_by_id[obj.pk] = owner_id
     return obj.pk, key
 
 
