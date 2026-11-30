@@ -222,6 +222,11 @@ class TestPdf:
         c.get(f"/api/orgs/{club.pk}/cards/pdf/?abteilung={zug.pk}")
         c.get(f"/api/orgs/{club.pk}/cards/pdf/?mitglied={erika.pk}")
 
+    def test_mitglied_keine_nummer(self, club, erika, api, board_a):
+        """Sicherheitsprüfung 29.11.2026, L-09: 400 statt Fehler 500."""
+        resp = api(board_a).get(f"/api/orgs/{club.pk}/cards/pdf/?mitglied=abc")
+        assert resp.status_code == 400
+
     def test_gesperrte_nicht_drucken(self, club, erika, api, board_a):
         c = api(board_a)
         c.post(card_url(club, erika), {"action": "revoke"}, content_type=JSON)

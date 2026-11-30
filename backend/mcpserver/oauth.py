@@ -37,6 +37,7 @@ from changes import tracking
 from core.tenancy import rls_bypass
 from organizations.addresses import base_url
 
+from .auth import still_allowed
 from .models import (
     ACCESS_LIFETIME,
     ACCESS_PREFIX,
@@ -243,6 +244,9 @@ def redirect_ok(client: McpClient, uri: str) -> bool:
         return True
     parts = urlsplit(uri)
     if parts.scheme != "http" or not _loopback(parts.hostname):
+        return False
+    # Wie bei der Anmeldung: kein Fragment, keine Zugangsdaten (Sicherheitsprüfung, L-10)
+    if parts.fragment or parts.username or parts.password:
         return False
     # Rückleitung an den eigenen Rechner: Port darf wechseln (RFC 8252, 7.3)
     for known in client.redirect_uris:
@@ -603,7 +607,7 @@ def _refresh(request) -> dict:
     with tracking.suppress(), rls_bypass(), transaction.atomic():
         grant = (
             McpGrant.objects.select_for_update()
-            .select_related("user", "client")
+            .select_related("user", "client", "organization")
             .filter(refresh_hash=digest)
             .first()
         )
@@ -623,6 +627,9 @@ def _refresh(request) -> dict:
             ended = "ungueltig"
         elif not grant.user.is_active or grant.user.auth_version != grant.auth_version:
             ended = "konto"
+        elif still_allowed(grant):
+            # Ruhende Rechte: nicht erneuern, aber nicht widerrufen (M-08)
+            ended = "ruht"
         else:
             access, new_refresh = grant.issue()
             grant.last_used_at = timezone.now()

@@ -212,8 +212,28 @@ export function parseBody(text: string): unknown {
   }
 }
 
-/** Anfrage, deren Antwort eine Datei ist (z. B. PDF oder Word); Fehler wie bei api.*. */
+/**
+ * Anfrage, deren Antwort eine Datei ist (z. B. PDF oder Word); Fehler wie bei api.*.
+ * Wie request(): Bestätigung nachholen, abgelaufene Sitzung erkennen, Änderungen melden
+ * (Sicherheitsprüfung 29.11.2026, L-14).
+ */
 export async function requestBlob(method: Method, url: string, data?: unknown): Promise<Blob> {
+  const first = await blobOnce(method, url, data)
+  if ('blob' in first) return first.blob
+  const step = stepUpKind(first.status, first.body)
+  if (step && stepUpHandler && (await stepUpHandler(step.kind, step.passkey))) {
+    const again = await blobOnce(method, url, data)
+    if ('blob' in again) return again.blob
+    throw new ApiError(again.status, again.body)
+  }
+  throw new ApiError(first.status, first.body)
+}
+
+async function blobOnce(
+  method: Method,
+  url: string,
+  data?: unknown,
+): Promise<{ blob: Blob } | { status: number; body: unknown }> {
   const headers: Record<string, string> = {}
   if (method !== 'GET') headers['X-CSRFToken'] = await ensureCsrfToken()
   let body: BodyInit | undefined
@@ -223,13 +243,18 @@ export async function requestBlob(method: Method, url: string, data?: unknown): 
     headers['Content-Type'] = 'application/json'
     body = JSON.stringify(data)
   }
+  const generation = authGeneration
   const res = await send(
     url,
     { method, headers, credentials: 'same-origin', body },
     method === 'GET',
   )
-  if (res.status >= 400) throw new ApiError(res.status, parseBody(await res.text()))
-  return res.blob()
+  if (method !== 'GET' && generation === authGeneration)
+    for (const listener of mutationListeners) listener(url, res.status, res.headers)
+  if (res.status < 400) return { blob: await res.blob() }
+  const parsed = parseBody(await res.text())
+  if (!stepUpKind(res.status, parsed)) checkSessionAfter(url, res.status, generation)
+  return { status: res.status, body: parsed }
 }
 
 /** Datei im Browser speichern. */

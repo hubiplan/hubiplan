@@ -139,6 +139,21 @@ class TestAnmelden:
         assert resp.status_code == 400
         assert Device.objects.count() == 1
 
+    def test_kopierter_passkey_mit_altem_zaehler(self, apps, member):
+        """Sicherheitsprüfung 29.11.2026, L-03: Zählerstand gesperrt geprüft und fortgeschrieben."""
+        user, _ = member
+        key = with_passkey(user)
+        start = begin()
+        assert login(start, key.sign(start["options"])).status_code == 201
+        start = begin()
+        assert login(start, key.sign(start["options"])).status_code == 201
+        from accounts.passkeys import passkeys
+
+        assert passkeys(user).get().data["sign_count"] == 2
+        key.counter = 1  # Kopie mit älterem Stand
+        start = begin()
+        assert login(start, key.sign(start["options"])).status_code == 400
+
     def test_fremde_app_abgewiesen(self, apps, member):
         user, _ = member
         key = with_passkey(user)

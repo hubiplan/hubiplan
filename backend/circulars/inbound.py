@@ -716,7 +716,8 @@ def create_circular(ml: MailingList, user, content: Extracted, reply_to: str = "
         also_mail=pattern.also_mail,
         subject=content.subject,
         body=content.body,
-        reply_to=reply_to or user.email,
+        # Offener Verteiler ohne Absender: kein Konto, also leer (Sicherheitsprüfung, L-09)
+        reply_to=reply_to or (user.email if user is not None else ""),
         created_by=user,
     )
     for name, data in content.pdfs:

@@ -133,3 +133,23 @@ def test_geaenderte_zuordnung_braucht_bestaetigung(api, orgs, board_a, zuordnung
         client.refresh_from_db()
     assert "bneu" not in client.usernames
     assert client.role_groups == {str(role.pk): ["Vorstand", "Kasse"]}
+
+
+@pytest.mark.parametrize(
+    "feld, wert",
+    [
+        ("groups_units", False),
+        ("groups_members", False),
+        ("manage_accounts", False),
+        ("files_root", "Verein/Muster"),
+    ],
+)
+def test_gruppen_ablage_und_kontenpflege_brauchen_bestaetigung(
+    api, orgs, board_a, settings, feld, wert
+):
+    """Sicherheitsprüfung 29.11.2026, L-02: auch diese Felder bestimmen Gruppen, Ablage und
+    Konten in der Nextcloud."""
+    client, _secret = make_client(orgs["a"], manage_accounts=feld == "manage_accounts")
+    settings.MFA_STEP_UP = True
+    resp = api(board_a).patch(_url(orgs["a"], client), {feld: wert}, content_type=JSON)
+    assert resp.status_code == 403 and resp.json().get("step_up"), resp.content

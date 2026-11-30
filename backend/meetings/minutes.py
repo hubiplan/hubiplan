@@ -206,18 +206,26 @@ def _line(primary):
 
 def number_resolutions(meeting: Meeting) -> None:
     """Beschlüsse fortlaufend je Einheit und Jahr nummerieren (Beschlussbuch, z. B. 2027/03)."""
+    from django.db import connection, transaction
+
     year = timezone.localtime(meeting.event.starts_at).year
     prefix = f"{year}/"
-    used = Resolution.objects.filter(
-        organization=meeting.organization,
-        meeting__department_id=meeting.department_id,
-        number__startswith=prefix,
-    ).values_list("number", flat=True)
-    seq = max((int(n[len(prefix) :]) for n in used if n[len(prefix) :].isdigit()), default=0)
-    for r in meeting.resolutions.order_by("agenda_item__position", "position", "pk"):
-        seq += 1
-        r.number = f"{prefix}{seq:02d}"
-        r.save(update_fields=["number"])
+    with transaction.atomic():
+        # Zwei gleichzeitig freigegebene Protokolle bekämen sonst dieselben Nummern
+        # (Sicherheitsprüfung 29.11.2026, L-07). Die Sperre gilt bis zum Ende der Transaktion.
+        lock = f"beschluesse:{meeting.organization_id}:{meeting.department_id}:{year}"
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", [lock])
+        used = Resolution.objects.filter(
+            organization=meeting.organization,
+            meeting__department_id=meeting.department_id,
+            number__startswith=prefix,
+        ).values_list("number", flat=True)
+        seq = max((int(n[len(prefix) :]) for n in used if n[len(prefix) :].isdigit()), default=0)
+        for r in meeting.resolutions.order_by("agenda_item__position", "position", "pk"):
+            seq += 1
+            r.number = f"{prefix}{seq:02d}"
+            r.save(update_fields=["number"])
 
 
 def file_document(meeting: Meeting, content: bytes, user):

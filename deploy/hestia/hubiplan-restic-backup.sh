@@ -70,6 +70,16 @@ MAILPFADE=$R/root/.config/restic/hubiplan.mail
 
 log() { echo "$(date '+%F %T') $*" | tee -a "$LOG" >> "${REP:-/dev/null}"; }
 
+# Zwischenordner und Bericht auch bei Abbruch löschen (Sicherheitsprüfung 29.11.2026, L-14):
+# zurückgeholte Sicherungen und Mails bleiben sonst in /tmp liegen
+WEG=()
+aufraeumen() {
+    local p
+    for p in "${WEG[@]+"${WEG[@]}"}"; do rm -rf -- "$p"; done
+}
+trap aufraeumen EXIT
+trap 'exit 1' HUP INT TERM
+
 # Hestia legt Postfächer unter /home/<benutzer>/mail/<domain>/<postfach> ab (Maildir),
 # Kennwörter, Weiterleitungen und DKIM-Schlüssel unter /home/<benutzer>/conf/mail und die
 # Einträge des Panels unter /usr/local/hestia/data/users/<benutzer>.
@@ -135,6 +145,7 @@ probe() {
     [ -n "$neu" ] || { log "FEHLER: Probe: kein Datenbank-Backup gefunden"; return 1; }
     name=$(basename "$neu")
     ziel=$(mktemp -d)
+    WEG+=("$ziel")
     if restic restore latest --tag hubiplan --target "$ziel" \
         --include "$BACKUPS/$name" --include "$BACKUPS/$name.hmac" \
         --include "$BACKUPS/dateien_*.sha256.age" -q >> "$LOG" 2>&1; then
@@ -163,6 +174,7 @@ probe_mail() {
     [ "${#stichprobe[@]}" -gt 0 ] || { log "Mail-Probe: noch keine älteren Mails, übersprungen"; return 0; }
     for f in "${stichprobe[@]}"; do args+=(--include "$f"); done
     ziel=$(mktemp -d)
+    WEG+=("$ziel")
     if restic restore latest --tag mail --host "$(hostname -f)" --target "$ziel" "${args[@]}" -q >> "$LOG" 2>&1; then
         for f in "${stichprobe[@]}"; do
             if [ -e "$ziel$f" ]; then
@@ -235,6 +247,7 @@ sichern() {
     exec 9>"$SPERRE"
     flock -n 9 || { echo "$(date -Is) läuft bereits" >> "$LOG"; exit 1; }
     REP=$(mktemp)
+    WEG+=("$REP")
     FEHLER=0
     log "=== Start HUBIplan-Sicherung"
     # Ist das heutige HUBIplan-Backup da? Sonst trotzdem kopieren, aber melden

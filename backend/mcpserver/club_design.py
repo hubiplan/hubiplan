@@ -785,7 +785,7 @@ def _upload_link(args: dict, ctx: ClubContext) -> str:
 
     with rls_bypass():
         open_links = ImageUploadLink.objects.filter(
-            created_by_id=ctx.grant.user_id, expires_at__gt=timezone.now()
+            created_by_id=ctx.grant.user_id, expires_at__gt=timezone.now(), revoked_at=None
         ).count()
     if open_links >= OPEN_LINKS_PER_PERSON:
         raise ToolError(

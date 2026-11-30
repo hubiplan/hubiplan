@@ -195,6 +195,9 @@ class TestNurVonInnen:
         url = "/api/intern/tls/?domain=verein.example.org"
         assert Client().get(url, REMOTE_ADDR=CADDY).status_code == 200
         assert Client().get(url, REMOTE_ADDR=NACHBAR).status_code == 404
+        # Durch den Proxy von außen (L-01, Sicherheitsprüfung 29.11.2026)
+        durch = Client().get(url, REMOTE_ADDR=CADDY, HTTP_X_FORWARDED_FOR="203.0.113.9")
+        assert durch.status_code == 404
 
 
 class TestVorstandLaedtNurGezeigtePersonen:

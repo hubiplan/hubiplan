@@ -120,12 +120,18 @@ def request(
 ) -> Response:
     """``deadline``: Sekunden für die ganze Anfrage (Standard: doppelter ``timeout``,
     mindestens 30)."""
-    parts = urllib.parse.urlsplit(url)
+    try:
+        parts = urllib.parse.urlsplit(url)
+        # Port außerhalb 0..65535 oder keine Zahl: ValueError statt Fehler 500
+        # (Sicherheitsprüfung 29.11.2026, L-08)
+        given_port = parts.port
+    except ValueError:
+        raise SafeHTTPError(gettext("Ungültige Adresse.")) from None
     if parts.scheme not in (("https", "http") if allow_http else ("https",)):
         raise SafeHTTPError(gettext("Nur https-Adressen sind erlaubt."))
     if not parts.hostname or parts.username or parts.password:
         raise SafeHTTPError(gettext("Ungültige Adresse."))
-    port = parts.port or (443 if parts.scheme == "https" else 80)
+    port = given_port or (443 if parts.scheme == "https" else 80)
     address = resolve(parts.hostname, port, allow_internal=allow_internal)
     cls = _PinnedHTTPS if parts.scheme == "https" else _PinnedHTTP
     conn = cls(parts.hostname, port, address, timeout)

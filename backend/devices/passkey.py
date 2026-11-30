@@ -221,24 +221,31 @@ def verify(request, challenge_id: str, credential, user=None):
     authenticator = webauthn_auth.get_authenticator_by_credential_id(user, binding.credential_id)
     if authenticator is None or authenticator.type != Authenticator.Type.WEBAUTHN:
         raise _failed()
-    # WebAuthn-Signaturzähler (A-L04): monoton steigend prüfen und fortschreiben
+    # WebAuthn-Signaturzähler (A-L04): monoton steigend prüfen und fortschreiben. Unter
+    # Zeilensperre, sonst kämen zwei gleichzeitige Anmeldungen mit demselben Zählerstand
+    # beide durch (Sicherheitsprüfung 29.11.2026, L-03)
     auth_data = getattr(response.response, "authenticator_data", None)
     new_counter = getattr(auth_data, "counter", None)
     if isinstance(new_counter, int) and new_counter >= 0:
-        data = dict(authenticator.data or {})
-        stored_counter = int(data.get("sign_count") or 0)
-        if stored_counter > 0 and new_counter > 0 and new_counter <= stored_counter:
-            logger.warning(
-                "Passkey-Anmeldung abgewiesen (Signaturzähler %s <= %s) für Konto %s",
-                new_counter,
-                stored_counter,
-                user.pk,
-            )
-            raise _failed()
-        if new_counter > stored_counter:
-            data["sign_count"] = new_counter
-            authenticator.data = data
-            authenticator.save(update_fields=["data"])
+        with transaction.atomic():
+            locked = Authenticator.objects.select_for_update().filter(pk=authenticator.pk).first()
+            if locked is None:
+                raise _failed()
+            data = dict(locked.data or {})
+            stored_counter = int(data.get("sign_count") or 0)
+            if stored_counter > 0 and new_counter > 0 and new_counter <= stored_counter:
+                logger.warning(
+                    "Passkey-Anmeldung abgewiesen (Signaturzähler %s <= %s) für Konto %s",
+                    new_counter,
+                    stored_counter,
+                    user.pk,
+                )
+                raise _failed()
+            if new_counter > stored_counter:
+                data["sign_count"] = new_counter
+                locked.data = data
+                locked.save(update_fields=["data"])
+            authenticator = locked
     return user, authenticator
 
 

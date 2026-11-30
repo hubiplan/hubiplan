@@ -178,6 +178,10 @@ class McpClubView(APIView):
 
         if not _origin_ok(request):
             return HttpResponse(status=403)
+        # Erst je Adresse begrenzen, dann den Schlüssel in der Datenbank suchen
+        # (Sicherheitsprüfung 29.11.2026, L-10)
+        if too_many(f"mcp:verein:{client_ip(request)}", RATE_LIMIT, 60):
+            return _json(protocol.error(None, protocol.INVALID_REQUEST, "Too many requests"), 429)
         token = bearer(request)
         if not token:
             return _unauthorized(request)

@@ -96,7 +96,13 @@ class _Signed(APIView):
         nonce = request.headers.get(transport.H_NONCE, "")
         signature = request.headers.get(transport.H_SIGNATURE, "")
         signatures = transport.signatures_of(request.headers)
-        when = parse_datetime(date) if date else None
+        try:
+            when = parse_datetime(date) if date else None
+        except ValueError:
+            when = None
+        # Ohne Zeitzone ließe sich der Abstand nicht berechnen (Sicherheitsprüfung, L-09)
+        if when is not None and timezone.is_naive(when):
+            when = None
         if not (sender and when and nonce and signature) or len(nonce) > 64:
             return _plain(400, "Unterschrift fehlt.")
         if abs(timezone.now() - when) > MAX_SKEW:
