@@ -152,6 +152,28 @@ nicht "Direkt: /api/intern/ erreicht das Backend nicht" "$a" 'pfad='
 a=$(anfrage "$ID-direkt" /vereinsseite/ "Cookie: sessionid=sitzung-erfunden")
 nicht "Direkt: /vereinsseite/ ohne Schalter erreicht die Webseite nicht" "$a" 'pfad='
 
+# M-16: Weitere Adressen (on_demand) nur mit HUBIPLAN_ADRESSEN_AUS_LISTE=1; beide Fassungen
+# müssen sich laden lassen
+for liste in 0 1; do
+    if docker run --rm "$@" -e SITE_HOST=hubiplan.example.org -e HUBIPLAN_ADRESSEN_AUS_LISTE=$liste \
+        -v "$SRC/deploy:/etc/caddy:ro" "$IMG" \
+        caddy adapt --config /etc/caddy/Caddyfile --adapter caddyfile > "$TMP/adapt-$liste.json" 2> "$TMP/adapt-$liste.log"; then
+        if [ "$liste" = 1 ] && ! grep -q '"on_demand":true' "$TMP/adapt-1.json"; then
+            echo "FEHLT: Weitere Adressen mit HUBIPLAN_ADRESSEN_AUS_LISTE=1" >&2
+            fehler=1
+        elif [ "$liste" = 0 ] && grep -q '"on_demand":true' "$TMP/adapt-0.json"; then
+            echo "FEHLT: Ohne HUBIPLAN_ADRESSEN_AUS_LISTE=1 keine weiteren Adressen" >&2
+            fehler=1
+        else
+            echo "ok: Weitere Adressen bei HUBIPLAN_ADRESSEN_AUS_LISTE=$liste"
+        fi
+    else
+        echo "FEHLT: Caddyfile mit HUBIPLAN_ADRESSEN_AUS_LISTE=$liste lässt sich nicht laden" >&2
+        tail -3 "$TMP/adapt-$liste.log" >&2
+        fehler=1
+    fi
+done
+
 if [ "$fehler" -ne 0 ]; then
     echo "Caddy: Verhalten der Konfiguration fehlerhaft (siehe oben)" >&2
     docker logs "$ID-proxy" 2>&1 | tail -5 >&2

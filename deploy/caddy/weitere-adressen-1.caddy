@@ -1,0 +1,8 @@
+# Weitere Adressen aus „Adressen je Einheit“ (White Label W7c): Zertifikate holt Caddy erst
+# beim ersten Aufruf, und nur wenn das Backend die Adresse in seiner Liste hat.
+https:// {
+	tls {
+		on_demand
+	}
+	import site.caddy
+}

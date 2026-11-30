@@ -12,6 +12,7 @@ import {
   clearStandCache,
   loadStandCache,
   pendingStandInputs,
+  purgeExpiredStandCache,
   removeLegacyStandCache,
   saveStandCache,
   standRevision,
@@ -53,6 +54,21 @@ it('entfernt auch beschädigte und ungebundene Altbestände', () => {
   expect(removeLegacyStandCache()).toBe(1)
   expect(localStorage.getItem('hubiplan.stand.detail.alt')).toBeNull()
   expect(localStorage.getItem('hubiplan.stand.7.42')).toBeNull()
+})
+
+it('löscht abgelaufene Stand-Daten beim Start, auch ohne Anmeldung', () => {
+  const now = Date.now()
+  const alt = 'hubiplan.stand.v2.token.alt:local'
+  const frisch = 'hubiplan.stand.v2.token.frisch:local'
+  localStorage.setItem(alt, JSON.stringify({ owner: 'token.alt', until: now - 1, data: local }))
+  localStorage.setItem(
+    frisch,
+    JSON.stringify({ owner: 'token.frisch', until: now + 60_000, data: local }),
+  )
+  localStorage.setItem('hubiplan.stand.v2.token.kaputt:local', '{"until":')
+  expect(purgeExpiredStandCache(now)).toBe(2)
+  expect(localStorage.getItem(alt)).toBeNull()
+  expect(localStorage.getItem(frisch)).not.toBeNull()
 })
 
 it('legt keinen vollständigen Standschlüssel in den Metadaten der Service-Worker-Schale ab', async () => {

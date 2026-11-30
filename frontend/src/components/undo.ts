@@ -267,7 +267,12 @@ export function dismissNotice() {
 }
 
 // Gemerkte Listenzustände mit Suchbegriffen (Namen, E-Mails)
-const LIST_PREFIXES = ['hubiplan.mitgliederliste.', 'hubiplan.abteilungsliste.']
+const LIST_PREFIXES = [
+  'hubiplan.mitgliederliste.',
+  'hubiplan.abteilungsliste.',
+  // Reihenfolge zum Blättern in der Akte (Sicherheitsprüfung 29.11.2026, M-16)
+  'hubiplan.blaettern.',
+]
 
 /** Gemerkte Suchen und Seiten der Listen löschen (Gesamtaudit 01.11., GA-S07). */
 export function clearListStates() {

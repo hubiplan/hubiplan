@@ -186,6 +186,14 @@ if [ ! -s "$DATA_KEY_FILE" ]; then
 fi
 chown 1000:70 "$DATA_KEY_FILE"
 chmod 440 "$DATA_KEY_FILE"
+# Ordner nur für root: Docker bindet die Datei als root ein, der Container braucht den Ordner
+# nicht. Sonst läsen Konten mit derselben Nummer wie im Container (UID 1000, Gruppe 70) auf
+# dem Server den Schlüssel mit (Sicherheitsprüfung 29.11.2026, H-06). Nur der eigene
+# Standardordner, nie ein selbst gewählter.
+if [ "$(dirname "$DATA_KEY_FILE")" = "$ZIEL-geheim" ]; then
+    chown root:root "$ZIEL-geheim"
+    chmod 700 "$ZIEL-geheim"
+fi
 
 # Selbst gebaute Images (nicht die per Digest festgelegten Postgres/Redis)
 EIGENE=$($COMPOSE config --images | grep -v '@sha256:' | sort -u)

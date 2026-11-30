@@ -103,7 +103,17 @@ if ! mkdir "$SPERRE" 2> /dev/null; then
     fehler "Gerade läuft schon ein Ausrollen. Bitte später noch einmal."
 fi
 echo "$TAG $(date -u +%Y-%m-%dT%H:%M:%SZ) selbstupdate" > "$SPERRE/lauf"
-trap 'rm -rf "$SPERRE"' EXIT
+# Auch bei unerwartetem Abbruch (Platte voll, Fehler eines Befehls) Sperre lösen und den
+# Auftrag beenden; sonst blieben weitere Selbstupdates mit „läuft“ gesperrt (Sicherheitsprüfung
+# 29.11.2026, L-12). Nur ein hartes Beenden (kill -9, Speicher) umgeht das.
+aufraeumen() {
+    local rc=$?
+    rm -rf "$SPERRE"
+    if [ "$rc" -ne 0 ] && [ -e "$AUFTRAG" ]; then
+        ergebnis fehler "Selbstupdate abgebrochen ($rc); die vorige Fassung läuft weiter." || true
+    fi
+}
+trap aufraeumen EXIT
 
 status_schreiben "Hole $TAG …"
 if [ ! -d "$QUELLE" ]; then

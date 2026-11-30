@@ -374,6 +374,8 @@ services:
     pids_limit: 128
     environment:
       SITE_HOST: ${SITE_HOST}
+      # 1: Zertifikate für weitere Adressen aus „Adressen je Einheit“ (deploy/Caddyfile)
+      HUBIPLAN_ADRESSEN_AUS_LISTE: ${HUBIPLAN_ADRESSEN_AUS_LISTE:-0}
       # 1: Vereinswebseite zusätzlich unter /vereinsseite/ derselben Adresse (nur Testserver)
       HUBIPLAN_VEREINSSEITE_PFAD: ${HUBIPLAN_VEREINSSEITE_PFAD:-0}
     ports:

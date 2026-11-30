@@ -112,7 +112,15 @@ fi
 
 initdb -D "$TMP/data" -U restoretest --auth=trust --no-locale --encoding=UTF8 > /dev/null
 pg_ctl -D "$TMP/data" -o "-c listen_addresses='' -k $TMP" -w start > /dev/null
-createdb -h "$TMP" -U restoretest restore
+# Eingespielt und abgefragt wird nur als Rolle ohne Sonderrechte, der die Datenbank gehört:
+# Als Superuser führte reines SQL im Dump (COPY … TO PROGRAM, pg_read_file, Funktionen in C)
+# Befehle auf diesem Rechner aus, und \restrict sperrt nur psql-Befehle (Sicherheitsprüfung
+# 29.11.2026, H-05). Der Dump kommt ohne Eigentümer und Rechte (backup.sh); btree_gist ist eine
+# vertrauenswürdige Erweiterung, die auch eine solche Rolle anlegen darf.
+psql -h "$TMP" -U restoretest -d postgres -v ON_ERROR_STOP=1 -q -c \
+    "CREATE ROLE restorerunner LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS" \
+    > /dev/null
+createdb -h "$TMP" -U restoretest -O restorerunner restore
 
 # Der Dump ist reines SQL und kommt von einem Server, der beim Test mit --age als womöglich
 # übernommen gilt. psql führte darin sonst auch eigene Befehle aus (\! startet ein Programm
@@ -125,10 +133,10 @@ SPERRWERT=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
 {
     printf '\\restrict %s\n' "$SPERRWERT"
     read_dump | sed -E '/^\\(un)?restrict [A-Za-z0-9]+[[:space:]]*$/d'
-} | psql -h "$TMP" -U restoretest -d restore -v ON_ERROR_STOP=1 -q > /dev/null
+} | psql -h "$TMP" -U restorerunner -d restore -v ON_ERROR_STOP=1 -q > /dev/null
 
-ORGS=$(psql -h "$TMP" -U restoretest -d restore -tAc "SELECT count(*) FROM organizations_organization")
-MEMBERS=$(psql -h "$TMP" -U restoretest -d restore -tAc "SELECT count(*) FROM members_membership")
+ORGS=$(psql -h "$TMP" -U restorerunner -d restore -tAc "SELECT count(*) FROM organizations_organization")
+MEMBERS=$(psql -h "$TMP" -U restorerunner -d restore -tAc "SELECT count(*) FROM members_membership")
 
 FILES=""
 rm -f "$DIR/.unvollstaendig"
@@ -137,7 +145,7 @@ if [ -n "$LIST" ] && [ -f "$FIELDS" ]; then
     # Verweise aus der Datenbank, als Pfad wie in der Dateiliste (./media/…, ./private/…)
     grep -v '^#' "$FIELDS" | while read -r table column root; do
         [ -n "$table" ] || continue
-        psql -h "$TMP" -U restoretest -d restore -tA -v ON_ERROR_STOP=1 -c \
+        psql -h "$TMP" -U restorerunner -d restore -tA -v ON_ERROR_STOP=1 -c \
             "SELECT './$root/' || \"$column\" FROM \"$table\" WHERE \"$column\" <> ''"
     done | sort -u > "$TMP/verweise"
     # sha256sum schreibt 64 Zeichen Prüfsumme und zwei Leerzeichen vor den Pfad

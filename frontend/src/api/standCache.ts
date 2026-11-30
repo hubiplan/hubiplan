@@ -71,6 +71,29 @@ export function removeLegacyStandCache(): number {
   return pending
 }
 
+/** Abgelaufene Stand-Daten beim Start löschen, auch ohne Anmeldung (geteilte Geräte am Stand;
+ * Sicherheitsprüfung 29.11.2026, M-16). Gelesen würden sie ohnehin nicht mehr. */
+export function purgeExpiredStandCache(now = Date.now()): number {
+  let removed = 0
+  for (const key of keys())
+    if (key.startsWith(PREFIX)) {
+      let until = Number.NaN
+      try {
+        until = Number(JSON.parse(localStorage.getItem(key) || 'null')?.until)
+      } catch {
+        /* Beschädigt: wie abgelaufen. */
+      }
+      if (Number.isFinite(until) && until > now) continue
+      try {
+        localStorage.removeItem(key)
+        removed += 1
+      } catch {
+        /* Speicher gesperrt. */
+      }
+    }
+  return removed
+}
+
 function permitted(scope: string): boolean {
   return scope.startsWith('token.') || (!!standUser() && scope.startsWith(`user.${standUser()}.`))
 }

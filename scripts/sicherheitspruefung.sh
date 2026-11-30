@@ -62,8 +62,9 @@ docker info > /dev/null 2>&1 || {
 CPUS="--cpus=${SICHERHEIT_KERNE:-2}"
 WORK=$(mktemp -d)
 IMG="hubiplan-sicherheit-$$"
+BACKUP_IMG="hubiplan-sicherheit-backup-$$"
 aufraeumen() {
-    docker image rm -f "$IMG" > /dev/null 2>&1 || true
+    docker image rm -f "$IMG" "$BACKUP_IMG" > /dev/null 2>&1 || true
     rm -rf "$WORK" 2> /dev/null || true
 }
 trap aufraeumen EXIT
@@ -92,6 +93,9 @@ if [ -z "$NUR" ] || [ "$NUR" = abbilder ]; then
     # Der Bau selbst lässt sich nicht auf Kerne begrenzen (lädt vor allem fertige Pakete);
     # wer die Grenze für Tests gerade ausschöpft, startet diesen Teil danach.
     docker build -q -t "$IMG" "$WORK/backend" > /dev/null
+    # Das Backup-Abbild bringt eigene Pakete mit (openssl, rsync, ssh, age, python3): gebaut
+    # prüfen, nicht nur sein Basis-Abbild (Sicherheitsprüfung 29.11.2026, M-16)
+    docker build -q -t "$BACKUP_IMG" "$WORK/deploy/backup" > /dev/null
     # Fremde Abbilder: letzte Stufe der Dockerfiles (was wirklich läuft) und die Compose-Dienste
     mapfile -t FREMD < <({
         for f in deploy/web.Dockerfile deploy/backup/Dockerfile; do
@@ -119,6 +123,7 @@ if [ -z "$NUR" ] || [ "$NUR" = abbilder ]; then
     }
     # Das eigene Abbild liegt nur lokal vor: trivy liest es über den Docker-Socket
     pruefe "Backend ($SHA)" "$IMG" -v /var/run/docker.sock:/var/run/docker.sock:ro
+    pruefe "Backup ($SHA)" "$BACKUP_IMG" -v /var/run/docker.sock:/var/run/docker.sock:ro
     for bild in "${FREMD[@]}"; do
         pruefe "${bild%%@*}" "$bild"
     done
