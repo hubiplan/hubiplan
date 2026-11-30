@@ -17,7 +17,9 @@ einrichten“).
 Eine neue Adresse unter **Anmelde-E-Mail ändern** gilt erst, wenn du sie mit dem Link an die neue Adresse bestätigt
 hast. Hast du kein eigenes Passwort und meldest dich nur über Links an, musst du den Wechsel
 zusätzlich mit dem Link an deine bisherige Adresse bestätigen. Nach dem Wechsel sind deine anderen
-Browser abgemeldet; die App bleibt verbunden.
+Browser abgemeldet; die App bleibt verbunden. Mit Zwei-Faktor-Anmeldung fragt HUBIplan beim Ändern
+von Passwort und Anmelde-E-Mail zusätzlich nach einem frischen Code oder Passkey. Ein erstes
+eigenes Passwort legst du innerhalb von 10 Minuten nach der Anmeldung über einen Link fest.
 
 Zur Bestätigung fragt HUBIplan nach deinem Passwort für HUBIplan, nicht nach dem Passwort deines
 E-Mail-Postfachs. Je Stunde gehen fünf Versuche für die Anmelde-E-Mail und zehn für das Passwort.

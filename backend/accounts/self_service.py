@@ -87,6 +87,21 @@ class AccountView(APIView):
         return Response(account_data(user))
 
 
+def confirm_fresh(request, user, link_hint: str) -> None:
+    """Heikle Aktion am eigenen Konto frisch bestätigen lassen.
+
+    Mit Passwort oder Zwei-Faktor wie üblich (``step_up``). Konten nur mit Anmeldelink
+    gelten bis 10 Minuten nach der Anmeldung als bestätigt; danach ``link_hint``."""
+    from . import step_up
+
+    if user.has_usable_password() or step_up.has_mfa(user):
+        step_up.require(request)
+    elif getattr(settings, "MFA_STEP_UP", True) and not step_up.is_fresh(
+        getattr(request, "_request", request), user
+    ):
+        raise PermissionDenied(link_hint)
+
+
 class PasswordSerializer(serializers.Serializer):
     # Passwörter unverändert prüfen und speichern, auch mit Leerzeichen am Rand (AT-F02)
     current_password = serializers.CharField(
@@ -116,6 +131,23 @@ class PasswordView(APIView):
             raise serializers.ValidationError(
                 {"current_password": gettext("Das bisherige Passwort stimmt nicht.")}
             )
+        # Ein erstes Passwort hebt den Schutz über die bisherige Adresse beim E-Mail-Wechsel
+        # auf; mit Zwei-Faktor zählt das Passwort allein nicht. Deshalb nur mit frischer
+        # Bestätigung bzw. frischer Anmeldung (Sicherheitsprüfung 29.11.2026, H-01).
+        if not had_password:
+            confirm_fresh(
+                request,
+                user,
+                gettext(
+                    "Bitte melde dich mit einem neuen Anmeldelink an und lege das Passwort "
+                    "dann innerhalb von 10 Minuten fest."
+                ),
+            )
+        else:
+            from . import step_up
+
+            if step_up.has_mfa(user):
+                step_up.require(request)
         new = data.validated_data["new_password"]
         try:
             password_validation.validate_password(new, user)
@@ -175,6 +207,11 @@ class EmailChangeView(APIView):
         data.is_valid(raise_exception=True)
         user = request.user
         _limit(user.pk, "email", limit=5)
+        from . import step_up
+
+        # Mit Zwei-Faktor gehört zum Umlenken des Kontos ein frischer zweiter Faktor (H-01)
+        if step_up.has_mfa(user):
+            step_up.require(request)
         if user.has_usable_password() and not user.check_password(
             data.validated_data.get("password")
         ):
@@ -367,8 +404,6 @@ class DeleteAccountView(APIView):
     def post(self, request):
         from django.contrib.auth import logout
 
-        from . import step_up
-
         user = request.user
         _limit(user.pk, "loeschen", 5)
         data = DeleteAccountSerializer(data=request.data)
@@ -384,17 +419,14 @@ class DeleteAccountView(APIView):
                     names=", ".join(names)
                 )
             )
-        if user.has_usable_password() or step_up.has_mfa(user):
-            step_up.require(request)
-        elif getattr(settings, "MFA_STEP_UP", True) and not step_up.is_fresh(
-            request._request, user
-        ):
-            raise PermissionDenied(
-                gettext(
-                    "Bitte melde dich mit einem neuen Anmeldelink an und lösche das Konto "
-                    "dann innerhalb von 10 Minuten."
-                )
-            )
+        confirm_fresh(
+            request,
+            user,
+            gettext(
+                "Bitte melde dich mit einem neuen Anmeldelink an und lösche das Konto "
+                "dann innerhalb von 10 Minuten."
+            ),
+        )
         delete_account(user, reason="selbst gelöscht")
         logout(request._request)
         return Response(status=status.HTTP_204_NO_CONTENT)

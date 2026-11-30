@@ -7,6 +7,9 @@ stichworte: [Versammlung, Jahreshauptversammlung, Einladung, Tagesordnung, Proto
 
 Unter **Einladungen** stehen die Versammlungen deines Vereins und deiner Untereinheiten, zu
 denen du als stimmberechtigtes Mitglied eingeladen bist, mit Zeit, Ort und Tagesordnung.
+Als Ansprechpartner einer Mitgliedsorganisation stellst du Anträge, meldest dich an und stimmst
+nur ab, wenn der Verein dich als „vertritt in Versammlungen“ eingetragen hat; sonst siehst du die
+Einladungen nur.
 
 Sieht dein Verein Anträge vor, steht bei der Versammlung, bis wann du sie stellen kannst. Mit
 **Antrag stellen** gibst du Titel und Begründung ein und schickst den Antrag mit

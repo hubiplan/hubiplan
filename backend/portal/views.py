@@ -39,6 +39,7 @@ from access.catalog import (
     effective,
 )
 from access.modules import MODULE_IDS, module_on
+from accounts import step_up
 from accounts.models import User
 from audit.log import diff, record, snapshot
 from core.ratelimit import TooMany, client_ip, too_many
@@ -287,10 +288,13 @@ def _sync_login_email(cr: ChangeRequest) -> None:
         return
     if User.objects.filter(email__iexact=new).exclude(pk=access.user_id).exists():
         return
+    # Die Meldung braucht weder Passwort noch zweiten Faktor (auch per App-Gerät); die
+    # bisherige Adresse bestätigt deshalb mit (Sicherheitsprüfung 29.11.2026, H-02).
     request_email_change(
         access.user,
         User.objects.normalize_email(new).lower(),
         org_name=cr.membership.organization.name,
+        confirm_old=True,
     )
 
 
@@ -696,6 +700,9 @@ class DepartmentRoleDetailView(DepartmentScopedMixin, APIView):
         )
         data.is_valid(raise_exception=True)
         new_perms = data.validated_data.get("permissions", role.permissions)
+        if set(new_perms or []) != set(role.permissions or []):
+            # Sicherheitsprüfung 29.11.2026, M-02
+            step_up.require(request)
         if not self._keeps_own_admin(role, new_perms):
             raise serializers.ValidationError(
                 gettext("Du kannst dir die Rollenverwaltung nicht selbst entziehen.")
@@ -763,6 +770,8 @@ class DepartmentHoldersView(DepartmentScopedMixin, APIView):
     def post(self, request, dept_id: int):
         data = HolderSerializer(data=request.data)
         data.is_valid(raise_exception=True)
+        # Sicherheitsprüfung 29.11.2026, M-02
+        step_up.require(request)
         membership = self.get_member(data.validated_data["member"])
         role = get_object_or_404(
             DepartmentRole, department=self.dept, pk=data.validated_data["role"]
@@ -1057,6 +1066,9 @@ class PortalChangeRequestView(APIView):
     @transaction.atomic
     def post(self, request, access_id: int):
         access = _portal_access(request.user, access_id)
+        # Daten des Mitglieds ändert nur, wer es vertritt (Sicherheitsprüfung 29.11.2026, M-01)
+        if not services.contact_may(access, request.user, represent=True):
+            raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
         club = access.organization
         data = PortalChangeSerializer(data=request.data)
         data.is_valid(raise_exception=True)

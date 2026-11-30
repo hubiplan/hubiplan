@@ -187,7 +187,6 @@
 /api/portal/<zugang>/.cancellation.planned_exit
 /api/portal/<zugang>/.change_requests[].decided_at
 /api/portal/<zugang>/bookings/.items[].facility
-/api/portal/<zugang>/bookings/.occurrences[]
 /api/portal/<zugang>/card/.display.federation
 /api/portal/<zugang>/card/.display.federation_label
 /api/portal/<zugang>/card/.display.logo_url

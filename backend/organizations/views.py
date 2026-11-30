@@ -218,6 +218,8 @@ class DepartmentViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
             from rest_framework.exceptions import PermissionDenied
 
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
+        # Vergibt eine Leitungs- bzw. Vorstandsrolle (Sicherheitsprüfung 29.11.2026, M-02)
+        step_up.require(request)
 
         unit = self.get_object()
         _not_remote(unit)
@@ -456,6 +458,14 @@ class DepartmentRoleViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
             "position",
             also=("website_position",),
         )
+
+    def perform_update(self, serializer):
+        # Rechte einer Einheitsrolle ändern wie Rollen der Einheit nur mit frischer Bestätigung
+        # (Sicherheitsprüfung 29.11.2026, M-02)
+        wanted = serializer.validated_data.get("permissions")
+        if wanted is not None and set(wanted) != set(serializer.instance.permissions or []):
+            step_up.require(self.request)
+        super().perform_update(serializer)
 
     @transaction.atomic
     def perform_destroy(self, instance):
@@ -779,6 +789,7 @@ class PlatformUpdateView(APIView):
                 {"detail": gettext("Für das Aktualisieren brauchst du die Zwei-Faktor-Anmeldung.")},
                 status=status.HTTP_403_FORBIDDEN,
             )
+        step_up.require(request)
         if too_many(f"selbstupdate:{request.user.pk}", 5, 3600) or not request.user.check_password(
             str(request.data.get("password") or "")
         ):

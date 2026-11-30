@@ -14,7 +14,7 @@ from django.http import FileResponse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework import serializers
-from rest_framework.exceptions import NotFound, ValidationError
+from rest_framework.exceptions import NotFound, PermissionDenied, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -103,6 +103,23 @@ class Base(APIView):
         super().initial(request, *args, **kwargs)
         self.access = portal_access(request.user, kwargs["access_id"])
 
+    @property
+    def can_represent(self) -> bool:
+        """Das Mitglied selbst, Erziehungsberechtigte und Ansprechpartner mit „vertritt“."""
+        if not hasattr(self, "_can_represent"):
+            from portal.services import contact_may
+
+            self._can_represent = contact_may(self.access, self.request.user, represent=True)
+        return self._can_represent
+
+    def require_representative(self) -> None:
+        # Anträge, Anwesenheit und Stimmen nur mit Vertretungsrecht (Sicherheitsprüfung
+        # 29.11.2026, H-04)
+        if not self.can_represent:
+            raise PermissionDenied(
+                _("Du darfst die Organisation in Versammlungen nicht vertreten.")
+            )
+
     def finalize_response(self, request, response, *args, **kwargs):
         response = super().finalize_response(request, response, *args, **kwargs)
         response["Cache-Control"] = "private, no-store"
@@ -114,6 +131,7 @@ class ListView(Base):
         upcoming, minutes = visible(self.access)
         return Response(
             {
+                "can_represent": self.can_represent,
                 "upcoming": [
                     {
                         "id": m.pk,
@@ -181,6 +199,7 @@ class MotionsView(Base):
     @transaction.atomic
     def post(self, request, pk, **kwargs):
         """Antrag zu einer Versammlung stellen, zu der das Mitglied eingeladen ist."""
+        self.require_representative()
         upcoming, _minutes = visible(self.access)
         meeting = next((m for m in upcoming if m.pk == pk), None)
         if meeting is None:
@@ -215,6 +234,7 @@ class MotionsView(Base):
 class WithdrawView(Base):
     @transaction.atomic
     def post(self, request, pk, **kwargs):
+        self.require_representative()
         motion = Motion.objects.filter(
             organization=self.access.organization,
             membership_id=self.access.membership_id,
@@ -282,6 +302,7 @@ class LiveBase(Base):
             "remote": meeting.remote and meeting.checkin_open,
             "voter": membership_id in voter_ids,
             "is_organization": self.access.membership.person.is_organization,
+            "can_represent": self.can_represent,
             "status": me.status if me else "",
             "mode": me.mode if me else "",
             "votes": len(allowed),
@@ -305,6 +326,7 @@ class CheckinView(LiveBase):
     @transaction.atomic
     def post(self, request, pk, **kwargs):
         """„Ich bin da“: mit dem Code vom Bildschirm oder aus der Ferne (``remote``)."""
+        self.require_representative()
         meeting = self.live_meeting(pk, lock=True)
         ser = CheckinInput(data=request.data)
         ser.is_valid(raise_exception=True)
@@ -340,6 +362,7 @@ class LeaveView(LiveBase):
     @transaction.atomic
     def post(self, request, pk, **kwargs):
         """„Ich gehe“: abmelden, Vollmachten fallen weg."""
+        self.require_representative()
         meeting = self.live_meeting(pk, lock=True)
         live.check_out(meeting, self.access.membership)
         return Response(self.member_live(meeting))
@@ -356,6 +379,7 @@ class VoteInput(serializers.Serializer):
 class VoteView(LiveBase):
     @transaction.atomic
     def post(self, request, pk, poll, **kwargs):
+        self.require_representative()
         meeting = self.live_meeting(pk, lock=True)
         target = meeting.polls.filter(pk=poll).select_related("meeting").first()
         if target is None:

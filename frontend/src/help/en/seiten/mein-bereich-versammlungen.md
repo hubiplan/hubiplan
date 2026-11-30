@@ -7,6 +7,8 @@ stichworte: [Meeting, General meeting, Invitation, Agenda, Minutes]
 
 **Invitations** lists the meetings of your club and your units to which you are invited as a
 member entitled to vote, with time, place and agenda.
+As a contact person of a member organisation, you submit motions, check in and vote only if the
+club has entered you as “represents at meetings”; otherwise you only see the invitations.
 
 If your club accepts motions, the meeting shows the deadline for them. **Submit a motion** lets
 you enter a title and a reason, and **Submit motion** sends it. You then see whether it was added

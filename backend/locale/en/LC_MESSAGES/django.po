@@ -18521,3 +18521,13 @@ msgstr ""
 
 msgid "Dieser Termin der Serie wurde inzwischen geändert. Bitte neu laden."
 msgstr "This occurrence of the series has been changed in the meantime. Please reload."
+
+msgid ""
+"Bitte melde dich mit einem neuen Anmeldelink an und lege das Passwort dann "
+"innerhalb von 10 Minuten fest."
+msgstr ""
+"Please sign in with a new login link and then set the password within 10 "
+"minutes."
+
+msgid "Du darfst die Organisation in Versammlungen nicht vertreten."
+msgstr "You may not represent the organisation at meetings."

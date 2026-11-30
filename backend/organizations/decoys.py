@@ -114,8 +114,9 @@ PLACES = (("12345", "Musterstadt"), ("54321", "Musterdorf"), ("23456", "Beispiel
 # Dachverband und im Verbund steht dort eine andere Nummer (Person, Registereintrag).
 MEMBER_ROUTE = re.compile(r"(?:^|/)(?<!federation/)members/<int:(pk|member_pk)>")
 OTHER_NUMBERS = ("peering/",)
-# Anmeldung, Anmeldelink und „Passwort vergessen“ (allauth headless)
-AUTH_PATH = re.compile(r"/auth/(login|password/request|code/request)/?$")
+# Anmeldung, Anmeldelink und „Passwort vergessen“ (allauth headless), dazu der Anmeldelink
+# des Mitgliederbereichs (Sicherheitsprüfung 29.11.2026, L-04)
+AUTH_PATH = re.compile(r"(/auth/(login|password/request|code/request)|^/api/public/login-link)/?$")
 MAX_AUTH_BODY = 4096
 
 

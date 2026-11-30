@@ -408,6 +408,8 @@ class DepartmentRoleHolderViewSet(_MemberChildMixin, viewsets.ModelViewSet):
             raise serializers.ValidationError(
                 {"role": gettext("Ein Amt hat immer ein Mensch, keine Organisation.")}
             )
+        # Ein Amt in einer Einheit gibt deren Rechte (Sicherheitsprüfung 29.11.2026, M-02)
+        step_up.require(self.request)
         end_previous = serializer.validated_data.get("end_previous", False)
         super().perform_create(serializer)
         holder = serializer.instance

@@ -152,7 +152,10 @@ def abrufe(access, client: Client) -> list[tuple[str, str, object]]:
     bis = heute + datetime.timedelta(days=365)
     listen = {pfad: hole(muster + pfad, basis + pfad) for pfad in LISTEN}
     listen["events/"] = hole(muster + "events/", f"{basis}events/?from={heute}&to={bis}")
-    montag = heute - datetime.timedelta(days=heute.weekday())
+    # Woche mit der Belegung des Prüfmitglieds (heute + 2 Tage, app_pruefmitglied.py): sonst
+    # hinge die Form vom Wochentag ab (am Wochenende läge sie in der nächsten Woche)
+    belegt = heute + datetime.timedelta(days=2)
+    montag = belegt - datetime.timedelta(days=belegt.weekday())
     hole(muster + "bookings/", f"{basis}bookings/?start={montag}")
     for liste, schluessel, einzeln in EINZELN:
         for nummer in _nummern(listen.get(liste), schluessel):

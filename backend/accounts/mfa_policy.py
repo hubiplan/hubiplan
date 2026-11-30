@@ -46,8 +46,13 @@ def has_mfa(user) -> bool:
     cached = getattr(user, "_has_mfa", None)
     if cached is None:
         from allauth.mfa.models import Authenticator
+        from django.conf import settings
 
-        cached = Authenticator.objects.filter(user_id=user.pk).exists()
+        # Nur Faktoren, die die Anmeldung gerade abfragt: Ist z. B. Passkey abgeschaltet
+        # (HUBIPLAN_PASSKEYS=0), zählt ein reiner Passkey nicht als zweiter Faktor, und
+        # Wiederherstellungscodes allein auch nicht (Sicherheitsprüfung 29.11.2026, M-03).
+        active = set(settings.MFA_SUPPORTED_TYPES) - {Authenticator.Type.RECOVERY_CODES}
+        cached = Authenticator.objects.filter(user_id=user.pk, type__in=active).exists()
         user._has_mfa = cached
     return cached
 

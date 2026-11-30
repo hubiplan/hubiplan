@@ -29,7 +29,7 @@ from django.utils.translation import gettext
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status
-from rest_framework.exceptions import NotFound
+from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -147,10 +147,17 @@ def read_token(org, token: str) -> Household | None:
     return invite[0] if invite else None
 
 
-def _access(request, access_id: int):
+def _access(request, access_id: int, *, represent: bool = False):
+    from portal.services import contact_may
     from portal.views import _portal_access
 
     access = _portal_access(request.user, access_id)
+    # Firmenabrechnung nur mit „erhält Rechnungen“, Melden und Beenden zusätzlich mit
+    # „vertritt“ (Sicherheitsprüfung 29.11.2026, M-01)
+    if not contact_may(access, request.user, invoices=True):
+        raise NotFound()
+    if represent and not contact_may(access, request.user, invoices=True, represent=True):
+        raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
     # Im Kontext des Vereins prüfen, wie die Übersicht (portal_summary): Ohne Kontext sah die
     # Anfrage unter dem Zeilenschutz keine Zahlerzuordnung, und die Firmenseite antwortete
     # dem Ansprechpartner mit „nicht gefunden“ (Gesamtaudit 15.11., AZ-04)
@@ -235,7 +242,7 @@ class CompanyReportView(APIView):
 
     @extend_schema(request=EmployeeReport, responses={201: OpenApiTypes.OBJECT})
     def post(self, request, access_id: int, pk: int):
-        access = _access(request, access_id)
+        access = _access(request, access_id, represent=True)
         club = access.organization
         ser = EmployeeReport(data=request.data)
         ser.is_valid(raise_exception=True)
@@ -314,7 +321,7 @@ class CompanyEndView(APIView):
     @extend_schema(request=EmployeeEnd, responses={200: OpenApiTypes.OBJECT})
     @transaction.atomic
     def post(self, request, access_id: int, pk: int, link_id: int):
-        access = _access(request, access_id)
+        access = _access(request, access_id, represent=True)
         club = access.organization
         ser = EmployeeEnd(data=request.data)
         ser.is_valid(raise_exception=True)
