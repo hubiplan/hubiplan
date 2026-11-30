@@ -3,7 +3,7 @@ key: guide.passkey
 titel: Sign in with a passkey
 routen: [/mein-konto/anmeldung]
 reihe: 21
-stichworte: [passkey, fingerprint, face, PIN, passwordless, WebAuthn, security, 2FA]
+stichworte: [passkey, rename, fingerprint, face, PIN, passwordless, WebAuthn, security, 2FA]
 ---
 
 With a passkey you sign in with your fingerprint, face or device PIN. You need neither a
@@ -23,6 +23,13 @@ capture it.
 A passkey only works for the address where you set it up. If you use HUBIplan under several
 addresses, set up a separate passkey under each address. The list shows which address a passkey
 works for.
+
+## Rename a passkey
+
+In the list of passkeys, click **Rename** next to the passkey, enter the new name and click
+**Save**. If you signed in a while ago, HUBIplan first asks again for your password, a code or a
+passkey. The name only helps you tell your passkeys apart in HUBIplan. It does not change on
+your device or in your password manager. Passkeys cannot be renamed in the app.
 
 ## Sign in
 

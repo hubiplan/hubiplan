@@ -3,7 +3,8 @@ key: guide.passkey
 titel: Mit Passkey anmelden
 routen: [/mein-konto/anmeldung]
 reihe: 21
-stichworte: [Passkey, Fingerabdruck, Gesicht, PIN, ohne Passwort, WebAuthn, Sicherheit, 2FA]
+stichworte:
+  [Passkey, umbenennen, Fingerabdruck, Gesicht, PIN, ohne Passwort, WebAuthn, Sicherheit, 2FA]
 ---
 
 Mit einem Passkey meldest du dich per Fingerabdruck, Gesicht oder Geräte-PIN an. Du brauchst
@@ -24,6 +25,14 @@ Auf einer gefälschten Seite lässt er sich deshalb nicht abgreifen.
 Ein Passkey gilt nur für die Adresse, unter der du ihn einrichtest. Nutzt du HUBIplan unter
 mehreren Adressen, richte unter jeder Adresse einen eigenen Passkey ein. In der Liste steht,
 für welche Adresse ein Passkey gilt.
+
+## Passkey umbenennen
+
+Klicke in der Liste der Passkeys beim gewünschten Passkey auf **Umbenennen**, gib den neuen
+Namen ein und klicke auf **Speichern**. Liegt deine Anmeldung schon etwas zurück, fragt HUBIplan
+vorher noch einmal nach Passwort, Code oder Passkey. Der Name hilft dir nur, deine Passkeys in
+HUBIplan auseinanderzuhalten. Auf deinem Gerät oder im Passwortmanager ändert er sich nicht.
+In der App lassen sich Passkeys nicht umbenennen.
 
 ## Anmelden
 
