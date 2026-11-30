@@ -3,7 +3,8 @@ key: guide.passkey
 titel: Mit Passkey anmelden
 routen: [/mein-konto/anmeldung]
 reihe: 21
-stichworte: [Passkey, umbenennen, Fingerabdruck, Gesicht, PIN, ohne Passwort, WebAuthn, Sicherheit, 2FA]
+stichworte:
+  [Passkey, umbenennen, Fingerabdruck, Gesicht, PIN, ohne Passwort, WebAuthn, Sicherheit, 2FA]
 ---
 
 Mit einem Passkey meldest du dich per Fingerabdruck, Gesicht oder Geräte-PIN an. Du brauchst
