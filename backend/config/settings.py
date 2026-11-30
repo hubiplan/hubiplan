@@ -261,8 +261,10 @@ if not DATA_ENCRYPTION_KEYS and not DATA_ENCRYPTION_KEY_FILE:
     # Nur mit DJANGO_DEBUG=true: aus dem SECRET_KEY abgeleitet
     _digest = hashlib.sha256(b"hubiplan-daten:" + SECRET_KEY.encode()).digest()
     DATA_ENCRYPTION_KEYS = [base64.urlsafe_b64encode(_digest).decode()]
-# Entpackte Datenschlüssel im Arbeitsspeicher halten (Sekunden, 0 = bis zum Neustart)
-DATA_KEY_CACHE_SECONDS = int(os.environ.get("DATA_KEY_CACHE_SECONDS", "0"))
+# Entpackte Datenschlüssel im Arbeitsspeicher halten (Sekunden, 0 = bis zum Neustart).
+# Vorgabe 5 Minuten: Gelöschte Vereinsschlüssel bleiben nicht bis zum Neustart im Speicher
+# (Sicherheitsprüfung 29.11.2026, L-06)
+DATA_KEY_CACHE_SECONDS = int(os.environ.get("DATA_KEY_CACHE_SECONDS", "300"))
 # Datei ohne zugeordneten Verein: Fehler statt Plattformschlüssel (Tests)
 DATA_ENCRYPTION_STRICT = env_bool("DATA_ENCRYPTION_STRICT", False)
 HEADLESS_ONLY = True

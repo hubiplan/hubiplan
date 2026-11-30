@@ -205,7 +205,10 @@ def _invalid():
 def _parse_one(q, row, options, membership_id, own) -> list[SurveyAnswer]:
     if q.kind in (Kind.SINGLE, Kind.MULTIPLE):
         ids = row.get("options") or []
-        if not isinstance(ids, list) or len(set(ids)) != len(ids):
+        # Nur Zahlen: [{}] o. Ä. wäre nicht hashbar und gäbe Fehler 500 (Sicherheitsprüfung, L-09)
+        if not isinstance(ids, list) or not all(type(i) is int for i in ids):
+            raise _invalid()
+        if len(set(ids)) != len(ids):
             raise _invalid()
         if any(i not in options for i in ids):
             raise _invalid()
@@ -238,7 +241,7 @@ def _parse_one(q, row, options, membership_id, own) -> list[SurveyAnswer]:
                 pk = int(key)
             except (TypeError, ValueError):
                 raise _invalid() from None
-            if pk not in options or value not in allowed:
+            if pk not in options or not isinstance(value, str) or value not in allowed:
                 raise _invalid()
             if value == Value.NO:
                 continue

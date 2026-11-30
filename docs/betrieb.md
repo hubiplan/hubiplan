@@ -375,7 +375,8 @@ Schlüssel übernimmt, kann auch die verschlüsselten Inhalte lesen.
   Der Cache hält nur Schlüsselmaterial nach Nummer; die aktive Nummer wird bei jeder
   Auswahl aus der Datenbank gelesen. Das Lesen alter Daten aktiviert keinen alten
   Schreibschlüssel. `DATA_KEY_CACHE_SECONDS` begrenzt weiterhin die Aufbewahrung des
-  entpackten Schlüsselmaterials (0: bis zum Prozessneustart), nicht die aktive Auswahl.
+  entpackten Schlüsselmaterials (Vorgabe 300 Sekunden, 0: bis zum Prozessneustart), nicht
+  die aktive Auswahl.
   Wird ein Verein gelöscht, fallen alle seine Generationen weg und seine Dateien sind nicht
   mehr lesbar (in Backups erst, wenn die Backups mit dem Schlüssel abgelaufen sind).
 - **Vorbereitung des Datenschlüsselwechsels:** Migration `core.0033` übernimmt die

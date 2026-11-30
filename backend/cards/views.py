@@ -48,6 +48,14 @@ def _with_qr(card: MemberCard | None) -> dict:
     return data
 
 
+def _member_id(value) -> int:
+    """``?mitglied=`` muss eine Nummer sein, sonst 400 statt 500 (Sicherheitsprüfung, L-09)."""
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        raise serializers.ValidationError({"mitglied": gettext("Ungültige Angabe.")}) from None
+
+
 def _pdf_response(pdf: bytes, filename: str) -> HttpResponse:
     response = HttpResponse(pdf, content_type="application/pdf")
     response["Content-Disposition"] = f'attachment; filename="{filename}"'
@@ -165,7 +173,7 @@ class OrgCardsPdfView(_CardOrgMixin, APIView):
             qs = filter_members(member_queryset(self.org), params, self.org)
         qs = qs.filter(purged_at__isnull=True)
         if params.get("mitglied"):
-            qs = qs.filter(pk=params["mitglied"])
+            qs = qs.filter(pk=_member_id(params["mitglied"]))
         memberships = list(qs.select_related("person", "organization__parent__parent")[:MAX_CARDS])
         # Ausweise gehören dem jeweiligen Verein; der Dachverband legt sie stellvertretend an
         may_create = has_needed(self.org_permissions, self.write_permission)
@@ -207,7 +215,7 @@ class DeptCardsPdfView(_DeptCardMixin, APIView):
     def get(self, request, dept_id: int):
         qs = self.dept_members().filter(purged_at__isnull=True)
         if request.query_params.get("mitglied"):
-            qs = qs.filter(pk=request.query_params["mitglied"])
+            qs = qs.filter(pk=_member_id(request.query_params["mitglied"]))
         memberships = list(
             ordered(qs.select_related("person", "organization__parent__parent"), limit=MAX_CARDS)
         )
