@@ -200,6 +200,10 @@ class TlsAskView(APIView):
         # Nur Caddy fragt hier (Gesamtaudit 11.11. S-02)
         if not from_proxy(request):
             return HttpResponseNotFound()
+        # Caddys eigene Frage kommt ohne Weiterleitungs-Kopfzeilen; trägt eine Anfrage sie, kam
+        # sie von außen durch den Proxy (Sicherheitsprüfung 29.11.2026, L-01)
+        if "HTTP_X_FORWARDED_FOR" in request.META:
+            return HttpResponseNotFound()
         domain = normalize_host(request.GET.get("domain", ""))
         if not getattr(settings, "ADDRESSES_FROM_LIST", False) or domain not in listed_hosts():
             return HttpResponseNotFound()

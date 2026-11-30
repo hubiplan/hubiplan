@@ -591,6 +591,12 @@ def mapping_changed(client: Client, serializer: ClientSerializer) -> bool:
         "account_group",
         "groups_board",
         "groups_roles",
+        # Wer welche Gruppe bekommt, wo die Ablage liegt und ob Konten abgeschaltet werden
+        # (Sicherheitsprüfung 29.11.2026, L-02)
+        "groups_units",
+        "groups_members",
+        "files_root",
+        "manage_accounts",
     ):
         if name in data and data[name] != getattr(client, name):
             return True
