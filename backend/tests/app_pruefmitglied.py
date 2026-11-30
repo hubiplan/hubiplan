@@ -431,3 +431,108 @@ def fuelle(club, vorstand: Client, mitglied: Client, access) -> None:
         else:
             fehler.append("Belegung: Anfrage des Mitglieds nicht gefunden")
     assert not fehler, "\n".join(fehler)
+
+
+MEHR_RECHTE = ["todos.edit", "bookings.edit", "meetings.edit", "events.edit"]
+
+
+def fuelle_untereinheit(club, vorstand: Client, access) -> None:
+    """Die Untereinheit des Majors (Jägerkorps) so füllen, dass die Verwaltung der
+    Untereinheit in der App jede Liste zeigt: Der Vorstand gibt der Rolle die Rechte für
+    Aufgaben, Belegung und Versammlungen, der Major legt Aufgabe, Termin mit Rückmeldung und
+    Versammlung an."""
+    from members.models import DepartmentRoleHolder
+
+    heute = timezone.localdate()
+    fehler: list[str] = []
+
+    def sende(client, methode, pfad, daten=None, erwartet=(200, 201, 204)):
+        art = {} if methode == "get" else {"content_type": JSON}
+        antwort = getattr(client, methode)(pfad, daten, **art)
+        if antwort.status_code not in erwartet:
+            fehler.append(f"{methode} {pfad}: {antwort.status_code} {antwort.content[:200]!r}")
+            return None
+        return antwort.json() if antwort.content else None
+
+    def in_tagen(tage: int, stunde: int = 19) -> str:
+        tag = heute + datetime.timedelta(days=tage)
+        return timezone.make_aware(
+            datetime.datetime.combine(tag, datetime.time(stunde))
+        ).isoformat()
+
+    amt = DepartmentRoleHolder.objects.select_related("role").get(
+        membership_id=access.membership_id, role__name="Major"
+    )
+    b = f"/api/orgs/{club.pk}/"
+    rolle = sende(vorstand, "get", f"{b}department-roles/{amt.role_id}/")
+    if rolle:
+        sende(
+            vorstand,
+            "patch",
+            f"{b}department-roles/{amt.role_id}/",
+            {
+                "version": rolle["version"],
+                "permissions": sorted({*rolle["permissions"], *MEHR_RECHTE}),
+            },
+        )
+    major = Client()
+    major.force_login(access.user)
+    d = f"/api/depts/{amt.role.department_id}/"
+    sende(
+        major,
+        "post",
+        f"{d}todos/",
+        {
+            "title": "Korpsfahne reinigen lassen",
+            "due_date": (heute + datetime.timedelta(days=9)).isoformat(),
+        },
+    )
+    termin = sende(
+        major,
+        "post",
+        f"{d}events/",
+        {
+            "title": "Korpsabend",
+            "starts_at": in_tagen(12),
+            "ends_at": in_tagen(12, 22),
+            "location": "Vereinsheim",
+            "rsvp_enabled": True,
+            "rsvp_deadline": in_tagen(10),
+            "rsvp_capacity": 30,
+            "rsvp_guests": True,
+            "rsvp_maybe": True,
+            "rsvp_note": True,
+            "rsvp_note_question": "Was bringst du mit?",
+        },
+    )
+    if termin:
+        offen = (sende(major, "get", f"{d}events/{termin['id']}/responses/") or {}).get("open")
+        if offen:
+            sende(
+                major,
+                "put",
+                f"{d}events/{termin['id']}/responses/",
+                {
+                    "membership_id": offen[0]["membership_id"],
+                    "status": "yes",
+                    "guests": 1,
+                    "note": "Salat",
+                },
+            )
+    arten = sende(major, "get", f"{d}meetings/kinds/") or []
+    if not arten:
+        art = sende(major, "post", f"{d}meetings/kinds/", {"name": "Korpsversammlung"})
+        arten = [art] if art else []
+    if arten:
+        sende(
+            major,
+            "post",
+            f"{d}meetings/",
+            {
+                "kind": arten[0]["id"],
+                "starts_at": in_tagen(40),
+                "ends_at": in_tagen(40, 22),
+                "location": "Vereinsheim",
+            },
+        )
+    assert not fehler, "\n".join(fehler)

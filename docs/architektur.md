@@ -180,20 +180,23 @@ cd backend && WEBSEITE_SCHNITTSTELLE_SCHREIBEN=1 pytest tests/test_webseite_form
 Die Apps für Android und iOS (`hubiplan-android`, `hubiplan-ios`) schreiben die Typen der
 Antworten von Hand. Damit sie zum Server passen, hält der Server fest, was die Apps im
 Mitgliederbereich und in der Verwaltung lesen (`/api/app/v1/…`, `/api/portal/<Zugang>/…`,
-`/api/app/v1/admin/u/<Einheit>/…`):
+`/api/app/v1/admin/u/<Einheit>/…`, `/api/app/v1/admin/d/<Untereinheit>/…`):
 
 - `backend/config/app_schnittstelle.json`: welche Felder jede dieser Antworten hat (Feldnamen
   und Arten der Werte, keine Inhalte).
 - `backend/config/app_antworten.json`: die echten Antworten für die Zugänge des Demovereins,
   abgerufen mit dem Geräteschlüssel wie von der App, und die Antworten der Verwaltung für den
-  Vorstand des Demovereins, abgerufen mit dem Vorstandsschlüssel nach dem Freischalten. Die
-  Apps lesen daraus in ihren Tests jede Antwort mit ihren Typen.
+  Vorstand des Demovereins, abgerufen mit dem Vorstandsschlüssel nach dem Freischalten, ebenso
+  die Antworten der Verwaltung einer Untereinheit für den Major des Jägerkorps. Die Apps lesen
+  daraus in ihren Tests jede Antwort mit ihren Typen.
 - `backend/config/app_ohne_beispiel.txt`: Felder, die noch kein Beispiel belegt (leere Listen,
   Werte, die immer leer sind). Die Liste soll kürzer werden.
 
 `backend/tests/app_pruefmitglied.py` füllt den Demoverein vorher über die Schnittstelle
 (Rückmeldung, Umfrage, Versammlung mit Antrag, Aushang, Aufgabe, Rechnung, Mandat, Auslage,
-Dienstplan, Rundschreiben). `backend/tests/test_app_form.py` hält die Dateien aktuell. Wer eine
+Dienstplan, Rundschreiben) und die Untereinheit des Majors (Aufgabe, Termin mit Rückmeldung,
+Versammlung; die Rolle bekommt dafür die Rechte für Aufgaben, Belegung und Versammlungen).
+`backend/tests/test_app_form.py` hält die Dateien aktuell. Wer eine
 dieser Antworten ändert, schreibt sie neu und zieht die Kopien in den Apps nach:
 
 ```bash

@@ -10,7 +10,9 @@ Hand. Damit sie zum Server passen, hält der Server zwei Dateien fest:
 
 Beispiele sind die beiden Zugänge des Demovereins (``seed_demoverein``): ein Funktionsträger
 einer Untereinheit und ein einfaches Mitglied. ``app_pruefmitglied`` füllt den Verein vorher.
-Dazu kommt die Verwaltung in der App (``/api/app/v1/admin/…``) für den Vorstand des Demovereins.
+Dazu kommt die Verwaltung in der App (``/api/app/v1/admin/…``) für den Vorstand des Demovereins
+und für den Major des Jägerkorps, der nur in seiner Untereinheit eine Rolle hat
+(``/api/app/v1/admin/d/<Untereinheit>/…``).
 """
 
 from __future__ import annotations
@@ -113,6 +115,7 @@ def zugaenge() -> list[tuple[str, object, Client]]:
     vorstand.force_login(User.objects.get(email=korps.USERS[0][0]))
     _name, access, mitglied = out[0]
     app_pruefmitglied.fuelle(access.organization, vorstand, mitglied, access)
+    app_pruefmitglied.fuelle_untereinheit(access.organization, vorstand, access)
     return out
 
 
@@ -226,20 +229,19 @@ VERWALTUNG_EINZELN = (
 JE_LISTE = 2
 
 
-def vorstand_app(club) -> tuple[Client, Client]:
-    """Clients der App für den Vorstand des Demovereins: mit Geräteschlüssel und mit
+def vorstand_app(email: str) -> tuple[Client, Client]:
+    """Clients der App für ein Konto des Demovereins: mit Geräteschlüssel und mit
     freigeschalteter Verwaltung (Vorstandsschlüssel)."""
     from allauth.mfa.totp.internal.auth import TOTP, generate_totp_secret
     from django.core.cache import cache
 
     from accounts.models import User
-    from demodaten import korps
 
     from .test_app_devices import APP, app, pair, pairing_code
     from .test_app_verwaltung import fresh_code
 
     cache.clear()
-    user = User.objects.get(email=korps.USERS[0][0])
+    user = User.objects.get(email=email)
     secret = generate_totp_secret()
     TOTP.activate(user, secret)
     browser = Client()
@@ -256,11 +258,8 @@ def vorstand_app(club) -> tuple[Client, Client]:
     return geraet, app(frei.json()["token"])
 
 
-def verwaltung(club, mitglied: int) -> list[tuple[str, str, object]]:
-    """(Adresse mit Platzhaltern, echter Pfad, Antwort) für die Verwaltung des Vorstands.
-    ``mitglied``: das Prüfmitglied; seine Akte zeigt Mandat und Foto."""
-    geraet, client = vorstand_app(club)
-    out: list[tuple[str, str, object]] = []
+def _holer(out: list, client: Client):
+    """Ruft ab und merkt sich (Adresse ohne Abfrage, echter Pfad, Antwort)."""
 
     def hole(name: str, pfad: str, wer: Client = client):
         antwort = wer.get(pfad, HTTP_ACCEPT="application/json")
@@ -270,6 +269,18 @@ def verwaltung(club, mitglied: int) -> list[tuple[str, str, object]]:
         daten = antwort.json()
         out.append((name.split("?")[0], pfad, daten))
         return daten
+
+    return hole
+
+
+def verwaltung(club, mitglied: int) -> list[tuple[str, str, object]]:
+    """(Adresse mit Platzhaltern, echter Pfad, Antwort) für die Verwaltung des Vorstands.
+    ``mitglied``: das Prüfmitglied; seine Akte zeigt Mandat und Foto."""
+    from demodaten import korps
+
+    geraet, client = vorstand_app(korps.USERS[0][0])
+    out: list[tuple[str, str, object]] = []
+    hole = _holer(out, client)
 
     # Der Überblick gehört zum Gerät: Er zeigt, ob die Verwaltung freigeschaltet ist
     hole(VERWALTUNG, VERWALTUNG, geraet)
@@ -301,6 +312,56 @@ def verwaltung(club, mitglied: int) -> list[tuple[str, str, object]]:
     return out
 
 
+# Verwaltung einer Untereinheit (``/api/app/v1/admin/d/<Untereinheit>/…``) für Rollen nur dort
+# (Zugführung). Die Apps lesen dort dieselben Listen wie in der Einheit, soweit es sie gibt;
+# die Übersicht der Untereinheit (Adresse ohne Pfad) lesen sie nicht.
+UNTEREINHEIT_LISTEN = (
+    "todos/",
+    "members/?suche=&status=aktiv&page=1&page_size=50",
+    "events/?from={von}&to={jahr}",
+    "bookings/?start={von}",
+    "meetings/",
+)
+UNTEREINHEIT_EINZELN = (
+    ("todos/", "", ("todos/<id>/",)),
+    ("members/", "results", ("members/<id>/",)),
+    ("events/", "items", ("events/<id>/", "events/<id>/responses/")),
+    (
+        "meetings/",
+        "",
+        ("meetings/<id>/", "meetings/<id>/attendance/", "meetings/<id>/live/"),
+    ),
+)
+
+
+def untereinheit() -> list[tuple[str, str, object]]:
+    """(Adresse mit Platzhaltern, echter Pfad, Antwort) für die Verwaltung einer Untereinheit:
+    der Major des Jägerkorps im Demoverein, der nur dort eine Rolle hat."""
+    from demodaten import korps
+
+    geraet, client = vorstand_app(korps.MAJOR_EMAIL)
+    out: list[tuple[str, str, object]] = []
+    hole = _holer(out, client)
+    ueberblick = hole(VERWALTUNG, VERWALTUNG, geraet)
+    assert ueberblick["departments"], "Der Major verwaltet keine Untereinheit"
+    nummer = ueberblick["departments"][0]["id"]
+    basis = f"{VERWALTUNG}d/{nummer}/"
+    muster = f"{VERWALTUNG}d/<untereinheit>/"
+    heute = timezone.localdate()
+    zeit = {
+        "von": heute.isoformat(),
+        "jahr": (heute + datetime.timedelta(days=365)).isoformat(),
+    }
+    listen = {}
+    for pfad in UNTEREINHEIT_LISTEN:
+        listen[pfad.split("?")[0]] = hole(muster + pfad, basis + pfad.format(**zeit))
+    for liste, schluessel, adressen in UNTEREINHEIT_EINZELN:
+        for nummer_ in _nummern(listen.get(liste), schluessel)[:JE_LISTE]:
+            for einzeln in adressen:
+                hole(muster + einzeln, basis + einzeln.replace("<id>", str(nummer_)))
+    return out
+
+
 def alle_abrufe() -> list[tuple[str, str, str, object]]:
     beispiele = zugaenge()
     out = [
@@ -317,6 +378,15 @@ def alle_abrufe() -> list[tuple[str, str, str, object]]:
             antwort,
         )
         for name, pfad, antwort in verwaltung(club, beispiele[0][1].membership_id)
+    ]
+    out += [
+        (
+            "demoverein-untereinheit",
+            name,
+            re.sub(r"/admin/d/\d+/", "/admin/d/<untereinheit>/", pfad),
+            antwort,
+        )
+        for name, pfad, antwort in untereinheit()
     ]
     return out
 
