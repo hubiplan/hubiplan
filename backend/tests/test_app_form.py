@@ -56,3 +56,13 @@ def test_jede_gelesene_adresse_antwortet(abrufe):
     erwartet = {*af.ALLGEMEIN, *(f"/api/portal/<zugang>/{pfad}" for pfad in af.LISTEN)}
     fehlt = {name.removeprefix("/api/portal/<zugang>/") for name in erwartet - gefunden}
     assert fehlt == set(af.OHNE_ZUGANG)
+
+
+def test_jede_liste_der_untereinheit_antwortet(abrufe):
+    """Die Verwaltung der Untereinheit zeigt jede Liste, die die Apps dort lesen: Fehlt dem
+    Major ein Recht oder dem Verein ein Modul, fiele die Aufzeichnung sonst still weg."""
+    gefunden = {name for beispiel, name, _p, _a in abrufe if beispiel == "demoverein-untereinheit"}
+    muster = f"{af.VERWALTUNG}d/<untereinheit>/"
+    erwartet = {muster + pfad.split("?")[0] for pfad in af.UNTEREINHEIT_LISTEN}
+    erwartet |= {muster + e for _l, _s, adressen in af.UNTEREINHEIT_EINZELN for e in adressen}
+    assert erwartet - gefunden == set()
