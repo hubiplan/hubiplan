@@ -14,6 +14,11 @@ class CoreConfig(AppConfig):
 
         install()
 
+        # Verschlüsselte Werte nur mit dem Schlüssel des Vereins der Zeile (H-08)
+        from .encfields import install_owner_check
+
+        install_owner_check()
+
         # PDF-Absätze: keine Bilder, nur http(s)-/mailto-Verweise, keine Abrufe
         from .pdfsafe import install as pdf_haerten
 

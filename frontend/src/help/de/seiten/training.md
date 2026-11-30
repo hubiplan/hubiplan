@@ -60,7 +60,9 @@ waffenrechtliche Bedürfnis (§ 14 WaffG) müssen Sportschützen regelmäßiges 
   Mitgliedschaft.
 
 Einträge entstehen auf drei Wegen: Ein Training, das als Schießtermin markiert ist, trägt alle Anwesenden mit
-Disziplin und Waffe ein. Der Vorstand trägt Termine im Schießbuch eines Mitglieds von Hand ein.
+Disziplin und Waffe ein. Wer sich selbst per QR-Code anmeldet, steht dort erst unbestätigt: Die
+Aufsicht bestätigt im Training mit **Schießbuch bestätigen** oder **Alle bestätigen**, dass die
+Person tatsächlich geschossen hat. Von der Aufsicht erfasste Anwesende zählen sofort. Der Vorstand trägt Termine im Schießbuch eines Mitglieds von Hand ein.
 Mitglieder melden Termine außerhalb der Trainings im Mitgliederbereich, der Vorstand bestätigt
 oder lehnt sie unter **Gemeldete Schießtermine** ab.
 

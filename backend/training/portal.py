@@ -174,7 +174,8 @@ class ShootingEntryView(ShootingView):
         entry = get_object_or_404(
             ShootingEntry, pk=pk, organization=self.org, membership=self.membership
         )
-        if entry.status != ShootingEntry.Status.REPORTED:
+        # Aus dem Training (Check-in) austragen nur über die Anwesenheit
+        if entry.status != ShootingEntry.Status.REPORTED or entry.attendance_id is not None:
             raise PermissionDenied()
         record(self.org, request.user, "delete", entry, diff(snapshot(entry), {}))
         entry.delete()
@@ -273,6 +274,10 @@ class ManageAttendanceView(ManageBase):
     @transaction.atomic
     def post(self, request, pk, **kwargs):
         session = self.session(pk, lock=True)
+        from .views import confirm_requested
+
+        if confirm_requested(session, request):
+            return Response(detail_data(session, can_edit=True))
         membership = membership_in(session, request.data.get("membership"))
         present = services.as_bool(request.data.get("present", True))
         services.set_present(session, membership, present, request.user)

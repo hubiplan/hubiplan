@@ -333,6 +333,18 @@ function SessionView({
       setBusy(null)
     }
   }
+  const confirm = async (membership: number | 'all') => {
+    setBusy(membership)
+    setError('')
+    try {
+      setDetail(await trainingApi.confirmShooting(base, detail.id, membership))
+    } catch (err) {
+      setError(errorMessage(err))
+    } finally {
+      setBusy(null)
+    }
+  }
+  const open = detail.attendance.filter((r) => r.shooting_open).length
   const present = detail.attendance.filter((r) => r.present).length
   const q = filter.trim().toLocaleLowerCase()
   const rows = q
@@ -369,6 +381,26 @@ function SessionView({
       {detail.can_edit && <CheckinCard base={base} detail={detail} setDetail={setDetail} />}
       <h3>{t('Anwesenheit: {n} von {total}', { n: present, total: detail.attendance.length })}</h3>
       {error && <p role="alert">{error}</p>}
+      {detail.can_edit && open > 0 && (
+        <div className="stack-sm">
+          <p className="muted small">
+            {t(
+              '{n} Schießbuch-Einträge aus dem Check-in sind noch nicht bestätigt. Bitte bestätigen, wer wirklich geschossen hat.',
+              { n: open },
+            )}
+          </p>
+          <div className="button-row">
+            <button
+              type="button"
+              className="button button-secondary"
+              disabled={busy !== null}
+              onClick={() => void confirm('all')}
+            >
+              {t('Alle bestätigen')}
+            </button>
+          </div>
+        </div>
+      )}
       {detail.attendance.length > 12 && (
         <Field
           label={t('Name suchen')}
@@ -383,13 +415,29 @@ function SessionView({
             <Checkbox
               label={r.name}
               hint={
-                r.source === 'code' ? t('per QR-Code') : r.shooting ? t('im Schießbuch') : undefined
+                r.shooting_open
+                  ? t('per QR-Code, Schießbuch noch nicht bestätigt')
+                  : r.source === 'code'
+                    ? t('per QR-Code')
+                    : r.shooting
+                      ? t('im Schießbuch')
+                      : undefined
               }
               checked={r.present}
               disabled={!detail.can_edit}
               busy={busy === r.membership}
               onChange={(v) => void toggle(r.membership, v)}
             />
+            {detail.can_edit && r.shooting_open && (
+              <button
+                type="button"
+                className="button button-ghost"
+                disabled={busy !== null}
+                onClick={() => void confirm(r.membership)}
+              >
+                {t('Schießbuch bestätigen')}
+              </button>
+            )}
           </li>
         ))}
       </ul>

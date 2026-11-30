@@ -7,7 +7,7 @@ from django.utils import timezone
 
 from outbox.backend import attachment_dir
 from outbox.models import OutgoingMail
-from outbox.purge import EMPTIED, purge_sent
+from outbox.purge import EMPTIED, SUBJECT_EMPTIED, purge_sent
 
 pytestmark = pytest.mark.django_db
 
@@ -54,7 +54,8 @@ def test_alte_zugestellte_mails_werden_geleert(orgs, settings, tmp_path):
     old.refresh_from_db()
     assert old.body == EMPTIED and old.attachments == []
     # Nachweis bleibt
-    assert old.to == "a@example.org" and old.subject == "Rechnung" and old.kind == "rechnung"
+    # Betreff und „Antwort an“ gehen mit (Sicherheitsprüfung 29.11.2026, M-12)
+    assert old.to == "a@example.org" and old.subject == SUBJECT_EMPTIED and old.kind == "rechnung"
     for mail in (new, failed, stored):
         mail.refresh_from_db()
         assert mail.body.startswith("Hallo")
@@ -79,7 +80,7 @@ def test_fehlgeschlagene_mails_nach_90_tagen_geleert(orgs, settings, tmp_path):
     for mail in (failed_old, stored_old):
         mail.refresh_from_db()
         assert mail.body == EMPTIED and mail.attachments == []
-        assert mail.subject == "Rechnung"
+        assert mail.subject == SUBJECT_EMPTIED
     failed_new.refresh_from_db()
     assert failed_new.body.startswith("Hallo")
 
