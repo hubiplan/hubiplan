@@ -36,7 +36,17 @@ export interface ExpenseFile {
   content_type: string
   size: number
   created_at: string
-  einvoice: { payable?: string; seller?: string; number?: string } | null
+  einvoice: { payable?: string; seller?: string; number?: string; date?: string } | null
+}
+
+/** Stand im Haushaltsplan je Kategorie der Positionen */
+export interface ExpenseBudget {
+  category: number
+  department: number | null
+  plan: string
+  actual: string
+  open: string
+  with_this: string
 }
 
 export interface ExpenseEvent {
@@ -95,6 +105,8 @@ export interface ExpenseClaim {
   // Sicht des Mitglieds
   can_edit?: boolean
   can_withdraw?: boolean
+  /** darf auszahlen (Recht Auslagen auszahlen) */
+  can_pay?: boolean
   can_waive?: boolean
   // Sicht der Kasse
   own?: boolean
@@ -104,7 +116,7 @@ export interface ExpenseClaim {
   confirm_unit?: string
   needs_second?: boolean
   hints?: string[]
-  budget?: string
+  budget?: ExpenseBudget[]
   epc?: string
   self_limit?: string
 }

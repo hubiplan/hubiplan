@@ -149,7 +149,20 @@ export function ClaimPanel({ id, onBack }: { id: number; onBack: () => void }) {
             </ul>
           </Alert>
         )}
-        {claim.budget && <p className="muted">{claim.budget}</p>}
+        {claim.budget?.map((b) => (
+          <p key={`${b.category}-${b.department}`} className="muted">
+            {t(
+              'Haushaltsplan {category}: geplant {plan}, gebucht {actual}, offen freigegeben {open}, mit dieser Auslage {total}',
+              {
+                category: claim.lines.find((l) => l.category === b.category)?.category_name ?? '',
+                plan: euro(b.plan),
+                actual: euro(b.actual),
+                open: euro(b.open),
+                total: euro(b.with_this),
+              },
+            )}
+          </p>
+        ))}
         {claim.needs_confirm && (
           <Alert kind="info">
             {t('Wartet auf die sachliche Bestätigung durch {unit}.', { unit: claim.confirm_unit })}

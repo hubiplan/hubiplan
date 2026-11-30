@@ -144,9 +144,12 @@ Feld, das der Server liefert und der Typ nicht kennt, jedes Pflichtfeld, das feh
 falsche Art. Damit die Antworten jedes Feld zeigen, füllt `backend/tests/feldabgleich_<bereich>.py`
 den Demoverein über die Schnittstelle; Felder ohne Beispiel stehen mit Grund in `OHNE_BEISPIEL`.
 Bisher abgeglichen: Mitglieder (Arten, Liste, Akte, Ansprechpartner), Termine (Kategorien,
-Liste, Termin, Rückmeldungen, fremde Kalender, Veröffentlichung, Weitergabe) und Finanzen
+Liste, Termin, Rückmeldungen, fremde Kalender, Veröffentlichung, Weitergabe), Finanzen
 (Einstellungen, Kassenbuch, Konten, Kategorien, Haushalt, Auswertungen, Anlagen, Kassenprüfung,
-Veranstaltungen, Quittungen, Rücklagen). Nach einer Änderung an diesen Antworten:
+Veranstaltungen, Quittungen, Rücklagen), Versammlungen (Arten, Liste, Versammlung, Anwesenheit,
+Leitung, Beschlussbuch), Auslagen (Listen, Auslage, Einstellungen, Sammelüberweisungen) und
+Rechnungen (Überblick, Einstellungen, Beiträge, Altersstufen, Beitragsläufe, Rechnungen,
+Mahnstufen, Mandate, Arbeitsstunden). Nach einer Änderung an diesen Antworten:
 
 ```bash
 cd backend && FELDABGLEICH_SCHREIBEN=1 pytest tests/test_feldabgleich.py
