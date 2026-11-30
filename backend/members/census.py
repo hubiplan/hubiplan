@@ -26,6 +26,8 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_noop as N_
 from rest_framework import serializers
 
+from core.csvsafe import safe_csv_cell
+
 from .models import ContactDetails, Gender, Membership, PersonKind
 from .services import shared_contacts
 from .statistics import _age, _Source
@@ -353,9 +355,7 @@ def render_xlsx(org, data: dict) -> bytes:
 def _csv_cell(value):
     if isinstance(value, datetime.date):
         return f"{value:%d.%m.%Y}"
-    if isinstance(value, str) and value[:1] in ("=", "+", "-", "@"):
-        return "'" + value
-    return value
+    return safe_csv_cell(value)
 
 
 def render_csv(org, data: dict) -> bytes:

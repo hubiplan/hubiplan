@@ -131,7 +131,7 @@ def test_versiegelter_protokolleintrag_unveraenderbar(orgs, board_a):
         assert _blocked(lambda: qs.update(hash="0" * 64))
         assert _blocked(lambda: qs.update(timestamp=entry.timestamp - datetime.timedelta(days=1)))
         # Löschfristen und DSGVO-Auskunft leeren weiter den Inhalt
-        qs.update(changes={}, object_repr="", cleared=True)
+        qs.update(changes={}, object_repr="anonymisiert", cleared=True)
         assert qs.get().cleared
 
 

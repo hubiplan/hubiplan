@@ -18,6 +18,7 @@ from reportlab.lib import colors
 from reportlab.lib.units import mm
 from reportlab.platypus import KeepTogether, ListFlowable, ListItem, Paragraph, Spacer, Table
 
+from core.csvsafe import safe_csv_cell
 from exchange.export import safe_cell
 
 from .models import Call, EntryVersion
@@ -258,10 +259,20 @@ def rows_xlsx(rows: list[list]) -> bytes:
     return buf.getvalue()
 
 
+def _plain(value):
+    from django.utils.functional import Promise
+
+    from exchange.export import PhotoRef
+
+    return str(value) if isinstance(value, (PhotoRef, Promise)) else value
+
+
 def rows_csv(rows: list[list]) -> bytes:
     buf = io.StringIO()
     writer = csv.writer(buf, delimiter=";")
     for row in rows:
-        writer.writerow([safe_cell(v) for v in row])
+        # Nicht die xlsx-Hilfe ``safe_cell``: Sie ließ „+ - @“ durch und machte aus „=…“ ein
+        # Zellobjekt, das im CSV unbrauchbar war (Sicherheitsprüfung 29.11.2026, H-12)
+        writer.writerow([safe_csv_cell(_plain(v)) for v in row])
     # BOM, damit Excel die Umlaute erkennt
     return ("﻿" + buf.getvalue()).encode("utf-8")

@@ -12,6 +12,8 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from core.csvsafe import safe_csv_cell
+
 from . import access, services
 from .models import (
     MaterialDocumentLink,
@@ -155,14 +157,7 @@ class ListView(Base):
                     row["purpose"],
                 ]
                 # Auch Tabulator und Wagenrücklauf am Anfang (Gesamtaudit 19.11., S-14)
-                writer.writerow(
-                    [
-                        "'" + v
-                        if v.startswith(("\t", "\r")) or v.lstrip().startswith(("=", "+", "-", "@"))
-                        else v
-                        for v in values
-                    ]
-                )
+                writer.writerow([safe_csv_cell(v) for v in values])
             response = HttpResponse(
                 "\ufeff" + output.getvalue(), content_type="text/csv; charset=utf-8"
             )

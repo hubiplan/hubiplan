@@ -19,6 +19,7 @@ from access.api_base import OrgScopedMixin
 from access.catalog import MUSIC_VIEW, SCORES_EDIT, SCORES_VIEW
 from access.modules import module_on
 from audit.log import record
+from core.csvsafe import safe_csv_cell
 from documents import services as documents
 from documents.models import Document
 from documents.notation import find_part
@@ -447,12 +448,7 @@ class ProgramView(OrgScopedMixin, APIView):
         writer = csv.writer(buf, delimiter=";")
 
         def write(values):
-            writer.writerow(
-                [
-                    "'" + str(v) if str(v).lstrip().startswith(("=", "+", "-", "@")) else v
-                    for v in values
-                ]
-            )
+            writer.writerow([safe_csv_cell(v) for v in values])
 
         if export == "program":
             write(
