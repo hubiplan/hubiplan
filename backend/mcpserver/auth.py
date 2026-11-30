@@ -53,27 +53,38 @@ def find_grant(token: str) -> McpGrant:
     if not user.is_active or user.auth_version != grant.auth_version:
         _end(grant, "konto")
         raise TokenInvalid("Konto gesperrt oder neu gesichert")
+    missing = still_allowed(grant)
+    if missing:
+        raise TokenInvalid(missing)
+    if grant.last_used_at < now - USED_EVERY:
+        with tracking.suppress(), rls_bypass():
+            McpGrant.objects.filter(pk=grant.pk).update(last_used_at=now)
+        grant.last_used_at = now
+    return grant
+
+
+def still_allowed(grant: McpGrant) -> str:
+    """Leer, wenn die Verbindung gerade benutzt werden darf; sonst der Grund. Gilt für jeden
+    Aufruf und für das Erneuern der Schlüssel (Sicherheitsprüfung 29.11.2026, M-08): Ruhende
+    Rechte halten die Verbindung nicht über die Frist hinaus wach."""
     from access.modules import module_on
     from access.permissions import permissions_in
     from accounts.mfa_policy import has_mfa
 
     from .oauth import MODULE
 
+    user = grant.user
     if not has_mfa(user) or not grant.organization.is_active:
-        raise TokenInvalid("Zwei-Faktor-Anmeldung fehlt")
+        return "Zwei-Faktor-Anmeldung fehlt"
     if not module_on(grant.organization, MODULE):
-        raise TokenInvalid("Modul „KI-Assistenten“ ist aus")
+        return "Modul „KI-Assistenten“ ist aus"
     # Unter RLS sieht die Anfrage hier noch niemanden (Schlüssel, keine Sitzung): ohne
     # die Sicht des Kontos fehlten dessen Rollen und das Recht schiene immer zu fehlen
     with user_view(user.pk):
         connect = MCP_CONNECT in permissions_in(user, grant.organization)
     if not connect:
-        raise TokenInvalid("Recht „KI-Assistenten verbinden“ fehlt")
-    if grant.last_used_at < now - USED_EVERY:
-        with tracking.suppress(), rls_bypass():
-            McpGrant.objects.filter(pk=grant.pk).update(last_used_at=now)
-        grant.last_used_at = now
-    return grant
+        return "Recht „KI-Assistenten verbinden“ fehlt"
+    return ""
 
 
 def _end(grant: McpGrant, reason: str) -> None:

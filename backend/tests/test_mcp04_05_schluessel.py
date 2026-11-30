@@ -108,3 +108,29 @@ def test_aufraeumen_nur_bei_beendeten_verbindungen(club, site, editor):
     old.refresh_from_db()
     assert keep.retired_refresh_hashes and not gone.retired_refresh_hashes
     assert old.retired_refresh_hashes == []
+
+
+def test_ruhende_rechte_erneuern_keine_schluessel(club, site, editor):
+    """Sicherheitsprüfung 29.11.2026, M-08: Modul aus oder Recht weg, dann gibt es auch beim
+    Erneuern keine neuen Schlüssel. Die Verbindung bleibt aber bestehen und geht wieder,
+    sobald Modul und Recht zurück sind."""
+    first = connect(editor, club)
+    client_id = first["client_id"]
+    modules = list(club.enabled_modules)
+    club.enabled_modules = [m for m in modules if m != "mcp"]
+    club.save()
+    assert _renew(client_id, first["refresh_token"]).status_code == 400
+    grant = McpGrant.objects.get(user=editor)
+    assert grant.revoked_at is None
+    role = editor.role_assignments.get().role
+    perms = list(role.permissions)
+    role.permissions = [p for p in perms if p != "mcp.connect"]
+    role.save()
+    club.enabled_modules = modules
+    club.save()
+    assert _renew(client_id, first["refresh_token"]).status_code == 400
+    role.permissions = perms
+    role.save()
+    resp = _renew(client_id, first["refresh_token"])
+    assert resp.status_code == 200, resp.content
+    assert rpc(resp.json()["access_token"], "ping").status_code == 200
