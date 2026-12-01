@@ -156,7 +156,7 @@ def write_results(org, access, comp, rows, members_ok: bool) -> dict:
                         made = True
                         if external_id:
                             remember(access, STARTER, starter.pk, external_id)
-                    set_score(org, None, comp, scoring, starter, row["value"])
+                set_score(org, None, comp, scoring, starter, row["value"])
             accepted += 1
             if made:
                 # Erst merken, wenn die Zeile gilt (sonst ist der Starter verworfen)
