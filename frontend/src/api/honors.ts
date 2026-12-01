@@ -33,6 +33,7 @@ export interface Companion {
   person: number | null
   name: string
   display_name?: string
+  sort_order?: number
 }
 
 export interface Reign {
@@ -65,6 +66,8 @@ export interface Reign {
   photo: {
     url: string
     small_url: string
+    /** Breite des gespeicherten Bildes in Pixeln */
+    width?: number
     /** Einwilligung der nur mit Namen Abgebildeten bestätigt (PF-21) */
     consent?: boolean
     /** Auf der Regentschaft steht jemand nur mit Namen */

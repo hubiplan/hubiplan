@@ -46,6 +46,8 @@ export interface Todo {
   due_time: string | null
   timezone: string
   status: 'open' | 'done'
+  done_at?: string | null
+  done_by?: number | null
   shared: boolean
   created_by: number | null
   owner: number | null
@@ -67,10 +69,12 @@ export interface Todo {
 export const todoBase = (org: number | null, department?: number | null) =>
   department ? `/api/depts/${department}/todos/` : `/api/orgs/${org}/todos/`
 
+export type TodoList = { items: Todo[]; source_unavailable?: boolean }
+
 export const todoApi = {
   get: (base: string, id: number) => api.get<Todo>(`${base}${id}/`),
   list: (base: string, trash = false) =>
-    api.get<{ items: Todo[]; source_unavailable?: boolean }>(`${base}${trash ? '?trash=1' : ''}`),
+    api.get<TodoList>(`${base}${trash ? '?trash=1' : ''}`),
   create: (base: string, values: unknown) => api.post<Todo>(base, values),
   update: (base: string, id: number, values: unknown) => api.patch<Todo>(`${base}${id}/`, values),
 }

@@ -277,6 +277,8 @@ export const deptScope = (dept: number): Scope => `/api/depts/${dept}/entries/`
 const c = (org: Scope, id: number) => `${base(org)}calls/${id}/`
 const e = (org: Scope, id: number) => `${c(org, id)}entry/`
 
+export type CallResponses = { yes: Interested[]; no_count: number }
+
 export const entriesApi = {
   options: (org: Scope) => api.get<EntryOptions>(`${base(org)}options/`),
   list: (org: Scope) => api.get<Call[]>(`${base(org)}calls/`),
@@ -298,7 +300,7 @@ export const entriesApi = {
   setEvent: (org: Scope, id: number, data: { event: number | null } | { create: true }) =>
     api.post<CallDetail>(`${c(org, id)}event/`, data),
   responses: (org: Scope, id: number) =>
-    api.get<{ yes: Interested[]; no_count: number }>(`${c(org, id)}responses/`),
+    api.get<CallResponses>(`${c(org, id)}responses/`),
   mine: (access: number) => api.get<MyEntry[]>(`/api/portal/${access}/entries/`),
   candidates: (org: Scope, id: number, term: string, all = false) =>
     api.get<Candidate[]>(

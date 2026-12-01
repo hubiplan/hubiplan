@@ -314,6 +314,14 @@ BEREICHE = {
 }
 
 
+def _weitere() -> None:
+    # erst hier: feldabgleich_weitere benutzt die Hilfen dieser Datei
+    from . import feldabgleich_weitere
+
+    BEREICHE.update(feldabgleich_weitere.BEREICHE)
+    OHNE_BEISPIEL.update(feldabgleich_weitere.OHNE_BEISPIEL)
+
+
 # Felder, die kein Beispiel belegt, mit Grund. Sie sind in der Oberfläche ungeprüft; die
 # Liste darf nur kürzer werden (der Test meldet Einträge, die inzwischen belegt sind).
 OHNE_BEISPIEL = {
@@ -369,6 +377,9 @@ OHNE_BEISPIEL = {
         "rechnungen[].results[].club_name": "Dachverband",
     },
 }
+
+
+_weitere()
 
 
 def luecken(daten: dict[str, tuple[str, list]]) -> list[str]:

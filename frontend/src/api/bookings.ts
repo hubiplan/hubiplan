@@ -94,11 +94,15 @@ export interface BookingConflict {
   ends_at: string
 }
 
+export type BookableItems = { items: BookableItem[]; can_manage_all: boolean }
+
+export type BookingCalendar = { occurrences: Occurrence[]; requests: Booking[] }
+
 export const bookingApi = {
   items: (base: string) =>
-    api.get<{ items: BookableItem[]; can_manage_all: boolean }>(`${base}items/`),
+    api.get<BookableItems>(`${base}items/`),
   list: (base: string, query: string) =>
-    api.get<{ occurrences: Occurrence[]; requests: Booking[] }>(`${base}?${query}`),
+    api.get<BookingCalendar>(`${base}?${query}`),
   get: (base: string, id: number) => api.get<Booking>(`${base}${id}/`),
   forMember: (base: string, memberId: number) =>
     api.get<{ bookings: Booking[] }>(`${base}member/${memberId}/`),
