@@ -65,7 +65,7 @@ def known_for_notice(request, user) -> bool:
     if not data:
         return False
     if "v" in data:
-        return _versioned(user) in data.get("v") or []
+        return _versioned(user) in (data.get("v") or [])
     # Cookie von vor L-05: gilt nur, solange das Konto nie abgesichert oder zurückgesetzt wurde
     return not getattr(user, "auth_version", 0) and device_for(request, user.email) is not None
 

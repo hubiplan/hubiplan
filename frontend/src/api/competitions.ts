@@ -1,5 +1,5 @@
 // Wettbewerbe: eigene Schießen mit Einzel- und Zugwertung, Stechen und Auswertung.
-import { api, ApiError } from './client.ts'
+import { api, ApiError, currentAuthGeneration } from './client.ts'
 import { authorizeStandCache, rejectStandAccess, standRevision, standUser } from './standCache.ts'
 import { t } from '../i18n/index.ts'
 import type { Award, Grant } from './competitionHistory.ts'
@@ -619,6 +619,8 @@ export const resultOwnershipApi = {
 }
 
 const targetCache = new Map<number, Promise<TargetCatalog>>()
+// Gilt nur für das Konto, das geladen hat (Sicherheitsprüfung 01.12.2026, FE-M2)
+let targetAuth = currentAuthGeneration()
 
 export const competitionsApi = {
   list: (org: number) => api.get<Competition[]>(base(org)),
@@ -673,6 +675,10 @@ export const competitionsApi = {
     api.del(`${c(org, id)}scorings/${scoring}/`),
   /** Scheibenkatalog (einmal je Organisation geladen) */
   targets: (org: number) => {
+    if (targetAuth !== currentAuthGeneration()) {
+      targetCache.clear()
+      targetAuth = currentAuthGeneration()
+    }
     let p = targetCache.get(org)
     if (!p) {
       p = api.get<TargetCatalog>(`${base(org)}targets/`)

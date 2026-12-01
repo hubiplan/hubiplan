@@ -407,9 +407,27 @@ def test_training_und_anwesenheit(api, club, chef, partner):
     assert ohne.status_code == 403 and ohne.json()["code"] == "legal_basis_missing"
 
 
+def test_vorschlag_verraet_keine_kontaktdaten_ohne_lesefreigabe(api, club, chef, partner):
+    """Sicherheitsprüfung 01.12.2026, BE-M2: Ohne die Feldgruppe „contact“ wird eine
+    vorgeschlagene E-Mail nicht mit dem heutigen Stand verglichen, „unverändert“ verriete sie."""
+    make_member(club, "Erika", "Muster", email="erika@example.org")
+    key = create(api, chef, club, **personal(partner, "mitglieder.schreiben")).json()["key"]
+    member_id = get(key, "members/").json()["members"][0]["id"]
+    path = f"members/{member_id}/proposals/"
+    gleich = send(key, path, {"email": "erika@example.org"})
+    assert gleich.status_code == 201, gleich.content
+    assert gleich.json()["changed"] == ["email"]
+    anders = send(key, path, {"email": "andere@example.org"})
+    assert anders.status_code == 201 and anders.json()["changed"] == ["email"]
+    # Was der Zugang lesen darf, wird weiter verglichen
+    assert send(key, path, {"last_name": "Muster"}).status_code == 400
+
+
 def test_aenderung_am_mitglied_nur_als_vorschlag(api, club, chef, partner):
     erika = make_member(club, "Erika", "Muster", email="erika@example.org")
-    key = create(api, chef, club, **personal(partner, "mitglieder.schreiben")).json()["key"]
+    key = create(
+        api, chef, club, **personal(partner, "mitglieder.schreiben", member_fields=["contact"])
+    ).json()["key"]
     member_id = get(key, "members/").json()["members"][0]["id"]
     path = f"members/{member_id}/proposals/"
     made = send(

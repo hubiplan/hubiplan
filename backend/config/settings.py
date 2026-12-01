@@ -192,7 +192,6 @@ AUTHENTICATION_BACKENDS = [
 # wieder mit PBKDF2 (nötig nur vor einem Rückweg auf eine Fassung, die Argon2id nicht kennt,
 # also vor 2026.11.2); geprüft wird immer beides.
 PASSWORD_ARGON2 = env_bool("HUBIPLAN_ARGON2", True)
-_ARGON2 = env_bool("HUBIPLAN_ARGON2", False)
 _ARGON2 = "accounts.hashers.Argon2idHasher"
 _PBKDF2 = "django.contrib.auth.hashers.PBKDF2PasswordHasher"
 PASSWORD_HASHERS = [_ARGON2, _PBKDF2] if PASSWORD_ARGON2 else [_PBKDF2, _ARGON2]

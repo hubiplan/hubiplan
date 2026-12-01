@@ -37,7 +37,7 @@ from . import scopes as sc
 from . import views as base
 from .auth import Problem
 from .models import IDEMPOTENCY_KEEP, ApiAccess, IdempotencyKey, WrittenRecord
-from .personal import PersonalView, log_read
+from .personal import FIELD_CONTACT, PersonalView, log_read
 from .records import (
     CIRCULAR,
     EVENT,
@@ -505,6 +505,33 @@ class ResultEntryView(PartnerView):
         return Response(PartnerEntryListSerializer({"competitions": rows}).data)
 
 
+def _member_in_reach(org, access, pk: int) -> bool:
+    """Liegt die Mitgliedschaft in den Grenzen des Zugangs (nicht gelöscht, nur Aktive, nur
+    Volljährige)? Die Kennung allein genügt nicht (Sicherheitsprüfung 01.12.2026, BE-M2)."""
+    from django.db.models import Q
+    from django.utils import timezone
+
+    from members.models import Membership
+
+    m = (
+        Membership.objects.filter(organization=org, pk=pk, purged_at__isnull=True)
+        .select_related("person")
+        .first()
+    )
+    if m is None:
+        return False
+    on = timezone.localdate()
+    if access.adults_only and not PersonalView._adult(m.person, on):
+        return False
+    if access.only_active:
+        return (
+            m.periods.filter(entry_date__lte=on)
+            .filter(Q(exit_date__isnull=True) | Q(exit_date__gte=on))
+            .exists()
+        )
+    return True
+
+
 class ResultsWriteView(WriteMixin, PartnerView):
     scope = sc.RESULTS_WRITE
 
@@ -541,7 +568,14 @@ class ResultsWriteView(WriteMixin, PartnerView):
             if comp is None:
                 raise Http404
             members_ok = sc.MEMBERS_READ in self.granted(self.access) and self.access.personal_ok
-            out = write_results(self.org, self.access, comp, rows, members_ok)
+            out = write_results(
+                self.org,
+                self.access,
+                comp,
+                rows,
+                members_ok,
+                lambda pk: _member_in_reach(self.org, self.access, pk),
+            )
             return 200, PartnerResultsOutSerializer(out).data
 
         return self.run(request, action)
@@ -810,7 +844,15 @@ class MemberProposalsView(WriteMixin, PersonalView):
             )
             if membership is None:
                 raise Http404
-            cr = propose_change(self.org, self.access, membership, values, message, external_id)
+            cr = propose_change(
+                self.org,
+                self.access,
+                membership,
+                values,
+                message,
+                external_id,
+                contact_readable=FIELD_CONTACT in (self.access.member_fields or []),
+            )
             return 201, _proposal_out(cr, external_id)
 
         return self.run(request, action)

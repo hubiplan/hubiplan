@@ -176,8 +176,11 @@ class FeeProofView(_Public):
                 {"detail": gettext("Hier lässt sich kein Nachweis mehr hochladen.")}, status=400
             )
         with transaction.atomic(), tenant_context(app.organization_id):
+            # Zählen und Anlegen unter einer Sperre: zwei Uploads zugleich kämen sonst beide
+            # an der Grenze von drei Dateien vorbei
+            Application.objects.select_for_update().filter(pk=app.pk).first()
             proof_admission.add_file(
-                app, upload.name or "", upload.content_type or "", upload.read()
+                app, upload.name or "", upload.content_type or "", proof_admission.read(upload)
             )
         return Response(status_payload(app, token), status=201)
 

@@ -89,6 +89,13 @@ def board_view(app) -> dict | None:
     }
 
 
+def read(upload) -> bytes:
+    """Inhalt eines Uploads, höchstens ein Byte über der Grenze: Eine zu große Datei wird
+    so abgewiesen, ohne ganz im Arbeitsspeicher zu liegen (Sicherheitsprüfung 01.12.2026,
+    BE-H2)."""
+    return upload.read(services.MAX_FILE_BYTES + 1)
+
+
 def add_file(app, name: str, content_type: str, data: bytes) -> ApplicationProof:
     from rest_framework.exceptions import ValidationError
 

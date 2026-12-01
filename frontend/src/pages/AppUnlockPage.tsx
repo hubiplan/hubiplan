@@ -27,6 +27,12 @@ export function AppUnlockPage() {
   const { user } = useAuth()
   // Im Fragment, damit das Ticket in keinem Server-Protokoll landet
   const [ticket] = useState(() => ticketFromHash(window.location.hash))
+  // Das Ticket nicht im Verlauf des Browsers stehen lassen (01.12.2026, FE-L5)
+  useEffect(() => {
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    }
+  }, [])
   const [device, setDevice] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)

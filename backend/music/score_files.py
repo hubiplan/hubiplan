@@ -77,6 +77,16 @@ def _text(link, version, whole: bool) -> tuple[str, str]:
     return text, ""
 
 
+def _caller(request) -> str:
+    """Wer fragt: das Konto, sonst (Gastlink) die Adresse."""
+    from core.ratelimit import client_ip
+
+    user = getattr(request, "user", None)
+    if user is not None and user.is_authenticated:
+        return f"konto:{user.pk}"
+    return f"adresse:{client_ip(request)}"
+
+
 def respond(request, link, version, whole: bool = False):
     """Antwort für ``?format=`` (leer: Original bzw. eigene Stimme), ``?transpose=`` und
     ``?layout=`` (PDF für einen Bildschirm neu umbrochen, siehe ``check_layout``)."""
@@ -120,7 +130,7 @@ def respond(request, link, version, whole: bool = False):
             piece = link.arrangement.piece
             heading = [piece.title, piece.composer, part_name or link.document.title]
             try:
-                data = render(text, fmt, transpose, heading, layout)
+                data = render(text, fmt, transpose, heading, layout, caller=_caller(request))
             except ValidationError as exc:
                 raise NotFound() from exc
             if fmt == "pdf":

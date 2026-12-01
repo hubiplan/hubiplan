@@ -242,6 +242,12 @@ def test_terminfindung_und_termin_daraus(setup):
     client, url = s["portals"]["Anna"]
     q = ok(client.get(url))["surveys"][0]["questions"][0]
     first, second = (str(o["id"]) for o in q["options"])
+    # Nur die genaue Nummer zählt: „05“ oder „+5“ wären weitere Stimmen für denselben Termin
+    # (Sicherheitsprüfung 01.12.2026, BE-M3)
+    for doppelt in ("0" + first, "+" + first, " " + first):
+        answer(
+            s, "Anna", survey, [{"question": q["id"], "dates": {first: "yes", doppelt: "yes"}}], 400
+        )
     answer(s, "Anna", survey, [{"question": q["id"], "dates": {first: "yes", second: "maybe"}}])
     answer(s, "Bernd", survey, [{"question": q["id"], "dates": {first: "yes", second: "no"}}])
     data = answer(s, "Carla", survey, [{"question": q["id"], "dates": {first: "no", second: "no"}}])

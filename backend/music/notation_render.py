@@ -2,7 +2,12 @@
 
 Verovio ist eine native Bibliothek. Damit eine kaputte oder riesige Datei keinen
 Webprozess mitreißt, läuft das Setzen in einem eigenen Prozess mit Zeitgrenze. Ergebnisse
-liegen eine Woche im Cache (je Fassung, Stimme, Ausgabe und Transposition).
+liegen eine Woche im Cache (je Fassung, Stimme, Ausgabe und Transposition), für einen
+Bildschirm umbrochene Fassungen sechs Stunden.
+
+Der Cache teilt sich im Betrieb den Speicher mit Anmeldung und Aufträgen. Deshalb gibt es
+nur wenige Seitenformate (``check_layout`` rundet), nur wenige Satzläufe zugleich und je
+Aufrufer eine Grenze für neue Fassungen (Sicherheitsprüfung 01.12.2026, BE-H1).
 """
 
 from __future__ import annotations
@@ -12,6 +17,7 @@ import io
 import logging
 import multiprocessing
 import re
+import time
 
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
@@ -21,6 +27,16 @@ log = logging.getLogger(__name__)
 
 TIMEOUT = 60
 CACHE_SECONDS = 7 * 24 * 3600
+# Für einen Bildschirm umbrochen: viele Fassungen je Stück, deshalb kürzer aufbewahrt
+LAYOUT_CACHE_SECONDS = 6 * 3600
+# Satzläufe zugleich (jeder ein eigener Prozess) und wie lange ein weiterer darauf wartet
+SLOTS = 3
+SLOT_WAIT = 30
+# Neue Fassungen (noch nicht im Cache) je Aufrufer und Stunde
+RENDERS_PER_HOUR = 120
+# Raster der Seitenformate: Seitenverhältnis in Schritten von 50, Notengröße von 5
+RATIO_STEP = 50
+SCALE_STEP = 5
 MAX_PAGES = 200
 # Intervall wie bei Verovio („M2“, „-m3“, „P8“) oder Halbtöne („-3“, „+2“)
 TRANSPOSE = re.compile(
@@ -34,14 +50,33 @@ A4_WIDTH_PT = 595.2756
 
 
 def check_layout(value: str) -> str:
-    """Seitenverhältnis 0,8–3 und Notengröße 25–120 (Verovio-Skala); leer: A4 wie im Browser."""
+    """Seitenverhältnis 0,8–3 und Notengröße 25–120 (Verovio-Skala); leer: A4 wie im Browser.
+
+    Gibt das nächste Format im Raster zurück (z. B. „1778x62“ → „1800x60“): So teilen sich
+    ähnliche Geräte eine Fassung, und es gibt je Stück nur begrenzt viele."""
     value = (value or "").strip()
     if not value:
         return ""
     match = LAYOUT.match(value)
     if not match or not (800 <= int(match.group(1)) <= 3000 and 25 <= int(match.group(2)) <= 120):
         raise ValidationError(gettext("Dieses Seitenformat ist nicht möglich."))
-    return value
+    ratio = (int(match.group(1)) + RATIO_STEP // 2) // RATIO_STEP * RATIO_STEP
+    scale = (int(match.group(2)) + SCALE_STEP // 2) // SCALE_STEP * SCALE_STEP
+    return f"{ratio}x{scale}"
+
+
+def _take_slot() -> str | None:
+    """Platz für einen Satzlauf; wartet kurz, wenn alle belegt sind (None: keiner frei)."""
+    until = time.monotonic() + SLOT_WAIT
+    while True:
+        for n in range(SLOTS):
+            key = f"noten-satz-platz:{n}"
+            # Verfällt von selbst, falls der Prozess dabei abbricht
+            if cache.add(key, 1, TIMEOUT + 10):
+                return key
+        if time.monotonic() >= until:
+            return None
+        time.sleep(0.25)
 
 
 def check_transpose(value: str) -> str:
@@ -135,8 +170,10 @@ def render(
     transpose: str = "",
     heading: list[str] | None = None,
     layout: str = "",
+    caller: str = "",
 ) -> bytes:
     """``out``: ``pdf`` oder ``midi``; ``layout`` siehe :func:`check_layout` (nur PDF).
+    ``caller``: wer fragt (Konto oder Adresse), für die Grenze neuer Fassungen je Stunde.
 
     Wirft ValidationError, wenn Setzen nicht gelingt.
     """
@@ -150,6 +187,32 @@ def render(
     cached = cache.get(key)
     if cached is not None:
         return cached
+    if caller:
+        from core.ratelimit import too_many
+
+        if too_many(f"noten-satz:{caller}", RENDERS_PER_HOUR, 3600):
+            raise ValidationError(gettext("Zu viele Versuche. Bitte später noch einmal."))
+    slot = _take_slot()
+    if slot is None:
+        raise ValidationError(gettext("Die Noten ließen sich nicht setzen."))
+    try:
+        result, exitcode = _run(text, out, transpose, heading, layout)
+    finally:
+        cache.delete(slot)
+    if not result or result[0] != "ok":
+        log.warning(
+            "Noten setzen (%s) fehlgeschlagen: %s, Exitcode %s",
+            out,
+            result[1] if result else "keine Antwort",
+            exitcode,
+        )
+        raise ValidationError(gettext("Die Noten ließen sich nicht setzen."))
+    cache.set(key, result[1], LAYOUT_CACHE_SECONDS if layout else CACHE_SECONDS)
+    return result[1]
+
+
+def _run(text: str, out: str, transpose: str, heading: list[str], layout: str):
+    """Setzen im eigenen Prozess; liefert (Antwort oder None, Exitcode)."""
     ctx = multiprocessing.get_context("spawn")
     parent, child = ctx.Pipe(duplex=False)
     proc = ctx.Process(
@@ -168,13 +231,4 @@ def render(
         proc.kill()
         proc.join()
     parent.close()
-    if not result or result[0] != "ok":
-        log.warning(
-            "Noten setzen (%s) fehlgeschlagen: %s, Exitcode %s",
-            out,
-            result[1] if result else "keine Antwort",
-            proc.exitcode,
-        )
-        raise ValidationError(gettext("Die Noten ließen sich nicht setzen."))
-    cache.set(key, result[1], CACHE_SECONDS)
-    return result[1]
+    return result, proc.exitcode

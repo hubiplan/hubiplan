@@ -202,6 +202,23 @@ def _invalid():
     return ValidationError({"answers": _("Ungültige Antworten.")})
 
 
+def _option_key(key) -> int:
+    """Schlüssel einer Möglichkeit in genau der Schreibweise ihrer Nummer.
+
+    ``int()`` nähme auch „05“, „+5“ oder „ 5“ an: mehrere Schlüssel für dieselbe
+    Möglichkeit, also mehrere Stimmen in einer Antwort und eine Platzgrenze, die jede Zeile
+    für sich prüft (Sicherheitsprüfung 01.12.2026, BE-M3)."""
+    if isinstance(key, bool) or not isinstance(key, (int, str)):
+        raise _invalid()
+    try:
+        pk = int(key)
+    except ValueError:
+        raise _invalid() from None
+    if str(pk) != str(key):
+        raise _invalid()
+    return pk
+
+
 def _parse_one(q, row, options, membership_id, own) -> list[SurveyAnswer]:
     if q.kind in (Kind.SINGLE, Kind.MULTIPLE):
         ids = row.get("options") or []
@@ -237,10 +254,7 @@ def _parse_one(q, row, options, membership_id, own) -> list[SurveyAnswer]:
         allowed = {Value.YES, Value.NO} | ({Value.MAYBE} if q.allow_maybe else set())
         made = []
         for key, value in dates.items():
-            try:
-                pk = int(key)
-            except (TypeError, ValueError):
-                raise _invalid() from None
+            pk = _option_key(key)
             if pk not in options or not isinstance(value, str) or value not in allowed:
                 raise _invalid()
             if value == Value.NO:
@@ -261,10 +275,7 @@ def _parse_one(q, row, options, membership_id, own) -> list[SurveyAnswer]:
         made = []
         total = 0
         for key, n in amounts.items():
-            try:
-                pk = int(key)
-            except (TypeError, ValueError):
-                raise _invalid() from None
+            pk = _option_key(key)
             if pk not in options or not isinstance(n, int) or isinstance(n, bool) or n < 0:
                 raise _invalid()
             if n == 0:

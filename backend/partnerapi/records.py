@@ -78,6 +78,10 @@ def _message(exc) -> str:
     return str(detail or exc)
 
 
+# Kontaktdaten: lesbar nur mit der Feldgruppe „contact“ des Zugangs
+CONTACT_FIELDS = ("email", "phone", "street", "postal_code", "city", "country")
+
+
 PROPOSAL_FIELDS = (
     "last_name",
     "first_name",
@@ -95,10 +99,12 @@ def proposal_prefix(access: ApiAccess) -> str:
     return f"Vorschlag über den API-Zugang {access.name}"
 
 
-def write_results(org, access, comp, rows, members_ok: bool) -> dict:
+def write_results(org, access, comp, rows, members_ok: bool, in_reach) -> dict:
     """Ergebnisse eines Wettbewerbs zeilenweise übernehmen; fehlende Starter entstehen dabei.
 
-    Jede Zeile gilt für sich: Eine abgelehnte Zeile ändert nichts und steht in ``rejected``."""
+    Jede Zeile gilt für sich: Eine abgelehnte Zeile ändert nichts und steht in ``rejected``.
+    ``in_reach(pk)`` sagt, ob eine Mitgliedschaft in den Grenzen des Zugangs liegt; die
+    Kennung allein genügt nicht (Sicherheitsprüfung 01.12.2026, BE-M2)."""
     from django.db import transaction
     from rest_framework.exceptions import ValidationError
 
@@ -130,6 +136,8 @@ def write_results(org, access, comp, rows, members_ok: bool) -> dict:
                 if row.get("member"):
                     if members_ok:
                         member_pk = refs.resolve(org, refs.MEMBER, row["member"])
+                    if member_pk is not None and not in_reach(member_pk):
+                        member_pk = None
                     if member_pk is None:
                         raise ValidationError(_("Unbekanntes Mitglied."))
                     starter = by_member.get(member_pk)
@@ -172,7 +180,16 @@ def write_results(org, access, comp, rows, members_ok: bool) -> dict:
     return {"accepted": accepted, "rejected": rejected}
 
 
-def propose_change(org, access, membership, values: dict, message: str, external_id: str):
+def propose_change(
+    org,
+    access,
+    membership,
+    values: dict,
+    message: str,
+    external_id: str,
+    *,
+    contact_readable: bool,
+):
     """Änderungsvorschlag eines Partners als offene Meldung beim Verein ablegen."""
     from rest_framework.exceptions import ValidationError
 
@@ -184,13 +201,21 @@ def propose_change(org, access, membership, values: dict, message: str, external
         for key in ("first_name", "birth_date"):
             values.pop(key, None)
     previous = current_values(org, membership)
+    # Was der Zugang nicht lesen darf, wird nicht mit dem heutigen Stand verglichen,
+    # sondern immer vorgeschlagen: „unverändert“ verriete sonst den Wert
+    # (Sicherheitsprüfung 01.12.2026, BE-M2)
+    unreadable = set()
+    if not contact_readable:
+        unreadable.update(CONTACT_FIELDS)
+    if membership.person.birth_year_only:
+        unreadable.add("birth_date")
     changed = {}
     for key in PROPOSAL_FIELDS:
         if key not in values:
             continue
         value = values[key]
         value = value.isoformat() if hasattr(value, "isoformat") else value.strip()
-        if value != (previous.get(key) or ""):
+        if key in unreadable or value != (previous.get(key) or ""):
             changed[key] = value
     if not changed:
         raise ValidationError(_("Die Angaben entsprechen dem heutigen Stand."))

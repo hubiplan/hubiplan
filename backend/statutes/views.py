@@ -242,9 +242,12 @@ def _published(key: str) -> tuple[StatutePublication, list[StatuteVersion]]:
 
 
 def _pdf(version: StatuteVersion) -> FileResponse:
-    from core.virenscan import ensure_released
+    from core.virenscan import ensure_released, release_ok
 
     ensure_released(version.file)
+    # Geht nach außen: wie öffentliche Dokumente vor der Weitergabe prüfen (wirkt, wenn
+    # nur Weitergaben geprüft werden; Sicherheitsprüfung 01.12.2026, BE-M5)
+    release_ok(version.file, version.name, "Öffentliche Satzung", key=f"satzung:{version.pk}")
     response = FileResponse(
         version.file.open("rb"), content_type="application/pdf", filename=version.name
     )
