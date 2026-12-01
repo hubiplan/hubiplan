@@ -14,9 +14,9 @@ from django.test.utils import CaptureQueriesContext
 
 from core.tenancy import rls_bypass
 from members.federation import federation_queryset, filter_federation
+from members.listing import filter_members, member_queryset, member_rows
 from members.models import ContactDetails, Membership, Person
 from members.personsearch import filter_names, name_ids, normalize, ordered, text_key
-from members.views import filter_members, member_queryset, member_rows
 
 from .factories import make_member
 
@@ -214,6 +214,9 @@ def test_keine_direkten_sql_namenssuchen_oder_sortierungen_in_listen():
     root = Path(__file__).parents[1]
     files = [
         "members/views.py",
+        "members/record_views.py",
+        "members/type_views.py",
+        "members/erasure_views.py",
         "members/federation_views.py",
         "billing/views.py",
         "billing/feerun_views.py",

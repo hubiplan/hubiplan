@@ -11,8 +11,8 @@ from django.test.utils import CaptureQueriesContext
 from core import encfields
 from core.tenancy import tenant_context
 from members import personsearch, views
+from members.listing import filter_members, member_queryset
 from members.personsearch import name_ids_many
-from members.views import filter_members, member_queryset
 
 from .factories import make_member, make_org
 from .test_rls import as_app_role

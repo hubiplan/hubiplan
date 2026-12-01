@@ -45,6 +45,7 @@ from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import scope_of, set_rls, tenant_context
 from core.versioning import lock_and_check
 from members import services as member_services
+from members.listing import filter_members, member_queryset, member_rows
 from members.models import (
     DepartmentMembership,
     DepartmentRoleHolder,
@@ -54,15 +55,8 @@ from members.models import (
 )
 from members.personsearch import ordered
 from members.serializers import MemberUpdateSerializer, TitleField
-from members.update import check_member_version
-from members.views import (
-    MemberPagination,
-    _ClubMixin,
-    filter_members,
-    member_queryset,
-    member_rows,
-    update_member,
-)
+from members.update import check_member_version, update_member
+from members.views import MemberPagination, _ClubMixin
 from organizations.imprint import ensure as ensure_imprint
 from organizations.models import DepartmentRole
 from organizations.serializers import clean_department_permissions

@@ -67,6 +67,7 @@ from honors import urls as honors_urls
 from letterhead import views as letterhead_views
 from mcpserver import urls as mcp_urls
 from meetings import portal as meeting_portal
+from members import erasure_views as members_erasure_views
 from members import (
     federation_views,
     household_views,
@@ -78,6 +79,8 @@ from members import (
     workflow_views,
 )
 from members import honorary_views as honorary_views_views
+from members import record_views as members_record_views
+from members import type_views as members_type_views
 from members import views as member_views
 from music import practice_views as music_practice_views
 from music import score_views as music_scores_views
@@ -285,7 +288,7 @@ org_router.register(
 )
 org_router.register("roles", access_views.RoleViewSet, basename="role")
 org_router.register("assignments", access_views.AssignmentViewSet, basename="assignment")
-org_router.register("member-types", member_views.MemberTypeViewSet, basename="member-type")
+org_router.register("member-types", members_type_views.MemberTypeViewSet, basename="member-type")
 org_router.register("households", household_views.HouseholdViewSet, basename="household")
 org_router.register(
     "honorary-titles", honorary_views_views.HonoraryTitleViewSet, basename="honorary-title"
@@ -314,15 +317,17 @@ partner_router.register(
 )
 
 member_router = SimpleRouter()
-member_router.register("periods", member_views.PeriodViewSet, basename="member-period")
+member_router.register("periods", members_record_views.PeriodViewSet, basename="member-period")
 member_router.register(
-    "contacts", member_views.ContactPersonViewSet, basename="member-contact-person"
+    "contacts", members_record_views.ContactPersonViewSet, basename="member-contact-person"
 )
 member_router.register(
-    "departments", member_views.DepartmentMembershipViewSet, basename="member-department"
+    "departments", members_record_views.DepartmentMembershipViewSet, basename="member-department"
 )
 member_router.register(
-    "department-roles", member_views.DepartmentRoleHolderViewSet, basename="member-department-role"
+    "department-roles",
+    members_record_views.DepartmentRoleHolderViewSet,
+    basename="member-department-role",
 )
 member_router.register(
     "honorary-titles", honorary_views_views.MemberAwardViewSet, basename="member-honorary-title"
@@ -488,7 +493,9 @@ org_patterns = [
         name="member-federation",
     ),
     path(
-        "members/<int:pk>/history/", member_views.MemberHistoryView.as_view(), name="member-history"
+        "members/<int:pk>/history/",
+        members_erasure_views.MemberHistoryView.as_view(),
+        name="member-history",
     ),
     path(
         "members/<int:pk>/change-type/",
@@ -503,13 +510,17 @@ org_patterns = [
     ),
     path(
         "members/<int:pk>/auskunft/",
-        member_views.MemberDisclosureView.as_view(),
+        members_erasure_views.MemberDisclosureView.as_view(),
         name="member-disclosure",
     ),
-    path("members/<int:pk>/erase/", member_views.MemberErasureView.as_view(), name="member-erase"),
+    path(
+        "members/<int:pk>/erase/",
+        members_erasure_views.MemberErasureView.as_view(),
+        name="member-erase",
+    ),
     path(
         "members/<int:pk>/erase-history/",
-        member_views.MemberHistoryErasureView.as_view(),
+        members_erasure_views.MemberHistoryErasureView.as_view(),
         name="member-erase-history",
     ),
     path("members/<int:pk>/reentry/", workflow_views.ReentryView.as_view(), name="member-reentry"),

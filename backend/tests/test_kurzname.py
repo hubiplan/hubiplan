@@ -4,7 +4,7 @@ import pytest
 
 from core.tenancy import tenant_context
 from exchange.importer import Lookups
-from members.views import member_queryset, member_rows
+from members.listing import member_queryset, member_rows
 from organizations.models import Department, Organization
 
 from .factories import give_role, make_member, make_user

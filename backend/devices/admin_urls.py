@@ -26,8 +26,11 @@ from finance import report_views as finance_report_views
 from finance import views as finance_views
 from meetings import live_views as meeting_live_views
 from meetings import views as meeting_views
+from members import erasure_views as members_erasure_views
 from members import honorary_views as honorary_views_views
 from members import jubilee_views, photo_views, workflow_views
+from members import record_views as members_record_views
+from members import type_views as members_type_views
 from members import views as member_views
 from obligations import views as obligation_views
 from organizations import department_views as organizations_department_views
@@ -47,7 +50,9 @@ from .admin_api import for_app
 
 org_router = SimpleRouter()
 org_router.register(
-    "member-types", for_app(member_views.MemberTypeViewSet, True), basename="app-admin-member-type"
+    "member-types",
+    for_app(members_type_views.MemberTypeViewSet, True),
+    basename="app-admin-member-type",
 )
 org_router.register(
     "fields", for_app(field_views.FieldDefinitionViewSet, True), basename="app-admin-field"
@@ -101,15 +106,17 @@ org_router.register(
 )
 
 member_router = SimpleRouter()
-member_router.register("periods", for_app(member_views.PeriodViewSet), basename="app-admin-period")
+member_router.register(
+    "periods", for_app(members_record_views.PeriodViewSet), basename="app-admin-period"
+)
 member_router.register(
     "departments",
-    for_app(member_views.DepartmentMembershipViewSet),
+    for_app(members_record_views.DepartmentMembershipViewSet),
     basename="app-admin-member-department",
 )
 member_router.register(
     "department-roles",
-    for_app(member_views.DepartmentRoleHolderViewSet),
+    for_app(members_record_views.DepartmentRoleHolderViewSet),
     basename="app-admin-member-department-role",
 )
 member_router.register(
@@ -224,7 +231,7 @@ urlpatterns = [
     _p("members/duplicates/", member_views.DuplicateView, "member-duplicates"),
     _p("members/admit/", member_views.AdmitView, "member-admit"),
     _p("members/<int:pk>/", member_views.MemberDetailView, "member"),
-    _p("members/<int:pk>/history/", member_views.MemberHistoryView, "member-history"),
+    _p("members/<int:pk>/history/", members_erasure_views.MemberHistoryView, "member-history"),
     _p("members/<int:pk>/change-type/", workflow_views.ChangeTypeView, "member-change-type"),
     _p("members/<int:pk>/exit/", workflow_views.ExitView, "member-exit"),
     _p("members/<int:pk>/reentry/", workflow_views.ReentryView, "member-reentry"),
