@@ -4,14 +4,13 @@ import io
 
 import pytest
 from django.core.management import call_command
-from PIL import Image
 
 from access.models import RoleAssignment
 from accounts.models import User
-from members.models import MemberPhoto, Membership, MemberType, Person
+from members.models import Membership, MemberType, Person
 from organizations.models import Department, Organization
 
-from .factories import give_role, make_org, make_user, named
+from .factories import give_role, make_org, make_user
 
 # Demodaten anlegen dauert je Test einige Sekunden (siehe conftest: langsam = zuerst)
 pytestmark = [pytest.mark.django_db, pytest.mark.langsam]
@@ -96,120 +95,6 @@ def test_zuege_in_der_api_in_reihenfolge(api):
     club = Organization.objects.get(name=PILOT_CLUB)
     names = [d["name"] for d in api(user).get(f"/api/orgs/{club.pk}/departments/").json()]
     assert names == ZUEGE
-
-
-class TestAlteDemodatenEntfernen:
-    @pytest.fixture
-    def legacy(self, settings, tmp_path):
-        """Nachbau der früheren Demodaten mit Mitglied, Foto und Testzugang."""
-        settings.PRIVATE_ROOT = tmp_path / "private"
-        settings.MEDIA_ROOT = tmp_path / "media"
-        fed = make_org("Schützenbund Musterland e. V.", "federation")
-        sv = make_org("Schützenverein Musterstadt 1890 e. V.", parent=fed)
-        chess = make_org("Schachfreunde Testdorf")
-        board = make_user("vorstand@sv-musterstadt.test")
-        give_role(board, sv)
-        give_role(make_user("schach@schachfreunde.test"), chess)
-        mt = MemberType.objects.create(organization=sv, name="aktiv", active=True)
-        from members import services
-
-        m = services.admit(
-            sv,
-            {
-                "last_name": "Alt",
-                "first_name": "Anna",
-                "birth_date": "1980-01-01",
-                "member_type": mt,
-                "entry_date": "2000-01-01",
-                "email": "anna@beispiel.test",
-                "street": "s",
-                "postal_code": "1",
-                "city": "c",
-            },
-        )
-        from members import photos
-
-        buf = io.BytesIO()
-        Image.new("RGB", (300, 400)).save(buf, "JPEG")
-        buf.seek(0)
-        buf.name = "f.jpg"
-        buf.size = len(buf.getvalue())
-        photo = photos.store(m, photos.process(buf), "approved", "board")
-        return {"photo_path": photo.image.path}
-
-    @pytest.fixture
-    def others(self, db, django_user_model):
-        """Was nicht gelöscht werden darf: Admin, echte Organisation, eigener Zugang."""
-        admin = django_user_model.objects.create_superuser(
-            email="admin@hubiplan.test", password="x"
-        )
-        real = make_org("Echter Verein")
-        person = make_user("ralf@example.org")
-        give_role(person, real)
-        return admin, real
-
-    def test_probelauf_loescht_nichts(self, legacy, others):
-        seed()
-        out = io.StringIO()
-        call_command("seed_testdata", remove_legacy_demo=True, dry_run=True, stdout=out)
-        assert "Schützenverein Musterstadt" in out.getvalue()
-        assert "vorstand@sv-musterstadt.test" in out.getvalue()
-        assert Organization.objects.filter(name="Schachfreunde Testdorf").exists()
-        assert User.objects.filter(email="vorstand@sv-musterstadt.test").exists()
-
-    def test_entfernt_nur_alte_demodaten(self, legacy, others, django_capture_on_commit_callbacks):
-        import os
-
-        seed()
-        pilot_members = Membership.objects.filter(organization__name=PILOT_CLUB).count()
-        # Fotodateien verschwinden erst nach dem Commit
-        with django_capture_on_commit_callbacks(execute=True):
-            call_command("seed_testdata", remove_legacy_demo=True, stdout=io.StringIO())
-        names = set(Organization.objects.exclude(type="unit").values_list("name", flat=True))
-        assert names == {PILOT_FED, PILOT_CLUB, "HUBIplan", "Echter Verein"}
-        assert not User.objects.filter(
-            email__in=["vorstand@sv-musterstadt.test", "schach@schachfreunde.test"]
-        ).exists()
-        assert not named(Person.objects.all(), last_name="Alt").exists()
-        assert not MemberPhoto.objects.exists()
-        assert not os.path.exists(legacy["photo_path"])  # Datei ist weg
-        # Unangetastet: Admin, echte Organisation samt Zugang, Pilotdaten und ihre Zugänge
-        assert User.objects.filter(email="admin@hubiplan.test", is_superuser=True).exists()
-        assert User.objects.filter(email="ralf@example.org").exists()
-        assert User.objects.filter(email="vorstand@hubertus-grimlinghausen.test").exists()
-        assert User.objects.filter(email="plattform@hubiplan.test").exists()
-        assert Membership.objects.filter(organization__name=PILOT_CLUB).count() == pilot_members
-
-    def test_entfernt_auch_kassendaten(self, legacy, others):
-        import datetime
-
-        from finance.models import Account, Booking, Category
-
-        sv = Organization.objects.get(name="Schützenverein Musterstadt 1890 e. V.")
-        acc = Account.objects.create(
-            organization=sv, name="Giro", opening_date=datetime.date(2026, 1, 1)
-        )
-        cat = Category.objects.create(organization=sv, name="Beiträge", kind="income")
-        Booking.objects.create(
-            organization=sv,
-            year=2026,
-            number=1,
-            date=datetime.date(2026, 2, 1),
-            kind="income",
-            amount=10,
-            account=acc,
-            category=cat,
-            text="Beitrag",
-        )
-        call_command("seed_testdata", remove_legacy_demo=True, stdout=io.StringIO())
-        assert not Booking.objects.exists()
-        assert not Account.objects.exists()
-        assert not Organization.objects.filter(pk=sv.pk).exists()
-
-    def test_nichts_zu_tun(self, db):
-        out = io.StringIO()
-        call_command("seed_testdata", remove_legacy_demo=True, stdout=out)
-        assert "Keine alten Demodaten" in out.getvalue()
 
 
 ZUG_ROLLEN = ["Oberleutnant", "Leutnant", "Spieß", "Kassierer", "Schriftführer"]

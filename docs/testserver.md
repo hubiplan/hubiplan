@@ -301,14 +301,6 @@ ausgegeben. Testzugänge: `plattform@hubiplan.test` (Plattform),
 `vorstand@hubertus-grimlinghausen.test` (Vorstand Verein),
 `kasse@hubertus-grimlinghausen.test` (Kassierer, eingeschränkte Rechte).
 
-Frühere Demo-Organisationen samt Zugängen, Mitgliedern, Fotos und Dateien entfernen
-(erst mit `--dry-run` prüfen):
-
-```bash
-docker compose -f docker-compose.server.yml exec backend python manage.py seed_testdata --remove-legacy-demo --dry-run
-docker compose -f docker-compose.server.yml exec backend python manage.py seed_testdata --remove-legacy-demo
-```
-
 ### Zusätzlicher Demoverein mit Korps
 
 „Schützenverein Musterstadt 1823 e.V.“ direkt unter der Plattform: sieben Korps, darunter

@@ -1,7 +1,6 @@
 """Demodaten für den Testserver: Pilotorganisationen mit erfundenen Mitgliedern.
 
     python manage.py seed_testdata [--password PASSWORT] [--reset-passwords]
-    python manage.py seed_testdata --remove-legacy-demo [--dry-run]
 
 - Organisationen: die Pilotorganisationen (Dachverband und Verein mit 14 Zügen).
 - Mitglieder, Kontakte, Zusatzfelder, Jubiläen, Kassendaten, Satzungen, Dokumente, Termine
@@ -12,8 +11,6 @@
 - Testzugänge: Plattform, Vorstand Dachverband, Vorstand Verein, Kassierer.
   Ohne --password wird ein zufälliges Passwort erzeugt und einmal ausgegeben;
   bestehende Konten behalten ihr Passwort, außer mit --reset-passwords.
-- --remove-legacy-demo entfernt die früheren Demo-Organisationen samt Zugängen,
-  Mitgliedern, Buchungen, Satzungen, Fotos und Dateien. Andere Daten (z. B. Admin-Zugänge) bleiben.
 """
 
 from __future__ import annotations
@@ -37,7 +34,6 @@ from access.catalog import (
 from access.models import Role, RoleAssignment
 from accounts.models import User, generate_initial_password
 from core.tenancy import rls_bypass
-from demodaten.altdaten import remove_legacy_demo
 from organizations.models import Department, DepartmentRole, Organization
 
 FEDERATION_NAME = "Bürger-Schützenverein Neuss-Grimlinghausen von 1855 e.V."
@@ -117,7 +113,7 @@ def default_modules() -> list[str]:
 
 
 class Command(BaseCommand):
-    help = "Demodaten der Pilotorganisationen anlegen bzw. alte Demodaten entfernen."
+    help = "Demodaten der Pilotorganisationen anlegen."
 
     def add_arguments(self, parser):
         parser.add_argument("--password", help="Passwort für alle Testzugänge")
@@ -126,24 +122,8 @@ class Command(BaseCommand):
             action="store_true",
             help="Passwort auch für bereits vorhandene Testzugänge setzen",
         )
-        parser.add_argument(
-            "--remove-legacy-demo",
-            action="store_true",
-            help="Frühere Demo-Organisationen samt Zugängen, Mitgliedern und Dateien löschen",
-        )
-        parser.add_argument(
-            "--dry-run", action="store_true", help="Nur anzeigen, was gelöscht würde"
-        )
 
     def handle(self, *args, **options):
-        if options["remove_legacy_demo"]:
-            report = remove_legacy_demo(dry_run=options["dry_run"])
-            prefix = "Würde löschen" if options["dry_run"] else "Gelöscht"
-            for line in report:
-                self.stdout.write(f"{prefix}: {line}")
-            if not report:
-                self.stdout.write("Keine alten Demodaten gefunden.")
-            return
         password = options["password"] or generate_initial_password()
         with transaction.atomic(), rls_bypass():
             orgs = self.create_organizations()
