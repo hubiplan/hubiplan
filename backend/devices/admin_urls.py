@@ -30,7 +30,7 @@ from members import honorary_views as honorary_views_views
 from members import jubilee_views, photo_views, workflow_views
 from members import views as member_views
 from obligations import views as obligation_views
-from organizations import views as org_views
+from organizations import department_views as organizations_department_views
 from portal import views as portal_views
 from qualifications import views as qualification_views
 from registrations import views as registration_views
@@ -54,7 +54,7 @@ org_router.register(
 )
 org_router.register(
     "departments",
-    for_app(org_views.DepartmentChoicesViewSet, True),
+    for_app(organizations_department_views.DepartmentChoicesViewSet, True),
     basename="app-admin-department",
 )
 org_router.register(

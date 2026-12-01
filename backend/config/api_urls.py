@@ -117,6 +117,8 @@ from organizations import (
     setup_status_views,
     social_views,
 )
+from organizations import department_views as organizations_department_views
+from organizations import platform_views as organizations_platform_views
 from organizations import views as org_views
 from organizations.addresses_views import TlsAskView
 from organizations.platform_public_views import (
@@ -149,9 +151,13 @@ from training import urls as training_urls
 from website import urls as website_urls
 
 org_router = SimpleRouter()
-org_router.register("departments", org_views.DepartmentViewSet, basename="department")
 org_router.register(
-    "department-choices", org_views.DepartmentChoicesViewSet, basename="department-choice"
+    "departments", organizations_department_views.DepartmentViewSet, basename="department"
+)
+org_router.register(
+    "department-choices",
+    organizations_department_views.DepartmentChoicesViewSet,
+    basename="department-choice",
 )
 org_router.register("finance/accounts", finance_views.AccountViewSet, basename="finance-account")
 org_router.register(
@@ -272,7 +278,11 @@ org_router.register(
 )
 org_router.register("billing/debits", billing_sepa_views.DebitRunViewSet, basename="billing-debit")
 org_router.register("clubs", org_views.FederationClubViewSet, basename="federation-club")
-org_router.register("department-roles", org_views.DepartmentRoleViewSet, basename="department-role")
+org_router.register(
+    "department-roles",
+    organizations_department_views.DepartmentRoleViewSet,
+    basename="department-role",
+)
 org_router.register("roles", access_views.RoleViewSet, basename="role")
 org_router.register("assignments", access_views.AssignmentViewSet, basename="assignment")
 org_router.register("member-types", member_views.MemberTypeViewSet, basename="member-type")
@@ -332,8 +342,12 @@ federation_member_router.register(
 )
 
 platform_router = SimpleRouter()
-platform_router.register("orgs", org_views.PlatformOrganizationViewSet, basename="platform-org")
-platform_router.register("addresses", org_views.InstanceAddressViewSet, basename="platform-address")
+platform_router.register(
+    "orgs", organizations_platform_views.PlatformOrganizationViewSet, basename="platform-org"
+)
+platform_router.register(
+    "addresses", organizations_platform_views.InstanceAddressViewSet, basename="platform-address"
+)
 
 org_patterns = [
     *admission_urls.org_patterns,
@@ -442,17 +456,17 @@ org_patterns = [
     path("icon/", org_views.OrganizationIconView.as_view(), name="org-icon"),
     path(
         "departments/<int:pk>/logo/",
-        org_views.DepartmentLogoView.as_view(),
+        organizations_department_views.DepartmentLogoView.as_view(),
         name="department-logo",
     ),
     path(
         "departments/<int:pk>/logo-dark/",
-        org_views.DepartmentLogoDarkView.as_view(),
+        organizations_department_views.DepartmentLogoDarkView.as_view(),
         name="department-logo-dark",
     ),
     path(
         "departments/<int:pk>/homepage-image/",
-        org_views.DepartmentHomepageImageView.as_view(),
+        organizations_department_views.DepartmentHomepageImageView.as_view(),
         name="department-homepage-image",
     ),
     path("ansicht/", access_views.RolePreviewView.as_view(), name="org-role-preview"),
@@ -1681,9 +1695,21 @@ urlpatterns = [
         outbox_views.PlatformOutboxAttachmentView.as_view(),
         name="platform-outbox-attachment",
     ),
-    path("platform/settings/", org_views.PlatformSettingsView.as_view(), name="platform-settings"),
-    path("platform/icon/", org_views.PlatformIconView.as_view(), name="platform-icon"),
-    path("platform/update/", org_views.PlatformUpdateView.as_view(), name="platform-update"),
+    path(
+        "platform/settings/",
+        organizations_platform_views.PlatformSettingsView.as_view(),
+        name="platform-settings",
+    ),
+    path(
+        "platform/icon/",
+        organizations_platform_views.PlatformIconView.as_view(),
+        name="platform-icon",
+    ),
+    path(
+        "platform/update/",
+        organizations_platform_views.PlatformUpdateView.as_view(),
+        name="platform-update",
+    ),
     path("platform/decoys/", decoy_views.PlatformDecoysView.as_view(), name="platform-decoys"),
     path(
         "platform/decoys/<int:pk>/", decoy_views.PlatformDecoyView.as_view(), name="platform-decoy"
@@ -1721,7 +1747,7 @@ urlpatterns = [
     path("platform/imprint/", imprint_views.PlatformImprintView.as_view(), name="platform-imprint"),
     path(
         "platform/orgs/<int:pk>/board/",
-        org_views.PlatformBoardView.as_view(),
+        organizations_platform_views.PlatformBoardView.as_view(),
         name="platform-board",
     ),
     path(
