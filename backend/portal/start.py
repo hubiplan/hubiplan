@@ -77,7 +77,7 @@ def _events(request, access) -> tuple[dict | None, int]:
 
 def _todo(access, open_rsvps: int) -> list[dict]:
     """Was auf die Person wartet. Jede Zeile nur, wenn die Zahl über null liegt."""
-    from . import views
+    from . import member_views
 
     club = access.organization
     rows: list[dict] = []
@@ -104,7 +104,7 @@ def _todo(access, open_rsvps: int) -> list[dict]:
     add(
         "surveys",
         "surveys",
-        lambda: views._open_surveys(club, access.membership_id),
+        lambda: member_views._open_surveys(club, access.membership_id),
         lambda n: ngettext(
             "{n} Umfrage wartet auf deine Antwort", "{n} Umfragen warten auf deine Antwort", n
         ),
@@ -112,19 +112,19 @@ def _todo(access, open_rsvps: int) -> list[dict]:
     add(
         "orders",
         "orders",
-        lambda: views._orders_open(club, access),
+        lambda: member_views._orders_open(club, access),
         lambda n: ngettext("{n} Sammelbestellung läuft", "{n} Sammelbestellungen laufen", n),
     )
     add(
         "fee_proofs",
         "fee_proofs",
-        lambda: views._fee_proofs(access)["fee_proofs_due"],
+        lambda: member_views._fee_proofs(access)["fee_proofs_due"],
         lambda n: ngettext("{n} Beitragsnachweis fehlt", "{n} Beitragsnachweise fehlen", n),
     )
     add(
         "expenses",
         "expenses",
-        lambda: views._expense_questions(access),
+        lambda: member_views._expense_questions(access),
         lambda n: ngettext(
             "{n} Rückfrage zu deinen Auslagen", "{n} Rückfragen zu deinen Auslagen", n
         ),
@@ -132,7 +132,7 @@ def _todo(access, open_rsvps: int) -> list[dict]:
     add(
         "training",
         "training",
-        lambda: views._training(access)["training_checkin"],
+        lambda: member_views._training(access)["training_checkin"],
         lambda n: ngettext(
             "{n} Training zum Einchecken offen", "{n} Trainings zum Einchecken offen", n
         ),
@@ -140,7 +140,7 @@ def _todo(access, open_rsvps: int) -> list[dict]:
     add(
         "pinboard",
         "pinboard",
-        lambda: views._pinboard_new(club, access),
+        lambda: member_views._pinboard_new(club, access),
         lambda n: ngettext(
             "{n} neuer Beitrag an der Pinnwand", "{n} neue Beiträge an der Pinnwand", n
         ),
