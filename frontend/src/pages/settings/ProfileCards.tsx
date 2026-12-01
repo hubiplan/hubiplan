@@ -3,8 +3,11 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { accountApi } from '../../api/account.ts'
 import type { AccountData } from '../../api/account.ts'
+import { clearStandCache } from '../../api/standCache.ts'
 import { useAuth } from '../../auth/AuthContext.tsx'
 import { useAutoSave, useForm, useLoad } from '../../components/forms.ts'
+import { clearShared } from '../../components/shared.ts'
+import { clearUndo } from '../../components/undo.ts'
 import { Alert, Field, SaveStatus, Loading } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
 import { instanceName } from '../../theme/platform.ts'
@@ -48,7 +51,13 @@ function DeleteAccountCard({ data }: { data: AccountData }) {
       await accountApi.deleteAccount({ email: form.values.email })
       return true
     }, t('Dein Konto ist gelöscht.'))
-    if (done) window.location.assign('/')
+    if (done) {
+      // Wie beim Abmelden: nichts vom gelöschten Konto im Browser lassen
+      clearUndo()
+      clearShared()
+      clearStandCache()
+      window.location.assign('/')
+    }
   }
   return (
     <form className="card card-wide" onSubmit={remove}>

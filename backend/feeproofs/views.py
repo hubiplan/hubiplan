@@ -301,7 +301,9 @@ def _upload(request) -> tuple[str, str, bytes | None]:
     upload = request.FILES.get("file")
     if upload is None:
         return "", "", None
-    data = upload.read()
+    # Höchstens ein Byte über der Grenze lesen: zu große Dateien weist ``file_problem`` ab,
+    # ohne dass sie ganz im Arbeitsspeicher liegen (Sicherheitsprüfung 01.12.2026, BE-H2)
+    data = upload.read(services.MAX_FILE_BYTES + 1)
     return upload.name or "", upload.content_type or "", data
 
 
@@ -785,6 +787,7 @@ class PublicLinkView(APIView):
             link = qs.filter(token_hash=digest(token or "")).first()
             if (
                 link is None
+                or not link.organization.is_active
                 or link.valid_until < timezone.localdate()
                 or not services.module_on(link.organization)
                 or link.membership.purged_at is not None

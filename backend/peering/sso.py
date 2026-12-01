@@ -99,9 +99,12 @@ def _uuid(value) -> str | None:
 
 
 def _uses_mfa(user) -> bool:
+    """Hat das Konto einen Faktor, den der zweite Schritt hier abfragen kann (Code-App)?
+    Wiederherstellungscodes allein oder nur ein Passkey zählen nicht: Der Schritt endete
+    sonst in einer Sackgasse (Sicherheitsprüfung 01.12.2026, BE-M7)."""
     from allauth.mfa.models import Authenticator
 
-    return Authenticator.objects.filter(user=user).exists()
+    return Authenticator.objects.filter(user=user, type=Authenticator.Type.TOTP).exists()
 
 
 def _is_platform_admin(user) -> bool:

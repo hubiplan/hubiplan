@@ -16,7 +16,9 @@ function formatDate(value: string): string {
 // Mein Konto: HUBIplan-App mit dem Konto verbinden und Geräte abmelden.
 export function AppDevicesCard() {
   const access = useLoad(() => devicesApi.mayConnect(), [])
-  const list = useQueryLoad(() => devicesApi.list(), [access.data], access.data === true)
+  // Auch Konten nur mit Verwaltung ('admin') haben Geräte: Liste laden, sonst ließe sich ein
+  // verlorenes Telefon hier nicht sperren (Sicherheitsprüfung 01.12.2026, FE-H1)
+  const list = useQueryLoad(() => devicesApi.list(), [access.data], Boolean(access.data))
   const devices = list.data ?? []
   const load = list.reload
   const [pairing, setPairing] = useState<PairingCode | null>(null)

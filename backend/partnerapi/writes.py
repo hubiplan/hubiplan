@@ -37,7 +37,7 @@ from . import scopes as sc
 from . import views as base
 from .auth import Problem
 from .models import IDEMPOTENCY_KEEP, ApiAccess, IdempotencyKey, WrittenRecord
-from .personal import PersonalView, log_read
+from .personal import FIELD_CONTACT, PersonalView, log_read
 from .views import ERRORS, PartnerProblemSerializer, PartnerView
 
 EVENT = "event"
@@ -547,6 +547,33 @@ class ResultEntryView(PartnerView):
         return Response(PartnerEntryListSerializer({"competitions": rows}).data)
 
 
+def _member_in_reach(org, access, pk: int) -> bool:
+    """Liegt die Mitgliedschaft in den Grenzen des Zugangs (nicht gelöscht, nur Aktive, nur
+    Volljährige)? Die Kennung allein genügt nicht (Sicherheitsprüfung 01.12.2026, BE-M2)."""
+    from django.db.models import Q
+    from django.utils import timezone
+
+    from members.models import Membership
+
+    m = (
+        Membership.objects.filter(organization=org, pk=pk, purged_at__isnull=True)
+        .select_related("person")
+        .first()
+    )
+    if m is None:
+        return False
+    on = timezone.localdate()
+    if access.adults_only and not PersonalView._adult(m.person, on):
+        return False
+    if access.only_active:
+        return (
+            m.periods.filter(entry_date__lte=on)
+            .filter(Q(exit_date__isnull=True) | Q(exit_date__gte=on))
+            .exists()
+        )
+    return True
+
+
 class ResultsWriteView(WriteMixin, PartnerView):
     scope = sc.RESULTS_WRITE
 
@@ -613,6 +640,10 @@ class ResultsWriteView(WriteMixin, PartnerView):
                         if row.get("member"):
                             if members_ok:
                                 member_pk = refs.resolve(self.org, refs.MEMBER, row["member"])
+                            if member_pk is not None and not _member_in_reach(
+                                self.org, self.access, member_pk
+                            ):
+                                member_pk = None
                             if member_pk is None:
                                 raise ValidationError(_("Unbekanntes Mitglied."))
                             starter = by_member.get(member_pk)
@@ -875,6 +906,8 @@ class PartnerProposalSerializer(serializers.Serializer):
     decided_at = serializers.DateTimeField(allow_null=True)
 
 
+# Kontaktdaten: lesbar nur mit der Feldgruppe „contact“ des Zugangs
+CONTACT_FIELDS = ("email", "phone", "street", "postal_code", "city", "country")
 PROPOSAL_FIELDS = (
     "last_name",
     "first_name",
@@ -946,13 +979,21 @@ class MemberProposalsView(WriteMixin, PersonalView):
                 for key in ("first_name", "birth_date"):
                     values.pop(key, None)
             previous = current_values(self.org, membership)
+            # Was der Zugang nicht lesen darf, wird nicht mit dem heutigen Stand verglichen,
+            # sondern immer vorgeschlagen: „unverändert“ verriete sonst den Wert
+            # (Sicherheitsprüfung 01.12.2026, BE-M2)
+            unreadable = set()
+            if FIELD_CONTACT not in (self.access.member_fields or []):
+                unreadable.update(CONTACT_FIELDS)
+            if membership.person.birth_year_only:
+                unreadable.add("birth_date")
             changed = {}
             for key in PROPOSAL_FIELDS:
                 if key not in values:
                     continue
                 value = values[key]
                 value = value.isoformat() if hasattr(value, "isoformat") else value.strip()
-                if value != (previous.get(key) or ""):
+                if key in unreadable or value != (previous.get(key) or ""):
                     changed[key] = value
             if not changed:
                 raise ValidationError(_("Die Angaben entsprechen dem heutigen Stand."))

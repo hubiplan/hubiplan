@@ -120,5 +120,12 @@ class GuestThrottle(SimpleRateThrottle):
     scope = "music_guest"
     rate = "30/min"
 
+    def get_ident(self, request):
+        # Adresse wie überall sonst: nur vom eigenen Proxy, IPv6 je /64
+        # (Sicherheitsprüfung 01.12.2026, BE-M6)
+        from core.ratelimit import client_ip
+
+        return client_ip(request)
+
     def get_cache_key(self, request, view):
         return self.cache_format % {"scope": self.scope, "ident": self.get_ident(request)}

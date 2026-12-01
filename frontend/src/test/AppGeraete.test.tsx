@@ -27,6 +27,20 @@ describe('App auf dem Telefon (Mein Konto)', () => {
     expect(calls.map((c) => c.key)).not.toContain('GET /api/app/v1/devices/')
   })
 
+  it('mit Rolle ohne Mitgliederbereich: verbundene Geräte stehen in der Liste', async () => {
+    // Sicherheitsprüfung 01.12.2026, FE-H1: sonst ließe sich ein verlorenes Telefon nicht sperren
+    fakeApi({
+      'GET /api/me/contexts/': () => ({
+        status: 200,
+        body: { departments: [], portal: [], app: true },
+      }),
+      'GET /api/app/v1/devices/': () => ({ status: 200, body: [device] }),
+    })
+    render(<AppDevicesCard />)
+    expect(await screen.findByText(/Pixel 8/)).toBeInTheDocument()
+    expect(screen.queryByText('Noch kein Gerät verbunden.')).toBeNull()
+  })
+
   it('mit Rolle ohne Mitgliederbereich: verbinden möglich', async () => {
     fakeApi({
       'GET /api/me/contexts/': () => ({

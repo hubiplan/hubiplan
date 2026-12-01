@@ -252,6 +252,8 @@ export function useLayout() {
   }, [refresh])
 
   async function handleLogout() {
+    // Erst nach Ungespeichertem fragen, wie beim Wechsel der Einheit (01.12.2026, FE-M6)
+    if (!(await confirmLeave())) return
     try {
       if (!(await logout())) return
     } catch {

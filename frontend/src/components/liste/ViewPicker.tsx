@@ -2,6 +2,7 @@
 // dazu die aktuelle Einstellung unter einem Namen merken oder eine gemerkte löschen.
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { useAuthOptional } from '../../auth/AuthContext.tsx'
 import { t } from '../../i18n/index.ts'
 import { loadViews, sameParams, storeViews } from './savedViews.ts'
 import type { SavedView } from './savedViews.ts'
@@ -18,7 +19,12 @@ export function ViewPicker<T extends object>({
   standard: T
   onApply: (params: T) => void
 }) {
-  const [views, setViews] = useState<SavedView<T>[]>(() => loadViews<T>(list))
+  const user = useAuthOptional()?.user?.id ?? 0
+  const source = `${user}.${list}`
+  const [stored, setStored] = useState(() => ({ source, views: loadViews<T>(list, user) }))
+  // Andere Liste (Einheit gewechselt) oder anderes Konto: deren Ansichten zeigen
+  if (stored.source !== source) setStored({ source, views: loadViews<T>(list, user) })
+  const views = stored.source === source ? stored.views : []
   const [naming, setNaming] = useState(false)
   const [name, setName] = useState('')
   const active = views.find((v) => sameParams(v.params, current))
@@ -26,8 +32,8 @@ export function ViewPicker<T extends object>({
   const value = active ? active.name : isStandard ? '' : '__eigen'
 
   function update(next: SavedView<T>[]) {
-    setViews(next)
-    storeViews(list, next)
+    setStored({ source, views: next })
+    storeViews(list, user, next)
   }
 
   function add(e: FormEvent) {
