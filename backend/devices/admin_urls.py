@@ -11,6 +11,7 @@ from rest_framework.routers import SimpleRouter
 from access.module_gate import gate_names, needs_module
 from admission import views as admission_views
 from billing import partner_views as partner_views_views
+from billing import rate_views as billing_rate_views
 from billing import views as billing_views
 from bookings import views as booking_views
 from cards import views as card_views
@@ -320,7 +321,7 @@ urlpatterns = [
     # B5: Barzahlung und Quittung
     path(
         "billing/settings/",
-        for_app(billing_views.BillingSettingsView, True).as_view(),
+        for_app(billing_rate_views.BillingSettingsView, True).as_view(),
         name="app-admin-billing-settings",
     ),
     path(

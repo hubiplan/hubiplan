@@ -18,10 +18,15 @@ from accounts import (
 from admission import urls as admission_urls
 from billing import agreements as partner_agreements
 from billing import company_portal_views as billing_company_portal_views
+from billing import dunning_views as billing_dunning_views
 from billing import einvoice_views, partner_field_views, partner_files
+from billing import feerun_views as billing_feerun_views
 from billing import household_views as billing_household_views
 from billing import partner_views as partner_views_views
 from billing import portal_views as billing_portal_views
+from billing import rate_views as billing_rate_views
+from billing import received_views as billing_received_views
+from billing import sepa_views as billing_sepa_views
 from billing import views as billing_views
 from billing import workhour_views as billing_workhour_views
 from bookings import portal as booking_portal
@@ -187,14 +192,16 @@ org_router.register(
     donation_views.DonationStatementViewSet,
     basename="finance-donation-statement",
 )
-org_router.register("billing/age-rates", billing_views.AgeRateViewSet, basename="billing-age-rate")
+org_router.register(
+    "billing/age-rates", billing_rate_views.AgeRateViewSet, basename="billing-age-rate"
+)
 org_router.register(
     "fee-proofs/discounts", feeproof_views.DiscountViewSet, basename="fee-proof-discount"
 )
 org_router.register(
-    "billing/size-rates", billing_views.SizeRateViewSet, basename="billing-size-rate"
+    "billing/size-rates", billing_rate_views.SizeRateViewSet, basename="billing-size-rate"
 )
-org_router.register("billing/runs", billing_views.FeeRunViewSet, basename="billing-run")
+org_router.register("billing/runs", billing_feerun_views.FeeRunViewSet, basename="billing-run")
 org_router.register("billing/invoices", billing_views.InvoiceViewSet, basename="billing-invoice")
 org_router.register("music/musicians", music_views.MusicianViewSet, basename="music-musician")
 org_router.register("music/fee-templates", FeeTemplateViewSet, basename="music-fee-template")
@@ -256,10 +263,14 @@ org_router.register(
     "finance/incoming", einvoice_views.IncomingInvoiceViewSet, basename="finance-incoming"
 )
 org_router.register(
-    "billing/dunning-levels", billing_views.DunningLevelViewSet, basename="billing-dunning-level"
+    "billing/dunning-levels",
+    billing_dunning_views.DunningLevelViewSet,
+    basename="billing-dunning-level",
 )
-org_router.register("billing/mandates", billing_views.MandateViewSet, basename="billing-mandate")
-org_router.register("billing/debits", billing_views.DebitRunViewSet, basename="billing-debit")
+org_router.register(
+    "billing/mandates", billing_sepa_views.MandateViewSet, basename="billing-mandate"
+)
+org_router.register("billing/debits", billing_sepa_views.DebitRunViewSet, basename="billing-debit")
 org_router.register("clubs", org_views.FederationClubViewSet, basename="federation-club")
 org_router.register("department-roles", org_views.DepartmentRoleViewSet, basename="department-role")
 org_router.register("roles", access_views.RoleViewSet, basename="role")
@@ -726,8 +737,12 @@ org_patterns = [
         finance_receipt_views.ReceiptView.as_view(),
         name="finance-receipt",
     ),
-    path("billing/settings/", billing_views.BillingSettingsView.as_view(), name="billing-settings"),
-    path("billing/fees/", billing_views.FeeRatesView.as_view(), name="billing-fees"),
+    path(
+        "billing/settings/",
+        billing_rate_views.BillingSettingsView.as_view(),
+        name="billing-settings",
+    ),
+    path("billing/fees/", billing_rate_views.FeeRatesView.as_view(), name="billing-fees"),
     path(
         "billing/work-hours/",
         billing_workhour_views.WorkHoursView.as_view(),
@@ -755,19 +770,25 @@ org_patterns = [
         name="billing-payment-receipt",
     ),
     path("billing/overview/", billing_views.BillingOverviewView.as_view(), name="billing-overview"),
-    path("billing/members/", billing_views.BillingMembersView.as_view(), name="billing-members"),
-    path("billing/dunnings/", billing_views.DunningsView.as_view(), name="billing-dunnings"),
     path(
-        "billing/dunnings/pdf/", billing_views.DunningPdfView.as_view(), name="billing-dunning-pdf"
+        "billing/members/", billing_rate_views.BillingMembersView.as_view(), name="billing-members"
+    ),
+    path(
+        "billing/dunnings/", billing_dunning_views.DunningsView.as_view(), name="billing-dunnings"
+    ),
+    path(
+        "billing/dunnings/pdf/",
+        billing_dunning_views.DunningPdfView.as_view(),
+        name="billing-dunning-pdf",
     ),
     path(
         "billing/received/",
-        billing_views.ReceivedInvoicesView.as_view(),
+        billing_received_views.ReceivedInvoicesView.as_view(),
         name="billing-received",
     ),
     path(
         "billing/received/<int:pk>/pdf/",
-        billing_views.ReceivedInvoicePdfView.as_view(),
+        billing_received_views.ReceivedInvoicePdfView.as_view(),
         name="billing-received-pdf",
     ),
     path("datatransfer/exports/", transfer_views.OrgExportView.as_view(), name="dt-exports"),

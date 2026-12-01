@@ -27,6 +27,8 @@ from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
 from billing import pdf as billing_pdf
+from billing import sending as billing_sending
+from billing import serializers as billing_serializers
 from billing import services as billing_services
 from billing import views as billing_views
 from billing.models import Invoice
@@ -122,7 +124,7 @@ class AppCashPaymentView(AppAdminAccess, billing_views.BillingMixin, APIView):
                 user=request.user,
             )
         except DjangoValidationError as exc:
-            raise billing_views._as_drf(exc) from exc
+            raise billing_sending._as_drf(exc) from exc
         record(
             self.org,
             request.user,
@@ -145,5 +147,5 @@ class AppCashPaymentView(AppAdminAccess, billing_views.BillingMixin, APIView):
             .prefetch_related("lines", "payments__booking__account", "dunnings")
             .get(pk=invoice.pk)
         )
-        data = billing_views.InvoiceDetailSerializer(invoice).data
+        data = billing_serializers.InvoiceDetailSerializer(invoice).data
         return Response({"invoice": data, "payment": payment_id}, status=code)

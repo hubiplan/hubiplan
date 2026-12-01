@@ -178,7 +178,7 @@ LANGE_VIEW_METHODEN = {
     # Eingabe prüfen und auflösen
     "partnerapi.manage_views._Writer.cleaned": "Eingabe: Angaben eines Partnerzugangs prüfen",
     "billing.views.InvoiceViewSet._recipient": "Eingabe: Empfänger der Rechnung auflösen",
-    "billing.views.MandateViewSet.create": "Eingabe: Zahler auflösen, dann sepa.create_mandate",
+    "billing.sepa_views.MandateViewSet.create": "Eingabe: Zahler auflösen, dann create_mandate",
     # Anmelde- und Signaturprotokoll
     "devices.admin_api_views.AdminUnlockView.post": "Protokoll: Verwaltung in der App freischalten",
     "devices.views.PairView.post": "Protokoll: Gerät mit Code oder Anmeldelink verbinden",

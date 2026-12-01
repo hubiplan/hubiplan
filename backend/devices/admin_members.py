@@ -25,7 +25,7 @@ from rest_framework.views import APIView
 
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
 from audit.log import diff, record, snapshot
-from billing.views import MandateViewSet
+from billing.sepa_views import MandateViewSet
 from members import services as member_services
 from members.models import DepartmentMembership, ExitReason, Membership, MemberType
 from members.serializers import DepartmentMembershipSerializer, member_detail
