@@ -22,11 +22,11 @@ from members.models import HouseholdMember, today
 from organizations.addresses import base_url
 from outbox import mail
 
+from . import company_portal
 from .company_portal import (
     DAY,
     INVITE_DAYS,
     REPORTS_PER_CLUB,
-    REPORTS_PER_COMPANY,
     EmployeeEnd,
     EmployeeReport,
     _access,
@@ -95,7 +95,7 @@ class CompanyReportView(APIView):
                     }
                 )
             if too_many(
-                f"firma-meldung:firma:{household.pk}", REPORTS_PER_COMPANY, DAY
+                f"firma-meldung:firma:{household.pk}", company_portal.REPORTS_PER_COMPANY, DAY
             ) or too_many(f"firma-meldung:verein:{club.pk}", REPORTS_PER_CLUB, DAY):
                 raise serializers.ValidationError(
                     {
