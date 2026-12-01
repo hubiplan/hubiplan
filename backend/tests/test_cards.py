@@ -155,11 +155,9 @@ class TestVerwaltung:
         mig.forwards(django_apps, connection.schema_editor())
         role.refresh_from_db()
         other.refresh_from_db()
-        # save() speichert die Form der Bereiche; wirksam ist das frühere Recht
-        from access.catalog import effective
-
-        assert "cards.manage" in effective(role.permissions)
-        assert "cards.manage" not in effective(other.permissions)
+        # Die Migration schreibt noch den früheren Code; access/0016 übersetzt ihn später
+        assert "cards.manage" in role.permissions
+        assert "cards.manage" not in other.permissions
 
     def test_fremder_verein(self, club, erika, api, board_b):
         assert api(board_b).get(card_url(club, erika)).status_code == 404
@@ -264,7 +262,7 @@ class TestAbteilungUndMitglied:
             organization=club,
             department=zug,
             name="Spieß",
-            permissions=["dept.members.view", "dept.cards.manage"],
+            permissions=["members.view", "cards.edit"],
         )
         m = make_member(club, "Karl", "Spieß", "karl@example.org", departments=[zug])
         from members.models import DepartmentRoleHolder
@@ -288,7 +286,7 @@ class TestAbteilungUndMitglied:
                 erika.pk,
                 m.pk,
             }
-        role.permissions = ["dept.members.view"]
+        role.permissions = ["members.view"]
         role.save()
         assert c.get(f"/api/depts/{zug.pk}/cards/pdf/").status_code == 403
 

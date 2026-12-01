@@ -315,7 +315,7 @@ class TestRechte:
         from portal.models import PortalAccess
 
         PortalAccess.objects.create(organization=cal["a"], membership=leader, user=user)
-        dept_role(zug, leader, ["dept.circulars.send"])
+        dept_role(zug, leader, ["circulars.edit"])
         c = api(user)
         url = dept_base(zug)
         data = draft(c, url, filters={"departments": [zug2.pk]})
@@ -410,7 +410,7 @@ class TestAnAbteilungen:
     def test_an_rolleninhaber_und_kein_abmeldelink(
         self, cal, board_a, members, zug, zug2, api, settings, django_capture_on_commit_callbacks
     ):
-        dept_role(zug, members["anna"], ["dept.members.view"])  # „Rolle 1“ im Jägerzug
+        dept_role(zug, members["anna"], ["members.view"])  # „Rolle 1“ im Jägerzug
         dept_role(zug2, members["bernd"], [])  # „Rolle 0“ bei den Grenadieren
         Membership.objects.filter(pk=members["anna"].pk).update(
             info_opt_out_at=datetime.datetime(2026, 1, 1, tzinfo=datetime.UTC)
@@ -479,7 +479,7 @@ class TestAnAbteilungen:
         from portal.models import PortalAccess
 
         PortalAccess.objects.create(organization=cal["a"], membership=members["anna"], user=user)
-        dept_role(zug, members["anna"], ["dept.circulars.send"])
+        dept_role(zug, members["anna"], ["circulars.edit"])
         data = draft(api(user), dept_base(zug), audience="departments")
         assert data["audience"] == "members"
         assert draft(api(user), dept_base(zug), audience="roles")["audience"] == "members"

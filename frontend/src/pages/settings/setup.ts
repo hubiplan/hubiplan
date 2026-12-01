@@ -38,7 +38,7 @@ export function setupGroups(
   if (can(PERM.membersView) && (membersVisible(org) || org.type === 'federation')) {
     groups.push({ key: 'mitglieder', label: t('Mitglieder'), items: setupTabs(org) })
   }
-  if (on('events') && can(PERM.eventsManage)) {
+  if (on('events') && can(PERM.eventsEdit)) {
     groups.push({ key: 'termine', label: t('Termine'), items: eventSetupTabs(true, true) })
   }
   const finance = financeSections(financeAccess(org)).filter((i) => i.group?.key === 'einrichten')
@@ -49,7 +49,7 @@ export function setupGroups(
       items: finance.map(({ to, label }) => ({ to, label })),
     })
   }
-  if (on('competitions') && can(PERM.competitionsManage)) {
+  if (on('competitions') && can(PERM.competitionsEdit)) {
     groups.push({
       key: 'wettbewerbe',
       label: t('Wettbewerbe'),

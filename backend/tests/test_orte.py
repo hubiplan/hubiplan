@@ -159,7 +159,7 @@ def test_untereinheit_sieht_und_speichert_orte_des_vereins(orgs, api):
     )
     max_ = make_member(club, "Max", "Muster", departments=[zug])
     role = DepartmentRole.objects.create(
-        department=zug, name="Zugführer", permissions=["dept.events.manage"]
+        department=zug, name="Zugführer", permissions=["events.edit"]
     )
     DepartmentRoleHolder.objects.create(
         organization=club, membership=max_, role=role, valid_from=datetime.date(2020, 1, 1)

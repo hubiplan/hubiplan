@@ -50,7 +50,7 @@ const detail = (overrides = {}) => ({
 
 describe('Mitglieder: Unterpunkte', () => {
   it('zeigt im Verein Liste, Entwicklung, Jubiläen, Änderungen und Wechsel, Import und Einrichtung', async () => {
-    setup(testOrg({ permissions: ['members.view', 'members.edit', 'org.edit'] }), {
+    setup(testOrg({ permissions: ['members.view', 'members.edit', 'settings.edit'] }), {
       'GET /api/orgs/7/member-types/': () => ({ status: 200, body: [] }),
     })
     renderApp('/mitglieder/einrichtung')

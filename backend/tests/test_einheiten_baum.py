@@ -179,7 +179,7 @@ class TestMitgliederImBaum:
             organization=club,
             department=zug,
             name="Zugführer",
-            permissions=["dept.members.view"],
+            permissions=["members.view"],
         )
         m = make_member(club, "Karl", "Kasse", "karl@example.org", departments=[zug])
         DepartmentRoleHolder.objects.create(

@@ -23,7 +23,7 @@ export function RolesTab({
   canEdit: boolean
   reload: () => Promise<void>
 }) {
-  const canEditRoles = org.permissions.includes(PERM.rolesManage)
+  const canEditRoles = org.permissions.includes(PERM.rolesEdit)
   const departments = useDepartmentChoices(org.id)
   // Vorstandsrollen besetzen im selben Dialog wie unter Ämter (Rollen-Vorschlag R2)
   const [assigning, setAssigning] = useState(false)

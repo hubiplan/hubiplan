@@ -33,7 +33,7 @@ export function QualificationsPage() {
     since: (r) => r.acquired_on,
     valid: (r) => r.valid_until,
   })
-  const canSetup = org.permissions.includes(PERM.orgEdit)
+  const canSetup = org.permissions.includes(PERM.settingsEdit)
 
   function setFilter(key: string, value: string) {
     const next = new URLSearchParams(params)

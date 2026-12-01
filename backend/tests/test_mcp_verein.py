@@ -86,7 +86,7 @@ def with_mfa(user, client: HttpClient | None = None) -> HttpClient:
 @pytest.fixture
 def editor(club):
     user = make_user("ki-redaktion@example.org", first_name="Erika", last_name="Muster")
-    give_role(user, club, permissions=["website.content", "mcp.connect"], name="Redaktion")
+    give_role(user, club, permissions=["webcontent.edit", "mcp.connect"], name="Redaktion")
     return user
 
 
@@ -249,7 +249,7 @@ def test_zustimmung_nur_mit_zwei_faktor_recht_und_modul(club, site, editor, api)
 
 def test_ohne_zusatzrecht_kein_verbinden(club, site):
     user = make_user("ki-ohne-recht@example.org")
-    give_role(user, club, permissions=["website.manage"], name="Webseite")
+    give_role(user, club, permissions=["website.edit"], name="Webseite")
     c = with_mfa(user)
     client_id = register()["client_id"]
     assert c.get("/api/mcp/oauth/authorize/", params(client_id)).json()["units"] == []
@@ -316,10 +316,10 @@ def test_rechte_gelten_live(club, site, editor):
     token = connect(editor, club)["access_token"]
     assert rpc(token, "ping").status_code == 200
     role = editor.role_assignments.get().role
-    role.permissions = ["website.content"]
+    role.permissions = ["webcontent.edit"]
     role.save()
     assert rpc(token, "ping").status_code == 401
-    role.permissions = ["website.content", "mcp.connect"]
+    role.permissions = ["webcontent.edit", "mcp.connect"]
     role.save()
     assert rpc(token, "ping").status_code == 200
     # Passwort geändert / überall abgemeldet: Verbindung endet

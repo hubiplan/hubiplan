@@ -297,8 +297,7 @@ def circular_links(event: Event, viewer: services.Viewer) -> dict:
 
     if "circulars" not in (viewer.org.enabled_modules or []):
         return {}
-    codes = {"dept.circulars.send"} if viewer.kind == "department" else {"circulars.send"}
-    allowed = bool(codes & viewer.perms) and viewer.owns(event) and can_circulate(event)
+    allowed = "circulars.edit" in viewer.perms and viewer.owns(event) and can_circulate(event)
     rows = event.circulars.filter(organization=viewer.org, department=viewer.department).order_by(
         "-created_at", "-pk"
     )
@@ -341,7 +340,7 @@ def related_data(event: Event, viewer: services.Viewer) -> dict:
         data["can_create_helper_plan"] = "helpers.edit" in perms
     if (
         "website" in modules
-        and perms & {"website.content", "website.manage"}
+        and perms & {"webcontent.edit", "website.edit"}
         and viewer.kind == "org"
         and event.visibility == Event.Visibility.PUBLIC
     ):

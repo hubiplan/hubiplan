@@ -13,12 +13,12 @@ Untereinheiten mit Eingang). Noch nicht umgesetzt: Gebühren als Rechnung (Schri
 
 - Modul „Meldungen“ (`entries`), je Einheit unter Plattform › Organisationen freischalten
   (wie Wettbewerbe nicht automatisch an).
-- Recht „Meldungen abgeben“ (`entries.submit`). Vorstandsrollen (mit „Rollen verwalten“) haben
+- Recht „Meldungen abgeben“ (`entries.edit`). Vorstandsrollen (mit „Rollen verwalten“) haben
   es nach der Migration.
 - Mitglieder auswählen darf nur, wer auch `members.view` hat. Gäste (Name, Verein) gehen ohne.
-- Recht „Ausschreibungen an die eigenen Untereinheiten verwalten“ (`entries.manage`), ebenfalls
+- Recht „Ausschreibungen an die eigenen Untereinheiten verwalten“ (`calls.edit`), ebenfalls
   für Vorstandsrollen nach der Migration; in Rollen der Untereinheiten „Meldungen … abgeben“
-  (`dept.entries.submit`), nicht automatisch vergeben.
+  (`entries.edit`), nicht automatisch vergeben.
 
 ## Ausschreibung
 
@@ -68,14 +68,14 @@ hat. Die Zusagen sieht nur, wer die Mitglieder sehen darf.
 
 ## Ausschreibung an die eigenen Untereinheiten
 
-Wer „Ausschreibungen an die eigenen Untereinheiten verwalten“ (`entries.manage`) hat, kann
+Wer „Ausschreibungen an die eigenen Untereinheiten verwalten“ (`calls.edit`) hat, kann
 beim Anlegen ankreuzen „Wir schreiben selbst aus, unsere Untereinheiten melden“, etwa für ein
 Preisschießen, zu dem die Züge ihre Schützen melden. Unter „Ausschreibung“ wählt man die
 angeschriebenen Untereinheiten (keine Auswahl: alle direkt darunter) und kann festlegen, dass
 Verstöße gegen die Bedingungen das Abgeben sperren.
 
 - **Untereinheiten melden in ihrem Bereich** (Bereich der Untereinheit › Meldungen), mit dem
-  Recht „Meldungen … abgeben“ (`dept.entries.submit`) in einer Rolle der Untereinheit oder
+  Recht „Meldungen … abgeben“ (`entries.edit`) in einer Rolle der Untereinheit oder
   darüber. Mitglieder wählen sie dort nur aus der eigenen Untereinheit (samt Teilbaum). Die
   Meldung geht „in HUBIplan“ an den Veranstalter, ohne Brief.
 - **Eingang des Veranstalters:** je angeschriebene Untereinheit Zustand, Anzahl Mannschaften und

@@ -2,7 +2,7 @@
 key: guide.circular_send
 titel: Rundschreiben verschicken
 modul: circulars
-rechte: [circulars.send]
+rechte: [circulars.edit]
 routen: [/rundschreiben]
 stichworte: [Rundschreiben, Rundmail, Einladung, Versand]
 ---

@@ -165,7 +165,7 @@ function details(k: QualificationType): string {
 
 export function QualificationTypesPage() {
   const org = useActiveOrg()
-  const editable = org.permissions.includes(PERM.orgEdit)
+  const editable = org.permissions.includes(PERM.settingsEdit)
   const { data, error, reload } = useLoad(() => qualificationApi.types(org.id), [org.id])
   const [editing, setEditing] = useState<QualificationType | 'new' | null>(null)
   const [message, setMessage] = useState<{ kind: 'error' | 'success'; text: string } | null>(null)

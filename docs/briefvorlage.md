@@ -7,7 +7,7 @@ Code: App `backend/letterhead` (Daten `data.py`, Word-Datei `docx.py`,
 PDF-Vorschau `preview.py`, Schnittstelle `views.py`). Konzept:
 `/mnt/project-files/konzepte/briefvorlage.md` im Projekt.
 
-## Briefbogen der Einheit (Einstellungen › Briefbogen, Recht `org.edit`)
+## Briefbogen der Einheit (Einstellungen › Briefbogen, Recht `settings.edit`)
 
 - **Form A oder B** nach DIN 5008, Schrift (Standard Arial), Logo/Wappen rechts,
   links oder nicht, Zusatzzeile unter dem Namen (Standard „gegründet …“),
@@ -23,7 +23,7 @@ PDF-Vorschau `preview.py`, Schnittstelle `views.py`). Konzept:
   eine Unterzeile mit ihrem Namen. Einen eigenen Briefbogen gibt es nur mit
   eigenem Arbeitsbereich.
 - **Neutrale Vorlage** ohne Absender zum Herunterladen oder direkt als
-  Dokument „Briefvorlage …“ in die Dokumentenablage (Recht `docs.manage`,
+  Dokument „Briefvorlage …“ in die Dokumentenablage (Recht `docs.edit`,
   ersetzt dort eine neue Version).
 
 ## Persönliche Vorlage (Mein Konto › Briefvorlage & Unterschrift, `/briefvorlage`)

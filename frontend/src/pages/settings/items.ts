@@ -9,14 +9,11 @@ import { setupGroups } from './setup.ts'
 
 /** Wer Orte speichern darf (wie places/access.py, EDITORS) */
 const PLACE_EDITORS = [
-  PERM.eventsManage,
   PERM.eventsEdit,
-  PERM.competitionsManage,
   PERM.competitionsEdit,
   PERM.helpersEdit,
   PERM.meetingsEdit,
   PERM.settingsEdit,
-  PERM.orgEdit,
 ]
 
 export interface SettingsItem {
@@ -143,28 +140,28 @@ export function baseSettingsItems(active: OrgSummary): SettingsItem[] {
           },
         ]),
     // Untereinheit mit eigener Webseite: nur deren Datenschutzhinweise
-    ...(unit && active.modules.includes('website') && can(PERM.websiteManage)
+    ...(unit && active.modules.includes('website') && can(PERM.websiteEdit)
       ? [{ to: '/einstellungen/datenschutz', label: t('Datenschutz'), section: legal, setup: true }]
       : []),
     // Untereinheiten stehen als eigener Punkt im Hauptmenü (modules.tsx)
-    ...(can(PERM.rolesView) || can(PERM.rolesManage)
+    ...(can(PERM.rolesView) || can(PERM.rolesEdit)
       ? [{ to: '/einstellungen/rollen', label: t('Rollen und Rechte'), section: access }]
       : []),
     // Konten (Rollen-Vorschlag R4): alle Anmeldungen der Einheit
     ...(!platform && !unit && (can(PERM.rolesView) || can(PERM.loginsView))
       ? [{ to: '/einstellungen/konten', label: t('Konten'), section: access }]
       : []),
-    ...(clubLike && can(PERM.peeringManage)
+    ...(clubLike && can(PERM.peeringEdit)
       ? [{ to: '/einstellungen/verbund', label: t('Verbund'), section: access }]
       : []),
-    ...(clubLike && can(PERM.rolesManage)
+    ...(clubLike && can(PERM.rolesEdit)
       ? [{ to: '/einstellungen/nextcloud', label: t('Nextcloud'), section: access }]
       : []),
     // Zugänge für andere Programme (docs/api.md): nur mit Modul und eigenem Zusatzrecht
     ...(clubLike && active.modules.includes('api') && can(PERM.apiManage)
       ? [{ to: '/einstellungen/api', label: t('API-Zugänge'), section: access }]
       : []),
-    ...(!platform && (can(PERM.dataExport) || (active.type === 'club' && can(PERM.orgEdit)))
+    ...(!platform && (can(PERM.exportFull) || (active.type === 'club' && can(PERM.settingsEdit)))
       ? [{ to: '/einstellungen/datenuebernahme', label: t('Datenübernahme'), section: records }]
       : []),
     ...(can(PERM.auditView)

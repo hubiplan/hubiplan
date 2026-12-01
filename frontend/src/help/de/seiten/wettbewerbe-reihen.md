@@ -2,7 +2,7 @@
 key: page.competitions_series
 titel: Wettbewerbe › Reihen
 modul: competitions
-rechte: [competitions.manage, competitions.results]
+rechte: [competitions.edit, results.edit]
 routen: [/wettbewerbe/reihen]
 stichworte: [Reihe, jährlich, Geschichte]
 ---

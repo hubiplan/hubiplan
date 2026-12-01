@@ -41,7 +41,7 @@ export function SocialPage() {
       )}
       {/* Kanäle (Profil-Links im Kopf der Webseite) und Beiträge an einer Stelle (Menüprüfung M-06) */}
       {(org.type === 'club' || org.type === 'federation') && (
-        <SocialLinksPanel orgId={org.id} editable={org.permissions.includes(PERM.orgEdit)} />
+        <SocialLinksPanel orgId={org.id} editable={org.permissions.includes(PERM.settingsEdit)} />
       )}
       <div className="card card-wide">
         <h2>{t('Instagram und Facebook')}</h2>

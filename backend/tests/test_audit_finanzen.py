@@ -126,7 +126,7 @@ class TestBeitragslauf:
         club.fiscal_start_month = 1
         club.fiscal_start_day = 31
         club.save()
-        c.patch(f"{base}/settings/", {"pro_rata": True}, content_type=JSON)
+        c.patch(f"{base}/settings/", {"pro_rata_step": "month"}, content_type=JSON)
         p = services.period(club, 2025, "monthly", 2)
         assert (p.start, p.end) == (datetime.date(2025, 2, 28), datetime.date(2025, 3, 30))
         span = MembershipPeriod(entry_date=datetime.date(2025, 3, 29))

@@ -158,7 +158,7 @@ class TestMitgliederentwicklung:
         club, zug = verein["club"], verein["zug"]
         with tenant_context(club.pk):
             role = DepartmentRole.objects.create(
-                organization=club, department=zug, name="Spieß", permissions=["dept.members.view"]
+                organization=club, department=zug, name="Spieß", permissions=["members.view"]
             )
             DepartmentRoleHolder.objects.create(
                 organization=club, membership=verein["c"], role=role, valid_from="2025-03-05"
@@ -173,7 +173,7 @@ class TestMitgliederentwicklung:
         assert [b["entries"] for b in data["buckets"]] == [0, 0, 1, 0]
         assert data["groups"] == []
         with tenant_context(club.pk):
-            role.permissions = ["dept.invoices.view"]
+            role.permissions = ["billing.view"]
             role.save()
         # Das Rechnungsrecht bleibt aktiv, nur das Mitgliederrecht fehlt.
         club.enabled_modules.append("billing")

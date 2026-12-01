@@ -17,7 +17,7 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.catalog import EVENTS_MANAGE
+from access.catalog import EVENTS_EDIT
 from audit.log import diff, record, snapshot
 from competitions.event_views import _visible_events as visible_events
 from competitions.event_views import event_info, find_event
@@ -32,7 +32,7 @@ from .views import _call_detail, _member_name, _Mixin
 
 def calendar(view: _Mixin) -> dict:
     on = event_services.module_on(view.org)
-    return {"on": on, "can_create": on and EVENTS_MANAGE in view.org_permissions}
+    return {"on": on, "can_create": on and EVENTS_EDIT in view.org_permissions}
 
 
 def _midnight(day: datetime.date) -> datetime.datetime:
@@ -56,7 +56,7 @@ def create_event(view: _Mixin, call: Call) -> Event:
     """Ganztägiger Termin am Tag des Anlasses, mit Zu- und Absagen bis zum Meldeschluss."""
     if not event_services.module_on(view.org):
         raise ValidationError(gettext("Der Terminkalender ist nicht freigeschaltet."))
-    if EVENTS_MANAGE not in view.org_permissions:
+    if EVENTS_EDIT not in view.org_permissions:
         raise PermissionDenied(gettext("Termine anlegen darf, wer Termine verwalten darf."))
     if call.date is None:
         raise ValidationError(gettext("Bitte zuerst das Datum des Anlasses angeben."))

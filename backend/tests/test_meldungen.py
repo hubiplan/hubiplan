@@ -117,7 +117,7 @@ class TestZugriff:
 
     def test_mitglieder_waehlen_braucht_mitgliederrecht(self, club, schuetzen, api):
         user = make_user("melder@example.org")
-        give_role(user, club, ["entries.submit"], name="Melder")
+        give_role(user, club, ["entries.edit"], name="Melder")
         c = api(user)
         call = _call(c, club)
         resp = c.get(url(club, f"calls/{call['id']}/candidates/?suche=Muster"))

@@ -2,7 +2,7 @@
 key: guide.event_create
 titel: Create an event and invite members
 modul: events
-rechte: [events.manage]
+rechte: [events.edit]
 routen: [/termine]
 reihe: 10
 stichworte: [event, invitation, series, RSVP]

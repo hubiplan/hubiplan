@@ -234,7 +234,7 @@ class TestRechnungen:
         club = world["club"]
         with net.on(VEREIN):
             user = make_user("verbund@verein.example")
-            give_role(user, club, permissions=["peering.manage"], name="Verbund")
+            give_role(user, club, permissions=["peering.edit"], name="Verbund")
             resp = api(user).post(
                 f"/api/orgs/{club.pk}/peering/couplings/{lower.pk}/invoices/{incoming.pk}/paid/",
                 {"account": account(club).pk, "category": category(club, "expense").pk},
@@ -256,7 +256,7 @@ def test_loesen_behaelt_rechnungen(net, world, members):
 
 def test_nur_verbundrecht_sieht_keine_rechnungen(net, world, members):
     """Gesamtaudit 30.10.a (BSEC-V02): Rechnungen brauchen die Rechnungsrechte."""
-    from access.catalog import PEERING_MANAGE
+    from access.catalog import PEERING_EDIT
 
     lower, upper = coupled(net, world)
     fed_settings(world["fed"])
@@ -265,7 +265,7 @@ def test_nur_verbundrecht_sieht_keine_rechnungen(net, world, members):
     club = world["club"]
     with net.on(VEREIN):
         nur = make_user("verbund@verein.example")
-        give_role(nur, club, [PEERING_MANAGE], name="Verbundpflege")
+        give_role(nur, club, [PEERING_EDIT], name="Verbundpflege")
         c = api(nur)
         base = f"/api/orgs/{club.pk}/peering/couplings/{lower.pk}"
         data = c.get(f"{base}/").json()

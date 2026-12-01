@@ -342,7 +342,7 @@ export function ImprintEditor({
 export function ImprintSettingsPage() {
   const org = useActiveOrg()
   const { can } = useOrg()
-  const editable = can(PERM.orgEdit)
+  const editable = can(PERM.settingsEdit)
   const [unitId, setUnitId] = useState<number | null>(null)
   const units = useLoad(
     () =>

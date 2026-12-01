@@ -2,7 +2,7 @@
 key: page.website_news
 titel: Website › News
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/aktuelles]
 siehe: [guide.website_publish, guide.mcp_tasks]
 stichworte: [news, post, updates, archive, video, YouTube]

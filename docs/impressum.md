@@ -9,7 +9,7 @@ technisch ab; ob sie vollständig sind, prüft der Betreiber bzw. die Einheit
 
 - **Plattform** (Plattform › Impressum): Betreiber, Anschrift, Kontakt, Register,
   Datenschutzerklärung. Immer ein eigenes Impressum.
-- **Einheit** (Einstellungen › Impressum, Recht `org.edit`): drei Möglichkeiten
+- **Einheit** (Einstellungen › Impressum, Recht `settings.edit`): drei Möglichkeiten
   - *eigenes Impressum* (Standard für Dachverband und Verein),
   - *auf eigenes Impressum verlinken* (z. B. die Vereins-Website),
   - *von der übergeordneten Einheit übernehmen* (Standard für Untereinheiten).

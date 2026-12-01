@@ -26,7 +26,7 @@ function renderApp(path: string) {
 const verband = testOrg({
   type: 'federation',
   type_label: 'Dachverband',
-  permissions: ['data.export', 'clubs.manage', 'org.edit'],
+  permissions: ['export.full', 'units.edit', 'settings.edit'],
 })
 
 const preview = {

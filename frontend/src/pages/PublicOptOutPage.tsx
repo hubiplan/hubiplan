@@ -8,6 +8,7 @@ import { Logo } from '../components/Logo.tsx'
 import { Alert, Loading } from '../components/ui.tsx'
 import { usePublicImprint } from '../components/publicImprint.ts'
 import { t } from '../i18n/index.ts'
+import { PublicUnavailable } from '../components/PublicUnavailable.tsx'
 
 /** Abmeldelink aus einem Rundschreiben (ohne Anmeldung). */
 export function PublicOptOutPage() {
@@ -57,23 +58,12 @@ export function PublicOptOutPage() {
         <h1>{t('Informationen per E-Mail')}</h1>
         {invalid && <Alert kind="error">{t('Dieser Link ist ungültig.')}</Alert>}
         {unavailable && (
-          <>
-            <Alert kind="error">
-              {t('Die Seite kann gerade nicht geladen werden. Bitte später erneut versuchen.')}
-            </Alert>
-            <div className="button-row">
-              <button
-                type="button"
-                className="button button-primary"
-                onClick={() => {
-                  setUnavailable(false)
-                  setAttempt((n) => n + 1)
-                }}
-              >
-                {t('Erneut versuchen')}
-              </button>
-            </div>
-          </>
+          <PublicUnavailable
+            onRetry={() => {
+              setUnavailable(false)
+              setAttempt((n) => n + 1)
+            }}
+          />
         )}
         {!info && !invalid && !unavailable && <Loading />}
         {info && (

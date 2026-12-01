@@ -2,7 +2,7 @@
 key: page.circulars_greetings
 titel: Circulars › Greetings
 modul: circulars
-rechte: [circulars.send]
+rechte: [circulars.edit]
 routen: [/rundschreiben/glueckwuensche]
 stichworte: [birthday, anniversary, congratulations, birthday greeting, greeting]
 ---

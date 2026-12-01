@@ -53,7 +53,7 @@ def context(access):
 
 
 def choices(view, access):
-    if not {"docs.view", "docs.edit", "docs.manage"} <= view.org_permissions:
+    if not {"docs.view", "docs.edit"} <= view.org_permissions:
         return []
     org, arrangements, voices, enabled = context(access)
     if not enabled:
@@ -68,7 +68,7 @@ def choices(view, access):
 
 
 def save(view, access, requested):
-    if not {"docs.edit", "docs.view", "docs.manage"} <= view.org_permissions:
+    if not {"docs.edit", "docs.view"} <= view.org_permissions:
         raise PermissionDenied()
     ids = serializers.ListField(
         child=serializers.IntegerField(min_value=1), max_length=200
@@ -111,7 +111,7 @@ def available(access):
         ):
             continue
         perms = permissions_in(user, org)
-        if not {"music.edit", "docs.view", "docs.edit", "docs.manage"} <= perms:
+        if not {"music.edit", "docs.view", "docs.edit"} <= perms:
             continue
         # Only the owning organisation's document managers can issue grants.
         from documents.services import org_viewer

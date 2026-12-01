@@ -2,7 +2,7 @@
 key: guide.event_create
 titel: Termin anlegen und Mitglieder einladen
 modul: events
-rechte: [events.manage]
+rechte: [events.edit]
 routen: [/termine]
 reihe: 10
 stichworte: [Termin, Einladung, Serie, Zusage]

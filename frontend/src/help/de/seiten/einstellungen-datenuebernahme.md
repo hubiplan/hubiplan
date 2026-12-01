@@ -1,7 +1,7 @@
 ---
 key: page.settings_data_transfer
 titel: Einstellungen › Datenübernahme
-rechte: [data.export, export.run]
+rechte: [export.full, export.lists]
 routen: [/einstellungen/datenuebernahme]
 stichworte: [Export, Sicherung, Umzug, JSON]
 ---

@@ -10,6 +10,7 @@ import { Alert, Checkbox, Loading } from '../components/ui.tsx'
 import { formatDateTime } from '../components/forms.ts'
 import { formatDay } from '../i18n/format.ts'
 import { t } from '../i18n/index.ts'
+import { PublicUnavailable } from '../components/PublicUnavailable.tsx'
 
 /** Bestätigungslink aus der Mail an den Absender eines Verteilers (ohne Anmeldung).
  *  Erst der Knopf versendet: Virenscanner öffnen Links in Mails oft vorab. */
@@ -60,23 +61,12 @@ export function PublicCircularConfirmPage() {
         <h1>{info?.event ? t('Termin bestätigen') : t('Rundschreiben bestätigen')}</h1>
         {invalid && <Alert kind="error">{t('Dieser Link ist ungültig oder abgelaufen.')}</Alert>}
         {unavailable && (
-          <>
-            <Alert kind="error">
-              {t('Die Seite kann gerade nicht geladen werden. Bitte später erneut versuchen.')}
-            </Alert>
-            <div className="button-row">
-              <button
-                type="button"
-                className="button button-primary"
-                onClick={() => {
-                  setUnavailable(false)
-                  setAttempt((n) => n + 1)
-                }}
-              >
-                {t('Erneut versuchen')}
-              </button>
-            </div>
-          </>
+          <PublicUnavailable
+            onRetry={() => {
+              setUnavailable(false)
+              setAttempt((n) => n + 1)
+            }}
+          />
         )}
         {!info && !invalid && !unavailable && <Loading />}
         {info?.event && (

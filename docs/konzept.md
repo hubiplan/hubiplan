@@ -162,5 +162,5 @@ Dependabot meldet Updates und Sicherheitslücken.
   (Dachverband oder Verein), Dachverband (Verein, auch von Hand unter „Vereine anlegen“),
   Verein (Abteilung). Erst Prüfung mit Vorschau und Dubletten (Name, Vorname,
   Geburtsdatum im Verbandsbereich), dann Übernahme in einer Transaktion.
-- Rechte: `data.export`, `clubs.manage` (Dachverband), `dept.export`. Exporte und Importe
+- Rechte: `export.full`, `units.edit` (Dachverband), `export.lists` (Abteilung). Exporte und Importe
   stehen im Protokoll, Dateien werden nach 7 Tagen gelöscht.

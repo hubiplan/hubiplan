@@ -33,7 +33,7 @@ def private_root(settings, tmp_path):
 @pytest.fixture
 def manager(club):  # noqa: F811
     user = make_user("ki-vorstand@example.org", first_name="Max", last_name="Muster")
-    give_role(user, club, permissions=["website.manage", "mcp.connect"], name="Webseite")
+    give_role(user, club, permissions=["website.edit", "mcp.connect"], name="Webseite")
     return user
 
 

@@ -92,7 +92,7 @@ class TestVerwalterEinrichten:
         user.set_password(PASSWORD)
         user.save()
         orgs = {o["id"]: o for o in api(user).get("/api/me/organizations/").json()}
-        assert "roles.manage" in orgs[zug.pk]["permissions"]
+        assert "roles.edit" in orgs[zug.pk]["permissions"]
         assert "finance.edit" in orgs[zug.pk]["permissions"]
 
     def test_ohne_email_fehler_und_nichts_halb(self, api, club, zug, board_a):

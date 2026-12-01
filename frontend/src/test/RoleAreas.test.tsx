@@ -17,14 +17,14 @@ const catalog = [
   {
     id: 'events',
     label: 'Termine',
-    permissions: [{ code: 'events.manage', label: 'Termine verwalten' }],
+    permissions: [{ code: 'events.edit', label: 'Termine verwalten' }],
   },
   { id: 'finance', label: 'Kasse', permissions: [{ code: 'finance.view', label: 'Kasse lesen' }] },
 ]
 
 describe('Rechte in der Rollenliste', () => {
   it('fasst Rechte nach Bereichen zusammen', () => {
-    expect(permissionAreas(['members.view', 'events.manage'], catalog)).toEqual([
+    expect(permissionAreas(['members.view', 'events.edit'], catalog)).toEqual([
       { label: 'Mitglieder', full: false, permissions: ['Mitglieder lesen'] },
       { label: 'Termine', full: true, permissions: ['Termine verwalten'] },
     ])
@@ -37,7 +37,7 @@ describe('Rechte in der Rollenliste', () => {
           {
             id: 1,
             name: 'Schriftführer',
-            permissions: ['members.view', 'events.manage'],
+            permissions: ['members.view', 'events.edit'],
             holders: 1,
           },
         ]}

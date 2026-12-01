@@ -2,7 +2,7 @@
 key: page.website_gallery
 titel: Website › Gallery
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/galerie]
 stichworte: [gallery, photo album, album, sub-album, photos, cover image, sorting]
 ---

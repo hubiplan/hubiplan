@@ -295,7 +295,7 @@ def test_change_uses_latest_comparable_year_not_later_bird_competition(club, peo
 def test_statistics_read_permissions_module_and_tenant(club, people, orgs, api):  # noqa: F811
     add_competition(club, people, [27, 26])
     reader = make_user("statistics-reader@example.org")
-    give_role(reader, club, ["competitions.results"], name="Erfasser")
+    give_role(reader, club, ["results.edit"], name="Erfasser")
     c = api(reader)
     base = f"/api/orgs/{club.pk}/competitions/"
     response = c.get(base + "statistics/")

@@ -2,7 +2,7 @@
 key: page.website
 titel: Webseite › Übersicht
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite]
 siehe: [guide.website_design, guide.website_publish]
 stichworte: [Webseite, Homepage, veröffentlichen, Sprache, Suchmaschinen, KI-Assistenten]

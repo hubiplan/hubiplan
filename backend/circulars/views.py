@@ -23,7 +23,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
-from access.catalog import CIRCULARS_SEND, CIRCULARS_VIEW, DEPT_CIRCULARS_SEND
+from access.catalog import CIRCULARS_EDIT, CIRCULARS_VIEW
 from access.models import Role
 from audit.log import record
 from core.files import delete_on_commit
@@ -434,7 +434,7 @@ class _CircularMixin:
 
 class OrgCircularMixin(_CircularMixin, OrgScopedMixin):
     read_permission = CIRCULARS_VIEW
-    write_permission = CIRCULARS_SEND
+    write_permission = CIRCULARS_EDIT
     allowed_org_types = (Organization.Type.FEDERATION, Organization.Type.CLUB)
 
     def initial(self, request, *args, **kwargs):
@@ -445,7 +445,7 @@ class OrgCircularMixin(_CircularMixin, OrgScopedMixin):
 
 class DeptCircularMixin(_CircularMixin, DepartmentScopedMixin):
     read_permission = CIRCULARS_VIEW
-    write_permission = DEPT_CIRCULARS_SEND
+    write_permission = CIRCULARS_EDIT
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)

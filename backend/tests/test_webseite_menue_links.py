@@ -30,7 +30,7 @@ def site(club):
 @pytest.fixture
 def client_web(club, api):
     user = make_user("web-links@example.org")
-    give_role(user, club, permissions=["website.manage"], name="Webseite")
+    give_role(user, club, permissions=["website.edit"], name="Webseite")
     return api(user)
 
 

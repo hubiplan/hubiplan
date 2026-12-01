@@ -372,8 +372,7 @@ class TodoChoicesView(TodoScopeMixin, APIView):
                             {
                                 "id": r.pk,
                                 "name": r.name,
-                                "has_task_access": "todos.view"
-                                in effective(r.permissions, dept=bool(target.department_id)),
+                                "has_task_access": "todos.view" in effective(r.permissions),
                             }
                             for r in Role.all_objects.filter(
                                 organization=target.org, department_id=target.department_id
@@ -393,8 +392,7 @@ class TodoChoicesView(TodoScopeMixin, APIView):
                     {
                         "id": r.pk,
                         "name": r.name,
-                        "has_task_access": "todos.view"
-                        in effective(r.permissions, dept=bool(r.department_id)),
+                        "has_task_access": "todos.view" in effective(r.permissions),
                     }
                     for r in Role.all_objects.filter(
                         organization=self.org, department_id=self.scope.department_id

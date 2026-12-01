@@ -144,7 +144,7 @@ class TestTermin:
 
     def test_ohne_terminrecht_kein_neuer_termin(self, kalender, api):
         meister = make_user("meister@example.org")
-        give_role(meister, kalender, ["competitions.manage"], name="Schießmeister")
+        give_role(meister, kalender, ["competitions.edit"], name="Schießmeister")
         c = api(meister)
         resp = c.post(
             url(kalender),

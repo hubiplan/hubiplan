@@ -34,8 +34,6 @@ from access.catalog import (
     MEMBERS_EDIT,
     SWITCHABLE_MODULES,
     codes_for,
-    from_legacy,
-    normalize,
 )
 from access.models import Role, RoleAssignment
 from access.modules import upgrade_modules
@@ -72,6 +70,7 @@ from organizations.models import (
 from organizations.terms import department_terms, fill
 
 from . import dump
+from .legacy_codes import from_file, from_legacy
 from .permission_schema import policy as permission_policy
 from .tables import (
     DEPARTMENT_IMPORT_MODELS,
@@ -216,7 +215,7 @@ def role_codes(perms, *, dept: bool = False, schema: int = 1) -> list[str]:
     """Rechte einer Rolle aus der Datei; ältere Dateien kennen noch die früheren Codes."""
     if schema == 1:
         return from_legacy(perms, dept=dept)
-    return normalize(perms, dept=dept)
+    return from_file(perms, dept=dept)
 
 
 class FileProblem(Exception):

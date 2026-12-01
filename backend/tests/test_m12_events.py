@@ -373,7 +373,7 @@ class TestSichtbarkeit:
 
     def test_abteilung_eigener_kalender(self, kalender, zug, zug2, api):
         m, user, _ = member_with_access(kalender["a"], "Zugführer", depts=[zug])
-        dept_role(zug, m, ["dept.members.view", "dept.events.manage"])
+        dept_role(zug, m, ["members.view", "events.edit"])
         c = api(user)
         base = f"/api/depts/{zug.pk}/"
         seen = sorted(titles(c, base))
@@ -392,7 +392,7 @@ class TestSichtbarkeit:
 
     def test_abteilung_ohne_terminrecht_liest_nur(self, kalender, zug, api):
         m, user, _ = member_with_access(kalender["a"], "Kassierer", depts=[zug])
-        dept_role(zug, m, ["dept.invoices.view", "events.view"])
+        dept_role(zug, m, ["billing.view", "events.view"])
         c = api(user)
         resp = c.get(f"/api/depts/{zug.pk}/events/?from=2026-01-01&to=2026-12-31")
         assert resp.status_code == 200 and resp.json()["can_manage"] is False
@@ -624,7 +624,7 @@ class TestOeffentlicherLink:
 
     def test_abteilung_eigener_link(self, cal, zug, api):
         m, user, _ = member_with_access(cal["a"], "Zugführer", depts=[zug])
-        dept_role(zug, m, ["dept.events.manage"])
+        dept_role(zug, m, ["events.edit"])
         resp = api(user).put(
             f"/api/depts/{zug.pk}/events/publication/", {"is_public": True}, content_type=JSON
         )
@@ -705,7 +705,7 @@ def test_api_unter_rls_vorstand_abteilung_mitglied(cal, board_a, board_fed, zug,
     """Ende-zu-Ende in der eingeschränkten Rolle: alle drei Zugänge und der öffentliche Link."""
 
     m, member, access = member_with_access(cal["a"], "Erika", depts=[zug])
-    dept_role(zug, m, ["dept.events.manage"])
+    dept_role(zug, m, ["events.edit"])
     fed = create(
         api(board_fed), org_base(cal["federation"]), title="Schützenfest", visibility="public"
     )

@@ -127,7 +127,7 @@ def test_rechte_und_grenzen(setup, cal, api):
 def test_untereinheit_schreibt_zu_eigenem_termin(cal, zug, zug2, api, private_root):
     club = cal["a"]
     leader, user, _ = member_with_access(club, "Zora", depts=[zug])
-    dept_role(zug, leader, ["dept.events.manage", "dept.circulars.send", "dept.members.view"])
+    dept_role(zug, leader, ["events.edit", "circulars.edit", "members.view"])
     make_member(club, "Anna", "Adler", departments=[zug])
     c = api(user)
     base = f"/api/depts/{zug.pk}/"

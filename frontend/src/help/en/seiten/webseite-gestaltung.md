@@ -2,7 +2,7 @@
 key: page.website_design
 titel: Website › Design and colours
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/gestaltung]
 stichworte: [design, colours, gradient, logo, draft, preview, publish, design package, icon]
 ---

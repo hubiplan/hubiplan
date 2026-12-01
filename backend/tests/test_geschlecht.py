@@ -3,7 +3,6 @@
 import io
 
 import pytest
-from django.core.management import call_command
 from openpyxl import load_workbook
 
 from circulars.recipients import Candidate, formal_salutation, informal_salutation
@@ -216,12 +215,6 @@ class TestUebernahmeAusZusatzfeld:
         assert genders == ["männlich", "weiblich", "divers", "weiblich", ""]
         # Das Zusatzfeld bleibt unverändert
         assert FieldValue.objects.filter(definition=definition).count() == 5
-
-    def test_befehl(self, orgs, types, capsys):
-        self.make_field_values(orgs, types, ["Frau"])
-        call_command("geschlecht_uebernehmen")
-        assert "1 Personen" in capsys.readouterr().out
-        assert Person.objects.get().gender == "weiblich"
 
 
 class TestAnrede:

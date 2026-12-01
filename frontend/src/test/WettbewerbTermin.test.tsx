@@ -55,7 +55,7 @@ const detail = {
 
 function renderAt(path: string, routes: Parameters<typeof fakeApi>[0]) {
   const org = testOrg({
-    permissions: ['competitions.manage'],
+    permissions: ['competitions.edit'],
     modules: ['competitions', 'shooting'],
   })
   const calls = fakeApi({

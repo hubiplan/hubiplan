@@ -3,7 +3,7 @@
 import pytest
 from django.db import connection
 
-from access.catalog import PLATFORM_MANAGE, SWITCHABLE_MODULES
+from access.catalog import PLATFORM_EDIT, SWITCHABLE_MODULES
 from access.models import Role, RoleAssignment
 from access.modules import with_requirements
 from audit.models import AuditEntry
@@ -24,7 +24,7 @@ JSON = "application/json"
 def platform_admin(request):
     user = make_user("plattform@example.org", is_superuser=request.param == "superuser")
     if request.param == "platform_role":
-        give_role(user, Organization.platform(), [PLATFORM_MANAGE], name="Plattformverwaltung")
+        give_role(user, Organization.platform(), [PLATFORM_EDIT], name="Plattformverwaltung")
     return user
 
 

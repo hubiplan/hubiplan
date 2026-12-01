@@ -16,7 +16,7 @@ export function UnitsPage() {
   const org = useActiveOrg()
   const { can } = useOrg()
   if (org.type === 'club') return <DepartmentsPage />
-  if (org.type === 'federation' && can(PERM.clubsManage)) return <ClubsPage />
+  if (org.type === 'federation' && can(PERM.unitsEdit)) return <ClubsPage />
   return <Alert kind="info">{t('Hier gibt es keine Untereinheiten zu pflegen.')}</Alert>
 }
 

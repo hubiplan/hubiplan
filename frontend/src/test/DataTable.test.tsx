@@ -320,7 +320,7 @@ describe('Vereine im Dachverband', () => {
           testOrg({
             type: 'federation',
             type_label: 'Dachverband',
-            permissions: ['clubs.manage'],
+            permissions: ['units.edit'],
           }),
         ],
       }),

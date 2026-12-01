@@ -15,7 +15,7 @@ from django.db.models import Max, Prefetch, Q, Sum
 from django.utils import timezone
 from django.utils.translation import gettext, gettext_lazy
 
-from access.catalog import DEPT_INVOICES_VIEW, effective
+from access.catalog import BILLING_VIEW, effective
 from finance import services as finance_services
 from finance.models import Booking, CashReceipt
 from members.honorary import adjusted_fee
@@ -676,7 +676,7 @@ def department_treasurer(department) -> Membership | None:
         .order_by("valid_from", "pk")
     )
     for h in holders:
-        if DEPT_INVOICES_VIEW in effective(h.role.permissions, dept=True):
+        if BILLING_VIEW in effective(h.role.permissions):
             return h.membership
     return None
 

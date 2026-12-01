@@ -32,7 +32,7 @@ def leiter(club, unit):
     user = make_user("leitung@example.org")
     with tenant_context(club.pk):
         role = DepartmentRole.objects.create(
-            department=unit, name="Leitung", permissions=["dept.members.view"]
+            department=unit, name="Leitung", permissions=["members.view"]
         )
         DepartmentRoleHolder.objects.create(
             role=role, membership=m, valid_from=datetime.date(2020, 1, 1)

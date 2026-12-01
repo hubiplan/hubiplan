@@ -38,6 +38,7 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 
 from core import virenscan
+from core.imap import size_of
 from core.tenancy import rls_bypass, tenant_context
 
 from . import incoming_import
@@ -342,16 +343,6 @@ def reject_oversized(header: bytes) -> str:
 # --- Abholen per IMAP ---
 
 
-def _size_of(info) -> int | None:
-    for part in info or []:
-        line = part[0] if isinstance(part, tuple) else part
-        if isinstance(line, bytes):
-            found = re.search(rb"RFC822\.SIZE (\d+)", line)
-            if found:
-                return int(found.group(1))
-    return None
-
-
 def _quoted(folder: str) -> str:
     return '"' + folder.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -405,7 +396,7 @@ def _fetch_locked() -> int:
             for uid in (found[0] or b"").split()[:FETCH_BATCH]:
                 # Erst die Größe, dann höchstens MAX_RAW_BYTES + 1 Byte laden
                 _, info = imap.uid("fetch", uid, "(RFC822.SIZE)")
-                size = _size_of(info)
+                size = size_of(info)
                 too_big = size is not None and size > MAX_RAW_BYTES
                 what = (
                     f"(BODY.PEEK[HEADER]<0.{MAX_HEADER_BYTES}>)"

@@ -30,7 +30,7 @@ export function RolesPage() {
   )
   const [editing, setEditing] = useState<Role | 'new' | null>(null)
   // Bereich Rollen nur lesen: alles sehen, nichts ändern (konzepte/berechtigungen.md)
-  const canEdit = org.permissions.includes(PERM.rolesManage)
+  const canEdit = org.permissions.includes(PERM.rolesEdit)
 
   const error = roles.error ?? catalog.error
   if (error)

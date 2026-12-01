@@ -81,7 +81,7 @@ function renderApp(
   path = '/wettbewerbe/3',
 ) {
   const org = testOrg({
-    permissions: ['competitions.results'],
+    permissions: ['results.edit'],
     modules: ['competitions', 'shooting'],
   })
   const calls = fakeApi({

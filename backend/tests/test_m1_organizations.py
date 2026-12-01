@@ -6,7 +6,7 @@ import io
 import pytest
 from PIL import Image
 
-from access.catalog import DEFAULT_MODULES, MEMBERS_VIEW, ORG_EDIT, ROLES_MANAGE
+from access.catalog import DEFAULT_MODULES, MEMBERS_VIEW, ROLES_EDIT, SETTINGS_EDIT
 from access.models import Role, RoleAssignment
 from audit.models import AuditEntry
 from organizations.models import Department, Organization, PlatformSettings
@@ -43,15 +43,15 @@ class TestOrganisationsbaum:
 
 class TestMeineOrganisationen:
     def test_liste_und_rechte(self, api, orgs, board_a):
-        give_role(board_a, orgs["federation"], [ORG_EDIT], name="Beisitzer")
+        give_role(board_a, orgs["federation"], [SETTINGS_EDIT], name="Beisitzer")
         data = api(board_a).get("/api/me/organizations/").json()
         assert [o["name"] for o in data] == ["Testbund", "Verein A"]
         verein = data[1]
-        assert ROLES_MANAGE in verein["permissions"]
+        assert ROLES_EDIT in verein["permissions"]
         assert verein["modules"] == orgs["a"].enabled_modules
         assert verein["theme"]["primary"].startswith("#")
-        # Einstellungen bearbeiten (neu) samt Lesen und dem früheren Code
-        assert data[0]["permissions"] == [ORG_EDIT, "settings.edit", "settings.view"]
+        # Einstellungen bearbeiten samt Lesen, ohne frühere Codes
+        assert data[0]["permissions"] == [SETTINGS_EDIT, "settings.view"]
 
     def test_abgelaufene_rolle_zaehlt_nicht(self, api, orgs):
         user = make_user("ex@example.org")
@@ -67,7 +67,7 @@ class TestMeineOrganisationen:
         admin = django_user_model.objects.create_superuser(email="root@example.org", password="x")
         data = api(admin).get("/api/me/organizations/").json()
         assert data[0]["type"] == "platform"
-        assert "platform.manage" in data[0]["permissions"]
+        assert "platform.edit" in data[0]["permissions"]
 
 
 class TestMandantentrennungApi:
@@ -133,7 +133,7 @@ class TestBerechtigungen:
     def test_rolle_mit_unbekannter_berechtigung(self, api, orgs, board_a):
         resp = api(board_a).post(
             f"/api/orgs/{orgs['a'].pk}/roles/",
-            {"name": "Admin", "permissions": ["platform.manage"]},
+            {"name": "Admin", "permissions": ["platform.edit"]},
             content_type=JSON,
         )
         assert resp.status_code == 400
@@ -142,7 +142,7 @@ class TestBerechtigungen:
         c = api(board_a)
         role = c.post(
             f"/api/orgs/{orgs['a'].pk}/roles/",
-            {"name": "Kassierer", "permissions": [MEMBERS_VIEW, "export.run"]},
+            {"name": "Kassierer", "permissions": [MEMBERS_VIEW, "export.lists"]},
             content_type=JSON,
         ).json()
         resp = c.post(
@@ -160,7 +160,7 @@ class TestBerechtigungen:
         # Neues Konto kann sich anmelden und sieht den Verein
         new_user = RoleAssignment.objects.get(pk=data["id"]).user
         orgs_seen = api(new_user).get("/api/me/organizations/").json()
-        assert orgs_seen[0]["permissions"] == ["export.lists", "export.run", MEMBERS_VIEW]
+        assert orgs_seen[0]["permissions"] == ["export.lists", MEMBERS_VIEW]
 
     def test_neues_konto_mit_name(self, api, orgs, board_a, board_b):
         """Ohne Mitgliedsakte bekommt ein neues Konto seinen Namen beim Besetzen."""

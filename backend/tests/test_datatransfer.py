@@ -673,7 +673,7 @@ def test_abteilungsrolle_exportiert(api, orgs, types, club_c, board_c):
             organization=club,
             department=club_c["dept"],
             name="Spieß",
-            permissions=["dept.members.view", "dept.export"],
+            permissions=["members.view", "export.lists"],
         )
         from members.models import DepartmentRoleHolder
 

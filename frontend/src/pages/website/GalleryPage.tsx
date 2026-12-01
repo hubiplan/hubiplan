@@ -74,7 +74,7 @@ function AlbumOverview({
   const [title, setTitle] = useState('')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
-  const canManage = org.permissions.includes(PERM.websiteManage)
+  const canManage = org.permissions.includes(PERM.websiteEdit)
   const top = listing.albums.filter((a) => !a.parent)
   const children = (id: number) => listing.albums.filter((a) => a.parent === id)
 

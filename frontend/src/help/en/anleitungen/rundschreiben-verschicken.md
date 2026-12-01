@@ -2,7 +2,7 @@
 key: guide.circular_send
 titel: Send a circular
 modul: circulars
-rechte: [circulars.send]
+rechte: [circulars.edit]
 routen: [/rundschreiben]
 stichworte: [circular, mailing, invitation, sending]
 ---

@@ -2,7 +2,9 @@
 
 from django.utils.translation import gettext
 
-from access.catalog import DEPARTMENT_CODES, codes_for, from_legacy, normalize
+from access.catalog import DEPARTMENT_CODES, codes_for
+
+from .legacy_codes import from_file, from_legacy
 
 
 def roles_in(doc):
@@ -29,7 +31,7 @@ def policy(doc, options):
     marked = "permissions_schema" in doc
     ambiguous = any(
         from_legacy(role.get("permissions"), dept=dept)
-        != normalize(role.get("permissions"), dept=dept)
+        != from_file(role.get("permissions"), dept=dept)
         for _, role, dept, _ in roles_in(doc)
     )
     schema = doc.get("permissions_schema") if marked else options.get("permissions_schema")
@@ -48,7 +50,7 @@ def policy(doc, options):
             )
     # Without overlapping codes both interpretations are identical.
     schema = schema if schema in (1, 2) else (2 if ambiguous else 1)
-    translate = from_legacy if schema == 1 else normalize
+    translate = from_legacy if schema == 1 else from_file
     roles = [
         {
             "unit": unit,

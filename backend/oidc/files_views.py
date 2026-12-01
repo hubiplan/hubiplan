@@ -16,15 +16,15 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from access.catalog import (
-    CIRCULARS_SEND,
-    DOCS_MANAGE,
-    EVENTS_MANAGE,
+    CIRCULARS_EDIT,
+    DOCS_EDIT,
+    EVENTS_EDIT,
     FINANCE_EDIT,
     FINANCE_VIEW,
     PHOTOS_EDIT,
-    ROLES_MANAGE,
-    WEBSITE_CONTENT,
-    WEBSITE_MANAGE,
+    ROLES_EDIT,
+    WEBCONTENT_EDIT,
+    WEBSITE_EDIT,
 )
 from core.tenancy import rls_bypass
 
@@ -33,18 +33,18 @@ from .models import Client, FileItem
 
 # Wer ablegen darf, je Ziel (eines davon genügt)
 STORE_PERMS = {
-    FileItem.Target.BOARD: (DOCS_MANAGE, FINANCE_VIEW, ROLES_MANAGE),
+    FileItem.Target.BOARD: (DOCS_EDIT, FINANCE_VIEW, ROLES_EDIT),
     FileItem.Target.FINANCE: (FINANCE_VIEW,),
-    FileItem.Target.MEMBERS: (DOCS_MANAGE,),
+    FileItem.Target.MEMBERS: (DOCS_EDIT,),
 }
 # Wer übernehmen darf: wer irgendwo hochladen darf
 PICK_PERMS = (
-    DOCS_MANAGE,
+    DOCS_EDIT,
     FINANCE_EDIT,
-    WEBSITE_CONTENT,
-    WEBSITE_MANAGE,
-    EVENTS_MANAGE,
-    CIRCULARS_SEND,
+    WEBCONTENT_EDIT,
+    WEBSITE_EDIT,
+    EVENTS_EDIT,
+    CIRCULARS_EDIT,
     PHOTOS_EDIT,
 )
 

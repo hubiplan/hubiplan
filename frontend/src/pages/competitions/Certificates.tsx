@@ -32,7 +32,7 @@ const placeholders = (sw: SportText): [string, string][] => [
 export function CertificateTemplatesPage() {
   const org = useActiveOrg()
   const sw = useSportText()
-  const canManage = org.permissions.includes(PERM.competitionsManage)
+  const canManage = org.permissions.includes(PERM.competitionsEdit)
   const { data, error, reload } = useLoad(() => certificatesApi.list(org.id), [org.id])
   const [name, setName] = useState('')
   const [message, setMessage] = useState<string | null>(null)

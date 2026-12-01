@@ -37,7 +37,7 @@ function ChronikBody() {
   const hint = data.website ? (
     <p className="muted small">
       {t('Veröffentlicht erscheint die Chronik auf der Webseite.')}{' '}
-      {org.permissions.includes(PERM.websiteContent) && (
+      {org.permissions.includes(PERM.webcontentEdit) && (
         <Link to="/webseite/inhalte">{t('Zur Webseite')}</Link>
       )}
     </p>

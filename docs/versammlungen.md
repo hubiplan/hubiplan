@@ -134,7 +134,7 @@ derselben Art oder bekommt eine übliche Tagesordnung.
   Online-Abstimmungen kommen nicht in Export und Import (das Ergebnis steht im Beschluss); die
   Datenauskunft nennt sie, geheime ohne Antwort.
 - Wahlen ins Amt (V5, nach dem Rollenumbau): Das Beschlussbuch liefert `elected` (Mitgliedschaft
-  der gewählten Person). Im Verein öffnet „Ins Amt übernehmen“ mit Recht `roles.manage` den
+  der gewählten Person). Im Verein öffnet „Ins Amt übernehmen“ mit Recht `roles.edit` den
   Dialog „Rolle besetzen“ (`AssignRoleDialog`) mit der Rolle gleichen Namens, Beginn am Tag der
   Versammlung und Beenden des Vorgängers; danach setzt die Oberfläche den Stand auf umgesetzt.
   Die Bestätigung im Dialog bleibt nötig, Ämter von Untereinheiten laufen über deren Rollen.

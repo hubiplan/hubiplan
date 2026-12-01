@@ -129,7 +129,7 @@ describe('Briefvorlage erstellen', () => {
     show('/rundschreiben/brief', {
       'GET /api/me/organizations/': () => ({
         status: 200,
-        body: [testOrg({ permissions: ['circulars.view', 'circulars.send'] })],
+        body: [testOrg({ permissions: ['circulars.view', 'circulars.edit'] })],
       }),
       'GET /api/me/letterheads/': () => ({
         status: 200,

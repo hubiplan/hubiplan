@@ -6,9 +6,8 @@ Jede Rolle hat je Bereich *kein Zugriff*, *lesen* (``<bereich>.view``) oder *bea
 über die Mitgliedschaft) nutzen dieselben Bereiche; Untereinheiten bieten nur eine Auswahl.
 Konzept: konzepte/berechtigungen.md.
 
-Übergang (eine Fassung lang): Die Rollen speichern nur noch die neuen Codes. Für die
-bisherigen Prüfstellen rechnet ``effective`` daraus die früheren Codes mit aus
-(z. B. ``events.edit`` → ``events.manage``); alte Codes in Eingaben übersetzt ``normalize``.
+Die Codes vor den Bereichen (bis 2026.11.0, z. B. ``events.manage``) übersetzt nur noch das
+Einspielen alter Exportdateien (``datatransfer/legacy_codes.py``).
 """
 
 from __future__ import annotations
@@ -22,14 +21,10 @@ from .modules import DEFAULT_IDS, MODULE_IDS, module_on
 VIEW = "view"
 EDIT = "edit"
 
-# --- Frühere Codes (Prüfstellen, die noch nicht auf Bereiche umgestellt sind) ---
+# --- Codes, die Prüfstellen direkt nutzen ---
 MEMBERS_VIEW = "members.view"
 MEMBERS_EDIT = "members.edit"
-PHOTOS_MANAGE = "photos.manage"
-CARDS_MANAGE = "cards.manage"
-ORG_EDIT = "org.edit"
 AUDIT_VIEW = "audit.view"
-ROLES_MANAGE = "roles.manage"
 # HUBIplan so ansehen, wie eine Rolle der Einheit es sieht (nur lesen, nie mehr als die
 # eigenen Rechte; siehe access/preview.py)
 ROLES_PREVIEW = "roles.preview"
@@ -38,39 +33,11 @@ MCP_CONNECT = "mcp.connect"
 # API-Zugänge für andere Programme verwalten (docs/api.md); nur mit 2FA, nie automatisch
 API_MANAGE = "api.manage"
 THEME_EDIT = "theme.edit"
-EXPORT_RUN = "export.run"
-PLATFORM_MANAGE = "platform.manage"
 FINANCE_VIEW = "finance.view"
 FINANCE_EDIT = "finance.edit"
-DATA_EXPORT = "data.export"
-CLUBS_MANAGE = "clubs.manage"
 BILLING_VIEW = "billing.view"
 BILLING_EDIT = "billing.edit"
-EVENTS_MANAGE = "events.manage"
 DOCS_VIEW = "docs.view"
-DOCS_MANAGE = "docs.manage"
-CIRCULARS_SEND = "circulars.send"
-WEBSITE_MANAGE = "website.manage"
-WEBSITE_CONTENT = "website.content"
-PEERING_MANAGE = "peering.manage"
-COMPETITIONS_MANAGE = "competitions.manage"
-COMPETITIONS_RESULTS = "competitions.results"
-ENTRIES_SUBMIT = "entries.submit"
-ENTRIES_MANAGE = "entries.manage"
-
-DEPT_MEMBERS_VIEW = "dept.members.view"
-DEPT_MEMBERS_EDIT = "dept.members.edit"
-DEPT_ROLES_MANAGE = "dept.roles.manage"
-DEPT_ACCESS_MANAGE = "dept.access.manage"
-DEPT_EXPORT = "dept.export"
-DEPT_INVOICES_VIEW = "dept.invoices.view"
-DEPT_CARDS_MANAGE = "dept.cards.manage"
-DEPT_EVENTS_MANAGE = "dept.events.manage"
-DEPT_DOCS_MANAGE = "dept.docs.manage"
-DEPT_CIRCULARS_SEND = "dept.circulars.send"
-DEPT_ENTRIES_SUBMIT = "dept.entries.submit"
-
-# --- Neue Codes, die Prüfstellen direkt nutzen ---
 PHOTOS_VIEW = "photos.view"
 PHOTOS_EDIT = "photos.edit"
 CARDS_VIEW = "cards.view"
@@ -585,106 +552,13 @@ DEPARTMENT_CODES: frozenset[str] = frozenset(
 )
 ALL_CODES: frozenset[str] = frozenset(c for t in ALL_TYPES for c in codes_for(t)) | DEPARTMENT_CODES
 
-# --- Übergang: frühere Codes ↔ neue Codes ---
 
-# Einheiten: früherer Code → neue Codes
-LEGACY_TO_NEW: dict[str, tuple[str, ...]] = {
-    MEMBERS_VIEW: ("members.view", PHOTOS_VIEW, CARDS_VIEW, LOGINS_VIEW),
-    MEMBERS_EDIT: ("members.edit", LOGINS_EDIT),
-    PHOTOS_MANAGE: ("photos.edit",),
-    CARDS_MANAGE: ("cards.edit",),
-    ORG_EDIT: (SETTINGS_EDIT,),
-    AUDIT_VIEW: ("audit.view",),
-    ROLES_MANAGE: (ROLES_EDIT,),
-    ROLES_PREVIEW: (ROLES_PREVIEW, ROLES_VIEW),
-    THEME_EDIT: ("theme.edit",),
-    EXPORT_RUN: (EXPORT_LISTS,),
-    DATA_EXPORT: (EXPORT_FULL,),
-    FINANCE_VIEW: ("finance.view",),
-    FINANCE_EDIT: ("finance.edit",),
-    BILLING_VIEW: ("billing.view",),
-    BILLING_EDIT: ("billing.edit",),
-    EVENTS_MANAGE: (EVENTS_EDIT,),
-    DOCS_VIEW: ("docs.view",),
-    DOCS_MANAGE: (DOCS_EDIT,),
-    CIRCULARS_SEND: (CIRCULARS_EDIT,),
-    WEBSITE_CONTENT: (WEBCONTENT_EDIT, CHRONICLE_EDIT),
-    WEBSITE_MANAGE: (WEBCONTENT_EDIT, WEBSITE_EDIT, CHRONICLE_EDIT),
-    COMPETITIONS_MANAGE: (COMPETITIONS_EDIT, RESULTS_EDIT),
-    COMPETITIONS_RESULTS: (COMPETITIONS_VIEW, RESULTS_EDIT),
-    ENTRIES_SUBMIT: (ENTRIES_EDIT,),
-    ENTRIES_MANAGE: (CALLS_EDIT,),
-    PEERING_MANAGE: (PEERING_EDIT,),
-    CLUBS_MANAGE: (UNITS_EDIT,),
-    PLATFORM_MANAGE: (PLATFORM_EDIT,),
-}
+def normalize(codes) -> list[str]:
+    """Gespeicherte Form: ``edit`` zieht ``view`` mit, Zusatzrechte ihr Leserecht.
 
-# Untereinheiten: früherer Code → neue Codes
-DEPT_LEGACY_TO_NEW: dict[str, tuple[str, ...]] = {
-    DEPT_MEMBERS_VIEW: ("members.view",),
-    DEPT_MEMBERS_EDIT: ("members.edit",),
-    DEPT_ROLES_MANAGE: (ROLES_EDIT,),
-    DEPT_ACCESS_MANAGE: (LOGINS_EDIT,),
-    DEPT_EXPORT: (EXPORT_LISTS,),
-    DEPT_INVOICES_VIEW: ("billing.view",),
-    DEPT_CARDS_MANAGE: ("cards.edit",),
-    DEPT_EVENTS_MANAGE: (EVENTS_EDIT,),
-    DEPT_DOCS_MANAGE: (DOCS_EDIT,),
-    DEPT_CIRCULARS_SEND: (CIRCULARS_EDIT,),
-    DEPT_ENTRIES_SUBMIT: (ENTRIES_EDIT,),
-}
-
-# Neuer Code → früherer Code, den die bisherigen Prüfstellen erwarten
-NEW_TO_LEGACY: dict[str, tuple[str, ...]] = {
-    "members.view": (MEMBERS_VIEW,),
-    "members.edit": (MEMBERS_EDIT,),
-    "photos.edit": (PHOTOS_MANAGE,),
-    "cards.edit": (CARDS_MANAGE,),
-    SETTINGS_EDIT: (ORG_EDIT,),
-    "audit.view": (AUDIT_VIEW,),
-    ROLES_EDIT: (ROLES_MANAGE,),
-    ROLES_PREVIEW: (ROLES_PREVIEW,),
-    "theme.edit": (THEME_EDIT,),
-    EXPORT_LISTS: (EXPORT_RUN,),
-    EXPORT_FULL: (DATA_EXPORT,),
-    "finance.view": (FINANCE_VIEW,),
-    "finance.edit": (FINANCE_EDIT,),
-    "billing.view": (BILLING_VIEW,),
-    "billing.edit": (BILLING_EDIT,),
-    EVENTS_EDIT: (EVENTS_MANAGE,),
-    "docs.view": (DOCS_VIEW,),
-    DOCS_EDIT: (DOCS_MANAGE,),
-    CIRCULARS_EDIT: (CIRCULARS_SEND,),
-    WEBCONTENT_EDIT: (WEBSITE_CONTENT,),
-    WEBSITE_EDIT: (WEBSITE_MANAGE,),
-    COMPETITIONS_EDIT: (COMPETITIONS_MANAGE,),
-    RESULTS_EDIT: (COMPETITIONS_RESULTS,),
-    ENTRIES_EDIT: (ENTRIES_SUBMIT,),
-    CALLS_EDIT: (ENTRIES_MANAGE,),
-    PEERING_EDIT: (PEERING_MANAGE,),
-    UNITS_EDIT: (CLUBS_MANAGE,),
-    PLATFORM_EDIT: (PLATFORM_MANAGE,),
-}
-DEPT_NEW_TO_LEGACY: dict[str, tuple[str, ...]] = {
-    new: (old,) for old, news in DEPT_LEGACY_TO_NEW.items() for new in news
-}
-
-LEGACY_CODES: frozenset[str] = frozenset(LEGACY_TO_NEW) | frozenset(DEPT_LEGACY_TO_NEW)
-
-
-def _translate(codes, table, keep) -> set[str]:
-    result: set[str] = set()
-    for code in codes or []:
-        if not isinstance(code, str):
-            continue
-        if code in table and code not in keep:
-            result.update(table[code])
-        else:
-            result.add(code)
-    return result
-
-
-def _complete(result: set[str]) -> list[str]:
+    Unbekannte Codes bleiben stehen (die Prüfung gegen den Katalog meldet sie).
+    """
+    result = {code for code in codes or [] if isinstance(code, str)}
     for code in list(result):
         area, _, level = code.rpartition(".")
         if level == EDIT and area in AREA_BY_ID and VIEW in AREA_BY_ID[area].levels:
@@ -695,35 +569,9 @@ def _complete(result: set[str]) -> list[str]:
     return sorted(result)
 
 
-def normalize(codes, *, dept: bool = False) -> list[str]:
-    """Gespeicherte Form: nur frühere Codes übersetzt, ``edit`` zieht ``view`` mit.
-
-    Codes, die alt und neu gleich heißen (z. B. ``members.view``), gelten als neu. Unbekannte
-    Codes bleiben stehen (die Prüfung gegen den Katalog meldet sie).
-    """
-    table = DEPT_LEGACY_TO_NEW if dept else LEGACY_TO_NEW
-    keep = DEPARTMENT_CODES if dept else ALL_CODES
-    return _complete(_translate(codes, table, keep))
-
-
-def from_legacy(codes, *, dept: bool = False) -> list[str]:
-    """Rechte einer Rolle aus der Zeit vor den Bereichen vollständig übersetzen.
-
-    Anders als ``normalize`` bekommt hier auch ``members.view`` Fotos und Ausweise dazu (so
-    las die Rolle früher). Für Migration und alte Exportdateien.
-    """
-    table = DEPT_LEGACY_TO_NEW if dept else LEGACY_TO_NEW
-    return _complete(_translate(codes, table, frozenset()))
-
-
-def effective(codes, *, dept: bool = False) -> set[str]:
-    """Wirksame Rechte: neue Codes und die daraus folgenden früheren Codes."""
-    new = set(normalize(codes, dept=dept))
-    table = DEPT_NEW_TO_LEGACY if dept else NEW_TO_LEGACY
-    result = set(new)
-    for code in new:
-        result.update(table.get(code, ()))
-    return result
+def effective(codes) -> set[str]:
+    """Wirksame Rechte einer Rolle (vervollständigt wie gespeichert)."""
+    return set(normalize(codes))
 
 
 def module_available(area: Area, org) -> bool:
@@ -746,17 +594,15 @@ def enabled_codes_for(org, *, dept: bool = False) -> set[str]:
 
 
 def effective_for(codes, org, *, dept: bool = False) -> set[str]:
-    """Freigaben vor dem Ergänzen alter Codes prüfen; gespeicherte Rechte bleiben bestehen."""
-    active = set(normalize(codes, dept=dept)) & enabled_codes_for(org, dept=dept)
-    return effective(active, dept=dept)
+    """Wirksame Rechte ohne abgeschaltete Bereiche; gespeicherte Rechte bleiben bestehen."""
+    active = set(normalize(codes)) & enabled_codes_for(org, dept=dept)
+    return set(normalize(active))
 
 
 def preserve_disabled_permissions(value, stored, org, *, dept: bool = False) -> list[str]:
     """Nur sichtbare Rechte ändern, ruhende Rechte aus dem gespeicherten Stand behalten."""
     active = enabled_codes_for(org, dept=dept)
-    return sorted(
-        (set(normalize(value, dept=dept)) & active) | (set(normalize(stored, dept=dept)) - active)
-    )
+    return sorted((set(normalize(value)) & active) | (set(normalize(stored)) - active))
 
 
 def catalog_for(org_type: str | None = None, org=None) -> list[dict]:

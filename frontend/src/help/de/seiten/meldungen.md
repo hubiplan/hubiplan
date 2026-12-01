@@ -2,7 +2,7 @@
 key: page.entries
 titel: Meldungen
 modul: entries
-rechte: [entries.submit, entries.manage]
+rechte: [entries.edit, calls.edit]
 routen: [/meldungen]
 stichworte: [Meldung, Ausschreibung, Mannschaft, Veranstalter, Anmeldung]
 ---

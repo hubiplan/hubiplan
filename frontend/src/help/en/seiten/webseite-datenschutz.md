@@ -2,7 +2,7 @@
 key: page.website_privacy
 titel: Website › Privacy notice
 modul: website
-rechte: [website.manage]
+rechte: [website.edit]
 routen: [/webseite/datenschutz]
 siehe: [guide.website_publish]
 stichworte: [Privacy, privacy notice, privacy policy, GDPR]

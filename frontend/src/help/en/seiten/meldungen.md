@@ -2,7 +2,7 @@
 key: page.entries
 titel: Entries
 modul: entries
-rechte: [entries.submit, entries.manage]
+rechte: [entries.edit, calls.edit]
 routen: [/meldungen]
 stichworte: [entry, invitation to tender, team, organiser, registration]
 ---

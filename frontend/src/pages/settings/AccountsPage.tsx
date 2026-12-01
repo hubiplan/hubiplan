@@ -33,7 +33,7 @@ export function AccountsPage() {
   const { can } = useOrg()
   const accounts = useLoad(() => accountsApi.list(org.id), [org.id])
   // Amtszeiten mit Einladung, Zwei-Faktor und Zeitraum je Konto (früher unter Rollen und Rechte)
-  const canRoles = can(PERM.rolesView) || can(PERM.rolesManage)
+  const canRoles = can(PERM.rolesView) || can(PERM.rolesEdit)
   const roles = useLoad(() => (canRoles ? orgApi.roles(org.id) : Promise.resolve([])), [org.id])
   const assignments = useLoad(
     () => (canRoles ? orgApi.assignments(org.id) : Promise.resolve([])),
@@ -48,7 +48,7 @@ export function AccountsPage() {
   const [chosen, setChosen] = useState<Set<number>>(new Set())
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<{ kind: 'success' | 'error'; text: string } | null>(null)
-  const canSend = can(PERM.loginsEdit) || can(PERM.rolesManage)
+  const canSend = can(PERM.loginsEdit) || can(PERM.rolesEdit)
   const canOpen = can(PERM.membersView)
   // Ohne Mitglieder (z. B. reines Kassenbuch) keine Verweise auf Ämter, Akte und Mitgliederbereich
   const hasMembers = org.modules.includes('members')
@@ -252,7 +252,7 @@ export function AccountsPage() {
           onChange={async () => {
             await Promise.all([assignments.reload(), accounts.reload()])
           }}
-          readOnly={!can(PERM.rolesManage)}
+          readOnly={!can(PERM.rolesEdit)}
         />
       )}
     </div>

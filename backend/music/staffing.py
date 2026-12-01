@@ -10,7 +10,7 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.api_base import OrgScopedMixin
+from access.api_base import OrgScopedMixin, revalidate
 from audit.log import record
 from changes import idempotency
 
@@ -105,7 +105,7 @@ class EnsembleTemplateViewSet(MusicViewSet):
     @transaction.atomic
     def perform_update(self, serializer):
         self._lock_and_refresh(serializer.instance)
-        serializer = self._revalidate(serializer)
+        serializer = revalidate(serializer)
         before = list(serializer.instance.positions.values("instrument", "register", "required"))
         super().perform_update(serializer)
         after = list(serializer.instance.positions.values("instrument", "register", "required"))

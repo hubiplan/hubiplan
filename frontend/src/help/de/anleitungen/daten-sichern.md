@@ -1,7 +1,7 @@
 ---
 key: guide.backup
 titel: Daten sichern oder mitnehmen
-rechte: [data.export]
+rechte: [export.full]
 routen: [/einstellungen/datenuebernahme]
 reihe: 16
 stichworte: [Backup, Datensicherung, Sicherung, Sicherungskopie, alle Daten, Umzug, Export]

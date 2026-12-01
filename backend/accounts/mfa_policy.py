@@ -27,14 +27,9 @@ GRACE_DAYS = 3
 # aller Daten oder eine Buchung sind für Betrüger am wertvollsten.
 IMMEDIATE_PERMISSIONS = frozenset(
     {
-        catalog.CIRCULARS_SEND,
         catalog.CIRCULARS_EDIT,
-        catalog.DEPT_CIRCULARS_SEND,
-        catalog.DATA_EXPORT,
         catalog.EXPORT_FULL,
-        catalog.EXPORT_RUN,
         catalog.EXPORT_LISTS,
-        catalog.DEPT_EXPORT,
         catalog.FINANCE_EDIT,
     }
 )

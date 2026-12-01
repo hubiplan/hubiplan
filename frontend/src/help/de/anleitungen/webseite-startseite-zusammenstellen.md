@@ -2,7 +2,7 @@
 key: guide.website_home
 titel: Startseite der Webseite zusammenstellen
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/startseite]
 reihe: 20
 stichworte: [Startseite, Abschnitt, Banner, Kacheln, Termine, Countdown]

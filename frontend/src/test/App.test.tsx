@@ -251,7 +251,7 @@ describe('Layout', () => {
       [SESSION]: loggedIn,
       'GET /api/me/organizations/': () => ({
         status: 200,
-        body: [testOrg({ permissions: ['org.edit'] })],
+        body: [testOrg({ permissions: ['settings.edit'] })],
       }),
     })
     renderApp()

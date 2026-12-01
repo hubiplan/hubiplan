@@ -10,7 +10,6 @@ from .catalog import (
     FINANCE_EDIT,
     FINANCE_VIEW,
     ROLES_EDIT,
-    ROLES_MANAGE,
     codes_for,
     effective,
     enabled_codes_for,
@@ -53,7 +52,7 @@ def own_permissions_in(user, org: Organization) -> set[str]:
 
 
 def allowed_codes(org_type: str) -> set[str]:
-    """Codes einer Einheitenart, neu und (für den Übergang) in der früheren Form."""
+    """Codes einer Einheitenart (vervollständigt wie wirksame Rechte)."""
     return effective(codes_for(org_type))
 
 
@@ -79,7 +78,7 @@ def role_focus(codes) -> set[str]:
     (Schriftführung). Eine Rolle, die Rollen vergeben darf (Vorsitz, Vollrechte), hat keinen
     Schwerpunkt: Kassenrechte allein machen niemanden zur Kasse."""
     perms = effective(codes or [])
-    if ROLES_EDIT in perms or ROLES_MANAGE in perms:
+    if ROLES_EDIT in perms:
         return set()
     out: set[str] = set()
     if FINANCE_EDIT in perms or BILLING_EDIT in perms:
@@ -123,7 +122,7 @@ def inherited_permissions(user, unit: Organization) -> set[str]:
         if node.type != Organization.Type.UNIT:
             break
     result: set[str] = set()
-    if above & {ROLES_MANAGE, ROLES_EDIT}:
+    if ROLES_EDIT in above:
         result.add(ROLES_EDIT)
     if above & {FINANCE_VIEW, FINANCE_EDIT}:
         result.add(FINANCE_VIEW)
@@ -135,11 +134,11 @@ def inherited_permissions(user, unit: Organization) -> set[str]:
 def is_platform_admin(user) -> bool:
     from core.tenancy import user_view
 
-    from .catalog import PLATFORM_MANAGE
+    from .catalog import PLATFORM_EDIT
 
     # Auch für ein noch nicht angemeldetes Konto (Verbundanmeldung) verlässlich (AT-S01)
     with user_view(user.pk):
-        return PLATFORM_MANAGE in permissions_in(user, Organization.platform())
+        return PLATFORM_EDIT in permissions_in(user, Organization.platform())
 
 
 def platform_rights_waiting(user) -> bool:

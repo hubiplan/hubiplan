@@ -120,7 +120,7 @@ function FederationList({ prefix }: { prefix: string }) {
       <PageHeader
         name={`${t('Mitglieder')} ${tm.e_im}`}
         actions={[
-          org.permissions.includes(PERM.exportRun) && {
+          org.permissions.includes(PERM.exportLists) && {
             label: t('Export'),
             onClick: () => setShowExport((s) => !s),
           },

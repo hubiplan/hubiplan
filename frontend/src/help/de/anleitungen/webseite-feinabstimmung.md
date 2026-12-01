@@ -2,7 +2,7 @@
 key: guide.website_finetune
 titel: Schrift, Kopf und Abstände der Webseite abstimmen
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/feinabstimmung]
 reihe: 25
 stichworte: [Schrift, Schriftgröße, Kopfbild, Titelbild, Handymenü, Lesbarkeit]

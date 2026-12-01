@@ -2,7 +2,7 @@
 key: page.website_social
 titel: Website › Social media
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/beitraege]
 siehe: [guide.mcp_tasks]
 stichworte: [Instagram, Facebook, post, social media]

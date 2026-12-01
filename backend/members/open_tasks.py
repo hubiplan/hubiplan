@@ -20,12 +20,12 @@ from access.api_base import OrgScopedMixin
 from access.catalog import (
     BILLING_EDIT,
     BILLING_VIEW,
-    CIRCULARS_SEND,
-    EVENTS_MANAGE,
+    CIRCULARS_EDIT,
+    EVENTS_EDIT,
     FINANCE_EDIT,
     MEMBERS_EDIT,
-    PHOTOS_MANAGE,
-    WEBSITE_MANAGE,
+    PHOTOS_EDIT,
+    WEBSITE_EDIT,
 )
 from core.i18n import date_text
 from organizations.models import Organization
@@ -95,7 +95,7 @@ def member_tasks(org: Organization, perms: set[str]) -> list[dict]:
                     "link": "/mitglieder/anfragen",
                 }
             )
-    if PHOTOS_MANAGE in perms:
+    if PHOTOS_EDIT in perms:
         for photo in MemberPhoto.objects.filter(
             organization=org, status=MemberPhoto.Status.PENDING
         ).select_related("membership__person")[:LIMIT]:
@@ -119,7 +119,7 @@ def event_tasks(org: Organization, perms: set[str]) -> list[dict]:
 
     from events.models import Event, EventResponse
 
-    if EVENTS_MANAGE not in perms or "events" not in (org.enabled_modules or []):
+    if EVENTS_EDIT not in perms or "events" not in (org.enabled_modules or []):
         return []
     now = timezone.now()
     events = (
@@ -372,10 +372,10 @@ def bookkeeping_tasks(org: Organization, perms: set[str]) -> list[dict]:
 
 def account_tasks(org: Organization, perms: set[str]) -> list[dict]:
     """Konten, deren Einladung abgelaufen ist (Menüprüfung 2, N-03)."""
-    from access.catalog import ROLES_MANAGE
+    from access.catalog import ROLES_EDIT
     from portal.accounts_view import account_data, collect
 
-    if ROLES_MANAGE not in perms:
+    if ROLES_EDIT not in perms:
         return []
     expired = [
         a
@@ -446,7 +446,7 @@ def website_tasks(org: Organization, perms: set[str]) -> list[dict]:
     """Zurückgehaltene Nachrichten aus dem Kontaktformular (Menüprüfung M-13)."""
     from website.contact_models import HeldMessage
 
-    if WEBSITE_MANAGE not in perms or "website" not in (org.enabled_modules or []):
+    if WEBSITE_EDIT not in perms or "website" not in (org.enabled_modules or []):
         return []
     held = HeldMessage.objects.filter(organization=org)
     n = held.count()
@@ -471,7 +471,7 @@ def circular_tasks(user, org: Organization, perms: set[str]) -> list[dict]:
     """Eigene Rundschreiben-Entwürfe, die seit einer Woche liegen (Menüprüfung M-13)."""
     from circulars.models import Circular
 
-    if CIRCULARS_SEND not in perms or org.type not in ("club", "federation"):
+    if CIRCULARS_EDIT not in perms or org.type not in ("club", "federation"):
         return []
     old = timezone.now() - datetime.timedelta(days=DRAFT_DAYS)
     drafts = Circular.objects.filter(

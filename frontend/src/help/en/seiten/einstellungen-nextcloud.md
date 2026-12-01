@@ -1,7 +1,7 @@
 ---
 key: page.settings_nextcloud
 titel: Settings › Nextcloud
-rechte: [org.edit]
+rechte: [settings.edit]
 routen: [/einstellungen/nextcloud]
 siehe: [guide.account_create]
 stichworte: [Nextcloud, sign-in, file storage, calendar, CalDAV, groups, group folders]

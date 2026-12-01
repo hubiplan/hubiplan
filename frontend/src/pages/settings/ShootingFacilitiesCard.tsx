@@ -13,7 +13,7 @@ export function ShootingFacilitiesCard({
   onSaved: (d: OrgDetail) => void
 }) {
   const org = useActiveOrg()
-  const editable = org.permissions.includes(PERM.orgEdit)
+  const editable = org.permissions.includes(PERM.settingsEdit)
   const form = useForm({ shooting_facilities: detail.shooting_facilities ?? null })
   const value = form.values.shooting_facilities
   const fromInfrastructure = value === 'infrastructure'

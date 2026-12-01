@@ -2,7 +2,7 @@
 key: guide.website_text
 titel: Change a text on the website
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/inhalte]
 reihe: 10
 stichworte: [website, text, home page, content]

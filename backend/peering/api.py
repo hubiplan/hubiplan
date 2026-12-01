@@ -16,11 +16,11 @@ from access.api_base import OrgScopedMixin
 from access.catalog import (
     BILLING_EDIT,
     BILLING_VIEW,
-    DATA_EXPORT,
+    EXPORT_FULL,
     FINANCE_EDIT,
     MEMBERS_EDIT,
     MEMBERS_VIEW,
-    PEERING_MANAGE,
+    PEERING_EDIT,
     PEERING_VIEW,
 )
 from access.permissions import permissions_in
@@ -295,7 +295,7 @@ def register_data(c: Coupling, names: bool = True) -> dict | None:
 
 class _Peering(OrgScopedMixin, APIView):
     read_permission = PEERING_VIEW
-    write_permission = PEERING_MANAGE
+    write_permission = PEERING_EDIT
 
     def couplings(self):
         return Coupling.objects.filter(local_unit=self.org).select_related("remote_unit", "peer")
@@ -814,7 +814,7 @@ class SpinOffsView(_Peering):
     def post(self, request, org_id):
         from organizations.models import Organization
 
-        self.require(DATA_EXPORT, "Ausgliedern braucht das Recht für den vollständigen Export.")
+        self.require(EXPORT_FULL, "Ausgliedern braucht das Recht für den vollständigen Export.")
         step_up.require(request)
         if self.org.type != Organization.Type.CLUB:
             raise ValidationError(

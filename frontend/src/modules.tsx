@@ -79,12 +79,9 @@ function competitionsVisible(org: OrgSummary | null): boolean {
     !!org &&
     (org.type === 'club' || org.type === 'federation') &&
     org.modules.includes('competitions') &&
-    [
-      PERM.competitionsView,
-      PERM.resultsView,
-      PERM.competitionsManage,
-      PERM.competitionsResults,
-    ].some((p) => org.permissions.includes(p))
+    [PERM.competitionsView, PERM.resultsView, PERM.competitionsEdit, PERM.resultsEdit].some((p) =>
+      org.permissions.includes(p),
+    )
   )
 }
 
@@ -93,7 +90,7 @@ function entriesVisible(org: OrgSummary | null): boolean {
     !!org &&
     (org.type === 'club' || org.type === 'federation') &&
     (org.modules.includes('entries') || org.modules.includes('calls')) &&
-    [PERM.entriesView, PERM.callsView, PERM.entriesSubmit, PERM.entriesManage].some((p) =>
+    [PERM.entriesView, PERM.callsView, PERM.entriesEdit, PERM.callsEdit].some((p) =>
       org.permissions.includes(p),
     )
   )
@@ -511,7 +508,7 @@ export const modules: AppModule[] = [
       !!org &&
       (org.type === 'club' || org.type === 'federation' || org.type === 'unit') &&
       org.modules.includes('website') &&
-      [PERM.webcontentView, PERM.websiteView, PERM.websiteManage, PERM.websiteContent].some((p) =>
+      [PERM.webcontentView, PERM.websiteView, PERM.websiteEdit, PERM.webcontentEdit].some((p) =>
         org.permissions.includes(p),
       ),
     children: websiteSections,
@@ -631,7 +628,7 @@ export const modules: AppModule[] = [
     // Ohne einen lesbaren Unterpunkt kein Menüpunkt (UX-Audit 08.11., W-01)
     visible: (org) =>
       !!org &&
-      (org.type !== 'unit' || org.permissions.includes(PERM.rolesManage)) &&
+      (org.type !== 'unit' || org.permissions.includes(PERM.rolesEdit)) &&
       settingsItems(org).length > 0,
   },
   {
@@ -641,7 +638,7 @@ export const modules: AppModule[] = [
     text: t('Organisationen, Betrieb und Version der Instanz'),
     path: '/plattform',
     icon: icon('M3 21h18M5 21V8l7-5 7 5v13M10 21v-5h4v5M9 11h.01M15 11h.01'),
-    visible: (org) => !!org && org.permissions.includes(PERM.platformManage),
+    visible: (org) => !!org && org.permissions.includes(PERM.platformEdit),
   },
 ]
 

@@ -56,7 +56,7 @@ function setup(deleteStatus = 204, permissions?: string[], selfManaged = true) {
         {
           id: 'dept_members',
           label: 'Mitglieder des Zugs',
-          permissions: [{ code: 'dept.members.view', label: 'Mitglieder sehen' }],
+          permissions: [{ code: 'members.view', label: 'Mitglieder sehen' }],
         },
       ],
     }),
@@ -194,13 +194,13 @@ describe('Abteilungsrollen entfernen', () => {
     expect(JSON.parse(String(post.init?.body))).toMatchObject({
       department: 5,
       name: 'Kassierer',
-      permissions: ['dept.members.view'],
+      permissions: ['members.view'],
       on_letterhead: true,
     })
   })
 
   it('vergibt ein Amt ohne Konto direkt bei der Untereinheit', async () => {
-    const calls = setup(204, ['members.view', 'members.edit', 'roles.manage', 'org.edit'])
+    const calls = setup(204, ['members.view', 'members.edit', 'roles.edit', 'settings.edit'])
     const user = userEvent.setup()
     await user.click(await screen.findByRole('button', { name: 'Herolde bearbeiten' }))
     const box = await screen.findByTestId('unit-holders')
@@ -225,7 +225,7 @@ describe('Abteilungsrollen entfernen', () => {
   })
 
   it('beendet ein Amt bei der Untereinheit', async () => {
-    const calls = setup(204, ['members.view', 'members.edit', 'roles.manage', 'org.edit'])
+    const calls = setup(204, ['members.view', 'members.edit', 'roles.edit', 'settings.edit'])
     const user = userEvent.setup()
     await user.click(await screen.findByRole('button', { name: 'Herolde bearbeiten' }))
     const box = await screen.findByTestId('unit-holders')
@@ -250,7 +250,7 @@ describe('Abteilungsrollen entfernen', () => {
   })
 
   it('blendet bei von oben verwalteten Einheiten Rechte und Verwalter aus', async () => {
-    setup(204, ['members.view', 'members.edit', 'roles.manage', 'org.edit'], false)
+    setup(204, ['members.view', 'members.edit', 'roles.edit', 'settings.edit'], false)
     const user = userEvent.setup()
     await user.click(await screen.findByRole('button', { name: 'Herolde bearbeiten' }))
     expect(await screen.findByRole('checkbox', { name: /verwaltet sich selbst/ })).not.toBeChecked()

@@ -131,7 +131,7 @@ class TestErzeugen:
         from .factories import give_role, make_user
 
         user = make_user("schrift@example.org")
-        give_role(user, orgs["a"], permissions=["website.content"], name="Schriftführer")
+        give_role(user, orgs["a"], permissions=["webcontent.edit"], name="Schriftführer")
         assert api(user).post(url(orgs["a"], "privacy/generate/")).status_code == 403
 
     def test_link_statt_text(self, orgs, board_a, api, site):

@@ -13,7 +13,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
-from access.catalog import AUDIT_VIEW, ORG_EDIT
+from access.catalog import AUDIT_VIEW, SETTINGS_EDIT
 from audit.log import diff, record, snapshot
 from core.listing import ListPagination, search
 from core.tenancy import rls_bypass
@@ -146,7 +146,7 @@ class OrgOutboxSettingsView(OrgScopedMixin, APIView):
     """Freigabe der Inhalte für die Plattform-Betreuung (Gesamtaudit 05.11. F-04)."""
 
     read_permission = AUDIT_VIEW
-    write_permission = ORG_EDIT
+    write_permission = SETTINGS_EDIT
 
     def get(self, request, org_id: int):
         return Response({"platform_content": self.org.outbox_platform_content})

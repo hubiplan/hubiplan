@@ -11,7 +11,7 @@ import { useActiveOrg } from '../../org/OrgContext.tsx'
 
 export function SeriesListPage() {
   const org = useActiveOrg()
-  const canManage = org.permissions.includes(PERM.competitionsManage)
+  const canManage = org.permissions.includes(PERM.competitionsEdit)
   const { data, error, reload } = useLoad(() => historyApi.series.list(org.id), [org.id])
   const [name, setName] = useState('')
   const [message, setMessage] = useState<string | null>(null)

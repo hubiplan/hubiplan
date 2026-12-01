@@ -56,7 +56,7 @@ function DepartmentRolesPage() {
           orgId={org.id}
           dep={dep}
           inThis={dep.name}
-          editable={can(PERM.rolesManage)}
+          editable={can(PERM.rolesEdit)}
           catalog={catalog.data}
           onChange={reload}
         />
@@ -67,7 +67,7 @@ function DepartmentRolesPage() {
 
 function DepartmentSettingsPage() {
   const org = useActiveOrg()
-  const editable = org.permissions.includes(PERM.orgEdit)
+  const editable = org.permissions.includes(PERM.settingsEdit)
   const { data, error, reload } = useLoad(() => orgApi.departments(org.id), [org.id])
   const catalog = useLoad(
     () => orgApi.catalog('department', org.id),

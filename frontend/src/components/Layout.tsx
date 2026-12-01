@@ -603,7 +603,7 @@ export function Layout() {
                   {/* Betreiber: neueres Release verfügbar (tägliche Prüfung, abschaltbar) */}
                   {!previewOrg &&
                     orgs.some(
-                      (o) => o.type === 'platform' && o.permissions.includes(PERM.platformManage),
+                      (o) => o.type === 'platform' && o.permissions.includes(PERM.platformEdit),
                     ) && <NewReleaseNotice />}
                   {loading ? (
                     <p className="muted" role="status">

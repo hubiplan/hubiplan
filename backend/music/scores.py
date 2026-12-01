@@ -15,7 +15,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.api_base import OrgScopedMixin
+from access.api_base import OrgScopedMixin, revalidate
 from access.catalog import MUSIC_VIEW, SCORES_EDIT, SCORES_VIEW
 from access.modules import module_on
 from audit.log import record
@@ -185,7 +185,7 @@ class ScorePartViewSet(ScoresViewSet):
         # Ausgaben ändern die Leihzeilen, nicht die Bestandszeile selbst.
         # Deshalb nach ihrer Sperre immer erneut gegen die Leihsummen prüfen.
         self._lock_and_refresh(serializer.instance)
-        serializer = self._revalidate(serializer)
+        serializer = revalidate(serializer)
         super().perform_update(serializer)
 
 

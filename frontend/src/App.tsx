@@ -230,8 +230,8 @@ const SettingsLayout = lazyPage(
 const WEBSITE_RIGHTS = [
   PERM.webcontentView,
   PERM.websiteView,
-  PERM.websiteManage,
-  PERM.websiteContent,
+  PERM.websiteEdit,
+  PERM.webcontentEdit,
 ]
 
 /** Seitentitel für Vollbildseiten ohne Rahmen (WCAG 2.4.2, UX-Audit 16.11. VW-08) */
@@ -648,7 +648,7 @@ export default function App() {
             <Route
               path="rollen"
               element={
-                <RequireOrg permission={[PERM.rolesView, PERM.rolesManage]}>
+                <RequireOrg permission={[PERM.rolesView, PERM.rolesEdit]}>
                   <RolesPage />
                 </RequireOrg>
               }
@@ -696,7 +696,7 @@ export default function App() {
             <Route
               path="verbund"
               element={
-                <RequireOrg permission={PERM.peeringManage}>
+                <RequireOrg permission={PERM.peeringEdit}>
                   <PeeringPage />
                 </RequireOrg>
               }
@@ -704,7 +704,7 @@ export default function App() {
             <Route
               path="nextcloud"
               element={
-                <RequireOrg permission={PERM.rolesManage}>
+                <RequireOrg permission={PERM.rolesEdit}>
                   <NextcloudPage />
                 </RequireOrg>
               }
@@ -729,7 +729,7 @@ export default function App() {
           <Route
             path="plattform"
             element={
-              <RequireOrg permission={PERM.platformManage}>
+              <RequireOrg permission={PERM.platformEdit}>
                 <PlatformLayout />
               </RequireOrg>
             }

@@ -2,7 +2,7 @@
 key: guide.website_publish
 titel: Entwurf veröffentlichen oder frühere Fassung zurückholen
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/fassungen, /webseite/gestaltung]
 reihe: 40
 stichworte: [Entwurf, veröffentlichen, rückgängig, Fassung, Verwerfen]

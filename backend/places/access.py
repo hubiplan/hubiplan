@@ -17,14 +17,10 @@ from organizations.models import Organization
 EDITORS = frozenset(
     {
         "events.edit",
-        "events.manage",
-        "dept.events.manage",
         "competitions.edit",
-        "competitions.manage",
         "helpers.edit",
         "meetings.edit",
         "settings.edit",
-        "org.edit",
     }
 )
 

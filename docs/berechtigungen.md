@@ -12,13 +12,14 @@ vergeben; siehe [api.md](api.md)).
 - Katalog: `backend/access/catalog.py` (`AREAS`, `EXTRAS`). Rollen von Untereinheiten
   (Zug-Rollen über die Mitgliedschaft) nutzen dieselben Bereiche, nur eine Auswahl
   (`Area.dept_levels`).
-- Gespeichert wird `Role.permissions` als Liste der neuen Codes. `Role.save()` und die
-  Schnittstellen übersetzen frühere Codes (`normalize`); alte Exportdateien übersetzt
-  `from_legacy`.
+- Gespeichert wird `Role.permissions` als Liste der Codes; `normalize` ergänzt zu jedem
+  *bearbeiten* das *lesen*. Frühere Codes (vor 2026.11.0, z. B. `events.manage`, `dept.*`)
+  lehnen Rollen und Schnittstellen seit 2026.12 ab; nur alte Exportdateien übersetzt noch
+  `datatransfer/legacy_codes.py` (`from_legacy`, `from_file`).
 - Prüfung: `OrgScopedMixin.read_permission` / `write_permission` (ein Code oder ein Tupel, von
-  dem einer genügt). Die wirksamen Rechte (`permissions_in`, `department_contexts`) enthalten für
-  den Übergang auch die früheren Codes (`effective`), damit ältere Prüfstellen und die
-  Android-App weiter funktionieren. Neue Prüfungen nutzen die neuen Codes.
+  dem einer genügt). Die wirksamen Rechte (`permissions_in`, `department_contexts`) enthalten nur
+  die Codes der Bereiche (`effective`); Rollen von Untereinheiten haben dieselben Codes, aber
+  eigene wirksame Rechte je Untereinheit.
 - Mehrere Rollen: je Bereich die höchste Stufe. Ansicht als Rolle: Schnittmenge.
 - Zwei-Faktor-Pflicht für *bearbeiten* in Rollen, Kasse, Vereine, Plattform und für
   `export.full` (`accounts/mfa_policy.py`).

@@ -18,7 +18,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
-from access.catalog import CLUBS_MANAGE, DATA_EXPORT, DEPT_EXPORT, ORG_EDIT
+from access.catalog import EXPORT_FULL, EXPORT_LISTS, SETTINGS_EDIT, UNITS_EDIT
 from accounts import step_up
 from audit.log import diff, record, snapshot
 from core import jobquota
@@ -227,8 +227,8 @@ def download(job: TransferJob):
 
 
 class OrgExportView(OrgScopedMixin, APIView):
-    read_permission = DATA_EXPORT
-    write_permission = DATA_EXPORT
+    read_permission = EXPORT_FULL
+    write_permission = EXPORT_FULL
     allowed_org_types = ("federation", "club")
 
     def get(self, request, org_id: int):
@@ -268,14 +268,14 @@ class OrgJobMixin(OrgScopedMixin):
 
 
 class OrgExportDetailView(OrgJobMixin, APIView):
-    read_permission = DATA_EXPORT
+    read_permission = EXPORT_FULL
 
     def get(self, request, org_id: int, pk: int):
         return Response(job_data(self.job()))
 
 
 class OrgExportDownloadView(OrgJobMixin, APIView):
-    read_permission = DATA_EXPORT
+    read_permission = EXPORT_FULL
 
     def get(self, request, org_id: int, pk: int):
         return download(self.job())
@@ -286,7 +286,7 @@ class _ImportPermission:
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        needed = CLUBS_MANAGE if self.org.type == Organization.Type.FEDERATION else ORG_EDIT
+        needed = UNITS_EDIT if self.org.type == Organization.Type.FEDERATION else SETTINGS_EDIT
         if needed not in self.org_permissions:
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
 
@@ -348,8 +348,8 @@ class FederationClubCreateView(OrgScopedMixin, APIView):
     """Dachverband legt einen Verein von Hand an."""
 
     allowed_org_types = ("federation",)
-    read_permission = CLUBS_MANAGE
-    write_permission = CLUBS_MANAGE
+    read_permission = UNITS_EDIT
+    write_permission = UNITS_EDIT
 
     @transaction.atomic
     def post(self, request, org_id: int):
@@ -386,8 +386,8 @@ class FederationClubCreateView(OrgScopedMixin, APIView):
 
 
 class DeptExportView(DepartmentScopedMixin, APIView):
-    read_permission = DEPT_EXPORT
-    write_permission = DEPT_EXPORT
+    read_permission = EXPORT_LISTS
+    write_permission = EXPORT_LISTS
 
     def get(self, request, dept_id: int):
         return Response(
@@ -413,7 +413,7 @@ class DeptExportView(DepartmentScopedMixin, APIView):
 
 
 class DeptExportDetailView(DepartmentScopedMixin, APIView):
-    read_permission = DEPT_EXPORT
+    read_permission = EXPORT_LISTS
 
     def job(self):
         return get_object_or_404(

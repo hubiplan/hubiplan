@@ -2,7 +2,7 @@
 key: guide.website_page
 titel: Create a text page of your own
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/inhalte]
 reihe: 22
 stichworte: [page, text page, about us, statutes, sections]

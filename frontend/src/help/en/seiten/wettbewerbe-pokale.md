@@ -2,7 +2,7 @@
 key: page.competitions_trophies
 titel: Competitions › Challenge trophies
 modul: competitions
-rechte: [competitions.manage, competitions.results]
+rechte: [competitions.edit, results.edit]
 routen: [/wettbewerbe/pokale]
 stichworte: [trophy, challenge trophy, winner]
 ---

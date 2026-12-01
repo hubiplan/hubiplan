@@ -4,7 +4,6 @@
 import io
 
 import pytest
-from django.core.management import call_command
 from openpyxl import load_workbook
 
 from billing.services import member_recipient
@@ -267,9 +266,3 @@ class TestUebernahmeAusZusatzfeld:
         titles = [Person.objects.get(pk=p.pk).title for p in persons]
         assert titles == ["Dr.", "Prof.", "Dr.", "", ""]
         assert FieldValue.objects.filter(definition=definition).count() == 5
-
-    def test_befehl(self, orgs, capsys):
-        self.make_field_values(orgs, ["Dr."])
-        call_command("titel_uebernehmen")
-        assert "1 Personen" in capsys.readouterr().out
-        assert Person.objects.get().title == "Dr."

@@ -15,10 +15,10 @@ from rest_framework.views import APIView
 from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import (
     BILLING_VIEW,
-    DATA_EXPORT,
+    EXPORT_FULL,
     MEMBERS_EDIT,
     MEMBERS_VIEW,
-    ORG_EDIT,
+    SETTINGS_EDIT,
     SETTINGS_VIEW,
 )
 from access.reorder import reorder_response
@@ -84,7 +84,7 @@ class MemberTypeViewSet(_ClubMixin, AuditMixin, viewsets.ModelViewSet):
     """Mitgliedsarten des Vereins (lesen: Mitglieder lesen; ändern: Organisation)."""
 
     serializer_class = MemberTypeSerializer
-    write_permission = ORG_EDIT
+    write_permission = SETTINGS_EDIT
     read_permission = (SETTINGS_VIEW, MEMBERS_VIEW, BILLING_VIEW)
 
     def get_queryset(self):
@@ -591,7 +591,7 @@ class MemberHistoryView(_ClubMixin, APIView):
 class MemberDisclosureView(_ClubMixin, APIView):
     """Auskunft für dieses Mitglied als ZIP (Art. 15 DSGVO, Fachfrage 7 vom 31.10.b)."""
 
-    read_permission = DATA_EXPORT
+    read_permission = EXPORT_FULL
 
     def get(self, request, org_id: int, pk: int):
         from django.http import HttpResponse

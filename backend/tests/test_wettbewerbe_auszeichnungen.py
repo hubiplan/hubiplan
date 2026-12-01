@@ -178,7 +178,7 @@ class TestAuszeichnungen:
         g = AwardGrant.objects.get()
         # Schießmeister ohne Mitgliederrecht darf nicht bestätigen
         meister = make_user("meister@example.org")
-        give_role(meister, club, permissions=["competitions.manage"], name="Schießmeister")
+        give_role(meister, club, permissions=["competitions.edit"], name="Schießmeister")
         r = api(meister).post(
             url(club, f"grants/{g.pk}/dignity/"), {"decision": "bestaetigen"}, "application/json"
         )

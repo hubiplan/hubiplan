@@ -22,18 +22,18 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.api_base import AuditMixin, OrgScopedMixin
+from access.api_base import AuditMixin, OrgScopedMixin, revalidate
 from access.catalog import (
-    COMPETITIONS_MANAGE,
-    COMPETITIONS_RESULTS,
+    COMPETITIONS_EDIT,
     COMPETITIONS_VIEW,
+    RESULTS_EDIT,
     RESULTS_VIEW,
 )
 from access.modules import module_on
 from audit.log import diff, record, snapshot
 from core.webslug import take_from_attrs
 from members.models import Membership
-from members.personsearch import filter_names, ordered
+from members.personsearch import filter_names, ordered, umlaut_variants
 from organizations.models import Department, Organization
 
 from . import awards, bird, report, services
@@ -60,7 +60,6 @@ from .starters import (
     _person_name,
     _starter_data,
     _starters_with_values,
-    _umlaut_variants,
     _units,
     create_starter,
     delete_starter,
@@ -86,18 +85,18 @@ class _Mixin(OrgScopedMixin):
         perms = self.org_permissions
         # Lesen: Wettbewerbe oder Ergebnisse lesen; Ändern: Wettbewerbe bearbeiten bzw.
         # bei Ergebnissen auch Ergebnisse bearbeiten (konzepte/berechtigungen.md)
-        readable = {COMPETITIONS_VIEW, RESULTS_VIEW, COMPETITIONS_MANAGE, COMPETITIONS_RESULTS}
+        readable = {COMPETITIONS_VIEW, RESULTS_VIEW, COMPETITIONS_EDIT, RESULTS_EDIT}
         if not (readable & perms):
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
         if request.method not in ("GET", "HEAD", "OPTIONS"):
-            if self.manage_only and COMPETITIONS_MANAGE not in perms:
+            if self.manage_only and COMPETITIONS_EDIT not in perms:
                 raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
-            if not ({COMPETITIONS_MANAGE, COMPETITIONS_RESULTS} & perms):
+            if not ({COMPETITIONS_EDIT, RESULTS_EDIT} & perms):
                 raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
 
     @property
     def can_manage(self) -> bool:
-        return COMPETITIONS_MANAGE in self.org_permissions
+        return COMPETITIONS_EDIT in self.org_permissions
 
     def competition(self, pk) -> Competition:
         return get_object_or_404(Competition, pk=pk, organization=self.org)
@@ -578,7 +577,7 @@ class CompetitionViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
             event_views.create_event(self, comp)
 
     def retrieve(self, request, *args, **kwargs):
-        from access.catalog import EVENTS_MANAGE
+        from access.catalog import EVENTS_EDIT
 
         from . import event_views
 
@@ -594,9 +593,7 @@ class CompetitionViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
         ]
         data["can_manage"] = self.can_manage
         # Standzugang anlegen: auch mit „Ergebnisse erfassen“ (stand_views.StandAccessListView)
-        data["can_stand_access"] = bool(
-            {COMPETITIONS_MANAGE, COMPETITIONS_RESULTS} & self.org_permissions
-        )
+        data["can_stand_access"] = bool({COMPETITIONS_EDIT, RESULTS_EDIT} & self.org_permissions)
         from .program_views import ProgramSerializer
 
         data["programs"] = ProgramSerializer(comp.programs.all(), many=True).data
@@ -611,7 +608,7 @@ class CompetitionViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
         data["from_call"] = _from_internal_call(comp)
         data["event_info"] = event_views.event_info(comp.event)
         on = event_views.calendar_on(self.org)
-        data["calendar"] = {"on": on, "can_create": on and EVENTS_MANAGE in self.org_permissions}
+        data["calendar"] = {"on": on, "can_create": on and EVENTS_EDIT in self.org_permissions}
         return Response(data)
 
 
@@ -638,7 +635,7 @@ class ScoringViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
     def perform_create(self, serializer):
         comp = Competition.objects.select_for_update().get(pk=serializer.context["competition"].pk)
         serializer.context["competition"] = comp
-        fresh = self._revalidate(serializer)
+        fresh = revalidate(serializer)
         super().perform_create(fresh)
         serializer.instance = fresh.instance
         from .target_views import recompute_all
@@ -650,7 +647,7 @@ class ScoringViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
     def perform_update(self, serializer):
         comp = Competition.objects.select_for_update().get(pk=serializer.instance.competition_id)
         serializer.context["competition"] = comp
-        super().perform_update(self._revalidate(serializer))
+        super().perform_update(revalidate(serializer))
 
     @transaction.atomic
     def perform_destroy(self, instance):
@@ -825,7 +822,7 @@ class CandidatesView(_Mixin, APIView):
             .filter(Q(periods__exit_date__isnull=True) | Q(periods__exit_date__gte=on))
             .distinct()
         )
-        qs = filter_names(qs, term, variants=_umlaut_variants)
+        qs = filter_names(qs, term, variants=umlaut_variants)
         rows = list(ordered(qs.select_related("person"), limit=12))
         taken = dict(comp.starters.filter(membership__in=rows).values_list("membership_id", "pk"))
         units = dict(Department.objects.filter(organization=self.org).values_list("pk", "name"))

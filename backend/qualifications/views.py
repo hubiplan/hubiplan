@@ -12,7 +12,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import AuditMixin, OrgScopedMixin
-from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW, ORG_EDIT
+from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW, SETTINGS_EDIT
 from access.reorder import reorder_response
 from audit.log import diff, record, snapshot
 from core.versioning import lock_and_check
@@ -97,7 +97,7 @@ class TypeViewSet(_ModuleMixin, OrgScopedMixin, AuditMixin, viewsets.ModelViewSe
 
     serializer_class = TypeSerializer
     allowed_org_types = ORG_TYPES
-    write_permission = ORG_EDIT
+    write_permission = SETTINGS_EDIT
     http_method_names = ["get", "post", "patch", "delete", "options", "head"]
 
     def get_queryset(self):

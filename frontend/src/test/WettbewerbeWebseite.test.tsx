@@ -37,7 +37,7 @@ it('zeigt bestehende Preisplatz-Auswahl und speichert sie weiter kompatibel', as
     series: null,
     certificate_template: null,
   }
-  const org = testOrg({ permissions: ['competitions.manage'], modules: ['competitions'] })
+  const org = testOrg({ permissions: ['competitions.edit'], modules: ['competitions'] })
   const calls = fakeApi({
     'GET /_allauth/browser/v1/auth/session': () => ({
       status: 200,

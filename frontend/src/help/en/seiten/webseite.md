@@ -2,7 +2,7 @@
 key: page.website
 titel: Website › Overview
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite]
 siehe: [guide.website_design, guide.website_publish]
 stichworte: [website, homepage, publish, language, search engines, AI assistants]

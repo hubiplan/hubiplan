@@ -9,7 +9,7 @@ import { fakeApi, testOrg, testUser } from './fakeApi.ts'
 
 const SESSION = 'GET /_allauth/browser/v1/auth/session'
 const loggedIn = () => ({ status: 200, body: { status: 200, data: { user: testUser } } })
-const ORG = testOrg({ permissions: ['audit.view', 'org.edit'] })
+const ORG = testOrg({ permissions: ['audit.view', 'settings.edit'] })
 const base = '/api/orgs/7'
 
 function renderAt(path: string) {

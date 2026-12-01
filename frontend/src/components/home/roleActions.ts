@@ -4,7 +4,6 @@
 // die Reihenfolge fest. Gespeichert wird je Arbeitsbereich (scope) nur die Liste der Schlüssel.
 import { PERM } from '../../api/orgs.ts'
 import type { OrgSummary } from '../../api/orgs.ts'
-import { DEPT_PERM } from '../../api/portal.ts'
 import type { DeptSummary } from '../../api/portal.ts'
 import { canWriteCirculars } from '../../pages/circulars/access.ts'
 import { financeAccess } from '../../pages/finanzen/access.ts'
@@ -131,7 +130,7 @@ export function actionCatalog(org: OrgSummary): CatalogAction[] {
         label: t('Beitragslauf vorbereiten'),
       },
     on('events') &&
-      can(PERM.eventsManage) && {
+      can(PERM.eventsEdit) && {
         group: plan,
         key: 'termin',
         to: '/termine?neu=1',
@@ -188,14 +187,14 @@ export function actionCatalog(org: OrgSummary): CatalogAction[] {
         label: t('Chronik ergänzen'),
       },
     on('competitions') &&
-      can(PERM.competitionsManage) && {
+      can(PERM.competitionsEdit) && {
         group: club,
         key: 'wettbewerb',
         to: '/wettbewerbe',
         label: t('Wettbewerb anlegen'),
       },
     on('competitions') &&
-      can(PERM.competitionsResults) && {
+      can(PERM.resultsEdit) && {
         group: club,
         key: 'ergebnisse',
         to: '/wettbewerbe',
@@ -216,14 +215,14 @@ export function actionCatalog(org: OrgSummary): CatalogAction[] {
       to: '/rundschreiben',
       label: t('Rundschreiben schreiben'),
     },
-    can(PERM.docsManage) && {
+    can(PERM.docsEdit) && {
       group: talk,
       key: 'dokument',
       to: '/dokumente',
       label: t('Dokument ablegen'),
     },
     on('website') &&
-      can(PERM.websiteContent) && {
+      can(PERM.webcontentEdit) && {
         group: talk,
         key: 'webseite',
         to: '/webseite/inhalte',
@@ -273,7 +272,7 @@ export function roleActionCandidates(org: OrgSummary): QuickAction[] {
     },
     // Vorstand
     on('events') &&
-      can(PERM.eventsManage) && { key: 'termin', to: '/termine?neu=1', label: t('Neuer Termin') },
+      can(PERM.eventsEdit) && { key: 'termin', to: '/termine?neu=1', label: t('Neuer Termin') },
     org.type === 'club' &&
       on('members') &&
       can(PERM.membersEdit) && {
@@ -314,7 +313,7 @@ export function deptActions(dept: DeptSummary): QuickAction[] {
 export function deptCatalog(dept: DeptSummary): CatalogAction[] {
   const group = t('Untereinheit')
   return [
-    ...(dept.events_enabled && dept.permissions.includes(DEPT_PERM.eventsManage)
+    ...(dept.events_enabled && dept.permissions.includes(PERM.eventsEdit)
       ? [{ group, key: 'einheit-termin', to: '/termine?neu=1', label: t('Termin der Einheit') }]
       : []),
     { group, key: 'einheit-mitglieder', to: '/abteilung', label: t('Mitglieder ansehen') },

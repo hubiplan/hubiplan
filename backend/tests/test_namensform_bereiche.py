@@ -155,7 +155,7 @@ def test_vorstand_voll_aktive_kurz_passive_voll(kapelle):
 @pytest.fixture
 def manager(kapelle, api):
     user = make_user("namensform@example.org")
-    give_role(user, kapelle["org"], permissions=["website.manage"], name="Webseite")
+    give_role(user, kapelle["org"], permissions=["website.edit"], name="Webseite")
     return api(user)
 
 
@@ -201,7 +201,7 @@ def test_neue_namensform_der_webseite(kapelle, manager):
 @pytest.fixture
 def ki_manager(club):  # noqa: F811
     user = make_user("ki-namensform@example.org", first_name="Max", last_name="Muster")
-    give_role(user, club, permissions=["website.manage", "mcp.connect"], name="Webseite")
+    give_role(user, club, permissions=["website.edit", "mcp.connect"], name="Webseite")
     return user
 
 

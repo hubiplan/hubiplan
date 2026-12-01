@@ -107,7 +107,7 @@ def test_meldung_rueckfrage_und_meldeschluss(api, orgs):
     org.enabled_modules = sorted({*org.enabled_modules, "entries"})
     org.save()
     melder = make_user("sport@example.org")
-    give_role(melder, org, permissions=["entries.submit"], name="Sportleiter")
+    give_role(melder, org, permissions=["entries.edit"], name="Sportleiter")
     today = timezone.localdate()
     with tenant_context(org.pk):
         frage = Call.objects.create(organization=org, title="Pokal", organizer="Bezirk")

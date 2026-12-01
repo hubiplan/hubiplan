@@ -27,24 +27,15 @@ from access.catalog import (
     BILLING_EDIT,
     BILLING_VIEW,
     CARDS_EDIT,
-    CARDS_MANAGE,
-    CIRCULARS_SEND,
+    CIRCULARS_EDIT,
     COMPETITIONS_EDIT,
-    COMPETITIONS_MANAGE,
-    COMPETITIONS_RESULTS,
-    DEPT_CIRCULARS_SEND,
-    DEPT_EVENTS_MANAGE,
-    DEPT_MEMBERS_EDIT,
-    DEPT_MEMBERS_VIEW,
     EVENTS_EDIT,
-    EVENTS_MANAGE,
     EVENTS_VIEW,
     FINANCE_EDIT,
     FINANCE_VIEW,
     MEMBERS_EDIT,
     MEMBERS_VIEW,
     PHOTOS_EDIT,
-    PHOTOS_MANAGE,
     RESULTS_EDIT,
 )
 from access.permissions import organizations_for
@@ -62,19 +53,15 @@ from .models import ADMIN_DAYS, Device, hash_token
 
 logger = logging.getLogger(__name__)
 
-# Rechte, für die es in der App etwas zu verwalten gibt. Seit den Bereichen mit Stufen
-# (Ralf 02.11.2026) gehen die neuen Codes mit; die früheren bleiben eine Fassung lang für
-# ältere App-Versionen. „Termine lesen“ allein macht noch keine Verwaltung in der App.
+# Rechte, für die es in der App etwas zu verwalten gibt (Bereiche mit Stufen, Ralf 02.11.2026).
+# „Termine lesen“ allein macht noch keine Verwaltung in der App.
 ADMIN_PERMISSIONS = (
     "todos.view",
     "todos.edit",
     MEMBERS_VIEW,
     MEMBERS_EDIT,
-    PHOTOS_MANAGE,
     PHOTOS_EDIT,
-    CARDS_MANAGE,
     CARDS_EDIT,
-    EVENTS_MANAGE,
     EVENTS_VIEW,
     EVENTS_EDIT,
     FINANCE_VIEW,
@@ -83,8 +70,6 @@ ADMIN_PERMISSIONS = (
     BILLING_EDIT,
     # Wettbewerbe: Standmodus in der App (konzepte/schiessen-android.md); nur wer Ergebnisse
     # erfassen darf, „lesen“ allein macht keine Verwaltung
-    COMPETITIONS_MANAGE,
-    COMPETITIONS_RESULTS,
     COMPETITIONS_EDIT,
     RESULTS_EDIT,
     # Vorstandsaufgaben unterwegs: Belegungsanfragen freigeben, Versammlung leiten
@@ -92,22 +77,19 @@ ADMIN_PERMISSIONS = (
     "bookings.edit",
     "meetings.edit",
     # Kurzmitteilung aus der App senden: geht nur mit freigeschalteter Verwaltung
-    CIRCULARS_SEND,
+    CIRCULARS_EDIT,
 )
 # Untereinheiten (Rollen nur dort, z. B. Zugführung): Pfad /api/app/v1/admin/d/<Untereinheit>/
 DEPT_ADMIN_PERMISSIONS = (
     "todos.view",
     "todos.edit",
-    DEPT_MEMBERS_VIEW,
-    DEPT_MEMBERS_EDIT,
-    DEPT_EVENTS_MANAGE,
     MEMBERS_VIEW,
     MEMBERS_EDIT,
     EVENTS_VIEW,
     EVENTS_EDIT,
     "bookings.edit",
     "meetings.edit",
-    DEPT_CIRCULARS_SEND,
+    CIRCULARS_EDIT,
 )
 ONLY_READING = {EVENTS_VIEW}
 # Freischalten: höchstens 5 Versuche je Gerät in 15 Minuten

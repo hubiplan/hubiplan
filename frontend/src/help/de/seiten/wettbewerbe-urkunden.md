@@ -2,7 +2,7 @@
 key: page.competitions_certificates
 titel: Wettbewerbe › Urkundenvorlagen
 modul: competitions
-rechte: [competitions.manage, competitions.results]
+rechte: [competitions.edit, results.edit]
 routen: [/wettbewerbe/urkunden]
 stichworte: [Urkunde, Vorlage, Druck]
 ---

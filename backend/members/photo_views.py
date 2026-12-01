@@ -17,7 +17,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.catalog import PHOTOS_MANAGE, PHOTOS_VIEW
+from access.catalog import PHOTOS_EDIT, PHOTOS_VIEW
 from audit.log import record
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import rls_bypass, tenant_context
@@ -54,7 +54,7 @@ def photo_info(membership: Membership, org_id: int) -> dict:
 
 class _PhotoView(_ClubMixin, APIView):
     read_permission = PHOTOS_VIEW
-    write_permission = PHOTOS_MANAGE
+    write_permission = PHOTOS_EDIT
     parser_classes = [MultiPartParser, FormParser, JSONParser]
 
     def membership(self) -> Membership:
@@ -79,7 +79,7 @@ class MemberPhotoView(_PhotoView):
     def get(self, request, org_id: int, pk: int):
         membership = self.membership()
         status_ = request.query_params.get("status", "approved")
-        if status_ == "pending" and PHOTOS_MANAGE not in self.org_permissions:
+        if status_ == "pending" and PHOTOS_EDIT not in self.org_permissions:
             raise Http404
         photo = MemberPhoto.objects.filter(membership=membership, status=status_).first()
         if photo is None:
@@ -198,7 +198,7 @@ class ConsentSerializer(serializers.Serializer):
 class PhotoConsentView(_PhotoView):
     """Einwilligung festhalten oder widerrufen (Widerruf löscht die Fotos)."""
 
-    write_permission = PHOTOS_MANAGE
+    write_permission = PHOTOS_EDIT
 
     @transaction.atomic
     def patch(self, request, org_id: int, pk: int):
@@ -246,7 +246,7 @@ def link_data(link: PhotoUploadLink) -> dict:
 class PhotoLinkView(_PhotoView):
     """Upload-Links eines Mitglieds anzeigen (GET) und erzeugen (POST)."""
 
-    read_permission = PHOTOS_MANAGE
+    read_permission = PHOTOS_EDIT
 
     def get(self, request, org_id: int, pk: int):
         membership = self.membership()

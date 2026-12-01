@@ -48,12 +48,6 @@ class BillingSettings(models.Model):
         "Abrechnungsrhythmus", max_length=12, choices=Rhythm.choices, default=Rhythm.YEARLY
     )
     due_days = models.PositiveSmallIntegerField("Zahlungsziel in Tagen", default=14)
-    # Alt (bis v2026.11): an/aus für „je angefangenem Monat“. Bleibt eine Fassung lang als
-    # Spiegel von pro_rata_step erhalten, damit die vorige Fassung weiterläuft.
-    pro_rata = models.BooleanField(
-        "Eintritt im laufenden Zeitraum anteilig berechnen (je angefangenem Monat)",
-        default=False,
-    )
     pro_rata_step = models.CharField(
         "Beitrag bei Eintritt im laufenden Zeitraum",
         max_length=10,
@@ -145,14 +139,6 @@ class BillingSettings(models.Model):
 
     def __str__(self) -> str:
         return f"Beitragseinstellungen {self.organization}"
-
-    def save(self, *args, **kwargs):
-        # Spiegel für die vorige Fassung (liest nur pro_rata)
-        self.pro_rata = self.pro_rata_step != ProRata.OFF
-        fields = kwargs.get("update_fields")
-        if fields is not None and "pro_rata_step" in fields and "pro_rata" not in fields:
-            kwargs["update_fields"] = [*fields, "pro_rata"]
-        super().save(*args, **kwargs)
 
     @property
     def periods(self) -> int:

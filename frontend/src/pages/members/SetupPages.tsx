@@ -67,7 +67,7 @@ function SettingsForm({
   children: (form: Form, detail: MemberSettings) => ReactNode
 }) {
   const { can, refresh } = useOrg()
-  const editable = can(PERM.orgEdit)
+  const editable = can(PERM.settingsEdit)
   const form = useForm(detail)
   const auto = useAutoSave(
     form,

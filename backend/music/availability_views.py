@@ -10,6 +10,7 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import revalidate
 from audit.log import record
 from changes import idempotency
 from core.tenancy import tenant_context
@@ -62,7 +63,7 @@ class AbsenceViewSet(MusicViewSet):
     @transaction.atomic
     def perform_create(self, serializer):
         Musician.objects.select_for_update().get(pk=serializer.validated_data["musician"].pk)
-        fresh = self._revalidate(serializer)
+        fresh = revalidate(serializer)
         super().perform_create(fresh)
         serializer.instance = fresh.instance
 
@@ -70,7 +71,7 @@ class AbsenceViewSet(MusicViewSet):
     def perform_update(self, serializer):
         Musician.objects.select_for_update().get(pk=serializer.instance.musician_id)
         self._lock_and_refresh(serializer.instance)
-        super().perform_update(self._revalidate(serializer))
+        super().perform_update(revalidate(serializer))
 
     @transaction.atomic
     def perform_destroy(self, instance):

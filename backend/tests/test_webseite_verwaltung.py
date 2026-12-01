@@ -69,7 +69,7 @@ class TestModul:
     def test_untereinheit_hat_keine_webseite(self, orgs, board_a, api):
         unit = Department.objects.create(organization=orgs["a"], parent=orgs["a"], name="Zug 1")
         user = make_user("zug@example.org")
-        give_role(user, unit, permissions=["roles.manage"])
+        give_role(user, unit, permissions=["roles.edit"])
         assert api(user).get(url(unit)).status_code == 404
 
     def test_ohne_recht_nicht_sichtbar(self, orgs, api, site):
@@ -79,7 +79,7 @@ class TestModul:
 
     def test_redakteur_liest_aber_aendert_nichts(self, orgs, api, site):
         user = make_user("schrift@example.org")
-        give_role(user, orgs["a"], permissions=["website.content"], name="Schriftführer")
+        give_role(user, orgs["a"], permissions=["webcontent.edit"], name="Schriftführer")
         c = api(user)
         data = c.get(url(orgs["a"])).json()
         assert data["can_manage"] is False and data["can_edit_content"] is True

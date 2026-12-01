@@ -2,7 +2,7 @@
 key: guide.document_upload
 titel: Dokument ablegen und freigeben
 modul: docs
-rechte: [docs.manage]
+rechte: [docs.edit]
 routen: [/dokumente]
 stichworte: [Datei, hochladen, Ordner, Protokoll, freigeben]
 ---

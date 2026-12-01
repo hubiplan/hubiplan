@@ -2,7 +2,7 @@
 key: page.website_privacy
 titel: Webseite › Datenschutzhinweise
 modul: website
-rechte: [website.manage]
+rechte: [website.edit]
 routen: [/webseite/datenschutz]
 siehe: [guide.website_publish]
 stichworte: [Datenschutz, Datenschutzerklärung, Datenschutzhinweise, DSGVO]

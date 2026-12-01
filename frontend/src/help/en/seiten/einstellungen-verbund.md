@@ -1,7 +1,7 @@
 ---
 key: page.settings_peering
 titel: Settings › Network
-rechte: [peering.manage]
+rechte: [peering.edit]
 routen: [/einstellungen/verbund]
 siehe: [guide.unit_create]
 stichworte: [network, instance, partner, exchange]

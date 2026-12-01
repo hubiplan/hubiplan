@@ -9,10 +9,10 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from access.catalog import (
-    COMPETITIONS_MANAGE,
-    COMPETITIONS_RESULTS,
+    COMPETITIONS_EDIT,
     COMPETITIONS_VIEW,
     MEMBERS_VIEW,
+    RESULTS_EDIT,
     RESULTS_VIEW,
 )
 from members.models import Membership
@@ -83,7 +83,7 @@ class MemberStatisticsView(OrgScopedMixin, APIView):
         )
         data = competition_statistics(self.org, person_id=membership.person_id, **_query(request))
         data["can_open"] = bool(
-            {COMPETITIONS_MANAGE, COMPETITIONS_RESULTS, COMPETITIONS_VIEW, RESULTS_VIEW}
+            {COMPETITIONS_EDIT, RESULTS_EDIT, COMPETITIONS_VIEW, RESULTS_VIEW}
             & self.org_permissions
         )
         return Response(data)

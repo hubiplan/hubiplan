@@ -23,19 +23,17 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from access.catalog import (
+    CALLS_EDIT,
     CALLS_VIEW,
-    DEPT_ENTRIES_SUBMIT,
-    DEPT_MEMBERS_VIEW,
-    ENTRIES_MANAGE,
-    ENTRIES_SUBMIT,
+    ENTRIES_EDIT,
     ENTRIES_VIEW,
-    EVENTS_MANAGE,
+    EVENTS_EDIT,
     MEMBERS_VIEW,
 )
 from audit.log import diff, record, snapshot
 from core.tenancy import scope_of, set_rls
 from members.models import Membership
-from members.personsearch import filter_names, ordered
+from members.personsearch import filter_names, ordered, umlaut_variants
 from organizations.models import Department, Organization
 from organizations.platform_public import instance_name
 
@@ -89,14 +87,14 @@ class _Mixin(OrgScopedMixin):
             # sie wie die Rechte zum Bearbeiten; Ändern bleibt diesen vorbehalten.
             perms = set(self.org_permissions)
             if ENTRIES_VIEW in perms:
-                perms.add(ENTRIES_SUBMIT)
+                perms.add(ENTRIES_EDIT)
             if CALLS_VIEW in perms:
-                perms.add(ENTRIES_MANAGE)
+                perms.add(CALLS_EDIT)
             self.org_permissions = perms
-        if not self.org_permissions & {ENTRIES_SUBMIT, ENTRIES_MANAGE}:
+        if not self.org_permissions & {ENTRIES_EDIT, CALLS_EDIT}:
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
         if self._unit_id is not None:
-            if ENTRIES_MANAGE not in self.org_permissions:
+            if CALLS_EDIT not in self.org_permissions:
                 raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
             self.department = get_object_or_404(Department, pk=self._unit_id, organization=self.org)
 
@@ -110,7 +108,7 @@ class _Mixin(OrgScopedMixin):
         if not {MODULE, "calls"} & set(ctx.club.enabled_modules or []):
             raise NotFound(gettext("Das Modul Meldungen ist nicht freigeschaltet."))
         reading = request.method in ("GET", "HEAD", "OPTIONS")
-        if DEPT_ENTRIES_SUBMIT not in ctx.permissions and not (
+        if ENTRIES_EDIT not in ctx.permissions and not (
             reading and ENTRIES_VIEW in ctx.permissions
         ):
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
@@ -118,8 +116,8 @@ class _Mixin(OrgScopedMixin):
         self.department = ctx.department
         self.unit_side = True
         # Mitglieder auswählen: nur aus der eigenen Untereinheit (Datenschutz)
-        self.org_permissions = {ENTRIES_SUBMIT} | (
-            {MEMBERS_VIEW} if DEPT_MEMBERS_VIEW in ctx.permissions else set()
+        self.org_permissions = {ENTRIES_EDIT} | (
+            {MEMBERS_VIEW} if MEMBERS_VIEW in ctx.permissions else set()
         )
         set_rls(self.org.pk, request.user.pk, scope_id=scope_of(self.org.pk))
 
@@ -134,7 +132,7 @@ class _Mixin(OrgScopedMixin):
             raise PermissionDenied(gettext("Die Ausschreibung ändert nur der Veranstalter."))
         if internal is None:
             internal = call.internal if call else False
-        needed = ENTRIES_MANAGE if internal else ENTRIES_SUBMIT
+        needed = CALLS_EDIT if internal else ENTRIES_EDIT
         if needed not in self.org_permissions:
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
 
@@ -144,7 +142,7 @@ class _Mixin(OrgScopedMixin):
             not call.internal or self.department.pk not in services.addressed_units(call)
         ):
             raise NotFound()
-        if self.department is None and call.internal and ENTRIES_MANAGE not in self.org_permissions:
+        if self.department is None and call.internal and CALLS_EDIT not in self.org_permissions:
             raise NotFound()
         return call
 
@@ -332,7 +330,7 @@ class CallsView(_Mixin, APIView):
                 for c in calls.filter(internal=True)
                 if self.department.pk in services.addressed_units(c)
             ]
-        elif ENTRIES_MANAGE not in self.org_permissions:
+        elif CALLS_EDIT not in self.org_permissions:
             calls = calls.filter(internal=False)
         out = []
         for c in calls:
@@ -377,7 +375,7 @@ def _call_detail(view: _Mixin, call: Call) -> dict:
 
     on = event_services.module_on(view.org)
     data["event"] = event_info(call.event) if call.event_id else None
-    data["calendar"] = {"on": on, "can_create": on and EVENTS_MANAGE in view.org_permissions}
+    data["calendar"] = {"on": on, "can_create": on and EVENTS_EDIT in view.org_permissions}
     return data
 
 
@@ -964,7 +962,7 @@ class CandidatesView(_Mixin, APIView):
                 .filter(Q(periods__exit_date__isnull=True) | Q(periods__exit_date__gte=on))
                 .distinct()
             )
-        qs = filter_names(qs, term, variants=_umlaut_variants)
+        qs = filter_names(qs, term, variants=umlaut_variants)
         rows = list(ordered(qs.select_related("person"), limit=15))
         infos = services.person_infos(self.org, [m.pk for m in rows], on)
         entry = self.find_entry(call)
@@ -992,15 +990,6 @@ class CandidatesView(_Mixin, APIView):
                 for m in rows
             ]
         )
-
-
-def _umlaut_variants(word: str) -> set[str]:
-    w = word.lower()
-    pairs = (("ae", "ä"), ("oe", "ö"), ("ue", "ü"), ("ss", "ß"))
-    out = {w}
-    for a, b in pairs:
-        out |= {v.replace(a, b) for v in list(out)} | {v.replace(b, a) for v in list(out)}
-    return out
 
 
 class OptionsView(_Mixin, APIView):

@@ -13,15 +13,12 @@ from access.api_base import OrgScopedMixin
 from access.catalog import (
     AUDIT_VIEW,
     BILLING_EDIT,
-    DEPT_DOCS_MANAGE,
-    DEPT_EVENTS_MANAGE,
-    DEPT_MEMBERS_EDIT,
-    DEPT_ROLES_MANAGE,
-    DOCS_MANAGE,
-    EVENTS_MANAGE,
+    DOCS_EDIT,
+    EVENTS_EDIT,
     FINANCE_EDIT,
     MEMBERS_EDIT,
-    ORG_EDIT,
+    ROLES_EDIT,
+    SETTINGS_EDIT,
     THEME_EDIT,
 )
 from portal.views import DepartmentScopedMixin
@@ -32,34 +29,34 @@ from .undo import UndoProblem, undo
 
 # Welche Berechtigung (eine davon) braucht, wer Änderungen an diesen Daten zurücknimmt?
 NEEDED: dict[str, set[str]] = {
-    "members.membertype": {ORG_EDIT},
-    "customfields.fielddefinition": {ORG_EDIT},
+    "members.membertype": {SETTINGS_EDIT},
+    "customfields.fielddefinition": {SETTINGS_EDIT},
     # Nur Rollen und Inhaber von Untereinheiten (die übrigen sperren das Paket)
-    "access.role": {ORG_EDIT},
+    "access.role": {SETTINGS_EDIT},
     "access.roleassignment": {MEMBERS_EDIT},
 }
 NEEDED_BY_APP: dict[str, set[str]] = {
-    "organizations": {ORG_EDIT},
+    "organizations": {SETTINGS_EDIT},
     "members": {MEMBERS_EDIT},
     "customfields": {MEMBERS_EDIT},
-    "events": {EVENTS_MANAGE},
+    "events": {EVENTS_EDIT},
     "finance": {FINANCE_EDIT},
     "billing": {BILLING_EDIT},
-    "documents": {DOCS_MANAGE},
+    "documents": {DOCS_EDIT},
 }
 
 # Im Abteilungsbereich: nur eigene Änderungen, mit den Rechten der Abteilung
 DEPT_NEEDED: dict[str, str] = {
-    "access.role": DEPT_ROLES_MANAGE,
-    "access.roleassignment": DEPT_ROLES_MANAGE,
-    "events.event": DEPT_EVENTS_MANAGE,
-    "events.eventexception": DEPT_EVENTS_MANAGE,
-    "events.eventresponse": DEPT_EVENTS_MANAGE,
+    "access.role": ROLES_EDIT,
+    "access.roleassignment": ROLES_EDIT,
+    "events.event": EVENTS_EDIT,
+    "events.eventexception": EVENTS_EDIT,
+    "events.eventresponse": EVENTS_EDIT,
 }
 DEPT_NEEDED_BY_APP: dict[str, str] = {
-    "members": DEPT_MEMBERS_EDIT,
-    "customfields": DEPT_MEMBERS_EDIT,
-    "documents": DEPT_DOCS_MANAGE,
+    "members": MEMBERS_EDIT,
+    "customfields": MEMBERS_EDIT,
+    "documents": DOCS_EDIT,
 }
 
 
@@ -84,7 +81,7 @@ def needed_for(label: str, fields: set[str]) -> set[str]:
     """Rechte (eines davon), die eine Rücknahme dieser Felder braucht; leer = verboten."""
     if label == "organizations.organization":
         # Gestaltungsrecht nur, wenn ausschließlich Darstellungsfelder betroffen sind
-        return {ORG_EDIT, THEME_EDIT} if fields and fields <= THEME_FIELDS else {ORG_EDIT}
+        return {SETTINGS_EDIT, THEME_EDIT} if fields and fields <= THEME_FIELDS else {SETTINGS_EDIT}
     return NEEDED.get(label) or NEEDED_BY_APP.get(label.split(".")[0], set())
 
 

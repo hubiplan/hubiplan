@@ -24,7 +24,7 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.catalog import WEBSITE_MANAGE
+from access.catalog import WEBSITE_EDIT
 from audit.log import record
 from core.tenancy import rls_bypass
 
@@ -103,11 +103,11 @@ class _PackageMixin(_WebsiteMixin):
         return can_import_designs(self.request.user)
 
     def require_manage(self):
-        if WEBSITE_MANAGE not in self.org_permissions:
+        if WEBSITE_EDIT not in self.org_permissions:
             raise PermissionDenied(_("Designpakete spielt ein, wer die Webseite verwaltet."))
 
     def require_admin(self):
-        if WEBSITE_MANAGE not in self.org_permissions or not self.is_admin():
+        if WEBSITE_EDIT not in self.org_permissions or not self.is_admin():
             raise PermissionDenied(_("Designpakete spielen nur Plattformverwalter ein."))
 
     def visible(self):
@@ -317,7 +317,7 @@ class DesignPackageExportView(_PackageMixin, APIView):
     """GET: Paket als ZIP (zum Sichern und Übertragen auf eine andere Installation)."""
 
     def get(self, request, org_id: int, key: str):
-        if WEBSITE_MANAGE not in self.org_permissions:
+        if WEBSITE_EDIT not in self.org_permissions:
             raise NotFound()
         website = self.website()
         package = self.package(key)

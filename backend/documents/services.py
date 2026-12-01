@@ -180,19 +180,19 @@ class Viewer:
 
 
 def org_viewer(org: Organization, perms: set[str]) -> Viewer:
-    from access.catalog import DOCS_MANAGE
+    from access.catalog import DOCS_EDIT
 
-    return Viewer(org=org, kind="org", can_manage=DOCS_MANAGE in perms)
+    return Viewer(org=org, kind="org", can_manage=DOCS_EDIT in perms)
 
 
 def department_viewer(ctx) -> Viewer:
-    from access.catalog import DEPT_DOCS_MANAGE
+    from access.catalog import DOCS_EDIT
 
     return Viewer(
         org=ctx.club,
         kind="department",
         department=ctx.department,
-        can_manage=DEPT_DOCS_MANAGE in ctx.permissions,
+        can_manage=DOCS_EDIT in ctx.permissions,
     )
 
 

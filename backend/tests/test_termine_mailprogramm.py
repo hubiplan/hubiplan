@@ -349,7 +349,7 @@ class TestEinladungAnVerteiler:
 
         create_list(api(board_a), base(cal["a"]))
         writer = make_user("schreiber@example.org")
-        give_role(writer, cal["a"], name="Rundschreiben", permissions=["circulars.send"])
+        give_role(writer, cal["a"], name="Rundschreiben", permissions=["circulars.edit"])
         entry = inbound.process_message(
             invitation(ics(organizer=writer.email), sender=writer.email)
         )

@@ -25,7 +25,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import AuditMixin, OrgScopedMixin
-from access.catalog import ROLES_MANAGE
+from access.catalog import ROLES_EDIT
 from accounts import step_up
 from accounts.mfa import encrypt
 from audit.log import record
@@ -632,8 +632,8 @@ def mapping_changed(client: Client, serializer: ClientSerializer) -> bool:
 
 class ClientViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
     serializer_class = ClientSerializer
-    read_permission = ROLES_MANAGE
-    write_permission = ROLES_MANAGE
+    read_permission = ROLES_EDIT
+    write_permission = ROLES_EDIT
     allowed_org_types = ("club", "federation")
 
     def get_queryset(self):
@@ -834,7 +834,7 @@ def notify_role_managers(org, client, actor, changed: list[str]) -> None:
         .active()
         .select_related("user")
     }
-    recipients = [u for u in users if u.is_active and ROLES_MANAGE in permissions_in(u, org)]
+    recipients = [u for u in users if u.is_active and ROLES_EDIT in permissions_in(u, org)]
     from django.utils.translation import gettext_noop
 
     labels = {

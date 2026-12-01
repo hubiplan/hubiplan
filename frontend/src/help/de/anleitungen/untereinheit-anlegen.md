@@ -1,7 +1,7 @@
 ---
 key: guide.unit_create
 titel: Untereinheit anlegen
-rechte: [org.edit]
+rechte: [settings.edit]
 routen: [/untereinheiten]
 reihe: 10
 stichworte: [Zug, Abteilung, Kompanie, Mannschaft, Gruppe, Wappen]

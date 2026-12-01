@@ -27,7 +27,7 @@ import unicodedata
 
 from django.utils.translation import gettext
 
-from exchange.reading import ReadError, read_table
+from exchange.reading import ReadError, map_columns, read_table
 from members.models import Membership
 
 from .models import Dignity, Reign
@@ -65,16 +65,6 @@ def name_keys(text: str) -> set[str]:
         last, first = raw.split(",", 1)
         keys.add(_plain(f"{first} {last}"))
     return {k for k in keys if k}
-
-
-def map_columns(headers: list[str]) -> dict[str, int]:
-    result: dict[str, int] = {}
-    for index, header in enumerate(headers):
-        h = str(header).strip().lower()
-        for target, names in COLUMNS.items():
-            if target not in result and h in names:
-                result[target] = index
-    return result
 
 
 class Matcher:
@@ -191,7 +181,7 @@ def preview(org, path, file_name: str) -> dict:
         headers, rows = read_table(path, file_name)
     except ReadError as exc:
         return {"error": str(exc), "rows": []}
-    columns = map_columns(headers)
+    columns = map_columns(headers, COLUMNS)
     missing = [
         label
         for key, label in (("year", "Jahr"), ("dignity", "Würde"), ("name", "Name"))

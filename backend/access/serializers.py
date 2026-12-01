@@ -46,7 +46,6 @@ class RoleSerializer(serializers.ModelSerializer):
     def validate_permissions(self, value):
         org = self.context["org"]
         allowed = set(codes_for(org.type))
-        # Frühere Codes (ältere Oberflächen) nimmt die Schnittstelle eine Fassung lang an
         value = normalize(value)
         unknown = sorted(set(value) - allowed)
         if unknown:

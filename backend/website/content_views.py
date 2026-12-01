@@ -13,7 +13,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import ModelCleanMixin
-from access.catalog import CHRONICLE_EDIT, WEBSITE_CONTENT, WEBSITE_MANAGE
+from access.catalog import CHRONICLE_EDIT, WEBCONTENT_EDIT, WEBSITE_EDIT
 from access.modules import module_on
 from access.reorder import reorder_response
 from audit.log import diff, record, snapshot
@@ -42,7 +42,7 @@ class _ContentMixin(_WebsiteMixin):
         if self.via_chronicle:
             return
         if request.method not in ("GET", "HEAD", "OPTIONS") and not (
-            {WEBSITE_CONTENT, WEBSITE_MANAGE} & self.org_permissions
+            {WEBCONTENT_EDIT, WEBSITE_EDIT} & self.org_permissions
         ):
             raise NotFound()
 
@@ -320,7 +320,7 @@ class TextListView(_ContentMixin, APIView):
 
     def get(self, request, org_id: int):
         website = self.website()
-        can_edit = bool(self.org_permissions & {WEBSITE_CONTENT, WEBSITE_MANAGE})
+        can_edit = bool(self.org_permissions & {WEBCONTENT_EDIT, WEBSITE_EDIT})
         if can_edit:
             content.greeting(website)
         texts = WebsiteText.objects.filter(website=website).select_related("department", "event")
@@ -744,7 +744,7 @@ class ChronicleView(_ContentMixin, APIView):
         if not module_on(self.org, "chronicle"):
             raise NotFound()
         can_edit = CHRONICLE_EDIT in self.org_permissions or bool(
-            {WEBSITE_CONTENT, WEBSITE_MANAGE} & self.org_permissions
+            {WEBCONTENT_EDIT, WEBSITE_EDIT} & self.org_permissions
         )
         website = services.website_of(self.org)
         if website is None and can_edit:

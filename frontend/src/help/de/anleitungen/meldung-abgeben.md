@@ -2,7 +2,7 @@
 key: guide.entry_submit
 titel: Mannschaften zu einem Wettbewerb melden
 modul: entries
-rechte: [entries.submit]
+rechte: [entries.edit]
 routen: [/meldungen]
 reihe: 10
 stichworte: [Meldung, Ausschreibung, Turnier, Meldeschluss, Mannschaft]

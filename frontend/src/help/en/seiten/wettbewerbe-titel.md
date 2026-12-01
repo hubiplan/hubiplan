@@ -2,7 +2,7 @@
 key: page.competitions_titles
 titel: Competitions › Titles and winners
 modul: competitions
-rechte: [competitions.manage, competitions.results]
+rechte: [competitions.edit, results.edit]
 routen: [/wettbewerbe/titel]
 stichworte: [title, dignity, king, award]
 ---

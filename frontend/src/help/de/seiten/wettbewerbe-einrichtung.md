@@ -2,7 +2,7 @@
 key: page.competitions_setup
 titel: Wettbewerbe › Einrichtung
 modul: competitions
-rechte: [competitions.manage]
+rechte: [competitions.edit]
 routen: [/wettbewerbe/einrichtung]
 stichworte: [Schießinfrastruktur, Schießstand, Bahnen, Scheibe, Hochstand, Vogelschießen]
 ---

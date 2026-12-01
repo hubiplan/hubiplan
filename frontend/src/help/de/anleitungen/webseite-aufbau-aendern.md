@@ -2,7 +2,7 @@
 key: guide.website_structure
 titel: Menü und Seiten der Webseite ändern
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/aufbau]
 reihe: 30
 stichworte: [Webseite, Menü, Bereich, Reihenfolge]

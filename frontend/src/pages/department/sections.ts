@@ -1,6 +1,6 @@
 // Unterpunkte des Arbeitsbereichs einer Untereinheit in der Seitenleiste, wie bei allen
 // anderen Bereichen (Menüprüfung 2, N-07; UX-Audit W09).
-import { DEPT_PERM } from '../../api/portal.ts'
+import { PERM } from '../../api/orgs.ts'
 import type { DeptSummary } from '../../api/portal.ts'
 import { t } from '../../i18n/index.ts'
 
@@ -8,26 +8,22 @@ export function departmentSections(dept: DeptSummary | null): { to: string; labe
   if (!dept) return []
   const can = (p: string) => dept.permissions.includes(p)
   return [
-    ...(can(DEPT_PERM.membersView) || !can(DEPT_PERM.invoicesView)
+    ...(can(PERM.membersView) || !can(PERM.billingView)
       ? [{ to: '/abteilung', label: t('Mitglieder') }]
       : []),
-    ...(can(DEPT_PERM.membersView)
-      ? [{ to: '/abteilung/entwicklung', label: t('Entwicklung') }]
-      : []),
-    ...(can(DEPT_PERM.invoicesView)
+    ...(can(PERM.membersView) ? [{ to: '/abteilung/entwicklung', label: t('Entwicklung') }] : []),
+    ...(can(PERM.billingView)
       ? [
           {
-            to: can(DEPT_PERM.membersView) ? '/abteilung/rechnungen' : '/abteilung',
+            to: can(PERM.membersView) ? '/abteilung/rechnungen' : '/abteilung',
             label: t('Rechnungen'),
           },
         ]
       : []),
-    ...(can(DEPT_PERM.rolesView) || can(DEPT_PERM.rolesManage)
+    ...(can(PERM.rolesView) || can(PERM.rolesEdit)
       ? [{ to: '/abteilung/rollen', label: t('Ämter') }]
       : []),
-    ...(can(DEPT_PERM.entriesSubmit)
-      ? [{ to: '/abteilung/meldungen', label: t('Meldungen') }]
-      : []),
-    ...(can(DEPT_PERM.export) ? [{ to: '/abteilung/export', label: t('Export') }] : []),
+    ...(can(PERM.entriesEdit) ? [{ to: '/abteilung/meldungen', label: t('Meldungen') }] : []),
+    ...(can(PERM.exportLists) ? [{ to: '/abteilung/export', label: t('Export') }] : []),
   ]
 }

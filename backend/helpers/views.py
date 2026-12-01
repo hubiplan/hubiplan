@@ -59,16 +59,9 @@ class Base(APIView):
         )
 
     def event(self, pk):
-        from events.models import Event
+        from events.services import scoped_event
 
-        if not pk:
-            return None
-        event = Event.objects.filter(
-            organization=self.scope.org, department_id=self.scope.department_id, pk=pk
-        ).first()
-        if event is None:
-            raise ValidationError({"event": _("Unbekannter Termin.")})
-        return event
+        return scoped_event(self.scope.org, self.scope.department_id, pk)
 
 
 def conflict():
@@ -176,8 +169,7 @@ def duty_data(duty: Duty, scope) -> dict:
 
 
 def can_callout(scope) -> bool:
-    codes = {"dept.circulars.send"} if scope.department_id else {"circulars.send", "circulars.edit"}
-    return bool(codes & scope.permissions)
+    return "circulars.edit" in scope.permissions
 
 
 def plan_data(plan: HelperPlan, scope, *, full=False, counts=None) -> dict:

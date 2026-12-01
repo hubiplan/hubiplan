@@ -6,7 +6,6 @@ import pytest
 
 from access.catalog import (
     AREAS,
-    NEW_TO_LEGACY,
     SWITCHABLE_MODULES,
     catalog_for,
     effective_for,
@@ -46,27 +45,19 @@ def test_each_module_hides_all_areas_and_restores_rights(orgs, module):
     enabled = permissions_in(user, org)
     enable(org, [m for m in SWITCHABLE_MODULES if m != module])
     assert not areas & {a["id"] for a in catalog_for("club", org)}
-    # Frühere Codes eines anderen Bereichs bleiben (entries.manage gehört zu calls.edit)
-    others = {
-        old
-        for new, olds in NEW_TO_LEGACY.items()
-        if new.rpartition(".")[0] not in areas
-        for old in olds
-    }
-    left = {c for c in permissions_in(user, org) if c.rpartition(".")[0] in areas}
-    assert not left - others
+    assert not {c for c in permissions_in(user, org) if c.rpartition(".")[0] in areas}
     role.refresh_from_db()
     assert role.permissions == stored
     enable(org, list(SWITCHABLE_MODULES))
     assert permissions_in(user, org) == enabled
 
 
-def test_members_extra_and_legacy_codes_are_blocked(orgs):
+def test_members_extra_codes_are_blocked(orgs):
     org = orgs["a"]
     enable(org, [])
-    codes = ["photos.manage", "cards.manage", "export.run", "events.manage", "website.manage"]
+    codes = ["photos.edit", "cards.edit", "export.lists", "events.edit", "website.edit"]
     assert effective_for(codes, org) == set()
-    assert effective_for(["dept.members.edit", "dept.export"], org, dept=True) == set()
+    assert effective_for(["members.edit", "export.lists"], org, dept=True) == set()
     catalog = catalog_for("club", org)
     assert "export.lists" not in {p["code"] for a in catalog for p in a["permissions"]}
     assert "logins" not in {a["id"] for a in catalog}
@@ -78,7 +69,7 @@ def test_api_cycle_preserves_hidden_rights_on_edit(orgs, board_a, api):
     client = api(board_a)
     enable(org, ["members", "music", "events"])
     role = Role.objects.create(
-        organization=org, name="Musikleitung", permissions=["music.edit", "events.manage"]
+        organization=org, name="Musikleitung", permissions=["music.edit", "events.edit"]
     )
     music_user = make_user("music@example.org")
     assignment = give_role(music_user, org, role.permissions, name="Musikrolle")
@@ -106,7 +97,7 @@ def test_api_cycle_preserves_hidden_rights_on_edit(orgs, board_a, api):
     }
     enable(org, ["members", "music", "events"])
     assert "music" in {a["id"] for a in client.get(catalog_url).json()}
-    assert {"music.edit", "events.manage"} <= permissions_in(music_user, org)
+    assert {"music.edit", "events.edit"} <= permissions_in(music_user, org)
     assignment.role.refresh_from_db()
     assert "music.edit" in assignment.role.permissions
 
@@ -116,7 +107,7 @@ def test_disabled_rights_cannot_be_added_to_new_role(orgs, board_a, api):
     enable(org, ["members"])
     response = api(board_a).post(
         f"/api/orgs/{org.pk}/roles/",
-        {"name": "Neu", "permissions": ["music.edit", "events.manage", "members.view"]},
+        {"name": "Neu", "permissions": ["music.edit", "events.edit", "members.view"]},
         content_type=JSON,
     )
     assert response.status_code == 201, response.content
@@ -152,9 +143,7 @@ def test_department_catalog_access_and_both_edit_paths(orgs, board_a, api):
     enable(org, [])
     ctx = department_contexts(user)[dept.pk]
     assert "roles.edit" in ctx.permissions
-    assert (
-        not {"events.edit", "dept.events.manage", "members.view", "dept.export"} & ctx.permissions
-    )
+    assert not {"events.edit", "members.view", "export.lists"} & ctx.permissions
     url = f"/api/depts/{dept.pk}/roles/"
     response = api(user).get(url)
     assert response.status_code == 200, response.content
@@ -168,7 +157,7 @@ def test_department_catalog_access_and_both_edit_paths(orgs, board_a, api):
         role.refresh_from_db()
         assert {"events.edit", "members.view", "export.lists"} <= set(role.permissions)
     enable(org, ["members", "events"])
-    assert {"dept.events.manage", "dept.export"} <= department_contexts(user)[dept.pk].permissions
+    assert {"events.edit", "export.lists"} <= department_contexts(user)[dept.pk].permissions
 
 
 def test_unit_workspace_cannot_bypass_parent_module_revocation(orgs):
@@ -192,7 +181,7 @@ def test_superuser_and_preview_do_not_restore_disabled_module(orgs, api):
     role = Role.objects.create(organization=org, name="Ansicht", permissions=["music.edit"])
     enable(org, [])
     assert "music.edit" not in permissions_in(user, org)
-    assert "platform.manage" in permissions_in(user, Organization.platform())
+    assert "platform.edit" in permissions_in(user, Organization.platform())
     client = api(user)
     response = client.post(f"/api/orgs/{org.pk}/ansicht/", {"role": role.pk}, content_type=JSON)
     assert response.status_code == 200
@@ -200,12 +189,11 @@ def test_superuser_and_preview_do_not_restore_disabled_module(orgs, api):
     assert summary["permissions"] == []
 
 
-def test_filter_does_not_expand_legacy_aliases_twice(orgs):
+def test_filter_keeps_only_held_codes(orgs):
     org = orgs["a"]
     enable(org, ["website"])
     user = make_user("website@example.org")
     give_role(user, org, ["website.edit"])
     perms = permissions_in(user, org)
-    assert "website.manage" in perms
+    assert "website.edit" in perms
     assert "webcontent.edit" not in perms
-    assert "website.content" not in perms

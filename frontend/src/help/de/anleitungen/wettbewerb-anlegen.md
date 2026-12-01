@@ -2,7 +2,7 @@
 key: guide.competition_create
 titel: Wettbewerb anlegen und auswerten
 modul: competitions
-rechte: [competitions.manage]
+rechte: [competitions.edit]
 routen: [/wettbewerbe]
 stichworte: [Schießen, Wettbewerb, Wertung, Rangliste, Urkunde]
 ---

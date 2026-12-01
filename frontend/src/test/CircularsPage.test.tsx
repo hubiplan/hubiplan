@@ -70,7 +70,7 @@ describe('Menüpunkt Rundschreiben', () => {
       [SESSION]: () => ({ status: 200, body: { status: 200, data: { user: testUser } } }),
       'GET /api/me/organizations/': () => ({
         status: 200,
-        body: [testOrg({ permissions: ['members.view', 'circulars.send'] })],
+        body: [testOrg({ permissions: ['members.view', 'circulars.edit'] })],
       }),
       'GET /api/orgs/7/circulars/': () => ({ status: 200, body: [] }),
       'GET /api/orgs/7/circulars/options/': () => ({ status: 200, body: {} }),
@@ -89,7 +89,7 @@ describe('Menüpunkt Rundschreiben', () => {
         status: 200,
         body: [
           testOrg({
-            permissions: ['members.view', 'circulars.view', 'circulars.send'],
+            permissions: ['members.view', 'circulars.view', 'circulars.edit'],
             parent_name: null,
             has_federation: false,
           }),

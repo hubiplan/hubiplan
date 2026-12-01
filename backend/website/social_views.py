@@ -17,7 +17,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.catalog import WEBSITE_CONTENT, WEBSITE_MANAGE
+from access.catalog import WEBCONTENT_EDIT, WEBSITE_EDIT
 from access.permissions import permissions_in
 from audit.log import record
 from core.tenancy import rls_bypass
@@ -170,7 +170,7 @@ class FeedListView(_WebsiteMixin, APIView):
                 "feeds": [feed_data(f) for f in feeds],
                 "redirect_uri": social.redirect_uri(unit=self.org),
                 "units": [{"id": u.pk, "name": u.name} for u in units],
-                "can_manage": WEBSITE_MANAGE in self.org_permissions,
+                "can_manage": WEBSITE_EDIT in self.org_permissions,
             }
         )
 
@@ -492,7 +492,7 @@ class SocialDraftListView(_ContentMixin, APIView):
         return Response(
             {
                 "drafts": [draft_data(self.org.pk, d, images) for d in drafts],
-                "can_manage": bool({WEBSITE_CONTENT, WEBSITE_MANAGE} & self.org_permissions),
+                "can_manage": bool({WEBCONTENT_EDIT, WEBSITE_EDIT} & self.org_permissions),
             }
         )
 
@@ -592,7 +592,7 @@ class CallbackView(APIView):
                         False, "Anmeldung abgelaufen, bitte neu verbinden.", base=back
                     )
                 )
-            if WEBSITE_MANAGE not in permissions_in(request.user, feed.organization):
+            if WEBSITE_EDIT not in permissions_in(request.user, feed.organization):
                 raise NotFound()
             if request.query_params.get("error"):
                 feed.oauth_state = ""

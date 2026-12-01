@@ -12,7 +12,7 @@ import { useDepartmentChoices } from '../../components/masterData.ts'
 
 export function SpinOffCard({ onChange }: { onChange: () => void }) {
   const org = useActiveOrg()
-  const canExport = org.permissions.includes(PERM.dataExport)
+  const canExport = org.permissions.includes(PERM.exportFull)
   const { data, reload } = useLoad(() => peeringApi.spinOffs(org.id), [org.id])
   const units = useDepartmentChoices(org.id)
   const [unit, setUnit] = useState('')

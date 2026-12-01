@@ -175,7 +175,7 @@ describe('Vogelschießen am Stand', () => {
   beforeEach(() => localStorage.clear())
 
   it('Schuss und Pfand gefallen gehen in die Warteschlange und an den Server', async () => {
-    const org = testOrg({ permissions: ['competitions.results'], modules: ['competitions'] })
+    const org = testOrg({ permissions: ['results.edit'], modules: ['competitions'] })
     const seen: BirdState['recent'] = []
     const calls = fakeApi({
       [SESSION]: () => ({ status: 200, body: { status: 200, data: { user: testUser } } }),
@@ -229,7 +229,7 @@ describe('Vogelschießen am Stand', () => {
   })
 
   function standRoutes(d: object, state: BirdState) {
-    const org = testOrg({ permissions: ['competitions.results'], modules: ['competitions'] })
+    const org = testOrg({ permissions: ['results.edit'], modules: ['competitions'] })
     return fakeApi({
       [SESSION]: () => ({ status: 200, body: { status: 200, data: { user: testUser } } }),
       'GET /api/me/organizations/': () => ({ status: 200, body: [org] }),

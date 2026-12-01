@@ -8,7 +8,7 @@ from rest_framework.decorators import action
 from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 
-from access.api_base import AuditMixin, OrgScopedMixin
+from access.api_base import AuditMixin, OrgScopedMixin, revalidate
 from billing.models import BusinessPartner
 from events import services
 
@@ -499,7 +499,7 @@ class PerformanceChildViewSet(MusicViewSet):
         self.lock_performance(serializer.validated_data["performance"].pk)
         if self.serializer_class.Meta.model is Assignment:
             Musician.objects.select_for_update().get(pk=serializer.validated_data["musician"].pk)
-        fresh = self._revalidate(serializer)
+        fresh = revalidate(serializer)
         super().perform_create(fresh)
         serializer.instance = fresh.instance
 
@@ -509,7 +509,7 @@ class PerformanceChildViewSet(MusicViewSet):
         if isinstance(serializer.instance, Assignment):
             Musician.objects.select_for_update().get(pk=serializer.instance.musician_id)
         self._lock_and_refresh(serializer.instance)
-        super().perform_update(self._revalidate(serializer))
+        super().perform_update(revalidate(serializer))
 
     @transaction.atomic
     def perform_destroy(self, instance):

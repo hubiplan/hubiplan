@@ -8,7 +8,7 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers, viewsets
 from rest_framework.exceptions import ValidationError
 
-from access.api_base import AuditMixin
+from access.api_base import AuditMixin, revalidate
 
 from . import target_views, targets
 from .models import Competition, Score, Scoring, ShootingProgram
@@ -187,13 +187,13 @@ class ProgramViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
     def perform_update(self, serializer):
         comp = Competition.objects.select_for_update().get(pk=serializer.instance.competition_id)
         serializer.context["competition"] = comp
-        super().perform_update(self._revalidate(serializer))
+        super().perform_update(revalidate(serializer))
 
     @transaction.atomic
     def perform_create(self, serializer):
         comp = Competition.objects.select_for_update().get(pk=serializer.context["competition"].pk)
         serializer.context["competition"] = comp
-        fresh = self._revalidate(serializer)
+        fresh = revalidate(serializer)
         super().perform_create(fresh)
         serializer.instance = fresh.instance
 

@@ -1,7 +1,7 @@
 ---
 key: guide.appearance
 titel: Set the colours and logo of the club
-rechte: [org.edit]
+rechte: [settings.edit]
 routen: [/einstellungen/erscheinungsbild]
 reihe: 20
 stichworte: [club colours, crest, logo, palette, dark mode, style guide]

@@ -2,7 +2,7 @@
 key: page.platform
 titel: Platform
 modul: platform
-rechte: [platform.manage]
+rechte: [platform.edit]
 routen: [/plattform]
 stichworte: [platform, create club, umbrella association, enable modules, self-update]
 ---

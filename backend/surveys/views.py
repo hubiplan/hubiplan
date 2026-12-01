@@ -55,16 +55,9 @@ class Base(APIView):
         return get_object_or_404(qs, pk=pk)
 
     def event(self, pk):
-        from events.models import Event
+        from events.services import scoped_event
 
-        if not pk:
-            return None
-        event = Event.objects.filter(
-            organization=self.scope.org, department_id=self.scope.department_id, pk=pk
-        ).first()
-        if event is None:
-            raise ValidationError({"event": _("Unbekannter Termin.")})
-        return event
+        return scoped_event(self.scope.org, self.scope.department_id, pk)
 
     def department(self):
         from organizations.models import Department
@@ -75,30 +68,7 @@ class Base(APIView):
 
 
 def can_create_event(scope) -> bool:
-    codes = {"dept.events.manage"} if scope.department_id else {"events.manage", "events.edit"}
-    return scope.can_edit and bool(codes & scope.permissions)
-
-
-def question_data(q: SurveyQuestion) -> dict:
-    return {
-        "id": q.pk,
-        "kind": q.kind,
-        "text": q.text,
-        "required": q.required,
-        "max_choices": q.max_choices,
-        "allow_maybe": q.allow_maybe,
-        "options": [
-            {
-                "id": o.pk,
-                "label": o.label,
-                "starts_at": o.starts_at,
-                "ends_at": o.ends_at,
-                "all_day": o.all_day,
-                "capacity": o.capacity,
-            }
-            for o in q.options.all()
-        ],
-    }
+    return scope.can_edit and "events.edit" in scope.permissions
 
 
 def survey_data(survey: Survey, scope, *, full=False, count=None) -> dict:
@@ -132,7 +102,9 @@ def survey_data(survey: Survey, scope, *, full=False, count=None) -> dict:
         "can_create_event": can_create_event(scope),
     }
     if full:
-        data["questions"] = [question_data(q) for q in survey.questions.prefetch_related("options")]
+        data["questions"] = [
+            services.question_data(q) for q in survey.questions.prefetch_related("options")
+        ]
         if status != Survey.Status.DRAFT and survey.purged_at is None:
             ids = services.eligible_ids(survey) if status == Survey.Status.OPEN else None
             if ids is not None:
@@ -526,7 +498,7 @@ class CopyView(Base):
             keep_months=old.keep_months,
             created_by=request.user,
         )
-        rows = [question_data(q) for q in old.questions.prefetch_related("options")]
+        rows = [services.question_data(q) for q in old.questions.prefetch_related("options")]
         save_questions(survey, rows)
         record(self.scope.org, request.user, "create", survey, diff({}, snapshot(survey)))
         return Response(survey_data(survey, self.scope, full=True), status=201)

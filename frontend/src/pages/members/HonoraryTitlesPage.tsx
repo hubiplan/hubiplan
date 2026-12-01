@@ -35,7 +35,7 @@ const FEE_MODES: { value: HonoraryFeeMode; label: string }[] = [
 export function HonoraryTitlesPage() {
   const tm = useTerms()
   const org = useActiveOrg()
-  const editable = org.permissions.includes(PERM.orgEdit)
+  const editable = org.permissions.includes(PERM.settingsEdit)
   const { data, error, reload } = useLoad(() => memberApi.honoraryTitles(org.id), [org.id])
   const [editing, setEditing] = useState<HonoraryTitle | 'new' | null>(null)
   const [sorting, setSorting] = useState(false)

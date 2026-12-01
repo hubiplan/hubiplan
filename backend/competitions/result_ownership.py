@@ -8,7 +8,7 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.catalog import COMPETITIONS_MANAGE, PEERING_MANAGE
+from access.catalog import COMPETITIONS_EDIT, PEERING_EDIT
 from access.permissions import permissions_in
 from audit.log import record
 from members.personsearch import ordered
@@ -26,7 +26,7 @@ class OwnershipInput(serializers.Serializer):
 class ResultOwnershipView(_Mixin, APIView):
     def check_rights(self):
         rights = permissions_in(self.request.user, self.org)
-        if not {COMPETITIONS_MANAGE, PEERING_MANAGE} <= rights:
+        if not {COMPETITIONS_EDIT, PEERING_EDIT} <= rights:
             raise PermissionDenied(
                 gettext("Für die Ergebnisfreigabe sind Wettbewerb und Verbund zu verwalten.")
             )

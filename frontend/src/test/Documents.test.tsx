@@ -96,7 +96,7 @@ function setup(perms: string[], extra = {}) {
   return fakeApi({
     [SESSION]: () => ({ status: 200, body: { status: 200, data: { user: testUser } } }),
     'GET /api/me/organizations/': () => ({ status: 200, body: [testOrg({ permissions: perms })] }),
-    [`GET ${base}`]: () => ({ status: 200, body: overview(perms.includes('docs.manage')) }),
+    [`GET ${base}`]: () => ({ status: 200, body: overview(perms.includes('docs.edit')) }),
     'GET /api/orgs/7/statutes/': () => ({
       status: 200,
       body: {
@@ -111,7 +111,7 @@ function setup(perms: string[], extra = {}) {
 
 describe('Dokumente', () => {
   it('zeigt Ordner, Freigaben des Dachverbands, Platz und sucht in Titel und Bemerkung', async () => {
-    setup(['docs.view', 'docs.manage'])
+    setup(['docs.view', 'docs.edit'])
     renderApp('/dokumente')
     const nav = within(await screen.findByRole('navigation', { name: 'Hauptmenü' }))
     expect(await nav.findByRole('link', { name: 'Dokumente' })).toBeInTheDocument()
@@ -133,7 +133,7 @@ describe('Dokumente', () => {
   })
 
   it('legt einen Ordner an und lädt hoch', async () => {
-    const calls = setup(['docs.view', 'docs.manage'], {
+    const calls = setup(['docs.view', 'docs.edit'], {
       [`POST ${base}folders/`]: () => ({ status: 201, body: {} }),
       [`POST ${base}folders/1/documents/`]: () => ({ status: 201, body: {} }),
     })
@@ -186,7 +186,7 @@ describe('Dokumente', () => {
 
 describe('Dokumenten-Explorer', () => {
   it('startet mit Kacheln, navigiert per Tastatur und Ordnerpfad und behält den Ordner beim Ansichtswechsel', async () => {
-    setup(['docs.view', 'docs.manage'])
+    setup(['docs.view', 'docs.edit'])
     renderApp('/dokumente')
     const user = userEvent.setup()
     const folder = await screen.findByRole('button', { name: /Protokolle/ })
@@ -224,7 +224,7 @@ describe('Dokumenten-Explorer', () => {
   })
 
   it('sucht global nach Ordnernamen, Titel und Bemerkung und trimmt Leerzeichen', async () => {
-    setup(['docs.view', 'docs.manage'])
+    setup(['docs.view', 'docs.edit'])
     renderApp('/dokumente')
     const user = userEvent.setup()
     await user.click(await screen.findByRole('button', { name: /Protokolle/ }))
@@ -254,7 +254,7 @@ describe('Dokumenten-Explorer', () => {
     ['Beitragsordnung', '?kind=fee_rules', 'Keine Beitragsordnung hinterlegt (optional).'],
     ['Gründungsurkunde', '?kind=founding_deed', 'Keine Gründungsurkunde hinterlegt (optional).'],
   ])('öffnet den festen Ordner %s mit bestehender Versionslogik', async (name, query, empty) => {
-    const calls = setup(['docs.view', 'docs.manage'], {
+    const calls = setup(['docs.view', 'docs.edit'], {
       [`GET /api/orgs/7/statutes/${query}`]: () => ({
         status: 200,
         body: {
@@ -276,7 +276,7 @@ describe('Dokumenten-Explorer', () => {
   it('findet leere Ordner und feste Ordner, ohne falsche Nulltreffer-Meldung', async () => {
     const data = overview()
     data.folders[0].documents = []
-    setup(['docs.view', 'docs.manage'], { [`GET ${base}`]: () => ({ status: 200, body: data }) })
+    setup(['docs.view', 'docs.edit'], { [`GET ${base}`]: () => ({ status: 200, body: data }) })
     renderApp('/dokumente')
     await screen.findByRole('button', { name: /Protokolle/ })
     const user = userEvent.setup()
@@ -294,7 +294,7 @@ describe('Dokumenten-Explorer', () => {
   it.each(['Zugprotokolle', 'Rundschreiben'])(
     'lässt Freigabe %s trotz Verwaltungsrecht nur lesen',
     async (name) => {
-      setup(['docs.view', 'docs.manage'])
+      setup(['docs.view', 'docs.edit'])
       renderApp('/dokumente')
       await userEvent.setup().click(await screen.findByRole('button', { name: new RegExp(name) }))
       expect(screen.getByText('Nur lesen')).toBeInTheDocument()
@@ -309,7 +309,7 @@ describe('Dokumenten-Explorer', () => {
   it('erhält Sichtbarkeit, Freigabe, neue Fassungen, Bearbeiten, Verschieben und Papierkorb', async () => {
     const data = overview()
     data.folders.push({ ...data.folders[0], id: 2, name: 'Archiv', documents: [] })
-    const calls = setup(['docs.view', 'docs.manage'], {
+    const calls = setup(['docs.view', 'docs.edit'], {
       [`GET ${base}`]: () => ({ status: 200, body: data }),
       [`PATCH ${base}folders/1/`]: () => ({ status: 200, body: {} }),
       [`PATCH ${base}1/`]: () => ({ status: 200, body: {} }),
@@ -362,7 +362,7 @@ describe('Dokumenten-Explorer', () => {
   })
 
   it('zeigt Budget und Speicherwarnung und behält den Upload bei API-Fehlern', async () => {
-    setup(['docs.view', 'docs.manage'], {
+    setup(['docs.view', 'docs.edit'], {
       [`GET ${base}`]: () => ({
         status: 200,
         body: { ...overview(), total_bytes: 90, budget_bytes: 100 },
@@ -451,7 +451,7 @@ describe('Explorer in weiteren Bereichen', () => {
               club_id: 7,
               club_name: 'Musterverein',
               label: 'Zug',
-              permissions: ['dept.docs.manage'],
+              permissions: ['docs.edit'],
               theme: testOrg().theme,
             },
           ],

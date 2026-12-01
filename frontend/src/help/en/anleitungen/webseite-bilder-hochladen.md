@@ -2,7 +2,7 @@
 key: guide.website_images
 titel: Upload pictures for the website
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/bilder]
 reihe: 20
 stichworte: [picture, photo, consent, alt text, image rights]

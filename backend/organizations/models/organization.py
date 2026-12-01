@@ -349,11 +349,6 @@ class Organization(ShortNameMixin, FiscalYearFields, ThemeFields):
     # Kasse: Umsätze direkt bei der Bank abrufen (FinTS); zusätzlich muss der Betreiber die
     # Bankanbindung auf dem Server eingeschaltet haben (docs/bankanbindung.md)
     bank_access_enabled = models.BooleanField("Bankanbindung", default=False, db_default=False)
-    # Früher: Geschäftspartner oben im Hauptmenü. Nicht mehr verwendet; die Spalte bleibt eine
-    # Fassung lang für den Rückweg und wird im nächsten Release entfernt (docs/releases.md).
-    partners_in_menu = models.BooleanField(
-        "Geschäftspartner im Hauptmenü", default=False, db_default=False
-    )
     # Kasse: Rücklagen nach § 62 AO führen (Finanzamt-Prüfung C4)
     reserves_enabled = models.BooleanField("Rücklagen führen", default=False, db_default=False)
     # Kasse: DATEV-Export für die Steuerberatung (Buchungsstapel, zuschaltbar)

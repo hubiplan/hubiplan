@@ -38,7 +38,7 @@ def zug(orgs):
 @pytest.fixture
 def editor(orgs):
     user = make_user("untereinheit-abschnitte@example.org")
-    give_role(user, orgs["a"], permissions=["website.content"], name="Schriftführer")
+    give_role(user, orgs["a"], permissions=["webcontent.edit"], name="Schriftführer")
     return user
 
 

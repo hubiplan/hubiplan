@@ -1985,7 +1985,6 @@ export const einstellungen: (BillingSettings)[] = [
    ]
   },
   "prenotification_days": 2,
-  "pro_rata": false,
   "pro_rata_step": "off",
   "qr_code": true,
   "rhythm": "yearly",

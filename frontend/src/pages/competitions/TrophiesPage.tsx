@@ -13,7 +13,7 @@ import { ManualGrant } from './ManualGrant.tsx'
 
 export function TrophiesPage() {
   const org = useActiveOrg()
-  const canManage = org.permissions.includes(PERM.competitionsManage)
+  const canManage = org.permissions.includes(PERM.competitionsEdit)
   const { data, error, reload } = useLoad(() => historyApi.trophies.list(org.id), [org.id])
   const [name, setName] = useState('')
   const [message, setMessage] = useState<string | null>(null)

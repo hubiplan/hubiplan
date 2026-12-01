@@ -29,7 +29,7 @@ const theme = {
 
 describe('Farbpalette (Erscheinungsbild)', () => {
   it('fügt eine weitere Farbe mit Namen hinzu', async () => {
-    const org = testOrg({ permissions: ['org.edit', 'theme.edit'] })
+    const org = testOrg({ permissions: ['settings.edit', 'theme.edit'] })
     const calls = fakeApi({
       [SESSION]: loggedIn,
       'GET /api/me/organizations/': () => ({ status: 200, body: [org] }),

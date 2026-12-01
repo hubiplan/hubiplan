@@ -2,7 +2,7 @@
 key: page.competitions_trophies
 titel: Wettbewerbe › Wanderpokale
 modul: competitions
-rechte: [competitions.manage, competitions.results]
+rechte: [competitions.edit, results.edit]
 routen: [/wettbewerbe/pokale]
 stichworte: [Pokal, Wanderpokal, Gewinner]
 ---

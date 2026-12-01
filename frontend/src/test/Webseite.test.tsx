@@ -71,7 +71,7 @@ function renderApp(
   modules: string[] = [],
 ) {
   const org = testOrg({
-    permissions: ['members.view', 'roles.manage', 'website.manage', ...extra],
+    permissions: ['members.view', 'roles.edit', 'website.edit', ...extra],
     modules: ['members', 'website', ...modules],
   })
   const calls = fakeApi({
@@ -387,7 +387,7 @@ describe('Webseite', () => {
     })
     const edited = [home[0], { ...home[1], data: { title: 'Wer wir sind' } }]
     const org = testOrg({
-      permissions: ['members.view', 'website.content'],
+      permissions: ['members.view', 'webcontent.edit'],
       modules: ['members', 'website'],
     })
     const calls = fakeApi({
@@ -1020,7 +1020,7 @@ describe('Webseite', () => {
         'POST /api/orgs/7/departments/reorder/': () => ({ status: 200, body: {} }),
       },
       '/webseite/aufbau',
-      ['org.edit'],
+      ['settings.edit'],
     )
     // Häkchen bleiben, dazu je Zeile ein Griff
     expect(await screen.findByRole('checkbox', { name: 'Jägerzug' })).toBeChecked()

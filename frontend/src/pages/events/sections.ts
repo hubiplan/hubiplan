@@ -1,7 +1,6 @@
 // Unterpunkte von Termine im Menü (Kalender, Kalender-Abo, Einrichtung).
 import { PERM } from '../../api/orgs.ts'
 import type { OrgSummary } from '../../api/orgs.ts'
-import { DEPT_PERM } from '../../api/portal.ts'
 import type { DeptSummary, PortalEntry } from '../../api/portal.ts'
 import { t } from '../../i18n/index.ts'
 import { eventSetupTabs } from './setup.ts'
@@ -20,12 +19,12 @@ export function eventAccess(
   portal: PortalEntry | null,
 ): EventAccess | null {
   if (org && (org.type === 'club' || org.type === 'federation')) {
-    const manage = org.permissions.includes(PERM.eventsManage)
+    const manage = org.permissions.includes(PERM.eventsEdit)
     return { manage, categories: manage, isPortal: false }
   }
   if (dept) {
     return {
-      manage: dept.permissions.includes(DEPT_PERM.eventsManage),
+      manage: dept.permissions.includes(PERM.eventsEdit),
       categories: false,
       isPortal: false,
     }

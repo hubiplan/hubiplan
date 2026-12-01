@@ -29,7 +29,7 @@ export function MembershipActions({
   const types = useMemberTypes(org.id)
   const available = types.data?.filter((tm) => !tm.is_archived) ?? []
   const ready = !types.error && available.length > 0
-  const canSetup = org.permissions.includes(PERM.orgEdit)
+  const canSetup = org.permissions.includes(PERM.settingsEdit)
   const done = (m: MemberDetail) => {
     setAction(null)
     onChanged(m)
@@ -156,7 +156,7 @@ function Privacy({
 }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const canExport = org.permissions.includes(PERM.dataExport)
+  const canExport = org.permissions.includes(PERM.exportFull)
   const canErase =
     org.permissions.includes(PERM.membersEdit) &&
     member.status === 'former' &&

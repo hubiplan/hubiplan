@@ -17,10 +17,10 @@ from access.catalog import (
     CHRONICLE_EDIT,
     CHRONICLE_VIEW,
     MEMBERS_EDIT,
-    ORG_EDIT,
+    SETTINGS_EDIT,
+    WEBCONTENT_EDIT,
     WEBCONTENT_VIEW,
-    WEBSITE_CONTENT,
-    WEBSITE_MANAGE,
+    WEBSITE_EDIT,
     WEBSITE_VIEW,
 )
 from access.modules import module_on
@@ -81,7 +81,7 @@ class _WebsiteMixin(OrgScopedMixin):
         Organization.Type.UNIT,
     )
     read_permission = None
-    write_permission = WEBSITE_MANAGE
+    write_permission = WEBSITE_EDIT
     # Auch für die Pflege der Chronik (Modul „Chronik“, ohne Rechte an der Webseite)
     chronicle_ok = False
     via_chronicle = False
@@ -109,7 +109,7 @@ class _WebsiteMixin(OrgScopedMixin):
         if CHRONICLE_VIEW not in self.org_permissions or not module_on(self.org, "chronicle"):
             return False
         return not (
-            {WEBSITE_CONTENT, WEBSITE_MANAGE} & self.org_permissions
+            {WEBCONTENT_EDIT, WEBSITE_EDIT} & self.org_permissions
             and services.module_enabled(self.org)
         )
 
@@ -134,11 +134,11 @@ class WebsiteView(_WebsiteMixin, APIView):
         hide_home = home_without_module(self.org)
         data = {
             "module_enabled": services.module_enabled(self.org),
-            "can_manage": WEBSITE_MANAGE in self.org_permissions,
-            "can_edit_content": WEBSITE_CONTENT in self.org_permissions
-            or WEBSITE_MANAGE in self.org_permissions,
+            "can_manage": WEBSITE_EDIT in self.org_permissions,
+            "can_edit_content": WEBCONTENT_EDIT in self.org_permissions
+            or WEBSITE_EDIT in self.org_permissions,
             # F7: Inhalte der Abschnitte bearbeiten auch ohne Verwaltungsrecht
-            "can_edit_home_content": bool({WEBSITE_CONTENT, WEBSITE_MANAGE} & self.org_permissions),
+            "can_edit_home_content": bool({WEBCONTENT_EDIT, WEBSITE_EDIT} & self.org_permissions),
             "preview_only": services.preview_only(),
             "block_labels": {
                 **{k: v for k, v in BLOCKS.items() if k not in hide},
@@ -164,7 +164,7 @@ class WebsiteView(_WebsiteMixin, APIView):
             "layout_catalog": variants.catalog(),
             # Designpakete einspielen: wer die Webseite verwaltet, für die eigene Einheit
             # (#481); für die ganze Installation und zum Sperren nur Plattformverwalter
-            "can_import_designs": WEBSITE_MANAGE in self.org_permissions,
+            "can_import_designs": WEBSITE_EDIT in self.org_permissions,
             "designs_platform": can_import_designs(self.request.user),
             # Termine-Block: Häkchen „übergeordnete Einheiten“ nur, wenn es sie gibt
             "has_parent_units": services.has_parent_events(self.org),
@@ -180,7 +180,7 @@ class WebsiteView(_WebsiteMixin, APIView):
             ],
             # Reihenfolge dort ziehen: wie unter „Untereinheiten“ nur mit Recht
             # „Einheit bearbeiten“ und nicht auf der Webseite einer Untereinheit
-            "can_sort_units": ORG_EDIT in self.org_permissions
+            "can_sort_units": SETTINGS_EDIT in self.org_permissions
             and not services.is_unit_site(self.org),
             "website": None,
         }
@@ -373,7 +373,7 @@ class HomeContentView(WebsiteView):
     bleiben der Webseitenverwaltung vorbehalten."""
 
     http_method_names = ["put", "options"]
-    write_permission = (WEBSITE_CONTENT, WEBSITE_MANAGE)
+    write_permission = (WEBCONTENT_EDIT, WEBSITE_EDIT)
 
     @transaction.atomic
     def put(self, request, org_id: int):
@@ -420,7 +420,7 @@ class HomeContentPublishView(WebsiteView):
     """POST: Entwurf veröffentlichen, wenn er nur Inhalte der Abschnitte ändert (F7)."""
 
     http_method_names = ["post", "options"]
-    write_permission = (WEBSITE_CONTENT, WEBSITE_MANAGE)
+    write_permission = (WEBCONTENT_EDIT, WEBSITE_EDIT)
 
     @transaction.atomic
     def post(self, request, org_id: int):
@@ -675,7 +675,7 @@ class MemberPublicationView(_ClubMixin, APIView):
 class HeldListView(_WebsiteMixin, APIView):
     """GET: zurückgehaltene Nachrichten (nur „Webseite verwalten“)."""
 
-    read_permission = WEBSITE_MANAGE
+    read_permission = WEBSITE_EDIT
 
     def get(self, request, org_id: int):
         from .contact_models import HeldMessage
@@ -686,7 +686,7 @@ class HeldListView(_WebsiteMixin, APIView):
 class HeldDetailView(_WebsiteMixin, APIView):
     """POST: freigeben und zustellen · DELETE: verwerfen."""
 
-    read_permission = WEBSITE_MANAGE
+    read_permission = WEBSITE_EDIT
 
     def message(self, pk: int):
         from .contact_models import HeldMessage

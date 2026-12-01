@@ -222,7 +222,7 @@ def test_ablegen_ueber_die_schnittstelle(api, orgs, board_a, cloud):
 def test_ohne_recht_kein_ablegen(api, orgs, cloud):
     files_client(orgs["a"])
     helper = make_user("helfer@example.org")
-    give_role(helper, orgs["a"], ["events.manage"], name="Helfer")
+    give_role(helper, orgs["a"], ["events.edit"], name="Helfer")
     url = f"/api/orgs/{orgs['a'].pk}/nextcloud-dateien/"
     assert api(helper).get(url).json()["store"] is False
     upload = SimpleUploadedFile("a.pdf", b"%PDF", content_type="application/pdf")

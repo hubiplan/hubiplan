@@ -59,13 +59,13 @@ def test_suche_erhaelt_oder_mit_email_nummern_und_woertern(orgs):
 
 
 def test_varianten_und_limit_erst_nach_suche(orgs):
-    from competitions.starters import _umlaut_variants
+    from members.personsearch import umlaut_variants
 
     first = make_member(orgs["c"], "Anna", "Müller")
     make_member(orgs["c"], "Berta", "Mueller")
     with rls_bypass():
         qs = Membership.objects.filter(organization=orgs["c"])
-        qs = filter_names(qs, "muel", variants=_umlaut_variants)
+        qs = filter_names(qs, "muel", variants=umlaut_variants)
         assert ordered(qs).count() == 2
         assert list(ordered(filter_names(qs, "Anna"), limit=1).values_list("pk", flat=True)) == [
             first.pk

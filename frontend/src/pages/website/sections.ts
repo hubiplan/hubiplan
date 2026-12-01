@@ -43,8 +43,8 @@ export function websiteSections(org: OrgSummary | null): NavItem[] {
     ? ALL
     : ALL.filter((s) => s.to !== '/webseite/beitraege')
   // S2 (Ralf 14.11.2026): eine Startseite für alle; Verwalter stellen dort auch zusammen
-  if (org.permissions.includes(PERM.websiteManage)) return all
-  if (org.permissions.includes(PERM.websiteContent)) {
+  if (org.permissions.includes(PERM.websiteEdit)) return all
+  if (org.permissions.includes(PERM.webcontentEdit)) {
     return all.filter((s) =>
       [
         '/webseite/startseite',

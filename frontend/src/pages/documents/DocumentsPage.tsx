@@ -3,7 +3,6 @@ import { useState } from 'react'
 import './documents.css'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import { PERM } from '../../api/orgs.ts'
-import { DEPT_PERM } from '../../api/portal.ts'
 import { docApi, docBase } from '../../api/documents.ts'
 import type { DocBase } from '../../api/documents.ts'
 import { errorMessage, formatDate, useLoad } from '../../components/forms.ts'
@@ -30,12 +29,12 @@ export function DocumentsPage() {
     active.permissions.includes(PERM.docsView)
   ) {
     base = docBase.org(active.id)
-    manage = active.permissions.includes(PERM.docsManage)
+    manage = active.permissions.includes(PERM.docsEdit)
     orgId = active.id
-    canEditStatute = active.permissions.includes(PERM.orgEdit)
+    canEditStatute = active.permissions.includes(PERM.settingsEdit)
   } else if (activeDept) {
     base = docBase.dept(activeDept.id)
-    manage = activeDept.permissions.includes(DEPT_PERM.docsManage)
+    manage = activeDept.permissions.includes(PERM.docsEdit)
   } else if (activePortal) {
     return (
       <section>

@@ -9,7 +9,7 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.translation import gettext
 
-from access.catalog import ENTRIES_MANAGE, ENTRIES_SUBMIT
+from access.catalog import CALLS_EDIT, ENTRIES_EDIT
 
 from .models import Call, Entry
 
@@ -18,9 +18,7 @@ DEADLINE_DAYS = 7
 
 
 def entry_tasks(org, perms: set[str]) -> list[dict]:
-    if not ({ENTRIES_SUBMIT, ENTRIES_MANAGE} & perms) or "entries" not in (
-        org.enabled_modules or []
-    ):
+    if not ({ENTRIES_EDIT, CALLS_EDIT} & perms) or "entries" not in (org.enabled_modules or []):
         return []
     if org.type not in ("club", "federation"):
         return []

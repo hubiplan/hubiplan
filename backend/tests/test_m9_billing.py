@@ -226,7 +226,7 @@ class TestBeitragslauf:
         assert start_run(c, base).status_code == 400
 
     def test_anteilig(self, c, base, members):
-        c.patch(f"{base}/settings/", {"pro_rata": True}, content_type=JSON)
+        c.patch(f"{base}/settings/", {"pro_rata_step": "month"}, content_type=JSON)
         start_run(c, base)
         nina = Invoice.objects.get(membership=members["neu"])
         assert nina.total == Decimal("30.00")  # Juli bis Dezember: 6/12
@@ -236,7 +236,6 @@ class TestBeitragslauf:
     def test_anteilig_halbjaehrlich(self, c, base, members):
         resp = c.patch(f"{base}/settings/", {"pro_rata_step": "halfyear"}, content_type=JSON)
         assert resp.status_code == 200, resp.json()
-        assert resp.json()["pro_rata"] is True  # Spiegel für die vorige Fassung
         start_run(c, base)
         nina = Invoice.objects.get(membership=members["neu"])
         assert nina.total == Decimal("30.00")  # Eintritt Mitte Juli: zweites Halbjahr
@@ -275,14 +274,6 @@ class TestBeitragslauf:
         second_half = MembershipPeriod(entry_date=services.add_months(p.start, 6))
         assert services._member_months([first_half], p, 6) == 12
         assert services._member_months([second_half], p, 6) == 6
-
-    def test_anteil_alter_schalter_aus_und_an(self, c, base, members):
-        c.patch(f"{base}/settings/", {"pro_rata_step": "quarter"}, content_type=JSON)
-        # Ältere Oberflächen schicken nur pro_rata: an lässt die Wahl, aus schaltet ab
-        data = c.patch(f"{base}/settings/", {"pro_rata": True}, content_type=JSON).json()
-        assert data["pro_rata_step"] == "quarter"
-        data = c.patch(f"{base}/settings/", {"pro_rata": False}, content_type=JSON).json()
-        assert (data["pro_rata_step"], data["pro_rata"]) == ("off", False)
 
     def test_festschreiben_versenden_pdf(self, club, c, base, members):
         run = start_run(c, base).json()
@@ -548,7 +539,7 @@ class TestZugriff:
             organization=club,
             department=zug,
             name="Zugkassierer",
-            permissions=["dept.members.view", "dept.invoices.view"],
+            permissions=["members.view", "billing.view"],
         )
         DepartmentRoleHolder.objects.create(
             organization=club, membership=members["z1"], role=role, valid_from="2020-01-01"
@@ -558,13 +549,13 @@ class TestZugriff:
         assert len(rows) == 1
         assert len(rows[0]["lines"]) == 2
         assert k.get(f"/api/depts/{zug.pk}/invoices/{rows[0]['id']}/pdf/").status_code == 200
-        role.permissions = ["dept.members.view"]
+        role.permissions = ["members.view"]
         role.save()
         assert k.get(f"/api/depts/{zug.pk}/invoices/").status_code == 403
 
     def test_kassierer_wird_empfaenger(self, club, c, base, members, zug):
         role = DepartmentRole.objects.create(
-            organization=club, department=zug, name="Kassierer", permissions=["dept.invoices.view"]
+            organization=club, department=zug, name="Kassierer", permissions=["billing.view"]
         )
         DepartmentRoleHolder.objects.create(
             organization=club, membership=members["z1"], role=role, valid_from="2020-01-01"

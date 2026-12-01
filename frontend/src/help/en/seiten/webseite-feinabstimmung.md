@@ -2,7 +2,7 @@
 key: page.website_style
 titel: Website › Fine-tuning
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/feinabstimmung]
 stichworte:
   [

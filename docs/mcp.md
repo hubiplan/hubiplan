@@ -194,7 +194,7 @@ Link endet nach Ablauf, voll, mit stillgelegter Einheit, abgeschaltetem Modul od
 Konto. Über die KI-Schnittstelle angelegte Links hängen an der Verbindung
 (`ImageUploadLink.grant`, Gesamtaudit 15.11., MCP-06): Sie enden, wenn die Verbindung endet
 (Trennen, Kopie eines Schlüssels, Konto geändert), das Modul „KI-Assistenten“ aus ist oder die
-Person das Recht „Inhalte bearbeiten“ (`website.content`) nicht mehr hat. Jedes Bild belegt erst einen Platz und wird dann wie jeder Upload geprüft (Größe,
+Person das Recht „Inhalte bearbeiten“ (`webcontent.edit`) nicht mehr hat. Jedes Bild belegt erst einen Platz und wird dann wie jeder Upload geprüft (Größe,
 Format, Pixel, Metadaten entfernt); scheitert es, zählt es nicht. Angelegt werden die Bilder im
 Namen der Person, die den Link erzeugt hat.
 
@@ -249,7 +249,7 @@ der Werkzeuge weisen darauf hin.
 
 Issue #470: Der Briefbogen (Word-Vorlage und alle PDF-Briefe) hat keinen Entwurf, Änderungen gelten
 sofort für neue Briefe. Eigener Bereich `verein.briefbogen` (nur mit eigenem Haken beim Verbinden;
-ältere Verbindungen neu verbinden), Recht `org.edit`, Ansichten `OrgLetterheadView` (PATCH
+ältere Verbindungen neu verbinden), Recht `settings.edit`, Ansichten `OrgLetterheadView` (PATCH
 `letterhead/`) und `UnitLetterheadView` (`letterhead/units/<id>/`) mit Änderungsprotokoll.
 
 | Werkzeug | Bereich | Was |

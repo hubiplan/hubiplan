@@ -2,7 +2,7 @@
 key: guide.event_from_mail
 titel: Create an event from your email program (e.g. board meeting with Talk link)
 modul: circulars
-rechte: [events.manage]
+rechte: [events.edit]
 routen: [/rundschreiben]
 stichworte: [Outlook, Thunderbird, invitation, meeting, Talk, video conference, Nextcloud, iMIP]
 ---

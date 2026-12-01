@@ -2,7 +2,7 @@
 key: page.events_setup
 titel: Events › Setup
 modul: events
-rechte: [events.manage]
+rechte: [events.edit]
 routen:
   [
     /termine/einrichtung,

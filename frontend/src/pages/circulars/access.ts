@@ -5,7 +5,7 @@ import type { DeptSummary } from '../../api/portal.ts'
 
 /** Darf die Rolle in der Organisation Rundschreiben verfassen? */
 export function canWriteCirculars(org: OrgSummary | null): boolean {
-  if (!org || !org.permissions.includes(PERM.circularsSend)) return false
+  if (!org || !org.permissions.includes(PERM.circularsEdit)) return false
   return org.type === 'federation' || org.type === 'club'
 }
 

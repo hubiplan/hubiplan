@@ -36,15 +36,15 @@ import { modules } from '../modules.tsx'
 /** Rechte, mit denen es etwas zu erledigen geben kann (Entscheidungen, überfällige Rechnungen) */
 const TASK_PERMS = [
   PERM.membersEdit,
-  PERM.photosManage,
-  PERM.eventsManage,
+  PERM.photosEdit,
+  PERM.eventsEdit,
   PERM.billingView,
   // Belegungsanfragen, Kontaktformular, Rundschreiben-Entwürfe (Menüprüfung M-13)
   PERM.bookingsEdit,
   PERM.materialEdit,
   PERM.infrastructureEdit,
-  PERM.websiteManage,
-  PERM.circularsSend,
+  PERM.websiteEdit,
+  PERM.circularsEdit,
   // Kassenführung, Versammlungen und Einrichtung (S-04 H3, S-02)
   PERM.financeEdit,
   PERM.meetingsEdit,

@@ -16,7 +16,7 @@ import { useMemberTypes } from '../../components/masterData.ts'
 
 export function MemberTypesPage() {
   const org = useActiveOrg()
-  const editable = org.permissions.includes(PERM.orgEdit)
+  const editable = org.permissions.includes(PERM.settingsEdit)
   const terms = useTerms()
   const fed = !!terms.dv_has
   const { data, error, reload } = useMemberTypes(org.id)

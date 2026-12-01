@@ -5,7 +5,7 @@
 // zu Geburtstag und Jubiläum.
 import { useState } from 'react'
 import { Navigate, Route, Routes, useParams } from 'react-router-dom'
-import { DEPT_PERM } from '../../api/portal.ts'
+import { PERM } from '../../api/orgs.ts'
 import { circularBase, receivedApi } from '../../api/circulars.ts'
 import type { CircularBase, ReceivedCircular } from '../../api/circulars.ts'
 import { CircularsArea } from '../../components/circulars/CircularsArea.tsx'
@@ -39,7 +39,7 @@ export function CircularsPage() {
     base = circularBase.org(active.id)
     write = canWriteCirculars(active)
     receive = receivesCirculars(active)
-  } else if (activeDept && activeDept.permissions.includes(DEPT_PERM.circularsSend)) {
+  } else if (activeDept && activeDept.permissions.includes(PERM.circularsEdit)) {
     base = circularBase.dept(activeDept.id)
     write = true
   }

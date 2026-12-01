@@ -85,7 +85,7 @@ class TestVoreinstellung:
 class TestUntereinheiten:
     def test_zug_nach_oben_aus_entscheidet_verein(self, cal, zug, board_a, api):
         m, user, _ = member_with_access(cal["a"], "Zugi", depts=[zug])
-        role = dept_role(zug, m, ["dept.members.view", "events.view"])  # Termine nur lesen
+        role = dept_role(zug, m, ["members.view", "events.view"])  # Termine nur lesen
         assert role
         c = api(user)
         resp = c.get(f"{dept_base(zug)}events/sharing/")
@@ -114,7 +114,7 @@ class TestUntereinheiten:
 
     def test_zug_mit_eigener_verwaltung_entscheidet_selbst(self, cal, zug, board_a, api):
         m, user, _ = member_with_access(cal["a"], "Zugi", depts=[zug])
-        dept_role(zug, m, ["dept.events.manage"])
+        dept_role(zug, m, ["events.edit"])
         c = api(user)
         data = c.get(f"{dept_base(zug)}events/sharing/").json()
         assert data["editable"] is True
@@ -135,7 +135,7 @@ class TestUntereinheiten:
     def test_verein_nach_unten_aus(self, cal, zug, board_a, api):
         create(api(board_a), org_base(cal["a"]), title="Vereinsfest")
         m, user, access = member_with_access(cal["a"], "Zugi", depts=[zug])
-        dept_role(zug, m, ["dept.events.manage"])
+        dept_role(zug, m, ["events.edit"])
         assert "Vereinsfest" in titles(api(user), dept_base(zug))
         api(board_a).patch(
             f"{org_base(cal['a'])}events/sharing/", {"share_down": False}, content_type=JSON
@@ -146,7 +146,7 @@ class TestUntereinheiten:
 
     def test_ohne_recht_keine_aenderung(self, cal, zug, api):
         m, user, _ = member_with_access(cal["a"], "Zugi", depts=[zug])
-        dept_role(zug, m, ["dept.members.view"])
+        dept_role(zug, m, ["members.view"])
         resp = api(user).patch(
             f"{dept_base(zug)}events/sharing/", {"share_up": False}, content_type=JSON
         )

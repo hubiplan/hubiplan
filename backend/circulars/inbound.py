@@ -42,8 +42,9 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers
 
-from access.catalog import CIRCULARS_SEND, DEPT_CIRCULARS_SEND
+from access.catalog import CIRCULARS_EDIT
 from core import virenscan
+from core.imap import size_of
 from core.tenancy import rls_bypass
 from organizations.addresses import base_url
 from organizations.platform_public import instance_name
@@ -205,11 +206,11 @@ def has_right(user, ml: MailingList) -> bool:
     if user is None or not user.is_active:
         return False
     with rls_bypass():
-        if CIRCULARS_SEND in permissions_in(user, ml.organization):
+        if CIRCULARS_EDIT in permissions_in(user, ml.organization):
             return True
         if ml.department_id:
             ctx = department_contexts(user).get(ml.department_id)
-            return ctx is not None and DEPT_CIRCULARS_SEND in ctx.permissions
+            return ctx is not None and CIRCULARS_EDIT in ctx.permissions
     return False
 
 
@@ -957,17 +958,6 @@ def simulate(ml: MailingList, user, subject: str, body: str) -> InboundMail | No
 MAX_HEADER_BYTES = 64 * 1024
 
 
-def _size_of(info) -> int | None:
-    """``RFC822.SIZE`` aus der IMAP-Antwort; ``None``, wenn der Server keine nennt."""
-    for part in info or []:
-        line = part[0] if isinstance(part, tuple) else part
-        if isinstance(line, bytes):
-            found = re.search(rb"RFC822\.SIZE (\d+)", line)
-            if found:
-                return int(found.group(1))
-    return None
-
-
 def reject_oversized(header: bytes) -> InboundMail | None:
     """Zu große Mail nur anhand ihres Kopfs als abgewiesen eintragen."""
     with rls_bypass():
@@ -1028,7 +1018,7 @@ def _fetch_inbound_locked() -> int:
                 # Mail belegt so nie den ganzen Speicher des Workers, auch wenn der
                 # Mailserver eine falsche Größe meldet (Gesamtaudit 10.11. S03).
                 _, info = imap.uid("fetch", uid, "(RFC822.SIZE)")
-                size = _size_of(info)
+                size = size_of(info)
                 if size is not None and size > MAX_RAW_BYTES:
                     _, parts = imap.uid("fetch", uid, f"(BODY.PEEK[HEADER]<0.{MAX_HEADER_BYTES}>)")
                 else:

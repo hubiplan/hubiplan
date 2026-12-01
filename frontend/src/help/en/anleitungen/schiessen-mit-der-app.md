@@ -2,7 +2,7 @@
 key: guide.competition_app
 titel: Score a shooting with the app
 modul: competitions
-rechte: [competitions.manage, competitions.results]
+rechte: [competitions.edit, results.edit]
 routen: [/wettbewerbe]
 reihe: 20
 stichworte: [shooting, stand mode, app, phone, Android, range officer, QR code]

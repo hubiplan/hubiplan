@@ -13,11 +13,11 @@ from dataclasses import dataclass, field
 
 from django.db.models import Q
 from django.utils import timezone
+from django.utils.translation import gettext
+from rest_framework.exceptions import ValidationError
 
 from access.catalog import (
-    DEPT_EVENTS_MANAGE,
     EVENTS_EDIT,
-    EVENTS_MANAGE,
     FINANCE_EDIT,
     FINANCE_VIEW,
 )
@@ -81,6 +81,17 @@ def up(owner: str) -> Q:
 
 def down(owner: str) -> Q:
     return _flag("down", owner)
+
+
+def scoped_event(org, department_id, pk) -> Event | None:
+    """Termin der Einheit bzw. Untereinheit zu einer übergebenen Kennung (Verknüpfung aus
+    Helferplänen, Training und Umfragen). Leer: keiner; fremd oder unbekannt: Fehler."""
+    if not pk:
+        return None
+    event = Event.objects.filter(organization=org, department_id=department_id, pk=pk).first()
+    if event is None:
+        raise ValidationError({"event": gettext("Unbekannter Termin.")})
+    return event
 
 
 def has_own_calendar_admin(unit: Department) -> bool:
@@ -287,7 +298,7 @@ class Viewer:
 
 
 def org_viewer(user, org: Organization, perms: set[str]) -> Viewer:
-    manage = EVENTS_MANAGE in perms
+    manage = EVENTS_EDIT in perms
     finance = ""
     if "finance" in (org.enabled_modules or []):
         finance = "edit" if FINANCE_EDIT in perms else "view" if FINANCE_VIEW in perms else ""
@@ -307,7 +318,7 @@ def department_viewer(ctx) -> Viewer:
     return Viewer(
         ctx.club,
         ctx.department,
-        DEPT_EVENTS_MANAGE in ctx.permissions,
+        EVENTS_EDIT in ctx.permissions,
         True,
         kind="department",
         perms=frozenset(ctx.permissions),

@@ -167,7 +167,7 @@ export function MemberPrivacyEditor({
 function MemberSection() {
   const org = useActiveOrg()
   const { can } = useOrg()
-  const editable = can(PERM.orgEdit)
+  const editable = can(PERM.settingsEdit)
   const [unitId, setUnitId] = useState<number | null>(null)
   const units = useLoad(
     () =>
@@ -257,9 +257,9 @@ export function PrivacySettingsPage() {
   const { can } = useOrg()
   // Mitglieder-Hinweise pflegt bei Untereinheiten die Einheit darüber (wie das Impressum)
   const members = org.type !== 'unit'
-  const website = org.modules.includes('website') && can(PERM.websiteManage)
+  const website = org.modules.includes('website') && can(PERM.websiteEdit)
   // Spiegelausschnitte aus der Fotoerkennung: Einwilligung des Vereins
-  const photos = org.modules.includes('shooting') && can(PERM.competitionsManage)
+  const photos = org.modules.includes('shooting') && can(PERM.competitionsEdit)
   return (
     <>
       <p className="muted small">

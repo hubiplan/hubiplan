@@ -32,17 +32,17 @@ def person(club, api, mail, permission):
 
 @pytest.fixture
 def anna(club, api):
-    return person(club, api, "anna.r6@example.org", "website.manage")
+    return person(club, api, "anna.r6@example.org", "website.edit")
 
 
 @pytest.fixture
 def bernd(club, api):
-    return person(club, api, "bernd.r6@example.org", "website.manage")
+    return person(club, api, "bernd.r6@example.org", "website.edit")
 
 
 @pytest.fixture
 def clara(club, api):
-    return person(club, api, "clara.r6@example.org", "website.content")
+    return person(club, api, "clara.r6@example.org", "webcontent.edit")
 
 
 def url(club):

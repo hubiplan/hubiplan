@@ -57,14 +57,14 @@ def test_pflicht_2fa_nach_uebergang(orgs, api, board_a, settings):
 
     from django.utils import timezone
 
-    from access.catalog import ROLES_MANAGE
+    from access.catalog import ROLES_EDIT
     from access.permissions import permissions_in
     from accounts.mfa_policy import GRACE_DAYS
     from accounts.models import User
 
     settings.MFA_GRACE_DAYS = GRACE_DAYS
     perms = permissions_in(board_a, orgs["a"])
-    assert ROLES_MANAGE in perms
+    assert ROLES_EDIT in perms
     board_a.refresh_from_db()
     due = board_a.mfa_required_by
     # Gesamtaudit 11.11., Fachfrage 1: Frist 3 Tage
@@ -84,7 +84,7 @@ def test_pflicht_2fa_nach_uebergang(orgs, api, board_a, settings):
 
     _totp(board_a)
     fresh = User.objects.get(pk=board_a.pk)
-    assert ROLES_MANAGE in permissions_in(fresh, orgs["a"])
+    assert ROLES_EDIT in permissions_in(fresh, orgs["a"])
     session = api(fresh).get("/_allauth/browser/v1/auth/session").json()["data"]["user"]
     assert "mfa_required_by" not in session
 

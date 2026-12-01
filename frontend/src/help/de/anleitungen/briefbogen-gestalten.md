@@ -1,7 +1,7 @@
 ---
 key: guide.letterhead
 titel: Briefbogen gestalten
-rechte: [org.edit]
+rechte: [settings.edit]
 routen: [/einstellungen/briefbogen]
 reihe: 30
 stichworte: [Briefkopf, Logo, Schrift, Fußzeile, Rechnung, DIN 5008]

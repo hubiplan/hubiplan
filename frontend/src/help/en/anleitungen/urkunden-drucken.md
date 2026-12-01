@@ -2,7 +2,7 @@
 key: guide.certificates
 titel: Print certificates for a competition
 modul: competitions
-rechte: [competitions.manage, competitions.results]
+rechte: [competitions.edit, results.edit]
 routen: [/wettbewerbe/urkunden, /wettbewerbe]
 reihe: 40
 stichworte: [certificate, award ceremony, template, placing, PDF]

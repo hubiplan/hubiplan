@@ -7,7 +7,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client
 from django.utils import timezone
 
-from access.catalog import DEPT_DOCS_MANAGE, DEPT_MEMBERS_VIEW, DOCS_VIEW, MEMBERS_VIEW
+from access.catalog import DOCS_EDIT, DOCS_VIEW, MEMBERS_VIEW
 from audit.models import AuditEntry
 from documents import services
 from documents.models import Document, DocumentVersion, Folder
@@ -243,11 +243,11 @@ class TestFreigaben:
     def test_abteilung(self, setup, board_a, zug, api):
         # Abteilungsbereich: lesen mit Leserecht Dokumente, verwalten mit Recht
         m, user, _ = member_with_access(setup["a"], "Olaf", depts=[zug])
-        dept_role(zug, m, [DEPT_MEMBERS_VIEW, DOCS_VIEW, "events.view"])
+        dept_role(zug, m, [MEMBERS_VIEW, DOCS_VIEW, "events.view"])
         d = api(user)
         db = f"/api/depts/{zug.pk}/documents/"
         m2, user2, _ = member_with_access(setup["a"], "Lea", depts=[zug])
-        dept_role(zug, m2, [DEPT_MEMBERS_VIEW, DEPT_DOCS_MANAGE])
+        dept_role(zug, m2, [MEMBERS_VIEW, DOCS_EDIT])
         d2 = api(user2)
         f = folder(d2, db, "Zugprotokolle")
         upload(d2, db, f["id"], "Zugversammlung")
@@ -260,7 +260,7 @@ class TestFreigaben:
 
     def test_verein_sieht_abteilung_nur_mit_freigabe(self, setup, board_a, zug, api):
         m, user, _ = member_with_access(setup["a"], "Lea", depts=[zug])
-        dept_role(zug, m, [DEPT_MEMBERS_VIEW, DEPT_DOCS_MANAGE])
+        dept_role(zug, m, [MEMBERS_VIEW, DOCS_EDIT])
         d = api(user)
         db = f"/api/depts/{zug.pk}/documents/"
         f = folder(d, db, "Zugprotokolle")
@@ -319,7 +319,7 @@ class TestFreigaben:
         upload(c, b, folder(c, b, "Formulare", "members")["id"], "Antrag")
         upload(c, b, folder(c, b, "Intern", "board")["id"], "Geheim")
         mz, uz, _ = member_with_access(setup["a"], "Udo", depts=[zug])
-        dept_role(zug, mz, [DEPT_MEMBERS_VIEW, DEPT_DOCS_MANAGE])
+        dept_role(zug, mz, [MEMBERS_VIEW, DOCS_EDIT])
         db = f"/api/depts/{zug.pk}/documents/"
         upload(api(uz), db, folder(api(uz), db, "Zug", "members")["id"], "Zugformular")
         _, user, access = member_with_access(setup["a"], "Max")
@@ -366,7 +366,7 @@ def test_api_unter_rls(setup, board_a, board_b, board_fed, zug, api):
     if connection.vendor != "postgresql":
         pytest.skip("nur PostgreSQL")
     m, member, access = member_with_access(setup["a"], "Erika", depts=[zug])
-    dept_role(zug, m, [DEPT_MEMBERS_VIEW, DEPT_DOCS_MANAGE])
+    dept_role(zug, m, [MEMBERS_VIEW, DOCS_EDIT])
     fb = base(setup["federation"])
     upload(api(board_fed), fb, folder(api(board_fed), fb, "Rundschreiben", "clubs")["id"])
     upload(api(board_fed), fb, folder(api(board_fed), fb, "Intern")["id"], "Intern")
