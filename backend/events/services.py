@@ -13,6 +13,8 @@ from dataclasses import dataclass, field
 
 from django.db.models import Q
 from django.utils import timezone
+from django.utils.translation import gettext
+from rest_framework.exceptions import ValidationError
 
 from access.catalog import (
     DEPT_EVENTS_MANAGE,
@@ -81,6 +83,17 @@ def up(owner: str) -> Q:
 
 def down(owner: str) -> Q:
     return _flag("down", owner)
+
+
+def scoped_event(org, department_id, pk) -> Event | None:
+    """Termin der Einheit bzw. Untereinheit zu einer übergebenen Kennung (Verknüpfung aus
+    Helferplänen, Training und Umfragen). Leer: keiner; fremd oder unbekannt: Fehler."""
+    if not pk:
+        return None
+    event = Event.objects.filter(organization=org, department_id=department_id, pk=pk).first()
+    if event is None:
+        raise ValidationError({"event": gettext("Unbekannter Termin.")})
+    return event
 
 
 def has_own_calendar_admin(unit: Department) -> bool:

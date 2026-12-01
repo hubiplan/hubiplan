@@ -678,3 +678,26 @@ def has_open(membership_id: int, org) -> int:
         if is_eligible(survey, membership_id):
             n += 1
     return n
+
+
+def question_data(q) -> dict:
+    """Frage samt Antwortmöglichkeiten für Verwaltung und Mitgliederbereich."""
+    return {
+        "id": q.pk,
+        "kind": q.kind,
+        "text": q.text,
+        "required": q.required,
+        "max_choices": q.max_choices,
+        "allow_maybe": q.allow_maybe,
+        "options": [
+            {
+                "id": o.pk,
+                "label": o.label,
+                "starts_at": o.starts_at,
+                "ends_at": o.ends_at,
+                "all_day": o.all_day,
+                "capacity": o.capacity,
+            }
+            for o in q.options.all()
+        ],
+    }

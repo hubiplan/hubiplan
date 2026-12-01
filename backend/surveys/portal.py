@@ -35,28 +35,6 @@ def portal_access(user, access_id):
     return access
 
 
-def question_data(q) -> dict:
-    return {
-        "id": q.pk,
-        "kind": q.kind,
-        "text": q.text,
-        "required": q.required,
-        "max_choices": q.max_choices,
-        "allow_maybe": q.allow_maybe,
-        "options": [
-            {
-                "id": o.pk,
-                "label": o.label,
-                "starts_at": o.starts_at,
-                "ends_at": o.ends_at,
-                "all_day": o.all_day,
-                "capacity": o.capacity,
-            }
-            for o in q.options.all()
-        ],
-    }
-
-
 def follow_data(survey: Survey, membership_id: int, mine) -> dict | None:
     """Aus der Terminfindung angelegter Termin: „Zusage übernehmen?“ für die Ja-Sager (UM-9)."""
     event = survey.follow_event
@@ -113,7 +91,9 @@ def survey_data(survey: Survey, membership_id: int, now=None) -> dict:
         "can_answer": status == Survey.Status.OPEN and not (answered and survey.anonymous),
         "can_change": status == Survey.Status.OPEN and answered and not survey.anonymous,
         "mine": mine,
-        "questions": [question_data(q) for q in survey.questions.prefetch_related("options")],
+        "questions": [
+            services.question_data(q) for q in survey.questions.prefetch_related("options")
+        ],
         "results": None,
         "follow_event": follow_data(survey, membership_id, mine),
     }

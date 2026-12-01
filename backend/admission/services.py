@@ -650,7 +650,7 @@ def accept(app: Application, user, perms: set[str], options: dict, *, auto: bool
         "person": options.get("person"),
         "last_name": d.get("last_name", ""),
         "first_name": d.get("first_name", ""),
-        "birth_date": _parse_date(d.get("birth_date")),
+        "birth_date": parse_date(d.get("birth_date")),
         "gender": d.get("gender", ""),
         "club_number": options.get("club_number", ""),
         "member_type": member_type,
@@ -698,7 +698,8 @@ def accept(app: Application, user, perms: set[str], options: dict, *, auto: bool
     return app
 
 
-def _parse_date(value):
+def parse_date(value):
+    """ISO-Datum aus Formulardaten; leer oder ungültig: ``None``."""
     if not value:
         return None
     try:
@@ -826,7 +827,7 @@ def _accept_family(app: Application, main, main_data: dict, user) -> None:
             "kind": "person",
             "last_name": f.get("last_name") or d.get("last_name", ""),
             "first_name": f.get("first_name", ""),
-            "birth_date": _parse_date(f.get("birth_date")),
+            "birth_date": parse_date(f.get("birth_date")),
             "member_type": member_type,
             "entry_date": entry,
             "departments": main_data["departments"],

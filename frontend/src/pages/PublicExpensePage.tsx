@@ -11,6 +11,7 @@ import { Alert, Loading } from '../components/ui.tsx'
 import { t } from '../i18n/index.ts'
 import { ClaimForm, StatusBadge } from './expenses/ExpenseParts.tsx'
 import { euro, formErrors } from './expenses/format.ts'
+import { PublicUnavailable } from '../components/PublicUnavailable.tsx'
 
 export function PublicExpensePage() {
   const token = useParams().token ?? ''
@@ -63,23 +64,12 @@ export function PublicExpensePage() {
         <h1>{t('Auslage einreichen')}</h1>
         {invalid && <Alert kind="error">{t('Dieser Link ist ungültig oder abgelaufen.')}</Alert>}
         {unavailable && (
-          <>
-            <Alert kind="error">
-              {t('Die Seite kann gerade nicht geladen werden. Bitte später erneut versuchen.')}
-            </Alert>
-            <div className="button-row">
-              <button
-                type="button"
-                className="button button-primary"
-                onClick={() => {
-                  setUnavailable(false)
-                  setAttempt((n) => n + 1)
-                }}
-              >
-                {t('Erneut versuchen')}
-              </button>
-            </div>
-          </>
+          <PublicUnavailable
+            onRetry={() => {
+              setUnavailable(false)
+              setAttempt((n) => n + 1)
+            }}
+          />
         )}
         {!info && !invalid && !unavailable && <Loading />}
         {info && (

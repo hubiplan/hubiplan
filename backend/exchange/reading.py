@@ -161,3 +161,15 @@ def _read_csv(path) -> list[list]:
     except csv.Error as exc:  # z. B. ein Feld über der Größengrenze, NUL-Zeichen
         raise ReadError(gettext("Die CSV-Datei lässt sich nicht lesen.")) from exc
     return rows
+
+
+def map_columns(headers: list[str], columns) -> dict[str, int]:
+    """Zielfeld → Spaltennummer anhand der Überschriften; je Feld zählt die erste Überschrift,
+    die in ``columns[feld]`` steht (ohne Groß-/Kleinschreibung und Leerraum am Rand)."""
+    result: dict[str, int] = {}
+    for index, header in enumerate(headers):
+        h = str(header).strip().lower()
+        for target, names in columns.items():
+            if target not in result and h in names:
+                result[target] = index
+    return result

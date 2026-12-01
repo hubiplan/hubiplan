@@ -162,6 +162,16 @@ def name_ids_many(qs, words, *, fields=("person__last_name", "person__first_name
     return matches
 
 
+def umlaut_variants(word: str) -> set[str]:
+    """„muel“ findet „Müller“, „Müller“ auch „Mueller“ (für ``filter_names(variants=…)``)."""
+    w = word.lower()
+    pairs = (("ae", "ä"), ("oe", "ö"), ("ue", "ü"), ("ss", "ß"))
+    out = {w}
+    for a, b in pairs:
+        out |= {v.replace(a, b) for v in list(out)} | {v.replace(b, a) for v in list(out)}
+    return out
+
+
 def filter_names(qs, search: str, *, variants=None, max_words=3):
     """UND zwischen Wörtern, ODER zwischen Namen und optionalen Umlautvarianten."""
     words = search.split()[:max_words]

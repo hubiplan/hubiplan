@@ -19,7 +19,7 @@ import re
 from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 
-from exchange.reading import ReadError, read_table
+from exchange.reading import ReadError, map_columns, read_table
 
 from .content_models import (
     MAX_TIMELINE,
@@ -171,16 +171,6 @@ def sorted_timeline(timeline) -> list[dict]:
     return sorted(entries, key=lambda e: (e["year"], e.get("kind") != CHAPTER))
 
 
-def _map_columns(headers: list[str]) -> dict[str, int]:
-    result: dict[str, int] = {}
-    for index, header in enumerate(headers):
-        h = str(header).strip().lower()
-        for target, names in COLUMNS.items():
-            if target not in result and h in names:
-                result[target] = index
-    return result
-
-
 def read_import(path, file_name: str) -> dict:
     """Einträge aus Excel oder CSV (Spalten Jahr, Überschrift, optional bis, Text und Art:
     „Kapitel“ für eine Zwischenüberschrift, sonst Ereignis).
@@ -192,7 +182,7 @@ def read_import(path, file_name: str) -> dict:
         headers, rows = read_table(path, file_name)
     except ReadError as exc:
         return {"error": str(exc), "entries": [], "errors": []}
-    columns = _map_columns(headers)
+    columns = map_columns(headers, COLUMNS)
     missing = [
         label
         for key, label in (("year", gettext("Jahr")), ("title", gettext("Überschrift")))

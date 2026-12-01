@@ -28,6 +28,19 @@ def has_needed(perms: set[str], needed: str | tuple[str, ...] | None) -> bool:
     return bool(perms & set(needed))
 
 
+def revalidate(serializer):
+    """Auf dem frischen Stand erneut prüfen: Zwei einzeln gültige Änderungen (z. B.
+    Tag 30 und Monat Februar) dürfen zusammen keinen ungültigen Stand ergeben."""
+    fresh = type(serializer)(
+        serializer.instance,
+        data=serializer.initial_data,
+        partial=serializer.partial,
+        context=serializer.context,
+    )
+    fresh.is_valid(raise_exception=True)
+    return fresh
+
+
 class OrgScopedMixin:
     """API-Ansicht innerhalb einer Organisation (URL-Parameter ``org_id``).
 
@@ -110,7 +123,7 @@ class AuditMixin:
             changed = self._lock_and_refresh(serializer.instance)
             self._check_version(serializer.instance)
             if changed:
-                serializer = self._revalidate(serializer)
+                serializer = revalidate(serializer)
             self._update(serializer)
 
     @staticmethod
@@ -124,19 +137,6 @@ class AuditMixin:
         list(model._base_manager.select_for_update().filter(pk=instance.pk).values_list("pk"))
         instance.refresh_from_db()
         return any(getattr(instance, name, None) != seen[name] for name in fields)
-
-    @staticmethod
-    def _revalidate(serializer):
-        """Auf dem frischen Stand erneut prüfen: Zwei einzeln gültige Änderungen (z. B.
-        Tag 30 und Monat Februar) dürfen zusammen keinen ungültigen Stand ergeben."""
-        fresh = type(serializer)(
-            serializer.instance,
-            data=serializer.initial_data,
-            partial=serializer.partial,
-            context=serializer.context,
-        )
-        fresh.is_valid(raise_exception=True)
-        return fresh
 
     def _update(self, serializer):
         before = snapshot(serializer.instance)

@@ -33,7 +33,7 @@ from access.modules import module_on
 from audit.log import diff, record, snapshot
 from core.webslug import take_from_attrs
 from members.models import Membership
-from members.personsearch import filter_names, ordered
+from members.personsearch import filter_names, ordered, umlaut_variants
 from organizations.models import Department, Organization
 
 from . import awards, bird, report, services
@@ -60,7 +60,6 @@ from .starters import (
     _person_name,
     _starter_data,
     _starters_with_values,
-    _umlaut_variants,
     _units,
     create_starter,
     delete_starter,
@@ -825,7 +824,7 @@ class CandidatesView(_Mixin, APIView):
             .filter(Q(periods__exit_date__isnull=True) | Q(periods__exit_date__gte=on))
             .distinct()
         )
-        qs = filter_names(qs, term, variants=_umlaut_variants)
+        qs = filter_names(qs, term, variants=umlaut_variants)
         rows = list(ordered(qs.select_related("person"), limit=12))
         taken = dict(comp.starters.filter(membership__in=rows).values_list("membership_id", "pk"))
         units = dict(Department.objects.filter(organization=self.org).values_list("pk", "name"))

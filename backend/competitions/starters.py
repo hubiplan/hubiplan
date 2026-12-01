@@ -295,16 +295,6 @@ def _starters_with_values(comp) -> list[dict]:
     return out
 
 
-def _umlaut_variants(word: str) -> set[str]:
-    """„muel“ findet „Müller“, „Müller“ auch „Mueller“."""
-    w = word.lower()
-    pairs = (("ae", "ä"), ("oe", "ö"), ("ue", "ü"), ("ss", "ß"))
-    out = {w}
-    for a, b in pairs:
-        out |= {v.replace(a, b) for v in list(out)} | {v.replace(b, a) for v in list(out)}
-    return out
-
-
 def unit_members(org, comp: Competition, raw_unit) -> list:
     """Mitglieder einer Untereinheit am Wettbewerbstag (Schütze im Stechen)."""
     from members.models import DepartmentMembership

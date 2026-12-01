@@ -35,7 +35,7 @@ from access.catalog import (
 from audit.log import diff, record, snapshot
 from core.tenancy import scope_of, set_rls
 from members.models import Membership
-from members.personsearch import filter_names, ordered
+from members.personsearch import filter_names, ordered, umlaut_variants
 from organizations.models import Department, Organization
 from organizations.platform_public import instance_name
 
@@ -964,7 +964,7 @@ class CandidatesView(_Mixin, APIView):
                 .filter(Q(periods__exit_date__isnull=True) | Q(periods__exit_date__gte=on))
                 .distinct()
             )
-        qs = filter_names(qs, term, variants=_umlaut_variants)
+        qs = filter_names(qs, term, variants=umlaut_variants)
         rows = list(ordered(qs.select_related("person"), limit=15))
         infos = services.person_infos(self.org, [m.pk for m in rows], on)
         entry = self.find_entry(call)
@@ -992,15 +992,6 @@ class CandidatesView(_Mixin, APIView):
                 for m in rows
             ]
         )
-
-
-def _umlaut_variants(word: str) -> set[str]:
-    w = word.lower()
-    pairs = (("ae", "ä"), ("oe", "ö"), ("ue", "ü"), ("ss", "ß"))
-    out = {w}
-    for a, b in pairs:
-        out |= {v.replace(a, b) for v in list(out)} | {v.replace(b, a) for v in list(out)}
-    return out
 
 
 class OptionsView(_Mixin, APIView):

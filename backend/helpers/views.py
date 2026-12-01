@@ -59,16 +59,9 @@ class Base(APIView):
         )
 
     def event(self, pk):
-        from events.models import Event
+        from events.services import scoped_event
 
-        if not pk:
-            return None
-        event = Event.objects.filter(
-            organization=self.scope.org, department_id=self.scope.department_id, pk=pk
-        ).first()
-        if event is None:
-            raise ValidationError({"event": _("Unbekannter Termin.")})
-        return event
+        return scoped_event(self.scope.org, self.scope.department_id, pk)
 
 
 def conflict():

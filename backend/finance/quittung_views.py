@@ -19,6 +19,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import revalidate
 from accounts.models import StoredSignature
 from audit.log import current_via, record
 from changes import idempotency
@@ -302,23 +303,12 @@ class CashReceiptViewSet(
         # einem parallelen Abschluss geprüft wurde, darf die Quittung danach nicht mehr ändern.
         inst = serializer.instance
         lock_and_check(self.request, inst, stale_receipt())
-        serializer = self._revalidate(serializer)
+        serializer = revalidate(serializer)
         data = serializer.validated_data
         changed = [k for k in SIGNED_FIELDS if k in data and data[k] != getattr(inst, k)]
         if changed:
             quittung.clear_signatures(inst)
         serializer.save()
-
-    @staticmethod
-    def _revalidate(serializer):
-        fresh = type(serializer)(
-            serializer.instance,
-            data=serializer.initial_data,
-            partial=serializer.partial,
-            context=serializer.context,
-        )
-        fresh.is_valid(raise_exception=True)
-        return fresh
 
     @transaction.atomic
     def perform_destroy(self, instance):

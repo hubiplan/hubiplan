@@ -6,8 +6,6 @@ Zustimmen dürfen zusätzlich alle, die die Regel des Vereins nennt (admission/r
 
 from __future__ import annotations
 
-import datetime
-
 from django.db import transaction
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
@@ -219,7 +217,7 @@ def find_matches(org, app: Application) -> dict:
     from members.models import Membership
 
     d = app.data or {}
-    birth = public_date(d.get("birth_date"))
+    birth = services.parse_date(d.get("birth_date"))
     if app.kind == "organization":
         found = member_services.find_duplicates(
             org, d.get("last_name", ""), "", None, organization=True
@@ -247,15 +245,6 @@ def find_matches(org, app: Application) -> dict:
             }
         )
     return {"persons": result}
-
-
-def public_date(value):
-    if not value:
-        return None
-    try:
-        return datetime.date.fromisoformat(str(value))
-    except ValueError:
-        return None
 
 
 class CorrectionSerializer(serializers.Serializer):
@@ -372,7 +361,7 @@ class ApplicationDetailView(_Mixin, APIView):
         ser.is_valid(raise_exception=True)
         changes = {k: str(v).strip() for k, v in ser.validated_data.items()}
         if "birth_date" in changes and changes["birth_date"]:
-            if public_date(changes["birth_date"]) is None:
+            if services.parse_date(changes["birth_date"]) is None:
                 raise serializers.ValidationError({"birth_date": gettext("Ungültiges Datum.")})
         if changes.get("gender") and changes["gender"] not in Gender.values:
             raise serializers.ValidationError({"gender": gettext("Ungültige Angabe.")})
