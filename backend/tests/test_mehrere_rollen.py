@@ -6,7 +6,7 @@ import datetime
 
 import pytest
 
-from access.catalog import FINANCE_EDIT, MEMBERS_VIEW, ROLES_MANAGE
+from access.catalog import FINANCE_EDIT, MEMBERS_VIEW, ROLES_EDIT
 from access.models import Role, RoleAssignment
 from access.permissions import permissions_in
 from website.public import SiteView
@@ -25,14 +25,14 @@ def test_rechte_sind_die_summe_aller_aktiven_rollen(orgs):
     give_role(
         user,
         org,
-        [ROLES_MANAGE],
+        [ROLES_EDIT],
         name="Alter Vorstand",
         valid_until=datetime.date(2021, 12, 31),
     )
     perms = permissions_in(user, org)
     assert {MEMBERS_VIEW, FINANCE_EDIT} <= perms
     # Beendete Rollen zählen nicht mehr
-    assert ROLES_MANAGE not in perms
+    assert ROLES_EDIT not in perms
 
 
 def test_namen_zusammenfassen():

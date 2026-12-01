@@ -2,7 +2,7 @@
 key: guide.entry_submit
 titel: Enter teams for a competition
 modul: entries
-rechte: [entries.submit]
+rechte: [entries.edit]
 routen: [/meldungen]
 reihe: 10
 stichworte: [entry, announcement, tournament, closing date, team]

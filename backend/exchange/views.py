@@ -14,7 +14,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import AuditMixin, OrgScopedMixin
-from access.catalog import EXPORT_RUN, MEMBERS_EDIT
+from access.catalog import EXPORT_LISTS, MEMBERS_EDIT
 from audit.log import record
 from core import jobquota
 from core.tasks import enqueue
@@ -47,7 +47,7 @@ class _OrgCtx:
 class ColumnsView(OrgScopedMixin, APIView):
     """Verfügbare Spalten für den Export (inkl. Zusatzfelder)."""
 
-    read_permission = EXPORT_RUN
+    read_permission = EXPORT_LISTS
     allowed_org_types = ("club", "federation")
 
     def get(self, request, org_id: int):
@@ -74,8 +74,8 @@ class ExportTemplateSerializer(serializers.ModelSerializer):
 
 class ExportTemplateViewSet(_OrgCtx, OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
     serializer_class = ExportTemplateSerializer
-    read_permission = EXPORT_RUN
-    write_permission = EXPORT_RUN
+    read_permission = EXPORT_LISTS
+    write_permission = EXPORT_LISTS
     allowed_org_types = ("club", "federation")
 
     def get_queryset(self):
@@ -179,8 +179,8 @@ class ExportJobViewSet(_OrgCtx, OrgScopedMixin, viewsets.ModelViewSet):
     """Export anstoßen (läuft im Hintergrund), Status abfragen, Datei laden."""
 
     serializer_class = ExportJobSerializer
-    read_permission = EXPORT_RUN
-    write_permission = EXPORT_RUN
+    read_permission = EXPORT_LISTS
+    write_permission = EXPORT_LISTS
     allowed_org_types = ("club", "federation")
     http_method_names = ["get", "post", "options", "head"]
 
@@ -223,7 +223,7 @@ class ExportJobViewSet(_OrgCtx, OrgScopedMixin, viewsets.ModelViewSet):
 
 
 class ExportDownloadView(OrgScopedMixin, APIView):
-    read_permission = EXPORT_RUN
+    read_permission = EXPORT_LISTS
     allowed_org_types = ("club", "federation")
 
     def get(self, request, org_id: int, pk: int):

@@ -601,14 +601,14 @@ def hide_if_stale(cal: ExternalCalendar) -> int:
 
 def _managers(org) -> list:
     """Konten mit Terminverwaltung in der Einheit (dürfen fremde Kalender pflegen)."""
-    from access.catalog import EVENTS_MANAGE, effective
+    from access.catalog import EVENTS_EDIT, effective
     from access.models import RoleAssignment
 
     users = {}
     for a in (
         RoleAssignment.objects.active().filter(organization=org).select_related("role", "user")
     ):
-        if a.user_id and a.user.email and EVENTS_MANAGE in effective(a.role.permissions):
+        if a.user_id and a.user.email and EVENTS_EDIT in effective(a.role.permissions):
             users[a.user_id] = a.user
     return list(users.values())
 

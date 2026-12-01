@@ -16,7 +16,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
-from access.catalog import DEPT_DOCS_MANAGE, DOCS_MANAGE, DOCS_VIEW
+from access.catalog import DOCS_EDIT, DOCS_VIEW
 from audit.log import record
 from core import virenscan
 from core.tenancy import rls_bypass, scope_of, set_rls
@@ -168,7 +168,7 @@ class _DocsMixin:
 
 class OrgDocsMixin(_DocsMixin, OrgScopedMixin):
     read_permission = DOCS_VIEW
-    write_permission = DOCS_MANAGE
+    write_permission = DOCS_EDIT
     allowed_org_types = (Organization.Type.FEDERATION, Organization.Type.CLUB)
 
     def initial(self, request, *args, **kwargs):
@@ -179,7 +179,7 @@ class OrgDocsMixin(_DocsMixin, OrgScopedMixin):
 
 class DeptDocsMixin(_DocsMixin, DepartmentScopedMixin):
     read_permission = DOCS_VIEW
-    write_permission = DEPT_DOCS_MANAGE
+    write_permission = DOCS_EDIT
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
@@ -581,7 +581,7 @@ class OrgDocumentRestoreView(OrgDocsMixin, _DocumentRestore):
 
 
 class OrgTrashView(OrgDocsMixin, _Trash):
-    read_permission = DOCS_MANAGE
+    read_permission = DOCS_EDIT
 
 
 class OrgDocumentVersionsView(OrgDocsMixin, _DocumentVersions):
@@ -618,7 +618,7 @@ class DeptDocumentRestoreView(DeptDocsMixin, _DocumentRestore):
 
 
 class DeptTrashView(DeptDocsMixin, _Trash):
-    read_permission = DEPT_DOCS_MANAGE
+    read_permission = DOCS_EDIT
 
 
 class DeptDocumentVersionsView(DeptDocsMixin, _DocumentVersions):

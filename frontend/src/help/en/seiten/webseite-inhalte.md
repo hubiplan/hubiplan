@@ -2,7 +2,7 @@
 key: page.website_texts
 titel: Website › Texts
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/inhalte]
 stichworte: [text, page, home page, blocks, sections, banner, tiles, chronicle, timeline, chapter]
 ---

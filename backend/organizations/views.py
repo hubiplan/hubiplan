@@ -15,16 +15,15 @@ from rest_framework.views import APIView
 
 from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import (
-    CLUBS_MANAGE,
     DEFAULT_MODULES,
     MEMBERS_VIEW,
-    ORG_EDIT,
     ROLES_EDIT,
-    ROLES_MANAGE,
     ROLES_VIEW,
+    SETTINGS_EDIT,
     SETTINGS_VIEW,
     THEME_EDIT,
     THEME_VIEW,
+    UNITS_EDIT,
     UNITS_VIEW,
     WEBCONTENT_EDIT,
     WEBSITE_EDIT,
@@ -70,7 +69,7 @@ class OrganizationDetailView(OrgScopedMixin, AuditMixin, generics.RetrieveUpdate
 
     serializer_class = OrganizationSerializer
     read_permission = SETTINGS_VIEW
-    write_permission = ORG_EDIT
+    write_permission = SETTINGS_EDIT
     http_method_names = ["get", "patch", "options", "head"]
 
     def get_object(self):
@@ -159,7 +158,7 @@ def _check_move_locked(unit, new_parent: int) -> None:
 class DepartmentViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
     serializer_class = DepartmentSerializer
     read_permission = SETTINGS_VIEW
-    write_permission = ORG_EDIT
+    write_permission = SETTINGS_EDIT
     allowed_org_types = (Organization.Type.CLUB,)
 
     def get_queryset(self):
@@ -361,7 +360,7 @@ def ensure_workspace_role(unit: Department) -> None:
 
 
 class DepartmentLogoView(OrgScopedMixin, _LogoMixin, APIView):
-    write_permission = ORG_EDIT
+    write_permission = SETTINGS_EDIT
     allowed_org_types = (Organization.Type.CLUB,)
 
     def get_logo_owner(self):
@@ -382,7 +381,7 @@ class DepartmentHomepageImageView(OrgScopedMixin, APIView):
     """
 
     parser_classes = [MultiPartParser, FormParser]
-    write_permission = ORG_EDIT
+    write_permission = SETTINGS_EDIT
     allowed_org_types = (Organization.Type.CLUB,)
 
     def unit(self) -> Department:
@@ -488,7 +487,7 @@ class FederationClubViewSet(
 
     serializer_class = FederationClubSerializer
     read_permission = UNITS_VIEW
-    write_permission = CLUBS_MANAGE
+    write_permission = UNITS_EDIT
     allowed_org_types = (Organization.Type.FEDERATION,)
     http_method_names = ["get", "patch", "options", "head"]
 
@@ -660,9 +659,7 @@ def _tell_board(org, user, role_name: str, actor) -> None:
             .exclude(user=user)
             .select_related("role", "user")
         )
-        users = {
-            a.user for a in holders if a.user and ROLES_MANAGE in effective(a.role.permissions)
-        }
+        users = {a.user for a in holders if a.user and ROLES_EDIT in effective(a.role.permissions)}
     # Je Sprache eine Mail (Nutzersprache der Empfänger)
     by_language: dict[str, list[str]] = {}
     for holder in users:

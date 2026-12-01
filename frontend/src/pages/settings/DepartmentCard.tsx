@@ -446,7 +446,7 @@ export function DepartmentCard({
         </form>
       )}
 
-      {editable && can(PERM.rolesManage) && dep.self_managed && (
+      {editable && can(PERM.rolesEdit) && dep.self_managed && (
         <ManagerSetup orgId={orgId} dep={dep} inThis={inThis} onChange={onChange} />
       )}
 
@@ -455,7 +455,7 @@ export function DepartmentCard({
           orgId={orgId}
           dep={dep}
           inThis={inThis}
-          editable={can(PERM.rolesManage)}
+          editable={can(PERM.rolesEdit)}
           catalog={catalog}
           onChange={onChange}
         />

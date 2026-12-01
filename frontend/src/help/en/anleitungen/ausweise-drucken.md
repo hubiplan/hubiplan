@@ -2,7 +2,7 @@
 key: guide.member_cards
 titel: Print or block membership cards
 modul: members
-rechte: [cards.view, cards.manage]
+rechte: [cards.view, cards.edit]
 routen: [/mitglieder]
 reihe: 60
 stichworte: [card, QR code, print, block, lost]

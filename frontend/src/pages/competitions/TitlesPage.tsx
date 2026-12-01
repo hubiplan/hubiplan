@@ -10,7 +10,7 @@ import { TitlesList } from './TitlesList.tsx'
 
 export function TitlesPage() {
   const org = useActiveOrg()
-  const canManage = org.permissions.includes(PERM.competitionsManage)
+  const canManage = org.permissions.includes(PERM.competitionsEdit)
   const { data, error, reload } = useLoad(() => historyApi.grants.list(org.id), [org.id])
   const proposals = (data ?? []).filter((g) => g.dignity_state === 'vorschlag')
   return (

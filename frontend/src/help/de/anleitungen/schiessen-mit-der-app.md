@@ -2,7 +2,7 @@
 key: guide.competition_app
 titel: Schießen mit der App auswerten
 modul: competitions
-rechte: [competitions.manage, competitions.results]
+rechte: [competitions.edit, results.edit]
 routen: [/wettbewerbe]
 reihe: 20
 stichworte: [Schießen, Standmodus, App, Handy, Android, Schießmeister, QR-Code]

@@ -2,7 +2,7 @@
 key: page.competitions_setup
 titel: Competitions › Setup
 modul: competitions
-rechte: [competitions.manage]
+rechte: [competitions.edit]
 routen: [/wettbewerbe/einrichtung]
 stichworte: [Shooting facilities, range, lanes, target, high stand, bird shoot]
 ---

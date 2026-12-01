@@ -17,9 +17,7 @@ from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 
 from access.catalog import (
-    DEPT_EVENTS_MANAGE,
     EVENTS_EDIT,
-    EVENTS_MANAGE,
     FINANCE_EDIT,
     FINANCE_VIEW,
 )
@@ -300,7 +298,7 @@ class Viewer:
 
 
 def org_viewer(user, org: Organization, perms: set[str]) -> Viewer:
-    manage = EVENTS_MANAGE in perms
+    manage = EVENTS_EDIT in perms
     finance = ""
     if "finance" in (org.enabled_modules or []):
         finance = "edit" if FINANCE_EDIT in perms else "view" if FINANCE_VIEW in perms else ""
@@ -320,7 +318,7 @@ def department_viewer(ctx) -> Viewer:
     return Viewer(
         ctx.club,
         ctx.department,
-        DEPT_EVENTS_MANAGE in ctx.permissions,
+        EVENTS_EDIT in ctx.permissions,
         True,
         kind="department",
         perms=frozenset(ctx.permissions),

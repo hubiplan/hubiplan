@@ -53,7 +53,7 @@ describe('Getrennte Lese- und Rollenbereiche', () => {
   })
 
   it('gibt reinen Einstellungsbearbeitern keine Rollenpflege', async () => {
-    setup(['org.edit'], 'departments')
+    setup(['settings.edit'], 'departments')
     await userEvent.click(await screen.findByRole('button', { name: 'Musterzug bearbeiten' }))
     expect(screen.queryByRole('button', { name: 'Neue Rolle' })).not.toBeInTheDocument()
     expect(screen.queryByText('Rollen in')).not.toBeInTheDocument()

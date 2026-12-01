@@ -111,7 +111,7 @@ export function HelpProvider({ children }: { children: ReactNode }) {
       return visibleFor(
         e,
         (m) => (m === 'platform' ? isPlatform : !!active?.modules?.includes(m)),
-        (r) => (r === 'platform.manage' ? isPlatform : perms.includes(r)),
+        (r) => (r === 'platform.edit' ? isPlatform : perms.includes(r)),
       )
     },
     [active, dept, orgState],

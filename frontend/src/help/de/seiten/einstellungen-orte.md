@@ -1,7 +1,7 @@
 ---
 key: page.settings_places
 titel: Einstellungen › Orte
-rechte: [settings.view, events.manage, competitions.manage, helpers.edit, meetings.edit]
+rechte: [settings.view, events.edit, competitions.edit, helpers.edit, meetings.edit]
 routen: [/einstellungen/orte]
 stichworte:
   [Ort, Orte, Raum, Räume, Gebäude, Saal, Anschrift, Anfahrt, Vereinsheim, Sportplatz, Kartenpunkt]

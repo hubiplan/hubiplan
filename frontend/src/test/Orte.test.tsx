@@ -140,7 +140,7 @@ describe('Orte', () => {
   beforeEach(() => forgetPlaces())
 
   it('zeigt eigene Orte, die des Dachverbands und übernimmt Vorschläge', async () => {
-    const api = show('/einstellungen/orte', ['org.edit', 'events.manage'])
+    const api = show('/einstellungen/orte', ['settings.edit', 'events.edit'])
     expect(await screen.findByText('Schützenhaus')).toBeInTheDocument()
     expect(screen.getByText('Parkplatz hinter der Halle')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Orte von Testbund' })).toBeInTheDocument()
@@ -184,7 +184,7 @@ describe('Orte', () => {
   })
 
   it('zeigt Räume unter ihrem Ort und speichert neue Räume', async () => {
-    const api = show('/einstellungen/orte', ['org.edit', 'events.manage'])
+    const api = show('/einstellungen/orte', ['settings.edit', 'events.edit'])
     const rooms = await screen.findByRole('list', { name: 'Räume in Schützenhaus' })
     expect(within(rooms).getByText('Saal')).toBeInTheDocument()
     expect(within(rooms).getByText('Eingang über den Hof')).toBeInTheDocument()
@@ -235,7 +235,7 @@ describe('Orte', () => {
   })
 
   it('speichert einen vorhandenen Ort beim Bearbeiten automatisch, ohne Knopf „Speichern“', async () => {
-    const api = show('/einstellungen/orte', ['org.edit', 'events.manage'], {
+    const api = show('/einstellungen/orte', ['settings.edit', 'events.edit'], {
       'PATCH /api/orgs/7/places/1/': (init?: RequestInit) => ({
         status: 200,
         body: place({ ...schuetzenhaus, ...JSON.parse(String(init?.body ?? '{}')) }),

@@ -189,7 +189,7 @@ export function jubileeYears(today: string): number[] {
  */
 export function NoticesCard({ org }: { org: OrgSummary | null }) {
   const club = !!org && (org.type === 'club' || org.type === 'federation')
-  const imprintShown = club && !!org && org.permissions.includes(PERM.orgEdit)
+  const imprintShown = club && !!org && org.permissions.includes(PERM.settingsEdit)
   const imprint = useLoad(
     () => (imprintShown && org ? imprintApi.get(org.id) : Promise.resolve(null)),
     [org?.id, imprintShown],

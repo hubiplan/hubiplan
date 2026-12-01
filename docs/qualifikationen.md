@@ -44,7 +44,7 @@ wirkt die Voraussetzung nicht.
 
 | Pfad | Zweck | Rechte |
 | --- | --- | --- |
-| `GET/POST /api/orgs/<id>/qualification-types/`, `…/<pk>/` (PATCH, DELETE), `…/archive/`, `…/restore/`, `…/reorder/` | Arten | lesen jede Rolle, ändern `org.edit` |
+| `GET/POST /api/orgs/<id>/qualification-types/`, `…/<pk>/` (PATCH, DELETE), `…/archive/`, `…/restore/`, `…/reorder/` | Arten | lesen jede Rolle, ändern `settings.edit` |
 | `GET/POST /api/orgs/<id>/members/<m>/qualifications/`, `…/<pk>/` | Nachweise eines Mitglieds (`current` markiert den maßgeblichen) | `members.view` / `members.edit` |
 | `GET /api/orgs/<id>/qualifications/?stand=bald&art=<id>` | maßgebliche Nachweise aller aktuellen Mitglieder | `members.view` |
 | `GET …/helpers/qualifications/` | wählbare Arten für Dienste (Verein und Untereinheit) | Helferdienste bearbeiten |

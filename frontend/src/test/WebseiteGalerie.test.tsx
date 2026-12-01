@@ -69,7 +69,7 @@ function renderApp(
   path: string,
 ) {
   const org = testOrg({
-    permissions: ['website.manage', 'website.content'],
+    permissions: ['website.edit', 'webcontent.edit'],
     modules: ['website'],
   })
   const calls = fakeApi({

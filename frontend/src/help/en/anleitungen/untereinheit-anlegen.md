@@ -1,7 +1,7 @@
 ---
 key: guide.unit_create
 titel: Create a sub-unit
-rechte: [org.edit]
+rechte: [settings.edit]
 routen: [/untereinheiten]
 reihe: 10
 stichworte: [platoon, department, company, team, group, crest]

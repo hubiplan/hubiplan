@@ -158,7 +158,7 @@ def _alarme():
 
 
 def test_alarm_bei_neuem_superuser_und_plattformzugang(settings, django_user_model):
-    from access.catalog import PLATFORM_MANAGE
+    from access.catalog import PLATFORM_EDIT
     from organizations.models import Organization
 
     from .factories import give_role, make_user
@@ -172,7 +172,7 @@ def test_alarm_bei_neuem_superuser_und_plattformzugang(settings, django_user_mod
 
     settings.SECURITY_ALERT_EMAIL = "alarm@example.org"
     neu = make_user("neu@example.org")
-    give_role(neu, Organization.platform(), [PLATFORM_MANAGE], name="Plattform")
+    give_role(neu, Organization.platform(), [PLATFORM_EDIT], name="Plattform")
     mails = _alarme()
     assert len(mails) == 2
     assert "Plattformzugang" in mails[1].subject and mails[1].to == ["alarm@example.org"]

@@ -169,8 +169,7 @@ def duty_data(duty: Duty, scope) -> dict:
 
 
 def can_callout(scope) -> bool:
-    codes = {"dept.circulars.send"} if scope.department_id else {"circulars.send", "circulars.edit"}
-    return bool(codes & scope.permissions)
+    return "circulars.edit" in scope.permissions
 
 
 def plan_data(plan: HelperPlan, scope, *, full=False, counts=None) -> dict:

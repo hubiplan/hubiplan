@@ -161,7 +161,7 @@ class TestMitglied:
 
     def test_zugtermin_nur_fuer_zugmitglieder(self, cal, zug, zug2, api):
         m, user, access = member_with_access(cal["a"], "Erika", depts=[zug])
-        dept_role(zug, m, ["dept.events.manage"])
+        dept_role(zug, m, ["events.edit"])
         _, other, other_access = member_with_access(cal["a"], "Hans", depts=[zug2])
         data = rsvp_event(api(user), f"/api/depts/{zug.pk}/", title="Zugabend")
         assert respond(api(user), access, data["id"]).status_code == 200
@@ -235,7 +235,7 @@ class TestTeilnehmerliste:
 
     def test_zugvorstand_sieht_nur_seine_zugmitglieder(self, cal, board_a, zug, zug2, api):
         leader, leader_user, _ = member_with_access(cal["a"], "Zugführer", depts=[zug])
-        dept_role(zug, leader, ["dept.events.manage"])
+        dept_role(zug, leader, ["events.edit"])
         _, u1, a1 = member_with_access(cal["a"], "Erika", depts=[zug])
         _, u2, a2 = member_with_access(cal["a"], "Hans", depts=[zug2])
         data = rsvp_event(api(board_a), org_base(cal["a"]))

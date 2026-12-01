@@ -174,15 +174,17 @@ export const testUser = { id: 1, email: 'kassenwart@example.org', display: 'Karl
 export function testOrg(overrides: Record<string, unknown> = {}) {
   const permissions = (overrides.permissions as string[] | undefined) ?? [
     'members.view',
-    'roles.manage',
-    'org.edit',
+    'roles.edit',
+    'settings.edit',
   ]
-  // Wie die echte API: während des Übergangs stehen neue und frühere Codes bereit.
-  const aliases: Record<string, string[]> = {
-    'roles.manage': ['roles.view', 'roles.edit'],
-    'org.edit': ['settings.view', 'settings.edit'],
-  }
-  const effective = [...new Set(permissions.flatMap((p) => [p, ...(aliases[p] ?? [])]))]
+  // Wie die echte API: Bearbeiten schließt Lesen ein (außer bei der Plattform)
+  const effective = [
+    ...new Set(
+      permissions.flatMap((p) =>
+        p.endsWith('.edit') && p !== 'platform.edit' ? [p, p.replace(/\.edit$/, '.view')] : [p],
+      ),
+    ),
+  ]
   return {
     id: 7,
     name: 'TV Beispielhausen',

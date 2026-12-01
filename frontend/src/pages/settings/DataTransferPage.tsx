@@ -16,10 +16,10 @@ export function DataTransferPage() {
   )
   if (!active) return null
   const base = { org: active.id }
-  const canImport = isClub && can(PERM.orgEdit)
+  const canImport = isClub && can(PERM.settingsEdit)
   return (
     <>
-      {can(PERM.dataExport) ? (
+      {can(PERM.exportFull) ? (
         <ExportSection base={base} departments={isClub ? (departments.data ?? []) : undefined} />
       ) : (
         <Alert kind="info">{t('Für den vollständigen Export fehlt dir die Berechtigung.')}</Alert>

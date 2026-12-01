@@ -29,7 +29,7 @@ def club_with(orgs, *modules):
 
 def payload(org, api):
     user = make_user("web-aus@example.org")
-    give_role(user, org, permissions=["website.manage"], name="Webseite")
+    give_role(user, org, permissions=["website.edit"], name="Webseite")
     resp = api(user).get(f"/api/orgs/{org.pk}/website/")
     assert resp.status_code == 200, resp.content
     return resp.json()

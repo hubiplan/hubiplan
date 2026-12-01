@@ -8,5 +8,5 @@ export function hasUnitsPage(org: OrgSummary, can: (perm: string) => boolean): b
     if (org.units_in_menu === false) return false
     return can(PERM.settingsView) || can(PERM.rolesView)
   }
-  return org.type === 'federation' && can(PERM.clubsManage)
+  return org.type === 'federation' && can(PERM.unitsEdit)
 }

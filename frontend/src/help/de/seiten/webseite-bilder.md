@@ -2,7 +2,7 @@
 key: page.website_images
 titel: Webseite › Bilder
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/bilder]
 stichworte: [Bild, Foto, Galerie, Einwilligung, Urheber, Fotograf, Bildnachweis, Zwischenablage]
 ---

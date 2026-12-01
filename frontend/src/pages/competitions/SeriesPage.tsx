@@ -13,7 +13,7 @@ import { TitlesList } from './TitlesList.tsx'
 export function SeriesPage() {
   const org = useActiveOrg()
   const id = Number(useParams().id)
-  const canManage = org.permissions.includes(PERM.competitionsManage)
+  const canManage = org.permissions.includes(PERM.competitionsEdit)
   const { data, error, reload } = useLoad(() => historyApi.series.archive(org.id, id), [org.id, id])
   const [series, setSeries] = useState<Series | null>(null)
   if (error) return <LoadError message={error} onRetry={reload} />

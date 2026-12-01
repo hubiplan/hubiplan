@@ -18,7 +18,7 @@ from django.db import transaction
 from django.db.models.signals import post_save
 from django.utils.translation import gettext, gettext_noop
 
-from access.catalog import FINANCE_EDIT, MEMBERS_EDIT, PHOTOS_MANAGE
+from access.catalog import FINANCE_EDIT, MEMBERS_EDIT, PHOTOS_EDIT
 from core.tenancy import rls_bypass, user_view
 
 logger = logging.getLogger(__name__)
@@ -54,7 +54,7 @@ SOURCES: dict[str, Source] = {
         "cancellation", MEMBERS_EDIT, gettext_noop("Neue Kündigung"), "members", ("pending",)
     ),
     "members.MemberPhoto": Source(
-        "photo", PHOTOS_MANAGE, gettext_noop("Neues Foto zur Freigabe"), "members", ("pending",)
+        "photo", PHOTOS_EDIT, gettext_noop("Neues Foto zur Freigabe"), "members", ("pending",)
     ),
     "bookings.Booking": Source(
         "booking", "bookings.edit", gettext_noop("Neue Belegungsanfrage"), "", ("requested",)

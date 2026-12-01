@@ -298,7 +298,7 @@ class TestEingang:
         ml = MailingList.objects.get(pk=data["id"])
         # Verteiler des Zugs (über den Zugang des Zugs angelegt)
         m, user, _ = member_with_access(cal["a"], "Zora", [zug])
-        dept_role(zug, m, ["dept.circulars.send"])
+        dept_role(zug, m, ["circulars.edit"])
         resp = api(user).post(
             f"/api/depts/{zug.pk}/circulars/lists/",
             {"name": "Jägerzug", "local_part": "jaegerzug"},

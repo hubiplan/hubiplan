@@ -2,7 +2,7 @@
 key: guide.module_toggle
 titel: Modul für eine Einheit freischalten
 modul: platform
-rechte: [platform.manage]
+rechte: [platform.edit]
 routen: [/plattform]
 stichworte: [Modul, freischalten, Webseite, Würden, Mitgliederbereich, Vorlage, Weitergabe]
 ---

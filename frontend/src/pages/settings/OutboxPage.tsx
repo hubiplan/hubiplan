@@ -48,7 +48,7 @@ export function OutboxPage() {
       <p className="muted small">
         {t('Alle Mails, die die Software im Namen von {name} versendet hat.', { name: org.name })}
       </p>
-      <PlatformContentSetting orgId={org.id} editable={can(PERM.orgEdit)} />
+      <PlatformContentSetting orgId={org.id} editable={can(PERM.settingsEdit)} />
       <OutboxBrowser
         load={(query) => portalApi.outbox(org.id, query)}
         deps={[org.id]}

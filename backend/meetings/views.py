@@ -36,8 +36,7 @@ class Base(APIView):
 
 
 def can_write_circulars(scope) -> bool:
-    codes = {"dept.circulars.send"} if scope.department_id else {"circulars.send", "circulars.edit"}
-    return bool(codes & scope.permissions)
+    return "circulars.edit" in scope.permissions
 
 
 def conflict():
@@ -506,8 +505,7 @@ def unconfirm(meeting) -> None:
 
 
 def members_allowed(scope) -> bool:
-    codes = {"members.view", "dept.members.view"} if scope.department_id else {"members.view"}
-    return bool(codes & scope.permissions)
+    return "members.view" in scope.permissions
 
 
 def require_members(scope) -> None:

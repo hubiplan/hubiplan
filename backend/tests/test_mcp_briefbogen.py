@@ -26,7 +26,7 @@ def secretary(club):  # noqa: F811
     give_role(
         user,
         club,
-        permissions=["org.edit", "settings.view", "website.content", "mcp.connect"],
+        permissions=["settings.edit", "settings.view", "webcontent.edit", "mcp.connect"],
         name="Schriftführung",
     )
     return user

@@ -48,7 +48,7 @@ describe('Ausgliedern', () => {
       'GET /_allauth/browser/v1/auth/session': session,
       'GET /api/me/organizations/': () => ({
         status: 200,
-        body: [testOrg({ type: 'club', permissions: ['peering.manage', 'data.export'] })],
+        body: [testOrg({ type: 'club', permissions: ['peering.edit', 'export.full'] })],
       }),
       'GET /api/orgs/7/peering/': () => ({
         status: 200,
@@ -124,7 +124,7 @@ describe('Ausgliedern', () => {
       'GET /api/me/organizations/': () => ({
         status: 200,
         body: [
-          testOrg({ type: 'club', permissions: ['peering.manage', 'data.export', 'members.edit'] }),
+          testOrg({ type: 'club', permissions: ['peering.edit', 'export.full', 'members.edit'] }),
         ],
       }),
       'GET /api/orgs/7/peering/': () => ({

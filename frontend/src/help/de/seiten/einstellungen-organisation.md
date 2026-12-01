@@ -1,7 +1,7 @@
 ---
 key: page.settings_org
 titel: Einstellungen › Organisation
-rechte: [org.edit]
+rechte: [settings.edit]
 routen: [/einstellungen/organisation]
 siehe: [guide.club_setup, guide.board_change]
 stichworte: [Verein, Name, Anschrift, Adresszusatz, c/o, Kontakt, Gründungsjahr, Ansprechpartner]

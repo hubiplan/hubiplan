@@ -184,7 +184,7 @@ class TestMenue:
         site.state = "maintenance"  # öffentlich verlangt erst Datenschutzhinweise
         site.save()
         user = make_user("web@example.org")
-        give_role(user, club, permissions=["website.manage"], name="Webseite")
+        give_role(user, club, permissions=["website.edit"], name="Webseite")
         c = api(user)
         menu_value = [
             {"key": "heading:1", "children": [{"key": "events"}, {"key": "contact"}]},
@@ -264,7 +264,7 @@ def jpg():
 class TestDokumente:
     def test_presse_hochladen_und_oeffentlich(self, club, site, api):
         user = make_user("presse@example.org")
-        give_role(user, club, permissions=["website.content"], name="Schriftführer")
+        give_role(user, club, permissions=["webcontent.edit"], name="Schriftführer")
         c = api(user)
         base = f"/api/orgs/{club.pk}/website/documents/"
         resp = c.post(

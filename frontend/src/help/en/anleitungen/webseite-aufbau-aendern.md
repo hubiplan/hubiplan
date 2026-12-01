@@ -2,7 +2,7 @@
 key: guide.website_structure
 titel: Change the website menu and sections
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/aufbau]
 reihe: 30
 stichworte: [website, menu, section, order]

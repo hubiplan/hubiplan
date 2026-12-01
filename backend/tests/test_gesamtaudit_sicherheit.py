@@ -85,7 +85,7 @@ def test_abteilungsimport_lehnt_finanztabellen_ab(api, orgs):
     club.enabled_modules = ["members", "finance"]
     club.save()
     user = make_user("nur-org@example.org")
-    give_role(user, club, permissions=["org.edit"], name="Nur Organisation")
+    give_role(user, club, permissions=["settings.edit"], name="Nur Organisation")
     client = api(user)
     doc = department_doc()
     doc["tables"] = {
@@ -110,7 +110,7 @@ def test_abteilungsimport_lehnt_finanztabellen_ab(api, orgs):
 def test_abteilungsimport_ohne_kasse_geht_weiter(api, orgs):
     club = orgs["c"]
     user = make_user("nur-org2@example.org")
-    give_role(user, club, permissions=["org.edit"], name="Nur Organisation")
+    give_role(user, club, permissions=["settings.edit"], name="Nur Organisation")
     client = api(user)
     base, job_id, job = start_import(client, club, department_doc())
     assert job["preview"]["error_count"] == 0, job["preview"]
@@ -125,7 +125,7 @@ def test_abteilungsimport_ohne_kasse_geht_weiter(api, orgs):
 def test_html_als_logo_wird_abgewiesen(api, orgs, settings):
     club = orgs["c"]
     user = make_user("logo@example.org")
-    give_role(user, club, permissions=["org.edit"], name="Nur Organisation")
+    give_role(user, club, permissions=["settings.edit"], name="Nur Organisation")
     client = api(user)
     doc = department_doc()
     doc["with_files"] = True
@@ -143,7 +143,7 @@ def test_html_als_logo_wird_abgewiesen(api, orgs, settings):
 def test_echtes_logo_wird_als_png_neu_geschrieben(api, orgs):
     club = orgs["c"]
     user = make_user("logo2@example.org")
-    give_role(user, club, permissions=["org.edit"], name="Nur Organisation")
+    give_role(user, club, permissions=["settings.edit"], name="Nur Organisation")
     client = api(user)
     doc = department_doc()
     doc["with_files"] = True
@@ -435,7 +435,7 @@ def test_gestaltungsrecht_nimmt_keine_einstellungen_zurueck(api, orgs, board_a):
 def test_eigene_rollenverwaltung_nicht_per_datum_oder_rolle_entziehen(api, orgs):
     org = orgs["a"]
     admin = make_user("allein@example.org")
-    assignment = give_role(admin, org, permissions=["roles.manage", "org.edit"], name="Admin")
+    assignment = give_role(admin, org, permissions=["roles.edit", "settings.edit"], name="Admin")
     c = api(admin)
     yesterday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
     resp = c.patch(
@@ -446,7 +446,7 @@ def test_eigene_rollenverwaltung_nicht_per_datum_oder_rolle_entziehen(api, orgs)
     assert resp.status_code == 400, resp.content
     resp = c.patch(
         f"/api/orgs/{org.pk}/roles/{assignment.role_id}/",
-        {"permissions": ["org.edit"]},
+        {"permissions": ["settings.edit"]},
         content_type=JSON,
     )
     assert resp.status_code == 400, resp.content

@@ -34,7 +34,7 @@ const rows = () => [...document.querySelectorAll('main nav.tabs')]
 
 describe('Termine: eine Reiterzeile', () => {
   it('Kalender ohne Reiter, Kalender und Einrichtung im Menü', async () => {
-    renderApp('/termine', ['events.view', 'events.manage'])
+    renderApp('/termine', ['events.view', 'events.edit'])
     const menu = within(await screen.findByRole('navigation', { name: 'Hauptmenü' }))
     expect(await menu.findByRole('link', { name: 'Kalender' })).toBeInTheDocument()
     expect(menu.getByRole('link', { name: 'Einrichtung' })).toBeInTheDocument()
@@ -42,7 +42,7 @@ describe('Termine: eine Reiterzeile', () => {
   })
 
   it('in der Einrichtung genau eine Reiterzeile mit deren Unterpunkten', async () => {
-    renderApp('/termine/einrichtung/kategorien', ['events.view', 'events.manage'])
+    renderApp('/termine/einrichtung/kategorien', ['events.view', 'events.edit'])
     const main = within(await screen.findByRole('main'))
     expect(await main.findByRole('link', { name: 'Fremde Kalender' })).toBeInTheDocument()
     expect(rows()).toHaveLength(1)

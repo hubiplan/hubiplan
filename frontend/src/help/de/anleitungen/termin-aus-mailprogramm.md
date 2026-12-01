@@ -2,7 +2,7 @@
 key: guide.event_from_mail
 titel: Termin aus dem Mailprogramm anlegen (z. B. Vorstandssitzung mit Talk-Link)
 modul: circulars
-rechte: [events.manage]
+rechte: [events.edit]
 routen: [/rundschreiben]
 stichworte: [Outlook, Thunderbird, Einladung, Besprechung, Talk, Videokonferenz, Nextcloud, iMIP]
 ---

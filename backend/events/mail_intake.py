@@ -71,18 +71,18 @@ EXTERNAL_PER_HOUR = 20
 
 def has_right(user, ml) -> bool:
     """Terminrecht für die Einheit des Verteilers."""
-    from access.catalog import DEPT_EVENTS_MANAGE, EVENTS_MANAGE
+    from access.catalog import EVENTS_EDIT
     from access.permissions import permissions_in
     from portal.services import department_contexts
 
     if user is None or not user.is_active:
         return False
     with rls_bypass():
-        if EVENTS_MANAGE in permissions_in(user, ml.organization):
+        if EVENTS_EDIT in permissions_in(user, ml.organization):
             return True
         if ml.department_id:
             ctx = department_contexts(user).get(ml.department_id)
-            return ctx is not None and DEPT_EVENTS_MANAGE in ctx.permissions
+            return ctx is not None and EVENTS_EDIT in ctx.permissions
     return False
 
 

@@ -56,11 +56,11 @@ def test_plattform_ruht_sofort_ohne_2fa(api, admin):
 
 
 def test_plattformrolle_ohne_2fa_ruht_ebenfalls(api, orgs):
-    from access.catalog import PLATFORM_MANAGE
+    from access.catalog import PLATFORM_EDIT
     from organizations.models import Organization
 
     user = make_user("betrieb@example.org")
-    give_role(user, Organization.platform(), [PLATFORM_MANAGE], name="Betrieb")
+    give_role(user, Organization.platform(), [PLATFORM_EDIT], name="Betrieb")
     assert api(user).get("/api/platform/orgs/").status_code == 403
     assert status(user)["mfa_platform"] is True
 

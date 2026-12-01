@@ -67,7 +67,7 @@ def test_zeile_ohne_abteilung_wird_abgewiesen(api, orgs, board_a, abteilungsdate
 
 def test_nur_einstellungen_reicht_nicht(api, orgs, abteilungsdatei):
     user = make_user("einstellungen-az05@example.org")
-    give_role(user, orgs["a"], permissions=["org.edit"], name="Einstellungen")
+    give_role(user, orgs["a"], permissions=["settings.edit"], name="Einstellungen")
     c = api(user)
     job = _upload(c, orgs["a"], abteilungsdatei)
     errors = " ".join(job["preview"]["errors"])
@@ -180,7 +180,7 @@ class TestFrischeBestaetigung:
                 organization=club,
                 department=dept,
                 name="Spieß",
-                permissions=["dept.members.view", "dept.export"],
+                permissions=["members.view", "export.lists"],
             )
             from members.models import DepartmentRoleHolder, Membership
 

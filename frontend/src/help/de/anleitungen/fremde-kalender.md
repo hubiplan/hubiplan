@@ -2,7 +2,7 @@
 key: guide.event_external
 titel: Termine eines fremden Kalenders zeigen
 modul: events
-rechte: [events.manage]
+rechte: [events.edit]
 routen: [/termine/einrichtung/fremde]
 reihe: 30
 stichworte: [Vereinsplaner, iCal, Dachverband, fremde Termine, Abo, Token]

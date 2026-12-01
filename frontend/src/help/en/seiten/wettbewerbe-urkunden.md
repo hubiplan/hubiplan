@@ -2,7 +2,7 @@
 key: page.competitions_certificates
 titel: Competitions › Certificate templates
 modul: competitions
-rechte: [competitions.manage, competitions.results]
+rechte: [competitions.edit, results.edit]
 routen: [/wettbewerbe/urkunden]
 stichworte: [certificate, template, print]
 ---

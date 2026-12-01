@@ -2,7 +2,7 @@
 key: guide.website_page
 titel: Eigene Textseite anlegen
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/inhalte]
 reihe: 22
 stichworte: [Seite, Textseite, Über uns, Satzung, Abschnitte]

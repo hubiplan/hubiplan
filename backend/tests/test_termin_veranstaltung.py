@@ -77,7 +77,7 @@ def test_fremde_veranstaltung_abgelehnt(api, club, fest, board_a, orgs):
 
 def test_ohne_kassenrecht(api, club, fest):
     user = make_user("termine@example.org")
-    give_role(user, club, permissions=["events.manage"], name="Termine")
+    give_role(user, club, permissions=["events.edit"], name="Termine")
     c = api(user)
     assert "project" not in c.get(url(club, fest)).json()
     resp = c.post(url(club, fest, "project/"), {"create": True}, content_type=JSON)

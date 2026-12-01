@@ -177,7 +177,7 @@ export function MemberFilePage() {
               photo_consent_at: data.photo_consent_at,
               photo_consent_source: data.photo_consent_source,
             }}
-            canManage={org.permissions.includes(PERM.photosManage)}
+            canManage={org.permissions.includes(PERM.photosEdit)}
             hasEmail={!!data.contact?.email}
             organization={data.kind === 'organization'}
             onChange={() => void reload()}
@@ -195,7 +195,7 @@ export function MemberFilePage() {
               key={`ausweis-${data.id}`}
               base={cardBase.org(org.id, data.id)}
               pdfUrl={cardApi.orgPdfUrl(org.id, { mitglied: data.id })}
-              canEdit={org.permissions.includes(PERM.cardsManage)}
+              canEdit={org.permissions.includes(PERM.cardsEdit)}
             />
           )}
         </div>

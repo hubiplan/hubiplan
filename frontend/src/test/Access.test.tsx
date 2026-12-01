@@ -276,7 +276,7 @@ describe('Abteilungsbereich', () => {
               club_id: 7,
               club_name: 'TV Beispielhausen',
               label: 'Zug',
-              permissions: ['dept.members.view'],
+              permissions: ['members.view'],
               theme,
             },
           ],

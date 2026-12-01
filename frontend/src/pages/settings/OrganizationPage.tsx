@@ -21,7 +21,7 @@ import { ShootingFacilitiesCard } from './ShootingFacilitiesCard.tsx'
 function useOrgDetail() {
   const org = useActiveOrg()
   const { data, error, setData } = useLoad(() => orgApi.detail(org.id), [org.id])
-  const canEditRoles = org.permissions.includes(PERM.rolesManage)
+  const canEditRoles = org.permissions.includes(PERM.rolesEdit)
   const roles = useLoad(
     () => (canEditRoles ? orgApi.roles(org.id) : Promise.resolve([] as Role[])),
     [org.id, canEditRoles],
@@ -45,16 +45,16 @@ export function OrganizationPage() {
       />
       {(data.type === 'club' || data.type === 'federation') &&
         (org.modules.includes('website') &&
-        [PERM.websiteManage, PERM.websiteContent].some((p) => org.permissions.includes(p)) ? (
+        [PERM.websiteEdit, PERM.webcontentEdit].some((p) => org.permissions.includes(p)) ? (
           <p className="muted">
             {t('Die Social-Media-Kanäle pflegt ihr unter')}{' '}
             <Link to="/webseite/beitraege">{t('Webseite › Social Media')}</Link>
           </p>
         ) : (
-          <SocialLinksPanel orgId={org.id} editable={org.permissions.includes(PERM.orgEdit)} />
+          <SocialLinksPanel orgId={org.id} editable={org.permissions.includes(PERM.settingsEdit)} />
         ))}
       {data.type !== 'platform' && (
-        <HelpContactsCard orgId={org.id} editable={org.permissions.includes(PERM.orgEdit)} />
+        <HelpContactsCard orgId={org.id} editable={org.permissions.includes(PERM.settingsEdit)} />
       )}
       {data.type !== 'platform' && <ModuleSetupLinks />}
     </>
@@ -127,7 +127,7 @@ function OrganizationForm({
   part: 'stammdaten' | 'bezeichnungen'
 }) {
   const { can, refresh } = useOrg()
-  const editable = can(PERM.orgEdit)
+  const editable = can(PERM.settingsEdit)
   const form = useForm(detail)
   const { values: v, set, errors } = form
   const isPlatform = detail.type === 'platform'

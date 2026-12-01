@@ -124,7 +124,7 @@ class TestTermin:
 
     def test_ohne_datum_oder_terminrecht(self, kalender, api):
         melder = make_user("melder@example.org")
-        give_role(melder, kalender, ["entries.submit", "members.view"], name="Melder")
+        give_role(melder, kalender, ["entries.edit", "members.view"], name="Melder")
         c = api(melder)
         call = _call(c, kalender)
         assert call["calendar"] == {"on": True, "can_create": False}
@@ -133,7 +133,7 @@ class TestTermin:
 
     def test_zusagen_nur_mit_mitgliederrecht(self, kalender, api):
         melder = make_user("melder@example.org")
-        give_role(melder, kalender, ["entries.submit"], name="Melder")
+        give_role(melder, kalender, ["entries.edit"], name="Melder")
         c = api(melder)
         call = _call(c, kalender)
         assert c.get(url(kalender, f"calls/{call['id']}/responses/")).status_code == 403

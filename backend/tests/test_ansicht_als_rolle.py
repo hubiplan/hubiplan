@@ -9,7 +9,7 @@ from access.catalog import (
     FINANCE_VIEW,
     MEMBERS_EDIT,
     MEMBERS_VIEW,
-    ROLES_MANAGE,
+    ROLES_EDIT,
     ROLES_PREVIEW,
 )
 from access.models import Role
@@ -86,7 +86,7 @@ def test_ansicht_zeigt_schnittmenge_und_ist_nur_lesen(setup, api):
 def test_ohne_recht_keine_ansicht(setup, api):
     org = setup["org"]
     user = make_user("ohne@example.org")
-    give_role(user, org, [MEMBERS_VIEW, ROLES_MANAGE], name="Schriftführer")
+    give_role(user, org, [MEMBERS_VIEW, ROLES_EDIT], name="Schriftführer")
     client = api(user)
     url = f"/api/orgs/{org.pk}/ansicht/"
     assert client.get(url).json() == {"available": False, "roles": [], "active": None}

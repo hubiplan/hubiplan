@@ -37,7 +37,7 @@ def site(orgs):
 @pytest.fixture
 def admin(orgs, api):
     user = make_user("webseite@example.org")
-    give_role(user, orgs["a"], permissions=["website.manage", "website.content"], name="Vorstand")
+    give_role(user, orgs["a"], permissions=["website.edit", "webcontent.edit"], name="Vorstand")
     return api(user)
 
 

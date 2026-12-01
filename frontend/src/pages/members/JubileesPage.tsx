@@ -111,7 +111,7 @@ export function JubileesPage() {
             ))}
           </select>
         </label>
-        {org.permissions.includes('export.run') && (
+        {org.permissions.includes('export.lists') && (
           <button
             type="button"
             className="button button-ghost"

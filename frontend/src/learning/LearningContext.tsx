@@ -4,7 +4,7 @@
 // Nur innerhalb der Oberfläche für angemeldete Bearbeitende (Layout). Im
 // Mitgliederbereich und auf öffentlichen Seiten fehlt der Provider: dann zeigen
 // die Bausteine nichts (Begriffe nur als Wort).
-import { DEPT_PERM } from '../api/portal.ts'
+import { PERM } from '../api/orgs.ts'
 import {
   createContext,
   useCallback,
@@ -230,7 +230,7 @@ export function LearningProvider({ children, off }: { children: ReactNode; off?:
   // In einer Untereinheit gelten deren freigeschaltete Bereiche (UI-Audit NUI-08)
   const dept = org?.active ? null : (org?.activeDept ?? null)
   const deptEvents = !!dept?.events_enabled
-  const deptBilling = !!dept?.permissions.includes(DEPT_PERM.invoicesView)
+  const deptBilling = !!dept?.permissions.includes(PERM.billingView)
   const hasFeature = useCallback(
     (feature: Feature | undefined) => {
       if (!feature) return true

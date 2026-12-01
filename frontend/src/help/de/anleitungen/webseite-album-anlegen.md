@@ -2,7 +2,7 @@
 key: guide.website_album
 titel: Fotoalbum in der Galerie anlegen
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/galerie]
 reihe: 35
 stichworte: [Galerie, Album, Fotos, Bilder, Sommerfest]

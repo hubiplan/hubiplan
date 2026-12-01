@@ -70,7 +70,7 @@ describe('VW-06 Zwischenüberschriften in der Seitenleiste', () => {
 
   it('Einstellungen, Webseite und Musik liefern mehrere Abschnitte', () => {
     const org = testOrg({
-      permissions: ['org.edit', 'roles.manage', 'audit.view', 'website.manage', 'music.view'],
+      permissions: ['settings.edit', 'roles.edit', 'audit.view', 'website.edit', 'music.view'],
       modules: ['members', 'website', 'music'],
     }) as unknown as OrgSummary
     const count = (items: { section?: string }[]) =>

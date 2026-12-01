@@ -58,7 +58,7 @@ def test_speichern_und_oeffentlich(orgs, api):
     club.save()
     site = make_website(club, public_key=KEY, state="maintenance")
     user = make_user("web-schrift@example.org")
-    give_role(user, club, permissions=["website.manage"], name="Webseite")
+    give_role(user, club, permissions=["website.edit"], name="Webseite")
     resp = api(user).put(
         f"/api/orgs/{club.pk}/website/",
         {"style": {"font": "clear", "font_family": "Lucida Sans,Segoe UI"}},

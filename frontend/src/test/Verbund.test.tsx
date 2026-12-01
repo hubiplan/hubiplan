@@ -66,7 +66,7 @@ function renderPage(routes: Parameters<typeof fakeApi>[0], type = 'federation') 
     'GET /_allauth/browser/v1/auth/session': session,
     'GET /api/me/organizations/': () => ({
       status: 200,
-      body: [testOrg({ type, permissions: ['org.edit', 'peering.manage', 'members.edit'] })],
+      body: [testOrg({ type, permissions: ['settings.edit', 'peering.edit', 'members.edit'] })],
     }),
     ...routes,
   })

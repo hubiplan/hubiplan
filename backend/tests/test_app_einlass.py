@@ -24,7 +24,7 @@ def test_einlass_in_der_app(board, admin_token, cal, api):
     give_role(
         board["user"],
         club,
-        ["events.manage", "registrations.view", "registrations.edit"],
+        ["events.edit", "registrations.view", "registrations.edit"],
         name="Einlass",
     )
     browser = api(board["user"])

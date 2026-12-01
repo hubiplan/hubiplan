@@ -6,7 +6,6 @@ import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import App from '../App.tsx'
 import { PERM } from '../api/orgs.ts'
-import { DEPT_PERM } from '../api/portal.ts'
 import { AuthProvider } from '../auth/AuthContext.tsx'
 import {
   guidesFor,
@@ -85,7 +84,7 @@ const parsed = (language: 'de' | 'en') =>
   )
 const DE = parsed('de')
 const ENG = parsed('en')
-const RIGHTS = new Set<string>([...Object.values(PERM), ...Object.values(DEPT_PERM)])
+const RIGHTS = new Set<string>(Object.values(PERM))
 const TOP_ROUTES = new Set(
   [...APP_SOURCE.matchAll(/<Route\s+path="\/?([^"/*]+)/g)].map((m) => m[1]),
 )
@@ -154,8 +153,7 @@ describe('Hilfedateien', () => {
 
   it('Rechte und Routen gibt es wirklich', () => {
     for (const [name, e] of DE) {
-      for (const r of e.rights)
-        expect(RIGHTS.has(r) || r === 'platform.manage', `${name}: ${r}`).toBe(true)
+      for (const r of e.rights) expect(RIGHTS.has(r), `${name}: ${r}`).toBe(true)
       for (const route of e.routes) {
         expect(route.startsWith('/'), `${name}: ${route}`).toBe(true)
         expect(route === '/' || TOP_ROUTES.has(route.split('/')[1]), `${name}: ${route}`).toBe(true)
@@ -644,7 +642,10 @@ describe('Oberfläche', () => {
     }
     const api = renderApp(
       '/hilfe/mitglied-aufnehmen',
-      testOrg({ modules: ['members'], permissions: ['members.view', 'members.edit', 'org.edit'] }),
+      testOrg({
+        modules: ['members'],
+        permissions: ['members.view', 'members.edit', 'settings.edit'],
+      }),
       {
         'GET /api/orgs/7/help/': () => ({ status: 200, body: state }),
         'PUT /api/orgs/7/help/notes/guide.member_admit/': () => ({
@@ -852,7 +853,7 @@ describe('Hat das geholfen?', () => {
     }
     const api = renderApp(
       '/plattform/hilfe',
-      testOrg({ type: 'platform', permissions: ['platform.manage'] }),
+      testOrg({ type: 'platform', permissions: ['platform.edit'] }),
       {
         'GET /api/platform/help-feedback/': () => ({ status: 200, body: state }),
         'DELETE /api/platform/help-feedback/comments/5/': () => ({

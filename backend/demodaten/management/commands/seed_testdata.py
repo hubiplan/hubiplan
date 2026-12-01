@@ -21,10 +21,10 @@ from django.db import transaction
 from access.catalog import (
     AUDIT_VIEW,
     DEFAULT_MODULES,
-    DOCS_MANAGE,
+    DOCS_EDIT,
     DOCS_VIEW,
-    EVENTS_MANAGE,
-    EXPORT_RUN,
+    EVENTS_EDIT,
+    EXPORT_LISTS,
     FINANCE_EDIT,
     FINANCE_VIEW,
     MEMBERS_EDIT,
@@ -87,14 +87,14 @@ OLD_ZUG_ROLES = {"Zugführer": "Oberleutnant"}
 
 CLUB_ROLES = {
     "Vorstand": None,  # alle Rechte
-    "Kassierer": [MEMBERS_VIEW, EXPORT_RUN, FINANCE_VIEW, FINANCE_EDIT],
+    "Kassierer": [MEMBERS_VIEW, EXPORT_LISTS, FINANCE_VIEW, FINANCE_EDIT],
     "Schriftführer": [
         MEMBERS_VIEW,
         MEMBERS_EDIT,
         AUDIT_VIEW,
-        EVENTS_MANAGE,
+        EVENTS_EDIT,
         DOCS_VIEW,
-        DOCS_MANAGE,
+        DOCS_EDIT,
     ],
 }
 

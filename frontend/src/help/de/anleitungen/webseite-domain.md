@@ -2,7 +2,7 @@
 key: guide.website_domain
 titel: Eigene Domain für die Webseite einrichten
 modul: website
-rechte: [website.manage]
+rechte: [website.edit]
 routen: [/webseite/domain]
 reihe: 50
 stichworte: [Domain, Internetadresse, DNS, Adresse, Hauptadresse]

@@ -28,12 +28,11 @@ from rest_framework.views import APIView
 
 from access.api_base import has_needed
 from access.catalog import (
-    DEPT_ACCESS_MANAGE,
-    DEPT_MEMBERS_EDIT,
-    DEPT_MEMBERS_VIEW,
-    DEPT_ROLES_MANAGE,
     LOGINS_EDIT,
     LOGINS_VIEW,
+    MEMBERS_EDIT,
+    MEMBERS_VIEW,
+    ROLES_EDIT,
     ROLES_VIEW,
     catalog_for,
     effective,
@@ -401,8 +400,8 @@ class CancellationDecisionView(_ClubMixin, APIView):
 class DepartmentScopedMixin:
     """API-Ansicht in einer Abteilung (URL-Parameter ``dept_id``)."""
 
-    read_permission: str | None = DEPT_MEMBERS_VIEW
-    write_permission: str | None = DEPT_MEMBERS_EDIT
+    read_permission: str | None = MEMBERS_VIEW
+    write_permission: str | None = MEMBERS_EDIT
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
@@ -552,7 +551,7 @@ class DepartmentMemberDetailView(DepartmentScopedMixin, APIView):
 
 class DepartmentMemberAccessView(DepartmentScopedMixin, APIView):
     read_permission = LOGINS_VIEW
-    write_permission = DEPT_ACCESS_MANAGE
+    write_permission = LOGINS_EDIT
 
     @transaction.atomic
     def post(self, request, dept_id: int, pk: int):
@@ -623,7 +622,7 @@ class DeptRoleSerializer(serializers.ModelSerializer):
 
 class DepartmentRolesView(DepartmentScopedMixin, APIView):
     read_permission = ROLES_VIEW
-    write_permission = DEPT_ROLES_MANAGE
+    write_permission = ROLES_EDIT
 
     def get(self, request, dept_id: int):
         roles = DepartmentRole.objects.filter(department=self.dept)
@@ -646,7 +645,7 @@ class DepartmentRoleOrderView(DepartmentScopedMixin, APIView):
     """POST: Reihenfolge der Rollen der Untereinheit (per Ziehen)."""
 
     read_permission = ROLES_VIEW
-    write_permission = DEPT_ROLES_MANAGE
+    write_permission = ROLES_EDIT
 
     def post(self, request, dept_id: int):
         from access.reorder import reorder_response
@@ -662,7 +661,7 @@ class DepartmentRoleOrderView(DepartmentScopedMixin, APIView):
 
 class DepartmentRoleDetailView(DepartmentScopedMixin, APIView):
     read_permission = ROLES_VIEW
-    write_permission = DEPT_ROLES_MANAGE
+    write_permission = ROLES_EDIT
 
     def get_role(self, pk: int) -> DepartmentRole:
         return get_object_or_404(DepartmentRole, department=self.dept, pk=pk)
@@ -683,13 +682,12 @@ class DepartmentRoleDetailView(DepartmentScopedMixin, APIView):
         others = [
             h.role
             for h in own_roles.select_related("role")
-            if h.role_id != role.pk
-            and DEPT_ROLES_MANAGE in effective(h.role.permissions, dept=True)
+            if h.role_id != role.pk and ROLES_EDIT in effective(h.role.permissions)
         ]
         holds = own_roles.filter(role=role).exists()
         if not holds or others:
             return True
-        return new_perms is not None and DEPT_ROLES_MANAGE in effective(new_perms, dept=True)
+        return new_perms is not None and ROLES_EDIT in effective(new_perms)
 
     @transaction.atomic
     def patch(self, request, dept_id: int, pk: int):
@@ -752,7 +750,7 @@ def holder_data(h: DepartmentRoleHolder) -> dict:
 
 class DepartmentHoldersView(DepartmentScopedMixin, APIView):
     read_permission = ROLES_VIEW
-    write_permission = DEPT_ROLES_MANAGE
+    write_permission = ROLES_EDIT
 
     def get(self, request, dept_id: int):
         on = today()
@@ -795,18 +793,14 @@ class DepartmentHoldersView(DepartmentScopedMixin, APIView):
             from access.terms import end_unit_predecessors
 
             # Die eigene Rollenverwaltung bleibt, wie beim Beenden (siehe unten)
-            keep = (
-                self.ctx.membership_id
-                if DEPT_ROLES_MANAGE in effective(role.permissions, dept=True)
-                else None
-            )
+            keep = self.ctx.membership_id if ROLES_EDIT in effective(role.permissions) else None
             ended = end_unit_predecessors(holder, self.org, request.user, keep=keep)
         return Response({**holder_data(holder), "ended": ended}, status=status.HTTP_201_CREATED)
 
 
 class DepartmentHolderEndView(DepartmentScopedMixin, APIView):
-    read_permission = DEPT_ROLES_MANAGE
-    write_permission = DEPT_ROLES_MANAGE
+    read_permission = ROLES_EDIT
+    write_permission = ROLES_EDIT
 
     def post(self, request, dept_id: int, pk: int):
         holder = get_object_or_404(
@@ -814,8 +808,8 @@ class DepartmentHolderEndView(DepartmentScopedMixin, APIView):
             role__department=self.dept,
             pk=pk,
         )
-        if holder.membership_id == self.ctx.membership_id and DEPT_ROLES_MANAGE in effective(
-            holder.role.permissions, dept=True
+        if holder.membership_id == self.ctx.membership_id and ROLES_EDIT in effective(
+            holder.role.permissions
         ):
             raise serializers.ValidationError(
                 gettext("Du kannst dir die Rollenverwaltung nicht selbst entziehen.")

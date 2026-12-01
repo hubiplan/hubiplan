@@ -35,7 +35,7 @@ def site(club):
 @pytest.fixture
 def client_web(club, api):
     user = make_user("web-entwurf@example.org")
-    give_role(user, club, permissions=["website.manage"], name="Webseite")
+    give_role(user, club, permissions=["website.edit"], name="Webseite")
     return api(user)
 
 
@@ -150,7 +150,7 @@ def test_kopfbild_im_entwurf(club, site, client_web):
 
 def test_nur_mit_recht(club, site, api):
     user = make_user("web-leser@example.org")
-    give_role(user, club, permissions=["website.content"], name="Redaktion")
+    give_role(user, club, permissions=["webcontent.edit"], name="Redaktion")
     c = api(user)
     assert c.post(url(club, "design/publish/")).status_code == 403
     assert c.put(url(club), {"draft": {"style": {}}}, "application/json").status_code == 403

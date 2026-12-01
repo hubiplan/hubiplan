@@ -130,7 +130,7 @@ function UnitHolders({
   const [assigning, setAssigning] = useState<UnitRole | null>(null)
   const [message, setMessage] = useState<{ kind: 'success' | 'error'; text: string } | null>(null)
   if (dep.roles.length === 0 || !can(PERM.membersView)) return null
-  const canEdit = can(PERM.rolesManage)
+  const canEdit = can(PERM.rolesEdit)
   const roles: UnitRole[] = dep.roles.map((r) => ({ id: r.id, name: r.name, holders: r.holders }))
 
   async function end(role: UnitRole, h: UnitHolder) {

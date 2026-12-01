@@ -47,7 +47,7 @@ function renderPage(routes: Parameters<typeof fakeApi>[0]) {
     [SESSION]: () => ({ status: 200, body: { status: 200, data: { user: testUser } } }),
     'GET /api/me/organizations/': () => ({
       status: 200,
-      body: [testOrg({ type: 'platform', permissions: ['platform.manage'] })],
+      body: [testOrg({ type: 'platform', permissions: ['platform.edit'] })],
     }),
     [`GET ${KOEDER}`]: () => ({ status: 200, body: OHNE_KOEDER }),
     ...routes,

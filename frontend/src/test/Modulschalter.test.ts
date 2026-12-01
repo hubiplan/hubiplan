@@ -36,7 +36,7 @@ describe('Module Ehrungen & Jubiläen, Würden und Social Media', () => {
   })
 
   it('Social Media nur mit Modul', () => {
-    const perms = ['website.manage', 'website.view']
+    const perms = ['website.edit', 'website.view']
     const without = websiteSections(club(['website'], perms)).map((s) => s.to)
     expect(without).not.toContain('/webseite/beitraege')
     const withSocial = websiteSections(club(['website', 'social'], perms)).map((s) => s.to)

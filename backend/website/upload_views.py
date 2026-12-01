@@ -127,14 +127,14 @@ def _grant_ok(link: ImageUploadLink) -> bool:
     """Link eines KI-Assistenten (Gesamtaudit 15.11., MCP-06): Verbindung aktiv, Modul
     „KI-Assistenten“ an und die Person darf noch Inhalte der Webseite bearbeiten.
     Ohne angemeldete Prüfung gilt kein solcher Link."""
-    from access.catalog import WEBSITE_CONTENT
+    from access.catalog import WEBCONTENT_EDIT
     from access.permissions import permissions_in
     from core.tenancy import user_view
 
     if not _grant_checks or not all(check(link) for check in _grant_checks):
         return False
     with user_view(link.created_by_id):
-        return WEBSITE_CONTENT in permissions_in(link.created_by, link.organization)
+        return WEBCONTENT_EDIT in permissions_in(link.created_by, link.organization)
 
 
 class PublicImageUploadView(APIView):

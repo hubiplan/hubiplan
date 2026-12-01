@@ -69,13 +69,12 @@ class TestArbeitsbereich:
         einschalten(c, club, zug)
         orgs = {o["id"]: o for o in c.get("/api/me/organizations/").json()}
         assert orgs[zug.pk]["type"] == "unit"
-        # neue Codes und (Übergang) die früheren
+        # Codes der Bereiche, bearbeiten schließt lesen ein
         assert set(orgs[zug.pk]["permissions"]) == {
             "finance.view",
             "billing.view",
             "roles.view",
             "roles.edit",
-            "roles.manage",
         }
         assert c.get(f"/api/orgs/{zug.pk}/finance/accounts/").status_code == 200
         # nur lesen
@@ -136,7 +135,7 @@ class TestArbeitsbereich:
         z = api(zugvorstand)
         orgs = {o["id"]: o for o in z.get("/api/me/organizations/").json()}
         assert set(orgs) == {zug.pk, gruppe.pk}
-        expected = {"finance.view", "billing.view", "roles.view", "roles.edit", "roles.manage"}
+        expected = {"finance.view", "billing.view", "roles.view", "roles.edit"}
         assert set(orgs[gruppe.pk]["permissions"]) == expected
 
 

@@ -328,7 +328,7 @@ class TestStandzugang:
         club.enabled_modules = ["members", "competitions", "shooting"]
         club.save()
         helfer = make_user("schiessmeister@example.org")
-        give_role(helfer, club, ["competitions.results"], name="Schießmeister")
+        give_role(helfer, club, ["results.edit"], name="Schießmeister")
         # Schießmeister mit „Ergebnisse erfassen“ darf einen Standzugang anlegen (Ralf 08.11.)
         resp = api(helfer).post(url(club, f"{comp_id}/stand-access/"), {}, "application/json")
         assert resp.status_code == 201, resp.content

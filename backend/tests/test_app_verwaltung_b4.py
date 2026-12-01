@@ -201,7 +201,7 @@ class TestUntereinheit:
     @pytest.fixture
     def zugfuehrer(self, cal, zug, api):
         m, user, _ = member_with_access(cal["a"], "Zora", depts=[zug])
-        dept_role(zug, m, ["dept.members.view", "dept.members.edit", "dept.events.manage"])
+        dept_role(zug, m, ["members.view", "members.edit", "events.edit"])
         return user
 
     def test_ueberblick_und_freischalten(self, zugfuehrer, zug, api):
@@ -209,7 +209,7 @@ class TestUntereinheit:
         data = app(token).get(ADMIN).json()
         assert data["units"] == []
         assert [d["id"] for d in data["departments"]] == [zug.pk]
-        assert "dept.events.manage" in data["departments"][0]["permissions"]
+        assert "events.edit" in data["departments"][0]["permissions"]
         assert unlocked(api, zugfuehrer).startswith("hpa_")
 
     def test_mitglieder_und_termine(self, zugfuehrer, zug, cal, api):

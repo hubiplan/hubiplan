@@ -365,7 +365,7 @@ class TestPreisschiessen:
         assert api(board_b).get(url(club)).status_code == 404
         # Nur „Ergebnisse erfassen“: Werte ja, Einrichten nein
         helfer = make_user("schiessmeister@example.org")
-        give_role(helfer, club, ["competitions.results"], name="Schießmeister")
+        give_role(helfer, club, ["results.edit"], name="Schießmeister")
         h = api(helfer)
         gast = _starter(h, club, comp_id, name="Gerd Gast")
         assert _punkte(h, club, comp_id, einzel, gast["id"], 20).status_code == 200

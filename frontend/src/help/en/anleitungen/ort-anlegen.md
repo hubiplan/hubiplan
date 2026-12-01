@@ -1,7 +1,7 @@
 ---
 key: guide.place_add
 titel: Add a place with rooms
-rechte: [settings.view, events.manage]
+rechte: [settings.view, events.edit]
 routen: [/einstellungen/orte]
 reihe: 40
 stichworte: [place, room, clubhouse, directions, address, map]

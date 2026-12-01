@@ -112,7 +112,7 @@ class TestVerknuepfen:
         from .factories import give_role
 
         user = make_user("termine@example.org")
-        give_role(user, cal["a"], permissions=["events.view", "events.manage"], name="Termine")
+        give_role(user, cal["a"], permissions=["events.view", "events.edit"], name="Termine")
         doc_a = ablage(c, cal["a"])
         assert api(user).get(url).json()["documents"] == []
         resp = api(user).post(url, {"document": doc_a["id"]}, content_type=JSON)

@@ -539,7 +539,7 @@ class TestZugriff:
             organization=club,
             department=zug,
             name="Zugkassierer",
-            permissions=["dept.members.view", "dept.invoices.view"],
+            permissions=["members.view", "billing.view"],
         )
         DepartmentRoleHolder.objects.create(
             organization=club, membership=members["z1"], role=role, valid_from="2020-01-01"
@@ -549,13 +549,13 @@ class TestZugriff:
         assert len(rows) == 1
         assert len(rows[0]["lines"]) == 2
         assert k.get(f"/api/depts/{zug.pk}/invoices/{rows[0]['id']}/pdf/").status_code == 200
-        role.permissions = ["dept.members.view"]
+        role.permissions = ["members.view"]
         role.save()
         assert k.get(f"/api/depts/{zug.pk}/invoices/").status_code == 403
 
     def test_kassierer_wird_empfaenger(self, club, c, base, members, zug):
         role = DepartmentRole.objects.create(
-            organization=club, department=zug, name="Kassierer", permissions=["dept.invoices.view"]
+            organization=club, department=zug, name="Kassierer", permissions=["billing.view"]
         )
         DepartmentRoleHolder.objects.create(
             organization=club, membership=members["z1"], role=role, valid_from="2020-01-01"

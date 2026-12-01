@@ -2,7 +2,7 @@
 key: guide.certificates
 titel: Urkunden für einen Wettbewerb drucken
 modul: competitions
-rechte: [competitions.manage, competitions.results]
+rechte: [competitions.edit, results.edit]
 routen: [/wettbewerbe/urkunden, /wettbewerbe]
 reihe: 40
 stichworte: [Urkunde, Siegerehrung, Vorlage, Platzierung, PDF]

@@ -2,7 +2,7 @@
 key: guide.competition_create
 titel: Create and evaluate a competition
 modul: competitions
-rechte: [competitions.manage]
+rechte: [competitions.edit]
 routen: [/wettbewerbe]
 stichworte: [shooting, competition, scoring, ranking, certificate]
 ---

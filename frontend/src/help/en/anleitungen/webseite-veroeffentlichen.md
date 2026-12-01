@@ -2,7 +2,7 @@
 key: guide.website_publish
 titel: Publish a draft or bring back an earlier version
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/fassungen, /webseite/gestaltung]
 reihe: 40
 stichworte: [draft, publish, undo, version, discard]

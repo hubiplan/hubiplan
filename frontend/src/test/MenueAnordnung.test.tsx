@@ -135,7 +135,7 @@ describe('Anordnung des Menüs', () => {
   it('die Bereichsleiste zeigt die Anordnung der Einheit', async () => {
     const org = testOrg({
       modules: ['events', 'website', 'members'],
-      permissions: ['events.view', 'website.view', 'members.view', 'org.edit'],
+      permissions: ['events.view', 'website.view', 'members.view', 'settings.edit'],
       menu_layout: WEBSITE_OWN,
     })
     fakeApi({
@@ -202,7 +202,7 @@ describe('Anordnung des Menüs', () => {
   it('der Editor verschiebt einen Menüpunkt und speichert die Abweichung', async () => {
     const org = testOrg({
       modules: ['events', 'members'],
-      permissions: ['org.edit', 'events.view'],
+      permissions: ['settings.edit', 'events.view'],
     })
     const calls = fakeApi({
       [SESSION]: loggedIn,

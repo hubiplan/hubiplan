@@ -1,7 +1,7 @@
 ---
 key: guide.letterhead
 titel: Design the letterhead
-rechte: [org.edit]
+rechte: [settings.edit]
 routen: [/einstellungen/briefbogen]
 reihe: 30
 stichworte: [letterhead, logo, font, footer, invoice, DIN 5008]

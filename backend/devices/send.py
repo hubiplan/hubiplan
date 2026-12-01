@@ -20,7 +20,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.catalog import CIRCULARS_SEND, DEPT_CIRCULARS_SEND
+from access.catalog import CIRCULARS_EDIT
 from access.models import RoleAssignment
 from access.permissions import permissions_in
 from audit.log import record
@@ -43,7 +43,7 @@ def _clubs(user) -> list[Organization]:
         .distinct()
     )
     clubs = Organization.objects.filter(pk__in=list(ids), is_active=True).order_by("name")
-    return [c for c in clubs if CIRCULARS_SEND in permissions_in(user, c)]
+    return [c for c in clubs if CIRCULARS_EDIT in permissions_in(user, c)]
 
 
 def senders(user) -> list[dict]:
@@ -56,7 +56,7 @@ def senders(user) -> list[dict]:
         portal_services.department_contexts(user).values(),
         key=lambda c: (c.club.display_name, c.department.display_name),
     ):
-        if DEPT_CIRCULARS_SEND in ctx.permissions:
+        if CIRCULARS_EDIT in ctx.permissions:
             out.append(
                 {
                     "key": f"dept-{ctx.department.pk}",
@@ -119,7 +119,7 @@ class SendShortView(AppAdminAccess, APIView):
             org = Organization.objects.filter(pk=pk, type=Organization.Type.CLUB).first()
             if org is None or not permissions_in(user, org):
                 raise NotFound()
-            if CIRCULARS_SEND not in permissions_in(user, org):
+            if CIRCULARS_EDIT not in permissions_in(user, org):
                 raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
             set_rls(org.pk, user.pk, scope_id=scope_of(org.pk))
             return org, None
@@ -127,7 +127,7 @@ class SendShortView(AppAdminAccess, APIView):
             ctx = portal_services.department_contexts(user).get(pk)
             if ctx is None:
                 raise NotFound()
-            if DEPT_CIRCULARS_SEND not in ctx.permissions:
+            if CIRCULARS_EDIT not in ctx.permissions:
                 raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
             set_rls(ctx.club.pk, user.pk, scope_id=scope_of(ctx.club.pk))
             return ctx.club, ctx.department

@@ -20,7 +20,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import AuditMixin, OrgScopedMixin
-from access.catalog import FINANCE_EDIT, FINANCE_VIEW, ROLES_MANAGE
+from access.catalog import FINANCE_EDIT, FINANCE_VIEW, ROLES_EDIT
 from access.modules import module_on
 from audit.log import diff, record, snapshot
 from core.files import delete_on_commit
@@ -1009,7 +1009,7 @@ class FinanceSettingsView(FinanceMixin, APIView):
             return self._switch(request, "cash_counts_enabled", "Zählprotokoll und Kassenbericht")
         if "reopen_four_eyes" in request.data:
             # Abschalten soll nicht die Kasse allein können, die damit aufheben möchte
-            if ROLES_MANAGE not in self.org_permissions:
+            if ROLES_EDIT not in self.org_permissions:
                 raise PermissionDenied(
                     gettext("Das Vier-Augen-Prinzip stellen nur Vorstände mit Rollenverwaltung um.")
                 )
@@ -1218,7 +1218,7 @@ class FinanceSettingsView(FinanceMixin, APIView):
             "tax_areas_enabled": self.org.tax_areas_on,
             "cash_counts_enabled": self.org.cash_counts_enabled,
             "reopen_four_eyes": self.org.finance_reopen_four_eyes,
-            "can_edit_four_eyes": ROLES_MANAGE in self.org_permissions,
+            "can_edit_four_eyes": ROLES_EDIT in self.org_permissions,
             "reserves_enabled": self.org.reserves_on,
             "board_pay_allowed": self.org.board_pay_allowed,
             "vat_registered": tax._vat_registered(self.org),
@@ -1247,7 +1247,7 @@ class RetentionView(FinanceMixin, APIView):
     leerem Grund aufheben (FQ10). Nur Vorstände mit Rollenverwaltung."""
 
     def post(self, request, org_id: int):
-        if ROLES_MANAGE not in self.org_permissions:
+        if ROLES_EDIT not in self.org_permissions:
             raise PermissionDenied(gettext("Das dürfen nur Vorstände mit Rollenverwaltung."))
         try:
             year = int(request.data.get("year"))
@@ -1325,12 +1325,12 @@ class YearClosingView(FinanceMixin, APIView):
             "years": result,
             "can_close": FINANCE_EDIT in self.org_permissions,
             "can_reopen": FINANCE_EDIT in self.org_permissions
-            and ROLES_MANAGE in self.org_permissions,
+            and ROLES_EDIT in self.org_permissions,
             "reopen_four_eyes": four_eyes,
             # Mit Vier-Augen-Prinzip beantragt die Kasse, eine andere Person mit
             # Rollenverwaltung bestätigt
             "can_request_reopen": FINANCE_EDIT in self.org_permissions,
-            "can_confirm_reopen": ROLES_MANAGE in self.org_permissions,
+            "can_confirm_reopen": ROLES_EDIT in self.org_permissions,
         }
 
     def _request_of(self, closing):
@@ -1375,7 +1375,7 @@ class YearClosingView(FinanceMixin, APIView):
     @transaction.atomic
     def delete(self, request, org_id: int):
         four_eyes = self.org.finance_reopen_four_eyes
-        if not four_eyes and ROLES_MANAGE not in self.org_permissions:
+        if not four_eyes and ROLES_EDIT not in self.org_permissions:
             raise PermissionDenied(
                 gettext("Einen Abschluss heben nur Vorstände mit Rollenverwaltung auf.")
             )
@@ -1436,7 +1436,7 @@ class YearClosingView(FinanceMixin, APIView):
         if request.data.get("withdraw"):
             if not pending:
                 return ""
-            if closing.reopen_requested_by_id != user.pk and ROLES_MANAGE not in (
+            if closing.reopen_requested_by_id != user.pk and ROLES_EDIT not in (
                 self.org_permissions
             ):
                 raise PermissionDenied(
@@ -1472,7 +1472,7 @@ class YearClosingView(FinanceMixin, APIView):
             raise PermissionDenied(
                 gettext("Bestätigen muss eine andere Person als die, die beantragt hat.")
             )
-        if ROLES_MANAGE not in self.org_permissions:
+        if ROLES_EDIT not in self.org_permissions:
             raise PermissionDenied(gettext("Bestätigen dürfen nur Vorstände mit Rollenverwaltung."))
         return gettext("{reason} (beantragt von {by}, bestätigt von {confirmed})").format(
             reason=closing.reopen_reason,

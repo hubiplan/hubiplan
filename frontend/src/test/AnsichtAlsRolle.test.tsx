@@ -36,7 +36,9 @@ function server() {
       status: 200,
       body: [
         testOrg({
-          permissions: active ? ['org.edit'] : ['members.view', 'org.edit', 'roles.preview'],
+          permissions: active
+            ? ['settings.edit']
+            : ['members.view', 'settings.edit', 'roles.preview'],
           role_preview: { available: true, active },
         }),
       ],

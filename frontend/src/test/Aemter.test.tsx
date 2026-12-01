@@ -339,7 +339,7 @@ describe('Ämter besetzen (Rollen-Vorschlag R2)', () => {
         }),
       },
       '/mitglieder/aemter',
-      ['members.view', 'members.edit', 'roles.view', 'roles.manage'],
+      ['members.view', 'members.edit', 'roles.view', 'roles.edit'],
     )
     const user = userEvent.setup()
     await user.click(await screen.findByRole('button', { name: '1. Vorsitzender besetzen' }))
@@ -418,7 +418,7 @@ describe('Ämter einer Untereinheit (Rollen-Vorschlag R3)', () => {
         }),
       },
       '/mitglieder/aemter?einheit=5',
-      ['members.view', 'members.edit', 'roles.view', 'roles.manage'],
+      ['members.view', 'members.edit', 'roles.view', 'roles.edit'],
     )
     const user = userEvent.setup()
     expect(await screen.findByRole('heading', { name: 'Zugführer (Zug 1)' })).toBeInTheDocument()

@@ -2,7 +2,7 @@
 key: page.website_home_content
 titel: Website › Home page
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/startseite]
 stichworte:
   [

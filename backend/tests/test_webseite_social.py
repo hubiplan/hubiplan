@@ -138,7 +138,7 @@ def setup(orgs):
     site = make_website(org, public_key="schluessel-a", state="public")
     WebsiteDomain.objects.create(organization=org, website=site, hostname="www.verein-a.example")
     admin = make_user("webseite@example.org")
-    give_role(admin, org, permissions=["website.manage"], name="Webseite")
+    give_role(admin, org, permissions=["website.edit"], name="Webseite")
     return {"org": org, "site": site, "admin": admin}
 
 
@@ -344,7 +344,7 @@ class TestVerbinden:
         start = c.post(url(setup["org"], f"{feed_id}/connect/")).json()["url"]
         state = urllib.parse.parse_qs(urllib.parse.urlsplit(start).query)["state"][0]
         other = make_user("fremd@example.org")
-        give_role(other, setup["org"], permissions=["website.manage"], name="Andere")
+        give_role(other, setup["org"], permissions=["website.edit"], name="Andere")
         resp = api(other).get(f"/api/website/social/callback/?code=C&state={state}")
         assert "fehler=" in resp["Location"]
         assert not any("access_token" in call[1] for call in meta.calls)
@@ -364,7 +364,7 @@ class TestVerbinden:
 
     def test_inhalte_bearbeiten_darf_nicht_verbinden(self, setup, api, meta, orgs):
         editor = make_user("schrift@example.org")
-        give_role(editor, orgs["a"], permissions=["website.content"], name="Schriftführer")
+        give_role(editor, orgs["a"], permissions=["webcontent.edit"], name="Schriftführer")
         resp = api(editor).post(url(orgs["a"]), {"kind": "instagram"}, "application/json")
         assert resp.status_code == 403
 

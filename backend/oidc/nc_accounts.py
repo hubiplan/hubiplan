@@ -516,7 +516,7 @@ def _finish(client: Client, error: str, now) -> None:
 
 def _notify(client: Client, error: str, done: list[str], *, what: str = "accounts") -> None:
     """E-Mail an alle, die Rollen der Einheit festlegen und besetzen."""
-    from access.catalog import ROLES_MANAGE, effective
+    from access.catalog import ROLES_EDIT, effective
     from access.models import RoleAssignment
     from outbox.mail import send
 
@@ -528,7 +528,7 @@ def _notify(client: Client, error: str, done: list[str], *, what: str = "account
             .select_related("role", "user")
         )
         to = sorted(
-            {a.user.email for a in assignments if ROLES_MANAGE in effective(a.role.permissions)}
+            {a.user.email for a in assignments if ROLES_EDIT in effective(a.role.permissions)}
         )
     if not to:
         return

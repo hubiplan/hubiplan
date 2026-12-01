@@ -26,7 +26,7 @@ from organizations.platform_public import instance_name
 from organizations.terms import department_terms, rename_word
 
 from . import preview
-from .catalog import AUDIT_VIEW, ROLES_MANAGE, ROLES_PREVIEW, catalog_for, effective
+from .catalog import AUDIT_VIEW, ROLES_EDIT, ROLES_PREVIEW, catalog_for, effective
 from .models import Role, RoleAssignment
 from .modules import module_on
 from .permissions import (
@@ -52,7 +52,7 @@ class _OrgContextMixin:
 class RoleViewSet(_OrgContextMixin, OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
     serializer_class = RoleSerializer
     read_permission = ROLES_VIEW
-    write_permission = ROLES_MANAGE
+    write_permission = ROLES_EDIT
 
     def get_queryset(self):
         # Eine Reihenfolge für HUBIplan und Webseite, per Ziehen festgelegt (Ralf 31.10.)
@@ -104,9 +104,9 @@ def _keeps_roles_manage(user, org: Organization):
     Muss in einer Transaktion laufen: Die Prüfung nach der Änderung rollt sie zurück.
     """
     _serialize(user)
-    had = ROLES_MANAGE in permissions_in(user, org)
+    had = ROLES_EDIT in permissions_in(user, org)
     yield
-    if had and ROLES_MANAGE not in permissions_in(user, org):
+    if had and ROLES_EDIT not in permissions_in(user, org):
         raise serializers.ValidationError(LOCKOUT)
 
 
@@ -121,7 +121,7 @@ def _serialize(user) -> None:
 def _locks_out(user, org: Organization, role: Role) -> bool:
     """Verliert der Benutzer mit dieser Rolle das Recht, Rollen zu verwalten?"""
     _serialize(user)
-    if ROLES_MANAGE not in effective(role.permissions):
+    if ROLES_EDIT not in effective(role.permissions):
         return False
     if not role.assignments.active().filter(user=user).exists():
         return False
@@ -137,7 +137,7 @@ def _locks_out(user, org: Organization, role: Role) -> bool:
     perms = effective(perms)
     if org.type == Organization.Type.UNIT:
         perms |= inherited_permissions(user, org)
-    return ROLES_MANAGE not in perms
+    return ROLES_EDIT not in perms
 
 
 def _has_rights_elsewhere(target, org) -> bool:
@@ -190,7 +190,7 @@ def _has_rights_elsewhere(target, org) -> bool:
 class AssignmentViewSet(_OrgContextMixin, OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
     serializer_class = AssignmentSerializer
     read_permission = ROLES_VIEW
-    write_permission = ROLES_MANAGE
+    write_permission = ROLES_EDIT
 
     def get_queryset(self):
         # Freie Einträge früherer Inhaber (Mitglieder › Ämter) haben kein Konto

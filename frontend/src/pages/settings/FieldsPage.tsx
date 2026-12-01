@@ -25,7 +25,7 @@ export type FieldAdminApi = Pick<
 
 export function FieldsPage() {
   const org = useActiveOrg()
-  return <FieldsAdmin api={fieldApi} editable={org.permissions.includes(PERM.orgEdit)} />
+  return <FieldsAdmin api={fieldApi} editable={org.permissions.includes(PERM.settingsEdit)} />
 }
 
 export function FieldsAdmin({

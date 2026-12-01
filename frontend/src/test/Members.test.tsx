@@ -886,7 +886,7 @@ describe('Mitgliedsakte', () => {
 
 describe('Export', () => {
   it('exportiert die gefilterte Liste mit gewählten Spalten', async () => {
-    const org = testOrg({ permissions: ['members.view', 'export.run'] })
+    const org = testOrg({ permissions: ['members.view', 'export.lists'] })
     const calls = fakeApi({
       ...common(),
       'GET /api/me/organizations/': () => ({ status: 200, body: [org] }),

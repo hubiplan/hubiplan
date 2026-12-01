@@ -183,8 +183,8 @@ Herunterladen und schickt sie an `POST /api/orgs/<id>/nextcloud-dateien/` (Ziel,
   `files_members_group`, voreingestellt `Vorstand`, `Kassierer`, `Mitglieder`). Andere Gruppe:
   HUBIplan nimmt seine alte Freigabe zurück (`files_shares`). Von Hand erweiterte Rechte setzt der
   nächste Upload auf „lesen“ zurück.
-- Ablegen dürfen: Vorstand `docs.manage`, `finance.view` oder `roles.manage`; Kasse
-  `finance.view`; Mitglieder `docs.manage`.
+- Ablegen dürfen: Vorstand `docs.edit`, `finance.view` oder `roles.edit`; Kasse
+  `finance.view`; Mitglieder `docs.edit`.
 - Nie überschreiben (`If-None-Match: *`, sonst „name (2).pdf“), höchstens 50 MB.
 - Frist je Art (`FileItem.category`, Entscheidung 20.11.): Beschlüsse und Grundlagen sowie
   Statistik ohne Personen dauerhaft, Kassen- und Steuerunterlagen 10 Jahre und Meldungen an
@@ -199,7 +199,7 @@ Herunterladen und schickt sie an `POST /api/orgs/<id>/nextcloud-dateien/` (Ziel,
 liefert eine Datei (`application/octet-stream`, `nosniff`, höchstens 50 MB) an den Browser, der sie
 in den vorhandenen Hochladen-Weg gibt (gleiche Prüfungen wie vom eigenen Rechner). Pfade mit `..`,
 versteckte Teile und Steuerzeichen werden abgelehnt. Blättern darf, wer irgendwo hochladen darf
-(`docs.manage`, `finance.edit`, `website.*`, `events.manage`, `circulars.send`, `photos.edit`).
+(`docs.edit`, `finance.edit`, `website.*`, `events.edit`, `circulars.edit`, `photos.edit`).
 
 Einstellen von Ablage, Gruppen und Ordner zum Übernehmen verlangt eine frische Bestätigung.
 

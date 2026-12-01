@@ -37,7 +37,7 @@ def test_rolle_der_untereinheit_in_den_einstellungen(api, club, zug, board_a):
 
 def test_rolle_im_bereich_der_untereinheit(api, club, zug, kassierer):
     eigene = DepartmentRole.objects.get()
-    eigene.permissions = [*eigene.permissions, "dept.roles.manage"]
+    eigene.permissions = [*eigene.permissions, "roles.edit"]
     eigene.save()
     c = api(kassierer)
     root = f"/api/depts/{zug.pk}/roles/"
@@ -48,11 +48,11 @@ def test_rolle_im_bereich_der_untereinheit(api, club, zug, kassierer):
     alt = role["version"]
     # Zwei Personen haken nacheinander verschiedene Rechte an: Die zweite kennt den Stand
     # der ersten nicht und würde deren Haken sonst wieder entfernen.
-    resp = c.patch(one, {"permissions": ["dept.members.view"], "version": alt}, content_type=JSON)
+    resp = c.patch(one, {"permissions": ["members.view"], "version": alt}, content_type=JSON)
     assert resp.status_code == 200, resp.content
     neu = resp.json()["version"]
     assert neu > alt
-    _stale(c.patch(one, {"permissions": ["dept.members.edit"], "version": alt}, content_type=JSON))
+    _stale(c.patch(one, {"permissions": ["members.edit"], "version": alt}, content_type=JSON))
     # Gespeichert wird das Recht ohne die Vorsilbe „dept.“
     assert DepartmentRole.objects.get(pk=role["id"]).permissions == ["members.view"]
     _stale(c.delete(one, {"version": alt}, content_type=JSON))

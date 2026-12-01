@@ -111,7 +111,7 @@ Plans gehören und der Termin zur Einheit des Plans.
 - `POST …/helpers/<pk>/callout/` legt für einen veröffentlichten Plan mit freien Plätzen einen
   Rundschreiben-Entwurf (Art Information, an alle Mitglieder der Einheit) mit den freien
   Schichten ab jetzt an; offene Kontingentplätze zählen nicht als frei. Braucht zusätzlich
-  `circulars.send`/`circulars.edit` bzw. `dept.circulars.send` (`can_callout` im Plan).
+  `circulars.edit` in der Einheit bzw. Untereinheit (`can_callout` im Plan).
 - `PATCH …/assignments/<pk>/` mit `done` markiert geleistete Dienste, auch in abgeschlossenen
   Plänen. `GET …/helpers/done/?jahr=` zählt je Person (Mitglied oder externer Name) Schichten
   und Minuten mit `done = true` und Schichtbeginn im Jahr.

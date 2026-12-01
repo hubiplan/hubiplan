@@ -55,9 +55,9 @@ Wettbewerbe, bei denen die Einheit ihre Plätze einträgt. Konzept im Projektord
 
 - Modul `competitions`, je Einheit von der Plattform freizuschalten (Plattform ›
   Organisationen › Module „Wettbewerbe“). Nur Vereine und Dachverbände.
-- `competitions.manage` „Wettbewerbe verwalten“: anlegen, Wertungen, Zustand, löschen,
+- `competitions.edit` „Wettbewerbe verwalten“: anlegen, Wertungen, Zustand, löschen,
   kopieren. Bestehende Rollen mit „Rollen verwalten“ bekommen es per Migration.
-- `competitions.results` „Ergebnisse erfassen“ (z. B. Schießmeister): Starter, Werte und
+- `results.edit` „Ergebnisse erfassen“ (z. B. Schießmeister): Starter, Werte und
   Stechen eintragen. Sieht von Startern nur Name, Untereinheit und Startnummer.
 
 ## Aufbau

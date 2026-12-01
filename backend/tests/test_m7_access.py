@@ -259,7 +259,7 @@ def kassierer(club, zug, api, board_a):
         organization=club,
         department=zug,
         name="Zugkassierer",
-        permissions=["dept.members.view", "dept.members.edit", "dept.access.manage"],
+        permissions=["members.view", "members.edit", "logins.edit"],
     )
     m = make_member(club, "Karl", "Kasse", "karl@example.org", departments=[zug])
     DepartmentRoleHolder.objects.create(
@@ -319,7 +319,7 @@ class TestAbteilungszugang:
 
     def test_ohne_aenderungsrecht(self, club, zug, kassierer, api):
         role = DepartmentRole.objects.get()
-        role.permissions = ["dept.members.view"]
+        role.permissions = ["members.view"]
         role.save()
         m = make_member(club, "Zora", "Zug", departments=[zug])
         resp = api(kassierer).patch(
@@ -339,7 +339,7 @@ class TestAbteilungszugang:
 
     def test_rollen_der_abteilung_verwalten(self, club, zug, kassierer, api):
         role = DepartmentRole.objects.get()
-        role.permissions = [*role.permissions, "dept.roles.manage"]
+        role.permissions = [*role.permissions, "roles.edit"]
         role.save()
         c = api(kassierer)
         data = c.get(f"/api/depts/{zug.pk}/roles/").json()
@@ -348,7 +348,7 @@ class TestAbteilungszugang:
 
         resp = c.post(
             f"/api/depts/{zug.pk}/roles/",
-            {"name": "Zugführer", "permissions": ["dept.members.view"]},
+            {"name": "Zugführer", "permissions": ["members.view"]},
             content_type=JSON,
         )
         assert resp.status_code == 201
@@ -361,7 +361,7 @@ class TestAbteilungszugang:
         # sich selbst die Rollenverwaltung entziehen geht nicht
         resp = c.patch(
             f"/api/depts/{zug.pk}/roles/{role.pk}/",
-            {"permissions": ["dept.members.view"]},
+            {"permissions": ["members.view"]},
             content_type=JSON,
         )
         assert resp.status_code == 400
@@ -398,12 +398,12 @@ class TestAbteilungszugang:
         role = DepartmentRole.objects.create(organization=club, department=zug, name="Zugführer")
         resp = api(board_a).patch(
             f"/api/orgs/{club.pk}/department-roles/{role.pk}/",
-            {"permissions": ["dept.members.view", "dept.roles.manage"]},
+            {"permissions": ["members.view", "roles.edit"]},
             content_type=JSON,
         )
         assert resp.status_code == 200, resp.json()
         role.refresh_from_db()
-        # gespeichert in der Form der Bereiche (frühere Codes übersetzt)
+        # gespeichert vervollständigt (bearbeiten schließt lesen ein)
         assert role.permissions == ["members.view", "roles.edit", "roles.view"]
 
 
@@ -457,7 +457,7 @@ def test_vergebene_abteilungsrolle_loeschen_entfernt_inhaber(club, kassierer, ap
 
 def test_abteilung_loescht_vergebene_rolle(club, zug, kassierer, api):
     role = DepartmentRole.objects.get(name="Zugkassierer")
-    role.permissions = [*role.permissions, "dept.roles.manage"]
+    role.permissions = [*role.permissions, "roles.edit"]
     role.save()
     spiess = DepartmentRole.objects.create(organization=club, department=zug, name="Spieß")
     m = make_member(club, "Sven", "Spieß", departments=[zug])
@@ -475,7 +475,7 @@ def test_zug_besetzt_mit_vorgaenger_ende(club, zug, kassierer, api):
     import datetime
 
     own_role = DepartmentRole.objects.get()
-    own_role.permissions = [*own_role.permissions, "dept.roles.manage"]
+    own_role.permissions = [*own_role.permissions, "roles.edit"]
     own_role.save()
     role = DepartmentRole.objects.create(
         organization=club, department=zug, name="Fahnenträger", permissions=[]

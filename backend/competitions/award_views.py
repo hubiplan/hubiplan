@@ -18,7 +18,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import AuditMixin, OrgScopedMixin
-from access.catalog import COMPETITIONS_MANAGE, COMPETITIONS_RESULTS, MEMBERS_EDIT, MEMBERS_VIEW
+from access.catalog import COMPETITIONS_EDIT, MEMBERS_EDIT, MEMBERS_VIEW, RESULTS_EDIT
 from audit.log import diff, record, snapshot
 from core.webslug import take_from_attrs
 from members.models import Membership
@@ -392,7 +392,7 @@ class MemberHistoryView(OrgScopedMixin, APIView):
             )
         )
         data = awards.member_history(self.org, ids)
-        data["can_open"] = bool({COMPETITIONS_MANAGE, COMPETITIONS_RESULTS} & self.org_permissions)
+        data["can_open"] = bool({COMPETITIONS_EDIT, RESULTS_EDIT} & self.org_permissions)
         return Response(data)
 
 

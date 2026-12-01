@@ -23,7 +23,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
-from access.catalog import LEGACY_TO_NEW, ORG_EDIT, ROLES_MANAGE, catalog_for, effective
+from access.catalog import ROLES_EDIT, SETTINGS_EDIT, catalog_for, effective
 from access.models import Role
 from audit.log import record
 
@@ -111,17 +111,10 @@ def help_state(org: Organization, perms: set[str]) -> dict:
         {
             r.name
             for r in Role.objects.filter(organization=org)
-            if ROLES_MANAGE in effective(r.permissions)
+            if ROLES_EDIT in effective(r.permissions)
         }
     )
     rights = {p["code"]: p["label"] for m in catalog_for(org.type, org) for p in m["permissions"]}
-    # Die Hilfeseiten nennen teils noch die früheren Codes: Name der neuen Stufe zeigen
-    for old, news in LEGACY_TO_NEW.items():
-        edits = [c for c in news if c.endswith(".edit") and c in rights]
-        same = [c for c in edits if c.split(".")[0] == old.split(".")[0]]
-        code = (same or edits or [c for c in news if c in rights] or [None])[0]
-        if old not in rights and code:
-            rights[old] = rights[code]
     return {
         "contacts": contacts,
         "contacts_from": (
@@ -133,7 +126,7 @@ def help_state(org: Organization, perms: set[str]) -> dict:
         "notes": notes,
         "admin_roles": admin_roles,
         "rights": rights,
-        "can_edit": ORG_EDIT in perms,
+        "can_edit": SETTINGS_EDIT in perms,
     }
 
 
@@ -141,7 +134,7 @@ def help_state(org: Organization, perms: set[str]) -> dict:
 class OrgHelpView(OrgScopedMixin, APIView):
     """GET: Angaben der Einheit für die Hilfe · PATCH: Ansprechpartner festlegen."""
 
-    write_permission = ORG_EDIT
+    write_permission = SETTINGS_EDIT
 
     def get(self, request, org_id: int):
         return Response(help_state(self.org, self.org_permissions))
@@ -172,7 +165,7 @@ class OrgHelpView(OrgScopedMixin, APIView):
 class OrgHelpNoteView(OrgScopedMixin, APIView):
     """PUT: Hinweis des Vereins zu einer Anleitung setzen; leerer Text entfernt ihn."""
 
-    write_permission = ORG_EDIT
+    write_permission = SETTINGS_EDIT
 
     def put(self, request, org_id: int, key: str):
         if not GUIDE_KEY.match(key):

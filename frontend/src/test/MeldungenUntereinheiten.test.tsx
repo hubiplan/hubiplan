@@ -119,7 +119,7 @@ describe('Meldungen an Untereinheiten', () => {
         status: 200,
         body: [
           testOrg({
-            permissions: ['entries.submit', 'entries.manage', 'members.view'],
+            permissions: ['entries.edit', 'calls.edit', 'members.view'],
             modules: ['entries'],
           }),
         ],

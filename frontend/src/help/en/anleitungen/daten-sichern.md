@@ -1,7 +1,7 @@
 ---
 key: guide.backup
 titel: Back up or take along your data
-rechte: [data.export]
+rechte: [export.full]
 routen: [/einstellungen/datenuebernahme]
 reihe: 16
 stichworte: [backup, data backup, safety copy, all data, move, export]

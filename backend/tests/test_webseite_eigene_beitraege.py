@@ -35,7 +35,7 @@ def setup(orgs):
     site.blocks = {**site.blocks, "search": True, "units": True}
     site.save()
     redaktion = make_user("redaktion@example.org")
-    give_role(redaktion, org, permissions=["website.content"], name="Redaktion")
+    give_role(redaktion, org, permissions=["webcontent.edit"], name="Redaktion")
     return {"org": org, "site": site, "user": redaktion}
 
 

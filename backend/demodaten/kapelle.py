@@ -24,9 +24,9 @@ from django.utils import timezone
 from access.catalog import (
     BILLING_EDIT,
     BILLING_VIEW,
-    CIRCULARS_SEND,
-    EVENTS_MANAGE,
-    EXPORT_RUN,
+    CIRCULARS_EDIT,
+    EVENTS_EDIT,
+    EXPORT_LISTS,
     FINANCE_EDIT,
     FINANCE_VIEW,
     MEMBERS_EDIT,
@@ -71,8 +71,15 @@ CLUB = {
 
 CLUB_ROLES = {
     "Vorstand": None,  # alle Rechte
-    "Kassierer": [MEMBERS_VIEW, EXPORT_RUN, FINANCE_VIEW, FINANCE_EDIT, BILLING_VIEW, BILLING_EDIT],
-    "Schriftführer": [MEMBERS_VIEW, MEMBERS_EDIT, EVENTS_MANAGE, CIRCULARS_SEND],
+    "Kassierer": [
+        MEMBERS_VIEW,
+        EXPORT_LISTS,
+        FINANCE_VIEW,
+        FINANCE_EDIT,
+        BILLING_VIEW,
+        BILLING_EDIT,
+    ],
+    "Schriftführer": [MEMBERS_VIEW, MEMBERS_EDIT, EVENTS_EDIT, CIRCULARS_EDIT],
 }
 # Ämter auf der Webseite (ohne Rechte), in dieser Reihenfolge
 BOARD_POSITIONS = ["1. Vorsitzender", "2. Vorsitzender", "Dirigent", "Jugendleiterin"]

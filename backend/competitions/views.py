@@ -24,9 +24,9 @@ from rest_framework.views import APIView
 
 from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import (
-    COMPETITIONS_MANAGE,
-    COMPETITIONS_RESULTS,
+    COMPETITIONS_EDIT,
     COMPETITIONS_VIEW,
+    RESULTS_EDIT,
     RESULTS_VIEW,
 )
 from access.modules import module_on
@@ -85,18 +85,18 @@ class _Mixin(OrgScopedMixin):
         perms = self.org_permissions
         # Lesen: Wettbewerbe oder Ergebnisse lesen; Ändern: Wettbewerbe bearbeiten bzw.
         # bei Ergebnissen auch Ergebnisse bearbeiten (konzepte/berechtigungen.md)
-        readable = {COMPETITIONS_VIEW, RESULTS_VIEW, COMPETITIONS_MANAGE, COMPETITIONS_RESULTS}
+        readable = {COMPETITIONS_VIEW, RESULTS_VIEW, COMPETITIONS_EDIT, RESULTS_EDIT}
         if not (readable & perms):
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
         if request.method not in ("GET", "HEAD", "OPTIONS"):
-            if self.manage_only and COMPETITIONS_MANAGE not in perms:
+            if self.manage_only and COMPETITIONS_EDIT not in perms:
                 raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
-            if not ({COMPETITIONS_MANAGE, COMPETITIONS_RESULTS} & perms):
+            if not ({COMPETITIONS_EDIT, RESULTS_EDIT} & perms):
                 raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
 
     @property
     def can_manage(self) -> bool:
-        return COMPETITIONS_MANAGE in self.org_permissions
+        return COMPETITIONS_EDIT in self.org_permissions
 
     def competition(self, pk) -> Competition:
         return get_object_or_404(Competition, pk=pk, organization=self.org)
@@ -577,7 +577,7 @@ class CompetitionViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
             event_views.create_event(self, comp)
 
     def retrieve(self, request, *args, **kwargs):
-        from access.catalog import EVENTS_MANAGE
+        from access.catalog import EVENTS_EDIT
 
         from . import event_views
 
@@ -593,9 +593,7 @@ class CompetitionViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
         ]
         data["can_manage"] = self.can_manage
         # Standzugang anlegen: auch mit „Ergebnisse erfassen“ (stand_views.StandAccessListView)
-        data["can_stand_access"] = bool(
-            {COMPETITIONS_MANAGE, COMPETITIONS_RESULTS} & self.org_permissions
-        )
+        data["can_stand_access"] = bool({COMPETITIONS_EDIT, RESULTS_EDIT} & self.org_permissions)
         from .program_views import ProgramSerializer
 
         data["programs"] = ProgramSerializer(comp.programs.all(), many=True).data
@@ -610,7 +608,7 @@ class CompetitionViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
         data["from_call"] = _from_internal_call(comp)
         data["event_info"] = event_views.event_info(comp.event)
         on = event_views.calendar_on(self.org)
-        data["calendar"] = {"on": on, "can_create": on and EVENTS_MANAGE in self.org_permissions}
+        data["calendar"] = {"on": on, "can_create": on and EVENTS_EDIT in self.org_permissions}
         return Response(data)
 
 

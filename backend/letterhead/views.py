@@ -16,7 +16,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import ModelCleanMixin, OrgScopedMixin
-from access.catalog import DOCS_MANAGE, ORG_EDIT, SETTINGS_VIEW
+from access.catalog import DOCS_EDIT, SETTINGS_EDIT, SETTINGS_VIEW
 from audit.log import diff, record, snapshot
 from core.tenancy import rls_bypass
 from organizations.models import Department, Organization
@@ -227,7 +227,7 @@ class _OrgLetterheadMixin(OrgScopedMixin):
     """Briefbogen einer Einheit und ihrer Untereinheiten (settings.view/edit)."""
 
     read_permission = SETTINGS_VIEW
-    write_permission = ORG_EDIT
+    write_permission = SETTINGS_EDIT
     allowed_org_types = (Organization.Type.FEDERATION, Organization.Type.CLUB)
 
     def target(self, unit_id) -> Organization:
@@ -436,7 +436,7 @@ class OrgLetterheadPublishView(_OrgLetterheadMixin, APIView):
         from documents.models import Document, Folder
         from documents.views import _save_version
 
-        if DOCS_MANAGE not in self.org_permissions:
+        if DOCS_EDIT not in self.org_permissions:
             raise PermissionDenied(
                 gettext("Dafür fehlt dir die Berechtigung für die Dokumentenablage.")
             )

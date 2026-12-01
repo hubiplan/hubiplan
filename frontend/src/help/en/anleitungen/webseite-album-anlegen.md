@@ -2,7 +2,7 @@
 key: guide.website_album
 titel: Create a photo album in the gallery
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/galerie]
 reihe: 35
 stichworte: [gallery, album, photos, pictures, festival]

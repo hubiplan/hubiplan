@@ -86,7 +86,7 @@ function renderApp(
   routes: Record<string, () => { status: number; body?: unknown }>,
   callBody: Record<string, unknown> = call,
 ) {
-  const org = testOrg({ permissions: ['entries.submit', 'members.view'], modules: ['entries'] })
+  const org = testOrg({ permissions: ['entries.edit', 'members.view'], modules: ['entries'] })
   const calls = fakeApi({
     [SESSION]: loggedIn,
     'GET /api/me/organizations/': () => ({ status: 200, body: [org] }),

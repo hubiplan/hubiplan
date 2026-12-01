@@ -42,7 +42,7 @@ describe('W-01: Menüpunkte ohne Recht', () => {
     const kasse = testOrg({ permissions: KASSE }) as unknown as OrgSummary
     expect(settingsItems(kasse)).toEqual([])
     const board = testOrg({
-      permissions: ['org.edit', 'theme.view', 'roles.manage'],
+      permissions: ['settings.edit', 'theme.view', 'roles.edit'],
     }) as unknown as OrgSummary
     const labels = settingsItems(board).map((i) => i.label)
     expect(labels).toEqual(
@@ -94,7 +94,7 @@ describe('W-02: eigene Überschrift und eigener Seitentitel', () => {
   })
 
   it('Mitglieder › Einrichtung › Zusatzfelder heißt „Zusatzfelder“', async () => {
-    const org = testOrg({ permissions: ['members.view', 'members.edit', 'org.edit'] })
+    const org = testOrg({ permissions: ['members.view', 'members.edit', 'settings.edit'] })
     renderApp('/mitglieder/einrichtung/zusatzfelder', org)
     expect(await screen.findByRole('heading', { level: 1, name: 'Zusatzfelder' })).toBeVisible()
     await waitFor(() => expect(document.title).toMatch(/^Zusatzfelder · Einrichtung · Mitglieder/))

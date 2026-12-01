@@ -80,9 +80,9 @@ def test_abteilungsrechte_ebenso(orgs):
     from accounts.mfa_policy import gate
 
     user = make_user("zug@example.org")
-    perms = {"dept.members.view", "dept.circulars.send"}
+    perms = {"members.view", "circulars.edit"}
     in_frist = gate(user, set(perms))
-    assert in_frist == {"dept.members.view"}
+    assert in_frist == {"members.view"}
     User.objects.filter(pk=user.pk).update(
         mfa_required_by=timezone.now() - datetime.timedelta(minutes=1)
     )

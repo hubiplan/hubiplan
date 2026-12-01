@@ -111,7 +111,7 @@ def zugfuehrer_in_b(orgs, api, board_b):
         organization=club,
         department=zug,
         name="Zugführer",
-        permissions=["dept.members.view", "dept.members.edit"],
+        permissions=["members.view", "members.edit"],
     )
     m = make_member(club, "Karl", "Zug", "karl@example.org", departments=[zug])
     DepartmentRoleHolder.objects.create(

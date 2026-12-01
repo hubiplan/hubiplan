@@ -2,7 +2,7 @@
 key: guide.folder_share
 titel: Create a folder and share it with members
 modul: docs
-rechte: [docs.manage]
+rechte: [docs.edit]
 routen: [/dokumente]
 reihe: 20
 stichworte: [folder, sharing, visibility, board, members, forms]

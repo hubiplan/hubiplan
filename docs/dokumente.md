@@ -29,8 +29,8 @@ App `backend/documents`, Seite „Dokumente“ (`frontend/src/pages/documents/`)
 
 ## Rechte und Sichtbarkeit
 
-- Rechte `docs.view` (lesen) und `docs.manage` (verwalten) für Rollen von
-  Dachverband und Verein, `dept.docs.manage` für Abteilungsrollen. Lesen im
+- Rechte `docs.view` (lesen) und `docs.edit` (verwalten) für Rollen von
+  Dachverband und Verein, `docs.edit` auch für Abteilungsrollen. Lesen im
   Abteilungsbereich darf jede Abteilungsrolle. Die Migration
   `documents/0002_rls_rechte` gibt beide Rechte allen Rollen, die Rollen verwalten
   dürfen.
@@ -43,7 +43,7 @@ App `backend/documents`, Seite „Dokumente“ (`frontend/src/pages/documents/`)
   freigeben“, ein Verein mit Dachverband „für den Dachverband freigeben“
   (`Folder.shared_up`). Die höhere Ebene liest sie dann unter „Von den …“, ändern
   kann sie sie nicht. Abteilungsablagen verwaltet nur die Abteilung selbst
-  (Abteilungsrolle mit `dept.docs.manage`).
+  (Abteilungsrolle mit `docs.edit`).
 - RLS: eigene Organisation, dazu für Vereine die freigegebenen Ordner des
   Dachverbands (Verbandsbereich) und für den Dachverband die nach oben
   freigegebenen Ordner seiner Vereine (`documents/0004_rls_nach_oben`).

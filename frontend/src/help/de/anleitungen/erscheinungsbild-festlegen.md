@@ -1,7 +1,7 @@
 ---
 key: guide.appearance
 titel: Farben und Logo des Vereins festlegen
-rechte: [org.edit]
+rechte: [settings.edit]
 routen: [/einstellungen/erscheinungsbild]
 reihe: 20
 stichworte: [Vereinsfarben, Wappen, Logo, Palette, Dunkelmodus, Styleguide]

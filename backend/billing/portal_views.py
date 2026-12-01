@@ -10,7 +10,7 @@ from django.utils.translation import gettext
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.catalog import DEPT_INVOICES_VIEW
+from access.catalog import BILLING_VIEW
 from core.tenancy import tenant_context
 from organizations.terms import fill
 from portal.views import DepartmentScopedMixin, _portal_access
@@ -143,8 +143,8 @@ class PortalInvoicePdfView(APIView):
 
 
 class DepartmentInvoicesView(DepartmentScopedMixin, APIView):
-    read_permission = DEPT_INVOICES_VIEW
-    write_permission = DEPT_INVOICES_VIEW
+    read_permission = BILLING_VIEW
+    write_permission = BILLING_VIEW
 
     def get(self, request, dept_id: int):
         if not _billing_on(self.org):
@@ -158,7 +158,7 @@ class DepartmentInvoicesView(DepartmentScopedMixin, APIView):
 
 
 class DepartmentInvoicePdfView(DepartmentScopedMixin, APIView):
-    read_permission = DEPT_INVOICES_VIEW
+    read_permission = BILLING_VIEW
 
     def get(self, request, dept_id: int, pk: int):
         invoice = get_object_or_404(

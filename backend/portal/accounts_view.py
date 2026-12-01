@@ -18,13 +18,13 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin, has_needed
-from access.catalog import LOGINS_EDIT, LOGINS_VIEW, ROLES_EDIT, ROLES_MANAGE, ROLES_VIEW
+from access.catalog import LOGINS_EDIT, LOGINS_VIEW, ROLES_EDIT, ROLES_VIEW
 from access.models import RoleAssignment
 from accounts.mfa_policy import has_mfa
 from accounts.tokens import INVITATION_DAYS, is_invitation
 from audit.log import record
 
-ROLES_WRITE = (ROLES_MANAGE, ROLES_EDIT)
+ROLES_WRITE = (ROLES_EDIT,)
 MAX_RESEND = 200
 
 

@@ -68,8 +68,7 @@ class Base(APIView):
 
 
 def can_create_event(scope) -> bool:
-    codes = {"dept.events.manage"} if scope.department_id else {"events.manage", "events.edit"}
-    return scope.can_edit and bool(codes & scope.permissions)
+    return scope.can_edit and "events.edit" in scope.permissions
 
 
 def survey_data(survey: Survey, scope, *, full=False, count=None) -> dict:

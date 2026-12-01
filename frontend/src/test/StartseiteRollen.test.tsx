@@ -35,7 +35,7 @@ const KASSE = ['finance.view', 'finance.edit', 'billing.view', 'billing.edit']
 describe('Schnellaktionen je Rolle', () => {
   it('Kasse vor Vorstand, höchstens vier', () => {
     const both = testOrg({
-      permissions: [...KASSE, 'members.view', 'members.edit', 'events.manage'],
+      permissions: [...KASSE, 'members.view', 'members.edit', 'events.edit'],
       modules: ['members', 'finance', 'billing', 'events'],
       home_focus: ['finance'],
     }) as unknown as OrgSummary
@@ -46,7 +46,7 @@ describe('Schnellaktionen je Rolle', () => {
       'Mahnlauf vorbereiten',
     ])
     const board = testOrg({
-      permissions: ['members.view', 'members.edit', 'events.manage', 'meetings.edit'],
+      permissions: ['members.view', 'members.edit', 'events.edit', 'meetings.edit'],
       modules: ['members', 'events', 'meetings'],
     }) as unknown as OrgSummary
     expect(roleActions(board).map((a) => a.to)).toEqual([
@@ -57,7 +57,7 @@ describe('Schnellaktionen je Rolle', () => {
     ])
     // Vorsitz mit Vollrechten, aber ohne Kassenamt: keine Aktionen der Kasse
     const chair = testOrg({
-      permissions: [...KASSE, 'members.view', 'members.edit', 'events.manage'],
+      permissions: [...KASSE, 'members.view', 'members.edit', 'events.edit'],
       modules: ['members', 'finance', 'billing', 'events'],
       home_focus: [],
     }) as unknown as OrgSummary
@@ -90,7 +90,7 @@ describe('Schnellaktionen je Rolle', () => {
 describe('Schnellaktionen wählen', () => {
   it('Katalog nach Rechten, auch Kasse ohne Kassenamt; nur Lesen ergibt keinen', () => {
     const chair = testOrg({
-      permissions: [...KASSE, 'members.view', 'members.edit', 'events.manage', 'todos.edit'],
+      permissions: [...KASSE, 'members.view', 'members.edit', 'events.edit', 'todos.edit'],
       modules: ['members', 'finance', 'billing', 'events'],
       home_focus: [],
     }) as unknown as OrgSummary
@@ -105,7 +105,7 @@ describe('Schnellaktionen wählen', () => {
   it('wählt aus dem Katalog, ordnet um und blendet alles aus', async () => {
     let state: { hidden: string[]; chosen: Record<string, string[]> } = { hidden: [], chosen: {} }
     const org = testOrg({
-      permissions: [...KASSE, 'members.view', 'members.edit', 'events.manage'],
+      permissions: [...KASSE, 'members.view', 'members.edit', 'events.edit'],
       modules: ['members', 'events', 'finance', 'billing'],
       home_focus: [],
     })
@@ -176,7 +176,7 @@ describe('Schnellaktionen wählen', () => {
 
 describe('Hinweise in einer Karte', () => {
   it('zählt nur Hinweise; Geburtstage stehen in einer eigenen Karte', async () => {
-    const org = testOrg({ permissions: ['members.view', 'org.edit'] })
+    const org = testOrg({ permissions: ['members.view', 'settings.edit'] })
     fakeApi({
       [SESSION]: loggedIn,
       'GET /api/me/organizations/': () => ({ status: 200, body: [org] }),
@@ -351,7 +351,9 @@ describe('Mitglied: nächster Termin oben', () => {
 
 describe('Einstellungen › Einrichtung', () => {
   it('steht vorn, aber nur mit „Einstellungen ansehen“', () => {
-    const board = testOrg({ permissions: ['org.edit', 'members.view'] }) as unknown as OrgSummary
+    const board = testOrg({
+      permissions: ['settings.edit', 'members.view'],
+    }) as unknown as OrgSummary
     expect(settingsItems(board)[0].to).toBe('/einstellungen/einrichtung')
     const theme = testOrg({ permissions: ['theme.view'] }) as unknown as OrgSummary
     expect(settingsItems(theme).map((i) => i.to)).not.toContain('/einstellungen/einrichtung')
@@ -359,7 +361,7 @@ describe('Einstellungen › Einrichtung', () => {
 
   it('zeigt Stand, Fortschritt und Suche', async () => {
     const org = testOrg({
-      permissions: ['org.edit', 'members.view', ...KASSE],
+      permissions: ['settings.edit', 'members.view', ...KASSE],
       modules: ['members', 'finance', 'billing'],
     })
     fakeApi({
@@ -498,7 +500,7 @@ describe('Startseite selbst zusammenstellen', () => {
       layout: Record<string, Layout>
     } = { hidden: ['*'], chosen: {}, layout: {} }
     const org = testOrg({
-      permissions: ['members.view', 'members.edit', 'events.view', 'events.manage'],
+      permissions: ['members.view', 'members.edit', 'events.view', 'events.edit'],
       modules: ['members', 'events'],
       home_focus: [],
     })

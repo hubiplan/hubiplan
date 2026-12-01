@@ -33,7 +33,7 @@ def designer(club):  # noqa: F811
     give_role(
         user,
         club,
-        permissions=["theme.edit", "website.content", "mcp.connect"],
+        permissions=["theme.edit", "webcontent.edit", "mcp.connect"],
         name="Öffentlichkeitsarbeit",
     )
     return user

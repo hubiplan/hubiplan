@@ -42,7 +42,7 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers
 
-from access.catalog import CIRCULARS_SEND, DEPT_CIRCULARS_SEND
+from access.catalog import CIRCULARS_EDIT
 from core import virenscan
 from core.imap import size_of
 from core.tenancy import rls_bypass
@@ -206,11 +206,11 @@ def has_right(user, ml: MailingList) -> bool:
     if user is None or not user.is_active:
         return False
     with rls_bypass():
-        if CIRCULARS_SEND in permissions_in(user, ml.organization):
+        if CIRCULARS_EDIT in permissions_in(user, ml.organization):
             return True
         if ml.department_id:
             ctx = department_contexts(user).get(ml.department_id)
-            return ctx is not None and DEPT_CIRCULARS_SEND in ctx.permissions
+            return ctx is not None and CIRCULARS_EDIT in ctx.permissions
     return False
 
 

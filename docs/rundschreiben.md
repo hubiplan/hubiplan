@@ -8,17 +8,17 @@ Rundschreiben ist ein eigener Menüpunkt (`/rundschreiben`) für Dachverband,
 Verein und Abteilung. Alte Adressen unter `/mitglieder/rundschreiben` und
 `/abteilung/rundschreiben` leiten dorthin weiter.
 
-- **Dachverband** (Recht `circulars.send`): an die Vorstände seiner Vereine
+- **Dachverband** (Recht `circulars.edit`): an die Vorstände seiner Vereine
   (Inhaber von Vorstandsrollen mit Zugang, sonst die Kontaktadresse des Vereins),
   an Mitglieder der Vereine nur mit Zugriff auf die Mitgliedsdaten.
-- **Verein** (Recht `circulars.send`): an seine aktuellen Mitglieder oder an die
+- **Verein** (Recht `circulars.edit`): an seine aktuellen Mitglieder oder an die
   Rolleninhaber in den Abteilungen (Empfängerkreis `departments`, Filter nach
   Abteilung und Rollenname, z. B. alle Zugführer) oder an die Rolleninhaber des
   Vereins selbst (Empfängerkreis `roles`, Filter `club_roles`, z. B. nur der
   Kassierer, nur der Schriftführer oder „Alle Vorstandsrollen auswählen“; ohne die
   Rollen der Abteilungen). Inhaber von Vereinsrollen sind Konten; mit Mitgliedsakte
   zählt die Akte, fehlt dort die Mail, geht sie an die Adresse des Kontos.
-- **Abteilung** (Recht `dept.circulars.send`): nur an die Mitglieder der eigenen
+- **Abteilung** (Recht `circulars.edit`): nur an die Mitglieder der eigenen
   Abteilung.
 
 Reiter **Empfangen** (Verein): Rundschreiben des Dachverbands an die Vorstände
@@ -111,9 +111,8 @@ mit Link und geben sie unter Rundschreiben frei oder löschen sie.
    `Precedence`), Mails von HUBIplan selbst, `dmarc=fail` des eigenen Mailservers,
    unbekannte Adressen und Absender ohne Konto mit dem Recht. Der Vorstand sieht
    alle Eingänge beim Verteiler.
-3. Absender ist das Konto mit dieser E-Mail-Adresse. Rechte: `circulars.send` in der
-   Einheit des Verteilers, bei Verteilern einer Untereinheit auch `dept.circulars.send`
-   dort. Je Verteiler lässt sich der Kreis weiter einschränken („Wer darf an den
+3. Absender ist das Konto mit dieser E-Mail-Adresse. Rechte: `circulars.edit` in der
+   Einheit des Verteilers, bei Verteilern einer Untereinheit auch dort. Je Verteiler lässt sich der Kreis weiter einschränken („Wer darf an den
    Verteiler schreiben?“ → nur ausgewählte, `MailingList.senders`); zur Auswahl stehen
    nur Konten mit dem Recht, und auch Ausgewählte brauchen das Recht weiterhin. Leere
    Auswahl heißt: alle mit dem Recht.
@@ -163,8 +162,7 @@ Eine Mail an eine Verteileradresse mit Kalenderteil (iMIP, RFC 6047: `text/calen
 `.ics`-Anhang mit `METHOD:REQUEST`/`CANCEL`) wird kein Rundschreiben, sondern geht an
 `events/mail_intake.py` (Lesen und Schreiben der Kalenderteile: `events/imip.py`):
 
-1. Absender braucht `events.manage` für die Einheit des Verteilers (Untereinheit:
-   `dept.events.manage`) und muss, falls eingestellt, unter den Absendern stehen.
+1. Absender braucht `events.edit` für die Einheit bzw. Untereinheit des Verteilers und muss, falls eingestellt, unter den Absendern stehen.
    „Jeder darf schreiben“ gilt für Termine nicht. Kommt die Einladung von einem Kalenderserver
    (Nextcloud: `noreply@…`), zählt der Organisator, wenn er im Antwort-an steht; direkt
    übernommen wird dann nie.
@@ -212,7 +210,7 @@ Ohne Mailadresse gibt es wie bisher einen Brief (Kurzmitteilung: nur im Mitglied
 
 ## Glückwünsche (Geburtstag und Jubiläum)
 
-Unter Rundschreiben › Glückwünsche (nur Verein, Recht `circulars.send`) stellt der Vorstand ein,
+Unter Rundschreiben › Glückwünsche (nur Verein, Recht `circulars.edit`) stellt der Vorstand ein,
 zu welchen Geburtstagen (keine, besondere, alle; ab einem Alter jedes Jahr) und ob zu
 Vereinsjubiläen gratuliert wird (App `greetings`).
 

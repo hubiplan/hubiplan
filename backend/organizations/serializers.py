@@ -494,8 +494,7 @@ class LogoSerializer(serializers.Serializer):
 def clean_department_permissions(value, *, org=None, stored=()) -> list[str]:
     from access.catalog import normalize, preserve_disabled_permissions
 
-    # Frühere Codes (dept.*) nimmt die Schnittstelle eine Fassung lang an
-    value = normalize(value, dept=True)
+    value = normalize(value)
     unknown = sorted(set(value) - DEPARTMENT_CODES)
     if unknown:
         raise serializers.ValidationError(

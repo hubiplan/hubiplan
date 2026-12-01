@@ -2,7 +2,7 @@
 key: guide.member_cards
 titel: Mitgliedsausweise drucken oder sperren
 modul: members
-rechte: [cards.view, cards.manage]
+rechte: [cards.view, cards.edit]
 routen: [/mitglieder]
 reihe: 60
 stichworte: [Ausweis, QR-Code, drucken, sperren, verloren]

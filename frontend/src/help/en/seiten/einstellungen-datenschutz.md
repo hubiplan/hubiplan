@@ -1,7 +1,7 @@
 ---
 key: page.settings_privacy
 titel: Settings › Privacy
-rechte: [org.edit]
+rechte: [settings.edit]
 routen: [/einstellungen/datenschutz]
 siehe: [guide.privacy_request]
 stichworte: [privacy, GDPR, privacy notice, retention periods]

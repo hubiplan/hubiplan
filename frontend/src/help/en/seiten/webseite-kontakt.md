@@ -2,7 +2,7 @@
 key: page.website_contact
 titel: Website › Contact form
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/kontakt]
 siehe: [guide.website_text]
 stichworte: [contact, form, enquiry, spam]

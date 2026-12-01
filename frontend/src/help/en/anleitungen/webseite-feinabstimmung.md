@@ -2,7 +2,7 @@
 key: guide.website_finetune
 titel: Fine-tune fonts, header and spacing of the website
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/feinabstimmung]
 reihe: 25
 stichworte: [font, font size, header image, title image, mobile menu, readability]

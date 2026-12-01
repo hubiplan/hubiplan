@@ -244,7 +244,7 @@ class TestAusgliedern:
     def test_nur_mit_exportrecht(self, net, world, zug_im_verein):
         with net.on(VEREIN):
             kasse = make_user("kasse@example.org")
-            give_role(kasse, world["club"], permissions=["peering.manage"], name="Verbund")
+            give_role(kasse, world["club"], permissions=["peering.edit"], name="Verbund")
             resp = api(kasse).post(
                 f"/api/orgs/{world['club'].pk}/peering/spin-offs/",
                 {"unit": zug_im_verein["dept"].pk, "way": "keep", "cutoff": "2027-01-01"},

@@ -46,7 +46,7 @@ def png(size=(3000, 1500), exif=True, mode="RGB"):
 @pytest.fixture
 def editor(orgs):
     user = make_user("schrift@example.org")
-    give_role(user, orgs["a"], permissions=["website.content"], name="Schriftführer")
+    give_role(user, orgs["a"], permissions=["webcontent.edit"], name="Schriftführer")
     return user
 
 

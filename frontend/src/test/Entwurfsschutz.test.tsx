@@ -21,7 +21,7 @@ function setup(path: string) {
       body: [
         testOrg({
           modules: ['entries', 'finance'],
-          permissions: ['entries.submit', 'finance.view', 'finance.edit'],
+          permissions: ['entries.edit', 'finance.view', 'finance.edit'],
         }),
       ],
     }),

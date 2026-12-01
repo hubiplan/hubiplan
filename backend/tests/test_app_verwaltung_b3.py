@@ -26,7 +26,7 @@ def base(cal):
 @pytest.fixture
 def termine(board, cal):
     """Vorstand darf zusätzlich Termine verwalten."""
-    give_role(board["user"], cal["a"], ["events.manage"], name="Terminplanung")
+    give_role(board["user"], cal["a"], ["events.edit"], name="Terminplanung")
     return board
 
 

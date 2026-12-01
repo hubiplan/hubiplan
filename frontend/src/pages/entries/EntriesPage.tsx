@@ -132,7 +132,7 @@ function NewCall({
   onCreated: (id: number) => void
 }) {
   const active = useActiveOrg()
-  const canIssue = active.permissions.includes(PERM.entriesManage)
+  const canIssue = active.permissions.includes(PERM.callsEdit)
   const form = useForm({
     title: '',
     organizer: '',

@@ -6,7 +6,7 @@ from django.utils.translation import gettext
 from rest_framework import serializers, viewsets
 
 from access.api_base import AuditMixin, ModelCleanMixin, OrgScopedMixin
-from access.catalog import ORG_EDIT
+from access.catalog import SETTINGS_EDIT
 
 from .models import Organization, SocialLink
 
@@ -32,7 +32,7 @@ class SocialLinkViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
     """Lesen: jede Rolle der Einheit. Ändern: Organisationsdaten bearbeiten."""
 
     serializer_class = SocialLinkSerializer
-    write_permission = ORG_EDIT
+    write_permission = SETTINGS_EDIT
     allowed_org_types = (Organization.Type.FEDERATION, Organization.Type.CLUB)
     pagination_class = None
 

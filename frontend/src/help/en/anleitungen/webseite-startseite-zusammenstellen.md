@@ -2,7 +2,7 @@
 key: guide.website_home
 titel: Put together the home page of the website
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/startseite]
 reihe: 20
 stichworte: [home page, section, banner, tiles, events, countdown]

@@ -2,7 +2,7 @@
 key: page.circulars_greetings
 titel: Rundschreiben › Glückwünsche
 modul: circulars
-rechte: [circulars.send]
+rechte: [circulars.edit]
 routen: [/rundschreiben/glueckwuensche]
 stichworte: [Geburtstag, Jubiläum, Gratulation, Geburtstagsgruß, Glückwunsch]
 ---

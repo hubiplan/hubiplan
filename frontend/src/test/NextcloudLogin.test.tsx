@@ -176,7 +176,7 @@ describe('Nach dem Abmelden von der Nextcloud', () => {
 
 describe('Einstellungen › Nextcloud', () => {
   it('trägt eine Nextcloud ein und zeigt das Geheimnis einmal', async () => {
-    const org = testOrg({ permissions: ['roles.manage'] })
+    const org = testOrg({ permissions: ['roles.edit'] })
     const created = {
       id: 3,
       name: 'Nextcloud',

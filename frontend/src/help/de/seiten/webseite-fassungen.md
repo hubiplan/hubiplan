@@ -2,7 +2,7 @@
 key: page.website_versions
 titel: Webseite › Fassungen
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/fassungen]
 stichworte:
   [

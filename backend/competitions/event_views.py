@@ -13,7 +13,7 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.catalog import EVENTS_MANAGE
+from access.catalog import EVENTS_EDIT
 from audit.log import diff, record, snapshot
 from events import services as event_services
 from events.models import Event, EventResponse
@@ -133,7 +133,7 @@ def create_event(view: _Mixin, comp: Competition) -> Event:
     """Ganztägigen Termin mit Titel, Datum und Ort des Wettbewerbs anlegen (nur Mitglieder)."""
     if not calendar_on(view.org):
         raise ValidationError(gettext("Der Terminkalender ist nicht freigeschaltet."))
-    if EVENTS_MANAGE not in view.org_permissions:
+    if EVENTS_EDIT not in view.org_permissions:
         raise PermissionDenied(gettext("Termine anlegen darf, wer Termine verwalten darf."))
     day = _midnight(comp.date)
     event = Event(
@@ -160,7 +160,7 @@ class EventCandidatesView(_Mixin, APIView):
 
     def get(self, request, org_id: int):
         on = calendar_on(self.org)
-        out = {"on": on, "can_create": on and EVENTS_MANAGE in self.org_permissions, "events": []}
+        out = {"on": on, "can_create": on and EVENTS_EDIT in self.org_permissions, "events": []}
         if not on:
             return Response(out)
         qs = _visible_events(self).select_related("department")

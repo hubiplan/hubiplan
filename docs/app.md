@@ -157,7 +157,7 @@ wirkt, hält die App zwei Schlüsselpaare im Android-Keystore (P-256, nicht expo
 | `GET /api/portal/<Zugang>/circulars/` | Rundschreiben |
 | `GET /api/portal/<Zugang>/results/` | Meine Ergebnisse: Starts mit Platz, Wert und Einheit des Werts (`unit_label`, z. B. „Ringe“), Titel und Auszeichnungen (Wettbewerbe; leer ohne Modul, `competitions_enabled` im Zugang) |
 | `GET /api/portal/<Zugang>/` | eigenes Profil (`kind`, `display_name`; Organisationen ohne Vorname, Geburtsdatum und Geschlecht) |
-| `GET /api/app/v1/send/` | Einheiten, an deren Mitglieder dieses Konto Kurzmitteilungen senden darf (`circulars.send` im Verein, `dept.circulars.send` im Zug); nur die Liste, mit dem Geräteschlüssel |
+| `GET /api/app/v1/send/` | Einheiten, an deren Mitglieder dieses Konto Kurzmitteilungen senden darf (`circulars.edit` im Verein oder im Zug); nur die Liste, mit dem Geräteschlüssel |
 | `GET /api/app/v1/admin/send/` | Dieselbe Liste mit dem Vorstandsschlüssel |
 | `POST /api/app/v1/admin/send/<org|dept>/<id>/` | Kurzmitteilung an alle Mitglieder der Einheit: `subject`, `body`, `confirm` (false: nur Empfängerzahl, true: senden). Nur mit dem Vorstandsschlüssel (freigeschaltete Verwaltung, unterschriebene Anfrage). Der frühere Pfad `POST /api/app/v1/send/…` mit dem Geräteschlüssel antwortet mit 403 |
 | `PUT /api/app/v1/devices/current/key/` | Geräteschlüsselpaar nachmelden (H7) |
@@ -214,7 +214,7 @@ Recht dort einen Hinweis, auch ohne Mitgliederbereich:
 `{"v":1,"t":"admin","unit":<Einheit>,"kind":…,"title":…,"text":<Name der Einheit>}`.
 `kind` heißt wie die Art unter „Zu erledigen“: `incoming_review` (Rechnungseingang, Recht
 `finance.edit`), `change_request`, `cancellation`, `application` (`members.edit`), `photo`
-(`photos.manage`), `booking` (`bookings.edit`). Der Hinweis nennt keine Namen und keine Beträge;
+(`photos.edit`), `booking` (`bookings.edit`). Der Hinweis nennt keine Namen und keine Beträge;
 gelesen wird in der freigeschalteten Verwaltung. Je Konto und Einheit höchstens ein Hinweis in
 zwei Minuten; wer den Eintrag selbst angelegt hat, bekommt keinen. Die Rechte werden beim Senden
 geprüft. Schalter je Gerät: `PUT /api/app/v1/devices/current/push/admin/` mit `{"enabled": bool}`
@@ -307,8 +307,8 @@ Konzept: `konzepte/android-verwaltung.md` im Projektordner. Wer in einer Einheit
 Verwaltungsrechte hat, sieht in der App den Reiter „Verwaltung“.
 
 - `GET /api/app/v1/admin/` (Geräteschlüssel): Einheiten mit Verwaltungsrechten
-  (`members.*`, `photos.manage`, `cards.manage`, `events.manage`, `finance.*`, `billing.*`,
-  `competitions.manage`, `competitions.results`), seit 08.11.2026 mit `modules` je Einheit,
+  (`members.*`, `photos.edit`, `cards.edit`, `events.edit`, `finance.*`, `billing.*`,
+  `competitions.edit`, `results.edit`), seit 08.11.2026 mit `modules` je Einheit,
   ob 2FA eingerichtet ist und ob die Verwaltung freigeschaltet ist. Keine Daten.
 - `POST /api/app/v1/admin/unlock/` mit `password` und `code` (TOTP): nur mit eingerichteter
   2FA, höchstens 5 Versuche je Gerät in 15 Minuten. Antwort 201 mit dem
@@ -390,7 +390,7 @@ entfernen nein), sonst brechen ältere Apps.
 ### Termine (Schritt B3)
 
 Ebenfalls wie im Browser unter `/api/orgs/<Einheit>/events/…`, Lesen für alle mit
-Vorstandsschlüssel, Ändern nur mit `events.manage`:
+Vorstandsschlüssel, Ändern nur mit `events.edit`:
 
 - `events/` (GET mit `from`/`to` oder `upcoming=1`; POST legt an, `notify` lädt per Mail ein),
   `events/<id>/` (GET/PATCH/DELETE; Absagen mit `is_cancelled` und `cancel_note`; `version`
@@ -435,8 +435,8 @@ freischalten wie oben. Pfade unter `/api/app/v1/admin/d/<Untereinheit>/` wie im 
 
 Rechte in `units` und `departments` (seit November 2026, `docs/berechtigungen.md`): `stufen: true`
 heißt, `permissions` enthält die neuen Codes `<bereich>.view`/`.edit` (z. B. `events.view`,
-`photos.edit`, im Zug `members.edit`). Eine Fassung lang kommen die früheren Codes
-(`events.manage`, `photos.manage`, `dept.*`) mit; die App prüft zuerst die neuen. Wer nur
+`photos.edit`, im Zug `members.edit`). Die früheren Codes (`events.manage`, `dept.*`)
+schickt der Server seit 2026.12 nicht mehr. Wer nur
 „Termine lesen“ hat, bekommt keine Einheit zum Verwalten.
 
 `units[].menu_groups` (neu, Menü frei anordnen): die Hauptmenüpunkte der Einheit in

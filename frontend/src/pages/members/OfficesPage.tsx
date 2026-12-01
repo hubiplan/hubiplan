@@ -62,7 +62,7 @@ function HoldersPanel() {
   const org = useActiveOrg()
   const { refresh } = useOrg()
   const canEdit = org.permissions.includes(PERM.membersEdit)
-  const canAssign = org.permissions.includes(PERM.rolesManage)
+  const canAssign = org.permissions.includes(PERM.rolesEdit)
   const offices = useLoad(() => officesApi.list(org.id), [org.id])
   // Besetzen (Rollen-Vorschlag R2): Rollen und heutige Amtszeiten nur mit Rollenverwaltung
   const roles = useLoad(() => (canAssign ? orgApi.roles(org.id) : Promise.resolve([])), [org.id])

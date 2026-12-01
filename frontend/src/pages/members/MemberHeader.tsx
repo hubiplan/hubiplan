@@ -52,7 +52,7 @@ export function MemberHeader({
   const phone = member.contact?.phone?.trim()
   const email = member.contact?.email?.trim()
   const actions: (PageAction | false)[] = [
-    org.permissions.includes(PERM.photosManage) &&
+    org.permissions.includes(PERM.photosEdit) &&
       tabs.includes('foto') && {
         label: organization ? t('Logo hochladen') : t('Foto anfordern'),
         to: '?bereich=foto',

@@ -12,7 +12,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
-from access.catalog import CIRCULARS_SEND, CIRCULARS_VIEW
+from access.catalog import CIRCULARS_EDIT, CIRCULARS_VIEW
 from audit.log import record
 from circulars import recipients as rcp
 from circulars import text
@@ -125,7 +125,7 @@ def batch_data(b: GreetingBatch, today_: datetime.date, base: str) -> dict:
 
 class _Access(OrgScopedMixin):
     read_permission = CIRCULARS_VIEW
-    write_permission = CIRCULARS_SEND
+    write_permission = CIRCULARS_EDIT
     allowed_org_types = (Organization.Type.CLUB,)
 
     def base(self) -> str:
@@ -169,7 +169,7 @@ class OverviewView(_Access, APIView):
                 "settings": settings_data(s),
                 "batches": [batch_data(b, on, self.base()) for b in batches],
                 "upcoming": upcoming,
-                "can_edit": CIRCULARS_SEND in self.org_permissions,
+                "can_edit": CIRCULARS_EDIT in self.org_permissions,
             }
         )
 

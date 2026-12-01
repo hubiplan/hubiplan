@@ -328,7 +328,7 @@ describe('Arbeitsbereich einer Untereinheit', () => {
       type: 'unit',
       type_label: 'Zug',
       modules: ['finance'],
-      permissions: ['finance.view', 'roles.manage'],
+      permissions: ['finance.view', 'roles.edit'],
     })
     fakeApi({
       [SESSION]: loggedIn,

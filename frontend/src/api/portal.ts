@@ -224,24 +224,6 @@ export interface OutgoingMail {
   content_hidden?: boolean
 }
 
-export const DEPT_PERM = {
-  membersView: 'dept.members.view',
-  membersEdit: 'dept.members.edit',
-  rolesManage: 'dept.roles.manage',
-  /** Bereiche mit Stufen (Ralf 02.11.): lesen ohne bearbeiten */
-  rolesView: 'roles.view',
-  accessManage: 'dept.access.manage',
-  loginsView: 'logins.view',
-  invoicesView: 'dept.invoices.view',
-  cardsManage: 'dept.cards.manage',
-  cardsView: 'cards.view',
-  export: 'dept.export',
-  eventsManage: 'dept.events.manage',
-  docsManage: 'dept.docs.manage',
-  circularsSend: 'dept.circulars.send',
-  entriesSubmit: 'dept.entries.submit',
-} as const
-
 // Beschriftungen erst beim Lesen übersetzen
 export const FIELD_LABELS: Record<string, string> = {
   get last_name() {

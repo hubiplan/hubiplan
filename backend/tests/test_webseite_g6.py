@@ -40,14 +40,14 @@ def site(club):
 @pytest.fixture
 def manager(club, api):
     user = make_user("g6-verwaltung@example.org")
-    give_role(user, club, permissions=["website.manage"], name="Webseite")
+    give_role(user, club, permissions=["website.edit"], name="Webseite")
     return api(user)
 
 
 @pytest.fixture
 def editor(club, api):
     user = make_user("g6-inhalt@example.org")
-    give_role(user, club, permissions=["website.content"], name="Schriftführer")
+    give_role(user, club, permissions=["webcontent.edit"], name="Schriftführer")
     return api(user)
 
 

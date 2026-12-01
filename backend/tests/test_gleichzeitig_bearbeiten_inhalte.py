@@ -55,7 +55,7 @@ def test_beitrag_der_webseite_veraltete_fassung(api, orgs):
     org.save()
     make_website(org, public_key="fassung-a", state="public")
     redaktion = make_user("redaktion@example.org")
-    give_role(redaktion, org, permissions=["website.content"], name="Redaktion")
+    give_role(redaktion, org, permissions=["webcontent.edit"], name="Redaktion")
     c = api(redaktion)
     root = f"/api/orgs/{org.pk}/website/news/"
     made = c.post(root, {"title": "Sommerfest", "date": "2019-06-15"}, content_type=JSON)

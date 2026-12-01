@@ -2,7 +2,7 @@
 key: page.website_domain
 titel: Website › Web address
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/domain]
 stichworte: [domain, address, DNS]
 ---

@@ -135,7 +135,7 @@ describe('Neuigkeiten', () => {
       id: 1,
       name: 'Plattform',
       type: 'platform',
-      permissions: ['platform.manage'],
+      permissions: ['platform.edit'],
     })
     const update = {
       'GET /api/platform/update/': () => ({
@@ -179,7 +179,7 @@ describe('Neuigkeiten', () => {
       id: 1,
       name: 'Plattform',
       type: 'platform',
-      permissions: ['platform.manage'],
+      permissions: ['platform.edit'],
     })
     let sent: unknown = null
     const release = {
@@ -227,7 +227,7 @@ describe('Neuigkeiten', () => {
       id: 1,
       name: 'Plattform',
       type: 'platform',
-      permissions: ['platform.manage'],
+      permissions: ['platform.edit'],
     })
     const routes = {
       'GET /api/platform/update/': () => ({

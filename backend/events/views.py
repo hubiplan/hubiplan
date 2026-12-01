@@ -28,7 +28,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin, has_needed
-from access.catalog import DEPT_EVENTS_MANAGE, DOCS_VIEW, EVENTS_MANAGE, EVENTS_VIEW
+from access.catalog import DOCS_VIEW, EVENTS_EDIT, EVENTS_VIEW
 from audit.log import diff, record, snapshot
 from core.listing import page_of
 from core.tenancy import rls_bypass, scope_of, set_rls
@@ -164,7 +164,7 @@ class _CalendarMixin:
 
 class OrgCalendarMixin(_CalendarMixin, OrgScopedMixin):
     read_permission = EVENTS_VIEW
-    write_permission = EVENTS_MANAGE
+    write_permission = EVENTS_EDIT
     allowed_org_types = (Organization.Type.FEDERATION, Organization.Type.CLUB)
 
     def initial(self, request, *args, **kwargs):
@@ -179,7 +179,7 @@ class OrgCalendarMixin(_CalendarMixin, OrgScopedMixin):
 
 class DeptCalendarMixin(_CalendarMixin, DepartmentScopedMixin):
     read_permission = EVENTS_VIEW
-    write_permission = DEPT_EVENTS_MANAGE
+    write_permission = EVENTS_EDIT
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)

@@ -479,7 +479,7 @@ class TestSendenAusDerApp:
         make_member(cal["a"], "Gerd", "Grenadier", departments=[zug2])
         user = make_user("leo@example.org")
         PortalAccess.objects.create(organization=cal["a"], membership=leader, user=user)
-        dept_role(zug, leader, ["dept.circulars.send"])
+        dept_role(zug, leader, ["circulars.edit"])
         geraet = Vorstandsgeraet(user, api)
         senders = geraet.get(SEND).json()["senders"]
         assert [s["key"] for s in senders] == [f"dept-{zug.pk}"]

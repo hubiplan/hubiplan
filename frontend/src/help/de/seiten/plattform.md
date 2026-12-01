@@ -2,7 +2,7 @@
 key: page.platform
 titel: Plattform
 modul: platform
-rechte: [platform.manage]
+rechte: [platform.edit]
 routen: [/plattform]
 stichworte: [Plattform, Verein anlegen, Dachverband, Module freischalten, Selbstupdate]
 ---

@@ -2,7 +2,7 @@
 key: guide.module_toggle
 titel: Enable a module for a unit
 modul: platform
-rechte: [platform.manage]
+rechte: [platform.edit]
 routen: [/plattform]
 stichworte: [module, enable, website, competitions, titles, member area, template, pass down]
 ---

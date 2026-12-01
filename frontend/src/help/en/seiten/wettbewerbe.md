@@ -2,7 +2,7 @@
 key: page.competitions
 titel: Competitions
 modul: competitions
-rechte: [competitions.manage, competitions.results]
+rechte: [competitions.edit, results.edit]
 routen: [/wettbewerbe, /wettbewerbe/statistik]
 stichworte: [shooting, bird shooting, ranking, shoot-off, result]
 ---

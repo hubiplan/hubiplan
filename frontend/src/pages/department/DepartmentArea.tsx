@@ -7,7 +7,8 @@ import type { FormEvent } from 'react'
 import { Link, Route, Routes, useParams } from 'react-router-dom'
 import { SubpageUnavailable } from '../NoticePages.tsx'
 import type { MemberRow, Page } from '../../api/members.ts'
-import { DEPT_PERM, portalApi } from '../../api/portal.ts'
+import { portalApi } from '../../api/portal.ts'
+import { PERM } from '../../api/orgs.ts'
 import type { DeptMember, DeptRole, DeptSummary, Holder } from '../../api/portal.ts'
 import { AccessPanel } from '../../components/AccessPanel.tsx'
 import { CardPanel } from '../../components/CardPanel.tsx'
@@ -59,14 +60,14 @@ export function DepartmentArea() {
         <Route
           index
           element={
-            !can(DEPT_PERM.membersView) && can(DEPT_PERM.invoicesView) ? (
+            !can(PERM.membersView) && can(PERM.billingView) ? (
               <DeptInvoices deptId={dept.id} />
             ) : (
               <DeptMemberList dept={dept} />
             )
           }
         />
-        {can(DEPT_PERM.membersView) && (
+        {can(PERM.membersView) && (
           <Route
             path="entwicklung"
             element={
@@ -80,7 +81,7 @@ export function DepartmentArea() {
             }
           />
         )}
-        {can(DEPT_PERM.membersView) && (
+        {can(PERM.membersView) && (
           <Route
             path="entwicklung/stichtag"
             element={
@@ -91,20 +92,20 @@ export function DepartmentArea() {
             }
           />
         )}
-        {can(DEPT_PERM.invoicesView) && (
+        {can(PERM.billingView) && (
           <Route path="rechnungen" element={<DeptInvoices deptId={dept.id} />} />
         )}
         <Route path="mitglied/:id" element={<DeptMemberPage dept={dept} />} />
-        {(can(DEPT_PERM.rolesView) || can(DEPT_PERM.rolesManage)) && (
+        {(can(PERM.rolesView) || can(PERM.rolesEdit)) && (
           <Route
             path="rollen"
-            element={<DeptRolesPage dept={dept} canEdit={can(DEPT_PERM.rolesManage)} />}
+            element={<DeptRolesPage dept={dept} canEdit={can(PERM.rolesEdit)} />}
           />
         )}
-        {can(DEPT_PERM.export) && (
+        {can(PERM.exportLists) && (
           <Route path="export" element={<ExportSection base={{ dept: dept.id }} />} />
         )}
-        {can(DEPT_PERM.entriesSubmit) && (
+        {can(PERM.entriesEdit) && (
           <Route path="meldungen/*" element={<DeptEntries deptId={dept.id} />} />
         )}
         <Route path="rundschreiben/*" element={<MovedCirculars />} />
@@ -176,7 +177,7 @@ function DeptMemberList({ dept }: { dept: DeptSummary }) {
   }, [dept.id, term, page, attempt])
   const stale = !!data && loadedFor !== query
 
-  if (!dept.permissions.includes(DEPT_PERM.membersView)) {
+  if (!dept.permissions.includes(PERM.membersView)) {
     return (
       <div className="card empty-state">
         <p>{t('Deine Rolle darf die Mitgliederliste nicht sehen.')}</p>
@@ -187,7 +188,7 @@ function DeptMemberList({ dept }: { dept: DeptSummary }) {
   const pages = data ? Math.max(1, Math.ceil(data.count / 50)) : 1
   return (
     <div className="card card-wide">
-      {dept.permissions.includes(DEPT_PERM.cardsView) && (
+      {dept.permissions.includes(PERM.cardsView) && (
         <div className="button-row">
           <a
             className="button button-ghost push-right"
@@ -291,10 +292,9 @@ function DeptMemberPage({ dept }: { dept: DeptSummary }) {
   const { data, error, setData } = useLoad(() => portalApi.deptMember(dept.id, id), [dept.id, id])
   if (error) return <Alert kind="error">{error}</Alert>
   if (!data) return <Loading />
-  const canEdit = dept.permissions.includes(DEPT_PERM.membersEdit)
+  const canEdit = dept.permissions.includes(PERM.membersEdit)
   const canAccess =
-    dept.permissions.includes(DEPT_PERM.loginsView) ||
-    dept.permissions.includes(DEPT_PERM.accessManage)
+    dept.permissions.includes(PERM.loginsView) || dept.permissions.includes(PERM.loginsEdit)
   return (
     <div className="stack">
       <p>
@@ -312,7 +312,7 @@ function DeptMemberPage({ dept }: { dept: DeptSummary }) {
           access={data.access ?? null}
           hasEmail={!!data.contact?.email}
           contactEmail={data.contact?.email}
-          canManage={dept.permissions.includes(DEPT_PERM.accessManage)}
+          canManage={dept.permissions.includes(PERM.loginsEdit)}
           onSend={async (transfer) => {
             const r = await portalApi.sendDeptAccess(dept.id, id, transfer)
             setData({ ...data, access: r.access })
@@ -324,11 +324,11 @@ function DeptMemberPage({ dept }: { dept: DeptSummary }) {
           }}
         />
       )}
-      {dept.permissions.includes(DEPT_PERM.cardsView) && (
+      {dept.permissions.includes(PERM.cardsView) && (
         <CardPanel
           base={cardBase.dept(dept.id, id)}
           pdfUrl={cardApi.deptPdfUrl(dept.id, { mitglied: id })}
-          canEdit={dept.permissions.includes(DEPT_PERM.cardsManage)}
+          canEdit={dept.permissions.includes(PERM.cardsEdit)}
         />
       )}
     </div>

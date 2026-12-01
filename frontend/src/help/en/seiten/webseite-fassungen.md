@@ -2,7 +2,7 @@
 key: page.website_versions
 titel: Website › Versions
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/fassungen]
 stichworte:
   [versions, earlier versions, texts, text pages, log, restore, design as a file, export, import]

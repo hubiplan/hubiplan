@@ -1,7 +1,7 @@
 """Rechte als Bereiche mit drei Stufen: kein Zugriff, lesen, bearbeiten (Ralf 02.11.2026).
 
-Konzept: konzepte/berechtigungen.md. Geprüft werden Katalog, Übergang von den früheren
-Codes, die Migration der Rollen und die neuen Leserechte an der Schnittstelle.
+Konzept: konzepte/berechtigungen.md. Geprüft werden Katalog, die früheren Codes (nur noch in
+alten Exportdateien), die Migration der Rollen und die neuen Leserechte an der Schnittstelle.
 """
 
 from __future__ import annotations
@@ -9,24 +9,18 @@ from __future__ import annotations
 import importlib
 
 import pytest
+from django.core.exceptions import ValidationError
 
 from access import catalog
-from access.catalog import (
-    AREAS,
-    DEPT_LEGACY_TO_NEW,
-    EXTRAS,
-    LEGACY_TO_NEW,
-    codes_for,
-    effective,
-    from_legacy,
-    normalize,
-)
+from access.catalog import AREAS, EXTRAS, codes_for, effective, normalize
 from access.models import Role
 from access.permissions import permissions_in
+from datatransfer.legacy_codes import DEPT_LEGACY_TO_NEW, LEGACY_TO_NEW, from_file, from_legacy
 
 from .factories import give_role, make_user
 
 migration = importlib.import_module("access.migrations.0016_bereiche")
+nachziehen = importlib.import_module("access.migrations.0021_fruehere_codes_nachziehen")
 
 ALT_VEREIN = sorted(LEGACY_TO_NEW)  # alle früheren Codes einer Vereinsrolle
 
@@ -59,7 +53,7 @@ def test_untereinheiten_nutzen_dieselben_bereichsnamen():
         assert area in catalog.AREA_BY_ID or code in {e.code for e in EXTRAS}
 
 
-# --- Übergang ---
+# --- Vervollständigen und frühere Codes ---
 
 
 def test_bearbeiten_schliesst_lesen_ein():
@@ -67,16 +61,16 @@ def test_bearbeiten_schliesst_lesen_ein():
     assert set(normalize(["export.lists"])) == {"export.lists", "members.view"}
 
 
-def test_fruehere_codes_werden_uebersetzt():
-    assert set(normalize(["events.manage", "circulars.send"])) == {
+def test_fruehere_codes_aus_dateien_werden_uebersetzt():
+    assert set(from_file(["events.manage", "circulars.send"])) == {
         "events.view",
         "events.edit",
         "circulars.view",
         "circulars.edit",
     }
-    assert set(normalize(["dept.members.edit"], dept=True)) == {"members.view", "members.edit"}
+    assert set(from_file(["dept.members.edit"], dept=True)) == {"members.view", "members.edit"}
     # members.view heißt alt und neu gleich und bleibt allein
-    assert normalize(["members.view"]) == ["members.view"]
+    assert from_file(["members.view"]) == ["members.view"]
     # Aus einer alten Datei: Mitglieder lesen hieß auch Fotos und Ausweise sehen
     assert set(from_legacy(["members.view"])) == {
         "members.view",
@@ -86,20 +80,23 @@ def test_fruehere_codes_werden_uebersetzt():
     }
 
 
-def test_wirksame_rechte_enthalten_die_frueheren_codes():
+def test_wirksame_rechte_ohne_fruehere_codes():
     perms = effective(["events.edit", "webcontent.edit", "results.edit"])
-    assert {"events.manage", "website.content", "competitions.results"} <= perms
-    assert "website.manage" not in perms
-    dept = effective(["events.edit", "billing.view"], dept=True)
-    assert {"dept.events.manage", "dept.invoices.view"} <= dept
+    assert perms == {
+        "events.view",
+        "events.edit",
+        "webcontent.view",
+        "webcontent.edit",
+        "results.view",
+        "results.edit",
+    }
+    assert not perms & (set(LEGACY_TO_NEW) - catalog.ALL_CODES)
 
 
-def test_rolle_speichert_die_neue_form(orgs):
-    role = Role.objects.create(
-        organization=orgs["a"], name="Alt", permissions=["events.manage", "org.edit"]
-    )
-    role.refresh_from_db()
-    assert set(role.permissions) == {"events.view", "events.edit", "settings.view", "settings.edit"}
+def test_rolle_lehnt_fruehere_codes_ab(orgs):
+    role = Role(organization=orgs["a"], name="Alt", permissions=["events.manage", "org.edit"])
+    with pytest.raises(ValidationError):
+        role.clean()
 
 
 def test_alle_rechte_einer_art_sind_gueltig(orgs):
@@ -149,14 +146,32 @@ def test_migration_stimmt_mit_dem_katalog_ueberein():
         assert catalog <= frozen | set(migration.BASE_READ["club"]), old
 
 
-def test_migration_schreibt_kategorien_der_pruefstellen_mit():
-    """Jede frühere Prüfung (alter Code) gilt nach der Migration weiter."""
-    for old in ALT_VEREIN:
-        new = migration.new_codes([old], dept=False, org_type="club")
-        assert old in effective(new), old
+def test_nachziehen_uebersetzt_wie_die_frueheren_pruefungen():
+    """0021 schreibt übrig gebliebene frühere Codes so um, wie die Prüfungen sie lasen."""
+    for old in LEGACY_TO_NEW:
+        if old not in catalog.ALL_CODES:
+            assert nachziehen.translate([old], dept=False) == from_file([old]), old
     for old in DEPT_LEGACY_TO_NEW:
-        new = migration.new_codes([old], dept=True, org_type="club")
-        assert old in effective(new, dept=True), old
+        assert nachziehen.translate([old], dept=True) == from_file([old], dept=True), old
+    assert nachziehen.translate(["members.view", "events.manage"], dept=False) == [
+        "events.edit",
+        "events.view",
+        "members.view",
+    ]
+
+
+def test_nachziehen_aendert_nur_rollen_mit_frueheren_codes(orgs):
+    from django.apps import apps
+    from django.db import connection
+
+    alt = Role.objects.create(organization=orgs["a"], name="Alt")
+    neu = Role.objects.create(organization=orgs["a"], name="Neu", permissions=["finance.view"])
+    Role.objects.filter(pk=alt.pk).update(permissions=["org.edit", "members.view"])
+    nachziehen.forwards(apps, connection.schema_editor())
+    alt.refresh_from_db()
+    neu.refresh_from_db()
+    assert alt.permissions == ["members.view", "settings.edit", "settings.view"]
+    assert neu.permissions == ["finance.view"]
 
 
 # --- Schnittstelle ---
@@ -194,7 +209,7 @@ def test_termine_lesen_aber_nicht_anlegen(orgs, api):
 def test_rollen_nur_lesen(orgs, api):
     org = orgs["a"]
     user = _user(org, ["roles.view"])
-    assert "roles.manage" not in permissions_in(user, org)
+    assert "roles.edit" not in permissions_in(user, org)
     c = api(user)
     assert c.get(f"/api/orgs/{org.pk}/roles/").status_code == 200
     assert c.get(f"/api/orgs/{org.pk}/assignments/").status_code == 200
@@ -212,7 +227,7 @@ def test_rollen_ohne_leserecht_gesperrt(orgs, api):
     assert c.get(f"/api/orgs/{org.pk}/roles/").status_code == 403
 
 
-def test_rollenmaske_nimmt_fruehere_codes_an(orgs, api, board_a):
+def test_rollenmaske_lehnt_fruehere_codes_ab(orgs, api, board_a):
     org = orgs["a"]
     c = api(board_a)
     created = c.post(
@@ -220,13 +235,7 @@ def test_rollenmaske_nimmt_fruehere_codes_an(orgs, api, board_a):
         {"name": "Alte Oberfläche", "permissions": ["events.manage", "export.run"]},
         content_type="application/json",
     )
-    assert created.status_code == 201, created.content
-    assert set(created.json()["permissions"]) == {
-        "events.view",
-        "events.edit",
-        "export.lists",
-        "members.view",
-    }
+    assert created.status_code == 400, created.content
 
 
 def test_katalog_liefert_bereiche_mit_stufen(api, board_a):
@@ -257,17 +266,6 @@ def test_mehrere_rollen_hoechste_stufe(orgs):
     assert {"finance.view", "finance.edit"} <= perms
 
 
-def test_hilfe_nennt_fruehere_codes_mit_neuem_namen(orgs):
-    from organizations.help_views import help_state
-
-    orgs["a"].enabled_modules = list(catalog.SWITCHABLE_MODULES)
-    rights = help_state(orgs["a"], set())["rights"]
-    assert rights["events.manage"] == rights["events.edit"]
-    assert rights["org.edit"] == rights["settings.edit"]
-    assert rights["competitions.manage"] == rights["competitions.edit"]
-    assert rights["website.manage"] == rights["website.edit"]
-
-
 def test_app_bekommt_neue_codes_aber_nicht_fuer_reines_lesen(orgs):
     from devices.admin_api import admin_units
 
@@ -275,7 +273,8 @@ def test_app_bekommt_neue_codes_aber_nicht_fuer_reines_lesen(orgs):
     termine = make_user("termine@example.org")
     give_role(termine, org, ["events.edit"], name="Termine")
     unit = next(u for u in admin_units(termine) if u["id"] == org.pk)
-    assert {"events.view", "events.edit", "events.manage"} <= set(unit["permissions"])
+    assert {"events.view", "events.edit"} <= set(unit["permissions"])
+    assert "events.manage" not in unit["permissions"]
     leser = make_user("leser@example.org")
     give_role(leser, org, ["events.view"], name="Leser")
     assert all(u["id"] != org.pk for u in admin_units(leser))

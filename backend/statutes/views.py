@@ -19,7 +19,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
-from access.catalog import ORG_EDIT, SETTINGS_VIEW
+from access.catalog import SETTINGS_EDIT, SETTINGS_VIEW
 from audit.log import record
 from core.tenancy import rls_bypass
 from organizations.models import Department, Organization
@@ -69,7 +69,7 @@ class _StatuteMixin(OrgScopedMixin):
     """Lesen: jede Rolle der Organisation · Verwalten: Organisation bearbeiten."""
 
     read_permission = SETTINGS_VIEW
-    write_permission = ORG_EDIT
+    write_permission = SETTINGS_EDIT
     allowed_org_types = (Organization.Type.FEDERATION, Organization.Type.CLUB)
 
     def department(self, value) -> Department | None:
@@ -107,7 +107,7 @@ class StatuteListView(_StatuteMixin, APIView):
             "publication": public_urls(
                 request, services.publication(self.org, department, kind=kind)
             ),
-            "can_manage": ORG_EDIT in self.org_permissions,
+            "can_manage": SETTINGS_EDIT in self.org_permissions,
         }
 
     def get(self, request, org_id: int):

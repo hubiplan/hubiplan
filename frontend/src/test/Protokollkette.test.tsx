@@ -10,7 +10,7 @@ import { fakeApi, testOrg, testUser } from './fakeApi.ts'
 
 const SESSION = 'GET /_allauth/browser/v1/auth/session'
 const loggedIn = () => ({ status: 200, body: { status: 200, data: { user: testUser } } })
-const ORG = testOrg({ permissions: ['members.view', 'audit.view', 'org.edit'] })
+const ORG = testOrg({ permissions: ['members.view', 'audit.view', 'settings.edit'] })
 const base = '/api/orgs/7'
 const empty = { count: 0, page: 1, pages: 1, results: [] }
 

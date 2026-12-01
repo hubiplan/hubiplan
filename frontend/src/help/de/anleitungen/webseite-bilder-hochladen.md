@@ -2,7 +2,7 @@
 key: guide.website_images
 titel: Bilder für die Webseite hochladen
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/bilder]
 reihe: 20
 stichworte: [Bild, Foto, Einwilligung, Alternativtext, Bildrechte]

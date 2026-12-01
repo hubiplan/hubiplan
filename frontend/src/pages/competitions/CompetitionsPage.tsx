@@ -60,7 +60,7 @@ function CompetitionList() {
   const org = useActiveOrg()
   const navigate = useNavigate()
   const sw = useSportText()
-  const canManage = org.permissions.includes(PERM.competitionsManage)
+  const canManage = org.permissions.includes(PERM.competitionsEdit)
   const { data, error, reload } = useLoad(() => competitionsApi.list(org.id), [org.id])
   const [creating, setCreating] = useState(false)
 

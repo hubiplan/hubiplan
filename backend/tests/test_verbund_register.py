@@ -266,7 +266,7 @@ class TestKlaerfaelle:
 
     def test_nur_verbundrecht_ohne_namen(self, net, world, members):
         # Gesamtaudit 30.10.a (BSEC-V02): Namen nur mit „Mitglieder ansehen“
-        from access.catalog import MEMBERS_VIEW, PEERING_MANAGE
+        from access.catalog import MEMBERS_VIEW, PEERING_EDIT
 
         from .factories import give_role, make_user
 
@@ -277,7 +277,7 @@ class TestKlaerfaelle:
         base = f"/api/orgs/{fed.pk}/peering/couplings/{upper.pk}"
         with net.on(VERBAND):
             nur = make_user("verbund@verband.example")
-            give_role(nur, fed, [PEERING_MANAGE], name="Verbundpflege")
+            give_role(nur, fed, [PEERING_EDIT], name="Verbundpflege")
             data = api(nur).get(f"{base}/").json()
             assert data["register"]["unclear"] == [] and data["register"]["counts"]["unclear"]
             assert "names" in data["hidden"]
@@ -285,7 +285,7 @@ class TestKlaerfaelle:
             assert resp.status_code == 403
             # mit „Mitglieder ansehen“ sichtbar, Entscheiden bleibt beim Bearbeiten-Recht
             lesen = make_user("lesen@verband.example")
-            give_role(lesen, fed, [PEERING_MANAGE, MEMBERS_VIEW], name="Verbund lesen")
+            give_role(lesen, fed, [PEERING_EDIT, MEMBERS_VIEW], name="Verbund lesen")
             data = api(lesen).get(f"{base}/").json()
             assert len(data["register"]["unclear"]) == 1 and "names" not in data["hidden"]
             resp = api(lesen).post(f"{base}/members/{rm.pk}/resolve/", {}, content_type=JSON)

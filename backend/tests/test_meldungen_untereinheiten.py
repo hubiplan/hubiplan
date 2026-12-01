@@ -50,7 +50,7 @@ def leute(club, zuege):
     }
 
 
-def zugfuehrer(club, zug, membership, email, perms=("dept.entries.submit", "dept.members.view")):
+def zugfuehrer(club, zug, membership, email, perms=("entries.edit", "members.view")):
     role = DepartmentRole.objects.create(department=zug, name="Zugführer", permissions=list(perms))
     DepartmentRoleHolder.objects.create(
         organization=club, membership=membership, role=role, valid_from=datetime.date(2020, 1, 1)
@@ -99,7 +99,7 @@ def _ausschreibung(c, club, zuege, **extra):
 class TestAusschreibung:
     def test_anlegen_nur_mit_recht(self, club, zuege, api):
         melder = make_user("melder@example.org")
-        give_role(melder, club, ["entries.submit"], name="Melder")
+        give_role(melder, club, ["entries.edit"], name="Melder")
         resp = api(melder).post(
             org_url(club, "calls/"), {"title": "Preisschießen", "internal": True}, JSON
         )
@@ -310,7 +310,7 @@ class TestZugang:
         call = _ausschreibung(c, club, zuege)
         jaeger = zuege["Jägerzug"]
         nur_lesen = api(
-            zugfuehrer(club, jaeger, leute["Max"], "max@example.org", perms=("dept.members.view",))
+            zugfuehrer(club, jaeger, leute["Max"], "max@example.org", perms=("members.view",))
         )
         assert nur_lesen.get(dept_url(jaeger, "calls/")).status_code == 403
         # Nicht angeschriebene Untereinheit
@@ -322,7 +322,7 @@ class TestZugang:
     def test_melder_ohne_verwaltung_sieht_interne_nicht(self, club, zuege, board_a, api):
         _ausschreibung(api(board_a), club, zuege)
         melder = make_user("melder@example.org")
-        give_role(melder, club, ["entries.submit"], name="Melder")
+        give_role(melder, club, ["entries.edit"], name="Melder")
         assert _ok(api(melder).get(org_url(club, "calls/"))) == []
 
     def test_modul_aus(self, club, zuege, leute, api):

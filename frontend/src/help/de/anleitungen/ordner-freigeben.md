@@ -2,7 +2,7 @@
 key: guide.folder_share
 titel: Ordner anlegen und für Mitglieder freigeben
 modul: docs
-rechte: [docs.manage]
+rechte: [docs.edit]
 routen: [/dokumente]
 reihe: 20
 stichworte: [Ordner, Freigabe, Sichtbarkeit, Vorstand, Mitglieder, Formulare]

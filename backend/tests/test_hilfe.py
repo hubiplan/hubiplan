@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from access.catalog import MEMBERS_VIEW, ORG_EDIT, ROLES_MANAGE, ROLES_PREVIEW
+from access.catalog import MEMBERS_VIEW, ROLES_EDIT, ROLES_PREVIEW, SETTINGS_EDIT
 from access.models import Role
 from core.tenancy import tenant_context
 from organizations.help_views import clean_contacts, clean_notes
@@ -30,9 +30,9 @@ def test_lesen_jede_rolle_aendern_nur_mit_recht(orgs, api):
     leser = make_user("leser@example.org")
     give_role(leser, org, [MEMBERS_VIEW], name="Leser")
     chef = make_user("chef@example.org")
-    give_role(chef, org, [ORG_EDIT, ROLES_MANAGE], name="Geschäftsführung")
+    give_role(chef, org, [SETTINGS_EDIT, ROLES_EDIT], name="Geschäftsführung")
     fremd = make_user("fremd@example.org")
-    give_role(fremd, orgs["b"], [ORG_EDIT])
+    give_role(fremd, orgs["b"], [SETTINGS_EDIT])
     url = f"/api/orgs/{org.pk}/help/"
 
     state = api(leser).get(url).json()
@@ -63,7 +63,7 @@ def test_ansprechpartner_und_hinweise_von_oben(orgs, api):
     fed.help_notes = {"guide.member_new": "Bitte Formular B nutzen."}
     fed.save()
     chef = make_user("chef@example.org")
-    give_role(chef, org, [ORG_EDIT])
+    give_role(chef, org, [SETTINGS_EDIT])
     client = api(chef)
 
     state = client.get(f"/api/orgs/{org.pk}/help/").json()
@@ -121,13 +121,13 @@ def test_abhaken_in_ansicht_als_rolle_gesperrt(orgs, api):
 
 
 def test_rueckmeldung_ohne_person_und_einheit(orgs, api):
-    from access.catalog import PLATFORM_MANAGE
+    from access.catalog import PLATFORM_EDIT
     from organizations.models import HelpFeedback, Organization
 
     mitglied = make_user("mitglied@example.org")
     give_role(mitglied, orgs["a"], [MEMBERS_VIEW], name="Leser")
     betrieb = make_user("betrieb@example.org")
-    give_role(betrieb, Organization.platform(), [PLATFORM_MANAGE], name="Betrieb")
+    give_role(betrieb, Organization.platform(), [PLATFORM_EDIT], name="Betrieb")
     url = "/api/help/feedback/"
 
     ja = {"key": "guide.password", "language": "de", "helpful": True, "comment": "egal"}
@@ -161,14 +161,14 @@ def test_rueckmeldung_ohne_person_und_einheit(orgs, api):
 
 
 def test_rueckmeldung_meiste_nein_zuerst_und_begrenzt(orgs, api):
-    from access.catalog import PLATFORM_MANAGE
+    from access.catalog import PLATFORM_EDIT
     from organizations import help_feedback
     from organizations.models import HelpFeedback, Organization
 
     user = make_user("viel@example.org")
     give_role(user, orgs["a"], [MEMBERS_VIEW], name="Leser")
     betrieb = make_user("betrieb2@example.org")
-    give_role(betrieb, Organization.platform(), [PLATFORM_MANAGE], name="Betrieb")
+    give_role(betrieb, Organization.platform(), [PLATFORM_EDIT], name="Betrieb")
     url = "/api/help/feedback/"
     for key, helpful in [
         ("guide.a", True),
@@ -190,7 +190,7 @@ def test_rueckmeldung_meiste_nein_zuerst_und_begrenzt(orgs, api):
 
 
 def test_suche_ohne_treffer_zaehlt_nur_woerter(orgs, api):
-    from access.catalog import PLATFORM_MANAGE
+    from access.catalog import PLATFORM_EDIT
     from organizations.help_feedback import clean_term
     from organizations.models import HelpSearchMiss, Organization
 
@@ -204,7 +204,7 @@ def test_suche_ohne_treffer_zaehlt_nur_woerter(orgs, api):
     user = make_user("sucht@example.org")
     give_role(user, orgs["a"], [MEMBERS_VIEW], name="Leser")
     betrieb = make_user("betrieb3@example.org")
-    give_role(betrieb, Organization.platform(), [PLATFORM_MANAGE], name="Betrieb")
+    give_role(betrieb, Organization.platform(), [PLATFORM_EDIT], name="Betrieb")
     url = "/api/help/search-miss/"
     for term in ["Newsletter", "newsletter ", "Serienbrief", "Mitglied 4711"]:
         body = {"term": term, "language": "de"}

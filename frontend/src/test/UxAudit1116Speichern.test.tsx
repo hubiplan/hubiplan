@@ -79,7 +79,7 @@ describe('Farben erst nach „Für alle übernehmen“ (VW-22, F-7)', () => {
   }
 
   it('ändert nichts ohne Knopf, verwirft auf Wunsch und übernimmt nur die Änderung', async () => {
-    const org = testOrg({ permissions: ['org.edit', 'theme.edit'] })
+    const org = testOrg({ permissions: ['settings.edit', 'theme.edit'] })
     const calls = fakeApi({
       'GET /_allauth/browser/v1/auth/session': () => ({
         status: 200,

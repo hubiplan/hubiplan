@@ -2,7 +2,7 @@
 key: page.website_structure
 titel: Webseite › Menü und Seiten
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/aufbau]
 stichworte:
   [

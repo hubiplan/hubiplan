@@ -24,7 +24,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin, has_needed
-from access.catalog import CARDS_MANAGE, CARDS_VIEW, DEPT_CARDS_MANAGE
+from access.catalog import CARDS_EDIT, CARDS_VIEW
 from audit.log import record
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import rls_bypass, tenant_context
@@ -125,8 +125,8 @@ def cards_for(memberships: list[Membership], user, *, create: bool = True) -> li
 
 class _CardOrgMixin(OrgScopedMixin):
     # Ansehen genügt zum Lesen (Audit 03.11. GA-F08)
-    read_permission = (CARDS_VIEW, CARDS_MANAGE)
-    write_permission = CARDS_MANAGE
+    read_permission = (CARDS_VIEW, CARDS_EDIT)
+    write_permission = CARDS_EDIT
 
 
 class MemberCardView(_CardOrgMixin, APIView):
@@ -194,8 +194,8 @@ class OrgCardsPdfView(_CardOrgMixin, APIView):
 
 
 class _DeptCardMixin(DepartmentScopedMixin):
-    read_permission = (CARDS_VIEW, DEPT_CARDS_MANAGE)
-    write_permission = DEPT_CARDS_MANAGE
+    read_permission = (CARDS_VIEW, CARDS_EDIT)
+    write_permission = CARDS_EDIT
 
 
 class DeptMemberCardView(_DeptCardMixin, APIView):

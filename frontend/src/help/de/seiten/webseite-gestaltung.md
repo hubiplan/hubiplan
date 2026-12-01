@@ -2,7 +2,7 @@
 key: page.website_design
 titel: Webseite › Design und Farben
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/gestaltung]
 stichworte:
   [

@@ -9,7 +9,7 @@ import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from PIL import Image
 
-from access.catalog import DOCS_MANAGE, MEMBERS_VIEW
+from access.catalog import DOCS_EDIT, MEMBERS_VIEW
 from access.models import Role, RoleAssignment
 from core.tenancy import tenant_context
 from finance.models import Account
@@ -400,12 +400,12 @@ class TestDokumentenablage:
 
     def test_ohne_ablagerecht(self, api, club):
         user = make_user("nur-org@example.org")
-        give_role(user, club, permissions=["org.edit"], name="Geschäftsführer")
+        give_role(user, club, permissions=["settings.edit"], name="Geschäftsführer")
         resp = api(user).post(
             f"/api/orgs/{club.pk}/letterhead/publish/", {"folder": 1}, content_type=JSON
         )
         assert resp.status_code == 403
-        assert DOCS_MANAGE not in {"org.edit"}
+        assert DOCS_EDIT not in {"settings.edit"}
 
 
 class TestDatenuebernahme:

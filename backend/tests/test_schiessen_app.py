@@ -53,7 +53,7 @@ def schiessmeister(verein, api):
 
     cache.clear()
     _, user, _ = member_with_access(verein["club"], "Sascha")
-    give_role(user, verein["club"], ["competitions.results"], name="Schießmeister")
+    give_role(user, verein["club"], ["results.edit"], name="Schießmeister")
     secret = generate_totp_secret()
     TOTP.activate(user, secret)
     resp = pair(pairing_code(api(user)))
@@ -69,7 +69,7 @@ class TestStandzugangInDerApp:
     def test_ueberblick_zeigt_wettbewerbe(self, verein, schiessmeister):
         data = app(schiessmeister["token"]).get(f"{APP}admin/").json()
         unit = next(u for u in data["units"] if u["id"] == verein["club"].pk)
-        assert "competitions.results" in unit["permissions"]
+        assert "results.edit" in unit["permissions"]
         assert "competitions" in unit["modules"]
 
     def test_anlegen_nutzen_beenden(self, verein, schiessmeister):

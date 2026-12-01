@@ -33,7 +33,7 @@ export function MeetingsPage() {
     : `/api/depts/${activeDept!.id}/meetings/`
   // Wahlen ins Amt übernehmen: nur im Verein und mit Rollenverwaltung (Ämter der
   // Untereinheiten besetzt deren eigene Rollenseite)
-  const assignOrg = active && permissions.includes(PERM.rolesManage) ? active.id : null
+  const assignOrg = active && permissions.includes(PERM.rolesEdit) ? active.id : null
   return (
     <Meetings
       key={base}

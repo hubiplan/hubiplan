@@ -2,7 +2,7 @@
 key: page.website_documents
 titel: Webseite › Dokumente
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/dokumente]
 siehe: [guide.document_upload, guide.website_page]
 stichworte: [Dokumente, Presse, Pressespiegel, Zeitungsartikel, PDF]

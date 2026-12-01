@@ -141,7 +141,7 @@ export function MemberListPage() {
   const [showFilters, setShowFilters] = useState(false)
   const [showColumns, setShowColumns] = useState(false)
   const [showExport, setShowExport] = useState(false)
-  const canExport = org.permissions.includes(PERM.exportRun)
+  const canExport = org.permissions.includes(PERM.exportLists)
   const [data, setData] = useState<Page<MemberRow> | null>(null)
   const [error, setError] = useState<string | null>(null)
   // Für welche Auswahl die angezeigten Treffer gelten (NMF-05)

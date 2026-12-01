@@ -2,7 +2,7 @@
 key: guide.website_design
 titel: Design und Farben der Webseite wählen
 modul: website
-rechte: [website.manage, website.content]
+rechte: [website.edit, webcontent.edit]
 routen: [/webseite/gestaltung]
 reihe: 10
 stichworte: [Design, Farben, Aussehen, Layout, Vorschau]

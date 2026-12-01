@@ -2,7 +2,7 @@
 key: guide.document_upload
 titel: Store and share a document
 modul: docs
-rechte: [docs.manage]
+rechte: [docs.edit]
 routen: [/dokumente]
 stichworte: [file, upload, folder, minutes, share]
 ---

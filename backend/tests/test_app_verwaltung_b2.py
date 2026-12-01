@@ -162,7 +162,7 @@ class TestFreigaben:
         assert cr.status == ChangeRequest.Status.ACCEPTED
 
     def test_foto_mit_recht(self, admin_token, base, anna, board, cal):
-        give_role(board["user"], cal["a"], ["members.view", "photos.manage"], name="Fotos")
+        give_role(board["user"], cal["a"], ["members.view", "photos.edit"], name="Fotos")
         resp = app(admin_token).post(
             f"{base}members/{anna.pk}/photo/approve/", {"decision": "reject"}, content_type=JSON
         )
