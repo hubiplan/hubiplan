@@ -21,7 +21,7 @@ from members.models import (
 )
 from organizations.models import Department
 
-from .models import Call, CallBlock, Entry, EntryAnswer, EntryPerson, EntryTeam, EntryVersion
+from .models import Call, CallBlock, Entry, EntryPerson, EntryVersion
 
 # Angaben je Person, die eine Ausschreibung verlangen kann (außer dem Namen)
 PERSON_FIELDS = {
@@ -1055,14 +1055,6 @@ def shortened(data: dict) -> dict:
             b["persons"] = [person(p) for p in b["persons"]]
         blocks.append(b)
     return {**data, "fields": [], "blocks": blocks}
-
-
-def clear_answers_for(block: CallBlock) -> None:
-    EntryAnswer.objects.filter(block=block).delete()
-
-
-def teams_of(entry: Entry, block: CallBlock) -> list[EntryTeam]:
-    return list(entry.teams.filter(block=block))
 
 
 # --- Ausschreibung an Untereinheiten (Schritt 3) ---

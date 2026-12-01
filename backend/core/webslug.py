@@ -78,14 +78,6 @@ class WebSlugMixin(models.Model):
     def web_slug_siblings(self):  # pragma: no cover – in den Unterklassen
         raise NotImplementedError
 
-    def set_web_slug(self, value: str | None) -> None:
-        """Aus der Oberfläche: leer = wieder aus dem Namen, sonst selbst festgelegt."""
-        if value is None or not str(value).strip():
-            self.web_slug_auto = True
-        else:
-            self.web_slug_auto = False
-            self.web_slug = clean_manual(str(value))
-
     def refresh_web_slug(self) -> None:
         old = self.web_slug
         if self.web_slug_auto or not self.web_slug:

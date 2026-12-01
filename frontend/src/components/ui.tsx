@@ -214,16 +214,6 @@ export function Tabs({ items }: { items: { to: string; label: string; section?: 
   )
 }
 
-/** Der Unterpunkt, dessen Pfad am längsten zum aktuellen Pfad passt. */
-export function currentItem<T extends { to: string }>(items: T[], pathname: string): T | null {
-  const path = pathname.replace(/\/$/, '')
-  return (
-    items
-      .filter((i) => path === i.to || path.startsWith(`${i.to}/`))
-      .sort((a, b) => b.to.length - a.to.length)[0] ?? null
-  )
-}
-
 const SAVE_TEXT: Record<SaveState, string> = {
   idle: t('Änderungen werden automatisch gespeichert.'),
   pending: t('Ungespeicherte Änderungen …'),

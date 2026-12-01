@@ -6,16 +6,8 @@ export function formatDay(value: Date | string, options?: Intl.DateTimeFormatOpt
   return new Date(value).toLocaleDateString(locale(), options)
 }
 
-export function formatTime(value: Date | string, options?: Intl.DateTimeFormatOptions): string {
-  return new Date(value).toLocaleTimeString(locale(), options)
-}
-
 export function formatDayTime(value: Date | string, options?: Intl.DateTimeFormatOptions): string {
   return new Date(value).toLocaleString(locale(), options)
-}
-
-export function formatNumber(n: number, options?: Intl.NumberFormatOptions): string {
-  return n.toLocaleString(locale(), options)
 }
 
 export function formatEuro(n: number): string {

@@ -207,14 +207,6 @@ def ended(coupling: Coupling) -> None:
     )
 
 
-def export_data(job) -> dict | None:
-    """Angaben für die Exportdatei (einmalig: der Code verlässt danach die Datenbank)."""
-    info = (job.options or {}).get("spin_off")
-    if not info:
-        return None
-    return dict(info)
-
-
 # --- Weg B: Sammelaustritt zum Stichtag (Schritt 8e) ---
 
 

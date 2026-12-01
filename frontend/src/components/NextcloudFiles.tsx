@@ -43,11 +43,6 @@ export function useNextcloudFiles(org: number | null): NextcloudFilesStatus | nu
   return org === null ? null : status
 }
 
-/** Nur für Tests: zwischengespeicherten Stand vergessen. */
-export function forgetNextcloudFiles() {
-  cache.clear()
-}
-
 function retentionText(years: number | null): string {
   if (years === null) return t('bleibt dauerhaft')
   if (years < 1) return t('wird nach 3 Monaten gelöscht')

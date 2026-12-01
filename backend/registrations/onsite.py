@@ -238,11 +238,6 @@ def _question_ids(fields: list[str]) -> list[int]:
     return [int(f[1:]) for f in fields if f.startswith("q") and f[1:].isdigit()]
 
 
-def badges_pdf(setup) -> bytes:
-    """Namensschilder mit Veranstaltung, Name und Verein, zehn je A4-Seite."""
-    return labels_pdf(setup, "badge", list(DEFAULT_FIELDS))
-
-
 # --- Teilnahmebescheinigungen ---
 
 

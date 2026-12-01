@@ -27,10 +27,6 @@ WEB_FONTS: dict[str, tuple[str, str, bool]] = {
 }
 
 
-def is_web_font(name: str) -> bool:
-    return name in WEB_FONTS
-
-
 @cache
 def _register(name: str) -> tuple[str, str]:
     from reportlab.lib.fonts import addMapping

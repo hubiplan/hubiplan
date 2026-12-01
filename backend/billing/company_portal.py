@@ -141,12 +141,6 @@ def read_invite(org, token: str) -> tuple[Household, dict] | None:
     }
 
 
-def read_token(org, token: str) -> Household | None:
-    """Firma aus dem Link der Meldung; ungültig oder abgelaufen: keine."""
-    invite = read_invite(org, token)
-    return invite[0] if invite else None
-
-
 def _access(request, access_id: int, *, represent: bool = False):
     from portal.services import contact_may
     from portal.views import _portal_access

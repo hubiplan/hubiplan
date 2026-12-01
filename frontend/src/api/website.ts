@@ -848,8 +848,6 @@ export const contentApi = {
   save: (org: number, id: number, data: TextDraft) =>
     api.put<WebsiteText>(`${base(org)}texts/${id}/`, data),
   remove: (org: number, id: number) => api.del(`${base(org)}texts/${id}/`),
-  /** Reihenfolge der eigenen Seiten im Menü */
-  reorderPages: (org: number, ids: number[]) => api.post(`${base(org)}texts/reorder/`, { ids }),
   publish: (org: number, id: number) => api.post<WebsiteText>(`${base(org)}texts/${id}/publish/`),
   unpublish: (org: number, id: number) =>
     api.delWith<WebsiteText>(`${base(org)}texts/${id}/publish/`, {}),

@@ -175,10 +175,6 @@ export const einvoiceApi = {
       operation,
     }),
   partners: (org: number) => api.get<Partner[]>(`${base(org)}/billing/partners/`),
-  savePartner: (org: number, value: Omit<Partner, 'id'>, id?: number) =>
-    id
-      ? api.patch<Partner>(`${base(org)}/billing/partners/${id}/`, value)
-      : api.post<Partner>(`${base(org)}/billing/partners/`, value),
   invoices: (org: number, page: number) =>
     api.get<Page<CommercialInvoice>>(`${base(org)}/billing/electronic/?page=${page}`),
   invoice: (org: number, id: number) =>

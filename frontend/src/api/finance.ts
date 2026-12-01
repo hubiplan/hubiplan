@@ -1014,8 +1014,6 @@ export const financeApi = {
     role: SignatureRole,
     data: SignatureInput | { use_stored: true } | { declined: string },
   ) => api.put<CashReceipt>(`${base(org)}/cash-receipts/${id}/signatures/${role}/`, data),
-  clearSignature: (org: number, id: number, role: SignatureRole) =>
-    api.delWith<CashReceipt>(`${base(org)}/cash-receipts/${id}/signatures/${role}/`, {}),
   finalizeCashReceipt: (org: number, id: number, key: string, send: boolean) =>
     api.post<CashReceipt>(
       `${base(org)}/cash-receipts/${id}/finalize/`,

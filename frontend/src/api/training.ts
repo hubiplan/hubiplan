@@ -253,8 +253,6 @@ export const trainingApi = {
   remove: (base: string, id: number) => api.del(`${base}${id}/`),
   setPresent: (base: string, id: number, membership: number, present: boolean) =>
     api.post<SessionDetail>(`${base}${id}/attendance/`, { membership, present }),
-  setMany: (base: string, id: number, members: number[], present: boolean) =>
-    api.post<SessionDetail>(`${base}${id}/attendance/`, { members, present }),
   confirmShooting: (base: string, id: number, membership: number | 'all') =>
     api.post<SessionDetail>(`${base}${id}/attendance/`, { confirm_shooting: membership }),
   checkin: (base: string, id: number, open: boolean) =>

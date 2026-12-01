@@ -202,11 +202,6 @@ export const AREAS: AppArea[] = [
   },
 ]
 
-export const AREA_LABELS = Object.fromEntries(AREAS.map((a) => [a.id, a.label])) as Record<
-  AreaId,
-  string
->
-
 export const modules: AppModule[] = [
   {
     id: 'start',

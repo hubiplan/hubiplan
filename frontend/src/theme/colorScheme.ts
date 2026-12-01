@@ -23,7 +23,6 @@ export function darkAllowed(pathname: string): boolean {
 
 let choice: ColorSchemeChoice = readStored()
 let pathname = typeof location === 'undefined' ? '/' : location.pathname
-const listeners = new Set<() => void>()
 
 function readStored(): ColorSchemeChoice {
   try {
@@ -76,7 +75,6 @@ export function setColorSchemeChoice(next: ColorSchemeChoice) {
     // Ohne Speicher gilt die Wahl bis zum Neuladen
   }
   apply()
-  for (const l of listeners) l()
 }
 
 /** Seite gewechselt: Seiten mit fester heller Farbwelt bleiben hell. */
@@ -84,11 +82,6 @@ export function setColorSchemePath(next: string) {
   if (next === pathname) return
   pathname = next
   apply()
-}
-
-export function onColorSchemeChange(listener: () => void): () => void {
-  listeners.add(listener)
-  return () => listeners.delete(listener)
 }
 
 /** Einmal beim Start: Geräteeinstellung beobachten und sofort anwenden. */

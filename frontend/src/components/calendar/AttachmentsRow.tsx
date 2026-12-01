@@ -7,10 +7,7 @@ import { Checkbox } from '../ui.tsx'
 import { useEventDocumentLink } from './EventDocumentLink.tsx'
 import { EventRow } from './EventRow.tsx'
 import { confirmDialog } from '../dialog.ts'
-import { Modal } from '../Modal.tsx'
 import { t } from '../../i18n/index.ts'
-
-export { Modal }
 
 function formatSize(bytes: number): string {
   return bytes >= 1024 * 1024

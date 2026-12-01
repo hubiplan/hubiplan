@@ -69,13 +69,6 @@ export const pinboardApi = {
     data: { text?: string; pinned?: boolean; visible_until?: string | null },
   ) => api.patch<Notice>(`${base}${notice.id}/`, { ...data, version: notice.version }),
   remove: (base: string, id: number) => api.del(`${base}${id}/`),
-  addPhotos: (base: string, id: number, files: File[]) => {
-    const data = new FormData()
-    for (const file of files) data.append('photos', file)
-    return api.post<Notice>(`${base}${id}/photos/`, data)
-  },
-  removePhoto: (base: string, id: number, photo: number) =>
-    api.del(`${base}${id}/photos/${photo}/`) as Promise<Notice>,
 }
 
 export const portalPinboardBase = (access: number) => `/api/portal/${access}/pinboard/`

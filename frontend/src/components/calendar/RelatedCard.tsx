@@ -10,10 +10,7 @@ import { Alert } from '../ui.tsx'
 import { EventProjectPanel } from './EventProject.tsx'
 import { EventRow } from './EventRow.tsx'
 import { contentApi } from '../../api/website.ts'
-import { Modal } from '../Modal.tsx'
 import { t } from '../../i18n/index.ts'
-
-export { Modal }
 
 /**
  * Eigene Veranstaltungsseite auf der Webseite (Anmeldung A4, nur bei öffentlichen Terminen):

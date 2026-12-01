@@ -305,13 +305,6 @@ class Scoring(Versioned):
         count = self.counted_shots or self.shots
         return self.max_per_shot * count if count else None
 
-    @property
-    def shootoff_max(self):
-        if self.max_per_shot is None:
-            return None
-        count = self.shootoff_counted or self.shootoff_shots
-        return self.max_per_shot * count if count else None
-
 
 class Presence(models.TextChoices):
     PRESENT = "", gettext_lazy("dabei")

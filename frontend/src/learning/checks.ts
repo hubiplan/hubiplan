@@ -27,11 +27,6 @@ export const MIN_DUE_DAYS = 14
  *  (SEPA Direct Debit Core Rulebook, EPC016-06, 2025 Version 1.0). */
 export const DEFAULT_PRENOTIFICATION_DAYS = 14
 
-/** Mandate verfallen nach 36 Monaten ohne Einzug (EPC016-06); ab drei Monaten
- *  vorher weist die Prüfliste darauf hin, damit Zeit für ein neues Mandat bleibt. */
-export const MANDATE_EXPIRY_MONTHS = 36
-export const MANDATE_WARN_MONTHS = 3
-
 /** Prüfliste ab dieser Zahl Buchungen zeigen: ein Jahr ohne Buchungen braucht keine. */
 export const MIN_BOOKINGS_FOR_RECEIPTS = 1
 

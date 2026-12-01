@@ -28,8 +28,6 @@ import { AttachmentsRow } from './AttachmentsRow.tsx'
 import { RelatedCard } from './RelatedCard.tsx'
 import { VisibilityBadge } from './VisibilityBadge.tsx'
 
-export { Modal }
-
 const MAX_BYTES = 15 * 1024 * 1024
 
 /** Rundschreiben zum Termin schreiben: an die Eingeladenen, mit den PDF-Anhängen des Termins. */

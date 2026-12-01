@@ -91,9 +91,6 @@ export const exchangeApi = {
   exportTemplates: (org: number) => api.get<ExportTemplate[]>(`${base(org)}/export-templates/`),
   saveExportTemplate: (org: number, data: Partial<ExportTemplate>) =>
     api.post<ExportTemplate>(`${base(org)}/export-templates/`, data),
-  deleteExportTemplate: (org: number, id: number) =>
-    api.del(`${base(org)}/export-templates/${id}/`),
-
   targets: (org: number) => api.get<ImportTarget[]>(`${base(org)}/import-targets/`),
   imports: (org: number) => api.get<ImportJob[]>(`${base(org)}/imports/`),
   upload: (org: number, file: File) => {
