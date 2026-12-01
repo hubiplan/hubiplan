@@ -14,11 +14,12 @@ from access.api_base import revalidate
 from audit.log import record
 from changes import idempotency
 from core.tenancy import tenant_context
-from portal.views import _portal_access
+from portal.access import _portal_access
 
 from .models import Musician, MusicianAbsence
 from .practice_portal import own_musician
-from .views import MusicViewSet, ScopedSerializer
+from .serializers import ScopedSerializer
+from .views import MusicViewSet
 
 
 class AbsenceSerializer(ScopedSerializer):

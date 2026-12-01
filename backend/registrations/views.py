@@ -38,6 +38,7 @@ from organizations.models import Organization
 
 from . import extras as ex
 from . import materials, onsite, public, scanning, services, tickets
+from .member_filter import models_q_member
 from .models import (
     MAX_ADDONS,
     MAX_CHOICES,
@@ -1874,12 +1875,6 @@ class _PortalRegistrationMixin(PortalCalendarMixin):
                 for r in self.mine(setup)
             ],
         }
-
-
-def models_q_member(member_id: int):
-    from django.db.models import Q
-
-    return Q(membership_id=member_id) | Q(participants__membership_id=member_id)
 
 
 def family_ids(member_id: int) -> set[int]:

@@ -34,24 +34,14 @@ from organizations.models import Department, Organization
 
 from . import importer, numbering
 from .models import Companion, Dignity, Reign, ReignPhoto
+from .origins import origin_choices
+from .photos import _remove_photo
 
 
 class _HonorsMixin(OrgScopedMixin):
     allowed_org_types = (Organization.Type.CLUB, Organization.Type.FEDERATION)
     read_permission = MEMBERS_VIEW
     write_permission = MEMBERS_EDIT
-
-
-def origin_choices(org) -> list[Organization]:
-    """Einheiten, aus denen ein Würdenträger kommen kann: die Untereinheiten im
-    Datenbereich (z. B. Züge) und Vereine direkt darunter (beim Dachverband)."""
-    units = list(Department.objects.filter(organization=org).order_by("sort_order", "name"))
-    clubs = list(
-        Organization.objects.filter(parent=org, type=Organization.Type.CLUB, is_active=True)
-        .exclude(pk=org.pk)
-        .order_by("name")
-    )
-    return units + clubs
 
 
 def default_origin(org, person):
@@ -466,18 +456,6 @@ class ReignViewSet(_HonorsMixin, AuditMixin, viewsets.ModelViewSet):
         if photo is not None:
             _remove_photo(photo)
         instance.delete()
-
-
-def _remove_photo(photo: ReignPhoto) -> None:
-    files = [photo.file, photo.small]
-    photo.delete()
-
-    def _remove():
-        for f in files:
-            if f.name:
-                f.storage.delete(f.name)
-
-    transaction.on_commit(_remove)
 
 
 class ReignPhotoView(_HonorsMixin, APIView):

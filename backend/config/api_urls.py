@@ -7,20 +7,20 @@ from access.module_gate import gate, gate_names, needs_module
 from accounts import (
     appearance,
     help_done,
-    home_actions,
+    home_action_views,
     language,
     learning,
-    passkeys,
+    passkey_views,
     self_service,
     session_info,
-    step_up,
+    step_up_views,
 )
 from admission import urls as admission_urls
 from billing import agreements as partner_agreements
-from billing import company_portal as billing_company_portal
-from billing import einvoice_views, partner_fields, partner_files
+from billing import company_portal_views as billing_company_portal_views
+from billing import einvoice_views, partner_field_views, partner_files
 from billing import household_views as billing_household_views
-from billing import partners as partner_views
+from billing import partner_views as partner_views_views
 from billing import portal_views as billing_portal_views
 from billing import views as billing_views
 from billing import workhour_views as billing_workhour_views
@@ -34,7 +34,7 @@ from customfields import views as field_views
 from datatransfer import views as transfer_views
 from documents import views as doc_views
 from entries import urls as entry_urls
-from events import rsvp_link
+from events import rsvp_link_views
 from events import views as event_views
 from exchange import views as exchange_views
 from expenses import urls as expense_urls
@@ -63,23 +63,23 @@ from members import (
     household_views,
     jubilee_views,
     office_views,
-    open_tasks,
+    open_task_views,
     photo_views,
     statistics_views,
     workflow_views,
 )
-from members import honorary as honorary_views
+from members import honorary_views as honorary_views_views
 from members import views as member_views
-from music import practice as music_practice
-from music import scores as music_scores
+from music import practice_views as music_practice_views
+from music import score_views as music_scores_views
 from music import staffing as music_staffing
 from music import views as music_views
 from music.availability_views import AbsenceViewSet, OwnAbsences
 from music.catalogue_import import CatalogueImportView
-from music.custody_reminders import CustodyReminderView
+from music.custody_reminder_views import CustodyReminderView
 from music.engagements import EngagementView
 from music.equipment import EquipmentView
-from music.guest import GuestAccessView, GuestPerformanceView
+from music.guest_views import GuestAccessView, GuestPerformanceView
 from music.instruments import InstrumentViewSet
 from music.live import MusicLeaderViewSet, OwnLive
 from music.masterdata import (
@@ -100,17 +100,17 @@ from oidc import views as oidc_views
 from orders import portal as orders_portal
 from organizations import (
     csp_reports,
-    decoys,
+    decoy_views,
     help_feedback,
     help_views,
     imprint_views,
     menu_views,
-    setup_status,
+    setup_status_views,
     social_views,
 )
 from organizations import views as org_views
-from organizations.addresses import TlsAskView
-from organizations.platform_public import (
+from organizations.addresses_views import TlsAskView
+from organizations.platform_public_views import (
     PublicManifestView,
     PublicPlatformIconView,
     PublicPlatformView,
@@ -126,16 +126,16 @@ from qualifications import views as qualification_views
 from registrations import public_views as registration_public
 from registrations import views as registration_views
 from statutes import views as statute_views
-from surveys import link as survey_link
+from surveys import link_views as survey_link_views
 from surveys import portal as survey_portal
-from todos import attachments as todo_attachments
+from todos import attachment_views as todo_attachments_views
 from todos import cross_views as todo_cross_views
-from todos import portal as todo_portal
+from todos import portal_views as todo_portal_views
 from todos import reminder_views as todo_reminder_views
 from todos import remote_views as todo_remote
 from todos import series_views as todo_series_views
 from todos import views as todo_views
-from todos.event_links import EventChoicesView
+from todos.event_views import EventChoicesView
 from training import urls as training_urls
 from website import urls as website_urls
 
@@ -205,31 +205,41 @@ org_router.register(
 )
 org_router.register("music/positions", music_views.PositionViewSet, basename="music-position")
 org_router.register("music/assignments", music_views.AssignmentViewSet, basename="music-assignment")
-org_router.register("music/rehearsals", music_practice.RehearsalViewSet, basename="music-rehearsal")
 org_router.register(
-    "music/rehearsal-items", music_practice.RehearsalItemViewSet, basename="music-rehearsal-item"
+    "music/rehearsals", music_practice_views.RehearsalViewSet, basename="music-rehearsal"
+)
+org_router.register(
+    "music/rehearsal-items",
+    music_practice_views.RehearsalItemViewSet,
+    basename="music-rehearsal-item",
 )
 org_router.register(
     "music/rehearsal-invitations",
-    music_practice.RehearsalInvitationViewSet,
+    music_practice_views.RehearsalInvitationViewSet,
     basename="music-rehearsal-invitation",
 )
-org_router.register("music/pieces", music_scores.PieceViewSet, basename="music-piece")
+org_router.register("music/pieces", music_scores_views.PieceViewSet, basename="music-piece")
 org_router.register(
-    "music/arrangements", music_scores.ArrangementViewSet, basename="music-arrangement"
+    "music/arrangements", music_scores_views.ArrangementViewSet, basename="music-arrangement"
 )
-org_router.register("music/parts", music_scores.ScorePartViewSet, basename="music-part")
+org_router.register("music/parts", music_scores_views.ScorePartViewSet, basename="music-part")
 org_router.register(
-    "music/score-documents", music_scores.ScoreDocumentViewSet, basename="music-score-document"
+    "music/score-documents",
+    music_scores_views.ScoreDocumentViewSet,
+    basename="music-score-document",
 )
 org_router.register("music/score-folders", ScoreFolderViewSet, basename="music-score-folder")
 org_router.register("music/leaders", MusicLeaderViewSet, basename="music-leader")
 org_router.register(
     "music/score-folder-items", ScoreFolderItemViewSet, basename="music-score-folder-item"
 )
-org_router.register("billing/partners", partner_views.PartnerViewSet, basename="billing-partner")
 org_router.register(
-    "billing/partner-fields", partner_fields.PartnerFieldViewSet, basename="billing-partner-field"
+    "billing/partners", partner_views_views.PartnerViewSet, basename="billing-partner"
+)
+org_router.register(
+    "billing/partner-fields",
+    partner_field_views.PartnerFieldViewSet,
+    basename="billing-partner-field",
 )
 org_router.register(
     "billing/electronic", einvoice_views.ElectronicInvoiceViewSet, basename="billing-electronic"
@@ -249,7 +259,7 @@ org_router.register("assignments", access_views.AssignmentViewSet, basename="ass
 org_router.register("member-types", member_views.MemberTypeViewSet, basename="member-type")
 org_router.register("households", household_views.HouseholdViewSet, basename="household")
 org_router.register(
-    "honorary-titles", honorary_views.HonoraryTitleViewSet, basename="honorary-title"
+    "honorary-titles", honorary_views_views.HonoraryTitleViewSet, basename="honorary-title"
 )
 org_router.register(
     "qualification-types", qualification_views.TypeViewSet, basename="qualification-type"
@@ -268,7 +278,7 @@ org_router.register(
 
 partner_router = SimpleRouter()
 partner_router.register(
-    "contacts", partner_views.PartnerContactViewSet, basename="billing-partner-contact"
+    "contacts", partner_views_views.PartnerContactViewSet, basename="billing-partner-contact"
 )
 partner_router.register(
     "agreements", partner_agreements.AgreementViewSet, basename="billing-partner-agreement"
@@ -286,7 +296,7 @@ member_router.register(
     "department-roles", member_views.DepartmentRoleHolderViewSet, basename="member-department-role"
 )
 member_router.register(
-    "honorary-titles", honorary_views.MemberAwardViewSet, basename="member-honorary-title"
+    "honorary-titles", honorary_views_views.MemberAwardViewSet, basename="member-honorary-title"
 )
 member_router.register(
     "qualifications", qualification_views.MemberRecordViewSet, basename="member-qualification"
@@ -298,7 +308,7 @@ member_router.register(
 federation_member_router = SimpleRouter()
 federation_member_router.register(
     "honorary-titles",
-    honorary_views.FederationAwardViewSet,
+    honorary_views_views.FederationAwardViewSet,
     basename="federation-member-honorary-title",
 )
 
@@ -318,9 +328,9 @@ org_patterns = [
     path("music/catalogue-import/", CatalogueImportView.as_view()),
     path("music/assignments/<int:pk>/guest-access/", GuestAccessView.as_view()),
     path("music/rehearsal-invitations/<int:pk>/guest-access/", RehearsalGuestAccessView.as_view()),
-    path("music/practice/", music_practice.PracticeOverview.as_view()),
-    path("music/loans/", music_practice.LoanView.as_view()),
-    path("music/performances/<int:pk>/program/", music_scores.ProgramView.as_view()),
+    path("music/practice/", music_practice_views.PracticeOverview.as_view()),
+    path("music/loans/", music_practice_views.LoanView.as_view()),
+    path("music/performances/<int:pk>/program/", music_scores_views.ProgramView.as_view()),
     path("music/uniforms/<int:pk>/image/", UniformImageView.as_view()),
     path("music/performances/<int:pk>/staffing/", music_staffing.StaffingView.as_view()),
     path("music/performances/<int:pk>/settlement/", SettlementView.as_view()),
@@ -345,16 +355,17 @@ org_patterns = [
     path("places/", include("places.urls")),
     path("todos/<int:pk>/progress/", todo_cross_views.ProgressView.as_view()),
     path("todos/<int:pk>/changes/<uuid:set_id>/undo/", todo_cross_views.TaskUndoView.as_view()),
-    path("todos/<int:pk>/attachments/", todo_attachments.AttachmentListView.as_view()),
+    path("todos/<int:pk>/attachments/", todo_attachments_views.AttachmentListView.as_view()),
     path(
-        "todos/<int:pk>/attachments/<int:att_id>/", todo_attachments.AttachmentDetailView.as_view()
+        "todos/<int:pk>/attachments/<int:att_id>/",
+        todo_attachments_views.AttachmentDetailView.as_view(),
     ),
     path("todos/<int:pk>/series/", todo_series_views.SeriesView.as_view()),
     path("todos/cleanup/", todo_reminder_views.CleanupSettingsView.as_view()),
     path("todos/<int:pk>/reminders/", todo_reminder_views.ReminderSettingsView.as_view()),
     path("todos/orphans/", todo_views.OrphanTasksView.as_view()),
     path("todos/<int:pk>/take-over/", todo_views.TakeOverView.as_view()),
-    path("todos/<int:pk>/portal/", todo_portal.PublicationView.as_view()),
+    path("todos/<int:pk>/portal/", todo_portal_views.PublicationView.as_view()),
     path("todos/events/", EventChoicesView.as_view()),
     path("todos/choices/", todo_views.TodoChoicesView.as_view()),
     path("todos/", todo_views.TodoListView.as_view()),
@@ -560,7 +571,7 @@ org_patterns = [
     ),
     path(
         "billing/partners/<int:pk>/fields/",
-        partner_fields.PartnerFieldsView.as_view(),
+        partner_field_views.PartnerFieldsView.as_view(),
         name="billing-partner-fields",
     ),
     path("billing/partners/<int:partner_pk>/", include(partner_router.urls)),
@@ -602,11 +613,11 @@ org_patterns = [
     path("accounts/", accounts_view.AccountsView.as_view(), name="accounts"),
     path("accounts/resend/", accounts_view.AccountsResendView.as_view(), name="accounts-resend"),
     path("change-requests/", portal_views.ChangeRequestListView.as_view(), name="change-requests"),
-    path("open-tasks/", open_tasks.OpenTasksView.as_view(), name="open-tasks"),
+    path("open-tasks/", open_task_views.OpenTasksView.as_view(), name="open-tasks"),
     path("home-tiles/", hometiles_views.OrgHomeTilesView.as_view(), name="home-tiles"),
     path("menu-layout/", menu_views.MenuLayoutView.as_view(), name="menu-layout"),
     path("menu-layout/undo/", menu_views.MenuLayoutUndoView.as_view(), name="menu-layout-undo"),
-    path("setup-status/", setup_status.SetupStatusView.as_view(), name="setup-status"),
+    path("setup-status/", setup_status_views.SetupStatusView.as_view(), name="setup-status"),
     path(
         "change-requests/<int:pk>/decide/",
         portal_views.ChangeRequestDecisionView.as_view(),
@@ -1142,11 +1153,11 @@ urlpatterns = [
     path("portal/<int:access_id>/music/absences/", OwnAbsences.as_view()),
     path(
         "depts/<int:dept_id>/todos/<int:pk>/attachments/",
-        todo_attachments.AttachmentListView.as_view(),
+        todo_attachments_views.AttachmentListView.as_view(),
     ),
     path(
         "depts/<int:dept_id>/todos/<int:pk>/attachments/<int:att_id>/",
-        todo_attachments.AttachmentDetailView.as_view(),
+        todo_attachments_views.AttachmentDetailView.as_view(),
     ),
     path("depts/<int:dept_id>/todos/<int:pk>/series/", todo_series_views.SeriesView.as_view()),
     path("depts/<int:dept_id>/todos/<int:pk>/progress/", todo_cross_views.ProgressView.as_view()),
@@ -1162,7 +1173,7 @@ urlpatterns = [
     ),
     path("depts/<int:dept_id>/todos/orphans/", todo_views.OrphanTasksView.as_view()),
     path("depts/<int:dept_id>/todos/<int:pk>/take-over/", todo_views.TakeOverView.as_view()),
-    path("depts/<int:dept_id>/todos/<int:pk>/portal/", todo_portal.PublicationView.as_view()),
+    path("depts/<int:dept_id>/todos/<int:pk>/portal/", todo_portal_views.PublicationView.as_view()),
     path("depts/<int:dept_id>/todos/<int:pk>/remote/", todo_remote.RemoteSharesView.as_view()),
     path(
         "depts/<int:dept_id>/todos/<int:pk>/remote-files/<int:att_id>/",
@@ -1173,14 +1184,14 @@ urlpatterns = [
     path("me/todos/preferences/", todo_views.TodoPreferencesView.as_view()),
     path("depts/<int:dept_id>/todos/", todo_views.TodoListView.as_view()),
     path("depts/<int:dept_id>/todos/<int:pk>/", todo_views.TodoDetailView.as_view()),
-    path("portal/<int:access_id>/company/", billing_company_portal.CompanyView.as_view()),
+    path("portal/<int:access_id>/company/", billing_company_portal_views.CompanyView.as_view()),
     path(
         "portal/<int:access_id>/company/<int:pk>/report/",
-        billing_company_portal.CompanyReportView.as_view(),
+        billing_company_portal_views.CompanyReportView.as_view(),
     ),
     path(
         "portal/<int:access_id>/company/<int:pk>/members/<int:link_id>/end/",
-        billing_company_portal.CompanyEndView.as_view(),
+        billing_company_portal_views.CompanyEndView.as_view(),
     ),
     path("portal/<int:access_id>/bookings/", booking_portal.ListView.as_view()),
     path("portal/<int:access_id>/meetings/", meeting_portal.ListView.as_view()),
@@ -1244,19 +1255,19 @@ urlpatterns = [
     ),
     path(
         "portal/<int:access_id>/todos/",
-        needs_module("todos", todo_portal.PortalTaskListView.as_view()),
+        needs_module("todos", todo_portal_views.PortalTaskListView.as_view()),
     ),
     path(
         "portal/<int:access_id>/todos/<int:pk>/remote-files/<int:att_id>/",
-        needs_module("todos", todo_portal.PortalRemoteFileView.as_view()),
+        needs_module("todos", todo_portal_views.PortalRemoteFileView.as_view()),
     ),
     path(
         "portal/<int:access_id>/todos/<int:pk>/",
-        needs_module("todos", todo_portal.PortalTaskDetailView.as_view()),
+        needs_module("todos", todo_portal_views.PortalTaskDetailView.as_view()),
     ),
     path(
         "portal/<int:access_id>/todos/<int:pk>/attachments/<int:att_id>/",
-        needs_module("todos", todo_portal.PortalTaskFileView.as_view()),
+        needs_module("todos", todo_portal_views.PortalTaskFileView.as_view()),
     ),
     path("me/todos/export/", todo_views.PersonalExportView.as_view()),
     path("health/", views.health, name="health"),
@@ -1290,7 +1301,7 @@ urlpatterns = [
     *admission_urls.public_patterns,
     *expense_urls.public_patterns,
     *feeproof_urls.public_patterns,
-    path("public/rsvp/<str:token>/", rsvp_link.PublicRsvpView.as_view(), name="public-rsvp"),
+    path("public/rsvp/<str:token>/", rsvp_link_views.PublicRsvpView.as_view(), name="public-rsvp"),
     # Öffentliche Anmeldung zu Terminen (Stufe A4)
     path(
         "public/registration/confirm/<str:token>/",
@@ -1333,11 +1344,13 @@ urlpatterns = [
         name="public-registration",
     ),
     path(
-        "public/survey/<str:token>/", survey_link.PublicSurveyView.as_view(), name="public-survey"
+        "public/survey/<str:token>/",
+        survey_link_views.PublicSurveyView.as_view(),
+        name="public-survey",
     ),
     path(
         "public/rsvp/<str:token>/attachments/<int:att_id>/",
-        rsvp_link.PublicRsvpAttachmentView.as_view(),
+        rsvp_link_views.PublicRsvpAttachmentView.as_view(),
         name="public-rsvp-attachment",
     ),
     *competition_urls.public_patterns,
@@ -1413,11 +1426,11 @@ urlpatterns = [
         name="my-letterhead-dismiss",
     ),
     path("me/password/", self_service.PasswordView.as_view(), name="my-password"),
-    path("me/confirm/", step_up.StepUpView.as_view(), name="my-step-up"),
-    path("me/passkeys/", passkeys.PasskeyListView.as_view(), name="my-passkeys"),
+    path("me/confirm/", step_up_views.StepUpView.as_view(), name="my-step-up"),
+    path("me/passkeys/", passkey_views.PasskeyListView.as_view(), name="my-passkeys"),
     path(
         "public/passkey-elsewhere/",
-        passkeys.PasskeyElsewhereView.as_view(),
+        passkey_views.PasskeyElsewhereView.as_view(),
         name="public-passkey-elsewhere",
     ),
     path("me/email/", self_service.EmailChangeView.as_view(), name="my-email"),
@@ -1438,7 +1451,7 @@ urlpatterns = [
     path("me/learning/", learning.LearningView.as_view(), name="my-learning"),
     path("me/appearance/", appearance.AppearanceView.as_view(), name="my-appearance"),
     path("me/session/", session_info.SessionInfoView.as_view(), name="my-session"),
-    path("me/home-actions/", home_actions.HomeActionsView.as_view(), name="my-home-actions"),
+    path("me/home-actions/", home_action_views.HomeActionsView.as_view(), name="my-home-actions"),
     path("help/feedback/", help_feedback.HelpFeedbackView.as_view(), name="help-feedback"),
     path(
         "help/search-miss/",
@@ -1612,11 +1625,13 @@ urlpatterns = [
     path("platform/settings/", org_views.PlatformSettingsView.as_view(), name="platform-settings"),
     path("platform/icon/", org_views.PlatformIconView.as_view(), name="platform-icon"),
     path("platform/update/", org_views.PlatformUpdateView.as_view(), name="platform-update"),
-    path("platform/decoys/", decoys.PlatformDecoysView.as_view(), name="platform-decoys"),
-    path("platform/decoys/<int:pk>/", decoys.PlatformDecoyView.as_view(), name="platform-decoy"),
+    path("platform/decoys/", decoy_views.PlatformDecoysView.as_view(), name="platform-decoys"),
+    path(
+        "platform/decoys/<int:pk>/", decoy_views.PlatformDecoyView.as_view(), name="platform-decoy"
+    ),
     path(
         "platform/decoy-hits/",
-        decoys.PlatformDecoyHitsView.as_view(),
+        decoy_views.PlatformDecoyHitsView.as_view(),
         name="platform-decoy-hits",
     ),
     path(

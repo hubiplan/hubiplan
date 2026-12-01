@@ -21,8 +21,8 @@ from reportlab.lib.units import mm
 from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from core.logobox import logo_size
+from customfields.definitions import definitions_for
 from customfields.models import FieldValue, format_year_range
-from customfields.views import definitions_for
 from members.duration import jubilees_between
 from members.listing import filter_members, member_queryset, member_rows
 from organizations.models import Organization
@@ -371,11 +371,7 @@ def build(job) -> tuple[bytes, str, int]:
     """Erzeugt die Datei eines Exportauftrags: (Inhalt, Dateiname, Zeilen)."""
     org = job.organization
     if job.kind == "federation_members":
-        from members.federation_views import (
-            federation_queryset,
-            federation_rows,
-            filter_federation,
-        )
+        from members.federation import federation_queryset, federation_rows, filter_federation
 
         qs = filter_federation(federation_queryset(org), job.filters)
         rows = federation_rows(list(qs), full_names=True)

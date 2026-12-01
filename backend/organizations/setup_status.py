@@ -9,11 +9,7 @@ Fortschritt „9 von 12 erledigt“; fehlen welche, erscheinen sie unter „Zu e
 from __future__ import annotations
 
 from django.utils.translation import gettext, ngettext
-from drf_spectacular.utils import extend_schema
-from rest_framework.response import Response
-from rest_framework.views import APIView
 
-from access.api_base import OrgScopedMixin
 from access.catalog import SETTINGS_VIEW, THEME_VIEW
 
 from .models import Organization
@@ -107,11 +103,3 @@ def setup_tasks(org: Organization, perms: set[str]) -> list[dict]:
             "paths": open_points,
         }
     ]
-
-
-@extend_schema(responses=dict)
-class SetupStatusView(OrgScopedMixin, APIView):
-    """Stand der Einrichtung je Punkt, nach den Rechten des Benutzers."""
-
-    def get(self, request, org_id: int):
-        return Response({"items": setup_status(self.org, self.org_permissions)})

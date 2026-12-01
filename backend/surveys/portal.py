@@ -23,7 +23,7 @@ SHOW_CLOSED = datetime.timedelta(days=90)
 
 
 def portal_access(user, access_id):
-    from portal.views import _portal_access
+    from portal.access import _portal_access
 
     with user_view(user.pk):
         access = _portal_access(user, access_id)

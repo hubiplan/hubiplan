@@ -25,7 +25,8 @@ from organizations.imprint import ensure as ensure_imprint
 
 from . import guest_scores
 from .availability import Availability, interval
-from .guest import GuestAccessView, GuestThrottle, NoStore, token_hash
+from .guest import GuestThrottle, NoStore, token_hash
+from .guest_views import GuestAccessView
 from .models import Musician, RehearsalGuestAccess, RehearsalInvitation
 from .practice import occurrence, save_response, visible_events
 from .practice_programs import program_for, with_programs

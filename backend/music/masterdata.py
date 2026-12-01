@@ -16,7 +16,8 @@ from core.i18n import language_of
 from core.tenancy import tenant_context
 
 from .models import FORMATIONS, Assignment, PerformanceKind, Uniform
-from .views import MusicViewSet, ScopedSerializer
+from .serializers import ScopedSerializer
+from .views import MusicViewSet
 
 MAX_CHECKLIST = 30
 
@@ -193,7 +194,7 @@ class OwnUniformImage(APIView):
     """Bild der Uniform für eingeteilte Musiker im Mitgliederbereich."""
 
     def get(self, request, access_id, pk):
-        from portal.views import _portal_access
+        from portal.access import _portal_access
 
         access = _portal_access(request.user, access_id)
         if "music" not in access.organization.enabled_modules:

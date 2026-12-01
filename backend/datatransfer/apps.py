@@ -14,8 +14,8 @@ class DatatransferConfig(AppConfig):
 
 def _export_department(club, user, unit, *, with_files, extra):
     """Export einer Untereinheit für die Ausgliederung (Verbund)."""
+    from .exports import start_export
     from .models import TransferJob
-    from .views import start_export
 
     return start_export(
         club,

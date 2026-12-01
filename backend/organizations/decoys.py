@@ -39,17 +39,13 @@ from django.db.models import F
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
 from django.utils.translation import gettext
-from drf_spectacular.utils import extend_schema
 from rest_framework import serializers
-from rest_framework.response import Response
-from rest_framework.views import APIView
 
 from core import alarm, ratelimit
 from core.tenancy import rls_bypass
 
 from . import facts, steps
 from .models import DecoyHit, Organization
-from .views import IsPlatformAdmin
 
 logger = logging.getLogger(__name__)
 
@@ -413,46 +409,3 @@ def _domain() -> str:
 
     found = list(settings.INBOUND_DOMAINS)
     return found[0] if found else ""
-
-
-class _CreateSerializer(serializers.Serializer):
-    email = serializers.CharField(required=False, allow_blank=True, max_length=254)
-
-
-@extend_schema(request=_CreateSerializer, responses=dict)
-class PlatformDecoysView(APIView):
-    """GET: Köder und Auslösungen. POST: Köder anlegen."""
-
-    permission_classes = [IsPlatformAdmin]
-
-    def get(self, request):
-        return Response(state())
-
-    def post(self, request):
-        data = _CreateSerializer(data=request.data)
-        data.is_valid(raise_exception=True)
-        create(data.validated_data.get("email", ""))
-        return Response(state(), status=201)
-
-
-@extend_schema(request=None, responses=dict)
-class PlatformDecoyView(APIView):
-    """DELETE: einen Köder entfernen."""
-
-    permission_classes = [IsPlatformAdmin]
-
-    def delete(self, request, pk: int):
-        delete(pk)
-        return Response(state())
-
-
-@extend_schema(request=None, responses=dict)
-class PlatformDecoyHitsView(APIView):
-    """DELETE: alle Auslösungen entfernen (geklärt)."""
-
-    permission_classes = [IsPlatformAdmin]
-
-    def delete(self, request):
-        with rls_bypass():
-            DecoyHit.objects.all().delete()
-        return Response(state())

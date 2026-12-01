@@ -84,7 +84,7 @@ def open_checkin(meeting: Meeting, *, open_: bool, remote: bool | None) -> None:
 
 
 def _record(meeting: Meeting, membership) -> Attendance:
-    from .views import person_name
+    from .attendance import person_name
 
     record_, _created = Attendance.objects.get_or_create(
         meeting=meeting,
@@ -100,7 +100,7 @@ def _record(meeting: Meeting, membership) -> Attendance:
 
 def check_in(meeting: Meeting, membership, *, mode: str) -> Attendance:
     """Mitglied als anwesend eintragen (per Code im Saal oder aus der Ferne)."""
-    from .views import unconfirm
+    from .attendance import unconfirm
 
     if membership.person.is_organization:
         raise ValidationError(
@@ -124,7 +124,7 @@ def check_in(meeting: Meeting, membership, *, mode: str) -> Attendance:
 
 
 def check_out(meeting: Meeting, membership) -> None:
-    from .views import unconfirm
+    from .attendance import unconfirm
 
     record_ = meeting.attendance.filter(membership=membership).first()
     if record_ is None or record_.status != Attendance.Status.PRESENT:
@@ -378,7 +378,7 @@ def tally(poll: Poll) -> list[dict]:
 
 def apply_result(poll: Poll) -> Resolution:
     """Ergebnis einer beendeten Abstimmung als Beschluss oder Wahl übernehmen."""
-    from .views import unconfirm
+    from .attendance import unconfirm
 
     if poll.status != Poll.Status.CLOSED:
         raise ValidationError({"detail": _("Die Abstimmung ist noch nicht beendet.")})

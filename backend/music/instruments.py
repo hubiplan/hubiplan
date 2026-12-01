@@ -14,7 +14,8 @@ from audit.log import record
 
 from .instrument_list import USERS, ensure_defaults, key, lookup, usage
 from .models import INSTRUMENT_GROUPS, Instrument
-from .views import MusicViewSet, ScopedSerializer
+from .serializers import ScopedSerializer
+from .views import MusicViewSet
 
 
 class InstrumentSerializer(ScopedSerializer):

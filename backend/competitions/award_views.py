@@ -402,7 +402,7 @@ class PortalResultsView(APIView):
 
     def get(self, request, access_id: int):
         from core.tenancy import tenant_context
-        from portal.views import _portal_access
+        from portal.access import _portal_access
 
         access = _portal_access(request.user, access_id)
         club = access.organization

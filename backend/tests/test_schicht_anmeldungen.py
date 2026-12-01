@@ -10,7 +10,7 @@ from members import auskunft
 from organizations import facts, setup_status, steps
 from outbox import rate
 from peering import spinoff
-from website import upload_views
+from website import upload_grants
 
 
 def test_zugaenge_ausserhalb_der_rollen_sind_angemeldet():
@@ -22,12 +22,12 @@ def test_auskunft_kennt_die_ki_assistenten():
 
 
 def test_hochladelinks_der_assistenten_werden_geprueft():
-    assert upload_views._grant_checks
+    assert upload_grants._grant_checks
 
 
 def test_hochladelink_ohne_pruefung_gilt_nicht(monkeypatch):
-    monkeypatch.setattr(upload_views, "_grant_checks", [])
-    assert upload_views._grant_ok(object()) is False
+    monkeypatch.setattr(upload_grants, "_grant_checks", [])
+    assert upload_grants._grant_ok(object()) is False
 
 
 def test_einrichtungspunkte_und_stundengrenze_sind_angemeldet():

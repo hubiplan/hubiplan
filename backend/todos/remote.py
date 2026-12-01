@@ -18,7 +18,7 @@ from peering import services, transport
 from peering.models import Coupling
 
 from .models import Todo, TodoRemoteShare, TodoRemoteTask, TodoSeries
-from .views import TodoInput
+from .serializers import TodoInput
 
 LIMIT = 100
 CHUNK = 1024 * 1024
@@ -169,7 +169,7 @@ class SnapshotInput(serializers.Serializer):
             ):
                 raise serializers.ValidationError(gettext("Ungültiger Aufgabendateieintrag."))
         if attrs.get("series") is not None:
-            from .series_views import SeriesInput
+            from .series_data import SeriesInput
 
             rule = attrs["series"]
             if (

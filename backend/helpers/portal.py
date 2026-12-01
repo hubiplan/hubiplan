@@ -25,7 +25,7 @@ from .models import HelperPlan, Shift, ShiftAssignment
 
 
 def portal_access(user, access_id):
-    from portal.views import _portal_access
+    from portal.access import _portal_access
 
     with user_view(user.pk):
         access = _portal_access(user, access_id)

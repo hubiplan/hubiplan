@@ -11,13 +11,13 @@ from django.urls import path
 from changes import views as change_views
 from events import views as event_views
 from portal import views as portal_views
-from todos import attachments as todo_attachments
+from todos import attachment_views as todo_attachments_views
 from todos import cross_views as todo_cross_views
 from todos import reminder_views as todo_reminder_views
 from todos import remote_views as todo_remote
 from todos import series_views as todo_series_views
 from todos import views as todo_views
-from todos.event_links import EventChoicesView
+from todos.event_views import EventChoicesView
 
 from .admin_api import for_app
 from .admin_urls import booking_patterns, meeting_patterns
@@ -37,10 +37,12 @@ urlpatterns = [
         "todos/<int:pk>/changes/<uuid:set_id>/undo/",
         for_app(todo_cross_views.TaskUndoView).as_view(),
     ),
-    path("todos/<int:pk>/attachments/", for_app(todo_attachments.AttachmentListView).as_view()),
+    path(
+        "todos/<int:pk>/attachments/", for_app(todo_attachments_views.AttachmentListView).as_view()
+    ),
     path(
         "todos/<int:pk>/attachments/<int:att_id>/",
-        for_app(todo_attachments.AttachmentDetailView).as_view(),
+        for_app(todo_attachments_views.AttachmentDetailView).as_view(),
     ),
     path("todos/<int:pk>/series/", for_app(todo_series_views.SeriesView).as_view()),
     path("todos/<int:pk>/reminders/", for_app(todo_reminder_views.ReminderSettingsView).as_view()),
