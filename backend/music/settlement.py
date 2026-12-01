@@ -2,9 +2,7 @@
 
 from decimal import Decimal
 
-from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
-from django.db.models import Sum
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.translation import gettext
@@ -14,25 +12,21 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import AuditMixin, OrgScopedMixin
-from access.modules import module_on
 from audit.log import record
 from billing.einvoice_views import ElectronicInvoiceViewSet
 from billing.models import Invoice
 from billing.serializers import InvoiceDetailSerializer
 from changes import idempotency
-from finance.models import Booking
-from finance.services import ensure_open, lock_bank_sources
+from finance.services import lock_bank_sources
 
+from . import settlement_actions as actions
 from .models import (
-    Assignment,
     FeeTemplate,
     MusicianClaim,
-    PayoutItem,
     Performance,
     PerformanceAccount,
-    PerformanceExpense,
-    PreviousPerformanceInvoice,
 )
+from .settlement_actions import paid_amount, total
 from .views import PerformanceViewSet
 
 
@@ -54,18 +48,6 @@ class ClaimInput(serializers.Serializer):
     expenses = money()
     attended = serializers.BooleanField()
     note = serializers.CharField(max_length=2000, allow_blank=True, default="")
-
-
-def total(claim):
-    return claim.fee + claim.allowance + claim.expenses
-
-
-def active_payments(claim):
-    return claim.payments.filter(booking__cancellation__isnull=True)
-
-
-def paid_amount(claim):
-    return active_payments(claim).aggregate(amount=Sum("booking__amount"))["amount"] or Decimal(0)
 
 
 class FeeTemplateInput(serializers.ModelSerializer):
@@ -262,283 +244,48 @@ class SettlementView(OrgScopedMixin, APIView):
         )
         action = request.data.get("action")
         if action != "payment":
-            try:
-                ensure_open(self.org, date=account.date)
-            except DjangoValidationError as exc:
-                raise serializers.ValidationError(exc.messages) from exc
+            actions.ensure_period_open(self.org, account.date)
         if action == "agreement":
-            if performance.engagement_documents.filter(kind="offer", status="accepted").exists():
-                raise serializers.ValidationError(
-                    gettext("Bitte zuerst die bestehende Zusage aufheben.")
-                )
-            if account.invoice_id and account.invoice.status != "draft":
-                raise serializers.ValidationError(
-                    gettext("Die Vereinbarung ist bereits mit einer Rechnung verbunden.")
-                )
+            actions.ensure_agreement_changeable(performance, account)
             data = AgreementInput(data=request.data)
             data.is_valid(raise_exception=True)
-            previous = {field: str(getattr(account, field)) for field in data.validated_data}
-            for field, value in data.validated_data.items():
-                setattr(account, field, value)
-            account.save()
-            record(
-                self.org,
-                request.user,
-                "update",
-                account,
-                {
-                    "Vereinbarung": [
-                        previous,
-                        {field: str(getattr(account, field)) for field in data.validated_data},
-                    ]
-                },
-            )
+            actions.set_agreement(self.org, request.user, account, data.validated_data)
         elif action == "replace_invoice":
             if (
                 "billing" not in self.org.enabled_modules
                 or "billing.edit" not in self.org_permissions
             ):
                 raise PermissionDenied()
-            if not account.invoice_id or account.invoice.status != "cancelled":
-                raise serializers.ValidationError(
-                    gettext("Bitte die Veranstalterrechnung zuerst stornieren.")
-                )
-            PreviousPerformanceInvoice.objects.create(
-                organization=self.org, account=account, invoice=account.invoice
-            )
-            record(
-                self.org,
-                request.user,
-                "update",
-                account,
-                {"Frühere Rechnung": [None, account.invoice_id]},
-            )
-            account.invoice = None
-            account.save(update_fields=["invoice"])
+            actions.replace_invoice(self.org, request.user, account)
         elif action == "batch_claims":
             key = idempotency.claim(request, f"music.claims.{self.org.pk}.{pk}", required=True)
             if key.done:
                 return Response(account_data(account))
             data = BatchClaims(data=request.data)
             data.is_valid(raise_exception=True)
-            template = get_object_or_404(
-                FeeTemplate.objects.select_for_update(),
-                organization=self.org,
-                active=True,
-                pk=data.validated_data["template"],
+            created = actions.create_claims(
+                self.org,
+                request.user,
+                performance,
+                data.validated_data["template"],
+                data.validated_data["rows"],
             )
-            rows = data.validated_data["rows"]
-            ids = [r["assignment"] for r in rows]
-            available = set(
-                Assignment.objects.filter(
-                    organization=self.org, performance__in=performance.group(), pk__in=ids
-                ).values_list("pk", flat=True)
-            )
-            if (
-                len(ids) != len(set(ids))
-                or available != set(ids)
-                or MusicianClaim.objects.filter(assignment_id__in=ids).exists()
-            ):
-                raise serializers.ValidationError(
-                    gettext(
-                        "Bitte nur Einteilungen dieses Auftritts "
-                        "ohne vorhandene Vergütung auswählen."
-                    )
-                )
-            for row in rows:
-                claim = MusicianClaim.objects.create(
-                    organization=self.org,
-                    assignment_id=row["assignment"],
-                    fee=template.fee,
-                    allowance=template.allowance,
-                    expenses=0,
-                    attended=row["attended"],
-                )
-                record(
-                    self.org,
-                    request.user,
-                    "create",
-                    claim,
-                    {"Vergütungsvorlage": [None, template.pk], "Teilnahme": [None, claim.attended]},
-                )
-            key.remember({"created": len(rows)})
+            key.remember({"created": created})
         elif action == "claim":
             data = ClaimInput(data=request.data)
             data.is_valid(raise_exception=True)
             values = dict(data.validated_data)
-            assignment = get_object_or_404(
-                Assignment,
-                pk=values.pop("assignment"),
-                performance__in=performance.group(),
-                organization=self.org,
-            )
-            claim, _ = MusicianClaim.objects.get_or_create(
-                organization=self.org, assignment=assignment
-            )
-            if claim.status != "draft":
-                raise serializers.ValidationError(
-                    gettext("Freigegebene Vergütungen sind unveränderbar.")
-                )
-            previous = {field: str(getattr(claim, field)) for field in values}
-            for field, value in values.items():
-                setattr(claim, field, value)
-            claim.save()
-            record(
-                self.org,
-                request.user,
-                "update",
-                claim,
-                {
-                    "Vergütung": [
-                        previous,
-                        {field: str(getattr(claim, field)) for field in values},
-                    ],
-                    "Teilnahme": [None, claim.attended],
-                    "Vermerk": [None, claim.note],
-                },
-            )
+            actions.set_claim(self.org, request.user, performance, values.pop("assignment"), values)
         elif action in ("approve", "void", "reopen"):
-            claim = get_object_or_404(
-                MusicianClaim,
-                pk=request.data.get("claim"),
-                assignment__performance__in=performance.group(),
-                organization=self.org,
-            )
-            if PayoutItem.objects.filter(claim=claim, released=False).exists():
-                raise serializers.ValidationError(
-                    gettext("Bitte zuerst den Zahlungslauf aufheben.")
-                )
-            if active_payments(claim).exists():
-                raise serializers.ValidationError(
-                    gettext("Bitte zuerst die Auszahlung in der Kasse stornieren.")
-                )
-            previous_status = claim.status
-            if action == "approve":
-                day = claim.assignment.performance.event
-                if (
-                    claim.status != "draft"
-                    or not claim.attended
-                    or total(claim) <= 0
-                    or day.is_cancelled
-                    or day.ends_at > timezone.now()
-                ):
-                    raise serializers.ValidationError(
-                        gettext(
-                            "Freigabe erst nach dem Auftritt mit bestätigter Teilnahme "
-                            "und positivem Betrag."
-                        )
-                    )
-                claim.status, claim.approved_by, claim.approved_at = (
-                    "approved",
-                    request.user,
-                    timezone.now(),
-                )
-            elif action == "reopen":
-                if claim.status != "void":
-                    raise serializers.ValidationError(
-                        gettext("Bitte die Vergütung zuerst aufheben.")
-                    )
-                claim.status = "draft"
-                claim.approved_by, claim.approved_at = None, None
-            else:
-                claim.status = "void"
-            claim.save()
-            record(
-                self.org,
-                request.user,
-                "update",
-                claim,
-                {"Freigabe": [previous_status, claim.status]},
+            actions.change_claim_status(
+                self.org, request.user, performance, action, request.data.get("claim")
             )
         elif action == "payment":
             booking_id = serializers.IntegerField(min_value=1).run_validation(
                 request.data.get("booking")
             )
-            booking = get_object_or_404(
-                Booking.objects.select_for_update(), pk=booking_id, organization=self.org
-            )
-            claim_id = request.data.get("claim")
-            claim = (
-                get_object_or_404(
-                    MusicianClaim,
-                    pk=claim_id,
-                    assignment__performance__in=performance.group(),
-                    organization=self.org,
-                )
-                if claim_id
-                else None
-            )
-            existing = PerformanceExpense.objects.filter(booking=booking).first()
-            if (
-                existing
-                and existing.account_id == account.pk
-                and existing.claim_id == (claim.pk if claim else None)
-            ):
-                return Response(account_data(account))
-            if (
-                existing
-                or booking.kind != "expense"
-                or booking.cancels_id
-                or hasattr(booking, "cancellation")
-                or hasattr(booking, "incoming_invoice")
-                or hasattr(booking, "payment")
-            ):
-                raise serializers.ValidationError(
-                    gettext("Diese Ausgabe ist bereits zugeordnet oder nicht verwendbar.")
-                )
-            if claim and (
-                claim.status != "approved"
-                or booking.amount <= 0
-                or booking.amount > total(claim) - paid_amount(claim)
-            ):
-                raise serializers.ValidationError(
-                    gettext(
-                        "Die Auszahlung muss positiv sein und darf den offenen "
-                        "Vergütungsbetrag nicht übersteigen."
-                    )
-                )
-            try:
-                ensure_open(self.org, date=booking.date)
-            except DjangoValidationError as exc:
-                raise serializers.ValidationError(exc.messages) from exc
-            payout_item = (
-                PayoutItem.objects.filter(claim=claim, released=False).select_related("run").first()
-                if claim
-                else None
-            )
-            if payout_item and (
-                payout_item.expense_id
-                or booking.amount != payout_item.amount
-                or booking.account_id != payout_item.run.bank_account_id
-                or not payout_item.run.exported_at
-            ):
-                raise serializers.ValidationError(
-                    gettext("Die Buchung muss zum exportierten Zahlungslauf passen.")
-                )
-            expense = PerformanceExpense.objects.create(
-                organization=self.org, account=account, claim=claim, booking=booking
-            )
-            if claim and not booking.allowance and module_on(self.org, "tax"):
-                # Vergütung an Musiker: künstlerische Tätigkeit, zählt gegen den
-                # Übungsleiterfreibetrag des Musikers (Konzept vereinskasse-steuern, S3)
-                booking.allowance = Booking.Allowance.TRAINER
-                booking.save(update_fields=["allowance"])
-                record(
-                    self.org,
-                    request.user,
-                    "update",
-                    booking,
-                    {"Aufwandsvergütung": ["", str(Booking.Allowance.TRAINER.label)]},
-                )
-            if payout_item:
-                payout_item.expense = expense
-                payout_item.save(update_fields=["expense"])
-            record(
-                self.org,
-                request.user,
-                "update",
-                account,
-                {"Ausgabe": [None, booking.display_number]},
+            actions.assign_payment(
+                self.org, request.user, performance, account, booking_id, request.data.get("claim")
             )
         else:
             raise serializers.ValidationError(gettext("Unbekannte Abrechnungsaktion."))
