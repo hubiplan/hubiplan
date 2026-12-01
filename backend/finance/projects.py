@@ -222,3 +222,26 @@ def _comparison(series: ProjectSeries) -> dict:
 
 def comparison(series: ProjectSeries) -> dict:
     return _money(_comparison(series))
+
+
+def create_for_event(org, user, event) -> Project:
+    """Veranstaltung der Kasse mit Namen und Zeitraum des Termins anlegen."""
+    import datetime
+
+    from django.utils import timezone
+
+    from audit.log import record
+
+    start = timezone.localtime(event.starts_at).date()
+    end = timezone.localtime(event.ends_at).date() if event.ends_at else start
+    if event.all_day and end > start:
+        end -= datetime.timedelta(days=1)  # Ende ganztägig = Folgetag 0:00
+    project = Project.objects.create(
+        organization=org,
+        name=event.title[:200],
+        starts_on=start,
+        ends_on=end if end > start else None,
+        created_by=user,
+    )
+    record(org, user, "create", project, {"Name": [None, project.name]})
+    return project

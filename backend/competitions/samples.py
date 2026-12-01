@@ -91,3 +91,19 @@ def store(org, scoring: Scoring, keys, hits: list[dict]) -> int:
         )
         saved += 1
     return saved
+
+
+def delete_all(org, user) -> int:
+    """Alle Spiegelausschnitte des Vereins löschen und das an der Einwilligung festhalten."""
+    from audit.log import record
+
+    count, _ = PhotoSample.objects.filter(organization=org).delete()
+    if count:
+        record(
+            org,
+            user,
+            "delete",
+            PhotoSampleConsent.objects.get_or_create(organization=org)[0],
+            {"Spiegelausschnitte gelöscht": [str(count), "0"]},
+        )
+    return count

@@ -20,9 +20,11 @@ from . import bird, services
 from .models import (
     Competition,
     Hit,
+    Placing,
     Presence,
     Prize,
     Score,
+    ShootOff,
     Starter,
 )
 
@@ -313,3 +315,64 @@ def unit_members(org, comp: Competition, raw_unit) -> list:
         ({"membership": m.pk, "name": _person_name(m)} for m in rows),
         key=lambda r: r["name"],
     )
+
+
+def reset(org, user, comp: Competition, *, keep: bool) -> dict:
+    """Wettbewerb zurücksetzen: Werte, Schüsse, Stechen und Platzierungen löschen, Preise
+    leeren; ``keep`` behält die Starter. Gibt zurück, was gelöscht wurde."""
+    before = snapshot(comp)
+    counts = {
+        "Werte": Score.objects.filter(scoring__competition=comp).count(),
+        "Schüsse": comp.shots.count(),
+        "Starter": 0 if keep else comp.starters.count(),
+    }
+    Score.objects.filter(scoring__competition=comp).delete()
+    Hit.objects.filter(Q(program__competition=comp) | Q(scoring__competition=comp)).delete()
+    ShootOff.objects.filter(scoring__competition=comp).delete()
+    Placing.objects.filter(scoring__competition=comp).delete()
+    comp.prizes.update(
+        winner=None,
+        winner_name="",
+        shot_number=None,
+        shots_for=None,
+        shot=None,
+        fallen_at=None,
+    )
+    comp.shots.all().delete()
+    if keep:
+        comp.starters.exclude(presence="").update(presence="")
+    else:
+        comp.starters.all().delete()
+    comp.status = Competition.Status.PREPARATION
+    comp.total_shots = None
+    comp.generation += 1
+    comp.save(update_fields=["status", "total_shots", "generation", "updated_at"])
+    changes = diff(before, snapshot(comp))
+    changes["zurückgesetzt"] = [
+        ", ".join(f"{n} {k}" for k, n in counts.items() if n) or "nichts",
+        "Starter behalten" if keep else "Starter gelöscht",
+    ]
+    record(org, user, "update", comp, changes)
+    return counts
+
+
+def set_guests_adult(org, user, comp: Competition, wanted_starters: dict, wanted_prizes: dict):
+    """Gäste (Starter und Preisträger ohne Mitgliedschaft) als erwachsen oder jugendlich
+    kennzeichnen; die Angaben sind ``{id: erwachsen}``."""
+    for s in Starter.objects.filter(
+        competition=comp,
+        organization=org,
+        membership__isnull=True,
+        pk__in=wanted_starters,
+    ):
+        if s.guest_adult != wanted_starters[s.pk]:
+            before = snapshot(s)
+            s.guest_adult = wanted_starters[s.pk]
+            s.save(update_fields=["guest_adult", "updated_at"])
+            record(org, user, "update", s, diff(before, snapshot(s)))
+    for p in Prize.objects.filter(competition=comp, winner__isnull=True, pk__in=wanted_prizes):
+        if p.winner_adult != wanted_prizes[p.pk]:
+            before = snapshot(p)
+            p.winner_adult = wanted_prizes[p.pk]
+            p.save(update_fields=["winner_adult"])
+            record(org, user, "update", p, diff(before, snapshot(p)))

@@ -183,3 +183,67 @@ def competition_times(booking, competition):
     booking.repeat = "none"
     booking.repeat_interval = 1
     booking.repeat_until = None
+
+
+def skip_occurrence(booking: Booking, original, *, restore: bool) -> None:
+    """Einzelnen Termin einer Serie absagen oder (``restore``) wieder aufnehmen."""
+    from rest_framework.exceptions import ValidationError
+
+    from .models import BookingException
+
+    if restore:
+        booking.exceptions.filter(original_start=original).delete()
+    else:
+        if original not in {o for o, _b, _e in occurrences(booking)}:
+            raise ValidationError(_("Dieses Vorkommen gehört nicht zur Serie."))
+        BookingException.objects.get_or_create(
+            organization=booking.organization, booking=booking, original_start=original
+        )
+    booking.version += 1
+    booking.save()
+    rebuild(booking)
+
+
+def invoice_for(booking: Booking, user, amount) -> None:
+    """Rechnungsentwurf über die Miete an das Mitglied anlegen und an der Buchung vermerken."""
+    from audit.log import record
+    from billing import services as billing
+    from billing.models import Invoice, InvoiceLine
+
+    org = booking.organization
+    on = timezone.localdate()
+    cfg = billing.settings_for(org)
+    from .format import span_text
+
+    invoice = Invoice.objects.create(
+        organization=org,
+        recipient_kind=Invoice.Recipient.MEMBER,
+        membership=booking.member,
+        date=on,
+        due_date=on + datetime.timedelta(days=cfg.due_days),
+        subject=_("Miete {item}").format(item=booking.item.title)[:200],
+        created_by=user,
+        **billing.member_recipient(org, booking.member),
+    )
+    InvoiceLine.objects.create(
+        organization=org,
+        invoice=invoice,
+        position=0,
+        text=f"{booking.item.title}: {booking.title}"[:200],
+        detail=span_text(booking)[:200],
+        amount=amount,
+        membership=booking.member,
+        is_fee=False,
+    )
+    billing.recalc_total(invoice)
+    invoice.save(update_fields=["total", "updated_at"])
+    record(
+        org,
+        user,
+        "create",
+        invoice,
+        {"Rechnung": [None, f"Entwurf für {invoice.recipient_name.splitlines()[0]}"]},
+    )
+    booking.invoice = invoice
+    booking.version += 1
+    booking.save(update_fields=["invoice", "version", "updated_at"])

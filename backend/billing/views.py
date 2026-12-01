@@ -43,7 +43,6 @@ from .models import (
     FeeRate,
     FeeRun,
     Invoice,
-    InvoiceLine,
     Mandate,
     Payment,
     Rhythm,
@@ -816,57 +815,10 @@ class InvoiceViewSet(BillingMixin, viewsets.ModelViewSet):
         services.refresh_recipient(invoice)
         invoice.save()
         if "lines" in data:
-            self._save_lines(invoice, data["lines"])
+            services.save_lines(self.org, invoice, data["lines"])
         services.recalc_total(invoice)
         invoice.save(update_fields=["total", "updated_at"])
         return invoice
-
-    def _save_lines(self, invoice: Invoice, lines: list) -> None:
-        """Posten unter ihrer ID aktualisieren, neue anlegen, fehlende löschen.
-
-        Beitragsposten aus dem Beitragslauf behalten so ihre Herkunft (Mitglied, Beitrag),
-        sonst rechnete ein erneuter Lauf das Mitglied noch einmal ab. Wird dieselbe
-        Änderung wiederholt (z. B. nach Verbindungsabbruch), passt sie unverändert.
-        Unbekannte IDs (veralteter Stand) werden abgewiesen statt neu angelegt.
-        """
-        vat_on = services.settings_for(self.org).vat_enabled
-        existing = {line.pk: line for line in invoice.lines.all()}
-        sent_ids = [line.get("id") for line in lines if line.get("id")]
-        unknown = [i for i in sent_ids if i not in existing]
-        if unknown or len(sent_ids) != len(set(sent_ids)):
-            raise serializers.ValidationError(
-                {
-                    "lines": gettext(
-                        "Die Posten wurden inzwischen geändert. Bitte die Rechnung neu laden."
-                    )
-                }
-            )
-        keep = set(sent_ids)
-        invoice.lines.exclude(pk__in=keep).delete()
-        for n, line in enumerate(lines):
-            vat_rate = (line.get("vat_rate") or None) if vat_on else None
-            prev = existing.get(line.get("id") or 0)
-            if prev is not None:
-                prev.position = n
-                prev.text = line["text"]
-                prev.detail = line.get("detail", "")
-                prev.amount = line["amount"]
-                prev.vat_rate = vat_rate
-                if not prev.is_fee:
-                    prev.membership = invoice.membership
-                prev.save()
-            else:
-                InvoiceLine.objects.create(
-                    organization=self.org,
-                    invoice=invoice,
-                    position=n,
-                    text=line["text"],
-                    detail=line.get("detail", ""),
-                    amount=line["amount"],
-                    vat_rate=vat_rate,
-                    membership=invoice.membership,
-                    is_fee=False,
-                )
 
     @transaction.atomic
     def create(self, request, org_id: int):

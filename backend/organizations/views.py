@@ -32,13 +32,12 @@ from access.models import Role, RoleAssignment
 from access.permissions import is_platform_admin
 from access.reorder import reorder_response
 from accounts import step_up
-from accounts.models import User
 from audit.log import diff, record, snapshot
 from core import update_check, virenscan
 from core.ratelimit import too_many
 from core.tenancy import rls_bypass, set_rls, tenant_context
 
-from . import facts, homepage_preview, steps
+from . import facts, homepage_preview, steps, workspace_role
 from .addresses import forget_hosts
 from .models import Department, DepartmentRole, InstanceAddress, Organization, PlatformSettings
 from .serializers import (
@@ -684,25 +683,12 @@ class PlatformBoardView(APIView):
         data = BoardMemberSerializer(data=request.data)
         data.is_valid(raise_exception=True)
         email = data.validated_data["email"].lower()
-        user, created = User.objects.get_or_create(email=email)
-        if created:
-            user.set_unusable_password()
-            user.first_name = data.validated_data.get("first_name", "").strip()
-            user.last_name = data.validated_data.get("last_name", "").strip()
-            user.save(update_fields=["password", "first_name", "last_name"])
-        with tenant_context(org.pk):
-            role, _ = Role.objects.get_or_create(
-                organization=org,
-                name=DEFAULT_BOARD_ROLE,
-                defaults={"permissions": board_codes(org.type)},
-            )
-            assignment = RoleAssignment.objects.create(organization=org, role=role, user=user)
-        record(
+        user, created, role = workspace_role.add_board_member(
             org,
             request.user,
-            "create",
-            assignment,
-            {**diff({}, snapshot(assignment)), "vergeben durch": [None, "Plattformverwaltung"]},
+            email,
+            data.validated_data.get("first_name", ""),
+            data.validated_data.get("last_name", ""),
         )
         _tell_board(org, user, role.name, request.user)
         invited = False

@@ -110,3 +110,39 @@ def iban_changed(partner: BusinessPartner | None, data: dict) -> bool:
     stored = partner_iban(partner)
     given = norm_iban((data or {}).get("iban"))
     return bool(stored and given and stored != given)
+
+
+def create_from(org, user, item, name: str) -> BusinessPartner:
+    """Aus den gelesenen Angaben der Rechnung einen Geschäftspartner anlegen und zuordnen."""
+    from django.utils import timezone
+
+    from audit.log import record
+
+    from .partners import next_number
+
+    details = {"name": name}
+    if vat := str(item.data.get("seller_vat_id") or "").strip():
+        details["vat_id"] = vat[:40]
+    if item.mail_id and item.mail.sender:
+        details["email"] = item.mail.sender
+    bank = {}
+    if iban := norm_iban(item.data.get("iban")):
+        bank = {
+            "iban": iban,
+            "changed_at": timezone.now().isoformat(),
+            "changed_by": user.get_full_name() or user.email,
+        }
+    partner = BusinessPartner.objects.create(
+        organization=org,
+        name=name,
+        kind=BusinessPartner.Kind.COMPANY,
+        roles=[BusinessPartner.Role.SUPPLIER],
+        number=next_number(org),
+        details=details,
+        bank=bank,
+    )
+    record(org, user, "create", partner, {"Geschäftspartner": [None, name]})
+    item.partner = partner
+    item.save(update_fields=["partner"])
+    record(org, user, "update", item, {"Geschäftspartner": [None, name]})
+    return partner

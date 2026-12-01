@@ -884,3 +884,17 @@ def file_entries(todo):
         for f in mapping.payload.get("files", [])
         if (todo.sequence_no or 1) == 1 or f.get("future")
     ]
+
+
+def set_share(org, todo: Todo, coupling: Coupling, values: dict) -> TodoRemoteShare:
+    """Freigabe der Aufgabe an die gekoppelte Einheit setzen und an der Aufgabe vermerken."""
+    share, _ = TodoRemoteShare.objects.update_or_create(
+        todo=todo, coupling=coupling, defaults={"organization": org, **values}
+    )
+    share.revision += 1
+    share.save(update_fields=["revision"])
+    if share.active:
+        todo.shared = True
+    todo.version += 1
+    todo.save(update_fields=["shared", "version", "updated_at"])
+    return share

@@ -560,14 +560,7 @@ class DomainDetailView(_WebsiteMixin, APIView):
     @transaction.atomic
     def delete(self, request, org_id: int, pk: int):
         domain = self.domain(pk)
-        website = domain.website
-        record(self.org, request.user, "delete", domain, diff(snapshot(domain), {}))
-        domain.delete()
-        if domain.is_primary:
-            first = website.domains.first()
-            if first is not None:
-                first.is_primary = True
-                first.save(update_fields=["is_primary"])
+        services.remove_domain(self.org, request.user, domain)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

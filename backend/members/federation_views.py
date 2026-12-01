@@ -10,16 +10,15 @@ from __future__ import annotations
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils.translation import gettext
-from rest_framework import serializers
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
-from audit.log import diff, record, snapshot
+from audit.log import record
 
-from . import services
+from . import federation
 from .federation import federation_queryset, federation_rows, filter_federation
 from .models import Membership
 from .serializers import MemberUpdateSerializer, member_detail
@@ -110,26 +109,7 @@ class FederationMemberDetailView(_FederationMixin, APIView):
         data = MemberUpdateSerializer(data=request.data, partial=True)
         data.is_valid(raise_exception=True)
         values = data.validated_data
-        person = m.person
-        before = snapshot(person)
-        for f in ("last_name", "first_name", "birth_date", "gender", "title"):
-            if f in values:
-                setattr(person, f, values[f])
-        person.save()
-        changes = diff(before, snapshot(person))
-        contact = {k: values[k] for k in services.CONTACT_FIELDS if k in values}
-        if contact:
-            old = services.contact_for(person, m.organization)
-            new = services.save_contact(person, m.organization, contact)
-            changes.update(diff(snapshot(old) if old else {}, snapshot(new)))
-        changes.pop("Verbandsbereich", None)
-        changes.pop("person", None)
-        if not changes:
-            raise serializers.ValidationError(gettext("Keine Änderungen."))
-        m.save(update_fields=["version", "updated_at"])
-        changes["geändert durch Dachverband"] = [None, self.org.name]
-        record(self.org, request.user, "update", m, changes, person=person)
-        record(m.organization, request.user, "update", m, changes, person=person)
+        federation.correct_person(self.org, request.user, m, values)
         detail = member_detail(m, m.organization)
         detail["club"] = m.organization.name
         detail["readonly"] = False

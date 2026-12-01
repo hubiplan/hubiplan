@@ -192,22 +192,5 @@ class PublicLinkView(APIView):
         data.pop("advance", None)
         data.pop("project", None)
         with rls_bypass(), drf_errors():
-            org = link.organization
-            claim = ExpenseClaim.objects.create(
-                organization=org,
-                source=ExpenseClaim.Source.LINK,
-                membership=link.membership,
-                name=link.name,
-                email=link.email,
-                link=link,
-            )
-            if data.get("kind") == ExpenseClaim.Kind.ADVANCE:
-                data["kind"] = ExpenseClaim.Kind.EXPENSE
-            services.apply_changes(claim, data)
-            for upload in request.FILES.getlist("file"):
-                services.add_file(claim, upload, None)
-            services.log(claim, "created", None, gettext("über persönlichen Link"), who=link.name)
-            services.submit(claim, None)
-            link.used_at = timezone.now()
-            link.save(update_fields=["used_at"])
+            services.create_from_link(link, data, request.FILES.getlist("file"))
         return _no_store(Response(self.data(link), status=status.HTTP_201_CREATED))

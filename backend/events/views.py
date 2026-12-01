@@ -1628,18 +1628,9 @@ class OrgEventProjectView(OrgCalendarMixin, APIView):
             raise PermissionDenied(gettext("Dafür fehlt dir das Recht, die Kasse zu bearbeiten."))
         before = event.project.name if event.project else None
         if request.data.get("create"):
-            start = timezone.localtime(event.starts_at).date()
-            end = timezone.localtime(event.ends_at).date() if event.ends_at else start
-            if event.all_day and end > start:
-                end -= datetime.timedelta(days=1)  # Ende ganztägig = Folgetag 0:00
-            project = Project.objects.create(
-                organization=self.org,
-                name=event.title[:200],
-                starts_on=start,
-                ends_on=end if end > start else None,
-                created_by=request.user,
-            )
-            record(self.org, request.user, "create", project, {"Name": [None, project.name]})
+            from finance import projects
+
+            project = projects.create_for_event(self.org, request.user, event)
         elif request.data.get("project") is None:
             project = None
         else:

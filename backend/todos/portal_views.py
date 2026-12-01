@@ -13,10 +13,11 @@ from rest_framework.views import APIView
 from changes.tracking import active
 from core.tenancy import rls_bypass
 
+from . import portal
 from .access import can_delete, visible
 from .attachment_views import AttachmentDetailView
 from .attachments import Conflict
-from .models import Todo, TodoPortalPublication
+from .models import TodoPortalPublication
 from .portal import (
     MemberChange,
     PortalTaskMixin,
@@ -74,11 +75,7 @@ class PortalTaskDetailView(PortalTaskMixin, APIView):
             if action == "release" and pub.claimed_by_id != self.access.pk:
                 raise PermissionDenied()
             # Nur die gesperrte und oben berechtigte Zuordnungszeile. Kein Inhaltszugriff.
-            with rls_bypass():
-                pub.claimed_by = self.access if action == "claim" else None
-                pub.save(update_fields=["claimed_by"])
-                Todo.objects.filter(pk=todo.pk).update(version=todo.version + 1)
-            todo.refresh_from_db()
+            portal.set_claim(pub, todo, self.access if action == "claim" else None)
         else:
             if not may_complete(todo, self.access):
                 raise PermissionDenied()

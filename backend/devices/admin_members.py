@@ -26,6 +26,7 @@ from rest_framework.views import APIView
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
 from audit.log import diff, record, snapshot
 from billing.views import MandateViewSet
+from members import services as member_services
 from members.models import DepartmentMembership, ExitReason, Membership, MemberType
 from members.serializers import DepartmentMembershipSerializer, member_detail
 from members.views import _ClubMixin
@@ -259,25 +260,7 @@ class MemberMoveView(_MemberMixin, APIView):
         current = [dm for dm in current if dm.valid_until is None or dm.valid_until >= on]
         if any(dm.department_id == data.validated_data["department"] for dm in current):
             raise serializers.ValidationError(fill("Ist bereits Mitglied {dieses}.", self.org))
-        for dm in current:
-            if dm.valid_from >= on:
-                raise serializers.ValidationError(
-                    gettext(
-                        "Die bisherige Zugehörigkeit beginnt erst an diesem Tag. Bitte ein "
-                        "späteres Datum wählen oder im Browser korrigieren."
-                    )
-                )
-            before = snapshot(dm)
-            dm.valid_until = on - datetime.timedelta(days=1)
-            dm.save()
-            record(
-                self.org,
-                request.user,
-                "update",
-                dm,
-                diff(before, snapshot(dm)),
-                person=membership.person,
-            )
+        member_services.end_unit_memberships(self.org, request.user, membership, current, on)
         new = DepartmentMembershipSerializer(
             data={"department": data.validated_data["department"], "valid_from": on},
             context={"membership": membership, "org": self.org, "request": request},

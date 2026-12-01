@@ -389,3 +389,28 @@ def change_program(org, user, performance, action: str, data) -> None:
     for index, entry in enumerate(entries.all(), 1):
         if entry.position != index:
             entries.filter(pk=entry.pk).update(position=index)
+
+
+def issue(org, user, part, musician, quantity: int, due):
+    """Notenexemplare an eine Musikerin oder einen Musiker ausgeben."""
+    from audit.log import record
+
+    from .models import ScoreLoan
+
+    row = ScoreLoan.objects.create(
+        organization=org, part=part, musician=musician, quantity=quantity, due_on=due
+    )
+    record(org, user, "create", row, {"Notenausgabe": [None, quantity]})
+    return row
+
+
+def take_back(org, user, row, quantity: int) -> None:
+    """Rückgabe von Notenexemplaren buchen."""
+    from audit.log import record
+
+    from .models import ScoreReturn
+
+    ScoreReturn.objects.create(organization=org, loan=row, quantity=quantity)
+    row.returned += quantity
+    row.save(update_fields=["returned"])
+    record(org, user, "update", row, {"Notenrückgabe": [None, quantity]})

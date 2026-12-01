@@ -12,7 +12,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from . import access, services
-from .models import Booking, BookingException, BookingSlot
+from .models import Booking, BookingSlot
 from .rules import rules_of
 
 
@@ -553,17 +553,7 @@ class SkipView(Base):
         if not booking.is_series:
             raise ValidationError(_("Nur bei Serien lässt sich ein einzelner Termin absagen."))
         original = serializers.DateTimeField().run_validation(request.data.get("original_start"))
-        if request.data.get("restore") is True:
-            booking.exceptions.filter(original_start=original).delete()
-        else:
-            if original not in {o for o, _b, _e in services.occurrences(booking)}:
-                raise ValidationError(_("Dieses Vorkommen gehört nicht zur Serie."))
-            BookingException.objects.get_or_create(
-                organization=self.scope.org, booking=booking, original_start=original
-            )
-        booking.version += 1
-        booking.save()
-        services.rebuild(booking)
+        services.skip_occurrence(booking, original, restore=request.data.get("restore") is True)
         return Response(self.data(booking))
 
 
@@ -609,9 +599,6 @@ class InvoiceView(Base):
     @transaction.atomic
     def post(self, request, pk, **kwargs):
         from access.catalog import BILLING_EDIT
-        from audit.log import record
-        from billing import services as billing
-        from billing.models import Invoice, InvoiceLine
 
         booking = self.booking(pk, lock=True)
         manage = access.can_manage(self.scope, booking.item)
@@ -629,43 +616,7 @@ class InvoiceView(Base):
                     "Mitglied, die noch keine Rechnung haben."
                 )
             )
-        org = self.scope.org
-        on = timezone.localdate()
-        cfg = billing.settings_for(org)
-        from .format import span_text
-
-        invoice = Invoice.objects.create(
-            organization=org,
-            recipient_kind=Invoice.Recipient.MEMBER,
-            membership=booking.member,
-            date=on,
-            due_date=on + datetime.timedelta(days=cfg.due_days),
-            subject=_("Miete {item}").format(item=booking.item.title)[:200],
-            created_by=request.user,
-            **billing.member_recipient(org, booking.member),
-        )
-        InvoiceLine.objects.create(
-            organization=org,
-            invoice=invoice,
-            position=0,
-            text=f"{booking.item.title}: {booking.title}"[:200],
-            detail=span_text(booking)[:200],
-            amount=form.validated_data["amount"],
-            membership=booking.member,
-            is_fee=False,
-        )
-        billing.recalc_total(invoice)
-        invoice.save(update_fields=["total", "updated_at"])
-        record(
-            org,
-            request.user,
-            "create",
-            invoice,
-            {"Rechnung": [None, f"Entwurf für {invoice.recipient_name.splitlines()[0]}"]},
-        )
-        booking.invoice = invoice
-        booking.version += 1
-        booking.save(update_fields=["invoice", "version", "updated_at"])
+        services.invoice_for(booking, request.user, form.validated_data["amount"])
         return Response(self.data(booking), status=201)
 
 

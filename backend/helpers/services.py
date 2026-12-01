@@ -160,3 +160,75 @@ def _time(value: str) -> datetime.time:
     if hour == 24 and minute == 0:
         hour = 0
     return datetime.time(hour, minute)
+
+
+def copy_plan(scope, user, source: HelperPlan, title: str, event, days: int) -> HelperPlan:
+    """Plan mit Diensten, Schichten und Kontingenten kopieren, Zeiten um Tage verschoben."""
+    from audit.log import diff, record, snapshot
+
+    shift = datetime.timedelta(days=days)
+    plan = HelperPlan.objects.create(
+        organization=scope.org,
+        department_id=scope.department_id,
+        title=title,
+        event=event,
+        signup=source.signup,
+        cancel_days=source.cancel_days,
+        max_shifts=source.max_shifts,
+        show_names=source.show_names,
+        remind_days=source.remind_days,
+        note=source.note,
+        created_by=user,
+    )
+    for duty in source.duties.prefetch_related("shifts__quotas"):
+        old_shifts = list(duty.shifts.all())
+        duty.pk = None
+        duty.plan = plan
+        duty.save()
+        for old in old_shifts:
+            quotas = list(old.quotas.all())
+            new = Shift.objects.create(
+                organization=scope.org,
+                duty=duty,
+                starts_at=old.starts_at + shift,
+                ends_at=old.ends_at + shift,
+                needed=old.needed,
+                note=old.note,
+            )
+            for q in quotas:
+                if q.department.is_active:
+                    ShiftQuota.objects.create(
+                        organization=scope.org,
+                        shift=new,
+                        department_id=q.department_id,
+                        count=q.count,
+                    )
+    record(scope.org, user, "create", plan, diff({}, snapshot(plan)))
+    return plan
+
+
+def set_quota(org, user, shift: Shift, unit, quota: ShiftQuota | None, count: int) -> None:
+    """Kontingent einer Untereinheit an einer Schicht setzen; 0 entfernt es."""
+    from audit.log import record
+
+    before = quota.count if quota else None
+    if count == 0:
+        if quota:
+            quota.delete()
+    elif quota:
+        quota.count = count
+        quota.save(update_fields=["count"])
+    else:
+        ShiftQuota.objects.create(organization=org, shift=shift, department=unit, count=count)
+    record(
+        org,
+        user,
+        "update",
+        shift.duty.plan,
+        {
+            _("Kontingent {unit} · {shift}").format(unit=unit.name, shift=shift_label(shift)): [
+                before,
+                count or None,
+            ]
+        },
+    )

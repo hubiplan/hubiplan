@@ -14,10 +14,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
-from audit.log import record
 from changes import idempotency
 from events import recurrence
 
+from . import scores
 from .availability import Availability, interval
 from .models import (
     Musician,
@@ -25,7 +25,6 @@ from .models import (
     RehearsalInvitation,
     ScoreLoan,
     ScorePart,
-    ScoreReturn,
 )
 from .practice import (
     RehearsalInvitationSerializer,
@@ -242,10 +241,7 @@ class LoanView(PracticeOverview):
                 raise serializers.ValidationError(
                     gettext("Es sind nicht genügend freie Notenexemplare vorhanden.")
                 )
-            row = ScoreLoan.objects.create(
-                organization=self.org, part=part, musician=musician, quantity=quantity, due_on=due
-            )
-            record(self.org, request.user, "create", row, {"Notenausgabe": [None, quantity]})
+            row = scores.issue(self.org, request.user, part, musician, quantity, due)
         elif request.data.get("action") == "return":
             loan_id = serializers.IntegerField(min_value=1).run_validation(request.data.get("loan"))
             row = get_object_or_404(ScoreLoan, organization=self.org, pk=loan_id)
@@ -256,10 +252,7 @@ class LoanView(PracticeOverview):
                 raise serializers.ValidationError(
                     gettext("Die Rückgabe übersteigt die ausstehende Menge.")
                 )
-            ScoreReturn.objects.create(organization=self.org, loan=row, quantity=quantity)
-            row.returned += quantity
-            row.save(update_fields=["returned"])
-            record(self.org, request.user, "update", row, {"Notenrückgabe": [None, quantity]})
+            scores.take_back(self.org, request.user, row, quantity)
         else:
             raise serializers.ValidationError(gettext("Unbekannte Notenausgabe-Aktion."))
         key.remember({"loan": row.pk})

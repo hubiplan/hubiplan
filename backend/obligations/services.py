@@ -5,8 +5,10 @@ from __future__ import annotations
 import calendar
 import datetime
 
+from django.utils.translation import gettext as _
+
 from .access import EDIT
-from .models import Obligation
+from .models import Obligation, ObligationDone
 
 
 def add_months(day: datetime.date, months: int) -> datetime.date:
@@ -66,3 +68,32 @@ def due_soon(org, today: datetime.date):
         organization=org, active=True, trigger=Obligation.Trigger.DATE, due_date__isnull=False
     ).select_related("role")
     return [o for o in rows if o.due_date - datetime.timedelta(days=o.remind_days) <= today]
+
+
+def mark_done(o: Obligation, user, done_on: datetime.date, note: str) -> None:
+    """Frist als erledigt vermerken; wiederkehrende Pflichten rücken weiter, einmalige enden."""
+    from audit.log import record
+
+    ObligationDone.objects.create(
+        organization=o.organization,
+        obligation=o,
+        due_date=o.due_date,
+        done_on=done_on,
+        note=note,
+        done_by=user,
+    )
+    following = next_due(o, done_on)
+    if following is None:
+        o.active = False
+    else:
+        o.due_date = following
+    o.reminded_for = None
+    o.version += 1
+    o.save()
+    record(
+        o.organization,
+        user,
+        "update",
+        o,
+        {_("Erledigt"): [None, f"{o.title} ({done_on:%d.%m.%Y})"]},
+    )

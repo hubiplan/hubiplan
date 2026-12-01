@@ -382,3 +382,17 @@ def publish(todo, user, org, scope, data: dict) -> None:
     if pub.active and pub.mode == "assigned":
         for aid in {r["access_id"] for r in recipients} - previous:
             transaction.on_commit(lambda aid=aid: member_notice(todo.pk, aid))
+
+
+def set_claim(pub, todo, claimed_by) -> None:
+    """Angebotene Aufgabe übernehmen oder zurückgeben (``claimed_by`` leer). Schreibt nur die
+    gesperrte und vorher berechtigte Zuordnungszeile und zählt die Fassung der Aufgabe hoch."""
+    from core.tenancy import rls_bypass
+
+    from .models import Todo
+
+    with rls_bypass():
+        pub.claimed_by = claimed_by
+        pub.save(update_fields=["claimed_by"])
+        Todo.objects.filter(pk=todo.pk).update(version=todo.version + 1)
+    todo.refresh_from_db()

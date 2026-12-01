@@ -12,7 +12,6 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.modules import module_on
-from audit.log import record
 from members.models import MemberType
 from organizations.models import Organization
 
@@ -84,7 +83,6 @@ class WorkHoursView(BillingMixin, APIView):
     def put(self, request, org_id: int):
         data = request.data if isinstance(request.data, dict) else {}
         cfg = services.settings_for(self.org)
-        changes: dict = {}
         if "min_age" in data or "max_age" in data:
             min_age = self._age(data.get("min_age"), "min_age")
             max_age = self._age(data.get("max_age"), "max_age")
@@ -96,13 +94,7 @@ class WorkHoursView(BillingMixin, APIView):
                         )
                     }
                 )
-            if (cfg.work_min_age, cfg.work_max_age) != (min_age, max_age):
-                changes[gettext("Arbeitsstunden ab Alter")] = [cfg.work_min_age, min_age]
-                changes[gettext("Arbeitsstunden bis Alter")] = [cfg.work_max_age, max_age]
-                cfg.work_min_age, cfg.work_max_age = min_age, max_age
-                cfg.save(update_fields=["work_min_age", "work_max_age"])
-        if changes:
-            record(self.org, request.user, "update", cfg, changes)
+            workhours.set_ages(self.org, request.user, cfg, min_age, max_age)
         types = {t.pk: t for t in MemberType.objects.filter(organization=self.org)}
         rows = data.get("rows") if isinstance(data.get("rows"), list) else []
         for row in rows:
@@ -114,31 +106,7 @@ class WorkHoursView(BillingMixin, APIView):
             key = str(mt.pk)
             hours = self._value(row.get("hours"), 5, f"hours-{key}")
             rate = self._value(row.get("rate"), 8, f"rate-{key}")
-            existing = WorkHourRule.objects.filter(member_type=mt).first()
-            label = gettext("Arbeitsstunden {name}").format(name=mt.name)
-            if not hours:
-                if existing:
-                    record(
-                        self.org,
-                        request.user,
-                        "delete",
-                        existing,
-                        {label: [f"{existing.hours:.2f} × {existing.rate:.2f}", None]},
-                    )
-                    existing.delete()
-                continue
-            rate = rate if rate is not None else Decimal("0")
-            new = f"{hours:.2f} × {rate:.2f}"
-            if existing is None:
-                rule = WorkHourRule.objects.create(
-                    organization=self.org, member_type=mt, hours=hours, rate=rate
-                )
-                record(self.org, request.user, "create", rule, {label: [None, new]})
-            elif (existing.hours, existing.rate) != (hours, rate):
-                old = f"{existing.hours:.2f} × {existing.rate:.2f}"
-                existing.hours, existing.rate = hours, rate
-                existing.save(update_fields=["hours", "rate"])
-                record(self.org, request.user, "update", existing, {label: [old, new]})
+            workhours.set_rule(self.org, request.user, mt, hours, rate)
         return Response(self.data())
 
 

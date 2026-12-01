@@ -14,9 +14,9 @@ from rest_framework.response import Response
 
 from access.api_base import AuditMixin
 from access.catalog import FINANCE_EDIT, FINANCE_VIEW, PARTNERS_EDIT, PARTNERS_VIEW
-from audit.log import diff, record, snapshot
+from audit.log import record
 
-from . import partner_adoption
+from . import partner_adoption, partner_fields
 from .models import BusinessPartner, PartnerContact
 from .partner_excel import PartnerImport, export_workbook
 from .partners import (
@@ -97,34 +97,7 @@ class PartnerViewSet(PartnerAccess, AuditMixin, viewsets.ModelViewSet):
             )
             if keep.pk == other.pk:
                 raise serializers.ValidationError(gettext("Bitte zwei verschiedene Einträge."))
-            moved = 0
-            from .partner_fields import merge_values
-
-            merge_values(keep, other)
-            for model, field in _references():
-                moved += model.objects.filter(**{field: other}).update(**{field: keep})
-            keep.roles = sorted(set(keep.roles or []) | set(other.roles or []))
-            details = {**(other.details or {}), **{k: v for k, v in keep.details.items() if v}}
-            keep.details = details
-            if not keep.bank and other.bank:
-                keep.bank = other.bank
-            for field in ("first_contact_on", "first_contact_note", "liaison", "membership"):
-                if not getattr(keep, field) and getattr(other, field):
-                    setattr(keep, field, getattr(other, field))
-            if other.first_contact_on and keep.first_contact_on:
-                keep.first_contact_on = min(keep.first_contact_on, other.first_contact_on)
-            if other.notes:
-                keep.notes = "\n\n".join(p for p in (keep.notes, other.notes) if p)[:5000]
-            keep.save()
-            record(
-                self.org,
-                request.user,
-                "update",
-                keep,
-                {"Zusammengeführt mit": [None, f"{other.number} {other.name}".strip()]},
-            )
-            record(self.org, request.user, "delete", other, diff(snapshot(other), {}))
-            other.delete()
+            moved = partner_fields.merge(self.org, request.user, keep, other)
         # neu laden: die vorab geladenen Ansprechpartner kennen die übernommenen noch nicht
         keep = self.get_queryset().get(pk=keep.pk)
         return Response({**self.get_serializer(keep).data, "moved": moved})

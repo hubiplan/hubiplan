@@ -429,3 +429,16 @@ def contact_may(access, user, *, invoices: bool = False, represent: bool = False
     if cp.is_guardian:
         return True
     return (not invoices or cp.receives_invoices) and (not represent or cp.represents)
+
+
+def remove_member_access(org, user, membership, contact, access) -> None:
+    """Zugang eines Mitglieds entziehen: Freigabe am Ansprechpartner und das Konto selbst."""
+    from audit.log import record
+
+    if contact is not None and contact.member_access:
+        contact.member_access = False
+        contact.save(update_fields=["member_access", "updated_at"])
+    if access is not None:
+        email = access.user.email
+        access.delete()
+        record(org, user, "update", membership, {"Zugang": [email, None]}, person=membership.person)

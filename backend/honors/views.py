@@ -32,7 +32,7 @@ from members.models import Membership
 from members.personsearch import filter_names, name_ids, ordered
 from organizations.models import Department, Organization
 
-from . import importer, numbering
+from . import importer, numbering, photos
 from .models import Companion, Dignity, Reign, ReignPhoto
 from .origins import origin_choices
 from .people import member_person_ids
@@ -156,14 +156,7 @@ class DignityViewSet(_HonorsMixin, AuditMixin, viewsets.ModelViewSet):
                     "mitgelöscht werden, oder „nicht mehr verwendet“ setzen."
                 ).format(x=len(reigns))
             )
-        for reign in reigns:
-            record(self.org, self.request.user, "delete", reign, diff(snapshot(reign), {}))
-            photo = getattr(reign, "photo", None)
-            if photo is not None:
-                _remove_photo(photo)
-            reign.delete()
-        record(self.org, self.request.user, "delete", instance, diff(snapshot(instance), {}))
-        instance.delete()
+        photos.delete_dignity(self.org, self.request.user, instance, reigns)
 
 
 # --- Regentschaften ---

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import ast
 import json
+import re
 from pathlib import Path
 
 BACKEND = Path(__file__).resolve().parent.parent
@@ -211,11 +212,108 @@ def lange_view_methoden() -> dict[str, int]:
     return gefunden
 
 
+# Eine View-Methode schreibt höchstens eine Sorte von Objekten selbst. Wer mehrere schreibt,
+# führt einen Fachablauf aus, und der gehört ins Fachmodul (dort ist er ohne HTTP prüfbar und
+# für App, Portal und KI-Schnittstelle derselbe). Dateien und Zwischenspeicher zählen nicht.
+_SCHREIBT = {
+    "save",
+    "delete",
+    "create",
+    "bulk_create",
+    "bulk_update",
+    "get_or_create",
+    "update_or_create",
+    "update",
+}
+_KEIN_OBJEKT = re.compile(
+    r"\.(file|image|logo|logo_dark|background|small|photo|website_image|icon|storage)(\.|$)"
+    r"|^storage$|^cache$|session|serializer"
+)
+_ABFRAGE = re.compile(r"objects|filter|exclude|qs|queryset|all\(\)")
+_MODELL = re.compile(r"([A-Z]\w+)\.objects")
+# Begründete Ausnahmen; neue Einträge brauchen einen Grund.
+MEHRERE_SCHREIBZIELE: dict[str, str] = {}
+
+
+def _schreibziele(methode: ast.AST, eingebunden: frozenset[str] = frozenset()) -> set[str]:
+    """Worauf die Methode selbst schreibt: Modellname, sonst der Name der Variablen."""
+    herkunft = {}
+    eingaben = set()
+    for knoten in ast.walk(methode):
+        if isinstance(knoten, ast.Assign) and isinstance(knoten.value, ast.Call):
+            aufruf = ast.unparse(knoten.value.func)
+            if aufruf.endswith(("Serializer", "Input", "get_serializer")):
+                # Eingabe über einen Serializer: dessen ``save`` ist das eine Speichern
+                eingaben.update(z.id for z in knoten.targets if isinstance(z, ast.Name))
+            treffer = _MODELL.match(aufruf)
+            if not treffer:
+                continue
+            for ziel in knoten.targets:
+                namen = [ziel] if isinstance(ziel, ast.Name) else getattr(ziel, "elts", [])
+                herkunft.update({n.id: treffer.group(1) for n in namen if isinstance(n, ast.Name)})
+    ziele = set()
+    for knoten in ast.walk(methode):
+        if not (
+            isinstance(knoten, ast.Call)
+            and isinstance(knoten.func, ast.Attribute)
+            and knoten.func.attr in _SCHREIBT
+        ):
+            continue
+        wer = ast.unparse(knoten.func.value)
+        if knoten.func.attr == "update" and not _ABFRAGE.search(wer):
+            continue  # dict.update und Ähnliches
+        if _KEIN_OBJEKT.search(wer) or wer in eingaben or wer in eingebunden:
+            continue  # Datei, Eingabe über einen Serializer oder Funktion eines Moduls
+        treffer = _MODELL.match(wer)
+        wurzel = treffer.group(1) if treffer else re.split(r"[.(\[]", wer)[0]
+        if wurzel == "self" and "." in wer:
+            wurzel = wer.split(".")[1].split("(")[0]
+        ziele.add(herkunft.get(wurzel, wurzel))
+    return ziele
+
+
+def mehrere_schreibziele() -> dict[str, list[str]]:
+    """Methoden von View-Klassen, die mehr als eine Sorte von Objekten selbst schreiben."""
+    module = _module()
+    views = _view_klassen(module)
+    gefunden = {}
+    for name, (_, baum) in module.items():
+        eingebunden = frozenset(
+            n.asname or n.name
+            for knoten in ast.walk(baum)
+            if isinstance(knoten, (ast.Import, ast.ImportFrom))
+            for n in knoten.names
+            if (n.asname or n.name).islower()
+        )
+        for klasse in baum.body:
+            if not (isinstance(klasse, ast.ClassDef) and _basen(klasse) & views):
+                continue
+            for methode in klasse.body:
+                if isinstance(methode, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    ziele = _schreibziele(methode, eingebunden)
+                    if len(ziele) > 1:
+                        gefunden[f"{name}.{klasse.name}.{methode.name}"] = sorted(ziele)
+    return gefunden
+
+
+def _view_klassen(module: dict) -> set[str]:
+    klassen = [k for _, baum in module.values() for k in baum.body if isinstance(k, ast.ClassDef)]
+    views = set(VIEW_BASEN)
+    while True:
+        neu = {k.name for k in klassen if _basen(k) & views} - views
+        if not neu:
+            return views
+        views |= neu
+
+
 def messen() -> dict:
     return {
         "rueckwaerts": rueckwaerts(),
         "aus_view_dateien": aus_view_dateien(),
         "lange_view_methoden": sorted(set(lange_view_methoden()) - set(LANGE_VIEW_METHODEN)),
+        "mehrere_schreibziele": {
+            k: v for k, v in mehrere_schreibziele().items() if k not in MEHRERE_SCHREIBZIELE
+        },
     }
 
 

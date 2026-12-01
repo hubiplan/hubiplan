@@ -36,14 +36,11 @@ from members.models import Membership
 from members.personsearch import filter_names, ordered, umlaut_variants
 from organizations.models import Department, Organization
 
-from . import awards, report, services, templates
+from . import awards, report, services, starters, templates
 from .copying import copy_competition
 from .models import (
     Competition,
-    Hit,
-    Placing,
     Prize,
-    Score,
     Scoring,
     ShootOff,
     Starter,
@@ -846,40 +843,9 @@ class ResetView(_Mixin, APIView):
             raise ValidationError(
                 gettext("Ein endgültiger Wettbewerb lässt sich nicht zurücksetzen.")
             )
-        keep = bool(request.data.get("keep_starters"))
-        before = snapshot(comp)
-        counts = {
-            "Werte": Score.objects.filter(scoring__competition=comp).count(),
-            "Schüsse": comp.shots.count(),
-            "Starter": 0 if keep else comp.starters.count(),
-        }
-        Score.objects.filter(scoring__competition=comp).delete()
-        Hit.objects.filter(Q(program__competition=comp) | Q(scoring__competition=comp)).delete()
-        ShootOff.objects.filter(scoring__competition=comp).delete()
-        Placing.objects.filter(scoring__competition=comp).delete()
-        comp.prizes.update(
-            winner=None,
-            winner_name="",
-            shot_number=None,
-            shots_for=None,
-            shot=None,
-            fallen_at=None,
+        counts = starters.reset(
+            self.org, request.user, comp, keep=bool(request.data.get("keep_starters"))
         )
-        comp.shots.all().delete()
-        if keep:
-            comp.starters.exclude(presence="").update(presence="")
-        else:
-            comp.starters.all().delete()
-        comp.status = Competition.Status.PREPARATION
-        comp.total_shots = None
-        comp.generation += 1
-        comp.save(update_fields=["status", "total_shots", "generation", "updated_at"])
-        changes = diff(before, snapshot(comp))
-        changes["zurückgesetzt"] = [
-            ", ".join(f"{n} {k}" for k, n in counts.items() if n) or "nichts",
-            "Starter behalten" if keep else "Starter gelöscht",
-        ]
-        record(self.org, request.user, "update", comp, changes)
         return Response({"deleted": counts, "status": comp.status, "generation": comp.generation})
 
 
@@ -1066,21 +1032,5 @@ class GuestsAdultView(_Mixin, APIView):
                 wanted_prizes = {int(k): bool(v) for k, v in (data.get("prizes") or {}).items()}
             except (TypeError, ValueError, AttributeError) as exc:
                 raise ValidationError(gettext("Ungültige Angabe.")) from exc
-        for s in Starter.objects.filter(
-            competition=comp,
-            organization=self.org,
-            membership__isnull=True,
-            pk__in=wanted_starters,
-        ):
-            if s.guest_adult != wanted_starters[s.pk]:
-                before = snapshot(s)
-                s.guest_adult = wanted_starters[s.pk]
-                s.save(update_fields=["guest_adult", "updated_at"])
-                record(self.org, request.user, "update", s, diff(before, snapshot(s)))
-        for p in Prize.objects.filter(competition=comp, winner__isnull=True, pk__in=wanted_prizes):
-            if p.winner_adult != wanted_prizes[p.pk]:
-                before = snapshot(p)
-                p.winner_adult = wanted_prizes[p.pk]
-                p.save(update_fields=["winner_adult"])
-                record(self.org, request.user, "update", p, diff(before, snapshot(p)))
+        starters.set_guests_adult(self.org, request.user, comp, wanted_starters, wanted_prizes)
         return Response(self._rows(comp))

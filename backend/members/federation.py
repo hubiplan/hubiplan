@@ -85,3 +85,35 @@ def federation_rows(memberships, full_names: bool = False) -> list[dict]:
             row["club_id"] = club.pk
             rows_by_id[row["id"]] = row
     return [rows_by_id[m.pk] for m in memberships]
+
+
+def correct_person(org, user, m: Membership, values: dict) -> None:
+    """Der Dachverband berichtigt Namen, Geburtsdatum und Kontakt einer Person; die Änderung
+    steht im Protokoll des Verbands und des Vereins."""
+    from django.utils.translation import gettext
+    from rest_framework.exceptions import ValidationError
+
+    from audit.log import diff, record, snapshot
+
+    from . import services
+
+    person = m.person
+    before = snapshot(person)
+    for f in ("last_name", "first_name", "birth_date", "gender", "title"):
+        if f in values:
+            setattr(person, f, values[f])
+    person.save()
+    changes = diff(before, snapshot(person))
+    contact = {k: values[k] for k in services.CONTACT_FIELDS if k in values}
+    if contact:
+        old = services.contact_for(person, m.organization)
+        new = services.save_contact(person, m.organization, contact)
+        changes.update(diff(snapshot(old) if old else {}, snapshot(new)))
+    changes.pop("Verbandsbereich", None)
+    changes.pop("person", None)
+    if not changes:
+        raise ValidationError(gettext("Keine Änderungen."))
+    m.save(update_fields=["version", "updated_at"])
+    changes["geändert durch Dachverband"] = [None, org.name]
+    record(org, user, "update", m, changes, person=person)
+    record(m.organization, user, "update", m, changes, person=person)

@@ -217,13 +217,5 @@ class PhotoSamplesView(_Mixin, APIView):
 
     @transaction.atomic
     def delete(self, request, org_id: int):
-        count, _ = PhotoSample.objects.filter(organization=self.org).delete()
-        if count:
-            record(
-                self.org,
-                request.user,
-                "delete",
-                PhotoSampleConsent.objects.get_or_create(organization=self.org)[0],
-                {"Spiegelausschnitte gelöscht": [str(count), "0"]},
-            )
+        samples.delete_all(self.org, request.user)
         return Response(self.data())

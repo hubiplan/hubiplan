@@ -447,18 +447,6 @@ class ContactPersonViewSet(_MemberChildMixin, viewsets.ModelViewSet):
                 }
             )
 
-    @staticmethod
-    def _one_primary(instance):
-        """Genau ein Hauptansprechpartner: der zuletzt gewählte bzw. der erste."""
-        others = ContactPerson.objects.filter(membership_id=instance.membership_id).exclude(
-            pk=instance.pk
-        )
-        if instance.is_primary:
-            others.filter(is_primary=True).update(is_primary=False)
-        elif not others.filter(is_primary=True).exists():
-            instance.is_primary = True
-            instance.save(update_fields=["is_primary"])
-
     @transaction.atomic
     def perform_create(self, serializer):
         membership = self.get_membership()
@@ -472,7 +460,7 @@ class ContactPersonViewSet(_MemberChildMixin, viewsets.ModelViewSet):
         if not membership.person.is_organization:
             serializer.instance.is_guardian = True
             serializer.instance.save(update_fields=["is_guardian"])
-        self._one_primary(serializer.instance)
+        services.one_primary(serializer.instance)
 
     @transaction.atomic
     def perform_update(self, serializer):
@@ -482,7 +470,7 @@ class ContactPersonViewSet(_MemberChildMixin, viewsets.ModelViewSet):
                 membership_id=serializer.instance.membership_id, is_primary=True
             ).exclude(pk=serializer.instance.pk).update(is_primary=False)
         super().perform_update(serializer)
-        self._one_primary(serializer.instance)
+        services.one_primary(serializer.instance)
 
     @transaction.atomic
     def perform_destroy(self, instance):

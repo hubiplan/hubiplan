@@ -172,20 +172,7 @@ class MemberAccessView(_ClubMixin, APIView):
         membership = self.get_membership()
         contact = self.get_contact(membership)
         access = self.current(membership, contact)
-        if contact is not None and contact.member_access:
-            contact.member_access = False
-            contact.save(update_fields=["member_access", "updated_at"])
-        if access is not None:
-            email = access.user.email
-            access.delete()
-            record(
-                self.org,
-                request.user,
-                "update",
-                membership,
-                {"Zugang": [email, None]},
-                person=membership.person,
-            )
+        services.remove_member_access(self.org, request.user, membership, contact, access)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

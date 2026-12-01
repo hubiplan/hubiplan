@@ -712,3 +712,32 @@ def question_data(q) -> dict:
             for o in q.options.all()
         ],
     }
+
+
+def event_from_option(scope, user, survey, option):
+    """Terminfindung: aus dem gewählten Vorschlag einen Termin mit Zu- und Absagen anlegen
+    und an der Umfrage vermerken."""
+    from audit.log import diff, record, snapshot
+    from events.models import Event
+
+    start = option.starts_at
+    if option.all_day:
+        day = timezone.localtime(start).replace(hour=0, minute=0, second=0, microsecond=0)
+        start, end = day, option.ends_at or day
+    else:
+        end = option.ends_at or start + datetime.timedelta(hours=2)
+    event = Event.objects.create(
+        organization=scope.org,
+        department_id=scope.department_id,
+        title=survey.title[:200],
+        description=survey.description[:5000],
+        starts_at=start,
+        ends_at=end,
+        all_day=option.all_day,
+        rsvp_enabled=True,
+    )
+    survey.follow_event = event
+    survey.version += 1
+    survey.save(update_fields=["follow_event", "version", "updated_at"])
+    record(scope.org, user, "create", event, diff({}, snapshot(event)))
+    return event

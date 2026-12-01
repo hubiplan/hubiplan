@@ -225,3 +225,17 @@ def set_entry(membership, category: str, active: bool, source: str, user, on=Non
         current.save(update_fields=["ended_at", "ended_source"])
         return True, False
     return active, active
+
+
+def remove_domain(org, user, domain) -> None:
+    """Adresse der Webseite entfernen; war sie die Hauptadresse, rückt die nächste nach."""
+    from audit.log import diff, record, snapshot
+
+    website = domain.website
+    record(org, user, "delete", domain, diff(snapshot(domain), {}))
+    domain.delete()
+    if domain.is_primary:
+        first = website.domains.first()
+        if first is not None:
+            first.is_primary = True
+            first.save(update_fields=["is_primary"])
