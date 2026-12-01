@@ -13,7 +13,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.tenancy import tenant_context
-from portal.views import _portal_access
+from portal.access import _portal_access
 
 from .models import Entry, EntryPerson, EntryVersion
 

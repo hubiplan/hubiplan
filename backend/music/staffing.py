@@ -25,7 +25,8 @@ from .models import (
     Position,
 )
 from .scores import voice
-from .views import MusicViewSet, PerformanceViewSet, ScopedSerializer
+from .serializers import ScopedSerializer
+from .views import MusicViewSet, PerformanceViewSet
 
 
 class TemplatePositionInput(serializers.Serializer):

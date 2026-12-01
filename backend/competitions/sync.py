@@ -140,14 +140,14 @@ def _apply_op(org, user, comp, op, conflicts) -> dict:
             )
         return {"ok": True}
     if kind == "hits":
-        from . import target_views
+        from .hits import set_hits
 
         s = _starter_ref(comp, op.get("starter"))
         scoring = Scoring.objects.get(
             pk=op.get("scoring"), competition=comp, kind=Scoring.Kind.INDIVIDUAL
         )
         at = parse_datetime(str(op.get("at") or "")) if op.get("at") else None
-        data = target_views.set_hits(
+        data = set_hits(
             org,
             user,
             comp,

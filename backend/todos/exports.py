@@ -109,7 +109,7 @@ def personal_export(user, include_files=False):
         if todo.pk in seen:
             return
         seen.add(todo.pk)
-        from .series_views import series_data
+        from .series_data import series_data
 
         row = {
             key: getattr(todo, key)

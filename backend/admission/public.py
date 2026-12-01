@@ -196,7 +196,7 @@ def units_of(org):
 
 
 def custom_entries(form: ApplicationForm) -> list:
-    from customfields.views import definitions_for
+    from customfields.definitions import definitions_for
 
     wanted = [int(i) for i in form.custom_fields or [] if isinstance(i, int)]
     defs = {
@@ -692,7 +692,7 @@ def clean_settings(form: ApplicationForm, payload: dict) -> dict:
         raw = payload["fields"] or {}
         out["fields"] = {k: raw.get(k) if raw.get(k) in FIELD_STATES else "off" for k in FIELD_KEYS}
     if "custom_fields" in payload:
-        from customfields.views import definitions_for
+        from customfields.definitions import definitions_for
 
         known = {d.pk for d in definitions_for(org) if not d.repeatable}
         ids = [i for i in payload["custom_fields"] or [] if isinstance(i, int) and i in known]

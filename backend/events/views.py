@@ -38,7 +38,8 @@ from oidc import nc_talk
 from organizations.models import Organization
 from organizations.terms import fill
 from organizations.tree import UnitTree
-from portal.views import DepartmentScopedMixin, _portal_access
+from portal.access import _portal_access
+from portal.views import DepartmentScopedMixin
 
 from . import (
     attachments,

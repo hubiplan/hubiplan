@@ -153,7 +153,7 @@ class PortalStartView(APIView):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        from .views import _portal_access
+        from .access import _portal_access
 
         with user_view(request.user.pk):
             access = _portal_access(request.user, kwargs["access_id"])

@@ -43,7 +43,7 @@ class _Mixin(OrgScopedMixin):
 
 def form_data(form: ApplicationForm, request) -> dict:
     from access.models import Role
-    from customfields.views import definitions_for
+    from customfields.definitions import definitions_for
 
     org = form.organization
     from members.models import MemberType as MT

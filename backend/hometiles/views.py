@@ -89,7 +89,7 @@ class PortalHomeTilesView(_Base):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        from portal.views import _portal_access
+        from portal.access import _portal_access
 
         with user_view(request.user.pk):
             access = _portal_access(request.user, kwargs["access_id"])

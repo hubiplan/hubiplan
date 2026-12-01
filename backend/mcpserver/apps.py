@@ -9,10 +9,10 @@ class McpServerConfig(AppConfig):
     def ready(self) -> None:
         from access import elsewhere
         from members import auskunft
-        from website import upload_views
+        from website import upload_grants
 
         from . import hooks
 
         elsewhere.register("mcpserver", hooks.access_org_ids)
         auskunft.register_account_part("ki_assistenten", hooks.account_part)
-        upload_views.register_grant_check(hooks.upload_link_ok)
+        upload_grants.register_grant_check(hooks.upload_link_ok)

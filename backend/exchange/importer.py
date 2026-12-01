@@ -28,8 +28,8 @@ from access.models import Role, RoleAssignment
 from audit.log import describe
 from audit.models import AuditEntry
 from core.i18n import date_text
+from customfields.definitions import definitions_for
 from customfields.models import FieldDefinition, FieldValue, clean_scalar
-from customfields.views import definitions_for
 from members import services
 from members.gender import parse_gender
 from members.models import (

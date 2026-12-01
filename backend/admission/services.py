@@ -773,8 +773,8 @@ def _accept_extras(app: Application, membership, user) -> None:
         )
     custom = (app.data or {}).get("custom_values") or {}
     if custom:
+        from customfields.definitions import definitions_for
         from customfields.models import FieldValue
-        from customfields.views import definitions_for
 
         defs = {
             str(d.pk): d for d in definitions_for(org) if not d.is_archived and not d.repeatable

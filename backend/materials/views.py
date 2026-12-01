@@ -466,7 +466,7 @@ class PhotoView(Base):
 
 class DocumentView(Base):
     def get(self, request, pk, doc_id, **kwargs):
-        from documents.views import file_response
+        from documents.responses import file_response
 
         item = self.item(pk)
         link = get_object_or_404(

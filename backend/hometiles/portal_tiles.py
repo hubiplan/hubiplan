@@ -170,8 +170,8 @@ def _registrations_available(ctx: PortalContext) -> bool:
 
 
 def _registrations(ctx: PortalContext) -> Content:
+    from registrations.member_filter import models_q_member
     from registrations.models import Registration
-    from registrations.views import models_q_member
 
     now = timezone.now()
     regs = list(

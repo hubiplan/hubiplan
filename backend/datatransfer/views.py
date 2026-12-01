@@ -21,13 +21,13 @@ from access.api_base import OrgScopedMixin
 from access.catalog import EXPORT_FULL, EXPORT_LISTS, SETTINGS_EDIT, UNITS_EDIT
 from accounts import step_up
 from audit.log import diff, record, snapshot
-from core import jobquota
 from core.tasks import enqueue
 from organizations.models import Department, Organization
 from organizations.views import IsPlatformAdmin
 from portal.views import DepartmentScopedMixin
 
 from . import services, tasks
+from .exports import _capacity, start_export
 from .models import TransferJob
 
 MAX_UPLOAD_BYTES = 500 * 1024 * 1024
@@ -95,51 +95,6 @@ class ImportOptions(serializers.Serializer):
     postal_code = serializers.CharField(max_length=10, required=False, allow_blank=True)
     city = serializers.CharField(max_length=100, required=False, allow_blank=True)
     persons = serializers.DictField(child=serializers.CharField(), required=False)
-
-
-def _capacity(org) -> None:
-    jobquota.ensure_capacity(
-        TransferJob.objects.filter(organization=org),
-        org_id=org.pk,
-        active_statuses=[TransferJob.Status.PENDING, TransferJob.Status.RUNNING],
-        max_active=2,
-        max_per_hour=10,
-        what="vollständige Exporte oder Importe",
-    )
-
-
-def start_export(
-    org, user, *, kind, with_files, department=None, subject=None, extra=None
-) -> TransferJob:
-    _capacity(org)
-    job = TransferJob.objects.create(
-        organization=org,
-        direction=TransferJob.Direction.EXPORT,
-        kind=kind,
-        department=department,
-        subject=subject,
-        with_files=with_files,
-        options={"by_platform": org.type == Organization.Type.PLATFORM, **(extra or {})},
-        created_by=user,
-    )
-    what = (department or subject or org).name
-    # Jeder vollständige Export wird protokolliert
-    for log_org in {org, subject or org, department.organization if department else org}:
-        record(
-            log_org,
-            user,
-            "create",
-            job,
-            {
-                "Vollständiger Export": [None, what],
-                "mit Dateien": [None, "ja" if with_files else "nein"],
-                "durch": [None, org.name],
-            },
-        )
-    transaction.on_commit(
-        lambda: enqueue(tasks.run_export, job, failed_status=TransferJob.Status.FAILED)
-    )
-    return job
 
 
 def start_import(org, user, upload, options: dict) -> TransferJob:

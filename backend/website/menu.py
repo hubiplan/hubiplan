@@ -381,7 +381,7 @@ def _available(site, key: str) -> bool:
         return gallery.has_albums(website)
     if key == "statutes":
         from . import documents
-        from .public_views import DOCUMENT_KINDS, _statute_publication
+        from .public_data import DOCUMENT_KINDS, _statute_publication
 
         # Satzung, Beitragsordnung, Gründungsurkunde oder eigene Dokumente öffentlich
         return any(_statute_publication(site, kind) is not None for kind in DOCUMENT_KINDS) or bool(

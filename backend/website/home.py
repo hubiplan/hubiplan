@@ -1581,7 +1581,7 @@ def _directions(site, title, data) -> dict | None:
 def _event_list(site, title, data, event_entry) -> dict | None:
     from events.models import EventCategory
 
-    from .public_views import _events
+    from .public_data import _events
 
     if not data.get("category"):
         return None

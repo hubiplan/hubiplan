@@ -20,13 +20,13 @@ from core.tenancy import tenant_context
 from documents.models import DocumentVersion
 from organizations.models import Department
 from organizations.tree import UnitTree
-from portal.views import _portal_access
+from portal.access import _portal_access
 
 from .models import Arrangement, ScoreFolder, ScoreFolderItem, ScoreFolderUnit
 from .practice_portal import accessible_scores, own_musician, practice_rows, visible_folders
 from .score_files import formats_of, kind_of
-from .scores import ScoresViewSet
-from .views import ScopedSerializer
+from .score_views import ScoresViewSet
+from .serializers import ScopedSerializer
 
 # Auftritte bleiben so lange nach dem Termin in der App (Konzept E4)
 KEEP_AFTER = timedelta(days=7)

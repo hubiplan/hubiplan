@@ -933,7 +933,7 @@ def _other_memberships(membership: Membership):
 
 
 def _photo(membership: Membership, org):
-    from .photo_views import photo_info
+    from .photo_info import photo_info
 
     return photo_info(membership, org.pk)
 

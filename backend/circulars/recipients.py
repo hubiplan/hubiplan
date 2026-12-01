@@ -696,7 +696,7 @@ def club_role_candidates(circular: Circular) -> list[Candidate]:
 
 
 def federation_member_candidates(circular: Circular) -> list[Candidate]:
-    from members.federation_views import federation_queryset, federation_rows
+    from members.federation import federation_queryset, federation_rows
 
     federation = circular.organization
     filters = circular.filters or {}

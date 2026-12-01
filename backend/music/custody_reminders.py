@@ -8,11 +8,7 @@ from django.db.models import F
 from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers
-from rest_framework.exceptions import NotFound, PermissionDenied
-from rest_framework.response import Response
-from rest_framework.views import APIView
 
-from access.api_base import OrgScopedMixin
 from access.permissions import permissions_in
 from audit.log import record
 from core.i18n import language_of
@@ -204,43 +200,6 @@ def synchronize(pk):
             record(pref.organization, pref.user, "create", todo, {"Musikerinnerung": [None, kind]})
             created += 1
     return created
-
-
-class CustodyReminderView(OrgScopedMixin, APIView):
-    allowed_org_types = ("club", "federation")
-    read_permission = "music.view"
-    write_permission = "todos.edit"
-
-    def initial(self, request, *args, **kwargs):
-        super().initial(request, *args, **kwargs)
-        if "music" not in (self.org.enabled_modules or []):
-            raise NotFound()
-        if not {"music.view", "todos.view"} <= self.org_permissions:
-            raise PermissionDenied()
-
-    def get(self, request, org_id):
-        pref = MusicReminderPreference.objects.filter(
-            organization=self.org, user=request.user
-        ).first()
-        return Response(
-            PreferenceInput(pref).data
-            if pref
-            else {"enabled": False, "days_ahead": 7, "scores": True, "equipment": True}
-        )
-
-    @transaction.atomic
-    def post(self, request, org_id):
-        form = PreferenceInput(data=request.data)
-        form.is_valid(raise_exception=True)
-        pref, _ = MusicReminderPreference.objects.get_or_create(
-            organization=self.org, user=request.user
-        )
-        MusicReminderPreference.objects.select_for_update().get(pk=pref.pk)
-        for name, value in form.validated_data.items():
-            setattr(pref, name, value)
-        pref.save()
-        synchronize(pref.pk)
-        return Response(PreferenceInput(pref).data)
 
 
 @shared_task

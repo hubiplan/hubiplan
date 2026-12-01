@@ -25,8 +25,6 @@ from access.catalog import (
     THEME_VIEW,
     UNITS_EDIT,
     UNITS_VIEW,
-    WEBCONTENT_EDIT,
-    WEBSITE_EDIT,
     board_codes,
     effective,
 )
@@ -60,8 +58,7 @@ from .serializers import (
 )
 from .terms import fill
 from .tree import UnitTree
-
-DEFAULT_BOARD_ROLE = "Vorstand"
+from .workspace_role import DEFAULT_BOARD_ROLE, ensure_workspace_role
 
 
 class OrganizationDetailView(OrgScopedMixin, AuditMixin, generics.RetrieveUpdateAPIView):
@@ -335,28 +332,6 @@ def _not_remote(unit) -> None:
                 )
             }
         )
-
-
-def ensure_workspace_role(unit: Department) -> None:
-    """Neuer Arbeitsbereich: eine Vorstandsrolle mit allen Rechten der Untereinheit."""
-    if not unit.own_workspace:
-        return
-    with tenant_context(unit.pk):
-        if not Role.objects.filter(organization=unit).exists():
-            # Webseite nur, wenn sie für die Untereinheit eingeschaltet ist (siehe unten)
-            perms = [
-                c
-                for c in board_codes(unit.type)
-                if c.split(".")[0] not in ("webcontent", "website")
-            ]
-            Role.objects.create(organization=unit, name=DEFAULT_BOARD_ROLE, permissions=perms)
-        if "website" in (unit.enabled_modules or []):
-            # Eigene Webseite: wer Rollen verwaltet, darf auch die Webseite pflegen
-            for role in Role.objects.filter(organization=unit):
-                perms = set(role.permissions or [])
-                if ROLES_EDIT in perms and WEBSITE_EDIT not in perms:
-                    role.permissions = sorted(perms | {WEBSITE_EDIT, WEBCONTENT_EDIT})
-                    role.save(update_fields=["permissions"])
 
 
 class DepartmentLogoView(OrgScopedMixin, _LogoMixin, APIView):

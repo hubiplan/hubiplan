@@ -3,7 +3,7 @@ from django.urls import include, path
 from finance import quittung_views
 from hometiles.views import OrgHomeTilesView
 
-from . import admin_api, browser_unlock, passkey, send, views
+from . import admin_api, admin_api_views, browser_unlock, passkey, send, views
 
 urlpatterns = [
     path("instance/", views.InstanceView.as_view(), name="app-instance"),
@@ -30,8 +30,8 @@ urlpatterns = [
     path("admin/send/", send.AdminSendersView.as_view(), name="app-admin-senders"),
     path("admin/send/<str:kind>/<int:pk>/", send.SendShortView.as_view(), name="app-send-short"),
     # Verwaltung (Schritt A8)
-    path("admin/", admin_api.AdminOverviewView.as_view(), name="app-admin"),
-    path("admin/unlock/", admin_api.AdminUnlockView.as_view(), name="app-admin-unlock"),
+    path("admin/", admin_api_views.AdminOverviewView.as_view(), name="app-admin"),
+    path("admin/unlock/", admin_api_views.AdminUnlockView.as_view(), name="app-admin-unlock"),
     path(
         "admin/unlock/browser/confirm/",
         browser_unlock.BrowserUnlockConfirmView.as_view(),
@@ -42,7 +42,11 @@ urlpatterns = [
         admin_api.for_app(quittung_views.MySignatureView).as_view(),
         name="app-admin-signature",
     ),
-    path("admin/u/<int:org_id>/tasks/", admin_api.AdminTasksView.as_view(), name="app-admin-tasks"),
+    path(
+        "admin/u/<int:org_id>/tasks/",
+        admin_api_views.AdminTasksView.as_view(),
+        name="app-admin-tasks",
+    ),
     # Kacheln der Startseite als Übersicht in der App (gleiche Antwort wie im Browser)
     path(
         "admin/u/<int:org_id>/home-tiles/",

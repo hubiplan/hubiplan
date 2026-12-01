@@ -41,6 +41,7 @@ from . import content
 from .content_models import CREDIT_MAX
 from .content_views import _ContentMixin, image_data
 from .models import ImageUploadLink, hash_token
+from .upload_grants import _grant_ok
 
 RATE_GET = (60, 600)  # Aufrufe je 10 Minuten und IP
 RATE_POST = (40, 600)  # Bilder je 10 Minuten und IP
@@ -112,29 +113,6 @@ def _open_link(token: str) -> ImageUploadLink:
     ):
         raise Http404
     return link
-
-
-# Prüfung für Links, die ein KI-Assistent angelegt hat; die KI-Schnittstelle meldet sie an
-_grant_checks: list = []
-
-
-def register_grant_check(check) -> None:
-    if check not in _grant_checks:
-        _grant_checks.append(check)
-
-
-def _grant_ok(link: ImageUploadLink) -> bool:
-    """Link eines KI-Assistenten (Gesamtaudit 15.11., MCP-06): Verbindung aktiv, Modul
-    „KI-Assistenten“ an und die Person darf noch Inhalte der Webseite bearbeiten.
-    Ohne angemeldete Prüfung gilt kein solcher Link."""
-    from access.catalog import WEBCONTENT_EDIT
-    from access.permissions import permissions_in
-    from core.tenancy import user_view
-
-    if not _grant_checks or not all(check(link) for check in _grant_checks):
-        return False
-    with user_view(link.created_by_id):
-        return WEBCONTENT_EDIT in permissions_in(link.created_by, link.organization)
 
 
 class PublicImageUploadView(APIView):

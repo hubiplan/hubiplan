@@ -99,7 +99,7 @@ def public_data(site, event) -> dict | None:
     """Eckdaten für die Webseite; None, wenn der Termin dort nicht (mehr) stehen darf."""
     from django.utils.translation import override
 
-    from .public_views import _event_attachments, _event_registration
+    from .public_data import _event_attachments, _event_registration
 
     if not shown(event, site.site):
         return None
