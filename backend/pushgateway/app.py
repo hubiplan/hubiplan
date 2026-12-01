@@ -174,9 +174,11 @@ def ip_bucket(value: str) -> str:
         ip = ipaddress.ip_address(value)
     except ValueError:
         return value
-    if ip.version == 6 and ip.ipv4_mapped is None:
-        return str(ipaddress.ip_network((int(ip) >> 64 << 64, 64)).network_address)
-    return str(ip.ipv4_mapped or ip)
+    if ip.version == 4:
+        return str(ip)
+    if ip.ipv4_mapped is not None:
+        return str(ip.ipv4_mapped)
+    return str(ipaddress.ip_network((int(ip) >> 64 << 64, 64)).network_address)
 
 
 class RateLimit:
