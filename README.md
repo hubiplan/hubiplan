@@ -46,7 +46,9 @@ Die Funktionen sind in **Module** gegliedert. Die Plattform gibt sie je Verein f
 schaltet sie unter Einstellungen › Module ein und aus und kann sie für einzelne Untereinheiten
 ausblenden; ein Dachverband kann Module an seine Vereine weitergeben
 ([docs/module.md](docs/module.md)). Vorlagen beim Anlegen schlagen passende Module vor, etwa für
-Schützenverein, Musikverein oder Sportverein.
+Schützenverein, Musikverein oder Sportverein. Die Vorlage „Kassenbuch für gemeinnützige Vereine“
+nutzt HUBIplan ganz ohne Mitgliederverwaltung, nur mit Kasse, Belegen, Geschäftspartnern und
+Rechnungen.
 
 **Mitglieder**
 - Online-Mitgliedsantrag: eigenes Beitrittsformular je Verein oder Untereinheit mit Adresse
@@ -77,12 +79,15 @@ Schützenverein, Musikverein oder Sportverein.
 - Mitgliedsausweis mit QR-Code, optional für Google Wallet und Apple Wallet
   (`.pkpass`, [Einrichtung](docs/wallet.md))
 - Import aus Excel, Export als Excel und PDF, Datenübernahme als JSON
-- Autospeichern, Rückgängig, Papierkorb und Änderungsprotokoll
+- Autospeichern, Rückgängig, Papierkorb und Änderungsprotokoll; bearbeiten zwei Personen
+  denselben Eintrag, überschreibt die zweite Änderung die erste nicht still, sondern HUBIplan
+  zeigt den neuen Stand ([docs/rueckgaengig.md](docs/rueckgaengig.md#gleichzeitiges-bearbeiten))
 
 **Zugänge und Rechte**
 - Anmeldung mit E-Mail und Passwort oder mit Passkey (auch in den Apps), Zwei-Faktor-Anmeldung
   (TOTP oder Passkey), Einladungen statt Startpasswörtern; Hinweis-Mail bei jeder Änderung an
-  den Anmeldedaten, Vorwarnung vor dem Sitzungsende
+  den Anmeldedaten und bei der Anmeldung auf einem unbekannten Gerät, Vorwarnung vor dem
+  Sitzungsende
 - Pflicht-2FA für jede Rolle mit Rechten (kurze Frist zum Einrichten, in der die
   folgenreichsten Rechte schon ruhen; der eigene Mitgliederbereich geht ohne); heikle Aktionen
   wie vollständige Exporte, Rollen vergeben oder endgültiges Löschen verlangen einen frischen
@@ -149,8 +154,9 @@ Schützenverein, Musikverein oder Sportverein.
   dem Mitgliederbereich, Buchung für ein Mitglied, Wochen-, Monats- und Jahresansicht,
   Kalender-Abo, Mietpreis am Objekt und Rechnung aus der Buchung
   ([docs/material.md](docs/material.md))
-- Musik: Auftritte mit Besetzung, Verfügbarkeiten und Abrechnung, Proben, Programme und ein
-  Notenarchiv mit Katalogimport ([docs/musik.md](docs/musik.md))
+- Musik: Auftritte mit Auftrittsart, Uniform, Besetzung, Verfügbarkeiten und Abrechnung
+  (ein Vertrag auch für mehrere Tage), Proben, Programme, feste Instrumentenliste je Einheit und
+  ein Notenarchiv mit Katalogimport ([docs/musik.md](docs/musik.md))
 
 **Wettbewerbe und Meldungen**
 - Schießen und andere Wettbewerbe mit Einzel- und Zugwertung, Stechen, Vogelschießen mit
@@ -170,13 +176,15 @@ Schützenverein, Musikverein oder Sportverein.
   und Sammelrechnungen an Untereinheiten, Verbandsbeitrag des Dachverbands
 - Anteiliger Beitrag bei Ein- und Austritt im Jahr wählbar: voll, je Monat, Quartal oder
   Halbjahr
-- Rechnungen als PDF mit QR-Code, Versand per E-Mail, Mahnstufen
+- Rechnungen als PDF mit QR-Code, Versand per E-Mail, Mahnstufen; ohne Mitglieder-Modul
+  gehen Rechnungen an Geschäftspartner
 - SEPA-Lastschrift mit Mandaten, Lastschriftdatei (pain.008) und Vorabankündigung
 - Rechnungen und Stornorechnungen als eigener Beleg
 - Leistungsrechnungen an Geschäftspartner, E-Rechnungen (XRechnung, ZUGFeRD) erstellen und
   empfangen, Beitragsrechnungen als XRechnung an Mitglieder mit Leitweg-ID
   ([docs/e-rechnungen.md](docs/e-rechnungen.md)); Rechnungspostfach je Einheit, aus dem
-  HUBIplan E-Rechnungen selbst abholt und im Hintergrund prüft
+  HUBIplan E-Rechnungen selbst abholt und im Hintergrund prüft; gewöhnliche Rechnungen (PDF,
+  Foto) lassen sich dort auch ohne Buchung ablegen
 
 **Geschäftspartner**
 - Lieferanten, Dienstleister, Kunden, Sponsoren, Behörden und andere außerhalb der
@@ -220,8 +228,10 @@ Schützenverein, Musikverein oder Sportverein.
 **Webseite und App**
 - Inhalte der Vereinswebseite (Startseite, Textseiten und Seiten der Untereinheiten aus
   Abschnitten, Texte, Bilder und Alben mit Bildnachweis, Chronik, Würdenträger, Belegung,
-  Veranstaltungsseiten mit Anmeldung, eigene Beiträge von Instagram und Facebook) mit
-  Entwurf, Vorschau und Veröffentlichen
+  Veranstaltungsseiten mit Anmeldung, eigene Beiträge unter „Aktuelles“ mit Seite je Beitrag
+  und Archiv, Beiträge von Instagram und Facebook mit Likes und Kommentaren) mit Entwurf,
+  Vorschau und Veröffentlichen; wie Namen erscheinen, legt der Verein je Bereich fest (z. B.
+  „V. Nachname“)
 - Gestaltung über Designpakete, auch je Untereinheit ([docs/designpakete.md](docs/designpakete.md)),
   Feinabstimmung mit Reglern statt CSS, nach Bereichen der Webseite gegliedert, mitgelieferte
   Schriften zur Auswahl (ohne fremde Server), Titelfoto als Bühne oder Karussell, Vorschau
@@ -232,7 +242,9 @@ Schützenverein, Musikverein oder Sportverein.
 - Schnittstelle für die Apps ([Android](https://github.com/hubiplan/hubiplan-android),
   [iOS](https://github.com/hubiplan/hubiplan-ios)): Verbinden per QR-Code, Geräteschlüssel
   je Gerät, Push über Web-Push/UnifiedPush und als verschlüsseltes Wecksignal über Apple
-  (APNs); Mindestversion der App je Plattform ([docs/app.md](docs/app.md)); gemeinsame
+  (APNs); Mindestversion der App je Plattform ([docs/app.md](docs/app.md)); auch Konten mit
+  Rolle, aber ohne Mitgliederbereich verbinden sich und bekommen die Verwaltung samt Push für
+  „Zu erledigen“; gemeinsame
   Gestaltung „Frisch mobil“ beider Apps mit Tablet- und iPad-Ansichten
   ([docs/app-gestaltung.md](docs/app-gestaltung.md))
 - KI-Schnittstelle (Model Context Protocol): KI-Assistenten durchsuchen die Hilfe ohne
@@ -264,17 +276,21 @@ Schützenverein, Musikverein oder Sportverein.
 - Datenschutz-Werkzeuge: Verzeichnis der Verarbeitungstätigkeiten (Art. 30 DSGVO) aus den
   eingeschalteten Modulen, Auftragsverarbeiter aus den Geschäftspartnern, Datenpannen mit
   72-Stunden-Frist
+- Wechsel der Datenschlüssel im laufenden Betrieb; Köderdaten (erfundene Mitglieder), deren
+  Benutzung Alarm auslöst; Browser melden Verstöße gegen die Inhaltsrichtlinie (CSP) an die
+  eigene Instanz ([docs/betrieb.md](docs/betrieb.md))
 
 **Sprache, Hilfe und Lernhilfen**
 - Oberfläche, Hinweis-Mails und Push auf Deutsch oder Englisch, je Benutzer wählbar, sobald
   der Betreiber Englisch freischaltet (`HUBIPLAN_LANGUAGES=de,en`,
   [docs/uebersetzung.md](docs/uebersetzung.md))
 - Oberfläche im Design „Frisch“ mit Schrift Inter (liegt in der Anwendung, keine fremden
-  Server), alle Seiten auch im Dunkelmodus: links eine Leiste mit sieben Bereichen (Start,
-  Mitglieder, Planung, Kommunikation, Vereinsleben, Finanzen, Verein), daneben das einklappbare
-  Bereichsmenü; oben Schnellsuche, „Neu“ und „Zu erledigen“; wer auch Mitglied ist, wechselt
-  zwischen den Sichten „Mein Verein“ und „Verwaltung“. Dichte „Kompakt“, stehende
-  Tabellenköpfe, Filterchips und gemerkte Ansichten für lange Listen
+  Server), alle Seiten auch im Dunkelmodus: links die Bereichsleiste (vorgegeben Start,
+  Mitglieder, Untereinheiten, Planung, Kommunikation, Webseite, Vereinsleben, Finanzen,
+  Einstellungen; je Einheit frei anzuordnen unter Einstellungen › Menü, auch für die Apps),
+  daneben das einklappbare Bereichsmenü; oben Schnellsuche, „Neu“ und „Zu erledigen“; wer auch
+  Mitglied ist, wechselt zwischen den Sichten „Mein Verein“ und „Verwaltung“. Dichte „Kompakt“,
+  stehende Tabellenköpfe, Suche, Sortieren, Filterchips und gemerkte Ansichten für lange Listen
 - Hilfe-Seite mit Suche (auch nach Synonymen), Anleitungen nach Anlass mit Bildschirmfotos,
   „Hilfe zu dieser Seite“ (Taste `?`) und Rückmeldung „Hat das geholfen?“
   ([docs/hilfe.md](docs/hilfe.md))
@@ -467,7 +483,7 @@ backend/
   config/          Einstellungen, URLs, Celery
   core/            Health-Check, CSRF, /api/me/, Row-Level Security, Verschlüsselung, Dateiprüfung
   accounts/        Benutzerkonten (E-Mail als Login), 2FA-Pflicht, Passkeys
-  organizations/   Plattform und Einheiten, Impressum, Demodaten (seed_testdata)
+  organizations/   Plattform und Einheiten, Impressum
   access/          Rollen und Rechte, Modulverzeichnis
   oidc/            Anmeldedienst (OpenID Connect) für die Nextcloud
   admission/       Online-Mitgliedsantrag (Beitrittsformular)
@@ -477,6 +493,8 @@ backend/
   cards/           Mitgliedsausweise mit QR-Code
   exchange/        Import und Export (Excel, PDF)
   datatransfer/    Datenübernahme als JSON
+  datakeys/        Wechsel der Datenschlüssel
+  demodaten/       erfundene Demovereine (seed_testdata, seed_demoverein, seed_demokapelle)
   changes/         Rückgängig und Papierkorb
   audit/           Änderungsprotokoll
   portal/          Mitgliederbereich, Bereich für Untereinheiten, Anmeldelinks
@@ -526,7 +544,7 @@ frontend/
   src/theme/       Farben und Logo als CSS-Variablen
   lizenzen/        erzeugt die Lizenzliste der Browser-Bibliotheken
 deploy/            Caddy, Ausrollen und Rückweg, Servereinrichtung, Backup, Aktualisierer, HestiaCP-Vorlagen
-scripts/           test.sh (vollständiger Test), zug.sh (Merge-Zug), vorpruefung.sh, testplatz.sh (Testplätze), hilfe-bilder.sh (Bilder der Hilfe), pakete-sperren.sh, release.sh
+scripts/           test.sh (vollständiger Test), zug.sh (Merge-Zug), vorpruefung.sh, testplatz.sh (Testplätze), hilfe-bilder.sh (Bilder der Hilfe), pakete-sperren.sh, sicherheitspruefung.sh, release.sh
 docs/              Betrieb und Beschreibungen einzelner Bereiche
 ```
 

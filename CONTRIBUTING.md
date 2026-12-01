@@ -43,9 +43,13 @@ Hinweise zum Stil:
 - Neue, umbenannte oder entfernte Adressen im Server: `backend/config/api_routen.json` mit
   `python manage.py api_routen config/api_routen.json` neu erzeugen; die Web-Oberfläche prüft
   ihre Aufrufe dagegen ([docs/architektur.md](docs/architektur.md)).
-- Geänderte Antworten im Bereich Mitglieder: Antworten für den Feldabgleich neu schreiben
+- Geänderte Antworten in einem Bereich mit Feldabgleich (Mitglieder, Termine, Finanzen,
+  Versammlungen, Auslagen, Rechnungen): Antworten neu schreiben
   (`FELDABGLEICH_SCHREIBEN=1 pytest tests/test_feldabgleich.py`, dann im Ordner `frontend`
   `node scripts/feldabgleich.mjs`) und die Typen der Oberfläche anpassen ([docs/architektur.md](docs/architektur.md)).
+- Geänderte Antworten für die Apps (`/api/app/v1/`, `/api/portal/…`): mit
+  `APP_SCHNITTSTELLE_SCHREIBEN=1 pytest tests/test_app_form.py` neu aufzeichnen und die Kopien
+  in beiden Apps nachziehen ([docs/architektur.md](docs/architektur.md)).
 - Geänderte Antworten unter `/api/public/site/v1/`: neue Felder im Prüfverein belegen
   (`backend/tests/webseite_pruefverein.py`), `backend/config/webseite_schnittstelle.json` und
   `webseite_antworten.json` neu schreiben und die Kopien in `hubiplan-website` nachziehen
