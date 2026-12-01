@@ -307,9 +307,7 @@ def test_einheit_und_mitgliedschaft_aus_fremdem_verein_abgelehnt(c, base, orgs):
 
 def test_kein_schalter_fuer_hauptmenue_mehr(club, c, base):
     """Der Schalter „Oben im Hauptmenü zeigen“ ist entfallen: Geschäftspartner stehen immer
-    unter Verein, auch wenn die alte Spalte noch gesetzt ist."""
-    club.partners_in_menu = True
-    club.save(update_fields=["partners_in_menu"])
+    unter Verein."""
     rows = c.get("/api/me/organizations/").json()
     summary = next(o for o in rows if o["id"] == club.pk)
     assert "partners_in_menu" not in summary

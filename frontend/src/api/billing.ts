@@ -22,7 +22,6 @@ export interface BillingSettings {
   rhythm: Rhythm
   due_days: number
   /** Spiegel von pro_rata_step (an = nicht „off“), nur noch lesend */
-  pro_rata: boolean
   pro_rata_step: ProRataStep
   account: number | null
   category: number | null

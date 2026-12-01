@@ -476,9 +476,7 @@ class PersonalCalendar(models.Model):
     access = models.OneToOneField(
         "portal.PortalAccess", on_delete=models.CASCADE, related_name="calendar_feed"
     )
-    # Bis 2026.11: Schlüssel im Klartext. Seitdem nur noch der Hash (Gesamtaudit 08.11., F-04);
-    # die Spalte bleibt eine Fassung lang leer stehen.
-    key = models.CharField(max_length=40, unique=True, null=True, blank=True)
+    # Nur der Hash des Schlüssels (Gesamtaudit 08.11., F-04)
     key_hash = models.CharField(max_length=64, unique=True, null=True, blank=True)
     # Zweiter Link nur mit den Terminen „nur Vorstand“ der Einheit (Vorstandsmitglieder);
     # gespeichert ist nur der Hash. Leeres ``key_hash``: nur das Vorstands-Abo ist an.

@@ -1436,18 +1436,16 @@ class PortalFeedView(PortalCalendarMixin, APIView):
             defaults={"organization": self.viewer.org, "key_hash": PersonalCalendar.hash_key(key)},
         )
         if not created:
-            feed.key = None
             feed.key_hash = PersonalCalendar.hash_key(key)
-            feed.save(update_fields=["key", "key_hash"])
+            feed.save(update_fields=["key_hash"])
         return Response(feed_data(request, feed, key))
 
     @transaction.atomic
     def delete(self, request, **kwargs):
         feed = PersonalCalendar.objects.filter(access=self.access).first()
         if feed is not None:
-            feed.key = None
             feed.key_hash = None
-            feed.save(update_fields=["key", "key_hash"])
+            feed.save(update_fields=["key_hash"])
             _drop_if_empty(feed)
         return Response(feed_data(request, None))
 
