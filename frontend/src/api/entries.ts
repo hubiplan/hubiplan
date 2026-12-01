@@ -299,8 +299,7 @@ export const entriesApi = {
     ),
   setEvent: (org: Scope, id: number, data: { event: number | null } | { create: true }) =>
     api.post<CallDetail>(`${c(org, id)}event/`, data),
-  responses: (org: Scope, id: number) =>
-    api.get<CallResponses>(`${c(org, id)}responses/`),
+  responses: (org: Scope, id: number) => api.get<CallResponses>(`${c(org, id)}responses/`),
   mine: (access: number) => api.get<MyEntry[]>(`/api/portal/${access}/entries/`),
   candidates: (org: Scope, id: number, term: string, all = false) =>
     api.get<Candidate[]>(

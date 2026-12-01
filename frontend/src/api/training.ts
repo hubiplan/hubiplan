@@ -249,9 +249,7 @@ export type SessionList = {
 
 export const trainingApi = {
   list: (base: string, von?: string, bis?: string) =>
-    api.get<SessionList>(
-      `${base}${query({ von, bis })}`,
-    ),
+    api.get<SessionList>(`${base}${query({ von, bis })}`),
   options: (base: string) => api.get<TrainingOptions>(`${base}options/`),
   get: (base: string, id: number) => api.get<SessionDetail>(`${base}${id}/`),
   create: (base: string, draft: SessionDraft) => api.post<SessionDetail>(base, draft),

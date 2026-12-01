@@ -73,8 +73,7 @@ export type TodoList = { items: Todo[]; source_unavailable?: boolean }
 
 export const todoApi = {
   get: (base: string, id: number) => api.get<Todo>(`${base}${id}/`),
-  list: (base: string, trash = false) =>
-    api.get<TodoList>(`${base}${trash ? '?trash=1' : ''}`),
+  list: (base: string, trash = false) => api.get<TodoList>(`${base}${trash ? '?trash=1' : ''}`),
   create: (base: string, values: unknown) => api.post<Todo>(base, values),
   update: (base: string, id: number, values: unknown) => api.patch<Todo>(`${base}${id}/`, values),
 }

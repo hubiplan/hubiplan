@@ -435,8 +435,7 @@ export type MailingListChanges = Partial<
 export type MailingLists = { settings: MailingListSettings; items: MailingList[] }
 
 export const mailingListApi = {
-  list: (b: CircularBase) =>
-    api.get<MailingLists>(`${baseUrl(b)}lists/`),
+  list: (b: CircularBase) => api.get<MailingLists>(`${baseUrl(b)}lists/`),
   create: (b: CircularBase, data: MailingListChanges) =>
     api.post<MailingList>(`${baseUrl(b)}lists/`, data),
   get: (b: CircularBase, id: number) => api.get<MailingList>(`${baseUrl(b)}lists/${id}/`),

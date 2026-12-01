@@ -93,10 +93,7 @@ export interface MaterialChoice {
 export type MaterialPage = { items: Material[]; count: number; page: number; can_edit: boolean }
 
 export const materialApi = {
-  list: (base: string, query = '') =>
-    api.get<MaterialPage>(
-      `${base}?${query}`,
-    ),
+  list: (base: string, query = '') => api.get<MaterialPage>(`${base}?${query}`),
   get: (base: string, id: number, trash = false) =>
     api.get<Material>(`${base}${id}/${trash ? '?trash=1' : ''}`),
   create: (base: string, data: object) => api.post<Material>(base, data),
