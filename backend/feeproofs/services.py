@@ -390,6 +390,11 @@ def file_problem(name: str, content_type: str, data: bytes) -> str:
         return gettext("Erlaubt sind PDF und Fotos (JPEG, PNG, WebP, HEIC).")
     if content_type == "application/pdf" and not data.startswith(b"%PDF"):
         return gettext("Die Datei ist kein PDF.")
+    if content_type != "application/pdf" and data:
+        from core import filecheck
+
+        if not filecheck.is_image(data[:32]):
+            return filecheck.image_message()
     if not data:
         return gettext("Die Datei ist leer.")
     return ""

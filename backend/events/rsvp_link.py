@@ -147,6 +147,8 @@ class _LinkBase(APIView):
             )
             if (
                 event is None
+                # Stillgelegte Einheit: ihre Links gelten nicht mehr (01.12.2026, BE-L1)
+                or not event.organization.is_active
                 or not event.rsvp_enabled
                 or event.ends_at + GRACE < timezone.now()
                 or not rsvp.is_invited(event, membership_id)
@@ -261,6 +263,13 @@ class PublicRsvpAttachmentView(_LinkBase):
         event, _ = self.resolve(request, token)
         with rls_bypass():
             att = get_object_or_404(EventAttachment, event=event, pk=att_id)
+            found = attachments.file_of(att)
+            if found is not None:
+                # Geht über einen Link nach außen: vor der Weitergabe prüfen wie beim
+                # Mailversand (Sicherheitsprüfung 01.12.2026, BE-M5)
+                virenscan.release_ok(
+                    found[0], found[1], "Anhang eines Termins", key=f"termin-anhang:{att.pk}"
+                )
             # Noch nicht geprüft oder Fund: gesperrt (Gesamtaudit 10.11., Fachfrage 2)
             response = attachments.response(request, att, "private, no-store")
         response["X-Robots-Tag"] = "noindex, nofollow"

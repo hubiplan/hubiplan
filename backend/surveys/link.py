@@ -81,6 +81,7 @@ class PublicSurveyView(APIView):
             survey = qs.filter(pk=survey_id).first()
             if (
                 survey is None
+                or not survey.organization.is_active
                 or "surveys" not in (survey.organization.enabled_modules or [])
                 or survey.status == Survey.Status.DRAFT
                 or (survey.closes_at and survey.closes_at + GRACE < timezone.now())

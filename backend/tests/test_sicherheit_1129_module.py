@@ -118,6 +118,15 @@ def test_grenze_wird_nicht_fuer_alle_geleert():
     assert limit.allow("a", now=1100.0)
 
 
+def test_gateway_zaehlt_ipv6_je_netz():
+    """Sicherheitsprüfung 01.12.2026, BE-M6"""
+    assert gw.ip_bucket("2001:db8:1:2:aaaa::1") == gw.ip_bucket("2001:db8:1:2:bbbb::2")
+    assert gw.ip_bucket("2001:db8:1:3::1") != gw.ip_bucket("2001:db8:1:2::1")
+    assert gw.ip_bucket("::ffff:192.0.2.7") == "192.0.2.7"
+    assert gw.ip_bucket("192.0.2.7") == "192.0.2.7"
+    assert gw.ip_bucket("") == ""
+
+
 # --- M-14: Löschen erfasst Noten, Auslagen, Belegung und Pinnwand ---
 
 

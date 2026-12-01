@@ -49,6 +49,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import ipaddress
 import json
 import logging
 import os
@@ -166,18 +167,33 @@ def key_id(vapid_key: str) -> str:
 # --- Begrenzung je Absender ---
 
 
+def ip_bucket(value: str) -> str:
+    """Adresse, unter der gezählt wird: IPv6 je /64-Netz (ein Anschluss verfügt über das
+    ganze Netz), IPv4 je Adresse; alles andere bleibt (Sicherheitsprüfung 01.12.2026, BE-M6)."""
+    try:
+        ip = ipaddress.ip_address(value)
+    except ValueError:
+        return value
+    if ip.version == 6 and ip.ipv4_mapped is None:
+        return str(ipaddress.ip_network((int(ip) >> 64 << 64, 64)).network_address)
+    return str(ip.ipv4_mapped or ip)
+
+
 class RateLimit:
     def __init__(self, per_minute: int):
         self.per_minute = per_minute
         self.hits: dict[str, deque] = {}
         self.lock = threading.Lock()
+        self.swept = float("-inf")
 
     def allow(self, key: str, now: float | None = None) -> bool:
         now = time.monotonic() if now is None else now
         with self.lock:
-            if len(self.hits) > 10_000:
+            if len(self.hits) > 10_000 and now - self.swept >= 5:
                 # Nur abgelaufene Einträge entfernen; ein Leeren aller Zähler hob die Grenze
-                # für alle Absender auf (M-09)
+                # für alle Absender auf (M-09). Höchstens alle fünf Sekunden: Sonst liefe
+                # bei vielen Absendern jede Anfrage über alle Einträge (01.12.2026, BE-M6)
+                self.swept = now
                 for name in [k for k, q in self.hits.items() if not q or q[-1] < now - 60]:
                     del self.hits[name]
             q = self.hits.setdefault(key, deque())
@@ -507,6 +523,7 @@ class Gateway:
         ip = environ.get("REMOTE_ADDR", "")
         if self.trust_proxy and headers.get("x-forwarded-for"):
             ip = headers["x-forwarded-for"].split(",")[-1].strip()
+        ip = ip_bucket(ip)
         status, data = self.handle(method, path, headers, body, ip)
         if path.startswith(("/fcm/", "/apns/")):
             logger.info("%s %s", method, status)
