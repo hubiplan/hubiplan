@@ -35,4 +35,4 @@ If two people edit the same booking, the change saved first applies. The second 
 
 ## Filters and views
 
-Active filters appear as chips above the list; clicking one removes that filter. **Remember as view** stores a selection without the financial year under a name, such as “Cash without document”, and **View** brings it back in any year; this applies to this browser.
+Active filters appear as chips above the list; clicking one removes that filter. **Remember as view** stores a selection without the financial year under a name, such as “Cash without document”, and **View** brings it back in any year; this applies to this browser and your account.

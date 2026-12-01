@@ -35,4 +35,4 @@ Bearbeiten zwei Personen dieselbe Buchung, gilt die zuerst gespeicherte Änderun
 
 ## Filter und Ansichten
 
-Gesetzte Filter stehen als Chips über der Liste; ein Klick entfernt den Filter. Mit **Als Ansicht merken** legst du eine Auswahl ohne Geschäftsjahr unter einem Namen ab, etwa „Bar ohne Beleg“, und wählst sie in jedem Jahr unter **Ansicht** wieder; das gilt für diesen Browser.
+Gesetzte Filter stehen als Chips über der Liste; ein Klick entfernt den Filter. Mit **Als Ansicht merken** legst du eine Auswahl ohne Geschäftsjahr unter einem Namen ab, etwa „Bar ohne Beleg“, und wählst sie in jedem Jahr unter **Ansicht** wieder; das gilt für diesen Browser und dein Konto.

@@ -77,12 +77,19 @@ export function CameraScanner({ onCode }: { onCode: (code: string) => void }) {
   const video = useRef<HTMLVideoElement>(null)
   const [error, setError] = useState<string | null>(null)
   const last = useRef({ code: '', at: 0 })
+  // Die Kamera hängt nicht an onCode: Aufrufer geben bei jedem Zeichnen eine neue Funktion
+  // mit, die Kamera startete sonst alle paar Sekunden neu (01.12.2026, FE-M5)
+  const report = useRef(onCode)
+  useEffect(() => {
+    report.current = onCode
+  }, [onCode])
   useEffect(() => {
     if (!cameraAvailable()) return
     let detector: Detector | null = null
     let stream: MediaStream | null = null
     let timer = 0
     let stopped = false
+    let busy = false
     qrDetector()
       .then((d) => {
         detector = d
@@ -100,16 +107,27 @@ export function CameraScanner({ onCode }: { onCode: (code: string) => void }) {
         }
         timer = window.setInterval(() => {
           const v = video.current
-          if (!v || v.readyState < 2 || !detector) return
-          void detector.detect(v).then((codes) => {
-            const value = codes[0]?.rawValue
-            const now = Date.now()
-            // Derselbe Code erst nach drei Sekunden wieder
-            if (value && (value !== last.current.code || now - last.current.at > 3000)) {
-              last.current = { code: value, at: now }
-              onCode(value)
-            }
-          })
+          if (!v || v.readyState < 2 || !detector || busy) return
+          busy = true
+          detector
+            .detect(v)
+            .then((codes) => {
+              const value = codes[0]?.rawValue
+              const now = Date.now()
+              // Derselbe Code erst nach drei Sekunden wieder
+              if (
+                !stopped &&
+                value &&
+                (value !== last.current.code || now - last.current.at > 3000)
+              ) {
+                last.current = { code: value, at: now }
+                report.current(value)
+              }
+            })
+            .catch(() => undefined)
+            .finally(() => {
+              busy = false
+            })
         }, 350)
       })
       .catch(() => setError(t('Die Kamera lässt sich nicht öffnen.')))
@@ -118,7 +136,7 @@ export function CameraScanner({ onCode }: { onCode: (code: string) => void }) {
       window.clearInterval(timer)
       stream?.getTracks().forEach((track) => track.stop())
     }
-  }, [onCode])
+  }, [])
   if (error) return <Alert kind="error">{error}</Alert>
   return <video ref={video} className="checkin-camera" muted playsInline aria-hidden="true" />
 }

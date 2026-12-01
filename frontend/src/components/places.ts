@@ -1,5 +1,6 @@
 // Gespeicherte Orte der aktiven Einheit laden (für PlaceField und Einstellungen › Orte).
 import { useEffect, useState } from 'react'
+import { currentAuthGeneration } from '../api/client.ts'
 import { placeApi } from '../api/places.ts'
 import type { Place } from '../api/places.ts'
 import { useOptionalOrg } from '../org/OrgContext.tsx'
@@ -20,8 +21,14 @@ interface Loaded {
 
 // Mehrere Ortsfelder auf einer Seite laden die Liste nur einmal
 const cache = new Map<string, Promise<Loaded>>()
+// Gilt nur für das Konto, das geladen hat (Sicherheitsprüfung 01.12.2026, FE-M2)
+let cacheAuth = currentAuthGeneration()
 
 function loadPlaces(base: string): Promise<Loaded> {
+  if (cacheAuth !== currentAuthGeneration()) {
+    cache.clear()
+    cacheAuth = currentAuthGeneration()
+  }
   let hit = cache.get(base)
   if (!hit) {
     hit = placeApi.list(base).then((d) => ({ places: pickable(d.places), canEdit: d.can_edit }))

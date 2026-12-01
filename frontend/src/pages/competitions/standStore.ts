@@ -63,6 +63,15 @@ export function mergePending(server: Starter[], l: Local): LocalStarter[] {
     } else if (o.op === 'score') {
       const s = find(o.starter)
       if (s) s.values = { ...s.values, [o.scoring]: o.value ?? '' }
+    } else if (o.op === 'hits') {
+      // Wert und Treffer hat das Gerät beim Eingeben schon ausgerechnet: bis zum Abgleich
+      // bleiben sie über dem Stand des Servers sichtbar (01.12.2026, FE-M7)
+      const s = find(o.starter)
+      const own = l.starters.find((x) => x.id === o.starter || (!!x.key && x.key === o.starter))
+      const value = own?.values[o.scoring]
+      const hits = own?.hits?.[o.scoring]
+      if (s && value !== undefined) s.values = { ...s.values, [o.scoring]: value }
+      if (s && hits) s.hits = { ...s.hits, [o.scoring]: hits }
     } else if (o.op === 'starter_update') {
       const s = find(o.starter)
       if (s) {

@@ -5,7 +5,7 @@
 //   danach denselben Weg wie eine Datei vom eigenen Rechner.
 // Ohne eingerichtete Nextcloud zeigen beide nichts an.
 import { useEffect, useState } from 'react'
-import { requestBlob } from '../api/client.ts'
+import { currentAuthGeneration, requestBlob } from '../api/client.ts'
 import { nextcloudFilesApi } from '../api/nextcloud.ts'
 import type {
   NextcloudCategory,
@@ -21,6 +21,8 @@ import { Modal } from './Modal.tsx'
 import { Alert, Checkbox, SelectField } from './ui.tsx'
 
 const cache = new Map<number, Promise<NextcloudFilesStatus | null>>()
+// Gilt nur für das Konto, das geladen hat (Sicherheitsprüfung 01.12.2026, FE-M2)
+let cacheAuth = currentAuthGeneration()
 
 /** Stand je Einheit, einmal je Seitenaufruf geladen (ohne Einheit: nichts). */
 export function useNextcloudFiles(org: number | null): NextcloudFilesStatus | null {
@@ -28,9 +30,17 @@ export function useNextcloudFiles(org: number | null): NextcloudFilesStatus | nu
   useEffect(() => {
     if (org === null) return
     let alive = true
+    if (cacheAuth !== currentAuthGeneration()) {
+      cache.clear()
+      cacheAuth = currentAuthGeneration()
+    }
     let promise = cache.get(org)
     if (!promise) {
-      promise = nextcloudFilesApi.status(org).catch(() => null)
+      // Ein Fehler bleibt nicht gemerkt: der nächste Aufruf versucht es neu
+      promise = nextcloudFilesApi.status(org).catch(() => {
+        cache.delete(org)
+        return null
+      })
       cache.set(org, promise)
     }
     void promise.then((s) => {
