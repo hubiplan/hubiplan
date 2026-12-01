@@ -22,7 +22,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.api_base import AuditMixin, OrgScopedMixin
+from access.api_base import AuditMixin, OrgScopedMixin, revalidate
 from access.catalog import (
     COMPETITIONS_EDIT,
     COMPETITIONS_VIEW,
@@ -635,7 +635,7 @@ class ScoringViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
     def perform_create(self, serializer):
         comp = Competition.objects.select_for_update().get(pk=serializer.context["competition"].pk)
         serializer.context["competition"] = comp
-        fresh = self._revalidate(serializer)
+        fresh = revalidate(serializer)
         super().perform_create(fresh)
         serializer.instance = fresh.instance
         from .target_views import recompute_all
@@ -647,7 +647,7 @@ class ScoringViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
     def perform_update(self, serializer):
         comp = Competition.objects.select_for_update().get(pk=serializer.instance.competition_id)
         serializer.context["competition"] = comp
-        super().perform_update(self._revalidate(serializer))
+        super().perform_update(revalidate(serializer))
 
     @transaction.atomic
     def perform_destroy(self, instance):

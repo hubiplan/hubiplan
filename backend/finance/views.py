@@ -19,7 +19,7 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.api_base import AuditMixin, OrgScopedMixin
+from access.api_base import AuditMixin, OrgScopedMixin, revalidate
 from access.catalog import FINANCE_EDIT, FINANCE_VIEW, ROLES_EDIT
 from access.modules import module_on
 from audit.log import diff, record, snapshot
@@ -130,7 +130,7 @@ class AccountViewSet(FinanceMixin, AuditMixin, _ProtectedDeleteMixin, viewsets.M
     @transaction.atomic
     def perform_update(self, serializer):
         if self._lock_and_refresh(serializer.instance):
-            serializer = self._revalidate(serializer)
+            serializer = revalidate(serializer)
         instance = serializer.instance
         data = serializer.validated_data
         changes_opening = any(
@@ -551,7 +551,7 @@ class BookingViewSet(FinanceMixin, AuditMixin, _ProtectedDeleteMixin, viewsets.M
         stale = self._lock_and_refresh(serializer.instance)
         self._check_version(serializer.instance)
         if stale:
-            serializer = self._revalidate(serializer)
+            serializer = revalidate(serializer)
         instance = serializer.instance
         changed = {k for k, v in serializer.validated_data.items() if v != getattr(instance, k)}
         if changed:
