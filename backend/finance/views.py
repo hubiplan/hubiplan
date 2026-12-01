@@ -27,7 +27,7 @@ from core.files import delete_on_commit
 from members.personsearch import name_ids
 from organizations.models import Organization
 
-from . import retention, services, statistics, tax
+from . import booking_rules, retention, services, statistics, tax
 from .models import (
     Account,
     BankLine,
@@ -566,62 +566,7 @@ class BookingViewSet(FinanceMixin, AuditMixin, _ProtectedDeleteMixin, viewsets.M
             self._open(date=serializer.validated_data["date"])
             if serializer.validated_data["date"] != instance.date:
                 self._not_locked(serializer.validated_data["date"])
-        # Festgeschrieben (Folgemonat abgelaufen oder „Festschreiben bis“): nur noch Storno
-        try:
-            services.ensure_not_fixed(instance)
-        except DjangoValidationError as exc:
-            raise serializers.ValidationError(" ".join(exc.messages)) from exc
-        if services.in_storno(instance):
-            data = serializer.validated_data
-            locked = ("amount", "kind", "account", "to_account", "date", "number", "category")
-            if any(k in data and data[k] != getattr(instance, k) for k in locked):
-                raise serializers.ValidationError(
-                    gettext(
-                        "Die Buchung gehört zu einem Storno. Betrag, Art, Konto, Datum, Nummer "
-                        "und Kategorie bleiben, wie sie sind."
-                    )
-                )
-        if _quittung_of(instance) is not None:
-            data = serializer.validated_data
-            locked = ("amount", "kind", "account", "date", "number", "category", "counterparty")
-            if any(k in data and data[k] != getattr(instance, k) for k in locked):
-                raise serializers.ValidationError(QUITTUNG_LOCKED)
-        if hasattr(instance, "payment"):
-            data = serializer.validated_data
-            locked = ("amount", "kind", "account", "date")
-            if any(k in data and data[k] != getattr(instance, k) for k in locked):
-                raise serializers.ValidationError(
-                    gettext(
-                        "Die Buchung gehört zu einem Zahlungseingang. Datum, Betrag und Konto "
-                        "bitte über die Zahlung unter Beiträge → Rechnungen ändern."
-                    )
-                )
-        lead = instance.split_of if instance.split_of_id else instance
-        if instance.split_of_id or instance.split_parts.exists():
-            # Splitbuchung: ein Zahlungsvorgang, Datum, Art und Konto gelten für alle Teile
-            data = serializer.validated_data
-            locked = ["kind", "account", "date"]
-            if lead.bank_lines.exists():
-                locked.append("amount")
-            if any(k in data and data[k] != getattr(instance, k) for k in locked):
-                raise serializers.ValidationError(
-                    gettext(
-                        "Die Buchung ist Teil einer Splitbuchung. Datum, Art und Konto (bei "
-                        "zugeordnetem Kontoumsatz auch der Betrag) gelten für alle Teile; bitte "
-                        "stornieren und neu buchen."
-                    )
-                )
-        if instance.bank_lines.exists():
-            # Audit 31.10. FIN31-R03: zugeordneter Kontoumsatz muss zur Buchung passen
-            data = serializer.validated_data
-            locked = ("amount", "kind", "account")
-            if any(k in data and data[k] != getattr(instance, k) for k in locked):
-                raise serializers.ValidationError(
-                    gettext(
-                        "Die Buchung ist einem Kontoumsatz zugeordnet. Betrag, Art und Konto "
-                        "bitte nur ändern, nachdem die Zuordnung unter Kontoauszüge gelöst ist."
-                    )
-                )
+        booking_rules.ensure_change_allowed(instance, serializer.validated_data)
         before = (instance.account, instance.to_account, instance.date)
         with transaction.atomic():
             super().perform_update(serializer)

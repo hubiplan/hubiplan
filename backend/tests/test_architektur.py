@@ -37,3 +37,21 @@ def test_der_waechter_erkennt_views_am_inhalt():
     assert "members.views" in views
     assert "music.settlement" in views
     assert "members.listing" not in views
+
+
+def test_view_methoden_bleiben_kurz():
+    """Ein Ablauf über mehrere Schritte gehört in ein Fachmodul, nicht in die View. Ausnahmen
+    stehen mit Grund in ``architektur.LANGE_VIEW_METHODEN``."""
+    lang = architektur.lange_view_methoden()
+    neu = {k: v for k, v in lang.items() if k not in architektur.LANGE_VIEW_METHODEN}
+    assert not neu, (
+        f"View-Methoden über {architektur.VIEW_METHODE_MAX} Zeilen (Ablauf in ein Fachmodul "
+        f"verschieben, siehe docs/architektur.md): {neu}"
+    )
+
+
+def test_ausnahmen_fuer_lange_view_methoden_gelten_noch():
+    """Eine Ausnahme, die nicht mehr nötig ist, verschwindet aus der Liste."""
+    lang = architektur.lange_view_methoden()
+    veraltet = sorted(set(architektur.LANGE_VIEW_METHODEN) - set(lang))
+    assert not veraltet, f"Nicht mehr nötige Ausnahmen bitte entfernen: {veraltet}"

@@ -20,13 +20,9 @@ from events import recurrence
 
 from .availability import Availability, interval
 from .models import (
-    Arrangement,
     Musician,
     Rehearsal,
     RehearsalInvitation,
-    RehearsalItem,
-    RehearsalProgram,
-    RehearsalProgramItem,
     ScoreLoan,
     ScorePart,
     ScoreReturn,
@@ -42,7 +38,7 @@ from .practice import (
     visible_events,
     window,
 )
-from .practice_programs import content, program_for, with_programs
+from .practice_programs import content, program_for, set_program, with_programs
 from .views import MusicViewSet
 
 
@@ -95,63 +91,12 @@ class RehearsalViewSet(PracticeViewSet):
             scope = serializers.ChoiceField(
                 choices=["occurrence", "series", "inherit"]
             ).run_validation(data.get("scope"))
-            if scope == "inherit":
-                RehearsalProgram.objects.filter(
-                    rehearsal=rehearsal, original_start=original
-                ).delete()
-            else:
+            values = None
+            if scope != "inherit":
                 values = RehearsalProgramInput(data=data)
                 values.is_valid(raise_exception=True)
                 values = values.validated_data
-                # Alle Verweise vor dem ersten Schreiben im eigenen Mandanten auflösen.
-                arrangements = {
-                    a.pk: a
-                    for a in Arrangement.objects.filter(
-                        organization=self.org,
-                        pk__in=[i["arrangement"] for i in values["items"]],
-                    )
-                }
-                if any(i["arrangement"] not in arrangements for i in values["items"]):
-                    raise NotFound()
-                if scope == "series":
-                    rehearsal.focus = values["focus"]
-                    rehearsal.save(update_fields=["focus"])
-                    rehearsal.items.all().delete()
-                    for item in values["items"]:
-                        RehearsalItem.objects.create(
-                            organization=self.org,
-                            rehearsal=rehearsal,
-                            arrangement=arrangements[item["arrangement"]],
-                            focus=item["focus"],
-                        )
-                else:
-                    program, _ = RehearsalProgram.objects.update_or_create(
-                        organization=self.org,
-                        rehearsal=rehearsal,
-                        original_start=original,
-                        defaults={"focus": values["focus"]},
-                    )
-                    program.items.all().delete()
-                    for position, item in enumerate(values["items"], 1):
-                        RehearsalProgramItem.objects.create(
-                            organization=self.org,
-                            program=program,
-                            position=position,
-                            arrangement=arrangements[item["arrangement"]],
-                            focus=item["focus"],
-                        )
-            record(
-                self.org,
-                request.user,
-                "update",
-                rehearsal,
-                {
-                    "Probenprogramm": [
-                        None,
-                        {"original_start": original.isoformat(), "scope": scope},
-                    ]
-                },
-            )
+            set_program(self.org, request.user, rehearsal, original, scope, values)
         rehearsal = with_programs(Rehearsal.objects.filter(pk=rehearsal.pk)).get()
         return Response(
             {

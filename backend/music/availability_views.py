@@ -1,48 +1,21 @@
 """Abwesenheitszeiträume für die Musikverwaltung und den eigenen Mitgliederzugang."""
 
-from types import SimpleNamespace
-
 from django.db import transaction
 from django.shortcuts import get_object_or_404
-from django.utils.translation import gettext
 from rest_framework import serializers
 from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import revalidate
-from audit.log import record
 from changes import idempotency
 from core.tenancy import tenant_context
 from portal.access import _portal_access
 
 from .models import Musician, MusicianAbsence
-from .practice_portal import own_musician
-from .serializers import ScopedSerializer
+from .practice_portal import change_own_absence, own_musician
+from .serializers import AbsenceSerializer
 from .views import MusicViewSet
-
-
-class AbsenceSerializer(ScopedSerializer):
-    class Meta:
-        model = MusicianAbsence
-        fields = ["id", "musician", "starts_at", "ends_at", "version"]
-
-    def validate(self, attrs):
-        attrs = super().validate(attrs)
-        musician = attrs.get("musician", getattr(self.instance, "musician", None))
-        if self.instance and musician.pk != self.instance.musician_id:
-            raise serializers.ValidationError(
-                gettext("Bestehende Verknüpfungen können nicht umgehängt werden.")
-            )
-        start = attrs.get("starts_at", getattr(self.instance, "starts_at", None))
-        end = attrs.get("ends_at", getattr(self.instance, "ends_at", None))
-        if end <= start:
-            raise serializers.ValidationError(
-                gettext("Das Ende der Abwesenheit muss nach dem Beginn liegen.")
-            )
-        if not musician.active:
-            raise serializers.ValidationError(gettext("Dieser Musiker ist inaktiv."))
-        return attrs
 
 
 class AbsenceViewSet(MusicViewSet):
@@ -117,46 +90,8 @@ class OwnAbsences(APIView):
                     musician=musician,
                     organization=access.organization,
                 )
-            if action == "delete":
-                if row is None:
-                    raise NotFound()
-                record(
-                    access.organization,
-                    request.user,
-                    "delete",
-                    row,
-                    {"Abwesenheit": [row.pk, None]},
-                )
-                row.delete()
-                result = {"ok": True}
-            else:
-                view = SimpleNamespace(org=access.organization)
-                serializer = AbsenceSerializer(
-                    row,
-                    data={
-                        "musician": musician.pk,
-                        "starts_at": request.data.get("starts_at"),
-                        "ends_at": request.data.get("ends_at"),
-                    },
-                    context={"view": view},
-                )
-                serializer.is_valid(raise_exception=True)
-                row = serializer.save(organization=access.organization)
-                record(
-                    access.organization,
-                    request.user,
-                    "update",
-                    row,
-                    {
-                        "Abwesenheit": [
-                            None,
-                            {
-                                "starts_at": row.starts_at.isoformat(),
-                                "ends_at": row.ends_at.isoformat(),
-                            },
-                        ]
-                    },
-                )
-                result = dict(serializer.data)
+            result = change_own_absence(
+                access.organization, request.user, musician, row, action, request.data
+            )
             key.remember(result)
             return Response(result)

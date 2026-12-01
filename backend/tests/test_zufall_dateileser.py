@@ -374,7 +374,7 @@ def test_vollstaendige_uebernahme_liest_oder_lehnt_ab(tmp_path):
 # Stellen, an denen lxml oder xml.etree selbst liest: nur eigene, im Programm erzeugte Daten.
 XML_AUSNAHMEN = {
     "billing/hybrid.py": "liest die selbst erzeugte Rechnung (CII) für den PDF-Anhang",
-    "music/payouts.py": "liest das mitgelieferte Schema und prüft die selbst erzeugte Meldung",
+    "music/sepa_transfer.py": "liest das eigene Schema und prüft die selbst erzeugte Meldung",
 }
 XML_LESEAUFRUF = re.compile(
     r"(?<![\w.])(ET|etree|ElementTree|minidom|pulldom|expat|sax|xml\.sax)\."

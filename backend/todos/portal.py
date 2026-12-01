@@ -321,3 +321,64 @@ def inherit_publication(sender, instance, created=False, raw=False, **kwargs):
         )
         Todo.objects.filter(pk=instance.pk).update(shared=True)
         instance.shared = True
+
+
+def publish(todo, user, org, scope, data: dict) -> None:
+    """Freigabe an Mitglieder setzen: Empfänger prüfen, speichern, Erinnerung und Nachricht."""
+    from django.db import transaction
+    from rest_framework.exceptions import PermissionDenied
+
+    from changes.tracking import active
+
+    from .sharing import log_change
+
+    if todo.per_unit or (data["following"] and not todo.series_id):
+        raise PermissionDenied()
+    allowed = {r["id"] for r in choices(scope)}
+    recipients = []
+    for row in data["recipients"]:
+        aid = row.get("access_id")
+        if (
+            type(aid) is not int
+            or aid not in allowed
+            or type(row.get("can_complete", True)) is not bool
+        ):
+            raise serializers.ValidationError(
+                gettext("Dieser Empfänger hat keinen passenden Zugang.")
+            )
+        if aid in {r["access_id"] for r in recipients}:
+            raise serializers.ValidationError(gettext("Dieser Empfänger ist bereits ausgewählt."))
+        recipients.append({"access_id": aid, "can_complete": row.get("can_complete", True)})
+    if data["active"] and not org.member_portal_enabled:
+        raise PermissionDenied()
+    pub, _ = TodoPortalPublication.objects.update_or_create(
+        todo=todo,
+        defaults={
+            "organization": org,
+            "active": data["active"],
+            "mode": data["mode"],
+            "following": data["following"],
+        },
+    )
+    previous = set(pub.grants.values_list("access_id", flat=True))
+    pub.grants.all().delete()
+    TodoPortalGrant.objects.bulk_create(
+        [TodoPortalGrant(organization=org, publication=pub, **r) for r in recipients]
+    )
+    if pub.mode != "offer" and pub.claimed_by_id:
+        pub.claimed_by = None
+        pub.save(update_fields=["claimed_by"])
+    if pub.active:
+        todo.shared = True
+    todo.version += 1
+    todo.save(update_fields=["shared", "version", "updated_at"])
+    ctx = active()
+    if ctx:
+        ctx.block(gettext("Freigaben lassen sich nicht rückgängig machen."))
+    log_change(todo, user, "update")
+    from .reminders import sync
+
+    sync(todo)
+    if pub.active and pub.mode == "assigned":
+        for aid in {r["access_id"] for r in recipients} - previous:
+            transaction.on_commit(lambda aid=aid: member_notice(todo.pk, aid))

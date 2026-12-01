@@ -6,7 +6,6 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.translation import gettext
-from rest_framework import serializers
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -17,17 +16,17 @@ from core.tenancy import rls_bypass
 from .access import can_delete, visible
 from .attachment_views import AttachmentDetailView
 from .attachments import Conflict
-from .models import Todo, TodoPortalGrant, TodoPortalPublication
+from .models import Todo, TodoPortalPublication
 from .portal import (
     MemberChange,
     PortalTaskMixin,
     PublishInput,
     choices,
     may_complete,
-    member_notice,
     portal_data,
     portal_scope,
     portal_visible,
+    publish,
 )
 from .views import TodoScopeMixin
 
@@ -158,7 +157,6 @@ class PublicationView(TodoScopeMixin, APIView):
     @transaction.atomic
     def put(self, request, pk, **kwargs):
         from .series import lock_task
-        from .sharing import log_change
 
         self.task(request, pk)
         todo = lock_task(request.user, self.scope, pk)
@@ -167,56 +165,5 @@ class PublicationView(TodoScopeMixin, APIView):
         data = values.validated_data
         if data["version"] != todo.version:
             raise Conflict(gettext("Die Aufgabe wurde inzwischen geändert. Bitte neu laden."))
-        if todo.per_unit or (data["following"] and not todo.series_id):
-            raise PermissionDenied()
-        allowed = {r["id"] for r in choices(self.scope)}
-        recipients = []
-        for row in data["recipients"]:
-            aid = row.get("access_id")
-            if (
-                type(aid) is not int
-                or aid not in allowed
-                or type(row.get("can_complete", True)) is not bool
-            ):
-                raise serializers.ValidationError(
-                    gettext("Dieser Empfänger hat keinen passenden Zugang.")
-                )
-            if aid in {r["access_id"] for r in recipients}:
-                raise serializers.ValidationError(
-                    gettext("Dieser Empfänger ist bereits ausgewählt.")
-                )
-            recipients.append({"access_id": aid, "can_complete": row.get("can_complete", True)})
-        if data["active"] and not self.org.member_portal_enabled:
-            raise PermissionDenied()
-        pub, _ = TodoPortalPublication.objects.update_or_create(
-            todo=todo,
-            defaults={
-                "organization": self.org,
-                "active": data["active"],
-                "mode": data["mode"],
-                "following": data["following"],
-            },
-        )
-        previous = set(pub.grants.values_list("access_id", flat=True))
-        pub.grants.all().delete()
-        TodoPortalGrant.objects.bulk_create(
-            [TodoPortalGrant(organization=self.org, publication=pub, **r) for r in recipients]
-        )
-        if pub.mode != "offer" and pub.claimed_by_id:
-            pub.claimed_by = None
-            pub.save(update_fields=["claimed_by"])
-        if pub.active:
-            todo.shared = True
-        todo.version += 1
-        todo.save(update_fields=["shared", "version", "updated_at"])
-        ctx = active()
-        if ctx:
-            ctx.block(gettext("Freigaben lassen sich nicht rückgängig machen."))
-        log_change(todo, request.user, "update")
-        from .reminders import sync
-
-        sync(todo)
-        if pub.active and pub.mode == "assigned":
-            for aid in {r["access_id"] for r in recipients} - previous:
-                transaction.on_commit(lambda aid=aid: member_notice(todo.pk, aid))
+        publish(todo, request.user, self.org, self.scope, data)
         return self.get(request, pk, **kwargs)

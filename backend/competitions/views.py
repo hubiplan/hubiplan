@@ -36,7 +36,7 @@ from members.models import Membership
 from members.personsearch import filter_names, ordered, umlaut_variants
 from organizations.models import Department, Organization
 
-from . import awards, bird, report, services
+from . import awards, report, services, templates
 from .copying import copy_competition
 from .models import (
     Competition,
@@ -47,7 +47,6 @@ from .models import (
     Scoring,
     ShootOff,
     Starter,
-    Team,
 )
 from .shootoffs import (
     create_shootoff,
@@ -509,62 +508,7 @@ class CompetitionViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
         super().perform_create(serializer)
         comp = serializer.instance
         self._calendar(comp)
-        if template == "schiessen":
-            # Vorlage „Schießen mit Einzel- und Zugwertung“ (Leitszenario des Pilotvereins)
-            single = Scoring.objects.create(
-                organization=self.org,
-                competition=comp,
-                name="Einzelwertung",
-                kind=Scoring.Kind.INDIVIDUAL,
-                sort_order=1,
-                shots=5,
-                counted_shots=3,
-                max_per_shot=Decimal(10),
-                prize_places=10,
-                shootoff_shots=3,
-            )
-            label = self.org.department_label or "Untereinheit"
-            Scoring.objects.create(
-                organization=self.org,
-                competition=comp,
-                name=f"{label}wertung" if " " not in label else f"Wertung {label}",
-                kind=Scoring.Kind.UNIT,
-                sort_order=2,
-                source=single,
-                team_mode=Scoring.TeamMode.SUM_BEST,
-                team_size=5,
-                prize_places=3,
-                shootoff_shots=1,
-            )
-        elif template == "einfach":
-            Scoring.objects.create(
-                organization=self.org, competition=comp, name="Einzelwertung", sort_order=1
-            )
-        elif template == "vogel" or comp.form == Competition.Form.BIRD:
-            if comp.form != Competition.Form.BIRD:
-                comp.form = Competition.Form.BIRD
-                comp.save(update_fields=["form"])
-            bird.create_template(self.org, comp)
-        elif template == "fremd" or not comp.own:
-            # Fremder Wettbewerb: eigene Schützen und Mannschaften mit Platz des Ausrichters
-            if comp.own:
-                comp.own = False
-                comp.save(update_fields=["own"])
-            Scoring.objects.create(
-                organization=self.org,
-                competition=comp,
-                name="Einzelwertung",
-                kind=Scoring.Kind.INDIVIDUAL,
-                sort_order=1,
-            )
-            Scoring.objects.create(
-                organization=self.org,
-                competition=comp,
-                name="Mannschaftswertung",
-                kind=Scoring.Kind.TEAM,
-                sort_order=2,
-            )
-            Team.objects.create(organization=self.org, competition=comp, name="Mannschaft 1")
+        templates.apply(self.org, comp, template)
 
     def _calendar(self, comp: Competition) -> None:
         """Beim Anlegen: Termin zuordnen (``event``) oder neu anlegen (``create_event``)."""

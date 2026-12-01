@@ -35,6 +35,7 @@ from organizations.models import Department, Organization
 from . import importer, numbering
 from .models import Companion, Dignity, Reign, ReignPhoto
 from .origins import origin_choices
+from .people import member_person_ids
 from .photos import _remove_photo
 
 
@@ -57,14 +58,6 @@ def default_origin(org, person):
         .values_list("department_id", flat=True)
     )
     return Department.objects.filter(pk=ids.pop()).first() if len(ids) == 1 else None
-
-
-def member_person_ids(org) -> set[int]:
-    return set(
-        Membership.objects.filter(organization=org, purged_at__isnull=True).values_list(
-            "person_id", flat=True
-        )
-    )
 
 
 # --- Würden ---
@@ -698,90 +691,7 @@ class ImportView(_HonorsMixin, APIView):
         claim = idempotency.claim(request, f"honors.import.{self.org.pk}")
         if claim.done:
             return Response(claim.result, status=status.HTTP_200_OK)
-        rows = ser.validated_data["rows"]
-        people = member_person_ids(self.org)
-        from members.models import Person
-
-        persons = {p.pk: p for p in Person.objects.filter(pk__in=people)}
-        dignities = {
-            d.name.lower(): d for d in Dignity.objects.filter(organization=self.org, unit=None)
-        }
-        created_dignities = []
-        created = 0
-        origins = {o.pk: o for o in origin_choices(self.org)}
-
-        def person_of(pid, line):
-            if pid is None:
-                return None
-            if pid not in persons:
-                raise ValidationError(
-                    gettext("Zeile {line}: Das Mitglied gehört nicht zu dieser Einheit.").format(
-                        line=line
-                    )
-                )
-            return persons[pid]
-
-        for line, row in enumerate(rows, start=1):
-            if row.get("end_year") and row["end_year"] < row["year"]:
-                raise ValidationError(
-                    gettext("Zeile {line}: Das Endjahr liegt vor dem Startjahr.").format(line=line)
-                )
-            person = person_of(row.get("person_id"), line)
-            if row.get("origin") and row["origin"] not in origins:
-                raise ValidationError(
-                    gettext("Zeile {line}: Unbekannte Einheit bei „aus“.").format(line=line)
-                )
-            name = (row.get("name") or "").strip()
-            if person is None and not name:
-                raise ValidationError(gettext("Zeile {line}: Name fehlt.").format(line=line))
-            key = row["dignity"].strip().lower()
-            dignity = dignities.get(key)
-            if dignity is None:
-                dignity = Dignity.objects.create(
-                    organization=self.org,
-                    name=row["dignity"].strip(),
-                    sort_order=len(dignities),
-                    # Erst intern: veröffentlicht wird nach bewusster Freigabe (UI-Audit NMF-11)
-                    is_public=False,
-                )
-                dignities[key] = dignity
-                created_dignities.append(dignity.name)
-            reign = Reign.objects.create(
-                organization=self.org,
-                dignity=dignity,
-                year=row["year"],
-                end_year=row.get("end_year") if (row.get("end_year") or 0) > row["year"] else None,
-                person=person,
-                name=f"{person.first_name} {person.last_name}".strip() if person else name,
-                note=(row.get("note") or "").strip(),
-                ordinal=row.get("ordinal"),
-                origin=origins.get(row.get("origin")),
-                origin_name=""
-                if origins.get(row.get("origin"))
-                else (row.get("origin_name") or "").strip(),
-            )
-            for index, c in enumerate(row.get("companions") or []):
-                cperson = person_of(c.get("person_id"), line)
-                cname = (c.get("name") or "").strip()
-                if cperson is None and not cname:
-                    continue
-                Companion.objects.create(
-                    organization=self.org,
-                    reign=reign,
-                    label=(c.get("label") or importer.DEFAULT_COMPANION).strip(),
-                    person=cperson,
-                    name=f"{cperson.first_name} {cperson.last_name}".strip() if cperson else cname,
-                    sort_order=index,
-                )
-            created += 1
-        record(
-            self.org,
-            request.user,
-            "create",
-            self.org,
-            {"Chronik (Import)": [None, f"{created} Regentschaften"]},
-        )
-        result = {"created": created, "dignities_created": created_dignities}
+        result = importer.take_over(self.org, request.user, ser.validated_data["rows"])
         claim.remember(result)
         return Response(result, status=status.HTTP_201_CREATED)
 

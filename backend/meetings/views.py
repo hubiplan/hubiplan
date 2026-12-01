@@ -11,9 +11,11 @@ from rest_framework.views import APIView
 from audit.log import diff, record, snapshot
 from members.models import MemberType
 
-from . import access, services
+from . import access, attendance, services
+from . import changes as meeting_changes
 from . import minutes as minutes_service
 from .attendance import person_name, unconfirm
+from .changes import _check_times
 from .models import AgendaItem, Attendance, Meeting, MeetingKind, Motion, Resolution, renumber
 
 MAX_AGENDA = 60
@@ -280,11 +282,6 @@ class MeetingInput(serializers.Serializer):
     agenda_from_last = serializers.BooleanField(required=False, default=True)
 
 
-def _check_times(starts_at, ends_at):
-    if ends_at < starts_at:
-        raise ValidationError({"ends_at": _("Das Ende liegt vor dem Beginn.")})
-
-
 class ListView(Base):
     def get(self, request, **kwargs):
         qs = (
@@ -342,52 +339,12 @@ class DetailView(Base):
                     )
                 }
             )
-        before = snapshot(meeting)
         ser = MeetingInput(data=request.data, partial=True)
         ser.is_valid(raise_exception=True)
         data = ser.validated_data
         if "version" in data and data["version"] != meeting.version:
             raise conflict()
-        event = meeting.event
-        if "kind" in data:
-            kind = self.kinds().filter(pk=data["kind"]).first()
-            if kind is None:
-                raise ValidationError({"kind": _("Unbekannte Art.")})
-            meeting.kind = kind
-        if "title" in data:
-            title = data["title"].strip()
-            if not title:
-                raise ValidationError({"title": _("Bitte einen Titel angeben.")})
-            event.title = title
-        for field in ("starts_at", "ends_at", "location", "address"):
-            if field in data:
-                setattr(event, field, data[field])
-        _check_times(event.starts_at, event.ends_at)
-        for field in ("chair", "minute_taker", "note"):
-            if field in data:
-                setattr(meeting, field, data[field])
-        if "status" in data and data["status"] != meeting.status:
-            allowed = {
-                Meeting.Status.CANCELLED: {
-                    Meeting.Status.DRAFT,
-                    Meeting.Status.INVITED,
-                },
-                Meeting.Status.DRAFT: {Meeting.Status.CANCELLED},
-                # Nach der Versammlung: Protokoll schreiben (V4)
-                Meeting.Status.HELD: {Meeting.Status.DRAFT, Meeting.Status.INVITED},
-            }
-            if meeting.status not in allowed[data["status"]]:
-                raise ValidationError({"status": _("Dieser Wechsel ist nicht möglich.")})
-            meeting.status = data["status"]
-            event.is_cancelled = meeting.status == Meeting.Status.CANCELLED
-        event.save()
-        changes = diff(before, snapshot(meeting))
-        if changes and meeting.status == Meeting.Status.MINUTES:
-            # Bestätigt wurde der alte Stand: Die Bestätigungen gelten nicht mehr
-            meeting.chair_confirmed_by = meeting.taker_confirmed_by = None
-            meeting.chair_confirmed_at = meeting.taker_confirmed_at = None
-        meeting.version += 1
-        meeting.save()
+        changes = meeting_changes.apply(meeting, data, self.kinds())
         if changes:
             record(self.scope.org, request.user, "update", meeting, changes)
         return Response(meeting_data(meeting, self.scope, full=True))
@@ -622,37 +579,6 @@ class AttendanceInput(serializers.Serializer):
     delegate_name = serializers.CharField(max_length=200, required=False, allow_blank=True)
 
 
-def set_delegate(record_, data, org) -> None:
-    """Vertreter eines Organisationsmitglieds festhalten: ein Ansprechpartner mit „vertritt
-    in Versammlungen“ oder ein frei eingegebener Name. Keine Vollmacht, geht auch, wenn die
-    Art keine Vollmachten erlaubt (J4)."""
-    from members.models import ContactPerson, Membership
-
-    membership = record_.membership
-    if membership is None or not membership.person.is_organization:
-        raise ValidationError(
-            {"status": _("„Durch Vertreter“ gibt es nur bei Organisationsmitgliedern.")}
-        )
-    if data.get("delegate"):
-        contact = (
-            ContactPerson.objects.filter(membership=membership, pk=data["delegate"])
-            .select_related("person")
-            .first()
-        )
-        if contact is None:
-            raise ValidationError({"delegate": _("Unbekannter Ansprechpartner.")})
-        record_.delegate_name = contact.display_name
-        if contact.person_id:
-            record_.delegate_membership = Membership.objects.filter(
-                organization=org, person_id=contact.person_id
-            ).first()
-        return
-    name = (data.get("delegate_name") or "").strip()
-    if not name:
-        raise ValidationError({"delegate_name": _("Bitte den Vertreter angeben.")})
-    record_.delegate_name = name
-
-
 class AttendanceView(Base):
     def get(self, request, pk, **kwargs):
         require_members(self.scope)
@@ -672,63 +598,7 @@ class AttendanceView(Base):
         ser = AttendanceInput(data=request.data)
         ser.is_valid(raise_exception=True)
         data = ser.validated_data
-        voter_ids = set(services.voters(meeting).values_list("pk", flat=True))
-        if data.get("membership"):
-            from members.models import Membership
-
-            membership = get_object_or_404(
-                Membership.objects.filter(organization=self.scope.org).select_related("person"),
-                pk=data["membership"],
-            )
-            record_, _created = Attendance.objects.get_or_create(
-                meeting=meeting,
-                membership=membership,
-                defaults={
-                    "organization": self.scope.org,
-                    "name": person_name(membership),
-                    "status": data["status"],
-                },
-            )
-            record_.voter = membership.pk in voter_ids
-        else:
-            name = (data.get("name") or "").strip()
-            if not name:
-                raise ValidationError({"name": _("Bitte einen Namen angeben.")})
-            record_ = Attendance(organization=self.scope.org, meeting=meeting, name=name)
-        record_.status = data["status"]
-        record_.mode = Attendance.Mode.MANUAL
-        record_.represented_by = None
-        record_.delegate_name = ""
-        record_.delegate_membership = None
-        if record_.status == Attendance.Status.DELEGATE:
-            set_delegate(record_, data, self.scope.org)
-        if record_.status == Attendance.Status.REPRESENTED:
-            if not meeting.kind.proxies_allowed:
-                raise ValidationError(
-                    {"status": _("Bei dieser Art ist keine Vertretung mit Vollmacht vorgesehen.")}
-                )
-            holder = meeting.attendance.filter(
-                pk=data.get("represented_by") or 0, status=Attendance.Status.PRESENT
-            ).first()
-            if (
-                holder is None
-                or holder.membership_id not in voter_ids
-                or holder.pk == record_.pk
-                or not record_.voter
-            ):
-                raise ValidationError(
-                    {
-                        "represented_by": _(
-                            "Vertreten kann nur ein anwesendes stimmberechtigtes Mitglied."
-                        )
-                    }
-                )
-            record_.represented_by = holder
-        record_.save()
-        unconfirm(meeting)
-        if record_.status != Attendance.Status.PRESENT:
-            # Wer nicht mehr da ist, vertritt auch niemanden mehr
-            record_.proxies.update(status=Attendance.Status.EXCUSED, represented_by=None)
+        attendance.enter(self.scope.org, meeting, data)
         return Response(attendance_data(meeting, self.scope))
 
 

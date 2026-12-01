@@ -18,13 +18,14 @@ import datetime
 
 from django.db.models import Q
 from django.utils.translation import gettext
+from rest_framework.exceptions import ValidationError
 
 from access.models import Role, RoleAssignment
 from exchange.reading import ReadError, read_table
 from honors.importer import Matcher, _plain, _too_long, _year
 from organizations.terms import department_terms
 
-from .models import today
+from .models import Membership, Person, today
 
 MAX_ROWS = 3000
 NAME_MAX = 200
@@ -258,3 +259,73 @@ def former_entries(org):
     return RoleAssignment.all_objects.filter(
         organization=org, user__isnull=True, membership__isnull=True
     ).exclude(Q(name=""))
+
+
+def _person(org, person_id):
+    """Mitgliedsakte (auch ehemaliges Mitglied) der Einheit oder Fehler."""
+    if person_id is None:
+        return None
+    ok = Membership.objects.filter(
+        organization=org, person_id=person_id, purged_at__isnull=True
+    ).exists()
+    if not ok:
+        raise ValidationError({"person": gettext("Das Mitglied gehört nicht zu dieser Einheit.")})
+    return Person.objects.get(pk=person_id)
+
+
+def take_over(org, user, rows: list[dict]) -> dict:
+    """Geprüfte Zeilen der Vorschau als Ämter anlegen; fehlende Rollen entstehen ohne Rechte."""
+    from access.models import Role
+    from audit.log import diff, record, snapshot
+    from organizations.models import Department
+
+    roles = {(r.name.strip().lower(), r.department_id): r for r in roles_of(org)}
+    units = {d.pk: d for d in Department.objects.filter(organization=org)}
+    created_roles: list[str] = []
+    created = 0
+    for line, row in enumerate(rows, start=1):
+        if message := check_years(row["from_year"], row["until_year"]):
+            raise ValidationError(
+                gettext("Zeile {line}: {message}").format(line=line, message=message)
+            )
+        unit_id = row.get("unit_id")
+        if unit_id is not None and unit_id not in units:
+            raise ValidationError(
+                gettext("Zeile {line}: Unbekannte Untereinheit.").format(line=line)
+            )
+        try:
+            person = _person(org, row.get("person_id"))
+        except ValidationError:
+            raise ValidationError(
+                gettext("Zeile {line}: Das Mitglied gehört nicht zu dieser Einheit.").format(
+                    line=line
+                )
+            ) from None
+        name = (row.get("name") or "").strip()
+        if person is None and not name:
+            raise ValidationError(gettext("Zeile {line}: Name fehlt.").format(line=line))
+        key = (row["role"].strip().lower(), unit_id)
+        role = roles.get(key)
+        if role is None:
+            role = Role(
+                organization=org,
+                department=units[unit_id] if unit_id else None,
+                name=row["role"].strip(),
+                is_board=False,
+                permissions=[],
+                in_chronicle=False,
+            )
+            role.save()
+            roles[key] = role
+            created_roles.append(f"{role.name} ({units[unit_id].name})" if unit_id else role.name)
+            record(org, user, "create", role, diff({}, snapshot(role)))
+        entry = create_entry(
+            role,
+            name=name,
+            person=person,
+            from_year=row["from_year"],
+            until_year=row["until_year"],
+        )
+        record(org, user, "create", entry, diff({}, snapshot(entry)), person=entry.person)
+        created += 1
+    return {"created": created, "roles_created": created_roles}

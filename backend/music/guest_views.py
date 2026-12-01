@@ -2,12 +2,9 @@
 
 from __future__ import annotations
 
-import datetime
 import hmac
 import re
-import uuid
 
-from django.conf import settings
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -30,12 +27,10 @@ from .guest import (
     NoStore,
     access_data,
     active_access,
-    derive_token,
-    eligible,
-    send_guest,
+    change_access,
     token_hash,
 )
-from .models import Assignment, GuestAccess, Musician, Performance, PerformanceNotice
+from .models import Assignment, GuestAccess, Musician, Performance
 from .portal import own_program
 from .views import PerformanceViewSet
 
@@ -104,59 +99,7 @@ class GuestAccessView(NoStore, OrgScopedMixin, APIView):
                 {"Notenfreigabe": [None, request.data.get("scores")]},
             )
             return Response(access_data(row, access, self))
-        if action == "revoke":
-            if access:
-                access.revoked_at = timezone.now()
-                access.auto_notify = False
-                access.save(update_fields=["revoked_at", "auto_notify"])
-        else:
-            if row.performance.event.is_cancelled:
-                raise serializers.ValidationError(gettext("Dieser Auftritt ist abgesagt."))
-            if not eligible(row) or performance_interval(row.performance)[1] <= timezone.now():
-                raise serializers.ValidationError(
-                    gettext("Für diesen Gast kann kein Zugang erstellt werden.")
-                )
-            if action == "send" and not row.musician.guest_email:
-                raise serializers.ValidationError(
-                    gettext("Bitte zuerst die E-Mail-Adresse des Gastes erfassen.")
-                )
-            if not access:
-                access = GuestAccess(organization=self.org, assignment=row, created_by=request.user)
-            if not access.pk or action == "rotate" or not active_access(access):
-                access.score_shares = []
-                access.nonce = uuid.uuid4()
-                access.token_hash = token_hash(derive_token(access, settings.SECRET_KEY))
-                access.expires_at = min(
-                    timezone.now() + datetime.timedelta(days=180),
-                    performance_interval(row.performance)[1] + datetime.timedelta(days=7),
-                )
-                access.revoked_at = None
-            if action == "send":
-                access.auto_notify = True
-            access.save()
-        sent = False
-        if action == "send":
-            sent = send_guest(row, access)
-            from .performance_tasks import fingerprint
-
-            state, _ = PerformanceNotice.objects.get_or_create(
-                assignment=row,
-                defaults={"organization": self.org},
-            )
-            state.attempted_at = timezone.now()
-            if sent:
-                state.fingerprint = fingerprint(row)
-                state.last_status = row.status
-                state.notified_at = timezone.now()
-                state.reminder_fingerprint = ""
-            state.save()
-        record(
-            self.org,
-            request.user,
-            "update",
-            row,
-            {"Gastzugang": [None, {"action": action, "sent": sent}]},
-        )
+        access, sent = change_access(self.org, request.user, row, access, action)
         key.remember({"access": access.pk if access else None, "sent": sent})
         return Response({**access_data(row, access, self), "sent": sent})
 

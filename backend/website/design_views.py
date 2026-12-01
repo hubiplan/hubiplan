@@ -11,9 +11,6 @@ nur sie deren CSS und Vorlagen kennt.
 
 from __future__ import annotations
 
-from collections.abc import Iterator
-from contextlib import contextmanager
-
 from django.db import transaction
 from django.http import HttpResponse
 from django.utils import timezone
@@ -29,6 +26,7 @@ from audit.log import record
 from core.tenancy import rls_bypass
 
 from . import design_packages
+from .design_install import install, installation_write, summary
 from .models import DesignPackage
 from .options import can_import_designs
 from .views import _WebsiteMixin
@@ -75,16 +73,6 @@ def unit_package_data(package: DesignPackage) -> dict:
         "created_at": package.created_at,
         "updated_at": package.updated_at,
     }
-
-
-@contextmanager
-def installation_write(needed: bool) -> Iterator[None]:
-    """Paket der Installation schreiben; nur nach ``require_admin`` aufrufen."""
-    if not needed:
-        yield
-        return
-    with rls_bypass():
-        yield
 
 
 def key_taken(website, key: str, package: DesignPackage | None = None) -> bool:
@@ -190,72 +178,13 @@ class DesignPackageListView(_PackageMixin, APIView):
                     ]
                 }
             )
-        summary = {
-            "key": package.key,
-            "label": package.label,
-            "label_en": package.label_en,
-            "hint": package.hint,
-            "sketch": package.sketch_like,
-            "roles": sorted(package.roles),
-            "templates": sorted(package.templates),
-            "css_bytes": len(package.css.encode()),
-            "warnings": package.warnings,
-            "source": package.source,
-            "exists": existing is not None,
-            "scope": "unit" if for_unit else "installation",
-        }
         if request.data.get("check") in ("1", "true", True):
-            return Response({"ok": True, "package": summary})
+            return Response({"ok": True, "package": summary(package, existing, for_unit)})
         if existing is not None and request.data.get("replace") not in ("1", "true", True):
             raise ValidationError(
                 {"key": [_("Ein Designpaket „{k}“ gibt es schon.").format(k=package.key)]}
             )
-        fields = {
-            "label": package.label,
-            "label_en": package.label_en,
-            "hint": package.hint,
-            "hint_en": package.hint_en,
-            "roles": package.roles,
-            "sketch_like": package.sketch_like,
-            "css": package.css,
-            "templates": package.templates,
-            "content_hash": package.content_hash,
-        }
-        # Pakete der Installation (ohne Einheit) schreibt die Datenbank nur am Zeilenschutz
-        # vorbei; hier dürfen das nur Plattformverwalter (Sicherheitsprüfung 29.11.2026, M-10)
-        with installation_write(owner is None):
-            if existing is None:
-                obj = DesignPackage.objects.create(
-                    key=package.key, organization=owner, created_by=request.user, **fields
-                )
-                action = "create"
-            else:
-                obj = existing
-                for k, v in fields.items():
-                    setattr(obj, k, v)
-                obj.save()
-                action = "update"
-        obj.websites.add(website)
-        # Aus einem Standarddesign exportiert: dessen Farbzuordnung dieser Webseite übernehmen
-        # (das alte Klassisch sieht als „Hubertus“ genauso aus)
-        roles = dict(website.color_roles or {})
-        if package.source and package.source in roles and obj.key not in roles:
-            roles[obj.key] = roles[package.source]
-            website.color_roles = roles
-            website.save(update_fields=["color_roles"])
-        record(
-            self.org,
-            request.user,
-            action,
-            obj,
-            {
-                "Designpaket": [
-                    None,
-                    f"{obj.label} ({obj.key}), "
-                    + ("nur für diese Einheit" if for_unit else "freigegeben für diese Webseite"),
-                ]
-            },
-        )
+        obj, action = install(self.org, request.user, website, package, existing, owner, for_unit)
         return Response(
             {"ok": True, "package": package_data(obj, website)},
             status=201 if action == "create" else 200,

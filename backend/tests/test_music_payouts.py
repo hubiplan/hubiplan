@@ -1,12 +1,13 @@
 """Reservation, immutable bank exports and reconciliation through actual bookings."""
-# ruff: noqa: F811
 
+# ruff: noqa: F811
 import pytest
 from django.utils import timezone
 from lxml import etree
 
 from core.tenancy import tenant_context
 from finance.models import Account, Booking
+from music import sepa_transfer
 from music.models import PayoutRun
 
 from .test_m9_billing import JSON, c, club  # noqa: F401
@@ -117,18 +118,18 @@ def test_iso_schema_und_dk_regeln(c, club, approved):
     from music import payouts
 
     schemas = Path(payouts.__file__).parent / "schemas"
-    assert payouts.SCHEMA.is_file()
+    assert sepa_transfer.SCHEMA.is_file()
     assert not (schemas / "pain.001.001.09_GBIC_5.xsd").exists()
     base, values, *_ = approved
     run = create(c, base, values).json()["id"]
     content = post(c, f"{base}{run}/", action="export").content
     tree = etree.fromstring(content)
-    assert payouts.dk_rules(tree) == []
+    assert sepa_transfer.dk_rules(tree) == []
 
     def broken(xpath, change):
         copy = etree.fromstring(content)
         change(copy.xpath(xpath)[0])
-        return payouts.dk_rules(copy)
+        return sepa_transfer.dk_rules(copy)
 
     any_ = "//*[local-name()='{}']"
     assert broken(any_.format("InstdAmt"), lambda e: e.set("Ccy", "USD"))

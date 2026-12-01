@@ -16,6 +16,7 @@ from access.api_base import AuditMixin
 from access.catalog import FINANCE_EDIT, FINANCE_VIEW, PARTNERS_EDIT, PARTNERS_VIEW
 from audit.log import diff, record, snapshot
 
+from . import partner_adoption
 from .models import BusinessPartner, PartnerContact
 from .partner_excel import PartnerImport, export_workbook
 from .partners import (
@@ -223,73 +224,18 @@ class PartnerViewSet(PartnerAccess, AuditMixin, viewsets.ModelViewSet):
         Buchungen und Bankzeilen mit genau diesem Freitext. Nichts geschieht von selbst."""
         if not ("finance" in self.org.enabled_modules and FINANCE_VIEW in self.org_permissions):
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
-        from finance.models import BankLine, Booking
-
-        known = {p.name.casefold() for p in BusinessPartner.objects.filter(organization=self.org)}
-        bookings = Booking.objects.filter(organization=self.org, partner__isnull=True).exclude(
-            counterparty=""
-        )
         if request.method == "GET":
-            names: dict[str, dict] = {}
-            for name, membership in bookings.values_list("counterparty", "membership_id"):
-                key = " ".join(name.split()).casefold()
-                if not key or key in known or membership:
-                    continue
-                entry = names.setdefault(key, {"name": " ".join(name.split()), "count": 0})
-                entry["count"] += 1
-            result = sorted(
-                (e for e in names.values() if e["count"] >= 2),
-                key=lambda e: (-e["count"], e["name"].casefold()),
-            )
-            return Response(result[:100])
+            return Response(partner_adoption.suggestions(self.org))
         if FINANCE_EDIT not in self.org_permissions:
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
         name = serializers.CharField(max_length=200).run_validation(request.data.get("name"))
-        name = " ".join(name.split())
-        if name.casefold() in known:
-            raise serializers.ValidationError(
-                {"name": gettext("Einen Geschäftspartner mit diesem Namen gibt es schon.")}
-            )
         kind = serializers.ChoiceField(
             choices=BusinessPartner.Kind.choices, default=BusinessPartner.Kind.COMPANY
         ).run_validation(request.data.get("kind", BusinessPartner.Kind.COMPANY))
         roles = serializers.ListField(
             child=serializers.ChoiceField(choices=BusinessPartner.Role.choices), default=list
         ).run_validation(request.data.get("roles", []))
-        with transaction.atomic():
-            partner = BusinessPartner(
-                organization=self.org,
-                name=name,
-                details={"name": name, "country": "DE"},
-                kind=kind,
-                roles=sorted(set(roles)),
-                number=next_number(self.org),
-            )
-            partner.save()
-            record(self.org, request.user, "create", partner, diff({}, snapshot(partner)))
-            needle = name.casefold()
-            ids = [
-                pk
-                for pk, text in bookings.values_list("pk", "counterparty")
-                if " ".join(text.split()).casefold() == needle
-            ]
-            linked = Booking.objects.filter(pk__in=ids).update(partner=partner)
-            lines = [
-                pk
-                for pk, text in BankLine.objects.filter(
-                    organization=self.org, partner__isnull=True
-                ).values_list("pk", "name")
-                if " ".join((text or "").split()).casefold() == needle
-            ]
-            BankLine.objects.filter(pk__in=lines).update(partner=partner)
-            if linked:
-                record(
-                    self.org,
-                    request.user,
-                    "update",
-                    partner,
-                    {"Buchungen verknüpft": [None, linked]},
-                )
+        partner, linked = partner_adoption.adopt(self.org, request.user, name, kind, roles)
         data = self.get_serializer(partner).data
         return Response({**data, "linked": linked}, status=status.HTTP_201_CREATED)
 
