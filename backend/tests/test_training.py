@@ -322,7 +322,7 @@ def test_einchecken_per_qr_code(setup):
     assert code["session"] == sid and code["club"] == s["org"].pk
     overview = ok(client.get(url))
     assert [c["id"] for c in overview["checkin"]] == [sid]
-    from portal.views import portal_summary
+    from portal.member_views import portal_summary
 
     summary = portal_summary(access)
     assert summary["training_enabled"] and summary["training_checkin"] == 1

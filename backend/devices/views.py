@@ -35,9 +35,9 @@ from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import set_rls
 from core.version import running_version
 from portal import services as portal_services
+from portal.member_views import portal_summary
 from portal.models import LoginLink
 from portal.models import hash_token as link_hash
-from portal.views import portal_summary
 
 from . import devicekey, notify, webpush
 from .access import NOTHING_FOR_APP, manages_in_app, may_connect

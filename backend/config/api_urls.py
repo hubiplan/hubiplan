@@ -134,6 +134,9 @@ from partnerapi import urls as partner_urls
 from peering import urls as peering_urls
 from pinboard import portal as pinboard_portal
 from portal import accounts_view
+from portal import department_views as portal_department_views
+from portal import login_views as portal_login_views
+from portal import member_views as portal_member_views
 from portal import start as portal_start
 from portal import views as portal_views
 from qualifications import views as qualification_views
@@ -1096,8 +1099,10 @@ dept_patterns = [
         name="dept-dt-export-download",
     ),
     *expense_urls.dept_patterns,
-    path("", portal_views.DepartmentInfoView.as_view(), name="dept-info"),
-    path("members/", portal_views.DepartmentMemberListView.as_view(), name="dept-members"),
+    path("", portal_department_views.DepartmentInfoView.as_view(), name="dept-info"),
+    path(
+        "members/", portal_department_views.DepartmentMemberListView.as_view(), name="dept-members"
+    ),
     path(
         "statistics/",
         statistics_views.DepartmentStatisticsView.as_view(),
@@ -1110,12 +1115,12 @@ dept_patterns = [
     ),
     path(
         "members/<int:pk>/",
-        portal_views.DepartmentMemberDetailView.as_view(),
+        portal_department_views.DepartmentMemberDetailView.as_view(),
         name="dept-member",
     ),
     path(
         "members/<int:pk>/access/",
-        portal_views.DepartmentMemberAccessView.as_view(),
+        portal_department_views.DepartmentMemberAccessView.as_view(),
         name="dept-member-access",
     ),
     path("invoices/", billing_portal_views.DepartmentInvoicesView.as_view(), name="dept-invoices"),
@@ -1178,11 +1183,17 @@ dept_patterns = [
         name="dept-event-response",
     ),
     path("events/<int:pk>/ics/", event_views.DeptEventIcsView.as_view(), name="dept-event-ics"),
-    path("roles/", portal_views.DepartmentRolesView.as_view(), name="dept-roles"),
+    path("roles/", portal_department_views.DepartmentRolesView.as_view(), name="dept-roles"),
     path(
-        "roles/reorder/", portal_views.DepartmentRoleOrderView.as_view(), name="dept-roles-reorder"
+        "roles/reorder/",
+        portal_department_views.DepartmentRoleOrderView.as_view(),
+        name="dept-roles-reorder",
     ),
-    path("roles/<int:pk>/", portal_views.DepartmentRoleDetailView.as_view(), name="dept-role"),
+    path(
+        "roles/<int:pk>/",
+        portal_department_views.DepartmentRoleDetailView.as_view(),
+        name="dept-role",
+    ),
     path("documents/", doc_views.DeptOverviewView.as_view(), name="dept-documents"),
     path("documents/trash/", doc_views.DeptTrashView.as_view(), name="dept-documents-trash"),
     path("documents/folders/", doc_views.DeptFoldersView.as_view(), name="dept-doc-folders"),
@@ -1216,10 +1227,10 @@ dept_patterns = [
         doc_views.DeptVersionView.as_view(),
         name="dept-document-version",
     ),
-    path("holders/", portal_views.DepartmentHoldersView.as_view(), name="dept-holders"),
+    path("holders/", portal_department_views.DepartmentHoldersView.as_view(), name="dept-holders"),
     path(
         "holders/<int:pk>/end/",
-        portal_views.DepartmentHolderEndView.as_view(),
+        portal_department_views.DepartmentHolderEndView.as_view(),
         name="dept-holder-end",
     ),
     *circular_urls.dept_patterns,
@@ -1445,12 +1456,12 @@ urlpatterns = [
     ),
     path(
         "public/login-link/",
-        portal_views.LoginLinkRequestView.as_view(),
+        portal_login_views.LoginLinkRequestView.as_view(),
         name="login-link-request",
     ),
     path(
         "public/login-link/<str:token>/",
-        portal_views.LoginLinkUseView.as_view(),
+        portal_login_views.LoginLinkUseView.as_view(),
         name="login-link-use",
     ),
     path(
@@ -1556,10 +1567,10 @@ urlpatterns = [
     path("permissions/", access_views.permission_catalog, name="permission-catalog"),
     path("modules/templates/", access_views.module_templates, name="module-templates"),
     path("modules/", access_views.module_directory, name="module-directory"),
-    path("me/contexts/", portal_views.MyContextsView.as_view(), name="my-contexts"),
+    path("me/contexts/", portal_member_views.MyContextsView.as_view(), name="my-contexts"),
     path("orgs/<int:org_id>/", include(org_patterns)),
     path("depts/<int:dept_id>/", include(dept_patterns)),
-    path("portal/<int:access_id>/", portal_views.PortalDetailView.as_view(), name="portal"),
+    path("portal/<int:access_id>/", portal_member_views.PortalDetailView.as_view(), name="portal"),
     *entry_urls.portal_patterns,
     *competition_urls.portal_patterns,
     path(
@@ -1579,17 +1590,17 @@ urlpatterns = [
     ),
     path(
         "portal/<int:access_id>/change-requests/",
-        portal_views.PortalChangeRequestView.as_view(),
+        portal_member_views.PortalChangeRequestView.as_view(),
         name="portal-change-request",
     ),
     path(
         "portal/<int:access_id>/cancellation/",
-        portal_views.PortalCancellationView.as_view(),
+        portal_member_views.PortalCancellationView.as_view(),
         name="portal-cancellation",
     ),
     path(
         "portal/<int:access_id>/cancellation/<int:pk>/",
-        portal_views.PortalCancellationView.as_view(),
+        portal_member_views.PortalCancellationView.as_view(),
         name="portal-cancellation-withdraw",
     ),
     path(

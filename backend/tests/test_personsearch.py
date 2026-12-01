@@ -235,6 +235,8 @@ def test_keine_direkten_sql_namenssuchen_oder_sortierungen_in_listen():
         "honors/views.py",
         "events/rsvp.py",
         "portal/views.py",
+        "portal/department_views.py",
+        "portal/member_views.py",
         "peering/spinoff.py",
     ]
     for path in files:

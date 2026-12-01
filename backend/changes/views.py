@@ -21,7 +21,7 @@ from access.catalog import (
     SETTINGS_EDIT,
     THEME_EDIT,
 )
-from portal.views import DepartmentScopedMixin
+from portal.department_views import DepartmentScopedMixin
 
 from . import tracking
 from .models import ChangeSet

@@ -24,7 +24,7 @@ from audit.log import diff, record, snapshot
 from core.tasks import enqueue
 from organizations.models import Department, Organization
 from organizations.views import IsPlatformAdmin
-from portal.views import DepartmentScopedMixin
+from portal.department_views import DepartmentScopedMixin
 
 from . import services, tasks
 from .exports import _capacity, start_export

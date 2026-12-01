@@ -84,7 +84,7 @@ def test_anlegen_sehen_und_neu_zaehler(setup):
     assert data["notices"][0]["new"] is True
     assert data["targets"] == []
     # Zähler in der Übersicht, nach dem Lesen null
-    from portal.views import portal_summary
+    from portal.member_views import portal_summary
 
     summary = portal_summary(access)
     assert summary["pinboard_enabled"] is True and summary["pinboard_new"] == 1

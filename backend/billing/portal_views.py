@@ -14,7 +14,7 @@ from access.catalog import BILLING_VIEW
 from core.tenancy import tenant_context
 from organizations.terms import fill
 from portal.access import _portal_access
-from portal.views import DepartmentScopedMixin
+from portal.department_views import DepartmentScopedMixin
 
 from .models import Invoice, InvoiceLine
 from .serializers import InvoiceDetailSerializer, InvoiceListSerializer

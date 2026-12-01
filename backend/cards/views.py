@@ -33,7 +33,7 @@ from members.listing import filter_members, member_queryset
 from members.models import Membership
 from members.personsearch import ordered
 from portal.access import _portal_access
-from portal.views import DepartmentScopedMixin
+from portal.department_views import DepartmentScopedMixin
 
 from . import apple, services, wallet
 from .models import MemberCard

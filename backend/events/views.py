@@ -39,7 +39,7 @@ from organizations.models import Organization
 from organizations.terms import fill
 from organizations.tree import UnitTree
 from portal.access import _portal_access
-from portal.views import DepartmentScopedMixin
+from portal.department_views import DepartmentScopedMixin
 
 from . import (
     attachments,
