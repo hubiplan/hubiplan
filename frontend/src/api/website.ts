@@ -1216,3 +1216,10 @@ export const newsApi = {
   unpublish: (org: number, id: number) =>
     api.delWith<NewsPost>(`${base(org)}news/${id}/publish/`, {}),
 }
+
+/** Bilddatei unter ihrer Adresse laden (z. B. das Original zum erneuten Zuschneiden);
+ * null, wenn der Server sie nicht liefert. */
+export async function loadImageBlob(url: string): Promise<Blob | null> {
+  const res = await fetch(url, { credentials: 'same-origin' })
+  return res.ok ? res.blob() : null
+}

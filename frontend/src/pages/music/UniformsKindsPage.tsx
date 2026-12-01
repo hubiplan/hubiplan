@@ -8,6 +8,7 @@ import { PageHeader } from '../../components/PageHeader.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
 import { MusicEmptyState, MusicHeader } from './MusicLayout.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 export type Uniform = {
   version?: number
@@ -64,7 +65,7 @@ export function UniformsKindsPage() {
       </>
     )
   const { uniforms, kinds } = load.data
-  const canEdit = org.permissions.includes('music.edit')
+  const canEdit = org.permissions.includes(PERM.musicEdit)
   const act = async (fn: () => Promise<unknown>) => {
     setError('')
     try {

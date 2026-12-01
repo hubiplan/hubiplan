@@ -7,6 +7,7 @@ import { t } from '../i18n/index.ts'
 import { errorMessage, useLoad } from './forms.ts'
 import { useState } from 'react'
 import { EventRow } from './calendar/EventRow.tsx'
+import { PERM } from '../api/orgs.ts'
 
 export function TodoEventLink({
   base,
@@ -80,7 +81,7 @@ export function EventTaskRow({ base, eventId }: { base: string; eventId: number 
   const match = base.match(/^\/api\/(orgs|depts)\/(\d+)\/(?:events\/?)?$/)
   if (!match) return null
   const permissions = active?.permissions ?? activeDept?.permissions ?? []
-  if (!permissions.includes('todos.view')) return null
+  if (!permissions.includes(PERM.todosView)) return null
   const query = new URLSearchParams({ termin: String(eventId) })
   query.set(match[1] === 'depts' ? 'abteilung' : 'einheit', match[2])
   return (

@@ -19,6 +19,7 @@ import {
   stockRoot,
   type Stock,
 } from './materialsHelpers.ts'
+import { PERM } from '../../api/orgs.ts'
 
 export function MaterialsPage({ kind = 'material' }: { kind?: StockKind }) {
   const { active, activeDept } = useOrg()
@@ -38,7 +39,7 @@ export function MaterialsPage({ kind = 'material' }: { kind?: StockKind }) {
     base: `${prefix}${kind === 'facility' ? 'facilities' : 'materials'}/`,
     prefix,
     infrastructure: has('infrastructure'),
-    materialView: has('material') && permissions.includes('material.view'),
+    materialView: has('material') && permissions.includes(PERM.materialView),
   }
   const base = stock.base
   const editable = permissions.includes(`${area}.edit`)

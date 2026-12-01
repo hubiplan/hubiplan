@@ -11,6 +11,7 @@ import { EventProjectPanel } from './EventProject.tsx'
 import { EventRow } from './EventRow.tsx'
 import { contentApi } from '../../api/website.ts'
 import { t } from '../../i18n/index.ts'
+import { PERM } from '../../api/orgs.ts'
 
 /**
  * Eigene Veranstaltungsseite auf der Webseite (Anmeldung A4, nur bei öffentlichen Terminen):
@@ -102,7 +103,7 @@ export function RelatedCard({
     titel: event.title,
     vorkommen: originalStart,
   })
-  const music = !!org?.modules.includes('music') && !!org.permissions.includes('music.view')
+  const music = !!org?.modules.includes('music') && !!org.permissions.includes(PERM.musicView)
   return (
     <section className="card event-card event-related">
       <h3 className="event-card-title">{t('Zu diesem Termin')}</h3>

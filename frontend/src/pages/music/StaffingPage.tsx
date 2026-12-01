@@ -12,6 +12,7 @@ import { AvailabilityHint } from './AvailabilityPage.tsx'
 import { MusicHeader, MusicEmptyState, MusicStatus } from './MusicLayout.tsx'
 import { GuestAccessPanel } from './GuestAccessPanel.tsx'
 import { LeadersPanel } from './LeadersPanel.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 type Position = {
   id: number
@@ -65,7 +66,7 @@ export function StaffingPage({ performance }: { performance: number }) {
   if (load.error) return <Alert kind="error">{load.error}</Alert>
   if (!load.data) return <Loading />
   const { plan, templates } = load.data,
-    canEdit = org.permissions.includes('music.edit'),
+    canEdit = org.permissions.includes(PERM.musicEdit),
     chosenTemplate = templates.find((v) => String(v.id) === template && v.active)
   const label = (p: Position) => `${p.instrument} ${p.register}`.trim()
   const counts = plan.positions.map((p) => ({

@@ -26,6 +26,7 @@ import './todos.css'
 import { PageHeader } from '../components/PageHeader.tsx'
 import { confirmLeave, useGuarded } from '../components/leaveGuard.ts'
 import { NoAccessPage } from './NoticePages.tsx'
+import { PERM } from '../api/orgs.ts'
 
 export function TodosPage() {
   const { active, activeDept, activeKey, orgs, departments, select } = useOrg()
@@ -54,7 +55,7 @@ export function TodosPage() {
     }
   }, [target, knownTarget, activeKey, select, params, setParams])
   const base = todoBase(active?.id ?? null, activeDept?.id)
-  if (!(active?.permissions ?? activeDept?.permissions ?? []).includes('todos.view'))
+  if (!(active?.permissions ?? activeDept?.permissions ?? []).includes(PERM.todosView))
     return <NoAccessPage reason="right" />
   return <TodoWorkspace key={base} base={base} />
 }
@@ -152,7 +153,7 @@ function TodoWorkspace({ base }: { base: string }) {
         }}
         actions={[
           active?.modules.includes('music') &&
-            active.permissions.includes('music.view') && {
+            active.permissions.includes(PERM.musicView) && {
               label: t('Persönliche Musikerinnerungen'),
               to: '/aufgaben/erinnerungen',
             },

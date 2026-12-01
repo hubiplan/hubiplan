@@ -9,6 +9,7 @@ import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
 import { PageHeader } from '../../components/PageHeader.tsx'
 import { MusicHeader, MusicEmptyState } from './MusicLayout.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 type Absence = {
   id: number
@@ -61,7 +62,7 @@ export function AvailabilityPage() {
       </>
     )
   const { items, musicians } = load.data,
-    canEdit = org.permissions.includes('music.edit')
+    canEdit = org.permissions.includes(PERM.musicEdit)
   return (
     <section className="stack music-page">
       <MusicHeader

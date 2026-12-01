@@ -21,6 +21,7 @@ import { PartnerDocuments } from './PartnerDocuments.tsx'
 import { kindLabel, partnerAccess, roleLabel } from './access.ts'
 import { useRevealFocus } from '../../components/revealFocus.ts'
 import { Contacts } from './Contacts.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 const emptyPartner = (): PartnerInput => ({
   kind: 'company',
@@ -66,7 +67,7 @@ export function PartnerForm({
   const org = useActiveOrg()
   const access = partnerAccess(org.permissions)
   const canEdit = access.edit
-  const financeOn = org.modules.includes('finance') && org.permissions.includes('finance.view')
+  const financeOn = org.modules.includes('finance') && org.permissions.includes(PERM.financeView)
   const hasWebsite = org.modules.includes('website')
   const [value, setValue] = useState<PartnerInput>(() =>
     partner

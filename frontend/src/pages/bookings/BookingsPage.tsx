@@ -21,6 +21,7 @@ import {
 import { NoAccessPage } from '../NoticePages.tsx'
 import { BookingDetail } from './BookingDetail.tsx'
 import { BookingForm } from './BookingForm.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 const VIEWS = ['woche', 'monat', 'jahr'] as const
 type View = (typeof VIEWS)[number]
@@ -36,9 +37,9 @@ export function BookingsPage() {
       ]
   const allowed =
     (modules.includes('material') &&
-      (permissions.includes('material.view') || permissions.includes('bookings.view'))) ||
+      (permissions.includes(PERM.materialView) || permissions.includes(PERM.bookingsView))) ||
     (modules.includes('infrastructure') &&
-      (permissions.includes('infrastructure.view') || permissions.includes('bookings.view')))
+      (permissions.includes(PERM.infrastructureView) || permissions.includes(PERM.bookingsView)))
   if (!allowed) return <NoAccessPage reason="right" />
   const base = active
     ? `/api/orgs/${active.id}/bookings/`

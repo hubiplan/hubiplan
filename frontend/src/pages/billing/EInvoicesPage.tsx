@@ -21,6 +21,7 @@ import { emptyParty, PartyFields } from './PartyFields.tsx'
 import { InvoiceDocumentsPanel } from './InvoiceDocumentsPanel.tsx'
 import { PageNav } from '../../components/ListControls.tsx'
 import { useBillingSettings } from '../../components/masterData.ts'
+import { PERM } from '../../api/orgs.ts'
 
 const blankLine = (): CommercialLine => ({
   text: '',
@@ -372,7 +373,7 @@ export function CommercialForm({
   const settings = useBillingSettings(org.id)
   const projects = useLoad(
     () =>
-      org.modules.includes('finance') && org.permissions.includes('finance.view')
+      org.modules.includes('finance') && org.permissions.includes(PERM.financeView)
         ? financeApi.projects(org.id)
         : Promise.resolve([]),
     [org.id],

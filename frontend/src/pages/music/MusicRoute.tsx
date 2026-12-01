@@ -13,6 +13,7 @@ import { UniformsKindsPage } from './UniformsKindsPage.tsx'
 import { InstrumentsPage } from './InstrumentsPage.tsx'
 import { musicArea } from './musicHelpers.ts'
 import { MusicWorkspace } from './MusicWorkspace.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 /** Frühere Adressen /musik/noten … → /musik/noten (Menüprüfung M-08) */
 const OLD_AREAS: Record<string, string> = {
@@ -59,7 +60,7 @@ export function MusicRoute() {
     )
   if (area === 'uebersicht') return <PerformanceOverview key={org.id} />
   if (area === 'noten')
-    return org.modules.includes('scores') && org.permissions.includes('scores.view') ? (
+    return org.modules.includes('scores') && org.permissions.includes(PERM.scoresView) ? (
       <ScoresPage key={org.id} />
     ) : (
       <NoAccessPage reason="right" embedded />

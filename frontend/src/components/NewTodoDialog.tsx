@@ -14,6 +14,7 @@ import { useOrg } from '../org/OrgContext.tsx'
 import { confirmLeave } from './leaveGuard.ts'
 import { errorMessage } from './forms.ts'
 import { t } from '../i18n/index.ts'
+import { PERM } from '../api/orgs.ts'
 
 export function NewTodoDialog({
   base,
@@ -31,7 +32,7 @@ export function NewTodoDialog({
   onSaved: () => void
 }) {
   const { active, activeDept } = useOrg()
-  const canShare = (active?.permissions ?? activeDept?.permissions ?? []).includes('todos.edit')
+  const canShare = (active?.permissions ?? activeDept?.permissions ?? []).includes(PERM.todosEdit)
   const [task, setTask] = useState<Todo | null>(null)
   const [shares, setShares] = useState<TodoShare[]>([])
   const [perUnit, setPerUnit] = useState(true)

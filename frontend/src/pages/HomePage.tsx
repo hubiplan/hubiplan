@@ -52,7 +52,7 @@ const TASK_PERMS = [
 ]
 
 function showsOpenTasks(org: OrgSummary): boolean {
-  if (org.permissions.includes('todos.view')) return true
+  if (org.permissions.includes(PERM.todosView)) return true
   if (org.type !== 'club' && org.type !== 'federation') return false
   return TASK_PERMS.some((p) => org.permissions.includes(p))
 }
@@ -72,7 +72,7 @@ export function HomePage() {
           name={activeDept.name}
           blocks={(prefs) => {
             const list: HomeBlock[] = []
-            if (activeDept.permissions.includes('todos.view'))
+            if (activeDept.permissions.includes(PERM.todosView))
               list.push({
                 key: BLOCK.deptTodos,
                 label: t('Offene Aufgaben'),
@@ -201,7 +201,7 @@ function OrgHome({ org }: { org: OrgSummary }) {
         onSaved={tiles.reload}
         blocks={(prefs) => {
           const list: HomeBlock[] = []
-          if (dept?.permissions.includes('todos.view'))
+          if (dept?.permissions.includes(PERM.todosView))
             list.push({
               key: BLOCK.deptTodos,
               label: t('Offene Aufgaben: {name}', { name: dept.name }),
@@ -352,7 +352,7 @@ function MemberHomePage() {
               </div>
             ),
           })
-          if (activeDept?.permissions.includes('todos.view')) {
+          if (activeDept?.permissions.includes(PERM.todosView)) {
             const dept = activeDept
             list.push({
               key: BLOCK.deptTodos,

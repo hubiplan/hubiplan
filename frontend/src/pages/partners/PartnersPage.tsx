@@ -14,6 +14,7 @@ import { FieldsAdmin } from '../settings/FieldsPage.tsx'
 import { MailingCard } from './MailingCard.tsx'
 import { kindLabel, partnerAccess, roleLabel } from './access.ts'
 import { PartnerForm } from './PartnerForm.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 export function PartnersPage() {
   const org = useActiveOrg()
@@ -107,7 +108,7 @@ export function PartnersPage() {
           }}
         />
       )}
-      {org.modules.includes('finance') && org.permissions.includes('finance.edit') && (
+      {org.modules.includes('finance') && org.permissions.includes(PERM.financeEdit) && (
         <SuggestionsCard onAdopted={() => void load.reload()} />
       )}
       {selected && (

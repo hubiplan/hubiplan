@@ -15,6 +15,7 @@ import type { PerformanceKind, Uniform } from './UniformsKindsPage.tsx'
 import { loadInstruments } from './InstrumentSelect.tsx'
 import { RowEditor } from './RowEditor.tsx'
 import { musicArea, type Field, type Row } from './musicHelpers.ts'
+import { PERM } from '../../api/orgs.ts'
 
 type Choices = { events: Row[]; partners: Row[] }
 const formations: [string, string][] = [
@@ -97,7 +98,7 @@ export function MusicWorkspace() {
   const group = settlement
     ? [settlement.id, ...((settlement.days as unknown as number[] | undefined) || [])]
     : []
-  if (settlement && org.modules.includes('finance') && org.permissions.includes('finance.view'))
+  if (settlement && org.modules.includes('finance') && org.permissions.includes(PERM.financeView))
     return (
       <SettlementPanel
         performance={settlement.id}
@@ -130,7 +131,7 @@ export function MusicWorkspace() {
     String(d.musicians.find((m) => m.id === id)?.display_name || id)
   const fields: Record<string, Field[]> = {
     musicians: [
-      ...(org.permissions.includes('members.view')
+      ...(org.permissions.includes(PERM.membersView)
         ? [{ key: 'membership', label: t('Mitglied'), member: true, optional: true }]
         : []),
       { key: 'name', label: t('Gastname'), optional: true },
@@ -353,7 +354,7 @@ export function MusicWorkspace() {
         .toLocaleLowerCase()
         .includes(search.trim().toLocaleLowerCase()),
   )
-  const canEdit = org.permissions.includes('music.edit')
+  const canEdit = org.permissions.includes(PERM.musicEdit)
   const choose = async (art: string, id?: string) => {
     if (await confirmLeave()) {
       const next = new URLSearchParams(params)
@@ -598,14 +599,15 @@ export function MusicWorkspace() {
                   <Link className="button button-ghost" to={`/musik?besetzung=${r.id}`}>
                     {t('Besetzung planen')}
                   </Link>
-                  {org.modules.includes('finance') && org.permissions.includes('finance.view') && (
-                    <Link
-                      className="button button-ghost"
-                      to={`/musik?abrechnung=${r.main || r.id}`}
-                    >
-                      {r.main ? t('Abrechnung des Festes') : t('Auftrittsabrechnung')}
-                    </Link>
-                  )}
+                  {org.modules.includes('finance') &&
+                    org.permissions.includes(PERM.financeView) && (
+                      <Link
+                        className="button button-ghost"
+                        to={`/musik?abrechnung=${r.main || r.id}`}
+                      >
+                        {r.main ? t('Abrechnung des Festes') : t('Auftrittsabrechnung')}
+                      </Link>
+                    )}
                   {canEdit && !r.main && !!r.project && (
                     <button
                       className="button button-ghost"

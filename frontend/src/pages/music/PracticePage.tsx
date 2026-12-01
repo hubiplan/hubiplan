@@ -15,6 +15,7 @@ import { RehearsalProgramEditor } from './RehearsalProgramEditor.tsx'
 import { AvailabilityHint } from './AvailabilityPage.tsx'
 import { PageHeader } from '../../components/PageHeader.tsx'
 import { MusicHeader, MusicEmptyState, MusicStatus } from './MusicLayout.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 type Row = { id: number; [key: string]: string | number | boolean | null }
 type Loan = {
@@ -110,7 +111,7 @@ export function PracticePage() {
       </>
     )
   const d = load.data,
-    canEdit = org.permissions.includes('music.edit'),
+    canEdit = org.permissions.includes(PERM.musicEdit),
     opts = (rows: Row[], field: string): [string, string][] =>
       rows.map((r) => [String(r.id), String(r[field])])
   const fields = {
