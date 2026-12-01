@@ -4,6 +4,7 @@ import { t } from '../i18n/index.ts'
 import { materialApi } from '../api/materials.ts'
 import { useLoad } from './forms.ts'
 import { EventRow } from './calendar/EventRow.tsx'
+import { PERM } from '../api/orgs.ts'
 
 export function MaterialReferences({
   kind,
@@ -52,7 +53,7 @@ function useMaterialScope(
   const prefix = active ? `/api/orgs/${active.id}/` : `/api/depts/${activeDept?.id}/`
   if (
     !enabled ||
-    !permissions.includes('material.view') ||
+    !permissions.includes(PERM.materialView) ||
     (sourceBase && !sourceBase.startsWith(prefix))
   )
     return null

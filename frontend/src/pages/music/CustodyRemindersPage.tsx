@@ -7,19 +7,20 @@ import { t } from '../../i18n/index.ts'
 import { useActiveOrg, useOrg } from '../../org/OrgContext.tsx'
 import { MusicHeader } from './MusicLayout.tsx'
 import { NoAccessPage } from '../NoticePages.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 type Preference = { enabled: boolean; days_ahead: number; scores: boolean; equipment: boolean }
 /** Aufgaben › Erinnerungen für Noten und Ausstattung (Menüprüfung 2, N-05) */
 export function MusicRemindersRoute() {
   const active = useOrg().active
-  if (!active?.modules.includes('music') || !active.permissions.includes('music.view'))
+  if (!active?.modules.includes('music') || !active.permissions.includes(PERM.musicView))
     return <Navigate to="/aufgaben" replace />
   return <CustodyRemindersPage key={active.id} />
 }
 
 export function CustodyRemindersPage() {
   const org = useActiveOrg()
-  return org.permissions.includes('todos.view') ? (
+  return org.permissions.includes(PERM.todosView) ? (
     <ReminderSettings />
   ) : (
     <NoAccessPage reason="right" />
@@ -45,7 +46,7 @@ function ReminderForm({ initial, url }: { initial: Preference; url: string }) {
   const org = useActiveOrg()
   const [value, setValue] = useState(initial)
   const [, setErrors] = useState<Record<string, string>>({})
-  const canEdit = org.permissions.includes('todos.edit')
+  const canEdit = org.permissions.includes(PERM.todosEdit)
   // Die Schnittstelle nimmt die Auswahl immer als Ganzes
   const auto = useAutoSave(
     { values: value, setErrors, setValues: setValue },

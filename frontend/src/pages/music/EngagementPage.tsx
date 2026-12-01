@@ -9,6 +9,7 @@ import { t } from '../../i18n/index.ts'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { MusicHeader } from './MusicLayout.tsx'
 import { NoAccessPage } from '../NoticePages.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 type Document = {
   id: number
@@ -24,7 +25,7 @@ type Document = {
 
 export function EngagementPage({ performance }: { performance: number }) {
   const org = useActiveOrg()
-  return org.modules.includes('finance') && org.permissions.includes('finance.view') ? (
+  return org.modules.includes('finance') && org.permissions.includes(PERM.financeView) ? (
     <EngagementEditor performance={performance} />
   ) : (
     <NoAccessPage reason="right" embedded />
@@ -41,7 +42,8 @@ function EngagementEditor({ performance }: { performance: number }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [keys] = useState(() => new Map<string, string>())
-  const canEdit = org.permissions.includes('finance.edit') && org.permissions.includes('music.edit')
+  const canEdit =
+    org.permissions.includes(PERM.financeEdit) && org.permissions.includes(PERM.musicEdit)
   useDraftGuard(!!terms || !!note)
   const statuses: Record<string, string> = {
     issued: t('Angebot ausgegeben'),

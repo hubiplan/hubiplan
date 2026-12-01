@@ -12,6 +12,7 @@ import { Term, Why } from '../../learning/Aids.tsx'
 import { MusicHeader, MusicEmptyState } from './MusicLayout.tsx'
 import { ScoreForm } from './ScoresPage.tsx'
 import { formats, duration } from './scoreHelpers.ts'
+import { PERM } from '../../api/orgs.ts'
 
 type Entry = {
   id: number
@@ -76,7 +77,7 @@ export function ProgramPanel({ performance }: { performance: number }) {
   if (load.error) return <Alert kind="error">{load.error}</Alert>
   if (!load.data) return <Loading />
   const { program: p, arrangements, event } = load.data,
-    canEdit = org.permissions.includes('music.edit')
+    canEdit = org.permissions.includes(PERM.musicEdit)
   async function act(data: Record<string, unknown>) {
     setBusy(true)
     setError('')

@@ -10,6 +10,7 @@ import { PageHeader } from '../../components/PageHeader.tsx'
 import { MusicHeader, MusicEmptyState } from './MusicLayout.tsx'
 import { NoAccessPage } from '../NoticePages.tsx'
 import { InstrumentSelect, loadInstruments } from './InstrumentSelect.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 type Choice = { id: number; name: string }
 type Stock = { id: number; title: string; number: string; version: number }
@@ -58,7 +59,7 @@ const today = () =>
 
 export function EquipmentPage() {
   const org = useActiveOrg()
-  if (!org.modules.includes('material') || !org.permissions.includes('material.view'))
+  if (!org.modules.includes('material') || !org.permissions.includes(PERM.materialView))
     return <NoAccessPage reason="right" embedded />
   return <EquipmentWorkspace />
 }
@@ -77,7 +78,7 @@ function EquipmentWorkspace() {
   const [search, setSearch] = useState('')
   const [busy, setBusy] = useState(false)
   const canEdit =
-    org.permissions.includes('music.edit') && org.permissions.includes('material.edit')
+    org.permissions.includes(PERM.musicEdit) && org.permissions.includes(PERM.materialEdit)
   const data = load.data
   async function save(values: Record<string, unknown>, key: string) {
     setBusy(true)

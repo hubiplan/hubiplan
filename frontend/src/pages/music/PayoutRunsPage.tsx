@@ -11,6 +11,7 @@ import { t } from '../../i18n/index.ts'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { MusicHeader, MusicEmptyState } from './MusicLayout.tsx'
 import { NoAccessPage } from '../NoticePages.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 type Payee = { holder: string; iban: string; bic: string }
 type Run = {
@@ -39,8 +40,8 @@ export function PayoutRunsPage() {
   const org = useActiveOrg()
   const allowed =
     org.modules.includes('finance') &&
-    org.permissions.includes('finance.view') &&
-    org.permissions.includes('events.view')
+    org.permissions.includes(PERM.financeView) &&
+    org.permissions.includes(PERM.eventsView)
   return allowed ? <PayoutRuns /> : <NoAccessPage reason="right" embedded />
 }
 
@@ -55,7 +56,7 @@ function PayoutRuns() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   useDraftGuard(Object.keys(rows).length > 0)
-  const canEdit = org.permissions.includes('finance.edit')
+  const canEdit = org.permissions.includes(PERM.financeEdit)
   async function act(work: () => Promise<unknown>) {
     setBusy(true)
     setError('')

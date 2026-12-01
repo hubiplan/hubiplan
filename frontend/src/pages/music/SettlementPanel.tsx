@@ -15,6 +15,7 @@ import { CommercialForm } from '../billing/EInvoicesPage.tsx'
 import { FeeBatchPanel } from './FeeBatchPanel.tsx'
 import { PageNav } from '../../components/ListControls.tsx'
 import { Why } from '../../learning/Aids.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 type Claim = {
   id: number
@@ -74,7 +75,7 @@ export function SettlementPanel({
   const [busy, setBusy] = useState(false)
   const [seed, setSeed] = useState<Partial<CommercialInput> | null>(null)
   const [edit, setEdit] = useState<Claim | null>(null)
-  const canEdit = org.permissions.includes('finance.edit')
+  const canEdit = org.permissions.includes(PERM.financeEdit)
   async function act(data: Record<string, unknown>) {
     setError('')
     setBusy(true)
@@ -147,7 +148,7 @@ export function SettlementPanel({
       ) : (
         canEdit &&
         org.modules.includes('billing') &&
-        org.permissions.includes('billing.edit') && (
+        org.permissions.includes(PERM.billingEdit) && (
           <button
             className="button button-primary"
             disabled={busy || !customer || !d.agreed || d.agreed === '0.00'}
@@ -183,15 +184,17 @@ export function SettlementPanel({
           }
         />
       )}
-      {canEdit && d.invoice_status === 'cancelled' && org.permissions.includes('billing.edit') && (
-        <button
-          className="button button-ghost"
-          disabled={busy}
-          onClick={() => void act({ action: 'replace_invoice' }).catch(() => {})}
-        >
-          {t('Stornierte Rechnung ersetzen')}
-        </button>
-      )}
+      {canEdit &&
+        d.invoice_status === 'cancelled' &&
+        org.permissions.includes(PERM.billingEdit) && (
+          <button
+            className="button button-ghost"
+            disabled={busy}
+            onClick={() => void act({ action: 'replace_invoice' }).catch(() => {})}
+          >
+            {t('Stornierte Rechnung ersetzen')}
+          </button>
+        )}
       {d.previous_invoices?.map((id) => (
         <Link key={id} to={`/finanzen/rechnungen/leistungen?rechnung=${id}`}>
           {t('Frühere Veranstalterrechnung')} {id}

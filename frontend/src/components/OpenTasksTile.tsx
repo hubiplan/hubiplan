@@ -1,6 +1,6 @@
 // Startseiten-Kachel „Zu erledigen“: Aufgaben, Freigaben, Anfragen, überfällige Rechnungen.
 import { Link } from 'react-router-dom'
-import { orgApi } from '../api/orgs.ts'
+import { orgApi, PERM } from '../api/orgs.ts'
 import type { OrgSummary } from '../api/orgs.ts'
 import { LoadError } from './ui.tsx'
 import { useLoad } from './forms.ts'
@@ -76,7 +76,7 @@ export function OpenTasksTile({ org }: { org: OrgSummary }) {
           ))}
         </ul>
       )}
-      {org.permissions.includes('todos.view') && (
+      {org.permissions.includes(PERM.todosView) && (
         <div className="home-tile-actions">
           <Link className="button button-primary" to={`/aufgaben?einheit=${org.id}&neu=1`}>
             <span aria-hidden="true">+</span> {t('Neue Aufgabe')}

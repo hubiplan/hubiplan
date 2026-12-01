@@ -104,7 +104,9 @@ React mit TypeScript. Jede Seite hält ihren Zustand selbst; es gibt keine Zusta
 | `components/` | gemeinsame Bausteine und Hooks (`useLoad`, `useForm`, `useUndo` …) |
 | `auth/`, `org/`, `help/`, `learning/` | die vier globalen Zustände (React-Kontexte) |
 
-Seiten rufen die Schnittstelle nur über `api/` auf, nie mit `fetch` direkt.
+Seiten rufen die Schnittstelle nur über `api/` auf, nie mit `fetch` direkt. Rechte prüfen sie
+über die Konstanten `PERM` aus `api/orgs.ts`, nicht über Text wie `'finance.view'`: Ein
+Tippfehler wäre sonst still „kein Zugriff“. Beides hält `src/test/Schichten.test.ts` fest.
 
 ### Dateigröße
 

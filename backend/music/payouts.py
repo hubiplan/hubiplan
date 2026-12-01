@@ -23,7 +23,8 @@ from finance.services import lock_bank_sources
 
 from .guest import NoStore
 from .models import MusicianClaim, PayoutItem, PayoutRun
-from .settlement import SettlementView, paid_amount, total
+from .settlement import SettlementView
+from .settlement_actions import paid_amount, total
 from .views import PerformanceViewSet
 
 NS = "urn:iso:std:iso:20022:tech:xsd:pain.001.001.09"

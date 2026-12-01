@@ -103,16 +103,17 @@ function stockAccess(org: OrgSummary | null, ws: Workspace) {
   const facilityOn = org
     ? org.modules.includes('infrastructure')
     : !!ws.dept?.infrastructure_enabled
-  const material = materialOn && perms.includes('material.view')
-  const facility = facilityOn && perms.includes('infrastructure.view')
+  const material = materialOn && perms.includes(PERM.materialView)
+  const facility = facilityOn && perms.includes(PERM.infrastructureView)
   // Belegung ist ein eigenes Modul (module-neustruktur, M2a)
   const bookingsOn = org ? org.modules.includes('bookings') : ws.dept?.bookings_enabled !== false
   const bookingsAllowed =
     bookingsOn && (org ? org.type === 'club' || org.type === 'federation' : !!ws.dept)
   const bookings =
     bookingsAllowed &&
-    ((materialOn && (perms.includes('material.view') || perms.includes('bookings.view'))) ||
-      (facilityOn && (perms.includes('infrastructure.view') || perms.includes('bookings.view'))))
+    ((materialOn && (perms.includes(PERM.materialView) || perms.includes(PERM.bookingsView))) ||
+      (facilityOn &&
+        (perms.includes(PERM.infrastructureView) || perms.includes(PERM.bookingsView))))
   return { material, facility, bookings }
 }
 
@@ -301,7 +302,9 @@ export const modules: AppModule[] = [
     path: '/aufgaben',
     icon: icon('M4 5h16v15H4zM8 12l3 3 5-7'),
     visible: (org, ws) =>
-      !!(org?.permissions.includes('todos.view') || ws.dept?.permissions.includes('todos.view')),
+      !!(
+        org?.permissions.includes(PERM.todosView) || ws.dept?.permissions.includes(PERM.todosView)
+      ),
   },
   {
     id: 'fristenkalender',
@@ -411,7 +414,7 @@ export const modules: AppModule[] = [
     text: t('Auftritte, Besetzung, Proben und Verfügbarkeiten'),
     path: '/musik',
     icon: icon('M9 18V5l11-2v13M9 8l11-2M9 18a3 3 0 1 1-3-3M20 16a3 3 0 1 1-3-3'),
-    visible: (org) => !!org?.modules.includes('music') && org.permissions.includes('music.view'),
+    visible: (org) => !!org?.modules.includes('music') && org.permissions.includes(PERM.musicView),
     children: musicSections,
   },
   {
@@ -588,7 +591,7 @@ export const modules: AppModule[] = [
       const items = [
         ...(s.material ? [{ to: '/material', label: t('Material') }] : []),
         // Musikausstattung als Ansicht des Materials (Menüprüfung 2, N-05)
-        ...(s.material && org?.modules.includes('music') && org.permissions.includes('music.view')
+        ...(s.material && org?.modules.includes('music') && org.permissions.includes(PERM.musicView)
           ? [{ to: '/material/musik', label: t('Instrumente und Uniformen') }]
           : []),
         ...(s.facility ? [{ to: '/infrastruktur', label: t('Räume und Anlagen') }] : []),

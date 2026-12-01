@@ -7,6 +7,7 @@ import { Alert, Loading } from '../../components/ui.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
 import { InstrumentSelect, loadInstruments } from '../music/InstrumentSelect.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 type Musician = { id: number; membership: number | null; active: boolean }
 type Skill = {
@@ -24,7 +25,7 @@ type Skill = {
  */
 export function MusicTab({ orgId, memberId }: { orgId: number; memberId: number }) {
   const org = useActiveOrg()
-  const canEdit = org.permissions.includes('music.edit')
+  const canEdit = org.permissions.includes(PERM.musicEdit)
   const base = `/api/orgs/${orgId}/music/`
   const load = useLoad(async () => {
     const [musicians, instruments] = await Promise.all([

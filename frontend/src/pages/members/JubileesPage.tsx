@@ -10,6 +10,7 @@ import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { HowTo } from '../../learning/Aids.tsx'
 import { buildTerms } from '../../org/terms.ts'
 import { t, tc } from '../../i18n/index.ts'
+import { PERM } from '../../api/orgs.ts'
 
 function plusDays(iso: string, days: number): string {
   const d = new Date(`${iso}T12:00:00`) // Mittag: Sommerzeitwechsel verschiebt den Tag nicht
@@ -111,7 +112,7 @@ export function JubileesPage() {
             ))}
           </select>
         </label>
-        {org.permissions.includes('export.lists') && (
+        {org.permissions.includes(PERM.exportLists) && (
           <button
             type="button"
             className="button button-ghost"

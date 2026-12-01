@@ -9,6 +9,7 @@ import { t, tn } from '../../i18n/index.ts'
 import { MusicHeader } from './MusicLayout.tsx'
 import { instrumentGroups } from './InstrumentSelect.tsx'
 import type { Instrument } from './InstrumentSelect.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 /**
  * Instrumentenliste der Einheit (konzepte/instrumente.md), /musik/instrumente.
@@ -36,7 +37,7 @@ export function InstrumentsPage() {
       </>
     )
   const instruments = load.data
-  const canEdit = org.permissions.includes('music.edit')
+  const canEdit = org.permissions.includes(PERM.musicEdit)
   const act = async (fn: () => Promise<unknown>) => {
     setError('')
     try {

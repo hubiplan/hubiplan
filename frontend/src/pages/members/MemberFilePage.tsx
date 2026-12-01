@@ -63,7 +63,7 @@ export function MemberFilePage() {
       (tmx.id !== 'wettbewerbe' || org.modules.includes('competitions')) &&
       (tmx.id !== 'beitraege' || org.modules.includes('billing')) &&
       (tmx.id !== 'musik' ||
-        (org.modules.includes('music') && org.permissions.includes('music.view'))),
+        (org.modules.includes('music') && org.permissions.includes(PERM.musicView))),
   )
   const tab: Tab = tabs.find((tmx) => tmx.id === params.get('bereich'))?.id ?? 'stammdaten'
   const canEdit = org.permissions.includes(PERM.membersEdit)

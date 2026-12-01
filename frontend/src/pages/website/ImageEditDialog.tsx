@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { contentApi } from '../../api/website.ts'
+import { contentApi, loadImageBlob } from '../../api/website.ts'
 import type { WebsiteImage, WebsiteImageDetail } from '../../api/website.ts'
 import {
   errorMessage,
@@ -30,9 +30,8 @@ import { UploadButton } from './UploadButton.tsx'
 const FULL: CropArea = { x: 0, y: 0, width: 100, height: 100, rotation: 0, aspect: 'original' }
 
 async function loadFile(url: string, name: string): Promise<File> {
-  const res = await fetch(url, { credentials: 'same-origin' })
-  if (!res.ok) throw new Error(t('Das Original ließ sich nicht laden.'))
-  const blob = await res.blob()
+  const blob = await loadImageBlob(url)
+  if (!blob) throw new Error(t('Das Original ließ sich nicht laden.'))
   return new File([blob], name, { type: blob.type || 'image/jpeg' })
 }
 

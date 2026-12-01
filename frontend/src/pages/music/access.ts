@@ -3,12 +3,13 @@
 // Erinnerungen unter Aufgaben (Menüprüfung 2, N-05).
 import type { OrgSummary } from '../../api/orgs.ts'
 import { t } from '../../i18n/index.ts'
+import { PERM } from '../../api/orgs.ts'
 
 /** Notenarchiv als eigener Menüpunkt „Noten“: nur, wenn es den Menüpunkt Musik nicht gibt. */
 export function scoresOwnEntry(org: OrgSummary | null) {
   if (!org || (org.type !== 'club' && org.type !== 'federation')) return false
-  const music = org.modules.includes('music') && org.permissions.includes('music.view')
-  return !music && org.modules.includes('scores') && org.permissions.includes('scores.view')
+  const music = org.modules.includes('music') && org.permissions.includes(PERM.musicView)
+  return !music && org.modules.includes('scores') && org.permissions.includes(PERM.scoresView)
 }
 
 export function musicSections(org: OrgSummary | null) {

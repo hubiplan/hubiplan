@@ -16,6 +16,7 @@ import { CatalogueImportPanel } from './CatalogueImportPanel.tsx'
 import { ScoreFoldersPanel } from './ScoreFoldersPanel.tsx'
 import { InstrumentSelect, loadInstruments } from './InstrumentSelect.tsx'
 import type { Instrument } from './InstrumentSelect.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 type Row = { id: number; [key: string]: string | number | boolean | null }
 type Field = {
@@ -41,7 +42,7 @@ export function ScoresPage() {
       api.get<Row[]>(base + 'arrangements/'),
       api.get<Row[]>(base + 'parts/'),
       api.get<Row[]>(base + 'score-documents/'),
-      org.permissions.includes('docs.view')
+      org.permissions.includes(PERM.docsView)
         ? api.get<Row[]>(base + 'score-documents/documents/')
         : Promise.resolve([]),
       loadInstruments(org.id),
@@ -63,7 +64,7 @@ export function ScoresPage() {
       </>
     )
   const d = load.data,
-    canEdit = org.permissions.includes('scores.edit'),
+    canEdit = org.permissions.includes(PERM.scoresEdit),
     opts = (rows: Row[], key: string): [string, string][] =>
       rows.map((r) => [String(r.id), String(r[key])])
   const arrangementName = (id: unknown) => {

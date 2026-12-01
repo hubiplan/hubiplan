@@ -5,6 +5,7 @@ import type { OrgSummary } from '../../api/orgs.ts'
 import { formatDateTime, formatMemberDate, jubileeWhen, useLoad } from '../../components/forms.ts'
 import { formatEuro } from '../../i18n/format.ts'
 import { t, tn } from '../../i18n/index.ts'
+import { PERM } from '../../api/orgs.ts'
 
 /**
  * „Auf einen Blick“ (Konzept S-03, A3): bis zu vier Kacheln, nur mit Inhalt und nur, wenn
@@ -96,7 +97,7 @@ export function AtAGlance({
 
 /** Zahl der ausgegebenen Teile; dieselbe Abfrage und Rechteprüfung wie der Abschnitt. */
 function MaterialTile({ org, memberId }: { org: OrgSummary; memberId: number }) {
-  const enabled = org.modules.includes('material') && org.permissions.includes('material.view')
+  const enabled = org.modules.includes('material') && org.permissions.includes(PERM.materialView)
   const { data } = useLoad(
     () =>
       enabled

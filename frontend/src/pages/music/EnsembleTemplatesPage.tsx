@@ -10,6 +10,7 @@ import { PageHeader } from '../../components/PageHeader.tsx'
 import { MusicHeader, MusicEmptyState } from './MusicLayout.tsx'
 import { InstrumentSelect, loadInstruments } from './InstrumentSelect.tsx'
 import type { Instrument } from './InstrumentSelect.tsx'
+import { PERM } from '../../api/orgs.ts'
 
 export type TemplatePosition = { instrument: string; register: string; required: number }
 export type EnsembleTemplate = {
@@ -45,7 +46,7 @@ export function EnsembleTemplatesPage() {
         <Loading />
       </>
     )
-  const canEdit = org.permissions.includes('music.edit')
+  const canEdit = org.permissions.includes(PERM.musicEdit)
   return (
     <section className="stack music-page">
       <MusicHeader
