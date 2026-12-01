@@ -29,8 +29,6 @@ export interface MenuLayout {
 export const MAX_AREAS = 12
 export const MIN_AREAS = 2
 export const MAX_LABEL = 24
-/** Menüpunkte, die nicht verschoben werden */
-export const FIXED_ITEMS = new Set(['start', 'plattform'])
 
 export type AreaKind = 'standard' | 'item' | 'custom'
 

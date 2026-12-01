@@ -6,7 +6,6 @@ import { Link } from 'react-router-dom'
 import { calendarBase, eventApi } from '../../api/events.ts'
 import type { ResponseStatus } from '../../api/events.ts'
 import { portalBillingApi } from '../../api/billing.ts'
-import type { PortalEntry } from '../../api/portal.ts'
 import { errorMessage, useLoad } from '../forms.ts'
 import { Alert } from '../ui.tsx'
 import { DateBox } from '../calendar/DateBox.tsx'
@@ -15,21 +14,6 @@ import { addDays, berlin, formatDay, today } from '../calendar/time.ts'
 import { euro } from '../../api/finance.ts'
 import { t, tc } from '../../i18n/index.ts'
 import { TileIcon } from '../icons.tsx'
-
-export function MemberHomeTop({ entry }: { entry: PortalEntry }) {
-  // S-04: der nächste Termin mit Zu-/Absage ganz oben, auch am Handy (W-19); der Ausweis
-  // steht als erste Kachel darunter
-  return (
-    <>
-      {entry.events_enabled && (
-        <div className="tiles home-first">
-          <NextEventCard access={entry.id} />
-        </div>
-      )}
-      <OpenInvoiceNotice access={entry.id} />
-    </>
-  )
-}
 
 export function NextEventCard({ access }: { access: number }) {
   const base = calendarBase.portal(access)

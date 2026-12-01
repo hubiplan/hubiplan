@@ -95,8 +95,6 @@ export const householdApi = {
     link: number,
     data: { valid_until?: string | null; role?: HouseholdRole; pays_via?: boolean },
   ) => api.patch<Household>(`${base(org)}${id}/members/${link}/`, data),
-  deleteMember: (org: number, id: number, link: number) =>
-    api.del(`${base(org)}${id}/members/${link}/`),
   suggestions: (org: number) => api.get<HouseholdSuggestions>(`${base(org)}suggestions/`),
 }
 

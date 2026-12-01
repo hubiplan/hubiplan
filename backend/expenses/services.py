@@ -19,7 +19,7 @@ import mimetypes
 from decimal import ROUND_HALF_UP, Decimal
 
 from django.core.exceptions import ValidationError
-from django.db import connection, transaction
+from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext
@@ -1193,8 +1193,3 @@ def purge(now: datetime.datetime | None = None) -> dict:
             claim.delete()
             stats["drafts"] += 1
     return stats
-
-
-def ensure_db_lock() -> None:
-    if not connection.in_atomic_block:
-        raise RuntimeError("nur innerhalb einer Transaktion")

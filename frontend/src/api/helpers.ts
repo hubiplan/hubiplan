@@ -118,8 +118,6 @@ export const helperApi = {
   removeDuty: (base: string, id: number) => api.del(`${base}duties/${id}/`),
   addShifts: (base: string, duty: number, data: object) =>
     api.post<Shift[]>(`${base}duties/${duty}/shifts/`, data),
-  updateShift: (base: string, id: number, data: object) =>
-    api.patch<Shift>(`${base}shifts/${id}/`, data),
   removeShift: (base: string, id: number) => api.del(`${base}shifts/${id}/`),
   assign: (base: string, shift: number, data: object) =>
     api.post<Assignment>(`${base}shifts/${shift}/assignments/`, data),

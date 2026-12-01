@@ -1,7 +1,4 @@
-import { Modal } from '../Modal.tsx'
 import { t } from '../../i18n/index.ts'
-
-export { Modal }
 
 export function VisibilityBadge({ visibility }: { visibility: string }) {
   if (visibility === 'members') return null

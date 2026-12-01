@@ -128,10 +128,6 @@ def state_text(setup: RegistrationSetup, value: str) -> str:
     return gettext(label).format(when=datetime_text(when) if when else "")
 
 
-def price_label(price: PriceOption, lang: str = "de") -> str:
-    return (price.name_en if lang == "en" and price.name_en else price.name).strip()
-
-
 def step_data(step: PriceStep) -> dict:
     return {
         "id": step.pk,

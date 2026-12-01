@@ -61,11 +61,6 @@ function otsu(gray: Uint8Array): number {
   return level
 }
 
-/** Dunkelste runde Fläche, die nicht am Bildrand liegt: der Spiegel. */
-export function findSpot(gray: Uint8Array, w: number, h: number): Spot | null {
-  return findSpots(gray, w, h)[0] ?? null
-}
-
 /**
  * Alle dunklen, runden Flächen, die nicht am Bildrand liegen, die größte (mal Rundheit)
  * zuerst. Bei Karten mit mehreren Spiegeln ist jede davon ein Spiegel.

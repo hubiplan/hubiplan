@@ -683,11 +683,6 @@ export const competitionsApi = {
   },
   hits: (org: number, id: number, scoring: number, starter: number) =>
     api.get<StarterHits>(`${c(org, id)}hits/?scoring=${scoring}&starter=${starter}`),
-  setHits: (
-    org: number,
-    id: number,
-    data: { scoring: number; starter: number; hits: HitInput[]; source?: HitValue['source'] },
-  ) => api.put<StarterHits>(`${c(org, id)}hits/`, data),
   photo: (org: number, id: number, scoring: number, photo: Blob) =>
     api.post<PhotoResult>(`${c(org, id)}photo/`, photoForm(scoring, photo)),
   photoSamples: (org: number) => api.get<PhotoSamples>(`${base(org)}photo-samples/`),
@@ -707,8 +702,6 @@ export const competitionsApi = {
       unit?: number | null
     },
   ) => api.post<Starter>(`${c(org, id)}starters/`, data),
-  updateStarter: (org: number, id: number, starter: number, data: Partial<Starter>) =>
-    api.patch<Starter>(`${c(org, id)}starters/${starter}/`, data),
   /** Gäste und freie Gewinner: „volljährig“ angeben oder nachtragen (auch abgeschlossen) */
   guestsAdult: (org: number, id: number) => api.get<GuestAdult[]>(`${c(org, id)}guests-adult/`),
   setGuestsAdult: (
@@ -716,10 +709,6 @@ export const competitionsApi = {
     id: number,
     data: { all?: boolean; starters?: Record<number, boolean>; prizes?: Record<number, boolean> },
   ) => api.post<GuestAdult[]>(`${c(org, id)}guests-adult/`, data),
-  removeStarter: (org: number, id: number, starter: number) =>
-    api.del(`${c(org, id)}starters/${starter}/`),
-  setScore: (org: number, id: number, starter: number, scoring: number, value: string | null) =>
-    api.put<{ value: string | null }>(`${c(org, id)}scores/`, { starter, scoring, value }),
   members: (org: number, id: number) => api.get<MemberChoice[]>(`${c(org, id)}members/`),
   unitMembers: (org: number, id: number, unit: number) =>
     api.get<{ membership: number; name: string }[]>(`${c(org, id)}unit-members/?unit=${unit}`),

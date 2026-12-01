@@ -716,13 +716,6 @@ def from_legacy(codes, *, dept: bool = False) -> list[str]:
     return _complete(_translate(codes, table, frozenset()))
 
 
-def looks_legacy(codes, *, dept: bool = False) -> bool:
-    """Enthält die Liste Codes, die es nur in der früheren Form gibt?"""
-    table = DEPT_LEGACY_TO_NEW if dept else LEGACY_TO_NEW
-    keep = DEPARTMENT_CODES if dept else ALL_CODES
-    return any(isinstance(c, str) and c in table and c not in keep for c in codes or [])
-
-
 def effective(codes, *, dept: bool = False) -> set[str]:
     """Wirksame Rechte: neue Codes und die daraus folgenden früheren Codes."""
     new = set(normalize(codes, dept=dept))
@@ -731,16 +724,6 @@ def effective(codes, *, dept: bool = False) -> set[str]:
     for code in new:
         result.update(table.get(code, ()))
     return result
-
-
-def level_of(codes, area: str) -> str | None:
-    """Stufe einer Rolle in einem Bereich: ``edit``, ``view`` oder None."""
-    codes = set(codes or [])
-    if f"{area}.{EDIT}" in codes:
-        return EDIT
-    if f"{area}.{VIEW}" in codes:
-        return VIEW
-    return None
 
 
 def module_available(area: Area, org) -> bool:

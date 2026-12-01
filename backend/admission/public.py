@@ -217,11 +217,6 @@ def invite_of(form: ApplicationForm, token: str):
     return read_invite(form.organization, token)
 
 
-def company_of(form: ApplicationForm, token: str):
-    invite = invite_of(form, token)
-    return invite[0] if invite else None
-
-
 def _club_frame(org, request) -> dict:
     """Logo der Einheit (geerbt wie in der Anmeldung) und Adresse ihrer öffentlichen Webseite."""
     from organizations.theme import effective_theme

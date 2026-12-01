@@ -5,8 +5,6 @@ import { Modal } from '../Modal.tsx'
 import type { CloseGuard } from './eventFormHelpers.ts'
 import { t } from '../../i18n/index.ts'
 
-export { Modal }
-
 /** Neuen Termin anlegen (Dialog). */
 export function NewEventDialog({
   base,

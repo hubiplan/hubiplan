@@ -12,7 +12,6 @@
 // lädt die Seite neu, damit alle Texte und Formate (auch außerhalb von React) stimmen.
 
 export type Lang = 'de' | 'en'
-export const LANGS: readonly Lang[] = ['de', 'en']
 const COOKIE = 'hp_lang'
 
 /** Einzahl/Mehrzahl im Katalog */

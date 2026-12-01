@@ -83,14 +83,6 @@ def down(owner: str) -> Q:
     return _flag("down", owner)
 
 
-def effective_share(event: Event, direction: str) -> bool:
-    value = getattr(event, f"share_{direction}")
-    if value is not None:
-        return value
-    owner = event.department if event.department_id else event.organization
-    return getattr(owner, f"events_share_{direction}")
-
-
 def has_own_calendar_admin(unit: Department) -> bool:
     """Hat die Untereinheit eine eigene Verwaltung für ihren Kalender?
 

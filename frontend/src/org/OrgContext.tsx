@@ -7,7 +7,6 @@ import type { DeptSummary, PortalEntry } from '../api/portal.ts'
 import { useAuth } from '../auth/AuthContext.tsx'
 import { applyTheme } from '../theme/theme.ts'
 import { usePlatform } from '../theme/platform.ts'
-import type { DatePrecision } from '../components/forms.ts'
 import { t } from '../i18n/index.ts'
 import { NoWorkspaceError } from './noWorkspace.ts'
 
@@ -226,13 +225,4 @@ export function useActiveDept(): DeptSummary {
   const { activeDept } = useOrg()
   if (!activeDept) throw new NoWorkspaceError(t('Keine aktive Abteilung.'))
   return activeDept
-}
-
-// Genauigkeit für Mitgliedschaftsdaten im aktiven Arbeitsbereich.
-// oxlint-disable-next-line react/only-export-components
-export function useDatePrecision(): DatePrecision {
-  const { active, activeDept, activePortal } = useOrg()
-  return (
-    activeDept?.date_precision ?? activePortal?.date_precision ?? active?.date_precision ?? 'day'
-  )
 }

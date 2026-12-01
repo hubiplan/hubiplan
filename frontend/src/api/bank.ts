@@ -88,7 +88,6 @@ export const bankApi = {
       form,
     )
   },
-  removeStatement: (org: number, id: number) => api.del(`${base(org)}/bank-statements/${id}/`),
   lines: (
     org: number,
     query: { auszug?: number; status?: BankLineStatus | ''; page?: number; size?: number },

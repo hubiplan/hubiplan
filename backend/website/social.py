@@ -1070,8 +1070,3 @@ def maintain_all() -> None:
             maintain_feed(feed)
         except Exception:  # noqa: BLE001
             log.exception("Zugangspflege %s fehlgeschlagen", feed.pk)
-
-
-def text_preview(text: str, length: int = 280) -> str:
-    text = " ".join((text or "").split())
-    return text if len(text) <= length else text[: length - 1].rsplit(" ", 1)[0] + " …"

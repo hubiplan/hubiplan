@@ -280,19 +280,6 @@ def update_session(session: TrainingSession, user, data) -> TrainingSession:
     return session
 
 
-def session_from_event(event, occurrence: datetime.date | None) -> dict:
-    """Vorschlag für einen Trainingstermin aus einem Termin des Kalenders."""
-    starts = timezone.localtime(event.starts_at)
-    ends = timezone.localtime(event.ends_at) if event.ends_at else None
-    return {
-        "date": occurrence or starts.date(),
-        "starts_at": None if event.all_day else starts.time(),
-        "ends_at": None if event.all_day or ends is None else ends.time(),
-        "title": event.title,
-        "location": event.location,
-    }
-
-
 # --- Anwesenheit ------------------------------------------------------------------------
 
 

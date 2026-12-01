@@ -93,17 +93,6 @@ def adjusted_fee(titles, normal: Decimal) -> tuple[Decimal, str] | None:
     return best
 
 
-def fee_titles(org_id: int, person_id: int, on: datetime.date) -> list[HonoraryTitle]:
-    """Ehrungen mit Beitragsanpassung, die ``org_id`` der Person am Stichtag verliehen hat."""
-    return [
-        a.title
-        for a in current_awards(on)
-        .filter(organization_id=org_id, person_id=person_id)
-        .exclude(title__fee_mode=HonoraryTitle.FeeMode.NONE)
-        .select_related("title")
-    ]
-
-
 # --- Bezeichnungen ---
 
 

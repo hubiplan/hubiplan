@@ -71,12 +71,6 @@ export function withLevel(
   return next
 }
 
-export function permissionLabels(codes: string[], catalog: CatalogModule[]): string {
-  if (codes.length === 0) return t('keine')
-  const labels = catalog.flatMap((m) => m.permissions).filter((p) => codes.includes(p.code))
-  return labels.map((p) => p.label).join(', ')
-}
-
 export interface PermissionArea {
   label: string
   /** höchste Stufe des Bereichs (bzw. alle Rechte des Bereichs) */
