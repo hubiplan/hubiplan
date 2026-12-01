@@ -39,7 +39,14 @@ from customfields import views as field_views
 from datatransfer import views as transfer_views
 from documents import views as doc_views
 from entries import urls as entry_urls
+from events import attachment_views as events_attachment_views
+from events import category_views as events_category_views
+from events import external_views as events_external_views
+from events import feed_views as events_feed_views
+from events import public_views as events_public_views
+from events import response_views as events_response_views
 from events import rsvp_link_views
+from events import sharing_views as events_sharing_views
 from events import views as event_views
 from exchange import views as exchange_views
 from expenses import urls as expense_urls
@@ -888,34 +895,40 @@ org_patterns = [
     path("statutes/<int:pk>/", statute_views.StatuteDetailView.as_view(), name="statute"),
     path("events/", event_views.OrgEventListView.as_view(), name="events"),
     path("events/program/", event_views.OrgProgramView.as_view(), name="events-program"),
-    path("events/sharing/", event_views.OrgSharingView.as_view(), name="events-sharing"),
+    path("events/sharing/", events_sharing_views.OrgSharingView.as_view(), name="events-sharing"),
     path(
         "events/publication/",
-        event_views.OrgPublicationView.as_view(),
+        events_sharing_views.OrgPublicationView.as_view(),
         name="events-publication",
     ),
-    path("events/categories/", event_views.OrgCategoriesView.as_view(), name="event-categories"),
+    path(
+        "events/categories/",
+        events_category_views.OrgCategoriesView.as_view(),
+        name="event-categories",
+    ),
     path(
         "events/categories/<int:pk>/",
-        event_views.OrgCategoryDetailView.as_view(),
+        events_category_views.OrgCategoryDetailView.as_view(),
         name="event-category",
     ),
     path(
-        "events/external/", event_views.OrgExternalCalendarsView.as_view(), name="events-external"
+        "events/external/",
+        events_external_views.OrgExternalCalendarsView.as_view(),
+        name="events-external",
     ),
     path(
         "events/external/<int:pk>/",
-        event_views.OrgExternalCalendarDetailView.as_view(),
+        events_external_views.OrgExternalCalendarDetailView.as_view(),
         name="events-external-detail",
     ),
     path(
         "events/external/<int:pk>/sync/",
-        event_views.OrgExternalCalendarSyncView.as_view(),
+        events_external_views.OrgExternalCalendarSyncView.as_view(),
         name="events-external-sync",
     ),
     path(
         "events/external/<int:pk>/show/",
-        event_views.OrgExternalCalendarShowView.as_view(),
+        events_external_views.OrgExternalCalendarShowView.as_view(),
         name="events-external-show",
     ),
     path("events/<int:pk>/hide/", event_views.OrgEventHideView.as_view(), name="event-hide"),
@@ -1022,30 +1035,30 @@ org_patterns = [
     ),
     path(
         "events/<int:pk>/attachments/",
-        event_views.OrgAttachmentListView.as_view(),
+        events_attachment_views.OrgAttachmentListView.as_view(),
         name="event-attachments",
     ),
     path(
         "events/<int:pk>/attachments/<int:att_id>/",
-        event_views.OrgAttachmentView.as_view(),
+        events_attachment_views.OrgAttachmentView.as_view(),
         name="event-attachment",
     ),
     path(
         "events/<int:pk>/responses/",
-        event_views.OrgResponsesView.as_view(),
+        events_response_views.OrgResponsesView.as_view(),
         name="event-responses",
     ),
     path(
         "events/<int:pk>/responses/export/",
-        event_views.OrgResponseExportView.as_view(),
+        events_response_views.OrgResponseExportView.as_view(),
         name="event-responses-export",
     ),
     path(
         "events/<int:pk>/responses/<int:membership_id>/",
-        event_views.OrgResponseDetailView.as_view(),
+        events_response_views.OrgResponseDetailView.as_view(),
         name="event-response",
     ),
-    path("events/<int:pk>/ics/", event_views.OrgEventIcsView.as_view(), name="event-ics"),
+    path("events/<int:pk>/ics/", events_feed_views.OrgEventIcsView.as_view(), name="event-ics"),
     *circular_urls.org_patterns,
     *expense_urls.org_patterns,
     *feeproof_urls.org_patterns,
@@ -1135,10 +1148,14 @@ dept_patterns = [
     path("cards/pdf/", card_views.DeptCardsPdfView.as_view(), name="dept-cards-pdf"),
     path("events/", event_views.DeptEventListView.as_view(), name="dept-events"),
     path("events/program/", event_views.DeptProgramView.as_view(), name="dept-events-program"),
-    path("events/sharing/", event_views.DeptSharingView.as_view(), name="dept-events-sharing"),
+    path(
+        "events/sharing/",
+        events_sharing_views.DeptSharingView.as_view(),
+        name="dept-events-sharing",
+    ),
     path(
         "events/publication/",
-        event_views.DeptPublicationView.as_view(),
+        events_sharing_views.DeptPublicationView.as_view(),
         name="dept-events-publication",
     ),
     path("events/<int:pk>/", event_views.DeptEventDetailView.as_view(), name="dept-event"),
@@ -1159,30 +1176,32 @@ dept_patterns = [
     ),
     path(
         "events/<int:pk>/attachments/",
-        event_views.DeptAttachmentListView.as_view(),
+        events_attachment_views.DeptAttachmentListView.as_view(),
         name="dept-event-attachments",
     ),
     path(
         "events/<int:pk>/attachments/<int:att_id>/",
-        event_views.DeptAttachmentView.as_view(),
+        events_attachment_views.DeptAttachmentView.as_view(),
         name="dept-event-attachment",
     ),
     path(
         "events/<int:pk>/responses/",
-        event_views.DeptResponsesView.as_view(),
+        events_response_views.DeptResponsesView.as_view(),
         name="dept-event-responses",
     ),
     path(
         "events/<int:pk>/responses/export/",
-        event_views.DeptResponseExportView.as_view(),
+        events_response_views.DeptResponseExportView.as_view(),
         name="dept-event-responses-export",
     ),
     path(
         "events/<int:pk>/responses/<int:membership_id>/",
-        event_views.DeptResponseDetailView.as_view(),
+        events_response_views.DeptResponseDetailView.as_view(),
         name="dept-event-response",
     ),
-    path("events/<int:pk>/ics/", event_views.DeptEventIcsView.as_view(), name="dept-event-ics"),
+    path(
+        "events/<int:pk>/ics/", events_feed_views.DeptEventIcsView.as_view(), name="dept-event-ics"
+    ),
     path("roles/", portal_department_views.DepartmentRolesView.as_view(), name="dept-roles"),
     path(
         "roles/reorder/",
@@ -1481,22 +1500,22 @@ urlpatterns = [
     ),
     path(
         "public/calendar/<str:key>/",
-        event_views.PublicCalendarView.as_view(),
+        events_public_views.PublicCalendarView.as_view(),
         name="public-calendar",
     ),
     path(
         "public/calendar/<str:key>/termine.ics",
-        event_views.PublicCalendarIcsView.as_view(),
+        events_public_views.PublicCalendarIcsView.as_view(),
         name="public-calendar-ics",
     ),
     path(
         "public/feed/<str:key>/termine.ics",
-        event_views.PersonalCalendarIcsView.as_view(),
+        events_feed_views.PersonalCalendarIcsView.as_view(),
         name="personal-calendar-ics",
     ),
     path(
         "public/feed/<str:key>/vorstand.ics",
-        event_views.BoardCalendarIcsView.as_view(),
+        events_feed_views.BoardCalendarIcsView.as_view(),
         name="board-calendar-ics",
     ),
     path("csrf/", views.csrf, name="csrf"),
@@ -1640,22 +1659,22 @@ urlpatterns = [
     ),
     path(
         "portal/<int:access_id>/events/<int:pk>/attachments/<int:att_id>/",
-        event_views.PortalAttachmentView.as_view(),
+        events_attachment_views.PortalAttachmentView.as_view(),
         name="portal-event-attachment",
     ),
     path(
         "portal/<int:access_id>/events/feed/",
-        event_views.PortalFeedView.as_view(),
+        events_feed_views.PortalFeedView.as_view(),
         name="portal-events-feed",
     ),
     path(
         "portal/<int:access_id>/events/board-feed/",
-        event_views.PortalBoardFeedView.as_view(),
+        events_feed_views.PortalBoardFeedView.as_view(),
         name="portal-events-board-feed",
     ),
     path(
         "portal/<int:access_id>/events/<int:pk>/response/",
-        event_views.PortalMyResponseView.as_view(),
+        events_response_views.PortalMyResponseView.as_view(),
         name="portal-event-response",
     ),
     path(
@@ -1685,7 +1704,7 @@ urlpatterns = [
     ),
     path(
         "portal/<int:access_id>/events/<int:pk>/ics/",
-        event_views.PortalEventIcsView.as_view(),
+        events_feed_views.PortalEventIcsView.as_view(),
         name="portal-event-ics",
     ),
     path(

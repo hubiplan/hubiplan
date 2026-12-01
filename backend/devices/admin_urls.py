@@ -19,6 +19,7 @@ from changes import views as change_views
 from competitions import stand_views as competition_stand_views
 from competitions import views as competition_views
 from customfields import views as field_views
+from events import response_views as events_response_views
 from events import views as event_views
 from finance import quittung_views
 from finance import receipt_views as finance_receipt_views
@@ -284,7 +285,7 @@ urlpatterns = [
     _p("events/<int:pk>/", event_views.OrgEventDetailView, "event"),
     _p("events/<int:pk>/notify/", event_views.OrgEventNotifyView, "event-notify"),
     _p("events/<int:pk>/occurrence/", event_views.OrgEventOccurrenceView, "event-occurrence"),
-    _p("events/<int:pk>/responses/", event_views.OrgResponsesView, "event-responses"),
+    _p("events/<int:pk>/responses/", events_response_views.OrgResponsesView, "event-responses"),
     # Anmeldung A6/A7: Einlass vor Ort mit dem Kamera-Scanner der App
     _p(
         "events/<int:pk>/registration/checkin/",
@@ -293,7 +294,7 @@ urlpatterns = [
     ),
     _p(
         "events/<int:pk>/responses/<int:membership_id>/",
-        event_views.OrgResponseDetailView,
+        events_response_views.OrgResponseDetailView,
         "event-response",
     ),
     # Wettbewerbe: Standzugang für den Standmodus in der App (Rechte wie im Browser); die

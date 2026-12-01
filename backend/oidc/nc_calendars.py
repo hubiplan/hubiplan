@@ -36,7 +36,7 @@ from .models import CalendarItem, Client
 log = logging.getLogger(__name__)
 
 TIMEOUT = 15
-# Gleiches Fenster wie die Kalender-Abos (events.views.FEED_DAYS_BACK/AHEAD)
+# Gleiches Fenster wie die Kalender-Abos (events.feed_views.FEED_DAYS_BACK/AHEAD)
 DAYS_BACK = 30
 DAYS_AHEAD = 400
 # Feste Zeitmarke: gleicher Termin ergibt gleiche Bytes und damit gleiche Prüfsumme

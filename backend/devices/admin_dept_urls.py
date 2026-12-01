@@ -9,6 +9,7 @@ Vorstandsschlüssel. Antworten sind damit Teil der App-Schnittstelle (nur abwär
 from django.urls import path
 
 from changes import views as change_views
+from events import response_views as events_response_views
 from events import views as event_views
 from portal import department_views as portal_department_views
 from todos import attachment_views as todo_attachments_views
@@ -60,10 +61,10 @@ urlpatterns = [
     _p("events/<int:pk>/", event_views.DeptEventDetailView, "event"),
     _p("events/<int:pk>/notify/", event_views.DeptEventNotifyView, "event-notify"),
     _p("events/<int:pk>/occurrence/", event_views.DeptEventOccurrenceView, "event-occurrence"),
-    _p("events/<int:pk>/responses/", event_views.DeptResponsesView, "event-responses"),
+    _p("events/<int:pk>/responses/", events_response_views.DeptResponsesView, "event-responses"),
     _p(
         "events/<int:pk>/responses/<int:membership_id>/",
-        event_views.DeptResponseDetailView,
+        events_response_views.DeptResponseDetailView,
         "event-response",
     ),
     *booking_patterns("app-admin-dept"),
