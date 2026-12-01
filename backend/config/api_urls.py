@@ -51,6 +51,10 @@ from finance import (
     quittung_views,
     reserve_views,
 )
+from finance import project_views as finance_project_views
+from finance import receipt_views as finance_receipt_views
+from finance import report_views as finance_report_views
+from finance import settings_views as finance_settings_views
 from finance import views as finance_views
 from helpers import portal as helper_portal
 from hometiles import views as hometiles_views
@@ -149,8 +153,12 @@ org_router.register(
     "finance/categories", finance_views.CategoryViewSet, basename="finance-category"
 )
 org_router.register("finance/bookings", finance_views.BookingViewSet, basename="finance-booking")
-org_router.register("finance/projects", finance_views.ProjectViewSet, basename="finance-project")
-org_router.register("finance/series", finance_views.ProjectSeriesViewSet, basename="finance-series")
+org_router.register(
+    "finance/projects", finance_project_views.ProjectViewSet, basename="finance-project"
+)
+org_router.register(
+    "finance/series", finance_project_views.ProjectSeriesViewSet, basename="finance-series"
+)
 org_router.register(
     "finance/cash-receipts", quittung_views.CashReceiptViewSet, basename="finance-cash-receipt"
 )
@@ -640,8 +648,12 @@ org_patterns = [
     ),
     path("members/<int:pk>/card/", card_views.MemberCardView.as_view(), name="member-card"),
     path("cards/pdf/", card_views.OrgCardsPdfView.as_view(), name="cards-pdf"),
-    path("finance/overview/", finance_views.OverviewView.as_view(), name="finance-overview"),
-    path("finance/statistics/", finance_views.StatisticsView.as_view(), name="finance-statistics"),
+    path("finance/overview/", finance_report_views.OverviewView.as_view(), name="finance-overview"),
+    path(
+        "finance/statistics/",
+        finance_report_views.StatisticsView.as_view(),
+        name="finance-statistics",
+    ),
     path("finance/budget/", budget_views.BudgetView.as_view(), name="finance-budget"),
     path(
         "finance/budget/status/",
@@ -649,15 +661,33 @@ org_patterns = [
         name="finance-budget-status",
     ),
     path("finance/budget/copy/", budget_views.BudgetCopyView.as_view(), name="finance-budget-copy"),
-    path("finance/tax/", finance_views.TaxReportView.as_view(), name="finance-tax"),
-    path("finance/allowances/", finance_views.AllowanceView.as_view(), name="finance-allowances"),
-    path("finance/vat/", finance_views.VatView.as_view(), name="finance-vat"),
-    path("finance/artist-fees/", finance_views.ArtistFeeView.as_view(), name="finance-artist-fees"),
-    path("finance/net-assets/", finance_views.NetAssetsView.as_view(), name="finance-net-assets"),
+    path("finance/tax/", finance_report_views.TaxReportView.as_view(), name="finance-tax"),
     path(
-        "finance/use-of-funds/", finance_views.UseOfFundsView.as_view(), name="finance-use-of-funds"
+        "finance/allowances/",
+        finance_report_views.AllowanceView.as_view(),
+        name="finance-allowances",
     ),
-    path("finance/settings/", finance_views.FinanceSettingsView.as_view(), name="finance-settings"),
+    path("finance/vat/", finance_report_views.VatView.as_view(), name="finance-vat"),
+    path(
+        "finance/artist-fees/",
+        finance_report_views.ArtistFeeView.as_view(),
+        name="finance-artist-fees",
+    ),
+    path(
+        "finance/net-assets/",
+        finance_report_views.NetAssetsView.as_view(),
+        name="finance-net-assets",
+    ),
+    path(
+        "finance/use-of-funds/",
+        finance_report_views.UseOfFundsView.as_view(),
+        name="finance-use-of-funds",
+    ),
+    path(
+        "finance/settings/",
+        finance_settings_views.FinanceSettingsView.as_view(),
+        name="finance-settings",
+    ),
     path(
         "finance/donation-settings/",
         donation_views.DonationSettingsView.as_view(),
@@ -668,24 +698,32 @@ org_patterns = [
         donation_views.SimplifiedProofView.as_view(),
         name="finance-donation-simplified",
     ),
-    path("finance/closings/", finance_views.YearClosingView.as_view(), name="finance-closings"),
+    path(
+        "finance/closings/",
+        finance_settings_views.YearClosingView.as_view(),
+        name="finance-closings",
+    ),
     path(
         "finance/closings/aufbewahrung/",
-        finance_views.RetentionView.as_view(),
+        finance_settings_views.RetentionView.as_view(),
         name="finance-retention",
     ),
-    path("finance/report/", finance_views.CashReportView.as_view(), name="finance-report"),
-    path("finance/export/", finance_views.ExportView.as_view(), name="finance-export"),
-    path("finance/einvoice/", finance_views.EInvoiceReadView.as_view(), name="finance-einvoice"),
-    path("finance/datev/", finance_views.DatevExportView.as_view(), name="finance-datev"),
+    path("finance/report/", finance_report_views.CashReportView.as_view(), name="finance-report"),
+    path("finance/export/", finance_report_views.ExportView.as_view(), name="finance-export"),
+    path(
+        "finance/einvoice/",
+        finance_receipt_views.EInvoiceReadView.as_view(),
+        name="finance-einvoice",
+    ),
+    path("finance/datev/", finance_report_views.DatevExportView.as_view(), name="finance-datev"),
     path(
         "finance/bookings/<int:pk>/receipts/",
-        finance_views.ReceiptUploadView.as_view(),
+        finance_receipt_views.ReceiptUploadView.as_view(),
         name="finance-receipt-upload",
     ),
     path(
         "finance/receipts/<int:pk>/",
-        finance_views.ReceiptView.as_view(),
+        finance_receipt_views.ReceiptView.as_view(),
         name="finance-receipt",
     ),
     path("billing/settings/", billing_views.BillingSettingsView.as_view(), name="billing-settings"),

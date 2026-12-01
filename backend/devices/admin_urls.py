@@ -20,6 +20,8 @@ from competitions import views as competition_views
 from customfields import views as field_views
 from events import views as event_views
 from finance import quittung_views
+from finance import receipt_views as finance_receipt_views
+from finance import report_views as finance_report_views
 from finance import views as finance_views
 from meetings import live_views as meeting_live_views
 from meetings import views as meeting_views
@@ -299,15 +301,15 @@ urlpatterns = [
         "competition-stand-access",
     ),
     # B4: Kasse
-    _p("finance/overview/", finance_views.OverviewView, "finance-overview"),
+    _p("finance/overview/", finance_report_views.OverviewView, "finance-overview"),
     path(
         "finance/receipts/<int:pk>/",
-        for_app(finance_views.ReceiptView, True).as_view(),
+        for_app(finance_receipt_views.ReceiptView, True).as_view(),
         name="app-admin-finance-receipt",
     ),
     _p(
         "finance/bookings/<int:pk>/receipts/",
-        finance_views.ReceiptUploadView,
+        finance_receipt_views.ReceiptUploadView,
         "finance-receipt-upload",
     ),
     path(
