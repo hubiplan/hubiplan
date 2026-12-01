@@ -28,7 +28,7 @@ from music.performance_tasks import fingerprint
 from portal.models import PortalAccess
 
 from .factories import make_member, make_user
-from .test_music import JSON, c, club, music  # noqa: F401
+from .test_music import JSON, KONZERT, c, club, music  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 
@@ -74,8 +74,8 @@ def test_auftrittsarten_vorbelegt_und_vorschlag(c, club, music):
         other = Event.objects.create(
             organization=club,
             title="Zweites Musterkonzert",
-            starts_at="2026-12-02T18:00:00Z",
-            ends_at="2026-12-02T20:00:00Z",
+            starts_at=KONZERT + datetime.timedelta(days=1),
+            ends_at=KONZERT + datetime.timedelta(days=1, hours=2),
         )
     post(c, f"{base}/performances/", {"event": other.pk, "kind": own["id"]}, status=400)
 

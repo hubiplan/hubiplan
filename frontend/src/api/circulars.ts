@@ -154,6 +154,8 @@ export interface Candidate {
   first_name: string
   last_name: string
   club: string
+  /** Name bei Organisationen als Mitglied, sonst leer */
+  organization?: string
   email: string
   departments?: string[]
   channel: Channel | null
@@ -183,6 +185,8 @@ export interface RecipientCounts {
   merged?: number
   failed?: number
   pending?: number
+  sent?: number
+  unclear?: number
 }
 
 export interface Recipients {
@@ -428,9 +432,10 @@ export type MailingListChanges = Partial<
   >
 >
 
+export type MailingLists = { settings: MailingListSettings; items: MailingList[] }
+
 export const mailingListApi = {
-  list: (b: CircularBase) =>
-    api.get<{ settings: MailingListSettings; items: MailingList[] }>(`${baseUrl(b)}lists/`),
+  list: (b: CircularBase) => api.get<MailingLists>(`${baseUrl(b)}lists/`),
   create: (b: CircularBase, data: MailingListChanges) =>
     api.post<MailingList>(`${baseUrl(b)}lists/`, data),
   get: (b: CircularBase, id: number) => api.get<MailingList>(`${baseUrl(b)}lists/${id}/`),

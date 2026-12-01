@@ -171,7 +171,11 @@ Liste, Termin, Rückmeldungen, fremde Kalender, Veröffentlichung, Weitergabe), 
 Veranstaltungen, Quittungen, Rücklagen), Versammlungen (Arten, Liste, Versammlung, Anwesenheit,
 Leitung, Beschlussbuch), Auslagen (Listen, Auslage, Einstellungen, Sammelüberweisungen) und
 Rechnungen (Überblick, Einstellungen, Beiträge, Altersstufen, Beitragsläufe, Rechnungen,
-Mahnstufen, Mandate, Arbeitsstunden). Nach einer Änderung an diesen Antworten:
+Mahnstufen, Mandate, Arbeitsstunden). Dazu kommen aus `backend/tests/feldabgleich_weitere.py`
+Ehrungen, Umfragen, Bestellungen, Belegung, Training, Meldungen, Rundschreiben, Aufgaben,
+Dokumente, Material, Orte, Pflichten, Pinnwand, Satzung und Glückwünsche. Ein Bereich gehört zu
+genau einer Datei unter `frontend/src/api/`; der Typ einer Antwort ist dort ein benannter,
+exportierter Typ. Nach einer Änderung an diesen Antworten:
 
 ```bash
 cd backend && FELDABGLEICH_SCHREIBEN=1 pytest tests/test_feldabgleich.py

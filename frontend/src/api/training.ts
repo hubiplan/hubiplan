@@ -240,11 +240,16 @@ export function trainingBase(orgId: number | null, deptId: number | null) {
   return orgId ? `/api/orgs/${orgId}/training/` : `/api/depts/${deptId}/training/`
 }
 
+export type SessionList = {
+  sessions: TrainingSession[]
+  can_edit: boolean
+  start: string
+  end: string
+}
+
 export const trainingApi = {
   list: (base: string, von?: string, bis?: string) =>
-    api.get<{ sessions: TrainingSession[]; can_edit: boolean; start: string; end: string }>(
-      `${base}${query({ von, bis })}`,
-    ),
+    api.get<SessionList>(`${base}${query({ von, bis })}`),
   options: (base: string) => api.get<TrainingOptions>(`${base}options/`),
   get: (base: string, id: number) => api.get<SessionDetail>(`${base}${id}/`),
   create: (base: string, draft: SessionDraft) => api.post<SessionDetail>(base, draft),

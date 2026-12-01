@@ -23,6 +23,7 @@ export interface StatutePublication {
 }
 
 export interface StatuteData {
+  kind: StatuteKind
   versions: StatuteVersion[]
   publication: StatutePublication
   can_manage: boolean

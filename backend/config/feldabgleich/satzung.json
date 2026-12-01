@@ -1,0 +1,41 @@
+{
+ "satzung": {
+  "antworten": [
+   {
+    "can_manage": true,
+    "kind": "statute",
+    "publication": {
+     "info_url": "http://testserver/api/public/statutes/3eaO0Exw1eo69IItt9EOiXHV/info/",
+     "is_public": true,
+     "pdf_url": "http://testserver/api/public/statutes/3eaO0Exw1eo69IItt9EOiXHV/"
+    },
+    "versions": [
+     {
+      "id": 178,
+      "is_current": true,
+      "name": "Satzung-2022-02-18.pdf",
+      "note": "Änderung § 5 (Korps und Züge)",
+      "size": 2235,
+      "uploaded_at": "2026-12-01T21:12:42.968952Z",
+      "uploaded_by": "",
+      "url": "/api/orgs/4767/statutes/178/",
+      "valid_from": "2022-02-18"
+     },
+     {
+      "id": 177,
+      "is_current": false,
+      "name": "Satzung-2001-03-09.pdf",
+      "note": "Neufassung",
+      "size": 2211,
+      "uploaded_at": "2026-12-01T21:12:42.965449Z",
+      "uploaded_by": "",
+      "url": "/api/orgs/4767/statutes/177/",
+      "valid_from": "2001-03-09"
+     }
+    ]
+   }
+  ],
+  "quelle": "../../api/statutes.ts",
+  "typ": "StatuteData"
+ }
+}

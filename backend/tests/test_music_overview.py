@@ -4,7 +4,6 @@
 import datetime
 
 import pytest
-from django.utils import timezone
 
 from core.tenancy import tenant_context
 from music.models import (
@@ -23,7 +22,7 @@ from music.models import (
 
 from .factories import give_role, make_user
 from .test_m9_billing import c, club  # noqa: F401
-from .test_music import music  # noqa: F401
+from .test_music import KONZERT, music  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 
@@ -57,8 +56,12 @@ def ready(club, music):
     return base, event, performance, person, assignment, part
 
 
+VON = (KONZERT - datetime.timedelta(days=45)).date().isoformat()
+BIS = (KONZERT + datetime.timedelta(days=30)).date().isoformat()
+
+
 def overview(c, base):
-    response = c.get(f"{base}/performances/overview/", {"start": "2026-11-01", "end": "2026-12-31"})
+    response = c.get(f"{base}/performances/overview/", {"start": VON, "end": BIS})
     assert response.status_code == 200, response.content
     return response.json()
 
@@ -90,7 +93,7 @@ def test_scores_held_by_performer_are_not_reported_missing(c, club, ready):
             part=part,
             musician=person,
             quantity=1,
-            due_on=datetime.date(2026, 12, 2),
+            due_on=KONZERT.date() + datetime.timedelta(days=1),
         )
     assert overview(c, base)["results"][0]["status"] == "ready"
     with tenant_context(club.pk):
@@ -116,8 +119,9 @@ def test_unplanned_and_cancelled_do_not_look_ready(c, club, ready):
 def test_finance_and_calendar_rights_do_not_leak(api, c, club, ready):
     base, event, performance, *_ = ready
     with tenant_context(club.pk):
-        event.starts_at = timezone.make_aware(datetime.datetime(2026, 11, 2, 18))
-        event.ends_at = timezone.make_aware(datetime.datetime(2026, 11, 2, 20))
+        # vergangener Auftritt: erst dann zählt die offene Abrechnung
+        event.starts_at = KONZERT - datetime.timedelta(days=40)
+        event.ends_at = KONZERT - datetime.timedelta(days=40, hours=-2)
         event.save()
         PerformanceAccount.objects.create(organization=club, performance=performance, fee=100)
     reader = make_user("overview-reader@example.org")
@@ -133,12 +137,7 @@ def test_finance_and_calendar_rights_do_not_leak(api, c, club, ready):
 
 def test_range_pagination_and_module_boundary(c, club, ready):
     base, *_ = ready
-    assert (
-        c.get(
-            f"{base}/performances/overview/", {"start": "2026-12-31", "end": "2026-11-01"}
-        ).status_code
-        == 400
-    )
+    assert c.get(f"{base}/performances/overview/", {"start": BIS, "end": VON}).status_code == 400
     assert (
         c.get(
             f"{base}/performances/overview/", {"start": "2025-01-01", "end": "2027-01-01"}

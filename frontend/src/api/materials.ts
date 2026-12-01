@@ -47,7 +47,14 @@ export interface Material {
   location_review: boolean
   usage_review?: boolean
   photo_url: string | null
-  next_use?: { title: string; starts_at: string; all_day?: boolean } | null
+  next_use?: {
+    event?: number
+    title: string
+    starts_at: string
+    original_start?: string
+    all_day?: boolean
+    kind?: string
+  } | null
   events?: MaterialEvent[]
   todos?: { id: number; title: string; status: string }[]
   documents?: { id: number; title: string }[]
@@ -83,11 +90,10 @@ export interface MaterialChoice {
   area?: boolean
 }
 
+export type MaterialPage = { items: Material[]; count: number; page: number; can_edit: boolean }
+
 export const materialApi = {
-  list: (base: string, query = '') =>
-    api.get<{ items: Material[]; count: number; page: number; can_edit: boolean }>(
-      `${base}?${query}`,
-    ),
+  list: (base: string, query = '') => api.get<MaterialPage>(`${base}?${query}`),
   get: (base: string, id: number, trash = false) =>
     api.get<Material>(`${base}${id}/${trash ? '?trash=1' : ''}`),
   create: (base: string, data: object) => api.post<Material>(base, data),
