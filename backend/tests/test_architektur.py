@@ -55,3 +55,32 @@ def test_ausnahmen_fuer_lange_view_methoden_gelten_noch():
     lang = architektur.lange_view_methoden()
     veraltet = sorted(set(architektur.LANGE_VIEW_METHODEN) - set(lang))
     assert not veraltet, f"Nicht mehr nötige Ausnahmen bitte entfernen: {veraltet}"
+
+
+def test_view_methoden_schreiben_nur_eine_sorte_objekte():
+    """Schreibt eine View-Methode mehrere Sorten von Objekten, ist das ein Fachablauf und gehört
+    in ein Fachmodul. Ausnahmen stehen mit Grund in ``architektur.MEHRERE_SCHREIBZIELE``."""
+    mehrere = architektur.mehrere_schreibziele()
+    neu = {k: v for k, v in mehrere.items() if k not in architektur.MEHRERE_SCHREIBZIELE}
+    assert not neu, (
+        "View-Methoden, die mehrere Sorten von Objekten selbst schreiben (Ablauf in ein "
+        f"Fachmodul verschieben, siehe docs/architektur.md): {neu}"
+    )
+    veraltet = sorted(set(architektur.MEHRERE_SCHREIBZIELE) - set(mehrere))
+    assert not veraltet, f"Nicht mehr nötige Ausnahmen bitte entfernen: {veraltet}"
+
+
+def test_schreibziele_erkennt_modelle_und_eingaben():
+    import ast
+
+    methode = ast.parse(
+        "def post(self, request):\n"
+        "    ser = ThingInput(data=request.data)\n"
+        "    thing = ser.save()\n"
+        "    thing.file.save('a', inhalt)\n"
+        "    Other.objects.create(thing=thing)\n"
+        "    note, _ = Note.objects.get_or_create(thing=thing)\n"
+        "    note.save()\n"
+        "    helper.save(thing)\n"
+    ).body[0]
+    assert architektur._schreibziele(methode, frozenset({"helper"})) == {"Other", "Note"}

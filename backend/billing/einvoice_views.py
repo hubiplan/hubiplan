@@ -547,8 +547,6 @@ class IncomingInvoiceViewSet(FinanceMixin, viewsets.ReadOnlyModelViewSet):
     @transaction.atomic
     def create_partner(self, request, org_id, pk):
         """Aus den gelesenen Angaben einen Geschäftspartner anlegen und zuordnen."""
-        from .partners import next_number
-
         item = get_object_or_404(self.get_queryset().select_for_update(of=("self",)), pk=pk)
         if item.partner_id:
             raise serializers.ValidationError(
@@ -559,31 +557,7 @@ class IncomingInvoiceViewSet(FinanceMixin, viewsets.ReadOnlyModelViewSet):
             raise serializers.ValidationError(
                 gettext("Die Rechnung nennt keinen Rechnungssteller.")
             )
-        details = {"name": name}
-        if vat := str(item.data.get("seller_vat_id") or "").strip():
-            details["vat_id"] = vat[:40]
-        if item.mail_id and item.mail.sender:
-            details["email"] = item.mail.sender
-        bank = {}
-        if iban := incoming_partner.norm_iban(item.data.get("iban")):
-            bank = {
-                "iban": iban,
-                "changed_at": timezone.now().isoformat(),
-                "changed_by": request.user.get_full_name() or request.user.email,
-            }
-        partner = BusinessPartner.objects.create(
-            organization=self.org,
-            name=name,
-            kind=BusinessPartner.Kind.COMPANY,
-            roles=[BusinessPartner.Role.SUPPLIER],
-            number=next_number(self.org),
-            details=details,
-            bank=bank,
-        )
-        record(self.org, request.user, "create", partner, {"Geschäftspartner": [None, name]})
-        item.partner = partner
-        item.save(update_fields=["partner"])
-        record(self.org, request.user, "update", item, {"Geschäftspartner": [None, name]})
+        incoming_partner.create_from(self.org, request.user, item, name)
         return Response(self.get_serializer(item).data, status=status.HTTP_201_CREATED)
 
     @action(detail=True, methods=["post"])
@@ -597,18 +571,7 @@ class IncomingInvoiceViewSet(FinanceMixin, viewsets.ReadOnlyModelViewSet):
             )
         if item.validation == "pending":
             return Response(self.get_serializer(item).data)
-        IncomingValidation.objects.create(
-            organization=self.org,
-            incoming=item,
-            report=item.report,
-            report_xml=item.report_xml.name,
-        )
-        # Die neue Prüfung läuft im Hintergrund (billing/incoming_check.py).
-        item.report, item.report_xml = incoming_check.pending_report(), ""
-        item.validation = "pending"
-        item.save()
-        record(self.org, request.user, "update", item, {"Prüfung": [None, "pending"]})
-        incoming_check.schedule(self.org.pk)
+        incoming_check.check_again(self.org, request.user, item)
         return Response(self.get_serializer(item).data)
 
     @action(detail=True, methods=["post"])

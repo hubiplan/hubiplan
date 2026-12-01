@@ -771,3 +771,15 @@ def apply_list(circular: Circular) -> None:
         circular.audience = pattern.audience
         circular.filters = filters
         circular.save(update_fields=["audience", "filters", "updated_at"])
+
+
+def list_pattern(org, dept, user, audience, name: str) -> Circular:
+    """Muster-Rundschreiben eines Verteilers: Es trägt Empfängerkreis und Filter."""
+    return Circular.objects.create(
+        organization=org,
+        department=dept,
+        kind=Circular.Kind.INFO,
+        audience=audience,
+        subject=f"Verteiler {name}"[:200],
+        created_by=user,
+    )

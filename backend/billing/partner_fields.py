@@ -94,3 +94,39 @@ def merge_values(keep: BusinessPartner, other: BusinessPartner) -> None:
     )
     PartnerFieldValue.objects.filter(partner=other, definition_id__in=taken).delete()
     PartnerFieldValue.objects.filter(partner=other).update(partner=keep)
+
+
+def merge(org, user, keep: BusinessPartner, other: BusinessPartner) -> int:
+    """Einen doppelten Eintrag in ``keep`` übernehmen: Verweise wandern mit, Angaben werden
+    ergänzt, ``other`` wird gelöscht. Gibt die Zahl der umgehängten Verweise zurück."""
+    from audit.log import diff, record, snapshot
+
+    from .partners import _references
+
+    moved = 0
+    merge_values(keep, other)
+    for model, field in _references():
+        moved += model.objects.filter(**{field: other}).update(**{field: keep})
+    keep.roles = sorted(set(keep.roles or []) | set(other.roles or []))
+    details = {**(other.details or {}), **{k: v for k, v in keep.details.items() if v}}
+    keep.details = details
+    if not keep.bank and other.bank:
+        keep.bank = other.bank
+    for field in ("first_contact_on", "first_contact_note", "liaison", "membership"):
+        if not getattr(keep, field) and getattr(other, field):
+            setattr(keep, field, getattr(other, field))
+    if other.first_contact_on and keep.first_contact_on:
+        keep.first_contact_on = min(keep.first_contact_on, other.first_contact_on)
+    if other.notes:
+        keep.notes = "\n\n".join(p for p in (keep.notes, other.notes) if p)[:5000]
+    keep.save()
+    record(
+        org,
+        user,
+        "update",
+        keep,
+        {"Zusammengeführt mit": [None, f"{other.number} {other.name}".strip()]},
+    )
+    record(org, user, "delete", other, diff(snapshot(other), {}))
+    other.delete()
+    return moved

@@ -236,10 +236,7 @@ class FeedDetailView(_FeedMixin, APIView):
             old = social.redirect_uri(feed)
             feed.redirect_base = ""
             changes["Rücksprungadresse"] = [old, social.redirect_uri(feed)]
-        feed.save()
-        if feed.comments == SocialFeed.Comments.OFF:
-            # Kommentare Dritter nicht länger aufbewahren als gezeigt
-            SocialComment.objects.filter(post__feed=feed).delete()
+        social.save_feed(feed)
         if changes:
             record(self.org, request.user, "update", feed, changes)
         # Der Modus gilt nur für künftige Beiträge; wartende bleiben wartend (UX-Audit 31.10. N07)
@@ -383,10 +380,7 @@ class PostDetailView(_ContentMixin, APIView):
             )
             post.state = data["state"]
             post.save(update_fields=["state"])
-        for image_id, alt in (data.get("alt_texts") or {}).items():
-            SocialPostImage.objects.filter(
-                post=post, pk=int(image_id) if image_id.isdigit() else 0
-            ).update(alt_text=alt)
+        social.set_alt_texts(post, data.get("alt_texts") or {})
         return Response(post_data(self.org.pk, post))
 
 

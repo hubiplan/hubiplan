@@ -1193,3 +1193,43 @@ def purge(now: datetime.datetime | None = None) -> dict:
             claim.delete()
             stats["drafts"] += 1
     return stats
+
+
+def create_from_link(link, data: dict, files: list) -> ExpenseClaim:
+    """Auslage über den persönlichen Link anlegen, einreichen und den Link als benutzt
+    vermerken."""
+    claim = ExpenseClaim.objects.create(
+        organization=link.organization,
+        source=ExpenseClaim.Source.LINK,
+        membership=link.membership,
+        name=link.name,
+        email=link.email,
+        link=link,
+    )
+    if data.get("kind") == ExpenseClaim.Kind.ADVANCE:
+        data["kind"] = ExpenseClaim.Kind.EXPENSE
+    apply_changes(claim, data)
+    for upload in files:
+        add_file(claim, upload, None)
+    log(claim, "created", None, gettext("über persönlichen Link"), who=link.name)
+    submit(claim, None)
+    link.used_at = timezone.now()
+    link.save(update_fields=["used_at"])
+    return claim
+
+
+def set_categories(claim: ExpenseClaim, categories: dict) -> None:
+    """Kategorien der Posten bei der Prüfung setzen (``{Posten-ID: Kategorie}``)."""
+    from rest_framework.exceptions import ValidationError
+
+    from finance.models import Category
+
+    for line in claim.lines.all():
+        value = categories.get(str(line.pk))
+        if value in (None, ""):
+            continue
+        cat = Category.objects.filter(organization=claim.organization, pk=value).first()
+        if cat is None or not cat.allows("expense"):
+            raise ValidationError({"categories": gettext("Unbekannte Kategorie.")})
+        line.category = cat
+        line.save(update_fields=["category"])

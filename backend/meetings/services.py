@@ -262,3 +262,43 @@ def quorum(meeting, voter_count: int, counted: int) -> dict:
     if kind.quorum_count:
         needed = max(needed, kind.quorum_count)
     return {"needed": needed, "reached": counted >= needed, "rule": bool(needed)}
+
+
+def delete_meeting(org, user, meeting: Meeting) -> None:
+    """Versammlung samt ihrem Termin im Kalender löschen und das festhalten."""
+    from audit.log import diff, record, snapshot
+
+    event = meeting.event
+    record(org, user, "delete", meeting, diff(snapshot(meeting), {}))
+    meeting.delete()
+    event.delete()
+
+
+def todo_for_resolution(scope, user, resolution, title: str, due_date) -> None:
+    """Beschluss als eigene Aufgabe anlegen und am Beschluss vermerken."""
+    from audit.log import record
+    from todos.models import Todo
+
+    meeting = resolution.meeting
+    resolution.todo = Todo.objects.create(
+        organization=scope.org,
+        department_id=scope.department_id,
+        created_by=user,
+        owner=user,
+        title=title[:200],
+        description=_("Beschluss {number} vom {day} ({meeting}):\n{text}").format(
+            number=resolution.number,
+            day=timezone.localtime(meeting.event.starts_at).strftime("%d.%m.%Y"),
+            meeting=meeting.event.title,
+            text=resolution.text,
+        ),
+        due_date=due_date,
+    )
+    resolution.save(update_fields=["todo"])
+    record(
+        scope.org,
+        user,
+        "update",
+        meeting,
+        {_("Aufgabe zu Beschluss {number}").format(number=resolution.number): [None, title]},
+    )

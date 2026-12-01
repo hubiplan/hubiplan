@@ -15,7 +15,7 @@ from audit.log import record
 
 from . import access, services
 from .catalog import BY_KEY, SUGGESTIONS
-from .models import Obligation, ObligationDone
+from .models import Obligation
 
 MAX_OBLIGATIONS = 100
 
@@ -236,27 +236,5 @@ class DoneView(Base):
         done_on = ser.validated_data.get("done_on") or today
         if done_on > today:
             raise ValidationError({"done_on": _("Das Datum liegt in der Zukunft.")})
-        ObligationDone.objects.create(
-            organization=self.scope.org,
-            obligation=o,
-            due_date=o.due_date,
-            done_on=done_on,
-            note=ser.validated_data.get("note", ""),
-            done_by=request.user,
-        )
-        following = services.next_due(o, done_on)
-        if following is None:
-            o.active = False
-        else:
-            o.due_date = following
-        o.reminded_for = None
-        o.version += 1
-        o.save()
-        record(
-            self.scope.org,
-            request.user,
-            "update",
-            o,
-            {_("Erledigt"): [None, f"{o.title} ({done_on:%d.%m.%Y})"]},
-        )
+        services.mark_done(o, request.user, done_on, ser.validated_data.get("note", ""))
         return Response(item_data(o, self.scope, request.user, today))

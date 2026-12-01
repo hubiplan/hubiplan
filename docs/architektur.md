@@ -42,6 +42,27 @@ auf, prüft eine Eingabe, spricht ein Anmelde- oder Signaturprotokoll oder verte
 vorhandene Fachfunktionen. Diese Ausnahmen stehen mit Grund in `LANGE_VIEW_METHODEN`
 (`backend/tests/architektur.py`).
 
+**Eine View-Methode schreibt höchstens eine Sorte von Objekten selbst.** Ein einzelnes Objekt
+speichern oder löschen darf die View (das ist die Eingabe selbst, meist über einen Serializer).
+Schreibt ein Vorgang mehrere Sorten, etwa eine Rechnung, ihre Posten und den Vermerk an der
+Buchung, ist das ein Fachablauf: Er steht als Funktion im Fachmodul (`bookings/services.py`
+`invoice_for`, `meetings/changes.py` `save_minutes`), ist dort ohne HTTP prüfbar und für
+Oberfläche, App, Portal und KI-Schnittstelle derselbe. Dateien im Ablagespeicher zählen nicht
+mit. Der Wächter `mehrere_schreibziele()` misst das am Quelltext; Ausnahmen bräuchten einen
+Grund in `MEHRERE_SCHREIBZIELE`, bisher gibt es keine.
+
+**Eine View-Datei, ein Thema.** Views zu einem eigenen Gegenstand stehen in einer eigenen Datei
+`<thema>_views.py` neben dem Fachmodul: `finance/receipt_views.py` (Belege), `report_views.py`
+(Auswertungen), `settings_views.py`, `project_views.py`; `billing/rate_views.py`,
+`feerun_views.py`, `dunning_views.py`, `sepa_views.py`, `received_views.py`;
+`organizations/department_views.py`, `platform_views.py`; `members/type_views.py`,
+`record_views.py`, `erasure_views.py`; `portal/department_views.py`, `member_views.py`,
+`login_views.py`; `events/response_views.py`, `attachment_views.py`, `external_views.py`,
+`feed_views.py`, `sharing_views.py`, `category_views.py`, `public_views.py`. In `views.py`
+bleiben der Zugang (Mixin) und der Kern des Bereichs. Unteraktionen eines Gegenstands (Umfrage
+starten, schließen, kopieren) gehören zu dessen Datei. Was ein Thema ist, lässt sich am Quelltext
+nicht verlässlich messen; dafür gibt es bewusst keinen Wächter, sondern diese Regel.
+
 Die View bleibt der Ort für die Klammer um den ganzen Vorgang: Eine ändernde View-Methode
 läuft in einer Transaktion (`@transaction.atomic`), damit Fachänderung und Protokolleintrag
 gemeinsam gespeichert werden oder gar nicht. Dienste prüfen keine Rechte; sie bekommen die

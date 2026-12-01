@@ -441,7 +441,7 @@ def test_zu_erledigen_und_zwei_jahre(club, c, rabatt, anna_portal):
 
 
 def test_mitgliederbereich_zeigt_menuepunkt(club, rabatt, anna_portal):  # noqa: F811
-    from portal.views import portal_summary
+    from portal.member_views import portal_summary
 
     access = PortalAccess.objects.get(membership=anna_portal["anna"])
     data = portal_summary(access)

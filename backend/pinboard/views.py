@@ -175,7 +175,5 @@ class PhotoView(Base):
     def delete(self, request, pk, photo_id, **kwargs):
         access.require_edit(self.scope)
         notice = self.notice(pk, lock=True)
-        get_object_or_404(notice.photos, pk=photo_id).delete()
-        Notice.objects.filter(pk=notice.pk).update(version=notice.version + 1)
-        notice.refresh_from_db()
+        services.remove_photo(notice, get_object_or_404(notice.photos, pk=photo_id))
         return Response(self.data(notice))

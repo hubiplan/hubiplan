@@ -211,19 +211,7 @@ class DetailView(ExpenseMixin, APIView):
             categories = request.data.get("categories") or {}
             if not isinstance(categories, dict):
                 raise serializers.ValidationError({"categories": gettext("Ungültige Angabe.")})
-            from finance.models import Category
-
-            for line in claim.lines.all():
-                value = categories.get(str(line.pk))
-                if value in (None, ""):
-                    continue
-                cat = Category.objects.filter(organization=self.org, pk=value).first()
-                if cat is None or not cat.allows("expense"):
-                    raise serializers.ValidationError(
-                        {"categories": gettext("Unbekannte Kategorie.")}
-                    )
-                line.category = cat
-                line.save(update_fields=["category"])
+            services.set_categories(claim, categories)
             if "department" in request.data:
                 with drf_errors():
                     claim.department = services._department(self.org, request.data["department"])

@@ -275,3 +275,16 @@ def assign_payment(org, user, performance, account, booking_id: int, claim_id) -
         payout_item.expense = expense
         payout_item.save(update_fields=["expense"])
     record(org, user, "update", account, {"Ausgabe": [None, booking.display_number]})
+
+
+def after_update(instance) -> None:
+    """Folgen einer Änderung am Auftritt: Ein angehängter Tag verliert seine leere eigene
+    Abrechnung, und der Auftraggeber gilt für alle Tage des Vertrags."""
+    from .models import Performance, PerformanceAccount
+
+    if instance.main_id:
+        # Leere eigene Abrechnung eines angehängten Tages (nur Lesen/Öffnen) fällt weg
+        PerformanceAccount.objects.filter(performance=instance, invoice__isnull=True).delete()
+    Performance.objects.filter(main=instance).exclude(customer=instance.customer).update(
+        customer=instance.customer
+    )

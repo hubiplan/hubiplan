@@ -11,6 +11,7 @@ from rest_framework.routers import SimpleRouter
 from access.module_gate import gate_names, needs_module
 from admission import views as admission_views
 from billing import partner_views as partner_views_views
+from billing import rate_views as billing_rate_views
 from billing import views as billing_views
 from bookings import views as booking_views
 from cards import views as card_views
@@ -18,16 +19,22 @@ from changes import views as change_views
 from competitions import stand_views as competition_stand_views
 from competitions import views as competition_views
 from customfields import views as field_views
+from events import response_views as events_response_views
 from events import views as event_views
 from finance import quittung_views
+from finance import receipt_views as finance_receipt_views
+from finance import report_views as finance_report_views
 from finance import views as finance_views
 from meetings import live_views as meeting_live_views
 from meetings import views as meeting_views
+from members import erasure_views as members_erasure_views
 from members import honorary_views as honorary_views_views
 from members import jubilee_views, photo_views, workflow_views
+from members import record_views as members_record_views
+from members import type_views as members_type_views
 from members import views as member_views
 from obligations import views as obligation_views
-from organizations import views as org_views
+from organizations import department_views as organizations_department_views
 from portal import views as portal_views
 from qualifications import views as qualification_views
 from registrations import views as registration_views
@@ -44,14 +51,16 @@ from .admin_api import for_app
 
 org_router = SimpleRouter()
 org_router.register(
-    "member-types", for_app(member_views.MemberTypeViewSet, True), basename="app-admin-member-type"
+    "member-types",
+    for_app(members_type_views.MemberTypeViewSet, True),
+    basename="app-admin-member-type",
 )
 org_router.register(
     "fields", for_app(field_views.FieldDefinitionViewSet, True), basename="app-admin-field"
 )
 org_router.register(
     "departments",
-    for_app(org_views.DepartmentChoicesViewSet, True),
+    for_app(organizations_department_views.DepartmentChoicesViewSet, True),
     basename="app-admin-department",
 )
 org_router.register(
@@ -98,15 +107,17 @@ org_router.register(
 )
 
 member_router = SimpleRouter()
-member_router.register("periods", for_app(member_views.PeriodViewSet), basename="app-admin-period")
+member_router.register(
+    "periods", for_app(members_record_views.PeriodViewSet), basename="app-admin-period"
+)
 member_router.register(
     "departments",
-    for_app(member_views.DepartmentMembershipViewSet),
+    for_app(members_record_views.DepartmentMembershipViewSet),
     basename="app-admin-member-department",
 )
 member_router.register(
     "department-roles",
-    for_app(member_views.DepartmentRoleHolderViewSet),
+    for_app(members_record_views.DepartmentRoleHolderViewSet),
     basename="app-admin-member-department-role",
 )
 member_router.register(
@@ -221,7 +232,7 @@ urlpatterns = [
     _p("members/duplicates/", member_views.DuplicateView, "member-duplicates"),
     _p("members/admit/", member_views.AdmitView, "member-admit"),
     _p("members/<int:pk>/", member_views.MemberDetailView, "member"),
-    _p("members/<int:pk>/history/", member_views.MemberHistoryView, "member-history"),
+    _p("members/<int:pk>/history/", members_erasure_views.MemberHistoryView, "member-history"),
     _p("members/<int:pk>/change-type/", workflow_views.ChangeTypeView, "member-change-type"),
     _p("members/<int:pk>/exit/", workflow_views.ExitView, "member-exit"),
     _p("members/<int:pk>/reentry/", workflow_views.ReentryView, "member-reentry"),
@@ -274,7 +285,7 @@ urlpatterns = [
     _p("events/<int:pk>/", event_views.OrgEventDetailView, "event"),
     _p("events/<int:pk>/notify/", event_views.OrgEventNotifyView, "event-notify"),
     _p("events/<int:pk>/occurrence/", event_views.OrgEventOccurrenceView, "event-occurrence"),
-    _p("events/<int:pk>/responses/", event_views.OrgResponsesView, "event-responses"),
+    _p("events/<int:pk>/responses/", events_response_views.OrgResponsesView, "event-responses"),
     # Anmeldung A6/A7: Einlass vor Ort mit dem Kamera-Scanner der App
     _p(
         "events/<int:pk>/registration/checkin/",
@@ -283,7 +294,7 @@ urlpatterns = [
     ),
     _p(
         "events/<int:pk>/responses/<int:membership_id>/",
-        event_views.OrgResponseDetailView,
+        events_response_views.OrgResponseDetailView,
         "event-response",
     ),
     # Wettbewerbe: Standzugang für den Standmodus in der App (Rechte wie im Browser); die
@@ -299,15 +310,15 @@ urlpatterns = [
         "competition-stand-access",
     ),
     # B4: Kasse
-    _p("finance/overview/", finance_views.OverviewView, "finance-overview"),
+    _p("finance/overview/", finance_report_views.OverviewView, "finance-overview"),
     path(
         "finance/receipts/<int:pk>/",
-        for_app(finance_views.ReceiptView, True).as_view(),
+        for_app(finance_receipt_views.ReceiptView, True).as_view(),
         name="app-admin-finance-receipt",
     ),
     _p(
         "finance/bookings/<int:pk>/receipts/",
-        finance_views.ReceiptUploadView,
+        finance_receipt_views.ReceiptUploadView,
         "finance-receipt-upload",
     ),
     path(
@@ -318,7 +329,7 @@ urlpatterns = [
     # B5: Barzahlung und Quittung
     path(
         "billing/settings/",
-        for_app(billing_views.BillingSettingsView, True).as_view(),
+        for_app(billing_rate_views.BillingSettingsView, True).as_view(),
         name="app-admin-billing-settings",
     ),
     path(

@@ -349,19 +349,13 @@ class CallsView(_Mixin, APIView):
         # Fremder Veranstalter: kein Wettbewerb im eigenen Verein, außer ausdrücklich gewählt
         # (Ralf, 01.11.); bei Ausschreibungen an die eigenen Untereinheiten sinnvoll an
         values.setdefault("create_competition", internal)
-        call = Call.objects.create(organization=self.org, internal=internal, **values)
-        record(self.org, request.user, "create", call, diff({}, snapshot(call)))
-        if request.data.get("template") == "mannschaften":
-            b = CallBlock.objects.create(
-                organization=self.org,
-                call=call,
-                kind=CallBlock.Kind.TEAMS,
-                label="Mannschaften",
-                required=True,
-                settings={"min_teams": 1, "positions": []},
-                sort_order=1,
-            )
-            record(self.org, request.user, "create", b, diff({}, snapshot(b)))
+        call = services.create_call(
+            self.org,
+            request.user,
+            internal,
+            values,
+            teams=request.data.get("template") == "mannschaften",
+        )
         return Response(_call_detail(self, call), status=status.HTTP_201_CREATED)
 
 

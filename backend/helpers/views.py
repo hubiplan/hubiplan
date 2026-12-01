@@ -683,28 +683,7 @@ class QuotasView(Base):
         others = sum(q.count for q in shift.quotas.exclude(department=unit))
         if others + data["count"] > shift.needed:
             raise ValidationError({"count": _("Die Kontingente sind größer als der Bedarf.")})
-        before = quota.count if quota else None
-        if data["count"] == 0:
-            if quota:
-                quota.delete()
-        elif quota:
-            quota.count = data["count"]
-            quota.save(update_fields=["count"])
-        else:
-            ShiftQuota.objects.create(
-                organization=self.scope.org, shift=shift, department=unit, count=data["count"]
-            )
-        record(
-            self.scope.org,
-            request.user,
-            "update",
-            shift.duty.plan,
-            {
-                _("Kontingent {unit} · {shift}").format(
-                    unit=unit.name, shift=services.shift_label(shift)
-                ): [before, data["count"] or None]
-            },
-        )
+        services.set_quota(self.scope.org, request.user, shift, unit, quota, data["count"])
         shift = Shift.objects.prefetch_related("assignments", "quotas__department").get(pk=shift.pk)
         return Response(shift_data(shift, self.scope))
 

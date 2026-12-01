@@ -36,7 +36,7 @@ from organizations.imprint import ensure as ensure_imprint
 from organizations.models import Department, DepartmentRole, Organization
 from organizations.terms import fill
 from portal.access import _portal_access
-from portal.views import DepartmentScopedMixin
+from portal.department_views import DepartmentScopedMixin
 
 from . import recipients as rcp
 from . import services, text
@@ -617,10 +617,8 @@ class _List(APIView):
             department=self.dept,
             created_by=request.user,
             reply_to=ser.validated_data.get("reply_to") or "",
+            **({"event": src.event} if copy_id and src.event_id else {}),
         )
-        if copy_id and src.event_id:
-            circular.event = src.event
-            circular.save(update_fields=["event"])
         self.audit("create", circular, {"Betreff": [None, circular.subject]})
         return Response(circular_data(circular, self.base_url), status=status.HTTP_201_CREATED)
 
@@ -1133,13 +1131,8 @@ class _Lists(_ListsMixin, APIView):
             if self.org.type == Organization.Type.FEDERATION
             else Circular.Audience.MEMBERS
         )
-        pattern = Circular.objects.create(
-            organization=self.org,
-            department=self.dept,
-            kind=Circular.Kind.INFO,
-            audience=audience,
-            subject=f"Verteiler {ser.validated_data['name']}"[:200],
-            created_by=request.user,
+        pattern = services.list_pattern(
+            self.org, self.dept, request.user, audience, ser.validated_data["name"]
         )
         ml = ser.save(organization=self.org, department=self.dept, pattern=pattern)
         self.audit("create", ml, {"Verteiler": [None, ml.local_part]})

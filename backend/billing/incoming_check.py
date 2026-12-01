@@ -199,3 +199,23 @@ def purge_rejected(now: datetime.datetime | None = None) -> int:
             item.delete()
             count += 1
     return count
+
+
+def check_again(org, user, item: IncomingInvoice) -> None:
+    """Bisherigen Prüfbericht aufheben und den Eingang erneut prüfen lassen."""
+    from audit.log import record
+
+    from .models import IncomingValidation
+
+    IncomingValidation.objects.create(
+        organization=org,
+        incoming=item,
+        report=item.report,
+        report_xml=item.report_xml.name,
+    )
+    # Die neue Prüfung läuft im Hintergrund (billing/py).
+    item.report, item.report_xml = pending_report(), ""
+    item.validation = "pending"
+    item.save()
+    record(org, user, "update", item, {"Prüfung": [None, "pending"]})
+    schedule(org.pk)

@@ -195,3 +195,49 @@ def line_detail(b: Balance) -> str:
         missing=hours_text(b.missing),
         rate=euro_text(b.rate),
     )
+
+
+def set_rule(org, user, mt, hours, rate) -> None:
+    """Arbeitsstunden einer Mitgliedsart setzen; ohne Stunden entfällt die Regel."""
+    from decimal import Decimal
+
+    from audit.log import record
+
+    existing = WorkHourRule.objects.filter(member_type=mt).first()
+    label = gettext("Arbeitsstunden {name}").format(name=mt.name)
+    if not hours:
+        if existing:
+            record(
+                org,
+                user,
+                "delete",
+                existing,
+                {label: [f"{existing.hours:.2f} × {existing.rate:.2f}", None]},
+            )
+            existing.delete()
+        return
+    rate = rate if rate is not None else Decimal("0")
+    new = f"{hours:.2f} × {rate:.2f}"
+    if existing is None:
+        rule = WorkHourRule.objects.create(organization=org, member_type=mt, hours=hours, rate=rate)
+        record(org, user, "create", rule, {label: [None, new]})
+    elif (existing.hours, existing.rate) != (hours, rate):
+        old = f"{existing.hours:.2f} × {existing.rate:.2f}"
+        existing.hours, existing.rate = hours, rate
+        existing.save(update_fields=["hours", "rate"])
+        record(org, user, "update", existing, {label: [old, new]})
+
+
+def set_ages(org, user, cfg, min_age, max_age) -> None:
+    """Altersgrenzen der Arbeitsstunden setzen und die Änderung festhalten."""
+    from audit.log import record
+
+    if (cfg.work_min_age, cfg.work_max_age) == (min_age, max_age):
+        return
+    changes = {
+        gettext("Arbeitsstunden ab Alter"): [cfg.work_min_age, min_age],
+        gettext("Arbeitsstunden bis Alter"): [cfg.work_max_age, max_age],
+    }
+    cfg.work_min_age, cfg.work_max_age = min_age, max_age
+    cfg.save(update_fields=["work_min_age", "work_max_age"])
+    record(org, user, "update", cfg, changes)

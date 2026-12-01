@@ -1729,3 +1729,53 @@ def dun(invoice: Invoice, level: DunningLevel, user, on: datetime.date | None = 
 
     archived_dunning(dunning)
     return dunning
+
+
+def save_lines(org, invoice: Invoice, lines: list) -> None:
+    """Posten unter ihrer ID aktualisieren, neue anlegen, fehlende löschen.
+
+    Beitragsposten aus dem Beitragslauf behalten so ihre Herkunft (Mitglied, Beitrag),
+    sonst rechnete ein erneuter Lauf das Mitglied noch einmal ab. Wird dieselbe
+    Änderung wiederholt (z. B. nach Verbindungsabbruch), passt sie unverändert.
+    Unbekannte IDs (veralteter Stand) werden abgewiesen statt neu angelegt.
+    """
+    from rest_framework import serializers
+
+    vat_on = settings_for(org).vat_enabled
+    existing = {line.pk: line for line in invoice.lines.all()}
+    sent_ids = [line.get("id") for line in lines if line.get("id")]
+    unknown = [i for i in sent_ids if i not in existing]
+    if unknown or len(sent_ids) != len(set(sent_ids)):
+        raise serializers.ValidationError(
+            {
+                "lines": gettext(
+                    "Die Posten wurden inzwischen geändert. Bitte die Rechnung neu laden."
+                )
+            }
+        )
+    keep = set(sent_ids)
+    invoice.lines.exclude(pk__in=keep).delete()
+    for n, line in enumerate(lines):
+        vat_rate = (line.get("vat_rate") or None) if vat_on else None
+        prev = existing.get(line.get("id") or 0)
+        if prev is not None:
+            prev.position = n
+            prev.text = line["text"]
+            prev.detail = line.get("detail", "")
+            prev.amount = line["amount"]
+            prev.vat_rate = vat_rate
+            if not prev.is_fee:
+                prev.membership = invoice.membership
+            prev.save()
+        else:
+            InvoiceLine.objects.create(
+                organization=org,
+                invoice=invoice,
+                position=n,
+                text=line["text"],
+                detail=line.get("detail", ""),
+                amount=line["amount"],
+                vat_rate=vat_rate,
+                membership=invoice.membership,
+                is_fee=False,
+            )

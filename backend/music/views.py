@@ -227,18 +227,11 @@ class PerformanceViewSet(MusicViewSet):
 
     @transaction.atomic
     def perform_update(self, serializer):
-        from .models import PerformanceAccount
+        from . import settlement_actions
 
         Performance.objects.select_for_update().get(pk=serializer.instance.pk)
         super().perform_update(serializer)
-        instance = serializer.instance
-        if instance.main_id:
-            # Leere eigene Abrechnung eines angehängten Tages (nur Lesen/Öffnen) fällt weg
-            PerformanceAccount.objects.filter(performance=instance, invoice__isnull=True).delete()
-        # Auftraggeber gilt für alle Tage des Vertrags
-        Performance.objects.filter(main=instance).exclude(customer=instance.customer).update(
-            customer=instance.customer
-        )
+        settlement_actions.after_update(serializer.instance)
 
     @action(detail=True, methods=["post"])
     @transaction.atomic

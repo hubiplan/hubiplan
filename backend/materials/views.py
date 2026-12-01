@@ -15,11 +15,6 @@ from rest_framework.views import APIView
 from core.csvsafe import safe_csv_cell
 
 from . import access, services
-from .models import (
-    MaterialEventLink,
-    MaterialItem,
-    MaterialPhoto,
-)
 from .serializers import EventInput, ItemInput, effective_links, item_data
 
 
@@ -201,21 +196,7 @@ class ListView(Base):
         form.is_valid(raise_exception=True)
         values = dict(form.validated_data)
         values.pop("version", None)
-        item = MaterialItem.objects.create(
-            organization=self.scope.org,
-            department_id=self.scope.department_id,
-            kind=self.scope.kind,
-            **values,
-        )
-        for row in event_forms.validated_data:
-            MaterialEventLink.objects.get_or_create(
-                **services.scope_values(item),
-                event=row["event"],
-                kind=row["kind"],
-                original_start=row.get("original_start"),
-                defaults=row,
-            )
-        services.changed(item, request.user, {}, "create")
+        item = services.create_item(self.scope, request.user, values, event_forms.validated_data)
         return Response(self.data(item), status=201)
 
 
@@ -387,17 +368,7 @@ class PhotoView(Base):
         item = self.item(pk, lock=True)
         version = serializers.IntegerField().run_validation(request.data.get("version"))
         services.expected(item, version)
-        before = services.snapshot(item)
-        item.photos.filter(deleted_at__isnull=True).update(deleted_at=timezone.now())
-        photo = MaterialPhoto(**services.scope_values(item), size=content.size)
-        try:
-            photo.file.save("material.jpg", content, save=False)
-            photo.save()
-            services.changed(item, request.user, before, "photo")
-        except Exception:
-            if photo.file:
-                photo.file.storage.delete(photo.file.name)
-            raise
+        services.replace_photo(item, request.user, content)
         return Response(self.data(item))
 
     @transaction.atomic

@@ -554,8 +554,6 @@ class EventFromDateView(Base):
 
     @transaction.atomic
     def post(self, request, pk, **kwargs):
-        from events.models import Event
-
         access.require_edit(self.scope)
         if not can_create_event(self.scope):
             raise PermissionDenied()
@@ -568,26 +566,7 @@ class EventFromDateView(Base):
             SurveyOption.objects.filter(question__survey=survey, question__kind=Kind.DATES),
             pk=ser.validated_data["option"],
         )
-        start = option.starts_at
-        if option.all_day:
-            day = timezone.localtime(start).replace(hour=0, minute=0, second=0, microsecond=0)
-            start, end = day, option.ends_at or day
-        else:
-            end = option.ends_at or start + datetime.timedelta(hours=2)
-        event = Event.objects.create(
-            organization=self.scope.org,
-            department_id=self.scope.department_id,
-            title=survey.title[:200],
-            description=survey.description[:5000],
-            starts_at=start,
-            ends_at=end,
-            all_day=option.all_day,
-            rsvp_enabled=True,
-        )
-        survey.follow_event = event
-        survey.version += 1
-        survey.save(update_fields=["follow_event", "version", "updated_at"])
-        record(self.scope.org, request.user, "create", event, diff({}, snapshot(event)))
+        services.event_from_option(self.scope, request.user, survey, option)
         return Response(survey_data(survey, self.scope, full=True), status=201)
 
 

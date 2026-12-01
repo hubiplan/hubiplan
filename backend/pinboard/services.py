@@ -245,3 +245,10 @@ def purge_due(now: datetime.datetime | None = None) -> int:
             notice.delete()
             n += 1
     return n
+
+
+def remove_photo(notice: Notice, photo: NoticePhoto) -> None:
+    """Foto eines Aushangs löschen; die Fassung des Aushangs zählt hoch."""
+    photo.delete()
+    Notice.objects.filter(pk=notice.pk).update(version=notice.version + 1)
+    notice.refresh_from_db()

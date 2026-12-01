@@ -23,7 +23,7 @@ from core.tenancy import rls_bypass, scope_of, set_rls
 from members.models import DepartmentMembership, today
 from organizations.models import Department, Organization
 from portal.access import _portal_access
-from portal.views import DepartmentScopedMixin
+from portal.department_views import DepartmentScopedMixin
 
 from . import services
 from .models import Document, DocumentVersion, Folder

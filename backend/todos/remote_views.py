@@ -14,7 +14,16 @@ from peering.models import Coupling
 from .access import can_delete, visible
 from .attachments import Conflict
 from .models import TodoRemoteShare, TodoRemoteTask
-from .remote import LIMIT, SnapshotInput, _serialize, adopt, call, receive_one, remote_file
+from .remote import (
+    LIMIT,
+    SnapshotInput,
+    _serialize,
+    adopt,
+    call,
+    receive_one,
+    remote_file,
+    set_share,
+)
 from .series import lock_task
 from .views import TodoScopeMixin, data_for
 
@@ -108,15 +117,7 @@ class RemoteSharesView(RemoteScope, APIView):
                     "Die Verteilart einer bereits verteilten Aufgabe kann nicht geändert werden."
                 )
             )
-        share, _ = TodoRemoteShare.objects.update_or_create(
-            todo=todo, coupling=coupling, defaults={"organization": self.org, **values}
-        )
-        share.revision += 1
-        share.save(update_fields=["revision"])
-        if share.active:
-            todo.shared = True
-        todo.version += 1
-        todo.save(update_fields=["shared", "version", "updated_at"])
+        set_share(self.org, todo, coupling, values)
         ctx = active()
         if ctx:
             ctx.block(gettext("Freigaben lassen sich nicht rückgängig machen."))

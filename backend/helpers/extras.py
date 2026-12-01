@@ -11,11 +11,11 @@ from rest_framework import serializers
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 
-from audit.log import diff, record, snapshot
+from audit.log import record
 from organizations.addresses import base_url
 
 from . import access, services
-from .models import HelperPlan, Shift, ShiftAssignment, ShiftQuota
+from .models import HelperPlan, ShiftAssignment
 from .views import Base, can_callout, plan_data
 
 
@@ -37,44 +37,9 @@ class CopyView(Base):
         title = data["title"].strip()
         if not title:
             raise ValidationError({"title": _("Bitte einen Titel angeben.")})
-        shift = datetime.timedelta(days=data["days"])
-        plan = HelperPlan.objects.create(
-            organization=self.scope.org,
-            department_id=self.scope.department_id,
-            title=title,
-            event=self.event(data.get("event")),
-            signup=source.signup,
-            cancel_days=source.cancel_days,
-            max_shifts=source.max_shifts,
-            show_names=source.show_names,
-            remind_days=source.remind_days,
-            note=source.note,
-            created_by=request.user,
+        plan = services.copy_plan(
+            self.scope, request.user, source, title, self.event(data.get("event")), data["days"]
         )
-        for duty in source.duties.prefetch_related("shifts__quotas"):
-            old_shifts = list(duty.shifts.all())
-            duty.pk = None
-            duty.plan = plan
-            duty.save()
-            for old in old_shifts:
-                quotas = list(old.quotas.all())
-                new = Shift.objects.create(
-                    organization=self.scope.org,
-                    duty=duty,
-                    starts_at=old.starts_at + shift,
-                    ends_at=old.ends_at + shift,
-                    needed=old.needed,
-                    note=old.note,
-                )
-                for q in quotas:
-                    if q.department.is_active:
-                        ShiftQuota.objects.create(
-                            organization=self.scope.org,
-                            shift=new,
-                            department_id=q.department_id,
-                            count=q.count,
-                        )
-        record(self.scope.org, request.user, "create", plan, diff({}, snapshot(plan)))
         return Response(plan_data(plan, self.scope, full=True), status=201)
 
 

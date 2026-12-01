@@ -18,10 +18,15 @@ from accounts import (
 from admission import urls as admission_urls
 from billing import agreements as partner_agreements
 from billing import company_portal_views as billing_company_portal_views
+from billing import dunning_views as billing_dunning_views
 from billing import einvoice_views, partner_field_views, partner_files
+from billing import feerun_views as billing_feerun_views
 from billing import household_views as billing_household_views
 from billing import partner_views as partner_views_views
 from billing import portal_views as billing_portal_views
+from billing import rate_views as billing_rate_views
+from billing import received_views as billing_received_views
+from billing import sepa_views as billing_sepa_views
 from billing import views as billing_views
 from billing import workhour_views as billing_workhour_views
 from bookings import portal as booking_portal
@@ -34,7 +39,14 @@ from customfields import views as field_views
 from datatransfer import views as transfer_views
 from documents import views as doc_views
 from entries import urls as entry_urls
+from events import attachment_views as events_attachment_views
+from events import category_views as events_category_views
+from events import external_views as events_external_views
+from events import feed_views as events_feed_views
+from events import public_views as events_public_views
+from events import response_views as events_response_views
 from events import rsvp_link_views
+from events import sharing_views as events_sharing_views
 from events import views as event_views
 from exchange import views as exchange_views
 from expenses import urls as expense_urls
@@ -51,6 +63,10 @@ from finance import (
     quittung_views,
     reserve_views,
 )
+from finance import project_views as finance_project_views
+from finance import receipt_views as finance_receipt_views
+from finance import report_views as finance_report_views
+from finance import settings_views as finance_settings_views
 from finance import views as finance_views
 from helpers import portal as helper_portal
 from hometiles import views as hometiles_views
@@ -58,6 +74,7 @@ from honors import urls as honors_urls
 from letterhead import views as letterhead_views
 from mcpserver import urls as mcp_urls
 from meetings import portal as meeting_portal
+from members import erasure_views as members_erasure_views
 from members import (
     federation_views,
     household_views,
@@ -69,6 +86,8 @@ from members import (
     workflow_views,
 )
 from members import honorary_views as honorary_views_views
+from members import record_views as members_record_views
+from members import type_views as members_type_views
 from members import views as member_views
 from music import practice_views as music_practice_views
 from music import score_views as music_scores_views
@@ -108,6 +127,8 @@ from organizations import (
     setup_status_views,
     social_views,
 )
+from organizations import department_views as organizations_department_views
+from organizations import platform_views as organizations_platform_views
 from organizations import views as org_views
 from organizations.addresses_views import TlsAskView
 from organizations.platform_public_views import (
@@ -120,6 +141,9 @@ from partnerapi import urls as partner_urls
 from peering import urls as peering_urls
 from pinboard import portal as pinboard_portal
 from portal import accounts_view
+from portal import department_views as portal_department_views
+from portal import login_views as portal_login_views
+from portal import member_views as portal_member_views
 from portal import start as portal_start
 from portal import views as portal_views
 from qualifications import views as qualification_views
@@ -140,17 +164,25 @@ from training import urls as training_urls
 from website import urls as website_urls
 
 org_router = SimpleRouter()
-org_router.register("departments", org_views.DepartmentViewSet, basename="department")
 org_router.register(
-    "department-choices", org_views.DepartmentChoicesViewSet, basename="department-choice"
+    "departments", organizations_department_views.DepartmentViewSet, basename="department"
+)
+org_router.register(
+    "department-choices",
+    organizations_department_views.DepartmentChoicesViewSet,
+    basename="department-choice",
 )
 org_router.register("finance/accounts", finance_views.AccountViewSet, basename="finance-account")
 org_router.register(
     "finance/categories", finance_views.CategoryViewSet, basename="finance-category"
 )
 org_router.register("finance/bookings", finance_views.BookingViewSet, basename="finance-booking")
-org_router.register("finance/projects", finance_views.ProjectViewSet, basename="finance-project")
-org_router.register("finance/series", finance_views.ProjectSeriesViewSet, basename="finance-series")
+org_router.register(
+    "finance/projects", finance_project_views.ProjectViewSet, basename="finance-project"
+)
+org_router.register(
+    "finance/series", finance_project_views.ProjectSeriesViewSet, basename="finance-series"
+)
 org_router.register(
     "finance/cash-receipts", quittung_views.CashReceiptViewSet, basename="finance-cash-receipt"
 )
@@ -179,14 +211,16 @@ org_router.register(
     donation_views.DonationStatementViewSet,
     basename="finance-donation-statement",
 )
-org_router.register("billing/age-rates", billing_views.AgeRateViewSet, basename="billing-age-rate")
+org_router.register(
+    "billing/age-rates", billing_rate_views.AgeRateViewSet, basename="billing-age-rate"
+)
 org_router.register(
     "fee-proofs/discounts", feeproof_views.DiscountViewSet, basename="fee-proof-discount"
 )
 org_router.register(
-    "billing/size-rates", billing_views.SizeRateViewSet, basename="billing-size-rate"
+    "billing/size-rates", billing_rate_views.SizeRateViewSet, basename="billing-size-rate"
 )
-org_router.register("billing/runs", billing_views.FeeRunViewSet, basename="billing-run")
+org_router.register("billing/runs", billing_feerun_views.FeeRunViewSet, basename="billing-run")
 org_router.register("billing/invoices", billing_views.InvoiceViewSet, basename="billing-invoice")
 org_router.register("music/musicians", music_views.MusicianViewSet, basename="music-musician")
 org_router.register("music/fee-templates", FeeTemplateViewSet, basename="music-fee-template")
@@ -248,15 +282,23 @@ org_router.register(
     "finance/incoming", einvoice_views.IncomingInvoiceViewSet, basename="finance-incoming"
 )
 org_router.register(
-    "billing/dunning-levels", billing_views.DunningLevelViewSet, basename="billing-dunning-level"
+    "billing/dunning-levels",
+    billing_dunning_views.DunningLevelViewSet,
+    basename="billing-dunning-level",
 )
-org_router.register("billing/mandates", billing_views.MandateViewSet, basename="billing-mandate")
-org_router.register("billing/debits", billing_views.DebitRunViewSet, basename="billing-debit")
+org_router.register(
+    "billing/mandates", billing_sepa_views.MandateViewSet, basename="billing-mandate"
+)
+org_router.register("billing/debits", billing_sepa_views.DebitRunViewSet, basename="billing-debit")
 org_router.register("clubs", org_views.FederationClubViewSet, basename="federation-club")
-org_router.register("department-roles", org_views.DepartmentRoleViewSet, basename="department-role")
+org_router.register(
+    "department-roles",
+    organizations_department_views.DepartmentRoleViewSet,
+    basename="department-role",
+)
 org_router.register("roles", access_views.RoleViewSet, basename="role")
 org_router.register("assignments", access_views.AssignmentViewSet, basename="assignment")
-org_router.register("member-types", member_views.MemberTypeViewSet, basename="member-type")
+org_router.register("member-types", members_type_views.MemberTypeViewSet, basename="member-type")
 org_router.register("households", household_views.HouseholdViewSet, basename="household")
 org_router.register(
     "honorary-titles", honorary_views_views.HonoraryTitleViewSet, basename="honorary-title"
@@ -285,15 +327,17 @@ partner_router.register(
 )
 
 member_router = SimpleRouter()
-member_router.register("periods", member_views.PeriodViewSet, basename="member-period")
+member_router.register("periods", members_record_views.PeriodViewSet, basename="member-period")
 member_router.register(
-    "contacts", member_views.ContactPersonViewSet, basename="member-contact-person"
+    "contacts", members_record_views.ContactPersonViewSet, basename="member-contact-person"
 )
 member_router.register(
-    "departments", member_views.DepartmentMembershipViewSet, basename="member-department"
+    "departments", members_record_views.DepartmentMembershipViewSet, basename="member-department"
 )
 member_router.register(
-    "department-roles", member_views.DepartmentRoleHolderViewSet, basename="member-department-role"
+    "department-roles",
+    members_record_views.DepartmentRoleHolderViewSet,
+    basename="member-department-role",
 )
 member_router.register(
     "honorary-titles", honorary_views_views.MemberAwardViewSet, basename="member-honorary-title"
@@ -313,8 +357,12 @@ federation_member_router.register(
 )
 
 platform_router = SimpleRouter()
-platform_router.register("orgs", org_views.PlatformOrganizationViewSet, basename="platform-org")
-platform_router.register("addresses", org_views.InstanceAddressViewSet, basename="platform-address")
+platform_router.register(
+    "orgs", organizations_platform_views.PlatformOrganizationViewSet, basename="platform-org"
+)
+platform_router.register(
+    "addresses", organizations_platform_views.InstanceAddressViewSet, basename="platform-address"
+)
 
 org_patterns = [
     *admission_urls.org_patterns,
@@ -423,17 +471,17 @@ org_patterns = [
     path("icon/", org_views.OrganizationIconView.as_view(), name="org-icon"),
     path(
         "departments/<int:pk>/logo/",
-        org_views.DepartmentLogoView.as_view(),
+        organizations_department_views.DepartmentLogoView.as_view(),
         name="department-logo",
     ),
     path(
         "departments/<int:pk>/logo-dark/",
-        org_views.DepartmentLogoDarkView.as_view(),
+        organizations_department_views.DepartmentLogoDarkView.as_view(),
         name="department-logo-dark",
     ),
     path(
         "departments/<int:pk>/homepage-image/",
-        org_views.DepartmentHomepageImageView.as_view(),
+        organizations_department_views.DepartmentHomepageImageView.as_view(),
         name="department-homepage-image",
     ),
     path("ansicht/", access_views.RolePreviewView.as_view(), name="org-role-preview"),
@@ -455,7 +503,9 @@ org_patterns = [
         name="member-federation",
     ),
     path(
-        "members/<int:pk>/history/", member_views.MemberHistoryView.as_view(), name="member-history"
+        "members/<int:pk>/history/",
+        members_erasure_views.MemberHistoryView.as_view(),
+        name="member-history",
     ),
     path(
         "members/<int:pk>/change-type/",
@@ -470,13 +520,17 @@ org_patterns = [
     ),
     path(
         "members/<int:pk>/auskunft/",
-        member_views.MemberDisclosureView.as_view(),
+        members_erasure_views.MemberDisclosureView.as_view(),
         name="member-disclosure",
     ),
-    path("members/<int:pk>/erase/", member_views.MemberErasureView.as_view(), name="member-erase"),
+    path(
+        "members/<int:pk>/erase/",
+        members_erasure_views.MemberErasureView.as_view(),
+        name="member-erase",
+    ),
     path(
         "members/<int:pk>/erase-history/",
-        member_views.MemberHistoryErasureView.as_view(),
+        members_erasure_views.MemberHistoryErasureView.as_view(),
         name="member-erase-history",
     ),
     path("members/<int:pk>/reentry/", workflow_views.ReentryView.as_view(), name="member-reentry"),
@@ -640,8 +694,12 @@ org_patterns = [
     ),
     path("members/<int:pk>/card/", card_views.MemberCardView.as_view(), name="member-card"),
     path("cards/pdf/", card_views.OrgCardsPdfView.as_view(), name="cards-pdf"),
-    path("finance/overview/", finance_views.OverviewView.as_view(), name="finance-overview"),
-    path("finance/statistics/", finance_views.StatisticsView.as_view(), name="finance-statistics"),
+    path("finance/overview/", finance_report_views.OverviewView.as_view(), name="finance-overview"),
+    path(
+        "finance/statistics/",
+        finance_report_views.StatisticsView.as_view(),
+        name="finance-statistics",
+    ),
     path("finance/budget/", budget_views.BudgetView.as_view(), name="finance-budget"),
     path(
         "finance/budget/status/",
@@ -649,15 +707,33 @@ org_patterns = [
         name="finance-budget-status",
     ),
     path("finance/budget/copy/", budget_views.BudgetCopyView.as_view(), name="finance-budget-copy"),
-    path("finance/tax/", finance_views.TaxReportView.as_view(), name="finance-tax"),
-    path("finance/allowances/", finance_views.AllowanceView.as_view(), name="finance-allowances"),
-    path("finance/vat/", finance_views.VatView.as_view(), name="finance-vat"),
-    path("finance/artist-fees/", finance_views.ArtistFeeView.as_view(), name="finance-artist-fees"),
-    path("finance/net-assets/", finance_views.NetAssetsView.as_view(), name="finance-net-assets"),
+    path("finance/tax/", finance_report_views.TaxReportView.as_view(), name="finance-tax"),
     path(
-        "finance/use-of-funds/", finance_views.UseOfFundsView.as_view(), name="finance-use-of-funds"
+        "finance/allowances/",
+        finance_report_views.AllowanceView.as_view(),
+        name="finance-allowances",
     ),
-    path("finance/settings/", finance_views.FinanceSettingsView.as_view(), name="finance-settings"),
+    path("finance/vat/", finance_report_views.VatView.as_view(), name="finance-vat"),
+    path(
+        "finance/artist-fees/",
+        finance_report_views.ArtistFeeView.as_view(),
+        name="finance-artist-fees",
+    ),
+    path(
+        "finance/net-assets/",
+        finance_report_views.NetAssetsView.as_view(),
+        name="finance-net-assets",
+    ),
+    path(
+        "finance/use-of-funds/",
+        finance_report_views.UseOfFundsView.as_view(),
+        name="finance-use-of-funds",
+    ),
+    path(
+        "finance/settings/",
+        finance_settings_views.FinanceSettingsView.as_view(),
+        name="finance-settings",
+    ),
     path(
         "finance/donation-settings/",
         donation_views.DonationSettingsView.as_view(),
@@ -668,28 +744,40 @@ org_patterns = [
         donation_views.SimplifiedProofView.as_view(),
         name="finance-donation-simplified",
     ),
-    path("finance/closings/", finance_views.YearClosingView.as_view(), name="finance-closings"),
+    path(
+        "finance/closings/",
+        finance_settings_views.YearClosingView.as_view(),
+        name="finance-closings",
+    ),
     path(
         "finance/closings/aufbewahrung/",
-        finance_views.RetentionView.as_view(),
+        finance_settings_views.RetentionView.as_view(),
         name="finance-retention",
     ),
-    path("finance/report/", finance_views.CashReportView.as_view(), name="finance-report"),
-    path("finance/export/", finance_views.ExportView.as_view(), name="finance-export"),
-    path("finance/einvoice/", finance_views.EInvoiceReadView.as_view(), name="finance-einvoice"),
-    path("finance/datev/", finance_views.DatevExportView.as_view(), name="finance-datev"),
+    path("finance/report/", finance_report_views.CashReportView.as_view(), name="finance-report"),
+    path("finance/export/", finance_report_views.ExportView.as_view(), name="finance-export"),
+    path(
+        "finance/einvoice/",
+        finance_receipt_views.EInvoiceReadView.as_view(),
+        name="finance-einvoice",
+    ),
+    path("finance/datev/", finance_report_views.DatevExportView.as_view(), name="finance-datev"),
     path(
         "finance/bookings/<int:pk>/receipts/",
-        finance_views.ReceiptUploadView.as_view(),
+        finance_receipt_views.ReceiptUploadView.as_view(),
         name="finance-receipt-upload",
     ),
     path(
         "finance/receipts/<int:pk>/",
-        finance_views.ReceiptView.as_view(),
+        finance_receipt_views.ReceiptView.as_view(),
         name="finance-receipt",
     ),
-    path("billing/settings/", billing_views.BillingSettingsView.as_view(), name="billing-settings"),
-    path("billing/fees/", billing_views.FeeRatesView.as_view(), name="billing-fees"),
+    path(
+        "billing/settings/",
+        billing_rate_views.BillingSettingsView.as_view(),
+        name="billing-settings",
+    ),
+    path("billing/fees/", billing_rate_views.FeeRatesView.as_view(), name="billing-fees"),
     path(
         "billing/work-hours/",
         billing_workhour_views.WorkHoursView.as_view(),
@@ -717,19 +805,25 @@ org_patterns = [
         name="billing-payment-receipt",
     ),
     path("billing/overview/", billing_views.BillingOverviewView.as_view(), name="billing-overview"),
-    path("billing/members/", billing_views.BillingMembersView.as_view(), name="billing-members"),
-    path("billing/dunnings/", billing_views.DunningsView.as_view(), name="billing-dunnings"),
     path(
-        "billing/dunnings/pdf/", billing_views.DunningPdfView.as_view(), name="billing-dunning-pdf"
+        "billing/members/", billing_rate_views.BillingMembersView.as_view(), name="billing-members"
+    ),
+    path(
+        "billing/dunnings/", billing_dunning_views.DunningsView.as_view(), name="billing-dunnings"
+    ),
+    path(
+        "billing/dunnings/pdf/",
+        billing_dunning_views.DunningPdfView.as_view(),
+        name="billing-dunning-pdf",
     ),
     path(
         "billing/received/",
-        billing_views.ReceivedInvoicesView.as_view(),
+        billing_received_views.ReceivedInvoicesView.as_view(),
         name="billing-received",
     ),
     path(
         "billing/received/<int:pk>/pdf/",
-        billing_views.ReceivedInvoicePdfView.as_view(),
+        billing_received_views.ReceivedInvoicePdfView.as_view(),
         name="billing-received-pdf",
     ),
     path("datatransfer/exports/", transfer_views.OrgExportView.as_view(), name="dt-exports"),
@@ -801,34 +895,40 @@ org_patterns = [
     path("statutes/<int:pk>/", statute_views.StatuteDetailView.as_view(), name="statute"),
     path("events/", event_views.OrgEventListView.as_view(), name="events"),
     path("events/program/", event_views.OrgProgramView.as_view(), name="events-program"),
-    path("events/sharing/", event_views.OrgSharingView.as_view(), name="events-sharing"),
+    path("events/sharing/", events_sharing_views.OrgSharingView.as_view(), name="events-sharing"),
     path(
         "events/publication/",
-        event_views.OrgPublicationView.as_view(),
+        events_sharing_views.OrgPublicationView.as_view(),
         name="events-publication",
     ),
-    path("events/categories/", event_views.OrgCategoriesView.as_view(), name="event-categories"),
+    path(
+        "events/categories/",
+        events_category_views.OrgCategoriesView.as_view(),
+        name="event-categories",
+    ),
     path(
         "events/categories/<int:pk>/",
-        event_views.OrgCategoryDetailView.as_view(),
+        events_category_views.OrgCategoryDetailView.as_view(),
         name="event-category",
     ),
     path(
-        "events/external/", event_views.OrgExternalCalendarsView.as_view(), name="events-external"
+        "events/external/",
+        events_external_views.OrgExternalCalendarsView.as_view(),
+        name="events-external",
     ),
     path(
         "events/external/<int:pk>/",
-        event_views.OrgExternalCalendarDetailView.as_view(),
+        events_external_views.OrgExternalCalendarDetailView.as_view(),
         name="events-external-detail",
     ),
     path(
         "events/external/<int:pk>/sync/",
-        event_views.OrgExternalCalendarSyncView.as_view(),
+        events_external_views.OrgExternalCalendarSyncView.as_view(),
         name="events-external-sync",
     ),
     path(
         "events/external/<int:pk>/show/",
-        event_views.OrgExternalCalendarShowView.as_view(),
+        events_external_views.OrgExternalCalendarShowView.as_view(),
         name="events-external-show",
     ),
     path("events/<int:pk>/hide/", event_views.OrgEventHideView.as_view(), name="event-hide"),
@@ -935,30 +1035,30 @@ org_patterns = [
     ),
     path(
         "events/<int:pk>/attachments/",
-        event_views.OrgAttachmentListView.as_view(),
+        events_attachment_views.OrgAttachmentListView.as_view(),
         name="event-attachments",
     ),
     path(
         "events/<int:pk>/attachments/<int:att_id>/",
-        event_views.OrgAttachmentView.as_view(),
+        events_attachment_views.OrgAttachmentView.as_view(),
         name="event-attachment",
     ),
     path(
         "events/<int:pk>/responses/",
-        event_views.OrgResponsesView.as_view(),
+        events_response_views.OrgResponsesView.as_view(),
         name="event-responses",
     ),
     path(
         "events/<int:pk>/responses/export/",
-        event_views.OrgResponseExportView.as_view(),
+        events_response_views.OrgResponseExportView.as_view(),
         name="event-responses-export",
     ),
     path(
         "events/<int:pk>/responses/<int:membership_id>/",
-        event_views.OrgResponseDetailView.as_view(),
+        events_response_views.OrgResponseDetailView.as_view(),
         name="event-response",
     ),
-    path("events/<int:pk>/ics/", event_views.OrgEventIcsView.as_view(), name="event-ics"),
+    path("events/<int:pk>/ics/", events_feed_views.OrgEventIcsView.as_view(), name="event-ics"),
     *circular_urls.org_patterns,
     *expense_urls.org_patterns,
     *feeproof_urls.org_patterns,
@@ -1012,8 +1112,10 @@ dept_patterns = [
         name="dept-dt-export-download",
     ),
     *expense_urls.dept_patterns,
-    path("", portal_views.DepartmentInfoView.as_view(), name="dept-info"),
-    path("members/", portal_views.DepartmentMemberListView.as_view(), name="dept-members"),
+    path("", portal_department_views.DepartmentInfoView.as_view(), name="dept-info"),
+    path(
+        "members/", portal_department_views.DepartmentMemberListView.as_view(), name="dept-members"
+    ),
     path(
         "statistics/",
         statistics_views.DepartmentStatisticsView.as_view(),
@@ -1026,12 +1128,12 @@ dept_patterns = [
     ),
     path(
         "members/<int:pk>/",
-        portal_views.DepartmentMemberDetailView.as_view(),
+        portal_department_views.DepartmentMemberDetailView.as_view(),
         name="dept-member",
     ),
     path(
         "members/<int:pk>/access/",
-        portal_views.DepartmentMemberAccessView.as_view(),
+        portal_department_views.DepartmentMemberAccessView.as_view(),
         name="dept-member-access",
     ),
     path("invoices/", billing_portal_views.DepartmentInvoicesView.as_view(), name="dept-invoices"),
@@ -1046,10 +1148,14 @@ dept_patterns = [
     path("cards/pdf/", card_views.DeptCardsPdfView.as_view(), name="dept-cards-pdf"),
     path("events/", event_views.DeptEventListView.as_view(), name="dept-events"),
     path("events/program/", event_views.DeptProgramView.as_view(), name="dept-events-program"),
-    path("events/sharing/", event_views.DeptSharingView.as_view(), name="dept-events-sharing"),
+    path(
+        "events/sharing/",
+        events_sharing_views.DeptSharingView.as_view(),
+        name="dept-events-sharing",
+    ),
     path(
         "events/publication/",
-        event_views.DeptPublicationView.as_view(),
+        events_sharing_views.DeptPublicationView.as_view(),
         name="dept-events-publication",
     ),
     path("events/<int:pk>/", event_views.DeptEventDetailView.as_view(), name="dept-event"),
@@ -1070,35 +1176,43 @@ dept_patterns = [
     ),
     path(
         "events/<int:pk>/attachments/",
-        event_views.DeptAttachmentListView.as_view(),
+        events_attachment_views.DeptAttachmentListView.as_view(),
         name="dept-event-attachments",
     ),
     path(
         "events/<int:pk>/attachments/<int:att_id>/",
-        event_views.DeptAttachmentView.as_view(),
+        events_attachment_views.DeptAttachmentView.as_view(),
         name="dept-event-attachment",
     ),
     path(
         "events/<int:pk>/responses/",
-        event_views.DeptResponsesView.as_view(),
+        events_response_views.DeptResponsesView.as_view(),
         name="dept-event-responses",
     ),
     path(
         "events/<int:pk>/responses/export/",
-        event_views.DeptResponseExportView.as_view(),
+        events_response_views.DeptResponseExportView.as_view(),
         name="dept-event-responses-export",
     ),
     path(
         "events/<int:pk>/responses/<int:membership_id>/",
-        event_views.DeptResponseDetailView.as_view(),
+        events_response_views.DeptResponseDetailView.as_view(),
         name="dept-event-response",
     ),
-    path("events/<int:pk>/ics/", event_views.DeptEventIcsView.as_view(), name="dept-event-ics"),
-    path("roles/", portal_views.DepartmentRolesView.as_view(), name="dept-roles"),
     path(
-        "roles/reorder/", portal_views.DepartmentRoleOrderView.as_view(), name="dept-roles-reorder"
+        "events/<int:pk>/ics/", events_feed_views.DeptEventIcsView.as_view(), name="dept-event-ics"
     ),
-    path("roles/<int:pk>/", portal_views.DepartmentRoleDetailView.as_view(), name="dept-role"),
+    path("roles/", portal_department_views.DepartmentRolesView.as_view(), name="dept-roles"),
+    path(
+        "roles/reorder/",
+        portal_department_views.DepartmentRoleOrderView.as_view(),
+        name="dept-roles-reorder",
+    ),
+    path(
+        "roles/<int:pk>/",
+        portal_department_views.DepartmentRoleDetailView.as_view(),
+        name="dept-role",
+    ),
     path("documents/", doc_views.DeptOverviewView.as_view(), name="dept-documents"),
     path("documents/trash/", doc_views.DeptTrashView.as_view(), name="dept-documents-trash"),
     path("documents/folders/", doc_views.DeptFoldersView.as_view(), name="dept-doc-folders"),
@@ -1132,10 +1246,10 @@ dept_patterns = [
         doc_views.DeptVersionView.as_view(),
         name="dept-document-version",
     ),
-    path("holders/", portal_views.DepartmentHoldersView.as_view(), name="dept-holders"),
+    path("holders/", portal_department_views.DepartmentHoldersView.as_view(), name="dept-holders"),
     path(
         "holders/<int:pk>/end/",
-        portal_views.DepartmentHolderEndView.as_view(),
+        portal_department_views.DepartmentHolderEndView.as_view(),
         name="dept-holder-end",
     ),
     *circular_urls.dept_patterns,
@@ -1361,12 +1475,12 @@ urlpatterns = [
     ),
     path(
         "public/login-link/",
-        portal_views.LoginLinkRequestView.as_view(),
+        portal_login_views.LoginLinkRequestView.as_view(),
         name="login-link-request",
     ),
     path(
         "public/login-link/<str:token>/",
-        portal_views.LoginLinkUseView.as_view(),
+        portal_login_views.LoginLinkUseView.as_view(),
         name="login-link-use",
     ),
     path(
@@ -1386,22 +1500,22 @@ urlpatterns = [
     ),
     path(
         "public/calendar/<str:key>/",
-        event_views.PublicCalendarView.as_view(),
+        events_public_views.PublicCalendarView.as_view(),
         name="public-calendar",
     ),
     path(
         "public/calendar/<str:key>/termine.ics",
-        event_views.PublicCalendarIcsView.as_view(),
+        events_public_views.PublicCalendarIcsView.as_view(),
         name="public-calendar-ics",
     ),
     path(
         "public/feed/<str:key>/termine.ics",
-        event_views.PersonalCalendarIcsView.as_view(),
+        events_feed_views.PersonalCalendarIcsView.as_view(),
         name="personal-calendar-ics",
     ),
     path(
         "public/feed/<str:key>/vorstand.ics",
-        event_views.BoardCalendarIcsView.as_view(),
+        events_feed_views.BoardCalendarIcsView.as_view(),
         name="board-calendar-ics",
     ),
     path("csrf/", views.csrf, name="csrf"),
@@ -1472,10 +1586,10 @@ urlpatterns = [
     path("permissions/", access_views.permission_catalog, name="permission-catalog"),
     path("modules/templates/", access_views.module_templates, name="module-templates"),
     path("modules/", access_views.module_directory, name="module-directory"),
-    path("me/contexts/", portal_views.MyContextsView.as_view(), name="my-contexts"),
+    path("me/contexts/", portal_member_views.MyContextsView.as_view(), name="my-contexts"),
     path("orgs/<int:org_id>/", include(org_patterns)),
     path("depts/<int:dept_id>/", include(dept_patterns)),
-    path("portal/<int:access_id>/", portal_views.PortalDetailView.as_view(), name="portal"),
+    path("portal/<int:access_id>/", portal_member_views.PortalDetailView.as_view(), name="portal"),
     *entry_urls.portal_patterns,
     *competition_urls.portal_patterns,
     path(
@@ -1495,17 +1609,17 @@ urlpatterns = [
     ),
     path(
         "portal/<int:access_id>/change-requests/",
-        portal_views.PortalChangeRequestView.as_view(),
+        portal_member_views.PortalChangeRequestView.as_view(),
         name="portal-change-request",
     ),
     path(
         "portal/<int:access_id>/cancellation/",
-        portal_views.PortalCancellationView.as_view(),
+        portal_member_views.PortalCancellationView.as_view(),
         name="portal-cancellation",
     ),
     path(
         "portal/<int:access_id>/cancellation/<int:pk>/",
-        portal_views.PortalCancellationView.as_view(),
+        portal_member_views.PortalCancellationView.as_view(),
         name="portal-cancellation-withdraw",
     ),
     path(
@@ -1545,22 +1659,22 @@ urlpatterns = [
     ),
     path(
         "portal/<int:access_id>/events/<int:pk>/attachments/<int:att_id>/",
-        event_views.PortalAttachmentView.as_view(),
+        events_attachment_views.PortalAttachmentView.as_view(),
         name="portal-event-attachment",
     ),
     path(
         "portal/<int:access_id>/events/feed/",
-        event_views.PortalFeedView.as_view(),
+        events_feed_views.PortalFeedView.as_view(),
         name="portal-events-feed",
     ),
     path(
         "portal/<int:access_id>/events/board-feed/",
-        event_views.PortalBoardFeedView.as_view(),
+        events_feed_views.PortalBoardFeedView.as_view(),
         name="portal-events-board-feed",
     ),
     path(
         "portal/<int:access_id>/events/<int:pk>/response/",
-        event_views.PortalMyResponseView.as_view(),
+        events_response_views.PortalMyResponseView.as_view(),
         name="portal-event-response",
     ),
     path(
@@ -1590,7 +1704,7 @@ urlpatterns = [
     ),
     path(
         "portal/<int:access_id>/events/<int:pk>/ics/",
-        event_views.PortalEventIcsView.as_view(),
+        events_feed_views.PortalEventIcsView.as_view(),
         name="portal-event-ics",
     ),
     path(
@@ -1622,9 +1736,21 @@ urlpatterns = [
         outbox_views.PlatformOutboxAttachmentView.as_view(),
         name="platform-outbox-attachment",
     ),
-    path("platform/settings/", org_views.PlatformSettingsView.as_view(), name="platform-settings"),
-    path("platform/icon/", org_views.PlatformIconView.as_view(), name="platform-icon"),
-    path("platform/update/", org_views.PlatformUpdateView.as_view(), name="platform-update"),
+    path(
+        "platform/settings/",
+        organizations_platform_views.PlatformSettingsView.as_view(),
+        name="platform-settings",
+    ),
+    path(
+        "platform/icon/",
+        organizations_platform_views.PlatformIconView.as_view(),
+        name="platform-icon",
+    ),
+    path(
+        "platform/update/",
+        organizations_platform_views.PlatformUpdateView.as_view(),
+        name="platform-update",
+    ),
     path("platform/decoys/", decoy_views.PlatformDecoysView.as_view(), name="platform-decoys"),
     path(
         "platform/decoys/<int:pk>/", decoy_views.PlatformDecoyView.as_view(), name="platform-decoy"
@@ -1662,7 +1788,7 @@ urlpatterns = [
     path("platform/imprint/", imprint_views.PlatformImprintView.as_view(), name="platform-imprint"),
     path(
         "platform/orgs/<int:pk>/board/",
-        org_views.PlatformBoardView.as_view(),
+        organizations_platform_views.PlatformBoardView.as_view(),
         name="platform-board",
     ),
     path(

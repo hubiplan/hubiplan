@@ -22,7 +22,7 @@ from rest_framework.response import Response
 from audit.log import record
 from exchange.export import safe_cell
 
-from . import access
+from . import access, services
 from .models import Meeting, Resolution
 from .views import Base
 
@@ -224,7 +224,6 @@ class BookTodoView(Base):
     def post(self, request, pk, **kwargs):
         """Beschluss als eigene Aufgabe anlegen (Erledigung nachverfolgen)."""
         from todos import access as todo_access
-        from todos.models import Todo
 
         access.require_edit(self.scope)
         if not todo_allowed(request.user, self.scope):
@@ -240,28 +239,7 @@ class BookTodoView(Base):
         title = (data.get("title") or "").strip() or _("Beschluss {number} umsetzen").format(
             number=resolution.number
         )
-        meeting = resolution.meeting
-        todo = Todo.objects.create(
-            organization=self.scope.org,
-            department_id=self.scope.department_id,
-            created_by=request.user,
-            owner=request.user,
-            title=title[:200],
-            description=_("Beschluss {number} vom {day} ({meeting}):\n{text}").format(
-                number=resolution.number,
-                day=timezone.localtime(meeting.event.starts_at).strftime("%d.%m.%Y"),
-                meeting=meeting.event.title,
-                text=resolution.text,
-            ),
-            due_date=data.get("due_date"),
-        )
-        resolution.todo = todo
-        resolution.save(update_fields=["todo"])
-        record(
-            self.scope.org,
-            request.user,
-            "update",
-            meeting,
-            {_("Aufgabe zu Beschluss {number}").format(number=resolution.number): [None, title]},
+        services.todo_for_resolution(
+            self.scope, request.user, resolution, title, data.get("due_date")
         )
         return Response(book_data(resolution), status=201)

@@ -62,3 +62,17 @@ def take_over(user, scope, pk):
         todo.save(update_fields=["owner", "version", "updated_at"])
         log_change(todo, user, "update")
     return todo.pk
+
+
+def delete_private(todo, user) -> None:
+    """Private Aufgabe des Kontos endgültig löschen, samt ihren Änderungssätzen und einer
+    dadurch leeren Serie. Der Aufrufer hat gesperrt und geprüft."""
+    from changes.models import ChangeSet
+
+    from .models import TodoSeries
+
+    ChangeSet.objects.filter(records__model="todos.todo", records__object_id=str(todo.pk)).delete()
+    series_id = todo.series_id
+    todo.delete()
+    if series_id:
+        TodoSeries.objects.filter(pk=series_id, owner=user, occurrences__isnull=True).delete()

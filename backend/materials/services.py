@@ -11,7 +11,13 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from core.filecheck import BILD_FEHLER
 
 from . import access
-from .models import MaterialDocumentLink, MaterialEventLink, MaterialRevision, MaterialTodoLink
+from .models import (
+    MaterialDocumentLink,
+    MaterialEventLink,
+    MaterialItem,
+    MaterialRevision,
+    MaterialTodoLink,
+)
 from .serializers import EventInput, ItemInput
 
 FIELDS = (
@@ -252,3 +258,40 @@ def change_link(item, user, scope, data, remove: bool) -> None:
             model.objects.get_or_create(**args)
     else:
         raise ValidationError(_("Ungültige Auswahl."))
+
+
+def create_item(scope, user, values: dict, event_rows: list[dict]) -> MaterialItem:
+    """Gegenstand anlegen und gleich den gewählten Terminen zuordnen."""
+    item = MaterialItem.objects.create(
+        organization=scope.org,
+        department_id=scope.department_id,
+        kind=scope.kind,
+        **values,
+    )
+    for row in event_rows:
+        MaterialEventLink.objects.get_or_create(
+            **scope_values(item),
+            event=row["event"],
+            kind=row["kind"],
+            original_start=row.get("original_start"),
+            defaults=row,
+        )
+    changed(item, user, {}, "create")
+    return item
+
+
+def replace_photo(item: MaterialItem, user, content) -> None:
+    """Neues Foto ablegen; das bisherige wandert in den Papierkorb."""
+    from .models import MaterialPhoto
+
+    before = snapshot(item)
+    item.photos.filter(deleted_at__isnull=True).update(deleted_at=timezone.now())
+    photo = MaterialPhoto(**scope_values(item), size=content.size)
+    try:
+        photo.file.save("material.jpg", content, save=False)
+        photo.save()
+        changed(item, user, before, "photo")
+    except Exception:
+        if photo.file:
+            photo.file.storage.delete(photo.file.name)
+        raise

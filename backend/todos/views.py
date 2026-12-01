@@ -13,7 +13,7 @@ from rest_framework.views import APIView
 
 from core.tenancy import user_view
 
-from . import changes
+from . import changes, ownership
 from .access import can_delete, can_edit, can_take_over, local_task, scope_for, visible
 from .models import Todo, TodoPreference
 from .serializers import TodoInput
@@ -273,7 +273,6 @@ class PersonalExportView(APIView):
 class PersonalTaskDeleteView(APIView):
     @transaction.atomic
     def delete(self, request, pk):
-        from changes.models import ChangeSet
         from changes.tracking import suppress
         from core.tenancy import rls_bypass, tenant_context
 
@@ -298,13 +297,5 @@ class PersonalTaskDeleteView(APIView):
                 from .attachments import Conflict
 
                 raise Conflict(gettext("Die Aufgabe wurde inzwischen geändert. Bitte neu laden."))
-            ChangeSet.objects.filter(
-                records__model="todos.todo", records__object_id=str(todo.pk)
-            ).delete()
-            series_id = todo.series_id
-            todo.delete()
-            if series_id:
-                TodoSeries.objects.filter(
-                    pk=series_id, owner=request.user, occurrences__isnull=True
-                ).delete()
+            ownership.delete_private(todo, request.user)
         return Response(status=204)

@@ -269,7 +269,7 @@ def test_untereinheit_rechte_modul_und_fremder_verein(c, shop, zug, orgs, api, c
 
 
 def test_artikel_aendern_schuetzt_bestelltes_und_hinweis(c, shop):
-    from portal.views import portal_summary
+    from portal.member_views import portal_summary
 
     camp = new_campaign(c, shop)
     _client, _url, access = shop["portals"]["Carla"]

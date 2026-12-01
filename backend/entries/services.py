@@ -1148,3 +1148,23 @@ def unit_member_ids(org, department, on: datetime.date):
         .filter(Q(valid_until__isnull=True) | Q(valid_until__gte=on))
         .values("membership_id")
     )
+
+
+def create_call(org, user, internal: bool, values: dict, *, teams: bool) -> Call:
+    """Ausschreibung anlegen; ``teams``: gleich mit dem Baustein „Mannschaften“."""
+    from audit.log import diff, record, snapshot
+
+    call = Call.objects.create(organization=org, internal=internal, **values)
+    record(org, user, "create", call, diff({}, snapshot(call)))
+    if teams:
+        block = CallBlock.objects.create(
+            organization=org,
+            call=call,
+            kind=CallBlock.Kind.TEAMS,
+            label="Mannschaften",
+            required=True,
+            settings={"min_teams": 1, "positions": []},
+            sort_order=1,
+        )
+        record(org, user, "create", block, diff({}, snapshot(block)))
+    return call

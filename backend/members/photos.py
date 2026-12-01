@@ -200,3 +200,71 @@ def remove_all(membership) -> None:
         photo.delete_files()
         photo.delete()
     membership.photo_links.all().delete()
+
+
+def store_from_member(org, membership, processed: Processed) -> str:
+    """Foto, das das Mitglied über seinen Link hochlädt, ablegen und die Einwilligung
+    vermerken. Gibt den Zustand des Fotos zurück."""
+    from django.utils import timezone
+
+    from audit.log import record
+
+    from .guardians import needs_guardian_consent
+    from .models import Membership
+
+    # Unter 16 willigen die Erziehungsberechtigten ein (Art. 8 DSGVO, Gesamtaudit
+    # 15.11., PF-21): Das Häkchen des Kindes zählt nicht; das Foto wartet, bis der
+    # Vorstand die Einwilligung erfasst und es freigibt.
+    child = needs_guardian_consent(membership.person) and not membership.photo_consent_at
+    status_ = "pending" if org.photo_approval_required or child else "approved"
+    store(membership, processed, status_, "member")
+    if not child:
+        Membership.objects.filter(pk=membership.pk).update(
+            photo_consent_at=timezone.localdate(), photo_consent_source="member"
+        )
+    record(
+        org,
+        None,
+        "update",
+        membership,
+        {
+            "Foto": [
+                None,
+                "vom Mitglied über Upload-Link hochgeladen"
+                + (" (wartet auf Freigabe)" if status_ == "pending" else ""),
+            ],
+            "Foto-Einwilligung": [
+                None,
+                "fehlt (unter 16, Erziehungsberechtigte)"
+                if child
+                else f"{timezone.localdate():%d.%m.%Y} (Mitglied)",
+            ],
+        },
+        person=membership.person,
+    )
+    return status_
+
+
+def withdraw(org, user, m) -> None:
+    """Das Mitglied löscht sein Foto und widerruft die Einwilligung."""
+    from audit.log import record
+
+    from .models import Membership
+
+    had = MemberPhoto.objects.filter(membership=m).exists()
+    for photo in MemberPhoto.objects.filter(membership=m):
+        photo.delete_files()
+        photo.delete()
+    Membership.objects.filter(pk=m.pk).update(photo_consent_at=None, photo_consent_source="")
+    if had or m.photo_consent_at:
+        record(
+            org,
+            user,
+            "update",
+            m,
+            {
+                "Foto": ["vorhanden" if had else None, "vom Mitglied gelöscht"],
+                "Foto-Einwilligung": ["erteilt", "vom Mitglied widerrufen"],
+            },
+            person=m.person,
+        )

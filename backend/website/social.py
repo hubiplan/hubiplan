@@ -1070,3 +1070,23 @@ def maintain_all() -> None:
             maintain_feed(feed)
         except Exception:  # noqa: BLE001
             log.exception("Zugangspflege %s fehlgeschlagen", feed.pk)
+
+
+def save_feed(feed) -> None:
+    """Einstellungen des Kanals speichern; ohne Kommentare fallen die gespeicherten weg."""
+    from .social_models import SocialComment, SocialFeed
+
+    feed.save()
+    if feed.comments == SocialFeed.Comments.OFF:
+        # Kommentare Dritter nicht länger aufbewahren als gezeigt
+        SocialComment.objects.filter(post__feed=feed).delete()
+
+
+def set_alt_texts(post, alt_texts: dict) -> None:
+    """Bildbeschreibungen der Bilder eines Beitrags setzen (``{Bild-ID: Text}``)."""
+    from .social_models import SocialPostImage
+
+    for image_id, alt in alt_texts.items():
+        SocialPostImage.objects.filter(
+            post=post, pk=int(image_id) if image_id.isdigit() else 0
+        ).update(alt_text=alt)

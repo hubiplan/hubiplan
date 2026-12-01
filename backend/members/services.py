@@ -498,3 +498,40 @@ def remove_role_holders(org, user, role) -> None:
             person=holder.membership.person,
         )
         holder.delete()
+
+
+def end_unit_memberships(org, user, membership, current: list, on: datetime.date) -> None:
+    """Wechsel der Untereinheit: die bisherigen Zugehörigkeiten enden am Vortag."""
+    for dm in current:
+        if dm.valid_from >= on:
+            raise ValidationError(
+                gettext(
+                    "Die bisherige Zugehörigkeit beginnt erst an diesem Tag. Bitte ein "
+                    "späteres Datum wählen oder im Browser korrigieren."
+                )
+            )
+        before = snapshot(dm)
+        dm.valid_until = on - datetime.timedelta(days=1)
+        dm.save()
+        record(
+            org,
+            user,
+            "update",
+            dm,
+            diff(before, snapshot(dm)),
+            person=membership.person,
+        )
+
+
+def one_primary(instance) -> None:
+    """Genau ein Hauptansprechpartner: der zuletzt gewählte bzw. der erste."""
+    from .models import ContactPerson
+
+    others = ContactPerson.objects.filter(membership_id=instance.membership_id).exclude(
+        pk=instance.pk
+    )
+    if instance.is_primary:
+        others.filter(is_primary=True).update(is_primary=False)
+    elif not others.filter(is_primary=True).exists():
+        instance.is_primary = True
+        instance.save(update_fields=["is_primary"])
