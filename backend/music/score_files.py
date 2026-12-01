@@ -15,7 +15,7 @@ from rest_framework import serializers
 from rest_framework.exceptions import NotFound
 
 from documents import notation
-from documents.views import file_response
+from documents.responses import file_response
 
 from .notation_render import check_layout, check_transpose, render
 

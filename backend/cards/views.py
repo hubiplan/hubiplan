@@ -28,11 +28,12 @@ from access.catalog import CARDS_EDIT, CARDS_VIEW
 from audit.log import record
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import rls_bypass, tenant_context
-from members.federation_views import federation_queryset, filter_federation
+from members.federation import federation_queryset, filter_federation
 from members.listing import filter_members, member_queryset
 from members.models import Membership
 from members.personsearch import ordered
-from portal.views import DepartmentScopedMixin, _portal_access
+from portal.access import _portal_access
+from portal.views import DepartmentScopedMixin
 
 from . import apple, services, wallet
 from .models import MemberCard

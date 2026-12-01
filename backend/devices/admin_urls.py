@@ -10,7 +10,7 @@ from rest_framework.routers import SimpleRouter
 
 from access.module_gate import gate_names, needs_module
 from admission import views as admission_views
-from billing import partners as partner_views
+from billing import partner_views as partner_views_views
 from billing import views as billing_views
 from bookings import views as booking_views
 from cards import views as card_views
@@ -23,7 +23,7 @@ from finance import quittung_views
 from finance import views as finance_views
 from meetings import live_views as meeting_live_views
 from meetings import views as meeting_views
-from members import honorary as honorary_views
+from members import honorary_views as honorary_views_views
 from members import jubilee_views, photo_views, workflow_views
 from members import views as member_views
 from obligations import views as obligation_views
@@ -31,13 +31,13 @@ from organizations import views as org_views
 from portal import views as portal_views
 from qualifications import views as qualification_views
 from registrations import views as registration_views
-from todos import attachments as todo_attachments
+from todos import attachment_views as todo_attachments_views
 from todos import cross_views as todo_cross_views
 from todos import reminder_views as todo_reminder_views
 from todos import remote_views as todo_remote
 from todos import series_views as todo_series_views
 from todos import views as todo_views
-from todos.event_links import EventChoicesView
+from todos.event_views import EventChoicesView
 
 from . import admin_finance, admin_members
 from .admin_api import for_app
@@ -56,7 +56,7 @@ org_router.register(
 )
 org_router.register(
     "honorary-titles",
-    for_app(honorary_views.HonoraryTitleViewSet, True),
+    for_app(honorary_views_views.HonoraryTitleViewSet, True),
     basename="app-admin-honorary-title",
 )
 # Wettbewerbe (konzepte/schiessen-android.md): lesen; erfasst wird im Standmodus
@@ -71,7 +71,7 @@ org_router.register(
 # Geschäftspartner (konzepte/geschaeftspartner.md, P5): Kontaktsuche, nur lesen
 org_router.register(
     "billing/partners",
-    for_app(partner_views.PartnerLookupViewSet, True),
+    for_app(partner_views_views.PartnerLookupViewSet, True),
     basename="app-admin-partner",
 )
 # B4 Kasse: Konten und Kategorien nur lesen, Buchungen lesen (neu nur mit Beleg, s. u.)
@@ -111,7 +111,7 @@ member_router.register(
 )
 member_router.register(
     "honorary-titles",
-    for_app(honorary_views.MemberAwardViewSet),
+    for_app(honorary_views_views.MemberAwardViewSet),
     basename="app-admin-member-honorary-title",
 )
 # Qualifikationen am Mitglied (konzepte/fehlende-funktionen): nur lesen, gepflegt im Browser
@@ -202,10 +202,12 @@ urlpatterns = [
         "todos/<int:pk>/changes/<uuid:set_id>/undo/",
         for_app(todo_cross_views.TaskUndoView).as_view(),
     ),
-    path("todos/<int:pk>/attachments/", for_app(todo_attachments.AttachmentListView).as_view()),
+    path(
+        "todos/<int:pk>/attachments/", for_app(todo_attachments_views.AttachmentListView).as_view()
+    ),
     path(
         "todos/<int:pk>/attachments/<int:att_id>/",
-        for_app(todo_attachments.AttachmentDetailView).as_view(),
+        for_app(todo_attachments_views.AttachmentDetailView).as_view(),
     ),
     path("todos/<int:pk>/series/", for_app(todo_series_views.SeriesView).as_view()),
     path("todos/<int:pk>/reminders/", for_app(todo_reminder_views.ReminderSettingsView).as_view()),

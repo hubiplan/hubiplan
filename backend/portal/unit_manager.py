@@ -93,7 +93,7 @@ def setup_unit_manager(
 
         workspace_role = None
         if unit.own_workspace:
-            from organizations.views import DEFAULT_BOARD_ROLE, ensure_workspace_role
+            from organizations.workspace_role import DEFAULT_BOARD_ROLE, ensure_workspace_role
 
             ensure_workspace_role(unit)
             with tenant_context(unit.pk):

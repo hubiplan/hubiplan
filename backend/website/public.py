@@ -1171,7 +1171,7 @@ class SiteView:
 
     def unit_sections(self, text: WebsiteText | None) -> list[dict]:
         from .home import UNIT_BUILTINS, normalize_unit, resolve
-        from .public_views import event_entry
+        from .public_data import event_entry
 
         sections = normalize_unit(text.published_sections if text else [])
         return resolve(self, sections, UNIT_BUILTINS, event_entry, builtin_on=True)
@@ -1688,7 +1688,7 @@ class SiteView:
 
     def page_sections(self, t: WebsiteText) -> list[dict]:
         from .home import PAGE_BUILTINS, normalize_page, resolve
-        from .public_views import event_entry
+        from .public_data import event_entry
 
         return resolve(self, normalize_page(t.published_sections), PAGE_BUILTINS, event_entry)
 

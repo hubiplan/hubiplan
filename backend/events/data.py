@@ -293,7 +293,7 @@ def event_data(event: Event, viewer: services.Viewer, base: str) -> dict:
 
 def circular_links(event: Event, viewer: services.Viewer) -> dict:
     """Rundschreiben zu diesem Termin und ob man eines schreiben darf (Bearbeitende)."""
-    from circulars.views import can_circulate
+    from circulars.from_event import can_circulate
 
     if "circulars" not in (viewer.org.enabled_modules or []):
         return {}

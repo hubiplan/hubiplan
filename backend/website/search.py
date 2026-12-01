@@ -167,7 +167,7 @@ def build_index(site, events) -> list[dict]:
     eigene Beiträge, Alben, Dokumente, Termine (wie die Treffer)."""
     website = site.site
     from . import home
-    from .public_views import event_entry
+    from .public_data import event_entry
 
     entries: list[dict] = []
     for s in home.public(site, website.home(), event_entry):

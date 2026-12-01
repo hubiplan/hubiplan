@@ -211,7 +211,7 @@ def test_guest_notices_only_after_explicit_send_and_no_duplicates(c, guest, monk
 
 
 def test_rotation_between_lookup_and_lock_invalidates_old_bearer(c, guest, monkeypatch):
-    from music.guest import GuestPerformanceView
+    from music.guest_views import GuestPerformanceView
 
     g = guest
     token = invited(c, g)

@@ -196,7 +196,7 @@ def preview(org, path, file_name: str) -> dict:
     if len(rows) > MAX_ROWS:
         return {"error": f"Höchstens {MAX_ROWS} Zeilen je Datei.", "rows": []}
     matcher = Matcher(org)
-    from .views import origin_choices
+    from .origins import origin_choices
 
     origins = {_plain(o.name): o for o in origin_choices(org)}
     dignities = {

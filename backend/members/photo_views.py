@@ -28,28 +28,11 @@ from organizations.theme import effective_theme
 
 from . import photos, services
 from .models import Membership
+from .photo_info import photo_info
 from .photo_models import MemberPhoto, PhotoUploadLink, hash_token
 from .views import _ClubMixin
 
 LINK_DAYS = 14
-
-
-def photo_info(membership: Membership, org_id: int) -> dict:
-    """Foto-Angaben für die Mitgliedsakte."""
-    result = {"approved": None, "pending": None}
-    for photo in MemberPhoto.objects.filter(membership=membership):
-        version = int(photo.updated_at.timestamp())
-        base = (
-            f"/api/orgs/{org_id}/members/{membership.pk}/photo/?status={photo.status}&v={version}"
-        )
-        result[photo.status] = {
-            "url": base,
-            "thumbnail_url": f"{base}&size=thumb",
-            "source": photo.source,
-            "source_label": photo.get_source_display(),
-            "uploaded_at": photo.updated_at,
-        }
-    return result
 
 
 class _PhotoView(_ClubMixin, APIView):
@@ -440,7 +423,7 @@ RATE_PORTAL = (5, 600)  # 5 Uploads je 10 Minuten und Konto
 class _PortalPhotoMixin:
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        from portal.views import _portal_access
+        from portal.access import _portal_access
 
         self.access = _portal_access(request.user, kwargs["access_id"])
         self.club = self.access.organization

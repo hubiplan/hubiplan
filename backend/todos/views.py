@@ -1,7 +1,6 @@
 """Aufgaben im Browser und über dieselbe Fachlogik in der App."""
 
 import datetime
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from django.db import transaction
 from django.shortcuts import get_object_or_404
@@ -16,40 +15,8 @@ from core.tenancy import user_view
 
 from .access import can_delete, can_edit, can_take_over, local_task, scope_for, visible
 from .models import Todo, TodoPreference
+from .serializers import TodoInput
 from .sharing import eligible_users, log_change, replace_shares, transfer_owner
-
-
-class ShareInput(serializers.Serializer):
-    target_org = serializers.IntegerField(required=False, min_value=1)
-    target_department = serializers.IntegerField(required=False, allow_null=True, min_value=1)
-    user = serializers.IntegerField(required=False, min_value=1)
-    role = serializers.IntegerField(required=False, min_value=1)
-    level = serializers.ChoiceField(choices=["view", "edit"], default="view")
-    responsible = serializers.BooleanField(default=False)
-
-
-class TodoInput(serializers.Serializer):
-    event = serializers.IntegerField(required=False, allow_null=True, min_value=1)
-    per_unit = serializers.BooleanField(required=False)
-    local_note = serializers.CharField(required=False, allow_blank=True, max_length=50000)
-    following = serializers.BooleanField(required=False)
-    shares = ShareInput(many=True, required=False)
-    owner = serializers.IntegerField(required=False, min_value=1)
-    title = serializers.CharField(max_length=200, required=False)
-    description = serializers.CharField(allow_blank=True, required=False, max_length=50000)
-    due_date = serializers.DateField(allow_null=True, required=False)
-    due_time = serializers.TimeField(allow_null=True, required=False)
-    timezone = serializers.CharField(required=False, max_length=64)
-    version = serializers.IntegerField(required=False, min_value=1)
-    status = serializers.ChoiceField(choices=["open", "done"], required=False)
-    deleted = serializers.BooleanField(required=False)
-
-    def validate_timezone(self, value):
-        try:
-            ZoneInfo(value)
-        except (ZoneInfoNotFoundError, ValueError) as exc:
-            raise serializers.ValidationError(gettext("Ungültige Zeitzone.")) from exc
-        return value
 
 
 def data_for(todo, user, scope):
@@ -58,7 +25,7 @@ def data_for(todo, user, scope):
     from .event_links import event_data
     from .reminders import highlight
     from .remote import completion_allowed
-    from .series_views import series_data
+    from .series_data import series_data
     from .sharing import participants
 
     return {

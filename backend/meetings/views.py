@@ -13,6 +13,7 @@ from members.models import MemberType
 
 from . import access, services
 from . import minutes as minutes_service
+from .attendance import person_name, unconfirm
 from .models import AgendaItem, Attendance, Meeting, MeetingKind, Motion, Resolution, renumber
 
 MAX_AGENDA = 60
@@ -495,15 +496,6 @@ OPEN_FOR_ATTENDANCE = (
 )
 
 
-def unconfirm(meeting) -> None:
-    """Geänderter Inhalt: Bestätigungen des Protokolls gelten nicht mehr."""
-    if meeting.chair_confirmed_at or meeting.taker_confirmed_at:
-        meeting.chair_confirmed_by = meeting.taker_confirmed_by = None
-        meeting.chair_confirmed_at = meeting.taker_confirmed_at = None
-        meeting.version += 1
-        meeting.save()
-
-
 def members_allowed(scope) -> bool:
     return "members.view" in scope.permissions
 
@@ -513,13 +505,6 @@ def require_members(scope) -> None:
         raise PermissionDenied(
             _("Für die Anwesenheitsliste ist zusätzlich das Leserecht auf Mitglieder nötig.")
         )
-
-
-def person_name(membership) -> str:
-    person = membership.person
-    if person.is_organization:
-        return person.display_name
-    return f"{person.first_name} {person.last_name}".strip()
 
 
 def delegates_of(memberships, org) -> dict[int, list[dict]]:

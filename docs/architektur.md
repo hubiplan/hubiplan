@@ -25,6 +25,15 @@ Berechnungen und alles, was auch eine Hintergrundaufgabe, die App-Schnittstelle 
 MCP-Schnittstelle braucht, gehören in `services.py` oder ein Fachmodul des Bereichs. So lässt
 es sich ohne HTTP testen und wiederverwenden.
 
+**Fachmodule importieren nicht aus Dateien mit Views.** Braucht ein Fachmodul, eine
+Hintergrundaufgabe oder ein anderer Bereich eine Funktion, die in einer View-Datei steht, zieht
+sie in ein Fachmodul um (`customfields/definitions.py`, `website/public_data.py`). Enthält ein
+Fachmodul eine einzelne View, bekommt die View eine eigene Datei daneben
+(`organizations/addresses.py` und `addresses_views.py`, `music/scores.py` und `score_views.py`).
+Als View-Datei zählt jede Datei mit einer View-Klasse, gleich wie sie heißt. Ausgenommen sind
+nur die Adressdateien (`urls.py`, `*_urls.py`), die Views einbinden, und die KI-Schnittstelle
+(`mcpserver`), die Views aufruft wie eine Anfrage von außen, damit dieselben Rechte gelten.
+
 Die View bleibt der Ort für die Klammer um den ganzen Vorgang: Eine ändernde View-Methode
 läuft in einer Transaktion (`@transaction.atomic`), damit Fachänderung und Protokolleintrag
 gemeinsam gespeichert werden oder gar nicht. Dienste prüfen keine Rechte; sie bekommen die
@@ -80,7 +89,8 @@ Speicher für Dateien (`core/privatefiles.py`).
 ### Wächter
 
 `backend/tests/test_architektur.py` schlägt bei jedem Import gegen die Schichtrichtung fehl; es
-gibt keine Ausnahmen. `backend/tests/test_schicht_anmeldungen.py` hält fest, dass jede Anmeldung
+gibt keine Ausnahmen. Derselbe Test schlägt fehl, wenn eine Datei ohne Views aus einer Datei mit
+Views importiert. `backend/tests/test_schicht_anmeldungen.py` hält fest, dass jede Anmeldung
 einer höheren Schicht bei einer tieferen vorhanden ist: Fehlte eine, fiele eine Prüfung still weg.
 
 ## Web-Oberfläche (`frontend/src/`)

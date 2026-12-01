@@ -13,7 +13,7 @@ from django.db.models.functions import Lower
 from django.test.utils import CaptureQueriesContext
 
 from core.tenancy import rls_bypass
-from members.federation_views import federation_queryset, filter_federation
+from members.federation import federation_queryset, filter_federation
 from members.models import ContactDetails, Membership, Person
 from members.personsearch import filter_names, name_ids, normalize, ordered, text_key
 from members.views import filter_members, member_queryset, member_rows

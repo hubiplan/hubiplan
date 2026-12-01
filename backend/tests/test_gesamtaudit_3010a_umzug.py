@@ -99,8 +99,8 @@ def test_jobgrenze(club, c):
     # B-V03: höchstens zwei laufende vollständige Exporte/Importe je Organisation
     from rest_framework.exceptions import Throttled
 
+    from datatransfer.exports import start_export
     from datatransfer.models import TransferJob
-    from datatransfer.views import start_export
 
     with rls_bypass():
         for _ in range(2):

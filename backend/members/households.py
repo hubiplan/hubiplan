@@ -228,7 +228,7 @@ def suggestions(org, limit: int = 50) -> dict:
     Familienhaushalt sind. Nur Vorschläge; angelegt wird nichts. Mitglieder ohne Anschrift
     oder mit Platzhalter (z. B. „00000 UNBEKANNT“) kommen nicht in Vorschläge, sondern in
     ``missing_address``, damit die Anschrift nachgetragen werden kann."""
-    from .views import member_queryset, member_rows
+    from .listing import member_queryset, member_rows
 
     members = list(
         member_queryset(org)

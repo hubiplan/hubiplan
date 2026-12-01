@@ -581,8 +581,8 @@ def invite(entry, event: Event, action: str, room: str = "") -> tuple[dict | Non
     """Rundschreiben nach dem Muster des Verteilers. Gibt Zahlen und ggf. Problem zurück."""
     from circulars import recipients as rcp
     from circulars import services
+    from circulars.from_event import event_text
     from circulars.models import Circular
-    from circulars.views import event_text
 
     ml = entry.mailing_list
     pattern = ml.pattern
@@ -614,7 +614,7 @@ def invite(entry, event: Event, action: str, room: str = "") -> tuple[dict | Non
                 created_by=entry.user,
             )
             if action == NEW:
-                from circulars.views import copy_event_attachments
+                from circulars.from_event import copy_event_attachments
 
                 copy_event_attachments(event, circular)
             errors = services.problems(circular)

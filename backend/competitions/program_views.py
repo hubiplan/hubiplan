@@ -10,7 +10,7 @@ from rest_framework.exceptions import ValidationError
 
 from access.api_base import AuditMixin, revalidate
 
-from . import target_views, targets
+from . import hits, target_views, targets
 from .models import Competition, Score, Scoring, ShootingProgram
 from .views import ScoringSerializer, _Mixin
 
@@ -68,7 +68,7 @@ class ProgramSerializer(serializers.ModelSerializer):
             raise ValidationError(
                 {"custom_target": gettext("Bitte die Maße der eigenen Scheibe angeben.")}
             )
-        if get("shots") is not None and not 1 <= get("shots") <= target_views.MAX_HITS:
+        if get("shots") is not None and not 1 <= get("shots") <= hits.MAX_HITS:
             raise ValidationError({"shots": gettext("Bitte 1 bis 200 Schüsse angeben.")})
         if (
             self.instance

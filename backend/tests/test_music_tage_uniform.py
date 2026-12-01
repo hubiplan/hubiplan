@@ -262,7 +262,7 @@ def test_tag_mit_eigener_abrechnung_bleibt_eigenstaendig(c, club, festival):
 
 
 def test_art_auf_der_webseite(club, music):
-    from website.public_views import _performance_kind
+    from website.public_data import _performance_kind
 
     _, event = music
     with tenant_context(club.pk):

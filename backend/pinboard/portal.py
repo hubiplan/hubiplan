@@ -23,7 +23,7 @@ from .views import create_notice, photo_response, prefix_of, update_notice
 
 
 def portal_access(user, access_id):
-    from portal.views import _portal_access
+    from portal.access import _portal_access
 
     with user_view(user.pk):
         access = _portal_access(user, access_id)

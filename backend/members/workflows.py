@@ -927,7 +927,7 @@ def erase_history(membership: Membership, *, listed: bool = False) -> dict[str, 
     erfasst, wird auch ihr Name anonymisiert."""
     from competitions.models import AwardGrant
     from honors.models import Companion, Reign, ReignPhoto
-    from honors.views import _remove_photo
+    from honors.photos import _remove_photo
     from qualifications.models import Qualification
 
     from .auskunft import _org_ids

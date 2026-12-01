@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
-from django.http import FileResponse, Http404
+from django.http import Http404
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext
@@ -22,10 +22,12 @@ from core import virenscan
 from core.tenancy import rls_bypass, scope_of, set_rls
 from members.models import DepartmentMembership, today
 from organizations.models import Department, Organization
-from portal.views import DepartmentScopedMixin, _portal_access
+from portal.access import _portal_access
+from portal.views import DepartmentScopedMixin
 
 from . import services
 from .models import Document, DocumentVersion, Folder
+from .responses import file_response
 
 V = Folder.Visibility
 
@@ -88,20 +90,6 @@ def folder_data(request, folder: Folder, docs: list[Document], base: str, manage
     if manage:
         data["public_url"] = public_url(request, folder)
     return data
-
-
-def file_response(request, version: DocumentVersion, cache: str = "private") -> FileResponse:
-    virenscan.ensure_released(version.file)
-    inline = version.content_type in services.INLINE_TYPES
-    response = FileResponse(
-        version.file.open("rb"),
-        content_type=version.content_type,
-        as_attachment=not inline or request.query_params.get("download") == "1",
-        filename=version.name,
-    )
-    response["Cache-Control"] = f"{cache}, max-age=300"
-    response["X-Content-Type-Options"] = "nosniff"
-    return response
 
 
 class FolderSerializer(serializers.Serializer):

@@ -71,6 +71,7 @@ from organizations.theme import effective_theme
 from organizations.tree import UnitTree, subtree_ids
 
 from . import cancellation, services
+from .access import _portal_access
 from .models import CancellationRequest, ChangeRequest, LoginLink, PortalAccess, hash_token
 
 # --- Vereinsseite: Zugänge und Datenänderungen ---
@@ -829,13 +830,6 @@ class DepartmentHolderEndView(DepartmentScopedMixin, APIView):
 
 
 # --- Mitgliederbereich ---
-
-
-def _portal_access(user, access_id: int) -> PortalAccess:
-    access = next((a for a in services.portal_accesses(user) if a.pk == int(access_id)), None)
-    if access is None:
-        raise NotFound()
-    return access
 
 
 def _bookings_enabled(club) -> bool:

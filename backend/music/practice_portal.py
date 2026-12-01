@@ -15,7 +15,7 @@ from documents.models import Document
 from events import recurrence
 from members.models import DepartmentMembership
 from organizations.tree import with_ancestors
-from portal.views import _portal_access
+from portal.access import _portal_access
 
 from . import score_files
 from .availability import Availability, interval
