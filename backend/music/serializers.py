@@ -8,7 +8,7 @@ from rest_framework import serializers
 from events import services
 
 from .availability import ensure_performance
-from .models import Assignment, Musician, Performance, Position
+from .models import Assignment, Musician, MusicianAbsence, Performance, Position
 
 
 def accepted(performance) -> bool:
@@ -211,3 +211,26 @@ def performance_visible(view, performance) -> bool:
         and "events.view" in view.org_permissions
         and "events" in view.org.enabled_modules
     )
+
+
+class AbsenceSerializer(ScopedSerializer):
+    class Meta:
+        model = MusicianAbsence
+        fields = ["id", "musician", "starts_at", "ends_at", "version"]
+
+    def validate(self, attrs):
+        attrs = super().validate(attrs)
+        musician = attrs.get("musician", getattr(self.instance, "musician", None))
+        if self.instance and musician.pk != self.instance.musician_id:
+            raise serializers.ValidationError(
+                gettext("Bestehende Verknüpfungen können nicht umgehängt werden.")
+            )
+        start = attrs.get("starts_at", getattr(self.instance, "starts_at", None))
+        end = attrs.get("ends_at", getattr(self.instance, "ends_at", None))
+        if end <= start:
+            raise serializers.ValidationError(
+                gettext("Das Ende der Abwesenheit muss nach dem Beginn liegen.")
+            )
+        if not musician.active:
+            raise serializers.ValidationError(gettext("Dieser Musiker ist inaktiv."))
+        return attrs

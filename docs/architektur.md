@@ -34,6 +34,14 @@ Als View-Datei zählt jede Datei mit einer View-Klasse, gleich wie sie heißt. A
 nur die Adressdateien (`urls.py`, `*_urls.py`), die Views einbinden, und die KI-Schnittstelle
 (`mcpserver`), die Views aufruft wie eine Anfrage von außen, damit dieselben Rechte gelten.
 
+**View-Methoden bleiben kurz: höchstens 60 Zeilen.** Die View liest die Eingabe, prüft Rechte,
+Sperren und den Versionsstand und baut die Antwort. Den Ablauf dazwischen ruft sie in einem
+Fachmodul auf (`todos/changes.py`, `music/settlement_actions.py`, `expenses/transfer_runs.py`).
+Länger sein darf eine Methode nur, wenn sie keinen Fachablauf schreibt: Sie bereitet eine Ausgabe
+auf, prüft eine Eingabe, spricht ein Anmelde- oder Signaturprotokoll oder verteilt nur an
+vorhandene Fachfunktionen. Diese Ausnahmen stehen mit Grund in `LANGE_VIEW_METHODEN`
+(`backend/tests/architektur.py`).
+
 Die View bleibt der Ort für die Klammer um den ganzen Vorgang: Eine ändernde View-Methode
 läuft in einer Transaktion (`@transaction.atomic`), damit Fachänderung und Protokolleintrag
 gemeinsam gespeichert werden oder gar nicht. Dienste prüfen keine Rechte; sie bekommen die
@@ -90,7 +98,9 @@ Speicher für Dateien (`core/privatefiles.py`).
 
 `backend/tests/test_architektur.py` schlägt bei jedem Import gegen die Schichtrichtung fehl; es
 gibt keine Ausnahmen. Derselbe Test schlägt fehl, wenn eine Datei ohne Views aus einer Datei mit
-Views importiert. `backend/tests/test_schicht_anmeldungen.py` hält fest, dass jede Anmeldung
+Views importiert, wenn eine View-Methode länger als 60 Zeilen ist und nicht in der Liste der
+begründeten Ausnahmen steht, oder wenn eine Ausnahme nicht mehr nötig ist.
+`backend/tests/test_schicht_anmeldungen.py` hält fest, dass jede Anmeldung
 einer höheren Schicht bei einer tieferen vorhanden ist: Fehlte eine, fiele eine Prüfung still weg.
 
 ## Web-Oberfläche (`frontend/src/`)

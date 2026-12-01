@@ -226,3 +226,73 @@ def _notify_end(club, household, link, until) -> None:
         contact = contact_for(person, club)
         if contact and contact.email:
             mail.send(contact.email, subject, to_member, organization=club, fail_silently=True)
+
+
+def report_employee(club, user, household, v: dict) -> None:
+    """Mitarbeiter melden: Einladung zum Online-Antrag an dessen Adresse, mit Mengengrenzen."""
+    from urllib.parse import quote
+
+    from admission.models import ApplicationForm
+    from audit.log import record
+    from core.ratelimit import too_many
+    from organizations.addresses import base_url
+
+    form = ApplicationForm.objects.filter(organization=club).first()
+    if form is None or not form.enabled:
+        raise serializers.ValidationError(
+            {
+                "detail": gettext(
+                    "Der Verein hat keinen Online-Antrag eingeschaltet. Bitte meldet "
+                    "Mitarbeiter direkt beim Verein."
+                )
+            }
+        )
+    # Mengengrenzen: Sonst ließe sich über die Meldung im Namen des Vereins beliebig
+    # viel Post an fremde Adressen schicken (Gesamtaudit 13.11. S-01)
+    address = hashlib.sha256(v["email"].encode()).hexdigest()[:32]
+    if too_many(f"firma-meldung:mail:{club.pk}:{address}", 1, DAY):
+        raise serializers.ValidationError(
+            {
+                "email": gettext(
+                    "An diese Adresse ging heute schon eine Meldung. Bitte morgen erneut."
+                )
+            }
+        )
+    if too_many(f"firma-meldung:firma:{household.pk}", REPORTS_PER_COMPANY, DAY) or too_many(
+        f"firma-meldung:verein:{club.pk}", REPORTS_PER_CLUB, DAY
+    ):
+        raise serializers.ValidationError(
+            {
+                "detail": gettext(
+                    "Heute wurden schon sehr viele Mitarbeiter gemeldet. Bitte morgen "
+                    "erneut oder direkt beim Verein melden."
+                )
+            }
+        )
+    token = invite_token(household, v["email"], v["first_name"], v["last_name"])
+    url = f"{base_url(club)}/mitglied-werden/{form.public_key}?firma={quote(token)}"
+    with language_of_org(club):
+        subject = gettext("Mitgliedsantrag bei {club}").format(club=club.name)
+        body = gettext(
+            "Guten Tag {first_name} {last_name},\n\n"
+            "{company} hat Sie bei {club} als Mitglied angemeldet und zahlt Ihren "
+            "Mitgliedsbeitrag. Bitte ergänzen Sie Ihre Angaben im Online-Antrag und "
+            "bestätigen Sie ihn per Mail:\n\n{url}\n\n"
+            "Der Link gilt {days} Tage. Möchten Sie nicht Mitglied werden, müssen Sie "
+            "nichts tun.\n\nViele Grüße\n{club}\n"
+        ).format(
+            first_name=v["first_name"],
+            last_name=v["last_name"],
+            company=household.name,
+            club=club.name,
+            url=url,
+            days=INVITE_DAYS,
+        )
+    mail.send(v["email"], subject, body, organization=club, kind="company_report")
+    record(
+        club,
+        user,
+        "update",
+        household,
+        {"Mitarbeiter gemeldet": [None, f"{v['first_name']} {v['last_name']}"]},
+    )

@@ -246,3 +246,45 @@ class OwnScoreFile(APIView):
                 raise NotFound()
             # Fassungskennung (ETag), eigene Stimme aus Partituren, PDF/MIDI aus Notensatz
             return score_files.respond(request, link, version)
+
+
+def change_own_absence(org, user, musician, row, action: str, data) -> dict:
+    """Eigene Abwesenheit speichern oder löschen (Mitgliederbereich). Rückgabe: die Antwort."""
+    from types import SimpleNamespace
+
+    from rest_framework.exceptions import NotFound
+
+    from audit.log import record
+
+    from .serializers import AbsenceSerializer
+
+    if action == "delete":
+        if row is None:
+            raise NotFound()
+        record(org, user, "delete", row, {"Abwesenheit": [row.pk, None]})
+        row.delete()
+        return {"ok": True}
+    serializer = AbsenceSerializer(
+        row,
+        data={
+            "musician": musician.pk,
+            "starts_at": data.get("starts_at"),
+            "ends_at": data.get("ends_at"),
+        },
+        context={"view": SimpleNamespace(org=org)},
+    )
+    serializer.is_valid(raise_exception=True)
+    row = serializer.save(organization=org)
+    record(
+        org,
+        user,
+        "update",
+        row,
+        {
+            "Abwesenheit": [
+                None,
+                {"starts_at": row.starts_at.isoformat(), "ends_at": row.ends_at.isoformat()},
+            ]
+        },
+    )
+    return dict(serializer.data)

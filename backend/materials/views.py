@@ -16,11 +16,9 @@ from core.csvsafe import safe_csv_cell
 
 from . import access, services
 from .models import (
-    MaterialDocumentLink,
     MaterialEventLink,
     MaterialItem,
     MaterialPhoto,
-    MaterialTodoLink,
 )
 from .serializers import EventInput, ItemInput, effective_links, item_data
 
@@ -322,59 +320,7 @@ class LinksView(Base):
         remove = request.data.get("remove") is True
         if item.condition == "retired" and not remove:
             raise ValidationError(_("Ausgesondertes Material kann nicht neu zugeordnet werden."))
-        kind = request.data.get("type")
-        if kind == "event":
-            if remove:
-                link = get_object_or_404(
-                    item.event_links,
-                    pk=request.data.get("id"),
-                    event__in=access.events(request.user, self.scope),
-                )
-                if link.kind == "series":
-                    item.event_links.filter(event=link.event, kind="exclude").delete()
-                link.delete()
-                if not item.purpose and not item.event_links.exclude(kind="exclude").exists():
-                    raise ValidationError(_("Bitte zuerst einen Verwendungszweck angeben."))
-            else:
-                form = EventInput(
-                    data=request.data,
-                    context={"scope": self.scope, "user": request.user},
-                )
-                form.is_valid(raise_exception=True)
-                row = form.validated_data
-                if (
-                    row["kind"] == "exclude"
-                    and not item.event_links.filter(event=row["event"], kind="series").exists()
-                ):
-                    raise ValidationError(_("Bitte zuerst die Terminreihe zuordnen."))
-                if row["kind"] in ("exclude", "occurrence"):
-                    item.event_links.filter(
-                        event=row["event"],
-                        original_start=row["original_start"],
-                        kind__in=["exclude", "occurrence"],
-                    ).delete()
-                MaterialEventLink.objects.update_or_create(
-                    **services.scope_values(item),
-                    event=row["event"],
-                    kind=row["kind"],
-                    original_start=row.get("original_start"),
-                    defaults=row,
-                )
-        elif kind in ("todo", "document"):
-            target_id = serializers.IntegerField(min_value=1).run_validation(request.data.get("id"))
-            if kind == "todo":
-                services.validate_todos([target_id], request.user, self.scope)
-                model, field = MaterialTodoLink, "todo_id"
-            else:
-                get_object_or_404(access.documents(self.scope), pk=target_id)
-                model, field = MaterialDocumentLink, "document_id"
-            args = {**services.scope_values(item), field: target_id}
-            if remove:
-                model.objects.filter(**args).delete()
-            else:
-                model.objects.get_or_create(**args)
-        else:
-            raise ValidationError(_("Ungültige Auswahl."))
+        services.change_link(item, request.user, self.scope, request.data, remove)
         services.changed(item, request.user, before, "links")
         return Response(self.data(item))
 

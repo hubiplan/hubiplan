@@ -15,7 +15,8 @@ from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
 
-from .models import Competition, Placing, Scoring, Starter, Team
+from .models import Competition, Scoring, Starter, Team
+from .placings import set_placing
 from .starters import _check_decimals, _decimal
 from .views import _Mixin
 
@@ -160,29 +161,13 @@ class PlacingView(_ForeignMixin, APIView):
         if value is not None:
             _check_decimals(value, scoring.decimals, "value")
         note = str(data.get("note") or "").strip()[:200]
-        existing = Placing.objects.filter(scoring=scoring, **target).first()
-        if place is None and value is None and not note:
-            if existing:
-                record(self.org, request.user, "delete", existing, diff(snapshot(existing), {}))
-                existing.delete()
+        placing = set_placing(self.org, request.user, comp, scoring, target, place, value, note)
+        if placing is None:
             return Response({"place": None, "value": None, "note": ""})
-        before = snapshot(existing) if existing else {}
-        if existing is None:
-            existing = Placing(organization=self.org, scoring=scoring, **target)
-        existing.place = place
-        existing.value = value
-        existing.note = note
-        existing.save()
-        changes = diff(before, snapshot(existing))
-        if changes:
-            record(self.org, request.user, "update" if before else "create", existing, changes)
-        if comp.status == Competition.Status.PREPARATION:
-            comp.status = Competition.Status.RUNNING
-            comp.save(update_fields=["status", "updated_at"])
         return Response(
             {
-                "place": existing.place,
+                "place": placing.place,
                 "value": None if value is None else str(value),
-                "note": existing.note,
+                "note": placing.note,
             }
         )

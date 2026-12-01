@@ -4,7 +4,6 @@ import hashlib
 from decimal import Decimal
 
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.core.files.base import ContentFile
 from django.db import transaction
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
@@ -21,7 +20,7 @@ from changes import idempotency
 from core import filecheck
 from core.versioning import check_request
 from finance import einvoice
-from finance.models import Booking, Category, Project, Receipt
+from finance.models import Booking, Category, Project
 from finance.services import lock_bank_sources
 from finance.views import FinanceMixin
 
@@ -626,60 +625,7 @@ class IncomingInvoiceViewSet(FinanceMixin, viewsets.ReadOnlyModelViewSet):
         )
         if item.booking_id == booking.pk:
             return Response(self.get_serializer(item).data)
-        if item.booking_id or item.status != "approved":
-            raise serializers.ValidationError(
-                gettext(
-                    "Bitte die Rechnung zuerst freigeben; eine Zuordnung ist nur einmal möglich."
-                )
-            )
-        from finance import services
-
-        try:
-            services.ensure_open(self.org, date=booking.date)
-        except DjangoValidationError as exc:
-            raise _as_drf(exc) from exc
-        expected_kind = "income" if item.data.get("credit_note") else "expense"
-        if (
-            hasattr(booking, "performance_expense")
-            or booking.kind != expected_kind
-            or booking.cancels_id
-            or hasattr(booking, "cancellation")
-            or item.data.get("currency") != "EUR"
-            or booking.amount != Decimal(item.data["payable"])
-            or IncomingInvoice.objects.filter(booking=booking).exists()
-        ):
-            raise serializers.ValidationError(
-                gettext(
-                    "Buchungsart, Währung oder Betrag passen nicht, "
-                    "oder die Buchung ist bereits zugeordnet."
-                )
-            )
-        item.booking = booking
-        item.save(update_fields=["booking"])
-        if item.partner_id and not booking.partner_id:
-            # Konzept P3: die Buchung übernimmt den Geschäftspartner
-            booking.partner_id = item.partner_id
-            booking.save(update_fields=["partner"])
-        # Eigene unveränderte Kopie: unterschiedliche Fristen dürfen nicht das
-        # Original im Rechnungseingang über den Kassenbeleg entfernen.
-        receipt = Receipt(
-            organization=self.org,
-            booking=booking,
-            name=item.name,
-            content_type=item.content_type,
-            size=item.original.size,
-            uploaded_by=request.user,
-            # Von Hand eingetragene Angaben sind keine ausgelesene E-Rechnung
-            einvoice={} if incoming_import.is_plain(item) else item.data,
-        )
-        with item.original.open("rb") as stream:
-            receipt.file.save(
-                f"invoice.{incoming_import.extension(item.content_type)}",
-                ContentFile(stream.read()),
-                save=False,
-            )
-        receipt.save()
-        record(self.org, request.user, "update", item, {"Buchung": [None, booking.display_number]})
+        incoming_import.link_booking(self.org, request.user, item, booking)
         return Response(self.get_serializer(item).data)
 
     @action(detail=True, methods=["get"])

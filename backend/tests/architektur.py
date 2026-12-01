@@ -155,8 +155,68 @@ def aus_view_dateien() -> list[str]:
     return sorted(gefunden)
 
 
+# Eine Methode einer View-Klasse hat höchstens so viele Zeilen. Längere Abläufe gehören in ein
+# Fachmodul; die View liest die Eingabe, prüft Rechte und Sperren und baut die Antwort.
+VIEW_METHODE_MAX = 60
+# Begründete Ausnahmen: Sie schreiben keinen Fachablauf, sondern bereiten eine Ausgabe auf,
+# prüfen eine Eingabe, sprechen ein Anmelde- oder Signaturprotokoll oder verteilen nur an
+# vorhandene Fachfunktionen. Neue Einträge brauchen einen solchen Grund.
+LANGE_VIEW_METHODEN = {
+    # Ausgabe aufbereiten (lesen, nichts schreiben)
+    "website.public_views.SiteInfoView.get": "Ausgabe: Angaben der öffentlichen Webseite",
+    "website.views.WebsiteView.payload": "Ausgabe: Einstellungen der Webseite",
+    "materials.views.ListView.get": "Ausgabe: Materialliste mit Filtern und CSV",
+    "bookings.views.ListView.get": "Ausgabe: Belegungen mit Filtern",
+    "registrations.views.RegistrationExportView.get": "Ausgabe: Teilnehmerliste als Excel",
+    "music.score_views.ProgramView.get": "Ausgabe: Programm als CSV oder PDF",
+    "circulars.views._Options.get": "Ausgabe: Auswahlmöglichkeiten für Rundschreiben",
+    "partnerapi.views.EventsView.get": "Ausgabe: Termine der Partnerschnittstelle",
+    "feeproofs.views.OverviewView.get": "Ausgabe: Übersicht der Nachweise",
+    "members.open_task_views.OpenTasksView.get": "Ausgabe: sammelt die offenen Vorgänge",
+    "finance.views.BookingViewSet.get_queryset": "Ausgabe: Filter der Buchungsliste",
+    # Eingabe prüfen und auflösen
+    "partnerapi.manage_views._Writer.cleaned": "Eingabe: Angaben eines Partnerzugangs prüfen",
+    "billing.views.InvoiceViewSet._recipient": "Eingabe: Empfänger der Rechnung auflösen",
+    "billing.views.MandateViewSet.create": "Eingabe: Zahler auflösen, dann sepa.create_mandate",
+    # Anmelde- und Signaturprotokoll
+    "devices.admin_api_views.AdminUnlockView.post": "Protokoll: Verwaltung in der App freischalten",
+    "devices.views.PairView.post": "Protokoll: Gerät mit Code oder Anmeldelink verbinden",
+    "peering.server._Signed.post": "Protokoll: Unterschrift und Paket einer Partnerinstanz",
+    # Verteilt nur an vorhandene Fachfunktionen
+    "finance.bank_views.BankLineViewSet.assign": "verteilt an bank_import",
+    "events.views._EventDetail.patch": "verteilt an Folgen der Terminänderung",
+}
+
+
+def lange_view_methoden() -> dict[str, int]:
+    """Methoden von View-Klassen über ``VIEW_METHODE_MAX`` Zeilen, mit Zeilenzahl."""
+    module = _module()
+    klassen = [k for _, baum in module.values() for k in baum.body if isinstance(k, ast.ClassDef)]
+    views = set(VIEW_BASEN)
+    while True:
+        neu = {k.name for k in klassen if _basen(k) & views} - views
+        if not neu:
+            break
+        views |= neu
+    gefunden = {}
+    for name, (_, baum) in module.items():
+        for klasse in baum.body:
+            if not (isinstance(klasse, ast.ClassDef) and _basen(klasse) & views):
+                continue
+            for methode in klasse.body:
+                if isinstance(methode, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    zeilen = methode.end_lineno - methode.lineno + 1
+                    if zeilen > VIEW_METHODE_MAX:
+                        gefunden[f"{name}.{klasse.name}.{methode.name}"] = zeilen
+    return gefunden
+
+
 def messen() -> dict:
-    return {"rueckwaerts": rueckwaerts(), "aus_view_dateien": aus_view_dateien()}
+    return {
+        "rueckwaerts": rueckwaerts(),
+        "aus_view_dateien": aus_view_dateien(),
+        "lange_view_methoden": sorted(set(lange_view_methoden()) - set(LANGE_VIEW_METHODEN)),
+    }
 
 
 if __name__ == "__main__":

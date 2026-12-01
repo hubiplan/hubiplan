@@ -487,35 +487,12 @@ class CashReceiptViewSet(
     def from_invoice(self, request, org_id: int, invoice_id: str):
         """Entwurf zur Barzahlung einer Rechnung: ``{account, amount?}`` (ohne Betrag: Rest)."""
         from billing.models import Invoice
-        from billing.services import settings_for
 
         if "billing" not in (self.org.enabled_modules or []):
             raise serializers.ValidationError(gettext("Beiträge sind nicht freigeschaltet."))
         invoice = get_object_or_404(Invoice, organization=self.org, pk=invoice_id)
-        if invoice.status != Invoice.Status.OPEN or invoice.outstanding <= 0:
-            raise serializers.ValidationError(gettext("Die Rechnung ist nicht offen."))
-        cfg = settings_for(self.org)
-        if cfg.category is None:
-            raise serializers.ValidationError(
-                gettext(
-                    "Bitte unter Beiträge → Einstellungen eine Kategorie für "
-                    "Beitragszahlungen wählen."
-                )
-            )
         data = request.data if isinstance(request.data, dict) else {}
-        amount = data.get("amount")
-        name_lines = invoice.recipient_name.splitlines()
-        values = {
-            "direction": CashReceipt.Direction.IN,
-            "counterparty_name": name_lines[0] if name_lines else "Unbekannt",
-            "counterparty_address": invoice.recipient_address,
-            "email": invoice.recipient_email or "",
-            "amount": amount if amount not in (None, "") else str(invoice.outstanding),
-            "purpose": f"{invoice.subject} ({invoice.display_number})"[:200],
-            "account": data.get("account"),
-            "category": cfg.category_id,
-            "project": invoice.project_id,
-        }
+        values = quittung.invoice_draft_values(self.org, invoice, data)
         ser = self.get_serializer(data=values)
         ser.is_valid(raise_exception=True)
         if ser.validated_data["amount"] > invoice.outstanding:

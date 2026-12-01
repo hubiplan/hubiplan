@@ -30,6 +30,7 @@ from core.ratelimit import TooMany, too_many
 from organizations.platform_public import instance_name
 from outbox import mail
 
+from . import notices
 from .deletion import blockers as deletion_blockers
 from .deletion import delete_account
 from .models import EmailChange, User
@@ -159,36 +160,7 @@ class PasswordView(APIView):
         # bestehenden Passworts werden auch alle App-Geräte abgemeldet (wie beim Reset);
         # beim erstmaligen Festlegen bleiben sie, denn es gab kein altes Passwort.
         secure_account(user, devices=had_password, request=request)
-        with language_of(user):
-            if had_password:
-                subject = gettext("Ihr Passwort wurde geändert")
-                intro = gettext(
-                    "für Ihr Konto {email} bei {instanz} wurde soeben das Passwort geändert."
-                )
-            else:
-                subject = gettext("Ihr Passwort wurde festgelegt")
-                intro = gettext(
-                    "für Ihr Konto {email} bei {instanz} wurde soeben das Passwort festgelegt."
-                )
-            body = (
-                gettext("Guten Tag,")
-                + "\n\n"
-                + intro.format(email=user.email, instanz=instance_name())
-                + "\n\n"
-                + gettext(
-                    "Waren Sie das nicht? Dann setzen Sie es bitte sofort über „Passwort "
-                    "vergessen“ auf der Anmeldeseite zurück und informieren Sie den Vorstand."
-                )
-                + "\n"
-            )
-        mail.send(
-            user.email,
-            subject,
-            body,
-            kind="konto",
-            fail_silently=True,
-            language=user_language(user),
-        )
+        notices.password_changed(user, had_password)
         return Response(account_data(user))
 
 

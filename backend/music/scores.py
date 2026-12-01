@@ -11,7 +11,7 @@ from documents.models import Document
 from documents.notation import find_part
 
 from .instrument_list import InstrumentField, key
-from .models import Arrangement, Piece, ScoreDocument, ScorePart
+from .models import Arrangement, Piece, ProgramEntry, ScoreDocument, ScorePart
 from .serializers import ScopedSerializer
 
 
@@ -322,3 +322,70 @@ class ProgramInput(serializers.Serializer):
     duration_seconds = serializers.IntegerField(min_value=0, max_value=86400, allow_null=True)
     paper_format = serializers.ChoiceField(choices=["concert", "march"])
     note = serializers.CharField(max_length=500, allow_blank=True, default="")
+
+
+def change_program(org, user, performance, action: str, data) -> None:
+    """Programm eines Auftritts ändern: Punkt speichern, löschen oder alle neu ordnen."""
+    from django.shortcuts import get_object_or_404
+
+    from audit.log import record
+
+    entries = performance.program_entries
+    if action == "reorder":
+        ids = serializers.ListField(
+            child=serializers.IntegerField(min_value=1), max_length=1000
+        ).run_validation(data.get("ids"))
+        if len(set(ids)) != len(ids) or set(ids) != set(entries.values_list("pk", flat=True)):
+            raise serializers.ValidationError(
+                gettext("Bitte alle Programmpunkte genau einmal anordnen.")
+            )
+        for index, entry_id in enumerate(ids, 1):
+            entries.filter(pk=entry_id).update(position=index)
+        record(org, user, "update", performance, {"Programmreihenfolge": [None, ids]})
+    elif action == "delete":
+        entry_id = serializers.IntegerField(min_value=1).run_validation(data.get("id"))
+        entry = get_object_or_404(entries, pk=entry_id)
+        record(org, user, "delete", entry, {"Programmpunkt": [entry.pk, None]})
+        entry.delete()
+    elif action == "save":
+        serializer = ProgramInput(data=data)
+        serializer.is_valid(raise_exception=True)
+        values = dict(serializer.validated_data)
+        entry_id = values.pop("id", None)
+        arrangement_id = values.pop("arrangement")
+        if (values["kind"] == "pause") != (arrangement_id is None) or (
+            values["kind"] == "pause" and values["duration_seconds"] is None
+        ):
+            raise serializers.ValidationError(
+                gettext("Stücke benötigen ein Arrangement, Pausen eine Dauer.")
+            )
+        arrangement = (
+            get_object_or_404(Arrangement, organization=org, pk=arrangement_id)
+            if arrangement_id
+            else None
+        )
+        if arrangement and not arrangement.active:
+            raise serializers.ValidationError(gettext("Dieses Arrangement ist archiviert."))
+        entry = (
+            get_object_or_404(entries, pk=entry_id)
+            if entry_id
+            else ProgramEntry(
+                organization=org, performance=performance, position=entries.count() + 1
+            )
+        )
+        for key, value in values.items():
+            setattr(entry, key, value)
+        entry.arrangement = arrangement
+        entry.save()
+        record(
+            org,
+            user,
+            "update" if entry_id else "create",
+            entry,
+            {"Programmpunkt": [None, {**values, "arrangement": arrangement_id}]},
+        )
+    else:
+        raise serializers.ValidationError(gettext("Unbekannte Programmänderung."))
+    for index, entry in enumerate(entries.all(), 1):
+        if entry.position != index:
+            entries.filter(pk=entry.pk).update(position=index)

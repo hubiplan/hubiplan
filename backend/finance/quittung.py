@@ -378,3 +378,34 @@ def send(receipt: CashReceipt, email: str | None = None) -> bool:
         receipt.sent_at = timezone.now()
         receipt.save(update_fields=["email", "sent_at", "updated_at"])
     return sent
+
+
+def invoice_draft_values(org, invoice, data: dict) -> dict:
+    """Angaben für den Quittungsentwurf zur Barzahlung einer Rechnung (ohne Betrag: der Rest)."""
+    from rest_framework import serializers
+
+    from billing.models import Invoice
+    from billing.services import settings_for
+
+    if invoice.status != Invoice.Status.OPEN or invoice.outstanding <= 0:
+        raise serializers.ValidationError(gettext("Die Rechnung ist nicht offen."))
+    cfg = settings_for(org)
+    if cfg.category is None:
+        raise serializers.ValidationError(
+            gettext(
+                "Bitte unter Beiträge → Einstellungen eine Kategorie für Beitragszahlungen wählen."
+            )
+        )
+    amount = data.get("amount")
+    name_lines = invoice.recipient_name.splitlines()
+    return {
+        "direction": CashReceipt.Direction.IN,
+        "counterparty_name": name_lines[0] if name_lines else "Unbekannt",
+        "counterparty_address": invoice.recipient_address,
+        "email": invoice.recipient_email or "",
+        "amount": amount if amount not in (None, "") else str(invoice.outstanding),
+        "purpose": f"{invoice.subject} ({invoice.display_number})"[:200],
+        "account": data.get("account"),
+        "category": cfg.category_id,
+        "project": invoice.project_id,
+    }

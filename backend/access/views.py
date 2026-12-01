@@ -22,10 +22,9 @@ from core.listing import ListPagination, search
 from core.tenancy import tenant_context
 from organizations import menu_layout, theme
 from organizations.models import Organization
-from organizations.platform_public import instance_name
 from organizations.terms import department_terms, rename_word
 
-from . import preview
+from . import mfa_reset, preview
 from .catalog import AUDIT_VIEW, ROLES_EDIT, ROLES_PREVIEW, catalog_for, effective
 from .models import Role, RoleAssignment
 from .modules import module_on
@@ -278,14 +277,7 @@ class AssignmentViewSet(_OrgContextMixin, OrgScopedMixin, AuditMixin, viewsets.M
         hat (Gesamtaudit 31.10.b, Frage 1); nie für sich selbst. Das Konto muss den zweiten
         Faktor sofort neu einrichten, bis dahin ruhen heikle Rechte.
         """
-        from allauth.mfa.models import Authenticator
-        from django.utils import timezone
-
         from accounts.mfa_policy import has_mfa
-        from accounts.security import secure_account
-        from core.alarm import send_alert
-        from core.i18n import language_of, user_language
-        from outbox import mail
 
         assignment = self.get_object()
         target = assignment.user
@@ -321,69 +313,7 @@ class AssignmentViewSet(_OrgContextMixin, OrgScopedMixin, AuditMixin, viewsets.M
                     )
                 }
             )
-        removed, _ = Authenticator.objects.filter(user=target).delete()
-        if not removed:
-            raise serializers.ValidationError(
-                {
-                    "detail": gettext(
-                        "Für dieses Konto ist keine Zwei-Faktor-Anmeldung eingerichtet."
-                    )
-                }
-            )
-        User.objects.filter(pk=target.pk).update(mfa_required_by=timezone.now())
-        secure_account(target, devices=True, recovery=True)
-        record(
-            self.org,
-            request.user,
-            "update",
-            assignment,
-            {"Zwei-Faktor-Anmeldung": ["eingerichtet", f"zurückgesetzt von {request.user.email}"]},
-        )
-        org = self.org
-        actor_email = request.user.email
-        with language_of(target):
-            subject = gettext(
-                "Ihre Zwei-Faktor-Anmeldung bei {instanz} – {org} wurde zurückgesetzt"
-            ).format(instanz=instance_name(), org=org.name)
-            body = (
-                gettext("Guten Tag,")
-                + "\n\n"
-                + gettext(
-                    "{actor} hat Ihre Zwei-Faktor-Anmeldung zurückgesetzt ({org}). Bitte "
-                    "richten Sie sie nach der nächsten Anmeldung unter „Mein Konto › Anmeldung "
-                    "& Sicherheit“ neu ein; bis dahin ruhen Rollenverwaltung, Exporte und "
-                    "Kasse. App-Geräte wurden abgemeldet."
-                ).format(actor=actor_email, org=org.name)
-                + "\n\n"
-                + gettext(
-                    "Bestehende Browser-Anmeldungen und offene Dienst-Anmeldungen wurden "
-                    "widerrufen. Verknüpfungen für die Anmeldung über Partnerinstanzen müssen "
-                    "Sie nach der Neueinrichtung bewusst erneut verbinden. Bereits bei "
-                    "externen Diensten angemeldete Sitzungen sind dort gesondert zu beenden."
-                )
-                + "\n\n"
-                + gettext(
-                    "Wenn Sie das nicht veranlasst haben, wenden Sie sich bitte an {org}."
-                ).format(org=org.name)
-                + "\n"
-            )
-        language = user_language(target)
-        transaction.on_commit(
-            lambda: mail.send(
-                target.email,
-                subject,
-                body,
-                organization=org,
-                kind="zugang",
-                language=language,
-            )
-        )
-        transaction.on_commit(
-            lambda: send_alert(
-                "Zwei-Faktor-Anmeldung zurückgesetzt",
-                [f"Konto: {target.email}", f"durch: {request.user.email}", f"in: {org.name}"],
-            )
-        )
+        mfa_reset.reset(self.org, request.user, assignment)
         return Response({"reset": True})
 
 

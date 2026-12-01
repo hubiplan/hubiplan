@@ -19,32 +19,19 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
-from access.models import Role
 from audit.log import diff, record, snapshot
 from changes import idempotency
 from core.versioning import check_request, stale_text
-from organizations.models import Department, Organization
+from organizations.models import Organization
 
 from . import office_import as offices
-from .models import Membership, Person
+from .office_import import _person
 
 
 class _OfficesMixin(OrgScopedMixin):
     allowed_org_types = (Organization.Type.CLUB, Organization.Type.FEDERATION)
     read_permission = MEMBERS_VIEW
     write_permission = MEMBERS_EDIT
-
-
-def _person(org, person_id):
-    """Mitgliedsakte (auch ehemaliges Mitglied) der Einheit oder Fehler."""
-    if person_id is None:
-        return None
-    ok = Membership.objects.filter(
-        organization=org, person_id=person_id, purged_at__isnull=True
-    ).exists()
-    if not ok:
-        raise ValidationError({"person": gettext("Das Mitglied gehört nicht zu dieser Einheit.")})
-    return Person.objects.get(pk=person_id)
 
 
 class EntrySerializer(serializers.Serializer):
@@ -205,64 +192,6 @@ class ImportView(_OfficesMixin, APIView):
         claim = idempotency.claim(request, f"offices.import.{self.org.pk}")
         if claim.done:
             return Response(claim.result, status=status.HTTP_200_OK)
-        roles = {(r.name.strip().lower(), r.department_id): r for r in offices.roles_of(self.org)}
-        units = {d.pk: d for d in Department.objects.filter(organization=self.org)}
-        created_roles: list[str] = []
-        created = 0
-        for line, row in enumerate(ser.validated_data["rows"], start=1):
-            if message := offices.check_years(row["from_year"], row["until_year"]):
-                raise ValidationError(
-                    gettext("Zeile {line}: {message}").format(line=line, message=message)
-                )
-            unit_id = row.get("unit_id")
-            if unit_id is not None and unit_id not in units:
-                raise ValidationError(
-                    gettext("Zeile {line}: Unbekannte Untereinheit.").format(line=line)
-                )
-            try:
-                person = _person(self.org, row.get("person_id"))
-            except ValidationError:
-                raise ValidationError(
-                    gettext("Zeile {line}: Das Mitglied gehört nicht zu dieser Einheit.").format(
-                        line=line
-                    )
-                ) from None
-            name = (row.get("name") or "").strip()
-            if person is None and not name:
-                raise ValidationError(gettext("Zeile {line}: Name fehlt.").format(line=line))
-            key = (row["role"].strip().lower(), unit_id)
-            role = roles.get(key)
-            if role is None:
-                role = Role(
-                    organization=self.org,
-                    department=units[unit_id] if unit_id else None,
-                    name=row["role"].strip(),
-                    is_board=False,
-                    permissions=[],
-                    in_chronicle=False,
-                )
-                role.save()
-                roles[key] = role
-                created_roles.append(
-                    f"{role.name} ({units[unit_id].name})" if unit_id else role.name
-                )
-                record(self.org, request.user, "create", role, diff({}, snapshot(role)))
-            entry = offices.create_entry(
-                role,
-                name=name,
-                person=person,
-                from_year=row["from_year"],
-                until_year=row["until_year"],
-            )
-            record(
-                self.org,
-                request.user,
-                "create",
-                entry,
-                diff({}, snapshot(entry)),
-                person=entry.person,
-            )
-            created += 1
-        result = {"created": created, "roles_created": created_roles}
+        result = offices.take_over(self.org, request.user, ser.validated_data["rows"])
         claim.remember(result)
         return Response(result, status=status.HTTP_201_CREATED)

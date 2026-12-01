@@ -14,10 +14,10 @@ from access.api_base import OrgScopedMixin, revalidate
 from audit.log import record
 from changes import idempotency
 
+from .assigning import assign
 from .availability import Availability, performance_interval
 from .instrument_list import InstrumentField
 from .models import (
-    Assignment,
     EnsembleTemplate,
     EnsembleTemplatePosition,
     Musician,
@@ -263,8 +263,8 @@ class StaffingView(OrgScopedMixin, APIView):
                 )
             serializer = BatchInput(data=request.data)
             serializer.is_valid(raise_exception=True)
-            result = self.assign(
-                performance, serializer.validated_data["assignments"], request.user
+            result = assign(
+                self.org, performance, serializer.validated_data["assignments"], request.user
             )
         key.remember(result)
         return Response(result)
@@ -317,83 +317,3 @@ class StaffingView(OrgScopedMixin, APIView):
                     position,
                     {"Sollbesetzung": [before, position.required]},
                 )
-
-    def assign(self, performance, rows, user):
-        ids = [r["musician"] for r in rows]
-        if len(ids) != len(set(ids)):
-            raise serializers.ValidationError(
-                gettext("Jeder Musiker darf nur einmal ausgewählt werden.")
-            )
-        musicians = {
-            m.pk: m
-            for m in Musician.objects.select_for_update()
-            .filter(organization=self.org, pk__in=ids, active=True)
-            .order_by("pk")
-            .prefetch_related("skills")
-        }
-        positions = {p.pk: p for p in performance.positions.select_for_update().order_by("pk")}
-        existing = {
-            a.musician_id: a for a in performance.assignments.select_for_update().order_by("pk")
-        }
-        reserved = Counter(a.position_id for a in existing.values() if a.status != "declined")
-        availability = Availability(
-            self.org, musicians.values(), performance.event, *performance_interval(performance)
-        )
-        pending = []
-        for row in rows:
-            musician, position = musicians.get(row["musician"]), positions.get(row["position"])
-            if musician is None or position is None:
-                raise NotFound()
-            old = existing.get(musician.pk)
-            if old:
-                if old.position_id == position.pk and old.status != "declined":
-                    continue
-                raise serializers.ValidationError(
-                    gettext(
-                        "Dieser Musiker ist bereits eingeteilt oder hat abgesagt. "
-                        "Bitte die bestehende Einteilung einzeln bearbeiten."
-                    )
-                )
-            if availability.reasons(musician):
-                raise serializers.ValidationError(
-                    gettext(
-                        "Für diesen Musiker liegt eine Abwesenheit, Absage "
-                        "oder Terminüberschneidung vor."
-                    )
-                )
-            if voice(position.instrument, position.register) not in {
-                voice(s.instrument, s.register) for s in musician.skills.all()
-            }:
-                raise serializers.ValidationError(
-                    gettext("Für diese Stimme fehlt die instrumentale Fähigkeit.")
-                )
-            reserved[position.pk] += 1
-            if reserved[position.pk] > position.required:
-                raise serializers.ValidationError(
-                    gettext(
-                        "Die Auswahl überschreitet die freie Sollbesetzung. "
-                        "Bitte die Auswahl oder die Sollzahl anpassen."
-                    )
-                )
-            pending.append((musician, position))
-        for musician, position in pending:
-            assignment = Assignment.objects.create(
-                organization=self.org,
-                performance=performance,
-                musician=musician,
-                position=position,
-                status="pending",
-            )
-            record(
-                self.org,
-                user,
-                "create",
-                assignment,
-                {
-                    "Einteilung": [
-                        None,
-                        {"musician": musician.pk, "position": position.pk, "status": "pending"},
-                    ]
-                },
-            )
-        return {"created": len(pending)}

@@ -122,3 +122,69 @@ def store(
     if pending:
         incoming_check.schedule(org.pk)
     return item, True
+
+
+def link_booking(org, user, item, booking) -> None:
+    """Freigegebene Eingangsrechnung einer vorhandenen Buchung zuordnen (einmalig).
+
+    Die Buchung übernimmt den Geschäftspartner und bekommt eine eigene Kopie des Belegs."""
+    from decimal import Decimal
+
+    from django.core.exceptions import ValidationError as DjangoValidationError
+    from rest_framework import serializers
+
+    from finance import services
+    from finance.models import Receipt
+
+    from .sending import _as_drf
+
+    if item.booking_id or item.status != "approved":
+        raise serializers.ValidationError(
+            gettext("Bitte die Rechnung zuerst freigeben; eine Zuordnung ist nur einmal möglich.")
+        )
+    try:
+        services.ensure_open(org, date=booking.date)
+    except DjangoValidationError as exc:
+        raise _as_drf(exc) from exc
+    expected_kind = "income" if item.data.get("credit_note") else "expense"
+    if (
+        hasattr(booking, "performance_expense")
+        or booking.kind != expected_kind
+        or booking.cancels_id
+        or hasattr(booking, "cancellation")
+        or item.data.get("currency") != "EUR"
+        or booking.amount != Decimal(item.data["payable"])
+        or IncomingInvoice.objects.filter(booking=booking).exists()
+    ):
+        raise serializers.ValidationError(
+            gettext(
+                "Buchungsart, Währung oder Betrag passen nicht, "
+                "oder die Buchung ist bereits zugeordnet."
+            )
+        )
+    item.booking = booking
+    item.save(update_fields=["booking"])
+    if item.partner_id and not booking.partner_id:
+        # Konzept P3: die Buchung übernimmt den Geschäftspartner
+        booking.partner_id = item.partner_id
+        booking.save(update_fields=["partner"])
+    # Eigene unveränderte Kopie: unterschiedliche Fristen dürfen nicht das
+    # Original im Rechnungseingang über den Kassenbeleg entfernen.
+    receipt = Receipt(
+        organization=org,
+        booking=booking,
+        name=item.name,
+        content_type=item.content_type,
+        size=item.original.size,
+        uploaded_by=user,
+        # Von Hand eingetragene Angaben sind keine ausgelesene E-Rechnung
+        einvoice={} if is_plain(item) else item.data,
+    )
+    with item.original.open("rb") as stream:
+        receipt.file.save(
+            f"invoice.{extension(item.content_type)}",
+            ContentFile(stream.read()),
+            save=False,
+        )
+    receipt.save()
+    record(org, user, "update", item, {"Buchung": [None, booking.display_number]})
