@@ -84,3 +84,58 @@ def test_schreibziele_erkennt_modelle_und_eingaben():
         "    helper.save(thing)\n"
     ).body[0]
     assert architektur._schreibziele(methode, frozenset({"helper"})) == {"Other", "Note"}
+
+
+def test_jedes_fachmodul_hat_einen_platz_in_der_reihenfolge():
+    """Ein neues Fachmodul bekommt in ``architektur.FACHMODULE`` seinen Platz; ohne ihn wüsste
+    der Wächter nicht, worauf es aufbauen darf."""
+    reihe = [modul for _, module in architektur.FACHMODULE for modul in module]
+    fachmodule = {b for b in architektur.bereiche() if architektur.schicht(b) == 2}
+    assert len(reihe) == len(set(reihe)), "Fachmodul doppelt in FACHMODULE"
+    assert set(reihe) == fachmodule, (
+        f"Ohne Platz: {sorted(fachmodule - set(reihe))}; "
+        f"kein Fachmodul (mehr): {sorted(set(reihe) - fachmodule)}"
+    )
+
+
+def test_feste_paare_halten_die_reihenfolge_ein():
+    rang = architektur.fachmodul_rang()
+    falsch = [
+        f"{oben} baut auf {unten}"
+        for oben, unten in architektur.FACHMODULE_BAUT_AUF
+        if rang[oben] < rang[unten]
+    ]
+    assert not falsch, f"Reihenfolge in FACHMODULE widerspricht: {falsch}"
+
+
+def test_keine_neuen_importe_gegen_die_reihenfolge_der_fachmodule():
+    """Der heutige Bestand ist eingefroren und darf nur schrumpfen (Ratsche). Braucht ein
+    tieferes Fachmodul etwas von einem höheren, meldet sich das höhere an, statt importiert zu
+    werden (docs/architektur.md, „Reihenfolge der Fachmodule“)."""
+    bestand, _ = architektur.rueckwaerts_bestand()
+    gefunden = set(architektur.fachmodul_rueckwaerts())
+    neu = sorted(gefunden - bestand)
+    assert not neu, (
+        "Neue Importe gegen die Reihenfolge der Fachmodule (architektur.FACHMODULE; das höhere "
+        f"Modul meldet sich beim tieferen an, siehe docs/architektur.md): {neu}"
+    )
+    erledigt = sorted(bestand - gefunden)
+    assert not erledigt, (
+        f"Erledigt, bitte aus {architektur.RUECKWAERTS_DATEI.name} streichen: {erledigt}"
+    )
+
+
+def test_importe_in_funktionen_werden_nicht_mehr():
+    """Ein Import innerhalb einer Funktion umgeht meist einen Kreis und versteckt die
+    Abhängigkeit. Ihre Zahl darf nicht steigen; sinkt sie, wird der Bestand gesenkt."""
+    _, erlaubt = architektur.rueckwaerts_bestand()
+    gezaehlt = architektur.importe_in_funktionen()
+    assert gezaehlt <= erlaubt, (
+        f"{gezaehlt - erlaubt} Import(e) zwischen Bereichen neu innerhalb einer Funktion "
+        "(Abhängigkeit oben in die Datei, oder über eine Anmeldung lösen, siehe "
+        "docs/architektur.md)"
+    )
+    assert gezaehlt == erlaubt, (
+        f"Nur noch {gezaehlt} Importe in Funktionen: bitte in "
+        f"{architektur.RUECKWAERTS_DATEI.name} „Importe in Funktionen: {gezaehlt}“ eintragen"
+    )

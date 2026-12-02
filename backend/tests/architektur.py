@@ -2,7 +2,9 @@
 
 ``rueckwaerts()`` nennt Importe gegen die Schichtrichtung (untere Schicht importiert obere),
 ``aus_view_dateien()`` Importe eines Fachmoduls aus einer Datei mit Views. Es gibt beides nicht
-mehr, und ``test_architektur.py`` hält das fest. Zum Nachsehen::
+mehr, und ``test_architektur.py`` hält das fest. ``fachmodul_rueckwaerts()`` nennt Importe
+gegen die Reihenfolge der Fachmodule (``FACHMODULE``); deren heutiger Bestand steht in
+``tests/data/fachmodul_rueckwaerts.txt`` und darf nur schrumpfen. Zum Nachsehen::
 
     python tests/architektur.py
 """
@@ -73,6 +75,153 @@ def rueckwaerts() -> list[str]:
         for nach in importe(von, alle)
         if schicht(von) < schicht(nach)
     )
+
+
+# Reihenfolge der Fachmodule (Schicht 2), je Stufe von unten nach oben. Ein Fachmodul baut auf
+# allen Modulen auf, die vor ihm stehen, und importiert nur diese; braucht ein tieferes Modul
+# etwas von einem höheren, meldet sich das höhere an (wie zwischen den Schichten). Innerhalb
+# einer Stufe ist die Reihenfolge so gewählt, dass die heutigen Importe möglichst oft in diese
+# Richtung zeigen; die fachlich festen Paare stehen in FACHMODULE_BAUT_AUF. Ein neues Fachmodul
+# bekommt hier seinen Platz. Konzept: Fachmodule entflechten (Stufen 0 bis 4).
+FACHMODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
+    # Personen, Mitgliedschaften und ihre Merkmale
+    (
+        "Stammdaten",
+        (
+            "statutes",
+            "customfields",
+            "places",
+            "qualifications",
+            "members",
+            "honors",
+            "documents",
+            "letterhead",
+        ),
+    ),
+    # Was ein Verein tut
+    (
+        "Vorgänge",
+        (
+            "exchange",
+            "events",
+            "finance",
+            "changes",
+            "todos",
+            "cards",
+            "billing",
+            "feeproofs",
+            "admission",
+            "obligations",
+            "registrations",
+            "materials",
+            "competitions",
+            "circulars",
+            "helpers",
+            "meetings",
+            "pinboard",
+            "greetings",
+            "music",
+            "expenses",
+            "entries",
+            "orders",
+            "bookings",
+            "training",
+            "surveys",
+        ),
+    ),
+    # Sichten über viele Bereiche: Startseite, Webseite, Mitgliederbereich, Verbund, App,
+    # Anmeldung für andere Dienste, Datenschutz
+    (
+        "Zugänge",
+        (
+            "hometiles",
+            "website",
+            "portal",
+            "peering",
+            "devices",
+            "oidc",
+            "pushgateway",
+            "privacy",
+        ),
+    ),
+)
+
+# Paare, deren Richtung fachlich feststeht („baut auf“), mit Grund. Die Reihenfolge in
+# FACHMODULE muss sie einhalten.
+FACHMODULE_BAUT_AUF = {
+    ("billing", "finance"): "Rechnungen buchen in die Kasse",
+    ("registrations", "billing"): "eine Anmeldung mit Gebühr erzeugt eine Rechnung",
+    ("feeproofs", "billing"): "Nachweise ermäßigen Beiträge auf Rechnungen",
+    ("expenses", "billing"): "Auslagen werden wie Rechnungen erstattet und gebucht",
+    ("circulars", "events"): "Rundschreiben laden zu Terminen ein",
+    ("meetings", "events"): "eine Versammlung ist ein Termin",
+    ("portal", "members"): "der Mitgliederbereich zeigt die eigene Mitgliedschaft",
+    ("peering", "members"): "der Verbund gleicht Mitglieder zwischen Vereinen ab",
+}
+
+RUECKWAERTS_DATEI = BACKEND / "tests" / "data" / "fachmodul_rueckwaerts.txt"
+
+
+def fachmodul_rang() -> dict[str, int]:
+    """Platz jedes Fachmoduls in der Reihenfolge (0 = ganz unten)."""
+    reihe = [modul for _, module in FACHMODULE for modul in module]
+    return {modul: platz for platz, modul in enumerate(reihe)}
+
+
+def _import_knoten(bereich: str, alle: set[str]):
+    """``(Zielbereich, in_funktion)`` für jede Import-Anweisung in einen anderen Bereich."""
+    for datei in _dateien(bereich):
+        baum = ast.parse(datei.read_text(encoding="utf-8"))
+        in_funktionen = {
+            id(knoten)
+            for funktion in ast.walk(baum)
+            if isinstance(funktion, (ast.FunctionDef, ast.AsyncFunctionDef))
+            for knoten in ast.walk(funktion)
+        }
+        for knoten in ast.walk(baum):
+            if isinstance(knoten, ast.ImportFrom):
+                namen = [knoten.module] if knoten.level == 0 and knoten.module else []
+            elif isinstance(knoten, ast.Import):
+                namen = [n.name for n in knoten.names]
+            else:
+                continue
+            for ziel in {n.split(".")[0] for n in namen} & alle - {bereich}:
+                yield ziel, id(knoten) in in_funktionen
+
+
+def fachmodul_rueckwaerts() -> list[str]:
+    """Importe eines Fachmoduls in ein höheres (Reihenfolge ``FACHMODULE``), als sortierte
+    Liste ``"von -> nach"``."""
+    rang = fachmodul_rang()
+    alle = set(rang)
+    return sorted(
+        {
+            f"{von} -> {nach}"
+            for von in alle
+            for nach, _ in _import_knoten(von, alle)
+            if rang[von] < rang[nach]
+        }
+    )
+
+
+def importe_in_funktionen() -> int:
+    """Import-Anweisungen innerhalb von Funktionen, die einen anderen Bereich holen. Meist
+    umgehen sie einen Kreis und verstecken eine Abhängigkeit vor Leser und Werkzeugen."""
+    alle = set(bereiche())
+    return sum(in_funktion for bereich in alle for _, in_funktion in _import_knoten(bereich, alle))
+
+
+def rueckwaerts_bestand() -> tuple[set[str], int]:
+    """Der eingefrorene Bestand: erlaubte Rückwärtsimporte und Zahl der Importe in Funktionen."""
+    paare: set[str] = set()
+    zahl = -1
+    for zeile in RUECKWAERTS_DATEI.read_text(encoding="utf-8").splitlines():
+        zeile = zeile.strip()
+        if zeile.startswith("Importe in Funktionen:"):
+            zahl = int(zeile.split(":")[1])
+        elif zeile and not zeile.startswith("#"):
+            paare.add(zeile)
+    return paare, zahl
 
 
 # Wer von einer dieser Klassen erbt, ist eine View (auch über eigene Basisklassen hinweg).
@@ -309,6 +458,8 @@ def _view_klassen(module: dict) -> set[str]:
 def messen() -> dict:
     return {
         "rueckwaerts": rueckwaerts(),
+        "fachmodul_rueckwaerts": fachmodul_rueckwaerts(),
+        "importe_in_funktionen": importe_in_funktionen(),
         "aus_view_dateien": aus_view_dateien(),
         "lange_view_methoden": sorted(set(lange_view_methoden()) - set(LANGE_VIEW_METHODEN)),
         "mehrere_schreibziele": {
