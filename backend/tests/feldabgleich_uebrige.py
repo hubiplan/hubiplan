@@ -271,7 +271,8 @@ def verbund() -> dict[str, tuple[str, list]]:
 
 
 def nextcloud() -> dict[str, tuple[str, list]]:
-    _club, _client, _mitglied, _access, hole = _lesen()
+    club, client, _mitglied, _access, hole = _lesen()
+    fuelle.nextcloud(client, club)
     return {
         "clients": ("NextcloudClient[]", [hole("nextcloud/")]),
         "dateien": ("NextcloudFilesStatus", [hole("nextcloud-dateien/")]),
@@ -621,8 +622,10 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "sitzung[].data.methods": "im Test ohne Anmeldeschritt angemeldet",
     },
     "nextcloud": {
-        "clients[]": "keine Nextcloud verbunden",
-        "dateien[].categories": "keine Nextcloud verbunden",
-        "dateien[].targets": "keine Nextcloud verbunden",
+        "clients[][].blocked_usernames": "keine Zeile auf einem Dienstkonto",
+        "clients[][].calendar_synced_at": "erfundene Nextcloud, nie abgeglichen",
+        "clients[][].groups_synced_at": "erfundene Nextcloud, nie abgeglichen",
+        "clients[][].last_used_at": "keine Anmeldung über die Nextcloud",
+        "clients[][].synced_at": "erfundene Nextcloud, nie abgeglichen",
     },
 }
