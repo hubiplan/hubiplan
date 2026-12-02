@@ -7,6 +7,8 @@
 # - Backend: ruff und pytest gegen PostgreSQL 18 in Wegwerf-Containern
 # - Frontend: Typprüfung, Lint, Formatierung und Tests im Node-Container
 # - BACKUP_TEST=1: zusätzlich Backup und Rücksicherung mit Demodaten
+# - TEST_ABDECKUNG=1: alles prüfen und dabei die Testabdeckung messen (coverage.py, Vitest);
+#   Ergebnis unter ~/.local/state/hubiplan/abdeckung/<Commit>/ (TEST_ABDECKUNG_ZIEL)
 #
 # Es läuft nur, was eingecheckt ist (git archive). Nach Erfolg wird der Stand
 # (Git-Tree) als getestet vermerkt; deploy/deploy.sh rollt nur solche Stände aus.
@@ -18,11 +20,14 @@
 # scripts/testplatz.sh (Plätze und Kerne lokal eingestellt) und bindet alle Container
 # an dessen Kerne.
 set -euo pipefail
+# Abdeckung misst immer alle Teile, auch schon grüne (sonst fehlen sie in der Messung)
+if [ "${TEST_ABDECKUNG:-0}" = 1 ]; then export TEST_ALLES=1; fi
 
 # Release-Commit (docs/releases.md): Ändert ein Commit gegenüber seinem schon getesteten
 # Vorgänger nur CHANGELOG.md/CHANGELOG.en.md, gilt er ohne neuen Lauf als getestet. Programm
 # und Tests sind dann dieselben; so belegt ein Release keinen Testplatz.
 STATE="${HUBIPLAN_TESTED_FILE:-$HOME/.local/state/hubiplan/tested-trees}"
+ABDECKUNG_ZIEL="${TEST_ABDECKUNG_ZIEL:-$(dirname "$STATE")/abdeckung}"
 nur_aenderungshinweise() {
     local c p dateien
     c=$(git rev-parse --verify --quiet "$1^{commit}" 2> /dev/null) || return 1
@@ -415,7 +420,17 @@ frontend_teil2() {
         fe_checks || rc=$?
     fi
     if [ "$rc" = 0 ]; then
-        fe_run "npx vitest run --maxWorkers=$WORKERS --reporter=dot" || rc=$?
+        if [ "${TEST_ABDECKUNG:-0}" = 1 ]; then
+            fe_run "npx vitest run --maxWorkers=$WORKERS --reporter=dot --coverage" || rc=$?
+            if [ "$rc" = 0 ]; then
+                mkdir -p "$ABDECKUNG_ZIEL/$SHA"
+                cp "$WORK/frontend/abdeckung/coverage-summary.json" "$ABDECKUNG_ZIEL/$SHA/frontend-summary.json"
+                cp "$WORK/frontend/abdeckung/coverage-final.json" "$ABDECKUNG_ZIEL/$SHA/frontend-final.json"
+                echo "Frontend: Abdeckung in $ABDECKUNG_ZIEL/$SHA/"
+            fi
+        else
+            fe_run "npx vitest run --maxWorkers=$WORKERS --reporter=dot" || rc=$?
+        fi
     fi
     T_FE=$(($(date +%s) - fstart))
     if [ "$rc" != 0 ]; then
@@ -662,6 +677,8 @@ if [ "$RUN_BACKEND" = 1 ]; then
             | sed 's#^backend/##')
         [ "${#VORLAUF[@]}" -le 30 ] || VORLAUF=()
     fi
+    # Mit Abdeckung kein Vorlauf: Dessen Tests fehlten sonst in der Messung des Hauptlaufs
+    [ "${TEST_ABDECKUNG:-0}" != 1 ] || VORLAUF=()
     if [ "${#VORLAUF[@]}" -gt 0 ]; then
         vstart=$(date +%s)
         echo "Backend: Vorlauf mit ${#VORLAUF[@]} geänderten Testdatei(en) …"
@@ -701,6 +718,11 @@ if [ "$RUN_BACKEND" = 1 ]; then
     mkdir -p "$WORK/berichte"
     chmod 777 "$WORK/berichte"
     T_RUESTEN=$(($(date +%s) - T_PLATZ))
+    # Abdeckung: coverage.py über pytest-cov, Einstellungen in backend/pyproject.toml
+    COV_ARGS=()
+    if [ "${TEST_ABDECKUNG:-0}" = 1 ]; then
+        COV_ARGS=(--cov --cov-report= --cov-report=json:/berichte/abdeckung.json)
+    fi
     pstart=$(date +%s)
     rc=0
     docker run --rm --network "$ID" "$CPUS" \
@@ -708,10 +730,10 @@ if [ "$RUN_BACKEND" = 1 ]; then
         -e DATABASE_URL="postgres://test:test@$ID-db:5432/test" \
         -v "$WORK/deploy/backup/dateifelder.txt:/deploy/backup/dateifelder.txt:ro" \
         "${BETRIEBSDATEIEN[@]}" \
-        -v "$WORK/berichte:/berichte" -e MIG_AUSLASSEN="${MIG_AUS[*]}" \
+        -v "$WORK/berichte:/berichte" -e MIG_AUSLASSEN="${MIG_AUS[*]}" -e COVERAGE_FILE=/berichte/.coverage \
         "${JAVA_ENV[@]}" --entrypoint pytest "$BACKEND_IMG" -n "$WORKERS" --reuse-db --maxschedchunk=2 \
         --junitxml=/berichte/pytest.xml --durations="${TEST_DURATIONS:-30}" \
-        "${MIG_MARK[@]}" "${IGNORE[@]}" "${PYTEST_ARGS[@]}" || rc=$?
+        "${MIG_MARK[@]}" "${IGNORE[@]}" "${COV_ARGS[@]}" "${PYTEST_ARGS[@]}" || rc=$?
     T_PYTEST=$(($(date +%s) - pstart))
     # Wackelige Tests (backend/tests/wackelig.txt, docs/testserver.md): Sind alle roten Tests
     # dort eingetragen, laufen genau sie einmal allein. Grün → der Lauf gilt als grün, das
@@ -749,6 +771,12 @@ if [ "$RUN_BACKEND" = 1 ]; then
     fi
     [ "$rc" = 0 ] || exit "$rc"
     echo "Backend: Tests ok ($(($(date +%s) - start)) s)"
+    if [ "${TEST_ABDECKUNG:-0}" = 1 ] && [ -s "$WORK/berichte/abdeckung.json" ]; then
+        mkdir -p "$ABDECKUNG_ZIEL/$SHA"
+        cp "$WORK/berichte/abdeckung.json" "$ABDECKUNG_ZIEL/$SHA/backend.json"
+        echo "Backend: Abdeckung $(grep -oE '"totals": *\{[^}]*"percent_covered_display": *"[0-9]+' \
+            "$WORK/berichte/abdeckung.json" | grep -oE '[0-9]+$') % (Zeilen), Bericht in $ABDECKUNG_ZIEL/$SHA/"
+    fi
     # Gleich vermerken: scheitert danach etwas anderes, läuft das Backend nicht noch einmal
     teil_vermerken backend "$B_KEY"
     for k in "${MIG_DATEIEN[@]}"; do teil_vermerken migration "$k"; done

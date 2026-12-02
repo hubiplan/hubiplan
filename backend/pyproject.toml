@@ -20,6 +20,14 @@ markers = [
     "ohne_app_rolle(grund): Anfragen dieses Tests laufen ausnahmsweise als Tabelleneigentümer statt in der Rolle der Anwendung; nur mit Begründung, gezählt in tests/test_az04_app_rolle_waechter.py",
 ]
 
+# Abdeckungsmessung (scripts/test.sh mit TEST_ABDECKUNG=1, docs/testserver.md)
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "*/migrations/*", "manage.py", "gunicorn.conf.py", "install_*.py"]
+
+[tool.coverage.report]
+skip_empty = true
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"

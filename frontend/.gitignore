@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Abdeckungsmessung (scripts/test.sh mit TEST_ABDECKUNG=1)
+abdeckung
