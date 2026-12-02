@@ -8,12 +8,12 @@ from xml.sax.saxutils import escape
 
 from django.utils import timezone
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_RIGHT
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table
 
+from core.berichte import styles as _styles
+from core.berichte import table as _table
 from organizations.theme import effective_theme
 
 from .models import YearClosing
@@ -23,32 +23,6 @@ from .services import _overview
 def _euro(value) -> str:
     text = f"{Decimal(value):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
     return f"{text} €"
-
-
-def _styles():
-    base = getSampleStyleSheet()
-    normal = ParagraphStyle("n", parent=base["Normal"], fontSize=9, leading=12)
-    return {
-        "normal": normal,
-        "small": ParagraphStyle("s", parent=normal, fontSize=8, leading=10, textColor=colors.grey),
-        "title": ParagraphStyle("t", parent=normal, fontSize=15, leading=19, spaceAfter=2),
-        "h2": ParagraphStyle("h2", parent=normal, fontSize=11, leading=14, spaceBefore=8),
-        "right": ParagraphStyle("r", parent=normal, alignment=TA_RIGHT),
-        "right_bold": ParagraphStyle(
-            "rb", parent=normal, alignment=TA_RIGHT, fontName="Helvetica-Bold"
-        ),
-    }
-
-
-def _table(rows, widths, primary, total_row=True):
-    style = [
-        ("LINEBELOW", (0, 0), (-1, 0), 0.8, primary),
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("FONTSIZE", (0, 0), (-1, -1), 9),
-    ]
-    if total_row:
-        style.append(("LINEABOVE", (0, -1), (-1, -1), 0.8, primary))
-    return Table(rows, colWidths=widths, repeatRows=1, style=style, hAlign="LEFT")
 
 
 def render(org, year: int) -> bytes:

@@ -23,8 +23,8 @@ from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table
 
 from access.modules import module_on
+from core import berichte
 from core.i18n import date_text, language_of_org
-from finance.report import _styles
 from organizations.theme import effective_theme
 
 from .models import Meeting, MinutesVersion, Resolution
@@ -98,7 +98,7 @@ def render(meeting: Meeting, *, draft: bool) -> bytes:
 def _render(meeting: Meeting, *, draft: bool) -> bytes:
     org = meeting.organization
     event = meeting.event
-    st = _styles()
+    st = berichte.styles()
     primary = colors.HexColor(effective_theme(org.ancestors())["primary"])
     unit = org.name
     if meeting.department_id:

@@ -131,7 +131,7 @@ class _RowError(Exception):
 def export_workbook(org, partners, money: bool) -> bytes:
     from openpyxl import Workbook
 
-    from exchange.export import safe_cell
+    from core.berichte import xlsx_cell
 
     roles = dict(BusinessPartner.Role.choices)
     kinds = dict(BusinessPartner.Kind.choices)
@@ -179,13 +179,13 @@ def export_workbook(org, partners, money: bool) -> bytes:
                 value = _yes_no(value)
             row.append(value)
         # Gesamtaudit 15.11., PUB-03: Text aus fremden E-Rechnungen nie als Formel
-        sheet.append([safe_cell(v) for v in row])
+        sheet.append([xlsx_cell(v) for v in row])
         if values["first_contact_on"]:
             sheet.cell(sheet.max_row, DATE_COLUMN).number_format = "DD.MM.YYYY"
         for c in p.contacts.all():
             contacts.append(
                 [
-                    safe_cell(v)
+                    xlsx_cell(v)
                     for v in (
                         p.number,
                         p.name,

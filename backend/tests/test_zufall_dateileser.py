@@ -29,9 +29,9 @@ from hypothesis import strategies as st
 from rest_framework.exceptions import ValidationError as DrfValidationError
 
 from core import filecheck
+from core import tabellen as reading
 from documents import notation
 from events import external, imip
-from exchange import reading
 from feeproofs import precheck
 from finance import camt, einvoice
 from members import photos

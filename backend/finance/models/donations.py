@@ -8,9 +8,8 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy
 
 from core.encfields import EncryptedCharField, EncryptedJSONField
-from core.privatefiles import PrivateFileField
+from core.privatefiles import PrivateFileField, private_storage
 from core.versioning import Versioned
-from exchange.models import private_storage
 
 from .bookings import Booking
 

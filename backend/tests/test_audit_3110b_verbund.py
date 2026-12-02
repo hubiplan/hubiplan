@@ -7,7 +7,7 @@ import zipfile
 import pytest
 
 from core import backup_status
-from exchange.reading import ReadError, _check_zip
+from core.tabellen import ReadError, _check_zip
 from finance.gobd_export import _csv
 from peering import services
 

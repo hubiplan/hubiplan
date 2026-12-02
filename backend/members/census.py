@@ -26,6 +26,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_noop as N_
 from rest_framework import serializers
 
+from core import berichte
 from core.csvsafe import safe_csv_cell
 
 from .models import ContactDetails, Gender, Membership, PersonKind
@@ -340,7 +341,6 @@ def _summary_rows(org, data: dict) -> list[list]:
 
 
 def render_xlsx(org, data: dict) -> bytes:
-    from finance.project_report import _xlsx
 
     sheets = [
         (_("Übersicht"), [[_("Angabe"), _("Wert")], *_summary_rows(org, data)]),
@@ -349,7 +349,7 @@ def render_xlsx(org, data: dict) -> bytes:
     ]
     if data["groups"]:
         sheets.append((data["groups_title"] or _("Gruppen"), _group_table(data)))
-    return _xlsx(org, sheets)
+    return berichte.xlsx(org, sheets)
 
 
 def _csv_cell(value):
@@ -393,11 +393,9 @@ def render_pdf(org, data: dict) -> bytes:
     from reportlab.lib.units import mm
     from reportlab.platypus import Paragraph, Spacer
 
-    from finance.project_report import _build
-    from finance.report import _styles, _table
     from organizations.theme import effective_theme
 
-    st = _styles()
+    st = berichte.styles()
     n, r, rb = st["normal"], st["right"], st["right_bold"]
     primary = colors.HexColor(effective_theme(org.ancestors())["primary"])
     title = _title(data)
@@ -436,13 +434,15 @@ def render_pdf(org, data: dict) -> bytes:
 
     story.append(Paragraph(f"<b>{escape(_('Alter und Geschlecht'))}</b>", st["h2"]))
     table = _age_table(data, data)
-    story.append(_table(cells(table), widths(len(table[0]), [45]), primary))
+    story.append(berichte.table(cells(table), widths(len(table[0]), [45]), primary))
 
     if data["places"]:
         story.append(Paragraph(f"<b>{escape(_('Wohnorte'))}</b>", st["h2"]))
         places = [row[:2] + row[2:6] + row[-1:] for row in _place_table(data)]
         story.append(
-            _table(cells(places, 2), widths(len(places[0]), [55, 35]), primary, total_row=False)
+            berichte.table(
+                cells(places, 2), widths(len(places[0]), [55, 35]), primary, total_row=False
+            )
         )
         story.append(
             Paragraph(escape(_("Die Altersgruppen je Ort stehen in der Excel-Datei.")), st["small"])
@@ -451,7 +451,7 @@ def render_pdf(org, data: dict) -> bytes:
     for g in data["groups"]:
         story.append(Paragraph(f"<b>{escape(g['name'])}</b>", st["h2"]))
         table = _age_table(data, g)
-        story.append(_table(cells(table), widths(len(table[0]), [45]), primary))
+        story.append(berichte.table(cells(table), widths(len(table[0]), [45]), primary))
     if data["groups"] and data["groups_title"]:
         story.append(
             Paragraph(
@@ -463,4 +463,4 @@ def render_pdf(org, data: dict) -> bytes:
                 st["small"],
             )
         )
-    return _build(org, title, story)
+    return berichte.build_pdf(org, title, story)

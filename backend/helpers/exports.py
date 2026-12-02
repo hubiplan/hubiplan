@@ -14,9 +14,9 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table
 
+from core import berichte
+from core.berichte import xlsx_cell
 from core.i18n import date_text, language_of_org
-from exchange.export import safe_cell
-from finance.report import _styles
 from organizations.theme import effective_theme
 
 from .models import HelperPlan, ShiftAssignment
@@ -42,7 +42,7 @@ def pdf(plan: HelperPlan, *, with_phone: bool) -> bytes:
 
 
 def _pdf(plan: HelperPlan, *, with_phone: bool) -> bytes:
-    st = _styles()
+    st = berichte.styles()
     primary = colors.HexColor(effective_theme(plan.organization.ancestors())["primary"])
     story: list = []
     duties = list(_duties(plan))
@@ -108,7 +108,7 @@ def _xlsx(plan: HelperPlan, *, with_phone: bool) -> bytes:
     wb = Workbook()
     ws = wb.active
     ws.title = _("Dienstplan")[:31]
-    ws.append([safe_cell(plan.title)])
+    ws.append([xlsx_cell(plan.title)])
     ws["A1"].font = Font(bold=True, size=12)
     ws.append([])
     head = [_("Dienst"), _("Ort"), _("Beginn"), _("Ende"), _("Bedarf"), _("Name")]
@@ -128,7 +128,7 @@ def _xlsx(plan: HelperPlan, *, with_phone: bool) -> bytes:
                 row = [duty.name, duty.location, start, end, shift.needed, name]
                 if with_phone:
                     row.append(phone)
-                ws.append([safe_cell(v) if isinstance(v, str) else v for v in row])
+                ws.append([xlsx_cell(v) if isinstance(v, str) else v for v in row])
     for col, width in zip("ABCDEFG", (24, 18, 17, 17, 8, 28, 18), strict=False):
         ws.column_dimensions[col].width = width
     for row in ws.iter_rows(min_row=4, min_col=3, max_col=4):

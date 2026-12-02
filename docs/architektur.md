@@ -155,6 +155,15 @@ Für Aufbewahrung und Prüfexport bestimmt die Kasse Fristen und Ablauf (`financ
 Tabellen dort an.
 `backend/tests/test_schicht_anmeldungen.py` führt die erwarteten Teile, Schritte und Quellen auf.
 
+Die Mitgliederverwaltung (`members`) importiert kein höheres Fachmodul. Was sie dort braucht,
+kommt über Anmeldungen: Der Verbund meldet in `members/verbund.py` an, wie er bei fernen
+Dachverbänden nachfragt und Wechselanfragen weitergibt; Import- und Exportvorlagen melden in
+`members/type_usage.py`, wo sie eine Mitgliedsart nennen. Bausteine, die viele Bereiche nutzen,
+liegen im Kern: Excel und CSV einlesen (`core/tabellen.py`), Berichte als PDF und Excel
+(`core/berichte.py`), geschützte Dateiablage (`core/privatefiles.py`). Ansichten des
+Mitgliederbereichs und der Abteilungen liegen in `portal`, auch wenn sie Daten der Mitglieder
+zeigen (eigenes Foto, Mitgliederentwicklung der Abteilung).
+
 ### Wächter
 
 `backend/tests/test_architektur.py` schlägt bei jedem Import gegen die Schichtrichtung fehl; es

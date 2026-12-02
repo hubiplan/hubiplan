@@ -19,9 +19,8 @@ from reportlab.lib import colors
 from reportlab.lib.units import mm
 from reportlab.platypus import KeepTogether, Paragraph, Spacer, Table
 
-from exchange.export import safe_cell
-from finance.project_report import _build
-from finance.report import _styles, _table
+from core import berichte
+from core.berichte import xlsx_cell
 from organizations.theme import effective_theme
 
 from . import services
@@ -36,7 +35,7 @@ def _yes(ok: bool) -> str:
 
 
 def proof_pdf(org, membership, start, end, wclass: str = "") -> bytes:
-    st = _styles()
+    st = berichte.styles()
     n, small = st["normal"], st["small"]
     primary = colors.HexColor(effective_theme(org.ancestors())["primary"])
     person = membership.person
@@ -106,7 +105,7 @@ def proof_pdf(org, membership, start, end, wclass: str = "") -> bytes:
             [Paragraph(escape(_("Keine bestätigten Schießtermine im Zeitraum.")), n)] + [""] * 6
         )
     story.append(
-        _table(
+        berichte.table(
             rows,
             [10 * mm, 20 * mm, 36 * mm, 20 * mm, 22 * mm, 40 * mm, 22 * mm],
             primary,
@@ -183,7 +182,7 @@ def proof_pdf(org, membership, start, end, wclass: str = "") -> bytes:
             ]
         )
     )
-    return _build(org, title, story)
+    return berichte.build_pdf(org, title, story)
 
 
 def report_xlsx(org, data: dict) -> bytes:
@@ -215,7 +214,7 @@ def report_xlsx(org, data: dict) -> bytes:
     for title, table in sheets:
         ws = wb.create_sheet(str(title)[:31])
         for row in table:
-            ws.append([safe_cell(v) for v in row])
+            ws.append([xlsx_cell(v) for v in row])
         for cell in ws[1]:
             cell.font = Font(bold=True)
             cell.fill = fill

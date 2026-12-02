@@ -158,6 +158,7 @@ def test_jeder_loeschschritt_der_fachmodule_ist_angemeldet():
     assert set(loeschung._trace_steps) == {
         "admission",
         "bookings",
+        "changes",
         "circulars",
         "events",
         "expenses",
@@ -167,6 +168,7 @@ def test_jeder_loeschschritt_der_fachmodule_ist_angemeldet():
         "portal",
     }
     assert set(loeschung._history_steps) == {"competitions", "entries", "honors", "website"}
+    assert set(loeschung._history_left) == {"competitions", "honors"}
 
 
 def test_jede_quelle_der_offenen_aufgaben_ist_angemeldet():

@@ -11,8 +11,7 @@ from django.utils import timezone
 from django.utils.translation import gettext, gettext_lazy
 
 from core.encfields import EncryptedCharField
-from core.privatefiles import PrivateFileField
-from exchange.models import private_storage
+from core.privatefiles import PrivateFileField, private_storage
 
 from .base import Account
 from .bookings import Booking

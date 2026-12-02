@@ -149,9 +149,7 @@ class HouseholdViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
                     )
                 }
             )
-        from billing.models import Mandate
-
-        if Mandate.objects.filter(household=instance, debits__isnull=False).exists():
+        if instance.mandates.filter(debits__isnull=False).exists():
             raise serializers.ValidationError(
                 {
                     "detail": gettext(

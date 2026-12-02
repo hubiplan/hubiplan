@@ -8,12 +8,11 @@ nach 10 Jahren anonymisiert. Abgelehnte und zurückgezogene Anträge räumt
 
 from __future__ import annotations
 
+from audit.log import ANON
 from core.encfields import update_encrypted
 from finance import retention
 
 from .models import ExpenseClaim
-
-ANON = "anonymisiert"
 
 
 def purge_documents(org, bookings, delete_file) -> int:

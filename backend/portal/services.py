@@ -22,7 +22,7 @@ from memberaccess.services import (  # noqa: F401
     portal_accesses,
 )
 from members.models import Membership
-from members.services import contact_for
+from members.services import contact_email, contact_for
 from organizations.addresses import base_url
 from organizations.models import Organization
 from organizations.platform_public import instance_name
@@ -98,20 +98,6 @@ TRANSFER_NEEDED = (
     "Das Mitglied hat schon einen Zugang mit {old}. Eine neue E-Mail-Adresse überträgt ihn "
     "nicht von selbst: Bitte „Zugang auf neue Adresse übertragen“ wählen."
 )
-
-
-def contact_email(club: Organization, contact) -> str:
-    """E-Mail-Adresse eines Ansprechpartners (verknüpft: aus seiner Akte)."""
-    if contact.person_id is not None:
-        linked = contact_for(contact.person, club)
-        email = linked.email if linked else ""
-    else:
-        email = contact.email
-    if not email:
-        raise ValidationError(
-            gettext("Für diesen Ansprechpartner ist keine E-Mail-Adresse hinterlegt.")
-        )
-    return email.lower()
 
 
 def contact_names(contact) -> tuple[str, str]:

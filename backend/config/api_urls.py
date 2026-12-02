@@ -144,6 +144,7 @@ from portal import accounts_view
 from portal import department_views as portal_department_views
 from portal import login_views as portal_login_views
 from portal import member_views as portal_member_views
+from portal import photo_views as portal_photo_views
 from portal import start as portal_start
 from portal import views as portal_views
 from qualifications import views as qualification_views
@@ -1118,12 +1119,12 @@ dept_patterns = [
     ),
     path(
         "statistics/",
-        statistics_views.DepartmentStatisticsView.as_view(),
+        portal_department_views.DepartmentStatisticsView.as_view(),
         name="dept-statistics",
     ),
     path(
         "statistics/stichtag/",
-        statistics_views.DepartmentCensusView.as_view(),
+        portal_department_views.DepartmentCensusView.as_view(),
         name="dept-census",
     ),
     path(
@@ -1718,11 +1719,13 @@ urlpatterns = [
         name="portal-card-wallet",
     ),
     path(
-        "portal/<int:access_id>/photo/", photo_views.PortalPhotoView.as_view(), name="portal-photo"
+        "portal/<int:access_id>/photo/",
+        portal_photo_views.PortalPhotoView.as_view(),
+        name="portal-photo",
     ),
     path(
         "portal/<int:access_id>/photo/image/",
-        photo_views.PortalPhotoImageView.as_view(),
+        portal_photo_views.PortalPhotoImageView.as_view(),
         name="portal-photo-image",
     ),
     path(

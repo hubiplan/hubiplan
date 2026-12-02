@@ -17,6 +17,7 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 
+from audit.log import ANON
 from audit.models import AuditEntry
 from core.i18n import date_text
 from core.tenancy import rls_bypass, tenant_context
@@ -42,6 +43,7 @@ from .models import (
     overlaps,
     today,
 )
+from .verbund import verbund
 
 logger = logging.getLogger(__name__)
 
@@ -364,9 +366,7 @@ def create_transfer(club: Organization, user, data: dict) -> TransferRequest:
         )
     if request.from_org.is_remote:
         # Alter Verein auf einer anderen Instanz (Verbund): Anfrage dorthin
-        from peering import transfers
-
-        transfers.ask_from_side(request)
+        verbund().transfer_asked(request)
     return request
 
 
@@ -382,9 +382,7 @@ def cancel_transfer(request: TransferRequest) -> TransferRequest:
     current.status = TransferRequest.Status.CANCELLED
     current.save()
     if current.from_org.is_remote:
-        from peering import transfers
-
-        transfers.cancelled(current)
+        verbund().transfer_cancelled(current)
     return current
 
 
@@ -434,9 +432,7 @@ def _notify_remote_to_side(request: TransferRequest) -> bool:
     """Neuer Verein auf einer anderen Instanz (Verbund): Entscheidung dorthin melden."""
     if not request.to_org.is_remote:
         return False
-    from peering import transfers
-
-    transfers.decided(request)
+    verbund().transfer_decided(request)
     return True
 
 
@@ -526,14 +522,11 @@ def purge_membership(
 
     Wird nicht für „Rückgängig“ mitgeschrieben; ältere Änderungspakete mit
     Daten der Person werden gelöscht."""
-    from changes.purge import forget_person
     from core.change_context import suppress
 
     with suppress():
+        # Die Änderungspakete leert ``changes/loeschung.py`` als angemeldeten Schritt
         _purge_membership(membership, after_deadline)
-        # Auch in den Untereinheiten (Gesamtaudit 15.11., PF-17)
-        for org_id in _org_ids(membership.organization):
-            forget_person(org_id, membership.person_id)
     if not listed:
         # Fachfrage 7 (31.10.b): gilt auch nach dem Einspielen eines älteren Backups
         from . import loeschliste
@@ -590,8 +583,6 @@ def _purge_membership(membership: Membership, after_deadline: bool = False) -> N
             _reduce_identity(person)
     # Personenbezogene Inhalte aus dem Protokoll dieses Vereins und seiner Untereinheiten
     # entfernen (Gesamtaudit 15.11., PF-17)
-    from finance.retention import ANON
-
     AuditEntry.objects.filter(organization_id__in=_org_ids(club), person_id=person.pk).update(
         object_repr=ANON, changes={}, cleared=True
     )

@@ -28,12 +28,10 @@ def member_summary(membership: Membership, org, permissions: set[str]) -> dict:
 def _invoices(membership: Membership, org, permissions: set[str]) -> dict | None:
     if "billing" not in (org.enabled_modules or []) or BILLING_VIEW not in permissions:
         return None
-    from billing.models import Invoice
-
-    # Nur Rechnungen an das Mitglied selbst; Sammelrechnungen einer Untereinheit zahlt diese
-    open_qs = Invoice.objects.filter(
-        organization=org, membership=membership, status=Invoice.Status.OPEN
-    )
+    # Nur Rechnungen an das Mitglied selbst; Sammelrechnungen einer Untereinheit zahlt diese.
+    # Über die Rückrichtung, damit die Mitgliederverwaltung ``billing`` nicht importiert.
+    invoices = membership.invoices
+    open_qs = invoices.filter(organization=org, status=invoices.model.Status.OPEN)
     rest = Greatest(F("total") - F("paid") - F("prepaid"), Decimal("0.00"))
     total = open_qs.aggregate(s=Sum(rest))["s"] or Decimal("0.00")
     return {
@@ -48,14 +46,8 @@ def _account(membership: Membership, permissions: set[str]) -> dict | None:
     if LOGINS_VIEW not in permissions or membership.person.is_organization:
         return None
     from accounts.mfa_policy import has_mfa
-    from devices.models import Device
-    from memberaccess.models import PortalAccess
 
-    access = (
-        PortalAccess.objects.filter(membership=membership, contact_person=None)
-        .select_related("user")
-        .first()
-    )
+    access = membership.portal_accesses.filter(contact_person=None).select_related("user").first()
     if access is None:
         return {"has_access": False, "last_login": None, "mfa": False, "app": False}
     user = access.user
@@ -63,5 +55,5 @@ def _account(membership: Membership, permissions: set[str]) -> dict | None:
         "has_access": True,
         "last_login": user.last_login,
         "mfa": has_mfa(user),
-        "app": Device.objects.filter(user=user, revoked_at__isnull=True).exists(),
+        "app": user.devices.filter(revoked_at__isnull=True).exists(),
     }

@@ -27,5 +27,14 @@ def history(membership, org_ids: list[int]) -> dict[str, int]:
     }
 
 
+def history_left(rows: list[dict]) -> set[int]:
+    """Würden oder Begleitungen tragen die Person wieder (nach dem Einspielen eines Backups)."""
+    persons = {row["person_id"] for row in rows}
+    hit = set(Reign.objects.filter(person_id__in=persons).values_list("person_id", flat=True))
+    hit.update(Companion.objects.filter(person_id__in=persons).values_list("person_id", flat=True))
+    return {row["pk"] for row in rows if row["person_id"] in hit}
+
+
 def register() -> None:
     loeschung.register_history_step("honors", history)
+    loeschung.register_history_left("honors", history_left)

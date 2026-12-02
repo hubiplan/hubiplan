@@ -90,7 +90,6 @@ FACHMODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
         (
             "statutes",
             "customfields",
-            "places",
             "qualifications",
             "members",
             "memberaccess",
@@ -128,6 +127,8 @@ FACHMODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
             "bookings",
             "training",
             "surveys",
+            # Orte sammeln, was Termine, Wettbewerbe und Dienste als Ort nennen
+            "places",
         ),
     ),
     # Sichten über viele Bereiche: Startseite, Webseite, Mitgliederbereich, Verbund, App,

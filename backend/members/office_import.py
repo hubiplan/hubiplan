@@ -21,11 +21,11 @@ from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 
 from access.models import Role, RoleAssignment
-from exchange.reading import ReadError, read_table
-from honors.importer import Matcher, _plain, _too_long, _year
+from core.tabellen import ReadError, read_table
 from organizations.terms import department_terms
 
 from .models import Membership, Person, today
+from .name_matching import Matcher, plain, too_long, year_of
 
 MAX_ROWS = 3000
 NAME_MAX = 200
@@ -167,7 +167,7 @@ def preview(org, path, file_name: str) -> dict:
     for d in Department.objects.filter(organization=org):
         units.setdefault(d.name.strip().lower(), d)
     existing = {
-        (a.role_id, a.valid_from.year, _plain(holder_name(a)))
+        (a.role_id, a.valid_from.year, plain(holder_name(a)))
         for a in RoleAssignment.all_objects.filter(role__in=roles).select_related(
             "person", "user", "membership__person"
         )
@@ -187,7 +187,7 @@ def preview(org, path, file_name: str) -> dict:
         unit_name = str(cell(row, "unit")).strip()
         name = str(cell(row, "name")).strip()
         from_raw, until_raw = cell(row, "from_year"), cell(row, "until_year")
-        from_year, until_year = _year(from_raw), _year(until_raw)
+        from_year, until_year = year_of(from_raw), year_of(until_raw)
         if not role_name:
             errors.append(gettext("Amt fehlt."))
         if not name:
@@ -199,7 +199,7 @@ def preview(org, path, file_name: str) -> dict:
         if message := check_years(from_year, until_year):
             errors.append(message)
         for value, limit, label in ((role_name, 100, "Amt"), (name, NAME_MAX, "Name")):
-            if message := _too_long(value, limit, label):
+            if message := too_long(value, limit, label):
                 errors.append(message)
         unit = units.get(unit_name.lower()) if unit_name else None
         if unit_name and unit is None:
@@ -208,8 +208,8 @@ def preview(org, path, file_name: str) -> dict:
             )
         role = by_key.get(_key(role_name, unit.name if unit else "")) if role_name else None
         person_id, candidates = matcher.candidates(name) if name else (None, [])
-        key = (role_name.lower(), unit_name.lower(), from_year, _plain(name))
-        duplicate = bool(role and (role.pk, from_year, _plain(name)) in existing) or key in seen
+        key = (role_name.lower(), unit_name.lower(), from_year, plain(name))
+        duplicate = bool(role and (role.pk, from_year, plain(name)) in existing) or key in seen
         seen.add(key)
         result.append(
             {

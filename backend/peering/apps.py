@@ -25,3 +25,16 @@ class PeeringConfig(AppConfig):
         )
 
         signals.connect()
+        from members import verbund
+
+        from . import register, transfers
+
+        verbund.register(
+            verbund.Verbund(
+                number_for=register.number_for,
+                ask_active_elsewhere=register.ask_active_elsewhere,
+                transfer_asked=transfers.ask_from_side,
+                transfer_cancelled=transfers.cancelled,
+                transfer_decided=transfers.decided,
+            )
+        )

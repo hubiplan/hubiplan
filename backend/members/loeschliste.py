@@ -221,17 +221,15 @@ def _history_left(rows: list[dict]) -> set[int]:
     anderswo bleibt, führt nur zu einem wirkungslosen Aufruf von ``erase_history``."""
     if not rows:
         return set()
-    from competitions.models import AwardGrant
-    from honors.models import Companion, Reign
     from qualifications.models import Qualification
 
+    from . import loeschung
     from .models import HonoraryTitleAward, Person
     from .workflows import NAME_REMOVED
 
     persons = {row["person_id"] for row in rows}
-    memberships = {row["pk"] for row in rows}
     hit_persons: set[int] = set()
-    for model in (Reign, Companion, HonoraryTitleAward, Qualification):
+    for model in (HonoraryTitleAward, Qualification):
         hit_persons.update(
             model.objects.filter(person_id__in=persons).values_list("person_id", flat=True)
         )
@@ -244,10 +242,7 @@ def _history_left(rows: list[dict]) -> set[int]:
         for person in Person.objects.filter(pk__in=persons)
         if person.last_name != NAME_REMOVED
     )
-    hit = set(
-        AwardGrant.objects.filter(membership_id__in=memberships).values_list(
-            "membership_id", flat=True
-        )
-    )
+    # Würden, Wettbewerbe … melden ihre Prüfung an (``members/loeschung.py``)
+    hit = loeschung.history_left(rows)
     hit.update(row["pk"] for row in rows if row["person_id"] in hit_persons)
     return hit

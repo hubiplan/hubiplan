@@ -15,8 +15,8 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
-from exchange.export import safe_cell
-from finance.report import _styles, _table
+from core import berichte
+from core.berichte import xlsx_cell
 from organizations.theme import effective_theme
 
 from . import services
@@ -65,7 +65,7 @@ def pdf(comp: Competition) -> bytes:
     org = comp.organization
     data = services.standings(comp)
     scorings = {s.pk: s for s in comp.scorings.all()}
-    st = _styles()
+    st = berichte.styles()
     n, r = st["normal"], st["right"]
     primary = colors.HexColor(effective_theme(org.ancestors())["primary"])
     story: list = [
@@ -125,7 +125,7 @@ def pdf(comp: Competition) -> bytes:
                     for i, c in enumerate(cells)
                 ]
             )
-        story.append(_table(rows, widths, primary, total_row=False))
+        story.append(berichte.table(rows, widths, primary, total_row=False))
         if block["open"]:
             story.append(
                 Paragraph(
@@ -147,7 +147,7 @@ def pdf(comp: Competition) -> bytes:
             ["Höchster / niedrigster Wert", f"{stats['max']} / {stats['min']}"],
         ]
         story.append(
-            _table(
+            berichte.table(
                 [[Paragraph(a, n), Paragraph(b, r)] for a, b in lines],
                 [70 * mm, 40 * mm],
                 primary,
@@ -181,7 +181,7 @@ def pdf(comp: Competition) -> bytes:
                 )
             story.append(Spacer(1, 3 * mm))
             story.append(
-                _table(
+                berichte.table(
                     rows,
                     [50 * mm, 20 * mm, 22 * mm, 24 * mm, 26 * mm, 24 * mm],
                     primary,
@@ -238,7 +238,7 @@ def _foreign_table(block: dict, sc: Scoring, primary, st):
                 Paragraph(escape(row["value_text"]), r),
             ]
         )
-    return _table(rows, [24 * mm, 56 * mm, 64 * mm, 22 * mm], primary, total_row=False)
+    return berichte.table(rows, [24 * mm, 56 * mm, 64 * mm, 22 * mm], primary, total_row=False)
 
 
 def _bird_numbers(data: dict) -> list[tuple[str, str]]:
@@ -264,7 +264,7 @@ def bird_pdf(comp: Competition) -> bytes:
 
     org = comp.organization
     data = bird.state(comp)
-    st = _styles()
+    st = berichte.styles()
     n, r = st["normal"], st["right"]
     primary = colors.HexColor(effective_theme(org.ancestors())["primary"])
     story: list = [
@@ -290,7 +290,7 @@ def bird_pdf(comp: Competition) -> bytes:
             ]
         )
     story.append(
-        _table(
+        berichte.table(
             rows,
             [30 * mm, 44 * mm, 34 * mm, 18 * mm, 16 * mm, 30 * mm],
             primary,
@@ -299,7 +299,7 @@ def bird_pdf(comp: Competition) -> bytes:
     )
     story.append(Paragraph("<b>Kennzahlen</b>", st["h2"]))
     story.append(
-        _table(
+        berichte.table(
             [[Paragraph(escape(a), n), Paragraph(escape(b), r)] for a, b in _bird_numbers(data)],
             [70 * mm, 40 * mm],
             primary,
@@ -315,7 +315,7 @@ def lot_list(comp: Competition, blank_rows: int = 10) -> bytes:
     from . import bird
 
     org = comp.organization
-    st = _styles()
+    st = berichte.styles()
     n = st["normal"]
     primary = colors.HexColor(effective_theme(org.ancestors())["primary"])
     starters = [s for s in comp.starters.select_related("unit") if s.presence != "zurueckgezogen"]
@@ -350,7 +350,7 @@ def lot_list(comp: Competition, blank_rows: int = 10) -> bytes:
 def prize_sheet(comp: Competition) -> bytes:
     """Leere Pfänderliste zum Ausfüllen am Stand."""
     org = comp.organization
-    st = _styles()
+    st = berichte.styles()
     n = st["normal"]
     primary = colors.HexColor(effective_theme(org.ancestors())["primary"])
     head = ["Pfand", "Schütze", "Los", "Schuss Nr.", "Schüsse für das Pfand", "Uhrzeit"]
@@ -448,7 +448,7 @@ def shooting_list(comp: Competition, order: str = "name", blank_rows: int = 10, 
     für die Summe) und Unterschrift, dazu leere Zeilen für Nachmeldungen. Nach Einheit
     bekommt jede Einheit eine eigene Tabelle mit Feldern für die Zugwertung (Ralf 2026-11-01)."""
     org = comp.organization
-    st = _styles()
+    st = berichte.styles()
     n = st["normal"]
     primary = colors.HexColor(effective_theme(org.ancestors())["primary"])
     sc = comp.scorings.filter(kind=Scoring.Kind.INDIVIDUAL).order_by("sort_order", "pk").first()
@@ -617,7 +617,7 @@ def _team_box(sc: Scoring, total, primary, n, filled: dict[str, str] | None = No
 def shootoff_list(comp: Competition, shootoff) -> bytes:
     """Stechliste: die Betroffenen eines Stechens mit leeren Feldern je Schuss."""
     org = comp.organization
-    st = _styles()
+    st = berichte.styles()
     n = st["normal"]
     primary = colors.HexColor(effective_theme(org.ancestors())["primary"])
     sc = shootoff.scoring
@@ -661,14 +661,14 @@ def bird_xlsx(comp: Competition) -> bytes:
     for p in data["prizes"]:
         ws.append(
             [
-                safe_cell(p["name"]),
-                safe_cell(p["winner_name"]),
-                safe_cell(p["unit_name"]),
-                safe_cell(p["club"]),
-                safe_cell(p["number"]),
+                xlsx_cell(p["name"]),
+                xlsx_cell(p["winner_name"]),
+                xlsx_cell(p["unit_name"]),
+                xlsx_cell(p["club"]),
+                xlsx_cell(p["number"]),
                 p["shot_number"],
                 p["shots_for"],
-                safe_cell(p["award"]),
+                xlsx_cell(p["award"]),
             ]
         )
     _style(ws)
@@ -681,9 +681,9 @@ def bird_xlsx(comp: Competition) -> bytes:
         ws.append(
             [
                 bird.lot(s.number),
-                safe_cell(s.name),
-                safe_cell(s.unit.name if s.unit_id else ""),
-                safe_cell(s.club),
+                xlsx_cell(s.name),
+                xlsx_cell(s.unit.name if s.unit_id else ""),
+                xlsx_cell(s.club),
                 s.get_presence_display() if s.presence else "",
                 {"hut": "Hut", "digital": "digital", "alle": "alle auf einmal"}.get(
                     s.drawn_how, ""
@@ -694,7 +694,7 @@ def bird_xlsx(comp: Competition) -> bytes:
     ws = wb.create_sheet("Kennzahlen")
     ws.append(["Kennzahl", "Wert"])
     for a, b in _bird_numbers(data):
-        ws.append([safe_cell(a), b])
+        ws.append([xlsx_cell(a), b])
     _style(ws)
     buf = io.BytesIO()
     wb.save(buf)
@@ -732,10 +732,10 @@ def xlsx(comp: Competition) -> bytes:
                     [
                         row.get("place"),
                         sc.field_size,
-                        safe_cell(row["name"]),
-                        safe_cell(", ".join(row.get("members", [])) if team else row["unit_name"]),
+                        xlsx_cell(row["name"]),
+                        xlsx_cell(", ".join(row.get("members", [])) if team else row["unit_name"]),
                         float(row["value"]) if row.get("value") is not None else None,
-                        safe_cell(row.get("note", "")),
+                        xlsx_cell(row.get("note", "")),
                     ]
                 )
             _style(ws)
@@ -748,12 +748,12 @@ def xlsx(comp: Competition) -> bytes:
                 ws.append(
                     [
                         row.get("place"),
-                        safe_cell(row["name"]),
+                        xlsx_cell(row["name"]),
                         row["count"],
-                        safe_cell(row["best"]),
+                        xlsx_cell(row["best"]),
                         float(row["value"]) if row.get("value") is not None else None,
                         " / ".join(row.get("shootoff", {}).values()),
-                        safe_cell(row.get("reason", "")),
+                        xlsx_cell(row.get("reason", "")),
                     ]
                 )
         else:
@@ -773,9 +773,9 @@ def xlsx(comp: Competition) -> bytes:
                 ws.append(
                     [
                         row.get("place"),
-                        safe_cell(row["name"]),
-                        safe_cell(row["unit_name"]),
-                        safe_cell(row["club"]),
+                        xlsx_cell(row["name"]),
+                        xlsx_cell(row["unit_name"]),
+                        xlsx_cell(row["club"]),
                         "ja" if row["guest"] else "",
                         "ja" if row["out_of_competition"] else "",
                         float(row["value"]) if row.get("value") is not None else None,
@@ -803,7 +803,7 @@ def xlsx(comp: Competition) -> bytes:
         for u in stats["per_unit"]:
             ws.append(
                 [
-                    safe_cell(u["name"]),
+                    xlsx_cell(u["name"]),
                     u["count"],
                     u["members"],
                     u["participation"],

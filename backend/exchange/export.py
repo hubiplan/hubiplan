@@ -9,9 +9,7 @@ from dataclasses import dataclass
 from xml.sax.saxutils import escape
 
 from django.utils import timezone
-from django.utils.functional import Promise
 from openpyxl import Workbook
-from openpyxl.cell import Cell
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from reportlab.lib import colors
@@ -20,6 +18,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
+from core.berichte import xlsx_cell
 from core.logobox import logo_size
 from customfields.definitions import definitions_for
 from customfields.models import FieldValue, format_year_range
@@ -444,18 +443,10 @@ def contacts_sheet(rows: list[dict]) -> tuple[str, list[list]] | None:
 
 
 def safe_cell(value):
-    """Verhindert, dass Excel Text aus den Daten als Formel ausführt (nur für openpyxl).
-
-    In einer xlsx-Datei ist nur „=“ eine Formel; solche Werte werden als Textzelle
-    geschrieben. „+“, „-“ und „@“ (Telefonnummern, Handles) bleiben ohne sichtbares
-    Apostroph (Datenaudit 08.11. DA-05)."""
-    if isinstance(value, (PhotoRef, Promise)):
+    """Wie ``core.berichte.xlsx_cell``, dazu Fotoverweise als Text."""
+    if isinstance(value, PhotoRef):
         return str(value)
-    if isinstance(value, str) and value.startswith("="):
-        cell = Cell(None, value=value)
-        cell.data_type = "s"
-        return cell
-    return value
+    return xlsx_cell(value)
 
 
 def render_xlsx(

@@ -33,11 +33,11 @@ from django.db.models.functions import Cast
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from audit.log import ANON
 from core.encfields import update_encrypted
 
 from . import bank_originals
 
-ANON = "anonymisiert"
 DOCUMENT_YEARS = 8
 RECORD_YEARS = 10
 

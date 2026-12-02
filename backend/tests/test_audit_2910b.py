@@ -13,7 +13,7 @@ from PIL import Image
 
 from accounts.validators import ContextWordValidator
 from events.models import CalendarPublication
-from honors.importer import _plain
+from members.name_matching import plain as _plain
 from statutes.models import StatutePublication
 from website import contact
 from website import services as website_services

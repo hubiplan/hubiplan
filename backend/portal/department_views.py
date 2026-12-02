@@ -26,6 +26,7 @@ from core.versioning import lock_and_check
 from memberaccess.models import PortalAccess
 from memberaccess.views import DepartmentScopedMixin
 from members import services as member_services
+from members import statistics
 from members.listing import filter_members, member_rows
 from members.models import (
     DepartmentRoleHolder,
@@ -34,6 +35,7 @@ from members.models import (
 )
 from members.personsearch import ordered
 from members.serializers import MemberUpdateSerializer
+from members.statistics_views import census_response
 from members.update import check_member_version, update_member
 from members.views import MemberPagination
 from organizations.imprint import ensure as ensure_imprint
@@ -405,3 +407,19 @@ class DepartmentHolderEndView(DepartmentScopedMixin, APIView):
             person=holder.membership.person,
         )
         return Response(holder_data(holder))
+
+
+class DepartmentStatisticsView(DepartmentScopedMixin, APIView):
+    """Mitgliederentwicklung der Abteilung."""
+
+    def get(self, request, dept_id: int):
+        src = statistics.department_source(self.dept)
+        return Response(statistics.statistics(src, request.query_params))
+
+
+class DepartmentCensusView(DepartmentScopedMixin, APIView):
+    """Stichtagsstatistik der Abteilung (``?als=pdf|xlsx|csv`` als Datei)."""
+
+    def get(self, request, dept_id: int):
+        src = statistics.department_source(self.dept)
+        return census_response(request, self.dept.organization, src)

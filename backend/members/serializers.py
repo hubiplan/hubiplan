@@ -31,6 +31,7 @@ from .models import (
     overlaps,
     today,
 )
+from .verbund import verbund
 
 # Plausible Daten: Ein Tippfehler wie 9999 würde sonst Dauer und Jubiläen sprengen.
 EARLIEST = datetime.date(1800, 1, 1)
@@ -604,9 +605,7 @@ class ContactPersonSerializer(serializers.ModelSerializer):
 
     def get_access_email(self, obj) -> str:
         """Anmelde-E-Mail des Mitgliederzugangs (leer ohne Zugang)."""
-        from memberaccess.models import PortalAccess
-
-        access = PortalAccess.objects.filter(contact_person=obj).select_related("user").first()
+        access = obj.portal_accesses.select_related("user").first()
         return access.user.email if access else ""
 
     def get_contact_email(self, obj) -> str:
@@ -745,9 +744,7 @@ def check_birth_before_entries(person, birth) -> None:
 
 def _remote_federation(membership: Membership) -> dict | None:
     """Dachverband auf einer anderen Instanz (Verbund, namentliche Meldung)."""
-    from peering.register import number_for
-
-    rm = number_for(membership)
+    rm = verbund().number_for(membership)
     if rm is None:
         return None
     return {

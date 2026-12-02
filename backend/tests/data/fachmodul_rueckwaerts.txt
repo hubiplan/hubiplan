@@ -4,7 +4,7 @@
 # Verschwindet ein Import, wird seine Zeile gestrichen. Die Zahl der Importe in Funktionen
 # zwischen Bereichen darf nicht steigen; sinkt sie, wird sie hier gesenkt.
 
-Importe in Funktionen: 1755
+Importe in Funktionen: 1737
 
 admission -> portal
 admission -> website
@@ -23,7 +23,6 @@ competitions -> website
 customfields -> members
 documents -> billing
 documents -> changes
-documents -> exchange
 documents -> materials
 documents -> pinboard
 documents -> todos
@@ -42,28 +41,13 @@ finance -> billing
 finance -> expenses
 finance -> materials
 finance -> meetings
-honors -> exchange
 honors -> website
 letterhead -> finance
 materials -> bookings
 materials -> competitions
 materials -> music
 meetings -> portal
-members -> billing
-members -> changes
-members -> competitions
-members -> devices
-members -> exchange
-members -> finance
-members -> honors
-members -> memberaccess
-members -> peering
-members -> portal
 obligations -> meetings
-places -> competitions
-places -> events
-places -> helpers
-places -> memberaccess
 portal -> devices
 portal -> oidc
 portal -> peering
@@ -71,7 +55,6 @@ qualifications -> events
 qualifications -> members
 registrations -> circulars
 registrations -> website
-statutes -> exchange
 todos -> materials
 todos -> music
 todos -> peering

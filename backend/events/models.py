@@ -27,9 +27,8 @@ from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext, gettext_lazy
 
-from core.privatefiles import PrivateFileField
+from core.privatefiles import PrivateFileField, private_storage
 from core.versioning import Versioned
-from exchange.models import private_storage
 from organizations.terms import fill
 
 MAX_ATTACHMENT_BYTES = 15 * 1024 * 1024

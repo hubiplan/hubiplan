@@ -7,8 +7,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext
 
-from core.privatefiles import PrivateFileField
-from exchange.models import private_storage
+from core.privatefiles import PrivateFileField, private_storage
 
 from .invoices import Invoice
 from .settings import ZERO

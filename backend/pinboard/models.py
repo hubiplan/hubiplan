@@ -13,8 +13,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from core.encfields import EncryptedCharField, EncryptedTextField
-from core.privatefiles import PrivateFileField
-from exchange.models import private_storage
+from core.privatefiles import PrivateFileField, private_storage
 
 MAX_TEXT = 2000
 MAX_PHOTOS = 6

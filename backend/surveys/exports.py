@@ -17,9 +17,9 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table
 
+from core import berichte
+from core.berichte import xlsx_cell
 from core.i18n import datetime_text, language_of_org
-from exchange.export import safe_cell
-from finance.report import _styles
 
 from . import services
 from .models import Survey
@@ -71,7 +71,7 @@ def pdf(survey: Survey) -> bytes:
 
 
 def _pdf(survey: Survey) -> bytes:
-    st = _styles()
+    st = berichte.styles()
     data, questions = _rows(survey)
     story: list = [
         Paragraph(f"<b>{escape(survey.title)}</b>", st["title"]),
@@ -130,16 +130,16 @@ def _xlsx(survey: Survey) -> bytes:
     wb = Workbook()
     ws = wb.active
     ws.title = _("Umfrage")[:31]
-    ws.append([safe_cell(survey.title)])
+    ws.append([xlsx_cell(survey.title)])
     ws["A1"].font = Font(bold=True, size=12)
-    ws.append([safe_cell(_head(survey, data))])
+    ws.append([xlsx_cell(_head(survey, data))])
     ws.append([])
     ws.append([_("Frage"), _("Antwort"), _("Anzahl"), _("Namen")])
     for cell in ws[4]:
         cell.font = Font(bold=True)
     for text, rows in questions:
         for a, b, c in rows or [("", "", "")]:
-            ws.append([safe_cell(text), safe_cell(a), safe_cell(b), safe_cell(c)])
+            ws.append([xlsx_cell(text), xlsx_cell(a), xlsx_cell(b), xlsx_cell(c)])
     for col, width in zip("ABCD", (36, 30, 14, 60), strict=False):
         ws.column_dimensions[col].width = width
     buf = io.BytesIO()

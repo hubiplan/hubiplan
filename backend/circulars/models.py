@@ -33,9 +33,8 @@ from core.encfields import (
     EncryptedJSONField,
     EncryptedTextField,
 )
-from core.privatefiles import PrivateFileField
+from core.privatefiles import PrivateFileField, private_storage
 from core.versioning import Versioned
-from exchange.models import private_storage
 
 MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024
 MAX_ATTACHMENTS = 5

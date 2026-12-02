@@ -11,6 +11,10 @@ class ChangesConfig(AppConfig):
 
         tracking.connect()
 
+        from . import loeschung
+
+        loeschung.register()
+
         from organizations import facts
 
         facts.register("changes.retention_days", _retention_days)
