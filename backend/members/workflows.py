@@ -624,14 +624,9 @@ def _purge_related(membership: Membership, person, club) -> None:
     values = FieldValue.objects.filter(person=person).select_related("organization")
     own = [v.pk for v in values if club in v.organization.ancestors()]
     FieldValue.objects.filter(pk__in=own).delete()
-    # Qualifikationen und Einsichtsvermerke (z. B. Führungszeugnis) braucht nach dem Austritt
-    # niemand mehr
-    from qualifications.models import Qualification
-
     org_ids = _org_ids(club)
-    Qualification.objects.filter(organization_id__in=org_ids, person=person).delete()
-    # Spuren in den Fachmodulen: Anträge, Rundschreiben, Termine, Helferdienste, Noten,
-    # Auslagen, Belegung, Pinnwand, Meldungen und Zugang zum Mitgliederbereich
+    # Spuren in den Fachmodulen: Qualifikationen, Anträge, Rundschreiben, Termine, Helferdienste,
+    # Noten, Auslagen, Belegung, Pinnwand, Meldungen und Zugang zum Mitgliederbereich
     loeschung.traces(loeschung.Loeschung(membership, org_ids))
 
 
@@ -751,8 +746,6 @@ def erase_history(membership: Membership, *, listed: bool = False) -> dict[str, 
     erfasst, wird auch ihr Name anonymisiert. Würden, Wettbewerbe, Meldungen und die
     Widersprüche der Webseite erledigen die Fachmodule (``loeschung.register_history_step``);
     interne Protokolle (Versammlungen, Änderungsprotokoll) bleiben."""
-    from qualifications.models import Qualification
-
     from .models import HonoraryTitleAward, Person
 
     services.lock_person(membership.person_id)
@@ -761,9 +754,6 @@ def erase_history(membership: Membership, *, listed: bool = False) -> dict[str, 
         orgs = _org_ids(membership.organization)
         found = loeschung.history(membership, orgs)
         found["Ehrungen"] = HonoraryTitleAward.objects.filter(
-            organization_id__in=orgs, person=person
-        ).delete()[0]
-        found["Qualifikationen"] = Qualification.objects.filter(
             organization_id__in=orgs, person=person
         ).delete()[0]
         # Reihenfolge der Rückmeldung an den Vorstand

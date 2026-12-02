@@ -90,9 +90,10 @@ FACHMODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
         (
             "statutes",
             "customfields",
-            "qualifications",
             "members",
             "memberaccess",
+            # gehören zu einer Person; Auskunft, Löschen und Aufgaben melden sie bei ``members`` an
+            "qualifications",
             "honors",
             "documents",
             "letterhead",

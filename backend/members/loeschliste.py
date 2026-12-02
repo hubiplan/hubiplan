@@ -221,7 +221,6 @@ def _history_left(rows: list[dict]) -> set[int]:
     anderswo bleibt, führt nur zu einem wirkungslosen Aufruf von ``erase_history``."""
     if not rows:
         return set()
-    from qualifications.models import Qualification
 
     from . import loeschung
     from .models import HonoraryTitleAward, Person
@@ -229,7 +228,7 @@ def _history_left(rows: list[dict]) -> set[int]:
 
     persons = {row["person_id"] for row in rows}
     hit_persons: set[int] = set()
-    for model in (HonoraryTitleAward, Qualification):
+    for model in (HonoraryTitleAward,):
         hit_persons.update(
             model.objects.filter(person_id__in=persons).values_list("person_id", flat=True)
         )

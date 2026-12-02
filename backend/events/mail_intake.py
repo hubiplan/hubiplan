@@ -42,6 +42,7 @@ from rest_framework import serializers
 from audit.log import record
 from core import virenscan
 from core.tenancy import rls_bypass
+from members import services as member_services
 from organizations.addresses import base_url
 from organizations.platform_public import instance_name
 from outbox import mail
@@ -792,7 +793,7 @@ def handle_reply(msg: EmailMessage, text: str | None, code: tuple[int, int], bas
     if answer.method != "REPLY":
         return inbound._log(**base, status=rejected, reason="Keine Antwort auf eine Einladung.")
     with rls_bypass():
-        address = rsvp.email_of(membership)
+        address = member_services.email_of(membership)
     sender = base["sender"]
     partstat = ""
     for attendee, state in answer.attendees:

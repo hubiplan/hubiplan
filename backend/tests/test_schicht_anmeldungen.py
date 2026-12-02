@@ -45,6 +45,7 @@ def test_jeder_teil_der_auskunft_ist_angemeldet():
         "peering",
         "pinboard",
         "portal",
+        "qualifications",
         "registrations",
         "surveys",
         "training",
@@ -166,9 +167,16 @@ def test_jeder_loeschschritt_der_fachmodule_ist_angemeldet():
         "music",
         "pinboard",
         "portal",
+        "qualifications",
     }
-    assert set(loeschung._history_steps) == {"competitions", "entries", "honors", "website"}
-    assert set(loeschung._history_left) == {"competitions", "honors"}
+    assert set(loeschung._history_steps) == {
+        "competitions",
+        "entries",
+        "honors",
+        "qualifications",
+        "website",
+    }
+    assert set(loeschung._history_left) == {"competitions", "honors", "qualifications"}
 
 
 def test_jede_quelle_der_offenen_aufgaben_ist_angemeldet():
@@ -192,6 +200,7 @@ def test_jede_quelle_der_offenen_aufgaben_ist_angemeldet():
         "portal.accounts",
         "portal.requests",
         "privacy",
+        "qualifications",
         "todos",
         "website",
     }

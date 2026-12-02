@@ -8,7 +8,6 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from organizations.setup_status import setup_tasks
-from qualifications.open_tasks import qualification_tasks
 
 from .open_tasks import member_tasks, source_tasks
 
@@ -24,7 +23,6 @@ class OpenTasksView(OrgScopedMixin, APIView):
         # Die Fachmodule melden ihre Quellen in ``open_tasks.register`` an.
         found = [
             (10, "members", member_tasks(org, perms) if keeps else []),
-            (30, "members", qualification_tasks(org, perms)),
             *source_tasks(request.user, org, perms),
             # Unvollständige Pflichtpunkte der Einrichtung (S-02 + S-04)
             (1000, "setup", setup_tasks(org, perms)),

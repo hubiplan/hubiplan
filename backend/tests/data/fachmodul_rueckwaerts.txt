@@ -4,7 +4,7 @@
 # Verschwindet ein Import, wird seine Zeile gestrichen. Die Zahl der Importe in Funktionen
 # zwischen Bereichen darf nicht steigen; sinkt sie, wird sie hier gesenkt.
 
-Importe in Funktionen: 1737
+Importe in Funktionen: 1731
 
 admission -> portal
 admission -> website
@@ -20,7 +20,6 @@ circulars -> peering
 competitions -> entries
 competitions -> peering
 competitions -> website
-customfields -> members
 documents -> billing
 documents -> changes
 documents -> materials
@@ -51,8 +50,6 @@ obligations -> meetings
 portal -> devices
 portal -> oidc
 portal -> peering
-qualifications -> events
-qualifications -> members
 registrations -> circulars
 registrations -> website
 todos -> materials

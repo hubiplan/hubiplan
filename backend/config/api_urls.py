@@ -85,6 +85,7 @@ from members import (
     statistics_views,
     workflow_views,
 )
+from members import field_views as member_field_views
 from members import honorary_views as honorary_views_views
 from members import record_views as members_record_views
 from members import type_views as members_type_views
@@ -535,7 +536,11 @@ org_patterns = [
         name="member-erase-history",
     ),
     path("members/<int:pk>/reentry/", workflow_views.ReentryView.as_view(), name="member-reentry"),
-    path("members/<int:pk>/fields/", field_views.MemberFieldsView.as_view(), name="member-fields"),
+    path(
+        "members/<int:pk>/fields/",
+        member_field_views.MemberFieldsView.as_view(),
+        name="member-fields",
+    ),
     path(
         "jubilees/",
         needs_module("awards", jubilee_views.JubileeView.as_view()),

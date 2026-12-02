@@ -182,7 +182,7 @@ def decision_text(proof: FeeProof):
 
 def decision(proof: FeeProof) -> None:
     """Mitglied über die Entscheidung informieren (nach dem Speichern)."""
-    from events.rsvp import email_of
+    from members.services import email_of
 
     if proof.status not in (
         FeeProof.Status.ACCEPTED,
@@ -236,7 +236,7 @@ def _due_kind(st: services.YearState, on: datetime.date, org) -> str | None:
 
 
 def _send_one(st: services.YearState, membership, kind: str, now) -> bool:
-    from events.rsvp import email_of
+    from members.services import email_of
 
     org = membership.organization
     try:

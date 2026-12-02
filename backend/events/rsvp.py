@@ -17,7 +17,6 @@ from rest_framework.exceptions import ValidationError
 
 from members.models import DepartmentMembership, Membership, MembershipPeriod, today
 from members.personsearch import ordered
-from members.services import contact_for
 from organizations.tree import with_descendants
 
 from .models import Event, EventResponse
@@ -178,11 +177,6 @@ def save_response(
 
         drop_after_decline(event.pk, membership.pk)
     return response, before
-
-
-def email_of(membership: Membership) -> str:
-    contact = contact_for(membership.person, membership.organization)
-    return contact.email.lower() if contact and contact.email else ""
 
 
 def response_label(response: EventResponse) -> str:

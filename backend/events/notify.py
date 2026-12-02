@@ -14,6 +14,7 @@ from django.conf import settings
 from django.utils import timezone
 
 from core.tenancy import rls_bypass
+from members import services as member_services
 from organizations.addresses import base_url
 from outbox import mail, rate
 
@@ -157,7 +158,7 @@ def send(event_id: int, kind: str, remaining: list[int] | None = None) -> int:
         with mail.connection():
             while left:
                 membership = members.get(left[0])
-                address = rsvp.email_of(membership) if membership else ""
+                address = member_services.email_of(membership) if membership else ""
                 if not address:
                     left.pop(0)
                     continue

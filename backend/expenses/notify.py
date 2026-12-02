@@ -58,8 +58,8 @@ def _member_text(claim: ExpenseClaim, what: str) -> tuple[str, str]:
 
 
 def _to_member(claim: ExpenseClaim, what: str) -> int:
-    from events.rsvp import email_of
     from memberaccess.models import PortalAccess
+    from members.services import email_of
     from organizations.addresses import base_url
     from outbox.push import app_accesses, send_to_user
 
@@ -121,8 +121,8 @@ def reviewers(claim: ExpenseClaim) -> list[tuple[str, int | None]]:
     out: dict[str, int | None] = {}
     unit = services.confirm_unit(claim) if claim.status == ExpenseClaim.Status.SUBMITTED else None
     if unit is not None:
-        from events.rsvp import email_of
         from members.models import DepartmentRoleHolder
+        from members.services import email_of
 
         on_ids = [n.pk for n in unit.ancestors() if n.type == "unit"]
         holders = (

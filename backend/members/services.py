@@ -548,3 +548,9 @@ def contact_email(club, contact) -> str:
             gettext("Für diesen Ansprechpartner ist keine E-Mail-Adresse hinterlegt.")
         )
     return email.lower()
+
+
+def email_of(membership: Membership) -> str:
+    """Mailadresse für Benachrichtigungen an ein Mitglied (aus dem Kontakt seiner Akte)."""
+    contact = contact_for(membership.person, membership.organization)
+    return contact.email.lower() if contact and contact.email else ""

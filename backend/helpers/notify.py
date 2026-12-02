@@ -76,7 +76,7 @@ def text(assignment: ShiftAssignment) -> tuple[str, str]:
 
 
 def send_reminders(now: datetime.datetime | None = None) -> int:
-    from events.rsvp import email_of
+    from members.services import email_of
 
     now = now or timezone.now()
     sent = 0
