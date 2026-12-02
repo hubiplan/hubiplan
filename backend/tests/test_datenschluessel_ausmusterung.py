@@ -11,8 +11,7 @@ import pytest
 from django.core.files.base import ContentFile
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.db import DatabaseError, IntegrityError, connection, transaction
-from django.db.migrations.executor import MigrationExecutor
+from django.db import IntegrityError, connection, transaction
 
 from core import crypto
 from core.encfields import encrypt_text_with_key
@@ -22,6 +21,8 @@ from core.tenancy import rls_bypass
 from datakeys.keyinventory import KeyInventory
 from exchange.models import ImportJob, private_storage
 from members.models import Person
+
+from . import rueckweg
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
@@ -250,18 +251,17 @@ def test_veraenderung_nach_bestandspruefung_und_db_constraint_schuetzen_material
         DataKey.objects.filter(pk=old[0]).update(retired_at=datetime.datetime.now(datetime.UTC))
 
 
+AUSMUSTERUNG = "0035_datenschluessel_ausmusterung"
+
+
 @pytest.mark.migration
 def test_ausmusterungsschema_und_rueckweg_erhalten_nachweise(rotated, tmp_path):
     org, old, _, _ = rotated
     retire(org, old[0], report(org)["checksum"])
-    executor = MigrationExecutor(connection)
-    latest = executor.loader.graph.leaf_nodes()
-    try:
-        with pytest.raises(DatabaseError, match="Ausmusterungsnachweise"):
-            executor.migrate([("core", "0034_datenschluesselwechsel")])
-        assert DataKey.objects.get(pk=old[0]).retired_at
-    finally:
-        MigrationExecutor(connection).migrate(latest)
+    # Die Sperre direkt prüfen statt einer echten Rückmigration (tests/rueckweg.py)
+    rueckweg.spaetere_beruehren_nicht("core", AUSMUSTERUNG, "datakey")
+    assert rueckweg.gesperrt("core", AUSMUSTERUNG, "Ausmusterungsnachweise")
+    assert DataKey.objects.get(pk=old[0]).retired_at
     target = tmp_path / "backend"
     (target / "core").mkdir(parents=True)
     source = Path(inspect.getfile(DataKey)).read_text()
