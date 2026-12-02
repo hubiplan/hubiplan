@@ -9,7 +9,7 @@ export const ausschreibung: (CallDetail)[] = [
   "blocks": [
    {
     "help_text": "",
-    "id": 200,
+    "id": 351,
     "kind": "mannschaften",
     "label": "Mannschaften",
     "required": true,
@@ -33,10 +33,10 @@ export const ausschreibung: (CallDetail)[] = [
   "changes_after_deadline": "ersatz",
   "competition": null,
   "conditions": {},
-  "copied_from": 115,
+  "copied_from": 224,
   "create_competition": true,
-  "date": "2028-03-31",
-  "deadline": "2028-03-01",
+  "date": "2028-04-01",
+  "deadline": "2028-03-02",
   "description": "",
   "entry_changed": false,
   "entry_question": "",
@@ -46,7 +46,7 @@ export const ausschreibung: (CallDetail)[] = [
   "fee_amount": "15.00",
   "fee_per": "mannschaft",
   "has_versions": false,
-  "id": 116,
+  "id": 225,
   "internal": false,
   "location": "Beispielhausen",
   "organizer": "Bezirksverband Musterland e. V.",
@@ -56,7 +56,7 @@ export const ausschreibung: (CallDetail)[] = [
    "birth_year",
    "member_number"
   ],
-  "reference_date": "2028-03-31",
+  "reference_date": "2028-04-01",
   "salutation": "Sehr geehrte Damen und Herren,",
   "strict": false,
   "title": "Bezirksvergleichsschießen",
@@ -66,7 +66,7 @@ export const ausschreibung: (CallDetail)[] = [
   "blocks": [
    {
     "help_text": "",
-    "id": 197,
+    "id": 347,
     "kind": "zahl",
     "label": "Schützen im Festzug",
     "required": true,
@@ -78,7 +78,7 @@ export const ausschreibung: (CallDetail)[] = [
    },
    {
     "help_text": "",
-    "id": 198,
+    "id": 348,
     "kind": "auswahl",
     "label": "Musik",
     "required": false,
@@ -113,7 +113,7 @@ export const ausschreibung: (CallDetail)[] = [
   "fee_amount": null,
   "fee_per": "mannschaft",
   "has_versions": false,
-  "id": 114,
+  "id": 222,
   "internal": true,
   "location": "Festplatz Musterstadt",
   "organizer": "Schützenverein Musterstadt 1823 e.V.",
@@ -130,7 +130,7 @@ export const ausschreibung: (CallDetail)[] = [
   "blocks": [
    {
     "help_text": "",
-    "id": 201,
+    "id": 352,
     "kind": "mannschaften",
     "label": "Mannschaften",
     "required": true,
@@ -146,12 +146,12 @@ export const ausschreibung: (CallDetail)[] = [
    "on": true
   },
   "changes_after_deadline": "ersatz",
-  "competition": 272,
+  "competition": 466,
   "conditions": {},
   "copied_from": null,
   "create_competition": true,
-  "date": "2027-06-19",
-  "deadline": "2027-04-30",
+  "date": "2027-06-20",
+  "deadline": "2027-05-01",
   "description": "",
   "entry_changed": false,
   "entry_question": "",
@@ -161,7 +161,7 @@ export const ausschreibung: (CallDetail)[] = [
   "fee_amount": null,
   "fee_per": "mannschaft",
   "has_versions": false,
-  "id": 117,
+  "id": 226,
   "internal": true,
   "location": "Schützenhaus",
   "organizer": "Schützenverein Musterstadt 1823 e.V.",
@@ -173,15 +173,15 @@ export const ausschreibung: (CallDetail)[] = [
   "strict": false,
   "title": "Meldung zum Königsschießen",
   "units": [
-   4607,
-   4594
+   4048,
+   4035
   ]
  },
  {
   "blocks": [
    {
     "help_text": "",
-    "id": 199,
+    "id": 350,
     "kind": "mannschaften",
     "label": "Mannschaften",
     "required": true,
@@ -207,15 +207,15 @@ export const ausschreibung: (CallDetail)[] = [
   "conditions": {},
   "copied_from": null,
   "create_competition": true,
-  "date": "2027-03-31",
-  "deadline": "2027-03-01",
+  "date": "2027-04-01",
+  "deadline": "2027-03-02",
   "description": "",
   "entry_changed": false,
   "entry_question": "",
   "entry_status": "abgegeben",
   "event": {
-   "date": "2027-03-31",
-   "id": 2021,
+   "date": "2027-04-01",
+   "id": 3104,
    "is_cancelled": false,
    "location": "Beispielhausen",
    "registered_count": null,
@@ -225,11 +225,11 @@ export const ausschreibung: (CallDetail)[] = [
    "unit_name": "",
    "yes_count": 2
   },
-  "event_id": 2021,
+  "event_id": 3104,
   "fee_amount": "15.00",
   "fee_per": "mannschaft",
   "has_versions": true,
-  "id": 115,
+  "id": 224,
   "internal": false,
   "location": "Beispielhausen",
   "organizer": "Bezirksverband Musterland e. V.",
@@ -239,7 +239,7 @@ export const ausschreibung: (CallDetail)[] = [
    "birth_year",
    "member_number"
   ],
-  "reference_date": "2027-03-31",
+  "reference_date": "2027-04-01",
   "salutation": "Sehr geehrte Damen und Herren,",
   "strict": false,
   "title": "Bezirksvergleichsschießen",
@@ -255,19 +255,19 @@ export const auswahl: (EntryOptions)[] = [
   ],
   "member_types": [
    {
-    "id": 841,
+    "id": 635,
     "name": "aktiv"
    },
    {
-    "id": 842,
+    "id": 636,
     "name": "passiv"
    },
    {
-    "id": 843,
+    "id": 637,
     "name": "Ehrenmitglied"
    },
    {
-    "id": 844,
+    "id": 638,
     "name": "Jungschütze"
    }
   ],
@@ -305,95 +305,95 @@ export const auswahl: (EntryOptions)[] = [
   "unit_label": "Korps",
   "units": [
    {
-    "id": 4607,
+    "id": 4048,
     "name": "Batterie Donnerhall"
    },
    {
-    "id": 4594,
+    "id": 4035,
     "name": "Grenadierkorps"
    },
    {
-    "id": 4595,
+    "id": 4036,
     "name": "Grenadierzug Eichenlaub"
    },
    {
-    "id": 4599,
+    "id": 4040,
     "name": "Jägerzug Grünröcke"
    },
    {
-    "id": 4610,
+    "id": 4051,
     "name": "Reiterzug Steigbügel"
    },
    {
-    "id": 4604,
+    "id": 4045,
     "name": "Zug Fröhliche Runde"
    },
    {
-    "id": 4613,
+    "id": 4054,
     "name": "Zug Ins Schwarze"
    },
    {
-    "id": 4608,
+    "id": 4049,
     "name": "Batterie Pulverdampf"
    },
    {
-    "id": 4596,
+    "id": 4037,
     "name": "Grenadierzug Treue Kameraden"
    },
    {
-    "id": 4598,
+    "id": 4039,
     "name": "Jägerkorps"
    },
    {
-    "id": 4600,
+    "id": 4041,
     "name": "Jägerzug Waldeslust"
    },
    {
-    "id": 4611,
+    "id": 4052,
     "name": "Reiterzug Hufeisen"
    },
    {
-    "id": 4605,
+    "id": 4046,
     "name": "Zug Gut Schuss"
    },
    {
-    "id": 4614,
+    "id": 4055,
     "name": "Zug Zehner"
    },
    {
-    "id": 4597,
+    "id": 4038,
     "name": "Grenadierzug Frohsinn"
    },
    {
-    "id": 4601,
+    "id": 4042,
     "name": "Jägerzug Hörnerklang"
    },
    {
-    "id": 4603,
+    "id": 4044,
     "name": "Schützenlust"
    },
    {
-    "id": 4606,
+    "id": 4047,
     "name": "Artilleriekorps"
    },
    {
-    "id": 4602,
+    "id": 4043,
     "name": "Jägerzug Edelweiß"
    },
    {
-    "id": 4609,
+    "id": 4050,
     "name": "Reiterkorps"
    },
    {
-    "id": 4612,
+    "id": 4053,
     "name": "Scheibenschützen"
    },
    {
-    "id": 4615,
+    "id": 4056,
     "name": "Tambourkorps Musterstadt"
    },
    {
-    "id": 4616,
+    "id": 4057,
     "name": "Jugendgruppe"
    }
   ]
@@ -411,9 +411,9 @@ export const einheiten: (UnitRow[])[] = [
    "question": "",
    "status": "bestaetigt",
    "status_label": "bestätigt",
-   "submitted_at": "2026-12-01T21:09:46.194332Z",
+   "submitted_at": "2026-12-02T07:23:31.492342Z",
    "teams": 0,
-   "unit": 4594
+   "unit": 4035
   },
   {
    "changed": false,
@@ -424,9 +424,9 @@ export const einheiten: (UnitRow[])[] = [
    "question": "",
    "status": "abgegeben",
    "status_label": "abgegeben",
-   "submitted_at": "2026-12-01T21:09:46.206027Z",
+   "submitted_at": "2026-12-02T07:23:31.502606Z",
    "teams": 0,
-   "unit": 4598
+   "unit": 4039
   },
   {
    "changed": false,
@@ -437,9 +437,9 @@ export const einheiten: (UnitRow[])[] = [
    "question": "",
    "status": "abgegeben",
    "status_label": "abgegeben",
-   "submitted_at": "2026-12-01T21:09:46.217174Z",
+   "submitted_at": "2026-12-02T07:23:31.514618Z",
    "teams": 0,
-   "unit": 4603
+   "unit": 4044
   },
   {
    "changed": false,
@@ -452,7 +452,7 @@ export const einheiten: (UnitRow[])[] = [
    "status_label": "Entwurf",
    "submitted_at": null,
    "teams": 0,
-   "unit": 4606
+   "unit": 4047
   },
   {
    "changed": false,
@@ -465,7 +465,7 @@ export const einheiten: (UnitRow[])[] = [
    "status_label": "nichts angelegt",
    "submitted_at": null,
    "teams": 0,
-   "unit": 4609
+   "unit": 4050
   },
   {
    "changed": false,
@@ -478,7 +478,7 @@ export const einheiten: (UnitRow[])[] = [
    "status_label": "nichts angelegt",
    "submitted_at": null,
    "teams": 0,
-   "unit": 4612
+   "unit": 4053
   },
   {
    "changed": false,
@@ -491,7 +491,7 @@ export const einheiten: (UnitRow[])[] = [
    "status_label": "nichts angelegt",
    "submitted_at": null,
    "teams": 0,
-   "unit": 4615
+   "unit": 4056
   },
   {
    "changed": false,
@@ -504,7 +504,7 @@ export const einheiten: (UnitRow[])[] = [
    "status_label": "nichts angelegt",
    "submitted_at": null,
    "teams": 0,
-   "unit": 4616
+   "unit": 4057
   }
  ]
 ]
@@ -519,7 +519,7 @@ export const interessierte: (CallResponses)[] = [
   "yes": [
    {
     "birth_year": 2003,
-    "membership": 18798,
+    "membership": 39864,
     "name": "Anke Annahmer",
     "note": "",
     "taken": true,
@@ -527,7 +527,7 @@ export const interessierte: (CallResponses)[] = [
    },
    {
     "birth_year": 1996,
-    "membership": 18884,
+    "membership": 39950,
     "name": "Carsten Annahmer",
     "note": "",
     "taken": true,
@@ -543,10 +543,10 @@ export const liste: (Call[])[] = [
    "changes_after_deadline": "ersatz",
    "competition": null,
    "conditions": {},
-   "copied_from": 115,
+   "copied_from": 224,
    "create_competition": true,
-   "date": "2028-03-31",
-   "deadline": "2028-03-01",
+   "date": "2028-04-01",
+   "deadline": "2028-03-02",
    "description": "",
    "entry_changed": false,
    "entry_question": "",
@@ -554,7 +554,7 @@ export const liste: (Call[])[] = [
    "event_id": null,
    "fee_amount": "15.00",
    "fee_per": "mannschaft",
-   "id": 116,
+   "id": 225,
    "internal": false,
    "location": "Beispielhausen",
    "organizer": "Bezirksverband Musterland e. V.",
@@ -564,7 +564,7 @@ export const liste: (Call[])[] = [
     "birth_year",
     "member_number"
    ],
-   "reference_date": "2028-03-31",
+   "reference_date": "2028-04-01",
    "salutation": "Sehr geehrte Damen und Herren,",
    "strict": false,
    "title": "Bezirksvergleichsschießen",
@@ -585,7 +585,7 @@ export const liste: (Call[])[] = [
    "event_id": null,
    "fee_amount": null,
    "fee_per": "mannschaft",
-   "id": 114,
+   "id": 222,
    "internal": true,
    "location": "Festplatz Musterstadt",
    "organizer": "Schützenverein Musterstadt 1823 e.V.",
@@ -604,12 +604,12 @@ export const liste: (Call[])[] = [
   },
   {
    "changes_after_deadline": "ersatz",
-   "competition": 272,
+   "competition": 466,
    "conditions": {},
    "copied_from": null,
    "create_competition": true,
-   "date": "2027-06-19",
-   "deadline": "2027-04-30",
+   "date": "2027-06-20",
+   "deadline": "2027-05-01",
    "description": "",
    "entry_changed": false,
    "entry_question": "",
@@ -617,7 +617,7 @@ export const liste: (Call[])[] = [
    "event_id": null,
    "fee_amount": null,
    "fee_per": "mannschaft",
-   "id": 117,
+   "id": 226,
    "internal": true,
    "location": "Schützenhaus",
    "organizer": "Schützenverein Musterstadt 1823 e.V.",
@@ -633,8 +633,8 @@ export const liste: (Call[])[] = [
     "submitted": 0
    },
    "units": [
-    4607,
-    4594
+    4048,
+    4035
    ]
   },
   {
@@ -643,16 +643,16 @@ export const liste: (Call[])[] = [
    "conditions": {},
    "copied_from": null,
    "create_competition": true,
-   "date": "2027-03-31",
-   "deadline": "2027-03-01",
+   "date": "2027-04-01",
+   "deadline": "2027-03-02",
    "description": "",
    "entry_changed": false,
    "entry_question": "",
    "entry_status": "abgegeben",
-   "event_id": 2021,
+   "event_id": 3104,
    "fee_amount": "15.00",
    "fee_per": "mannschaft",
-   "id": 115,
+   "id": 224,
    "internal": false,
    "location": "Beispielhausen",
    "organizer": "Bezirksverband Musterland e. V.",
@@ -662,10 +662,38 @@ export const liste: (Call[])[] = [
     "birth_year",
     "member_number"
    ],
-   "reference_date": "2027-03-31",
+   "reference_date": "2027-04-01",
    "salutation": "Sehr geehrte Damen und Herren,",
    "strict": false,
    "title": "Bezirksvergleichsschießen",
+   "units": []
+  },
+  {
+   "changes_after_deadline": "ersatz",
+   "competition": null,
+   "conditions": {},
+   "copied_from": null,
+   "create_competition": false,
+   "date": "2027-01-31",
+   "deadline": "2027-01-11",
+   "description": "",
+   "entry_changed": false,
+   "entry_question": "",
+   "entry_status": "abgegeben",
+   "event_id": null,
+   "fee_amount": null,
+   "fee_per": "mannschaft",
+   "id": 223,
+   "internal": false,
+   "location": "Beispielhausen",
+   "organizer": "Kreisverband Musterland e. V.",
+   "organizer_address": "",
+   "organizer_email": "meldung@kreis-musterland.example",
+   "person_fields": [],
+   "reference_date": null,
+   "salutation": "Sehr geehrte Damen und Herren,",
+   "strict": false,
+   "title": "Kreisvergleichsschießen",
    "units": []
   }
  ]

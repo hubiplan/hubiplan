@@ -1,0 +1,62 @@
+{
+ "arten": {
+  "antworten": [
+   [
+    {
+     "description": "",
+     "id": 4,
+     "in_use": true,
+     "inspection_only": false,
+     "is_archived": false,
+     "name": "Erste Hilfe",
+     "remind_days": 60,
+     "sort_order": 1,
+     "validity_months": null,
+     "version": 1
+    }
+   ]
+  ],
+  "quelle": "../../api/qualifications.ts",
+  "typ": "QualificationType[]"
+ },
+ "liste": {
+  "antworten": [
+   [
+    {
+     "acquired_on": "2026-10-03",
+     "first_name": "Mia",
+     "id": 3,
+     "inspection_only": false,
+     "kind": 4,
+     "kind_name": "Erste Hilfe",
+     "last_name": "Erdachtberg",
+     "member": 52445,
+     "status": "valid",
+     "valid_until": null
+    }
+   ]
+  ],
+  "quelle": "../../api/qualifications.ts",
+  "typ": "QualificationRow[]"
+ },
+ "mitglied": {
+  "antworten": [
+   [
+    {
+     "acquired_on": "2026-10-03",
+     "current": true,
+     "id": 3,
+     "inspection_only": false,
+     "kind": 4,
+     "kind_name": "Erste Hilfe",
+     "note": "",
+     "status": "valid",
+     "valid_until": null,
+     "version": 1
+    }
+   ]
+  ],
+  "quelle": "../../api/qualifications.ts",
+  "typ": "Qualification[]"
+ }
+}

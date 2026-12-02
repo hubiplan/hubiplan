@@ -388,7 +388,7 @@ export interface HomeSection {
 export interface HomeChoices {
   roles: { id: number; name: string }[]
   albums: { id: number; title: string }[]
-  events: { id: number; title: string; starts_at: string }[]
+  events: { id: number; title: string; starts_at: string; external?: boolean }[]
   places?: { id: number; name: string }[]
   categories?: { id: number; name: string }[]
   documents?: { id: number; title: string }[]
@@ -533,8 +533,10 @@ export interface WebsiteData {
   home_hints?: Record<string, string>
   home_needs_block?: Record<string, string>
   /** Eigene Abschnitte (G3): Arten mit Hinweis und nötigem Bereich */
-  home_kinds?: Record<HomeKind, string>
-  home_kind_hints?: Record<HomeKind, string>
+  /** ohne Arten, die es nur auf Textseiten gibt (Titelbild) */
+  home_kinds?: Partial<Record<HomeKind, string>>
+  /** fehlt für Arten, die es nur auf Textseiten gibt (Titelbild) */
+  home_kind_hints?: Partial<Record<HomeKind, string>>
   home_kind_needs_block?: Partial<Record<HomeKind, string>>
   home_choices?: HomeChoices
   /** Untereinheiten in Baumreihenfolge; `parent` leer: oberste Ebene (fehlt bei älteren Ständen) */
@@ -634,9 +636,7 @@ export const websiteApi = {
   openPreview: (org: number) =>
     api.post<{ token: string; url: string | null }>(`${base(org)}preview/`),
   consents: (org: number, membership: number) =>
-    api.get<{ categories: ConsentCategory[] }>(
-      `/api/orgs/${org}/members/${membership}/publication/`,
-    ),
+    api.get<ConsentList>(`/api/orgs/${org}/members/${membership}/publication/`),
   setConsent: (
     org: number,
     membership: number,
@@ -827,19 +827,7 @@ export const chronicleApi = {
 }
 
 export const contentApi = {
-  texts: (org: number) =>
-    api.get<{
-      texts: WebsiteTextSummary[]
-      units: { id: number; name: string }[]
-      /** Seiten der eigenen Webseite für den Link-Dialog */
-      link_targets?: LinkTarget[]
-      /** Auswahl für die Abschnitte der Textseiten (fehlt bei älteren Ständen) */
-      section_options?: PageSectionOptions
-      /** Auswahl für die Abschnitte der Seiten der Untereinheiten (#491) */
-      unit_section_options?: PageSectionOptions
-      /** Bereiche, über denen eine Einleitung stehen kann (G5) */
-      intro_areas?: { area: string; label: string }[]
-    }>(`${base(org)}texts/`),
+  texts: (org: number) => api.get<WebsiteTextList>(`${base(org)}texts/`),
   text: (org: number, id: number) => api.get<WebsiteText>(`${base(org)}texts/${id}/`),
   create: (org: number, data: TextDraft) => api.post<WebsiteText>(`${base(org)}texts/`, data),
   /** Veranstaltungsseite zu einem öffentlichen Termin anlegen oder die vorhandene holen */
@@ -1092,19 +1080,12 @@ export interface SocialDraft {
 }
 
 export const socialApi = {
-  drafts: (org: number) =>
-    api.get<{ drafts: SocialDraft[]; can_manage: boolean }>(`${base(org)}social/drafts/`),
+  drafts: (org: number) => api.get<SocialDraftList>(`${base(org)}social/drafts/`),
   setDraft: (org: number, id: number, data: { done: boolean }) =>
     api.put<SocialDraft>(`${base(org)}social/drafts/${id}/`, data),
   removeDraft: (org: number, id: number) => api.del(`${base(org)}social/drafts/${id}/`),
 
-  list: (org: number) =>
-    api.get<{
-      feeds: SocialFeed[]
-      redirect_uri: string
-      units: { id: number; name: string }[]
-      can_manage: boolean
-    }>(`${base(org)}social/`),
+  list: (org: number) => api.get<SocialFeedList>(`${base(org)}social/`),
   create: (org: number, data: SocialFeedDraft) => api.post<SocialFeed>(`${base(org)}social/`, data),
   save: (org: number, id: number, data: SocialFeedDraft) =>
     api.put<SocialFeed>(`${base(org)}social/${id}/`, data),
@@ -1206,8 +1187,7 @@ export type NewsDraft = Partial<
 >
 
 export const newsApi = {
-  list: (org: number) =>
-    api.get<{ posts: NewsPost[]; units: { id: number; name: string }[] }>(`${base(org)}news/`),
+  list: (org: number) => api.get<NewsList>(`${base(org)}news/`),
   create: (org: number, data: NewsDraft) => api.post<NewsPost>(`${base(org)}news/`, data),
   save: (org: number, id: number, data: NewsDraft) =>
     api.put<NewsPost>(`${base(org)}news/${id}/`, data),
@@ -1222,4 +1202,38 @@ export const newsApi = {
 export async function loadImageBlob(url: string): Promise<Blob | null> {
   const res = await fetch(url, { credentials: 'same-origin' })
   return res.ok ? res.blob() : null
+}
+
+export interface ConsentList {
+  categories: ConsentCategory[]
+}
+
+export interface WebsiteTextList {
+  texts: WebsiteTextSummary[]
+  units: { id: number; name: string }[]
+  /** Seiten der eigenen Webseite für den Link-Dialog */
+  link_targets?: LinkTarget[]
+  /** Auswahl für die Abschnitte der Textseiten (fehlt bei älteren Ständen) */
+  section_options?: PageSectionOptions
+  /** Auswahl für die Abschnitte der Seiten der Untereinheiten (#491) */
+  unit_section_options?: PageSectionOptions
+  /** Bereiche, über denen eine Einleitung stehen kann (G5) */
+  intro_areas?: { area: string; label: string }[]
+}
+
+export interface SocialFeedList {
+  feeds: SocialFeed[]
+  redirect_uri: string
+  units: { id: number; name: string }[]
+  can_manage: boolean
+}
+
+export interface SocialDraftList {
+  drafts: SocialDraft[]
+  can_manage: boolean
+}
+
+export interface NewsList {
+  posts: NewsPost[]
+  units: { id: number; name: string }[]
 }

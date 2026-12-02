@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { orgApi } from '../../api/orgs.ts'
+import { auditChanges, orgApi } from '../../api/orgs.ts'
 import type { AuditChainCheck, AuditEntry } from '../../api/orgs.ts'
 import type { ListQuery } from '../../api/client.ts'
 import { AuditUndo } from '../../components/AuditUndo.tsx'
@@ -166,7 +166,7 @@ function AuditItem({
   orgId: number
   showAction: boolean
 }) {
-  const changes = Object.entries(entry.changes)
+  const changes = auditChanges(entry.changes)
   return (
     <li>
       <div>

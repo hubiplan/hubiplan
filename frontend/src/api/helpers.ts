@@ -1,6 +1,8 @@
 import { api, requestBlob } from './client.ts'
 import type { PickedMember } from './members.ts'
 
+export type { PickedMember }
+
 export type PlanStatus = 'draft' | 'published' | 'closed'
 
 export interface Assignment {
@@ -124,9 +126,8 @@ export const helperApi = {
   updateAssignment: (base: string, id: number, data: object) =>
     api.patch<Assignment>(`${base}assignments/${id}/`, data),
   removeAssignment: (base: string, id: number) => api.del(`${base}assignments/${id}/`),
-  units: (base: string) => api.get<{ id: number; name: string }[]>(`${base}units/`),
-  qualifications: (base: string) =>
-    api.get<{ id: number; name: string }[]>(`${base}qualifications/`),
+  units: (base: string) => api.get<HelperChoice[]>(`${base}units/`),
+  qualifications: (base: string) => api.get<HelperChoice[]>(`${base}qualifications/`),
   setQuota: (base: string, shift: number, department: number, count: number) =>
     api.post<Shift>(`${base}shifts/${shift}/quotas/`, { department, count }),
   unitQuotas: (base: string) => api.get<UnitQuota[]>(`${base}quotas/`),
@@ -185,9 +186,18 @@ export interface MyDuty {
   ends_at: string
 }
 
+export interface HelperChoice {
+  id: number
+  name: string
+}
+
+export interface PortalHelpers {
+  plans: PortalPlan[]
+  mine: MyDuty[]
+}
+
 export const portalHelperApi = {
-  list: (access: number) =>
-    api.get<{ plans: PortalPlan[]; mine: MyDuty[] }>(`/api/portal/${access}/helpers/`),
+  list: (access: number) => api.get<PortalHelpers>(`/api/portal/${access}/helpers/`),
   signup: (access: number, shift: number) =>
     api.post<PortalPlan>(`/api/portal/${access}/helpers/shifts/${shift}/signup/`),
   cancel: (access: number, assignment: number) =>

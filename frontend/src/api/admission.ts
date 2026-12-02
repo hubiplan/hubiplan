@@ -228,7 +228,8 @@ export interface FormSettings {
   statute_docs: Record<string, { url: string | null; version: string }>
   consents: string[]
   signature: 'none' | 'required'
-  texts: Record<'intro' | 'thanks' | 'welcome' | 'rejection', LangText>
+  /** nur die gesetzten Texte; fehlende nehmen den Standardtext */
+  texts: Partial<Record<'intro' | 'thanks' | 'welcome' | 'rejection', LangText>>
   notify_roles: number[]
   rule: ApprovalRule
   rule_text: string
@@ -278,11 +279,26 @@ export interface ApplicationList {
 }
 
 export interface ApplicationDetail extends ApplicationRow {
+  /** gewählte Ermäßigung mit hochgeladenen Nachweisen; null ohne Ermäßigung */
+  fee_proof?: {
+    name: string
+    files: { id: number; name: string; precheck: Record<string, unknown> }[]
+  } | null
   data: Record<string, string | Record<string, string>>
   summary: string[]
   entry_wish: string | null
   mandate: { holder: string; iban: string; bic: string } | null
-  consents: { key: string; label: string; version?: string; at: string; given: boolean }[]
+  consents: {
+    key: string
+    label: string
+    version?: string
+    at: string
+    given: boolean
+    /** Pflicht für den Antrag (Datenschutz, Satzung) */
+    required?: boolean
+    /** Wortlaut zum Zeitpunkt der Zustimmung */
+    text?: string
+  }[]
   guardians: Guardian[]
   signed: boolean
   signed_at: string | null

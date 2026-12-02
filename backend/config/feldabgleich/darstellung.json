@@ -1,0 +1,11 @@
+{
+ "darstellung": {
+  "antworten": [
+   {
+    "color_scheme": "light"
+   }
+  ],
+  "quelle": "../../api/appearance.ts",
+  "typ": "AppearanceData"
+ }
+}

@@ -59,6 +59,8 @@ export interface StatisticsResult {
   value?: number | null
   unit_label?: string
   prizes?: string[]
+  /** Platz mit Preis */
+  prize_place?: boolean
 }
 
 export interface CompetitionStatisticsData {

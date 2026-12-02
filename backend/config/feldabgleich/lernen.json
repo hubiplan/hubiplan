@@ -1,0 +1,12 @@
+{
+ "lernen": {
+  "antworten": [
+   {
+    "learning_aids": true,
+    "learning_hidden": []
+   }
+  ],
+  "quelle": "../../api/learning.ts",
+  "typ": "LearningData"
+ }
+}

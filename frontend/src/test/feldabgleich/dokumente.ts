@@ -7,25 +7,25 @@ import type { DocItem, DocOverview } from '../../api/documents.ts'
 export const papierkorb: (DocItem[])[] = [
  [
   {
-   "created_at": "2026-12-02T06:58:59.182644Z",
+   "created_at": "2026-12-02T07:20:13.568693Z",
    "created_by": "",
    "current": {
     "content_type": "application/pdf",
-    "id": 588,
+    "id": 940,
     "inline": true,
     "name": "Protokoll-Generalversammlung.pdf",
     "scan": "",
     "size": 1812,
-    "uploaded_at": "2026-12-02T06:58:59.184983Z",
+    "uploaded_at": "2026-12-02T07:20:13.570050Z",
     "uploaded_by": "",
-    "url": "/api/orgs/2739/documents/versions/588/"
+    "url": "/api/orgs/3795/documents/versions/940/"
    },
    "date": "2026-03-06",
-   "deleted_at": "2026-12-02T06:59:10.966649Z",
+   "deleted_at": "2026-12-02T07:20:25.081470Z",
    "deleted_by": "Vera Vorstand",
-   "folder": 312,
+   "folder": 488,
    "folder_name": "Protokolle",
-   "id": 591,
+   "id": 943,
    "note": "",
    "title": "Protokoll Generalversammlung",
    "version_count": 1
@@ -41,43 +41,43 @@ export const ueberblick: (DocOverview)[] = [
    {
     "documents": [
      {
-      "created_at": "2026-12-02T06:58:59.198796Z",
+      "created_at": "2026-12-02T07:20:13.581503Z",
       "created_by": "",
       "current": {
        "content_type": "application/pdf",
-       "id": 592,
+       "id": 944,
        "inline": true,
        "name": "Aufnahmeantrag.pdf",
        "scan": "",
        "size": 1786,
-       "uploaded_at": "2026-12-02T06:58:59.199853Z",
+       "uploaded_at": "2026-12-02T07:20:13.582442Z",
        "uploaded_by": "",
-       "url": "/api/orgs/2739/documents/versions/592/"
+       "url": "/api/orgs/3795/documents/versions/944/"
       },
       "date": "2024-01-15",
-      "folder": 314,
-      "id": 595,
+      "folder": 490,
+      "id": 947,
       "note": "",
       "title": "Aufnahmeantrag",
       "version_count": 1,
       "versions": [
        {
         "content_type": "application/pdf",
-        "id": 592,
+        "id": 944,
         "inline": true,
         "name": "Aufnahmeantrag.pdf",
         "scan": "",
         "size": 1786,
-        "uploaded_at": "2026-12-02T06:58:59.199853Z",
+        "uploaded_at": "2026-12-02T07:20:13.582442Z",
         "uploaded_by": "",
-        "url": "/api/orgs/2739/documents/versions/592/"
+        "url": "/api/orgs/3795/documents/versions/944/"
        }
       ]
      }
     ],
-    "id": 314,
+    "id": 490,
     "name": "Aufnahme",
-    "public_url": "http://testserver/api/public/documents/W6kLOENmHeK5dnqa9bcVI-QO/",
+    "public_url": "http://testserver/api/public/documents/3WNJ6ehoAUfRWFa7rNGPI7mk/",
     "shared_up": false,
     "visibility": "public",
     "visibility_label": "öffentlich per Link"
@@ -85,75 +85,75 @@ export const ueberblick: (DocOverview)[] = [
    {
     "documents": [
      {
-      "created_at": "2026-12-02T06:58:59.195498Z",
+      "created_at": "2026-12-02T07:20:13.578272Z",
       "created_by": "",
       "current": {
        "content_type": "application/pdf",
-       "id": 591,
+       "id": 943,
        "inline": true,
        "name": "Antreteplan-Parade.pdf",
        "scan": "",
        "size": 1786,
-       "uploaded_at": "2026-12-02T06:58:59.196398Z",
+       "uploaded_at": "2026-12-02T07:20:13.579296Z",
        "uploaded_by": "",
-       "url": "/api/orgs/2739/documents/versions/591/"
+       "url": "/api/orgs/3795/documents/versions/943/"
       },
       "date": "2026-07-01",
-      "folder": 313,
-      "id": 594,
+      "folder": 489,
+      "id": 946,
       "note": "",
       "title": "Antreteplan Parade",
       "version_count": 1,
       "versions": [
        {
         "content_type": "application/pdf",
-        "id": 591,
+        "id": 943,
         "inline": true,
         "name": "Antreteplan-Parade.pdf",
         "scan": "",
         "size": 1786,
-        "uploaded_at": "2026-12-02T06:58:59.196398Z",
+        "uploaded_at": "2026-12-02T07:20:13.579296Z",
         "uploaded_by": "",
-        "url": "/api/orgs/2739/documents/versions/591/"
+        "url": "/api/orgs/3795/documents/versions/943/"
        }
       ]
      },
      {
-      "created_at": "2026-12-02T06:58:59.192955Z",
+      "created_at": "2026-12-02T07:20:13.575549Z",
       "created_by": "",
       "current": {
        "content_type": "application/pdf",
-       "id": 590,
+       "id": 942,
        "inline": true,
        "name": "Aufstellung-Festzug.pdf",
        "scan": "",
        "size": 1793,
-       "uploaded_at": "2026-12-02T06:58:59.193886Z",
+       "uploaded_at": "2026-12-02T07:20:13.576571Z",
        "uploaded_by": "",
-       "url": "/api/orgs/2739/documents/versions/590/"
+       "url": "/api/orgs/3795/documents/versions/942/"
       },
       "date": "2026-07-01",
-      "folder": 313,
-      "id": 593,
+      "folder": 489,
+      "id": 945,
       "note": "",
       "title": "Aufstellung Festzug",
       "version_count": 1,
       "versions": [
        {
         "content_type": "application/pdf",
-        "id": 590,
+        "id": 942,
         "inline": true,
         "name": "Aufstellung-Festzug.pdf",
         "scan": "",
         "size": 1793,
-        "uploaded_at": "2026-12-02T06:58:59.193886Z",
+        "uploaded_at": "2026-12-02T07:20:13.576571Z",
         "uploaded_by": "",
-        "url": "/api/orgs/2739/documents/versions/590/"
+        "url": "/api/orgs/3795/documents/versions/942/"
        }
       ]
      }
     ],
-    "id": 313,
+    "id": 489,
     "name": "Festordnung",
     "public_url": null,
     "shared_up": false,
@@ -163,75 +163,75 @@ export const ueberblick: (DocOverview)[] = [
    {
     "documents": [
      {
-      "created_at": "2026-12-02T06:59:10.894402Z",
+      "created_at": "2026-12-02T07:20:25.004270Z",
       "created_by": "",
       "current": {
        "content_type": "application/pdf",
-       "id": 594,
+       "id": 946,
        "inline": true,
        "name": "Alte Kameraden.pdf",
        "scan": "",
        "size": 22,
-       "uploaded_at": "2026-12-02T06:59:10.894968Z",
+       "uploaded_at": "2026-12-02T07:20:25.004847Z",
        "uploaded_by": "",
-       "url": "/api/orgs/2739/documents/versions/594/"
+       "url": "/api/orgs/3795/documents/versions/946/"
       },
       "date": null,
-      "folder": 315,
-      "id": 597,
+      "folder": 491,
+      "id": 949,
       "note": "",
       "title": "Alte Kameraden Tenorhorn",
       "version_count": 1,
       "versions": [
        {
         "content_type": "application/pdf",
-        "id": 594,
+        "id": 946,
         "inline": true,
         "name": "Alte Kameraden.pdf",
         "scan": "",
         "size": 22,
-        "uploaded_at": "2026-12-02T06:59:10.894968Z",
+        "uploaded_at": "2026-12-02T07:20:25.004847Z",
         "uploaded_by": "",
-        "url": "/api/orgs/2739/documents/versions/594/"
+        "url": "/api/orgs/3795/documents/versions/946/"
        }
       ]
      },
      {
-      "created_at": "2026-12-02T06:59:10.901301Z",
+      "created_at": "2026-12-02T07:20:25.011057Z",
       "created_by": "",
       "current": {
        "content_type": "application/pdf",
-       "id": 595,
+       "id": 947,
        "inline": true,
        "name": "Florentiner Marsch.pdf",
        "scan": "",
        "size": 22,
-       "uploaded_at": "2026-12-02T06:59:10.901780Z",
+       "uploaded_at": "2026-12-02T07:20:25.011636Z",
        "uploaded_by": "",
-       "url": "/api/orgs/2739/documents/versions/595/"
+       "url": "/api/orgs/3795/documents/versions/947/"
       },
       "date": null,
-      "folder": 315,
-      "id": 598,
+      "folder": 491,
+      "id": 950,
       "note": "",
       "title": "Florentiner Marsch Tenorhorn",
       "version_count": 1,
       "versions": [
        {
         "content_type": "application/pdf",
-        "id": 595,
+        "id": 947,
         "inline": true,
         "name": "Florentiner Marsch.pdf",
         "scan": "",
         "size": 22,
-        "uploaded_at": "2026-12-02T06:59:10.901780Z",
+        "uploaded_at": "2026-12-02T07:20:25.011636Z",
         "uploaded_by": "",
-        "url": "/api/orgs/2739/documents/versions/595/"
+        "url": "/api/orgs/3795/documents/versions/947/"
        }
       ]
      }
     ],
-    "id": 315,
+    "id": 491,
     "name": "Noten",
     "public_url": null,
     "shared_up": false,
@@ -241,75 +241,75 @@ export const ueberblick: (DocOverview)[] = [
    {
     "documents": [
      {
-      "created_at": "2026-12-02T06:59:10.289566Z",
+      "created_at": "2026-12-02T07:20:23.996596Z",
       "created_by": "Vera Vorstand",
       "current": {
        "content_type": "application/pdf",
-       "id": 593,
+       "id": 945,
        "inline": true,
-       "name": "protokoll-2026-11-12-303.pdf",
+       "name": "protokoll-2026-11-12-479.pdf",
        "scan": "",
        "size": 2342,
-       "uploaded_at": "2026-12-02T06:59:10.290160Z",
+       "uploaded_at": "2026-12-02T07:20:23.997277Z",
        "uploaded_by": "Vera Vorstand",
-       "url": "/api/orgs/2739/documents/versions/593/"
+       "url": "/api/orgs/3795/documents/versions/945/"
       },
       "date": "2026-11-12",
-      "folder": 312,
-      "id": 596,
+      "folder": 488,
+      "id": 948,
       "note": "",
       "title": "Protokoll Jahreshauptversammlung",
       "version_count": 1,
       "versions": [
        {
         "content_type": "application/pdf",
-        "id": 593,
+        "id": 945,
         "inline": true,
-        "name": "protokoll-2026-11-12-303.pdf",
+        "name": "protokoll-2026-11-12-479.pdf",
         "scan": "",
         "size": 2342,
-        "uploaded_at": "2026-12-02T06:59:10.290160Z",
+        "uploaded_at": "2026-12-02T07:20:23.997277Z",
         "uploaded_by": "Vera Vorstand",
-        "url": "/api/orgs/2739/documents/versions/593/"
+        "url": "/api/orgs/3795/documents/versions/945/"
        }
       ]
      },
      {
-      "created_at": "2026-12-02T06:58:59.189096Z",
+      "created_at": "2026-12-02T07:20:13.572144Z",
       "created_by": "",
       "current": {
        "content_type": "application/pdf",
-       "id": 589,
+       "id": 941,
        "inline": true,
        "name": "Protokoll-Sitzung-der-Korpsführer.pdf",
        "scan": "",
        "size": 1829,
-       "uploaded_at": "2026-12-02T06:58:59.190371Z",
+       "uploaded_at": "2026-12-02T07:20:13.573220Z",
        "uploaded_by": "",
-       "url": "/api/orgs/2739/documents/versions/589/"
+       "url": "/api/orgs/3795/documents/versions/941/"
       },
       "date": "2026-05-12",
-      "folder": 312,
-      "id": 592,
+      "folder": 488,
+      "id": 944,
       "note": "",
       "title": "Protokoll Sitzung der Korpsführer",
       "version_count": 1,
       "versions": [
        {
         "content_type": "application/pdf",
-        "id": 589,
+        "id": 941,
         "inline": true,
         "name": "Protokoll-Sitzung-der-Korpsführer.pdf",
         "scan": "",
         "size": 1829,
-        "uploaded_at": "2026-12-02T06:58:59.190371Z",
+        "uploaded_at": "2026-12-02T07:20:13.573220Z",
         "uploaded_by": "",
-        "url": "/api/orgs/2739/documents/versions/589/"
+        "url": "/api/orgs/3795/documents/versions/941/"
        }
       ]
      }
     ],
-    "id": 312,
+    "id": 488,
     "name": "Protokolle",
     "public_url": null,
     "shared_up": false,

@@ -11,14 +11,14 @@ export const liste: (ObligationList)[] = [
    {
     "active": true,
     "days_after": 14,
-    "due_date": "2027-03-01",
+    "due_date": "2027-03-02",
     "history": [],
     "id": 6,
     "interval_months": 24,
     "key": "",
     "note": "Wartungsfirma beauftragen",
     "remind_days": 30,
-    "role": 8325,
+    "role": 12618,
     "role_name": "Vorstand",
     "status": "planned",
     "title": "Feuerlöscher prüfen lassen",
@@ -32,7 +32,7 @@ export const liste: (ObligationList)[] = [
     "history": [
      {
       "done_by": "Vera Vorstand",
-      "done_on": "2026-12-01",
+      "done_on": "2026-12-02",
       "due_date": "2027-07-31",
       "id": 3,
       "note": "Bescheid liegt vor"
@@ -54,41 +54,41 @@ export const liste: (ObligationList)[] = [
   "registered": true,
   "roles": [
    {
-    "id": 8325,
+    "id": 12618,
     "name": "Vorstand"
    },
    {
-    "id": 8326,
+    "id": 12619,
     "name": "Kassierer"
    },
    {
-    "id": 8327,
+    "id": 12620,
     "name": "Schriftführer"
    },
    {
-    "id": 8328,
+    "id": 12621,
     "name": "Präsident"
    },
    {
-    "id": 8329,
+    "id": 12622,
     "name": "Vizepräsident"
    },
    {
-    "id": 8330,
+    "id": 12623,
     "name": "Oberst"
    },
    {
-    "id": 8331,
+    "id": 12624,
     "name": "Geschäftsführer"
    },
    {
-    "id": 8332,
+    "id": 12625,
     "name": "Schatzmeister"
    }
   ],
   "suggestions": [
    {
-    "due_date": "2026-12-31",
+    "due_date": "2027-01-01",
     "interval_months": 12,
     "key": "cash_audit",
     "note": "Die Kassenprüfer prüfen Kasse, Konten und Belege des abgelaufenen Jahres und berichten der Mitgliederversammlung; danach folgt die Entlastung des Vorstands. Wer prüft und wann, regelt die Satzung.",
@@ -98,7 +98,7 @@ export const liste: (ObligationList)[] = [
     "trigger": "date"
    },
    {
-    "due_date": "2026-12-31",
+    "due_date": "2027-01-01",
     "interval_months": 12,
     "key": "transparency_register",
     "note": "Eingetragene Vereine stehen mit den Angaben aus dem Vereinsregister im Transparenzregister. Weichen die wirtschaftlich Berechtigten davon ab (zum Beispiel nach einer Vorstandswahl vor der Eintragung oder bei besonderen Stimmrechten), muss der Vorstand sie selbst melden (§ 20 GwG).",
@@ -118,7 +118,7 @@ export const liste: (ObligationList)[] = [
     "trigger": "election"
    },
    {
-    "due_date": "2026-12-31",
+    "due_date": "2027-01-01",
     "interval_months": 12,
     "key": "insurance",
     "note": "Vereinshaftpflicht, Veranstaltungen, Unfallversicherung der Helfer, Gebäude und Inventar: Passen Deckung und Beiträge noch zu Mitgliederzahl und Vorhaben? Oft lohnt ein Blick auf die Sammelverträge des Verbands.",
@@ -138,7 +138,7 @@ export const liste: (ObligationList)[] = [
     "trigger": "date"
    },
    {
-    "due_date": "2026-12-31",
+    "due_date": "2027-01-01",
     "interval_months": 12,
     "key": "data_protection",
     "note": "Verzeichnis der Verarbeitungstätigkeiten, Datenschutzhinweise, Einwilligungen für Fotos und die Zugriffsrechte im Vorstand einmal im Jahr durchsehen (Art. 30 DSGVO).",

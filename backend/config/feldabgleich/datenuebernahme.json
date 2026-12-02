@@ -1,0 +1,40 @@
+{
+ "exporte": {
+  "antworten": [
+   [
+    {
+     "created_at": "2026-12-02T07:47:48.863753Z",
+     "created_by": "vorstand@sv-musterstadt.test",
+     "decisions": {},
+     "department": null,
+     "direction": "export",
+     "error": "",
+     "expires_at": "2026-12-09T07:47:48.863580Z",
+     "file_name": "",
+     "finished_at": null,
+     "has_file": false,
+     "id": 1,
+     "kind": "organization",
+     "options": {},
+     "preview": {},
+     "result_organization": null,
+     "size": 0,
+     "status": "pending",
+     "status_label": "wartet",
+     "subject": null,
+     "summary": {},
+     "with_files": false
+    }
+   ]
+  ],
+  "quelle": "../../api/datatransfer.ts",
+  "typ": "TransferJob[]"
+ },
+ "importe": {
+  "antworten": [
+   []
+  ],
+  "quelle": "../../api/datatransfer.ts",
+  "typ": "TransferJob[]"
+ }
+}

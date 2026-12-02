@@ -60,6 +60,7 @@ export interface PodiumRow {
   place: number | null
   name: string
   starter: number | null
+  membership: number | null
   unit: number | null
   unit_name: string
   value_text: string
@@ -85,6 +86,7 @@ export interface SeriesArchive {
     scoring: string
     unit_label: string
     counted_shots: number | null
+    starter: number | null
     name: string
     value_text: string
     year: number
@@ -129,11 +131,17 @@ export interface MemberHistory {
       scoring: string
       place: number | null
       value_text: string
+      unit_label: string
       field: number | null
     }[]
   }[]
   grants: Grant[]
   can_open: boolean
+}
+
+/** Mitgliederbereich: ohne Bearbeiten und ohne interne Verweise der Auszeichnungen */
+export type PortalHistory = Omit<MemberHistory, 'can_open' | 'grants'> & {
+  grants: Omit<Grant, 'membership' | 'reign'>[]
 }
 
 const base = (org: number) => `/api/orgs/${org}/competitions/`
@@ -173,8 +181,7 @@ export const historyApi = {
       api.post<Grant>(`${base(org)}grants/${id}/dignity/`, { decision }),
   },
   /** Mitgliederbereich und App: „Meine Ergebnisse“ */
-  mine: (access: number) =>
-    api.get<Omit<MemberHistory, 'can_open'>>(`/api/portal/${access}/results/`),
+  mine: (access: number) => api.get<PortalHistory>(`/api/portal/${access}/results/`),
   member: (org: number, membership: number) =>
     api.get<MemberHistory>(`${base(org)}member/${membership}/`),
 }

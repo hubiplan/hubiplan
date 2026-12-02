@@ -1,6 +1,9 @@
 import { api } from './client.ts'
-import type { Invoice } from './billing.ts'
+import type { Invoice, InvoiceLine, InvoiceRow } from './billing.ts'
 import type { Page } from './members.ts'
+import type { BusinessPartner } from './partners.ts'
+
+export type { InvoiceRow, Page }
 
 export interface Party {
   name: string
@@ -18,13 +21,9 @@ export interface Party {
   endpoint_id?: string
   endpoint_scheme?: string
 }
-export interface Partner {
-  id: number
-  name: string
-  details: Party
-  is_customer: boolean
-  is_supplier: boolean
-  is_active: boolean
+/** Geschäftspartner mit Rechnungsanschrift (wie im Bereich Geschäftspartner) */
+export interface Partner extends Omit<BusinessPartner, 'details'> {
+  details: Party & { website?: string; leitweg_id?: string }
 }
 export interface CommercialLine {
   text: string
@@ -67,7 +66,10 @@ export type CommercialInvoice = Omit<Invoice, 'electronic_data' | 'lines'> & {
   partner: number
   payment_category: number
   electronic_data: Header
-  lines: { electronic_data: CommercialLine }[]
+  lines: (Omit<InvoiceLine, 'electronic_data'> & {
+    /** mit den berechneten Beträgen der Position */
+    electronic_data: CommercialLine & { net?: string; tax?: string; gross?: string }
+  })[]
 }
 export interface ValidationReport {
   status: 'valid' | 'invalid' | 'unavailable' | 'pending' | 'plain'
@@ -176,7 +178,7 @@ export const einvoiceApi = {
     }),
   partners: (org: number) => api.get<Partner[]>(`${base(org)}/billing/partners/`),
   invoices: (org: number, page: number) =>
-    api.get<Page<CommercialInvoice>>(`${base(org)}/billing/electronic/?page=${page}`),
+    api.get<Page<InvoiceRow>>(`${base(org)}/billing/electronic/?page=${page}`),
   invoice: (org: number, id: number) =>
     api.get<CommercialInvoice>(`${base(org)}/billing/electronic/${id}/`),
   save: (org: number, value: CommercialInput, key: string, id?: number) =>

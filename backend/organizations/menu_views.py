@@ -60,10 +60,10 @@ class MenuLayoutView(OrgScopedMixin, APIView):
                 "update",
                 self.org,
                 {
-                    "Anordnung des Menüs": {
-                        "before": "eigene" if before else "Standard",
-                        "after": "eigene" if self.org.menu_layout else "Standard",
-                    }
+                    "Anordnung des Menüs": [
+                        "eigene" if before else "Standard",
+                        "eigene" if self.org.menu_layout else "Standard",
+                    ]
                 },
             )
         return Response(_payload(self.org))
@@ -83,6 +83,6 @@ class MenuLayoutUndoView(OrgScopedMixin, APIView):
             request.user,
             "update",
             self.org,
-            {"Anordnung des Menüs": {"before": "", "after": "vorige wiederhergestellt"}},
+            {"Anordnung des Menüs": ["", "vorige wiederhergestellt"]},
         )
         return Response(_payload(self.org))

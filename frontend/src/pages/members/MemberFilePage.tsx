@@ -1,7 +1,7 @@
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { RecordPager } from '../../components/liste/RecordPager.tsx'
 import { isMinor, memberApi } from '../../api/members.ts'
-import { PERM } from '../../api/orgs.ts'
+import { auditChanges, PERM } from '../../api/orgs.ts'
 import { formatDateTime, useLoad } from '../../components/forms.ts'
 import { Alert, LoadError, Loading } from '../../components/ui.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
@@ -228,7 +228,7 @@ function HistoryTab({ orgId, memberId }: { orgId: number; memberId: number }) {
               </div>
               {Object.keys(entry.changes).length > 0 && (
                 <ul className="changes small">
-                  {Object.entries(entry.changes).map(([field, [before, after]]) => (
+                  {auditChanges(entry.changes).map(([field, [before, after]]) => (
                     <li key={field}>
                       {field}: {String(before ?? '–')} → {String(after ?? '–')}
                     </li>

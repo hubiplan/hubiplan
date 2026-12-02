@@ -1,0 +1,209 @@
+{
+ "bescheinigungen": {
+  "antworten": [
+   {
+    "count": 1,
+    "next": null,
+    "previous": null,
+    "results": [
+     {
+      "cancel_reason": "",
+      "cancelled_at": null,
+      "donor_address": "Musterweg 1\n12345 Musterstadt",
+      "donor_name": "Max Muster",
+      "goods": false,
+      "id": 1,
+      "issued_by_name": "Vera Vorstand",
+      "issued_on": "2026-12-02",
+      "items": [
+       {
+        "amount": "100.00",
+        "date": "2026-12-01",
+        "goods_description": "",
+        "goods_documents": false,
+        "goods_origin": "",
+        "id": 3,
+        "kind": "money",
+        "waiver": false
+       }
+      ],
+      "kind": "single",
+      "kind_label": "Einzelbestätigung",
+      "membership": null,
+      "number": "ZB-2026-0001",
+      "period_from": "2026-12-01",
+      "period_to": "2026-12-01",
+      "signer_name": "Vera Vorstand",
+      "total": "100.00",
+      "year": 2026
+     }
+    ]
+   }
+  ],
+  "quelle": "../../api/donations.ts",
+  "typ": "Page<DonationStatement>"
+ },
+ "bescheinigungsjahre": {
+  "antworten": [
+   [
+    2026
+   ]
+  ],
+  "quelle": "../../api/donations.ts",
+  "typ": "Years"
+ },
+ "einstellungen": {
+  "antworten": [
+   {
+    "assessment_period": "2022 bis 2024",
+    "enabled": true,
+    "fees_allowed": false,
+    "notice": "exemption",
+    "notice_date": "2025-10-28",
+    "notice_label": "Freistellungsbescheid bzw. Anlage zum Körperschaftsteuerbescheid",
+    "place": "Musterstadt",
+    "problems": [],
+    "purposes": "des traditionellen Brauchtums einschließlich des Schützenwesens",
+    "tax_number": "122/5701/0000",
+    "tax_office": "Musterstadt",
+    "valid_until": "2030-10-28"
+   }
+  ],
+  "quelle": "../../api/donations.ts",
+  "typ": "DonationSettings"
+ },
+ "jahre": {
+  "antworten": [
+   [
+    2026
+   ]
+  ],
+  "quelle": "../../api/donations.ts",
+  "typ": "Years"
+ },
+ "jahresende": {
+  "antworten": [
+   {
+    "donors": [
+     {
+      "count": 1,
+      "donor_name": "Erika Beispiel",
+      "ids": [
+       4
+      ],
+      "incomplete": "",
+      "total": "100.00"
+     }
+    ],
+    "problems": [],
+    "year": 2026
+   }
+  ],
+  "quelle": "../../api/donations.ts",
+  "typ": "YearEndPreview"
+ },
+ "liste": {
+  "antworten": [
+   {
+    "count": 2,
+    "next": null,
+    "previous": null,
+    "results": [
+     {
+      "allowance": "",
+      "amount": "100.00",
+      "booking": null,
+      "booking_number": null,
+      "created_at": "2026-12-02T08:49:02.156672+01:00",
+      "date": "2026-12-01",
+      "donor_address": "Musterweg 1\n12345 Musterstadt",
+      "donor_name": "Erika Beispiel",
+      "earmark": null,
+      "earmark_name": null,
+      "goods_description": "",
+      "goods_documents": false,
+      "goods_origin": "",
+      "id": 4,
+      "kind": "money",
+      "kind_label": "Geldzuwendung",
+      "membership": null,
+      "note": "",
+      "statement": null,
+      "statement_number": null,
+      "version": 1,
+      "waiver": false
+     },
+     {
+      "allowance": "",
+      "amount": "100.00",
+      "booking": null,
+      "booking_number": null,
+      "created_at": "2026-12-02T08:49:02.124588+01:00",
+      "date": "2026-12-01",
+      "donor_address": "Musterweg 1\n12345 Musterstadt",
+      "donor_name": "Max Muster",
+      "earmark": null,
+      "earmark_name": null,
+      "goods_description": "",
+      "goods_documents": false,
+      "goods_origin": "",
+      "id": 3,
+      "kind": "money",
+      "kind_label": "Geldzuwendung",
+      "membership": null,
+      "note": "",
+      "statement": 1,
+      "statement_number": "ZB-2026-0001",
+      "version": 1,
+      "waiver": false
+     }
+    ]
+   }
+  ],
+  "quelle": "../../api/donations.ts",
+  "typ": "Page<Donation>"
+ },
+ "pruefungen": {
+  "antworten": [
+   {
+    "booking_mismatch": 0,
+    "fees_skipped": 0,
+    "goods_open": 0,
+    "goods_without_documents": 0,
+    "open": 1,
+    "without_address": 0
+   }
+  ],
+  "quelle": "../../api/donations.ts",
+  "typ": "DonationCheckData"
+ },
+ "vereinfacht": {
+  "antworten": [
+   {
+    "text": "Vereinfachter Zuwendungsnachweis für Zuwendungen bis 300 €\n\nFür Zuwendungen bis 300 € genügt als Nachweis für das Finanzamt der Kontoauszug oder die Buchungsbestätigung der Bank zusammen mit diesem Beleg (§ 50 Abs. 4 Satz 1 Nr. 2 EStDV).\n\nZuwendungsempfänger: Schützenverein Musterstadt 1823 e.V.\n\nWir sind wegen Förderung des traditionellen Brauchtums einschließlich des Schützenwesens nach dem Freistellungsbescheid bzw. nach der Anlage zum Körperschaftsteuerbescheid des Finanzamtes Musterstadt, StNr. 122/5701/0000, vom 28.10.2025 für den letzten Veranlagungszeitraum 2022 bis 2024 nach § 5 Abs. 1 Nr. 9 des Körperschaftsteuergesetzes von der Körperschaftsteuer und nach § 3 Nr. 6 des Gewerbesteuergesetzes von der Gewerbesteuer befreit.\n\nDie Zuwendung wird ausschließlich für die genannten steuerbegünstigten Zwecke verwendet.\n\nDer Beleg gilt für Spenden. Mitgliedsbeiträge sind nicht als Zuwendung abziehbar.\n\nKonto für Zuwendungen: Girokonto, IBAN DE14 1234 5678 0000 0047 11; Sparkonto Rücklage, IBAN DE84 1234 5678 0000 0047 12\n\nBitte diesen Beleg zusammen mit dem Kontoauszug aufbewahren."
+   }
+  ],
+  "quelle": "../../api/donations.ts",
+  "typ": "SimplifiedText"
+ },
+ "zwecke": {
+  "antworten": [
+   [
+    {
+     "first_donation": null,
+     "id": 5,
+     "is_active": true,
+     "last_donation": null,
+     "name": "Jugendarbeit",
+     "note": "",
+     "overdue": false,
+     "received": "0.00",
+     "rest": "-120.00",
+     "used": "120.00"
+    }
+   ]
+  ],
+  "quelle": "../../api/donations.ts",
+  "typ": "Earmark[]"
+ }
+}

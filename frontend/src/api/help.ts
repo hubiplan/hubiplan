@@ -45,6 +45,10 @@ export interface HelpSearchMiss {
   last_day: string
 }
 
+export interface HelpDone {
+  help_done: string[]
+}
+
 export interface HelpFeedbackState {
   /** meiste „Nein“ zuerst */
   entries: HelpFeedbackEntry[]
@@ -59,7 +63,7 @@ export const helpApi = {
     api.patch<OrgHelp>(`/api/orgs/${orgId}/help/`, { contacts }),
   saveNote: (orgId: number, guide: string, text: string) =>
     api.put<OrgHelp>(`/api/orgs/${orgId}/help/notes/${key(guide)}/`, { text }),
-  done: () => api.get<{ help_done: string[] }>('/api/me/help/'),
+  done: () => api.get<HelpDone>('/api/me/help/'),
   check: (step: string) => api.post<{ help_done: string[] }>(`/api/me/help/${key(step)}/`, {}),
   uncheck: (step: string) => api.delWith<{ help_done: string[] }>(`/api/me/help/${key(step)}/`, {}),
   /** „Hat das geholfen?“: gespeichert ohne Person und Einheit */

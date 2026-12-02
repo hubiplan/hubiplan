@@ -188,3 +188,20 @@ def test_ki_hilfe_ersetzt_bereichsplatzhalter():
 
     assert _clean("unter {bereich:belegung}", {}) == "unter Planung"
     assert _clean("under {bereich:belegung}", {"__sprache__": "en"}) == "under Planning"
+
+
+def test_protokoll_nennt_vorher_und_nachher_als_paar(api, orgs, board_a):
+    """Das Protokoll führt Änderungen als [vorher, nachher]; die Oberfläche liest nur diese
+    Form (früher als Objekt gespeichert, worauf die Protokollseite abbrach)."""
+    club = orgs["a"]
+    api(board_a).put(
+        _url(club), {"layout": _layout(*STANDARD_IDS, "wettbewerbe")}, content_type=JSON
+    )
+    api(board_a).post(_url(club, "undo/"), {}, content_type=JSON)
+    eintraege = api(board_a).get(f"/api/orgs/{club.pk}/audit/").json()["results"]
+    menue = [
+        e["changes"]["Anordnung des Menüs"]
+        for e in eintraege
+        if "Anordnung des Menüs" in e["changes"]
+    ]
+    assert menue == [["", "vorige wiederhergestellt"], ["Standard", "eigene"]]

@@ -1,0 +1,9 @@
+{
+ "geraete": {
+  "antworten": [
+   []
+  ],
+  "quelle": "../../api/devices.ts",
+  "typ": "AppDevice[]"
+ }
+}

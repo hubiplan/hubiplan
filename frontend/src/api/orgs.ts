@@ -160,6 +160,8 @@ export const rolePreviewApi = {
 }
 
 export interface OrgDetail {
+  /** Schlüssel für den Link zum Impressum */
+  imprint_key?: string
   /** null: noch nicht festgelegt; []: keine eigene Schießinfrastruktur */
   // 'infrastructure': aus den Schießständen der Infrastruktur übernehmen
   shooting_facilities?: string[] | 'infrastructure' | null
@@ -235,6 +237,8 @@ export interface OrgDetail {
   fiscal_start_day: number
   fiscal_label: string
   logo_url: string | null
+  /** Logo für den Dunkelmodus; ohne eigenes dasselbe wie logo_url */
+  logo_dark_url?: string | null
 }
 
 export type CancellationEnd = 'any' | 'month' | 'quarter' | 'half_year' | 'year'
@@ -316,7 +320,20 @@ export interface DepartmentRole {
   holders: DepartmentRoleHolderInfo[]
 }
 
-export interface Department {
+/** Eigene Farben einer Untereinheit; leer: wie der Verein */
+export interface Department extends Partial<
+  Pick<
+    ThemeSettings,
+    | 'primary_color_name'
+    | 'accent_color_name'
+    | 'extra_colors'
+    | 'primary_color_use'
+    | 'accent_color_use'
+    | 'gradients'
+    | 'palette_roles'
+    | 'palette_roles_in_app'
+  >
+> {
   id: number
   /** übergeordnete Untereinheit; leer: direkt unter der Einheit */
   parent_unit?: number | null
@@ -496,6 +513,16 @@ export interface Assignment {
   ended?: string[]
 }
 
+export type AuditChange = [unknown, unknown]
+
+/** Vorher und nachher einer Änderung, auch aus älteren Einträgen in Objektform */
+export function auditChanges(changes: AuditEntry['changes']): [string, AuditChange][] {
+  return Object.entries(changes).map(([field, value]) => [
+    field,
+    Array.isArray(value) ? value : [value?.before, value?.after],
+  ])
+}
+
 export interface AuditEntry {
   id: number
   timestamp: string
@@ -506,7 +533,8 @@ export interface AuditEntry {
   action_label: string
   object_type: string
   object_repr: string
-  changes: Record<string, [unknown, unknown]>
+  /** Feld → [vorher, nachher]; ältere Einträge (Menü, Aufgaben) als { before, after } */
+  changes: Record<string, AuditChange | { before: unknown; after: unknown }>
   /** Rückgängig aus dem Protokoll (fehlt bei älteren Einträgen und nach 30 Tagen). */
   undo?: {
     change_set: string
@@ -526,7 +554,8 @@ export interface CatalogModule {
   module?: string
   levels?: { code: string; level: 'view' | 'edit'; label: string }[]
   /** Bereich: die Stufen; Zusatzrechte: die Häkchen (needs: nötiges Leserecht) */
-  permissions: { code: string; label: string; needs?: string }[]
+  /** Bereich: Stufe des Rechts (Lesen oder Bearbeiten) */
+  permissions: { code: string; label: string; needs?: string; level?: 'view' | 'edit' }[]
 }
 
 export interface PlatformOrg {
@@ -725,17 +754,16 @@ export const orgApi = {
   ) => api.patch<Assignment>(`${org(id)}/assignments/${a}/`, data),
   deleteAssignment: (id: number, a: number) => api.del(`${org(id)}/assignments/${a}/`),
 
-  openTasks: (id: number) => api.get<{ items: OpenTask[] }>(`${org(id)}/open-tasks/`),
+  openTasks: (id: number) => api.get<OpenTaskList>(`${org(id)}/open-tasks/`),
   // Anordnung des Menüs (konzepte/menue-frei-anordnen.md)
   menuLayout: (id: number) => api.get<MenuLayoutState>(`${org(id)}/menu-layout/`),
   saveMenuLayout: (id: number, layout: MenuLayout | null) =>
     api.put<MenuLayoutState>(`${org(id)}/menu-layout/`, { layout }),
   undoMenuLayout: (id: number) => api.post<MenuLayoutState>(`${org(id)}/menu-layout/undo/`, {}),
-  setupStatus: (id: number) =>
-    api.get<{ items: Record<string, SetupStatus> }>(`${org(id)}/setup-status/`),
+  setupStatus: (id: number) => api.get<SetupStatusList>(`${org(id)}/setup-status/`),
   audit: (id: number, query: ListQuery = {}) =>
-    api.get<Paged<AuditEntry>>(`${org(id)}/audit/${listParams(query)}`),
-  auditChain: (id: number) => api.get<{ check: AuditChainCheck | null }>(`${org(id)}/audit/kette/`),
+    api.get<AuditPage>(`${org(id)}/audit/${listParams(query)}`),
+  auditChain: (id: number) => api.get<AuditChain>(`${org(id)}/audit/kette/`),
   checkAuditChain: (id: number) =>
     api.post<{ check: AuditChainCheck }>(`${org(id)}/audit/kette/`, {}),
 }
@@ -827,17 +855,37 @@ export interface SetupStatus {
   missing?: string[]
 }
 
+export interface SetupStatusList {
+  items: Record<string, SetupStatus>
+}
+
+export interface OpenTaskList {
+  items: OpenTask[]
+}
+
+export type AuditPage = Paged<AuditEntry>
+
+export interface AuditChain {
+  check: AuditChainCheck | null
+}
+
 export interface MenuLayoutState {
   layout: MenuLayout | null
   can_undo: boolean
   /** false: Untereinheit, die das Menü ihres Vereins übernimmt */
   owned: boolean
   max_areas: number
+  /** Grundaufbau ohne eigene Änderungen */
+  standard?: Omit<MenuLayout, 'v'>
 }
 
 export interface OpenTask {
   /** Art des Eintrags, z. B. change_request, todo, invoices_overdue, meeting_minutes */
   kind: string
+  /** Datenänderung: betroffenes Mitglied */
+  membership?: number
+  /** Einrichtung: Seiten mit fehlenden Punkten */
+  paths?: string[]
   /** Bereich der Quelle (members, finance, meetings …); die Finanzen-Übersicht zeigt „finance“ */
   area?: string
   ref?: number

@@ -1,0 +1,22 @@
+{
+ "clients": {
+  "antworten": [
+   []
+  ],
+  "quelle": "../../api/nextcloud.ts",
+  "typ": "NextcloudClient[]"
+ },
+ "dateien": {
+  "antworten": [
+   {
+    "categories": [],
+    "name": "",
+    "pick": false,
+    "store": false,
+    "targets": []
+   }
+  ],
+  "quelle": "../../api/nextcloud.ts",
+  "typ": "NextcloudFilesStatus"
+ }
+}

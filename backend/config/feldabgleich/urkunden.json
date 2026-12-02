@@ -1,0 +1,26 @@
+{
+ "vorlagen": {
+  "antworten": [
+   [
+    {
+     "has_background": false,
+     "heading": "Urkunde",
+     "id": 2,
+     "landscape": false,
+     "name": "Vereinsmeisterschaft",
+     "place_line": "",
+     "show_logo": true,
+     "signers": [
+      {
+       "function": "1. Vorsitzender",
+       "name": "Max Muster"
+      }
+     ],
+     "text": "{verein}\nverleiht\n# {name}\n{einheit}\nbeim {wettbewerb} am {datum}\nin der {wertung}{mit_wert}\nden\n# {platz}. Platz\n{titel}"
+    }
+   ]
+  ],
+  "quelle": "../../api/certificates.ts",
+  "typ": "CertificateTemplate[]"
+ }
+}
