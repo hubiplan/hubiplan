@@ -115,12 +115,34 @@ Was alle Schichten brauchen, liegt im Kern: der Kontext der Änderungsverfolgung
 (`core/change_context.py`; das Mitschreiben selbst bleibt im Bereich `changes`) und der private
 Speicher für Dateien (`core/privatefiles.py`).
 
+### Reihenfolge der Fachmodule
+
+Auch innerhalb der Fachmodule fließt Wissen nur in eine Richtung: Ein Fachmodul importiert nur
+Module, auf denen es fachlich aufbaut. Die Reihenfolge steht in `FACHMODULE`
+(`backend/tests/architektur.py`) in drei Stufen, jeweils von unten nach oben: Stammdaten
+(Personen, Mitgliedschaften und ihre Merkmale), Vorgänge (was ein Verein tut) und Zugänge
+(Sichten über viele Bereiche wie Startseite, Webseite, Mitgliederbereich, Verbund und App).
+Paare, deren Richtung fachlich feststeht, stehen mit Grund in `FACHMODULE_BAUT_AUF`, etwa
+„`billing` baut auf `finance` auf, weil Rechnungen in die Kasse buchen“. Braucht ein tieferes
+Modul etwas von einem höheren, meldet sich das höhere an, genau wie zwischen den Schichten.
+
+Heute gilt das noch nicht überall. Der Bestand an Importen gegen diese Reihenfolge ist in
+`backend/tests/data/fachmodul_rueckwaerts.txt` eingefroren und wird schrittweise abgebaut: erst
+Grundbausteine, die viele Module brauchen, in die Grundlagen; dann Sammler über alle Bereiche
+(Auskunft, Löschung, Kacheln, Aufbewahrung) auf Anmeldungen; zuletzt die übrigen Paare einzeln.
+Ebenso eingefroren ist die Zahl der Importe zwischen Bereichen, die innerhalb einer Funktion
+stehen, weil sie meist nur einen Kreis umgehen und die Abhängigkeit verstecken.
+
 ### Wächter
 
 `backend/tests/test_architektur.py` schlägt bei jedem Import gegen die Schichtrichtung fehl; es
 gibt keine Ausnahmen. Derselbe Test schlägt fehl, wenn eine Datei ohne Views aus einer Datei mit
 Views importiert, wenn eine View-Methode länger als 60 Zeilen ist und nicht in der Liste der
-begründeten Ausnahmen steht, oder wenn eine Ausnahme nicht mehr nötig ist.
+begründeten Ausnahmen steht, oder wenn eine Ausnahme nicht mehr nötig ist. Er schlägt auch
+fehl, wenn ein Fachmodul keinen Platz in `FACHMODULE` hat, wenn ein Import gegen die Reihenfolge
+der Fachmodule dazukommt, wenn mehr Importe zwischen Bereichen in Funktionen stehen als im
+Bestand, oder wenn der Bestand kleiner geworden ist und die Datei noch nicht nachgezogen wurde
+(Ratsche: Der Bestand darf nur schrumpfen).
 `backend/tests/test_schicht_anmeldungen.py` hält fest, dass jede Anmeldung
 einer höheren Schicht bei einer tieferen vorhanden ist: Fehlte eine, fiele eine Prüfung still weg.
 
