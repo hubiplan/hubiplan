@@ -7,6 +7,7 @@ class TodosConfig(AppConfig):
     verbose_name = "Aufgaben"
 
     def ready(self):
-        from . import signals
+        from . import access, signals
 
         signals.connect()
+        access.register()

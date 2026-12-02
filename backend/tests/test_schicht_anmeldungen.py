@@ -92,3 +92,11 @@ def test_sperren_fuer_rueckgaengig_sind_angemeldet():
 
     assert set(tracking._locks) == {"billing.invoice", "billing.invoiceline"}
     assert {f.__module__ for f in tracking._booking_owners} == {"billing.locks", "music.locks"}
+
+
+def test_ruecknahme_von_aufgaben_prueft_der_aufgabenbereich():
+    # sonst dürfte jemand mit Bereichsrechten fremde Aufgabenänderungen zurücknehmen
+    from changes import tracking
+    from todos.access import undo_problem
+
+    assert tracking._undo_checks == {"todos": undo_problem}

@@ -22,9 +22,9 @@ from access.catalog import EXPORT_FULL, EXPORT_LISTS, SETTINGS_EDIT, UNITS_EDIT
 from accounts import step_up
 from audit.log import diff, record, snapshot
 from core.tasks import enqueue
+from memberaccess.views import DepartmentScopedMixin
 from organizations.models import Department, Organization
 from organizations.views import IsPlatformAdmin
-from portal.department_views import DepartmentScopedMixin
 
 from . import services, tasks
 from .exports import _capacity, start_export

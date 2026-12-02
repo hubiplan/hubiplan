@@ -13,8 +13,8 @@ from rest_framework.views import APIView
 from access.catalog import BILLING_VIEW
 from core.tenancy import tenant_context
 from memberaccess.access import _portal_access
+from memberaccess.views import DepartmentScopedMixin
 from organizations.terms import fill
-from portal.department_views import DepartmentScopedMixin
 
 from .models import Invoice, InvoiceLine
 from .serializers import InvoiceDetailSerializer, InvoiceListSerializer

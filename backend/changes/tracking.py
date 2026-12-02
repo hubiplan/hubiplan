@@ -162,6 +162,24 @@ def register_booking_owner(check) -> None:
         _booking_owners.append(check)
 
 
+# Eigene Prüfung, wer ein Änderungspaket eines Bereichs zurücknehmen darf (``todos``: nur
+# eigene Aufgabenänderungen mit heutigem Aufgabenrecht). Je Bereich höchstens eine.
+_undo_checks: dict[str, Any] = {}
+
+
+def register_undo_check(app_label: str, check) -> None:
+    """``check(change_set, user) -> str | None``: Grund gegen die Rücknahme oder ``None``."""
+    _undo_checks[app_label] = check
+
+
+def undo_check_for(change_set):
+    """Angemeldete Prüfung für ein Paket, das Daten dieses Bereichs enthält, sonst ``None``."""
+    for app_label, check in _undo_checks.items():
+        if change_set.records.filter(model__startswith=f"{app_label}.").exists():
+            return check
+    return None
+
+
 def _booking_lock(values: dict) -> str:
     """Festgeschriebene Buchungen und Storni bleiben, wie sie sind (GoBD)."""
     import datetime

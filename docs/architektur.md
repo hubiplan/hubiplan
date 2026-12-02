@@ -130,7 +130,8 @@ Paare, deren Richtung fachlich feststeht, stehen mit Grund in `FACHMODULE_BAUT_A
 Modul etwas von einem höheren, meldet sich das höhere an, genau wie zwischen den Schichten.
 
 Der Zugang eines Mitglieds (`PortalAccess`) und die Frage, in welchen Untereinheiten ein Konto
-ein Amt hat (`department_contexts`), liegen deshalb in einem eigenen Bereich `memberaccess` bei
+ein Amt hat (`department_contexts`, dazu die Grundlage für Ansichten in einer Untereinheit,
+`DepartmentScopedMixin`), liegen deshalb in einem eigenen Bereich `memberaccess` bei
 den Stammdaten: Fast jedes Fachmodul braucht sie, der Mitgliederbereich (`portal`) baut nur
 darauf auf. Die Tabelle heißt weiter `portal_portalaccess`.
 

@@ -6,7 +6,7 @@ from django.http import HttpResponse
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from portal.department_views import DepartmentScopedMixin
+from memberaccess.views import DepartmentScopedMixin
 
 from . import census, statistics
 from .federation_views import _FederationMixin

@@ -31,12 +31,12 @@ from core.listing import page_of
 from core.tenancy import rls_bypass, scope_of, set_rls
 from core.versioning import lock_and_check
 from memberaccess.access import _portal_access
+from memberaccess.views import DepartmentScopedMixin
 from members.models import Membership, MemberType
 from members.personsearch import ordered
 from organizations.imprint import ensure as ensure_imprint
 from organizations.models import Department, DepartmentRole, Organization
 from organizations.terms import fill
-from portal.department_views import DepartmentScopedMixin
 
 from . import recipients as rcp
 from . import services, text
