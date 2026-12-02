@@ -84,3 +84,11 @@ def test_push_der_fachmodule_ist_beim_postausgang_angemeldet():
     from outbox import push
 
     assert push.registered()
+
+
+def test_sperren_fuer_rueckgaengig_sind_angemeldet():
+    # sonst ließen sich festgeschriebene Rechnungen und Abrechnungen still zurückdrehen
+    from changes import tracking
+
+    assert set(tracking._locks) == {"billing.invoice", "billing.invoiceline"}
+    assert {f.__module__ for f in tracking._booking_owners} == {"billing.locks", "music.locks"}

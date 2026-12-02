@@ -24,7 +24,7 @@ from django.core.cache import cache
 from django.utils import timezone
 from django.utils.translation import gettext, gettext_noop
 
-from changes import tracking
+from core import change_context as tracking
 from core.tenancy import rls_bypass
 
 from . import refs

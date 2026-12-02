@@ -33,7 +33,7 @@ from django.utils import timezone
 from django.utils.translation import gettext, gettext_lazy
 
 from access.catalog import MCP_CONNECT, WEBCONTENT_VIEW, WEBSITE_VIEW
-from changes import tracking
+from core import change_context as tracking
 from core.tenancy import rls_bypass
 from organizations.addresses import base_url
 

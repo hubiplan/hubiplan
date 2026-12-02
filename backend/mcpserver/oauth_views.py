@@ -18,7 +18,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from changes import tracking
+from core import change_context as tracking
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import rls_bypass
 

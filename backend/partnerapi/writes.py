@@ -29,7 +29,7 @@ from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
 
 from audit.log import diff, record, snapshot
-from changes import tracking
+from core import change_context as tracking
 from core.tenancy import org_context
 
 from . import refs

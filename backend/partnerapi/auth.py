@@ -11,7 +11,7 @@ from django.db.models import F, Q
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
-from changes import tracking
+from core import change_context as tracking
 from core.ratelimit import from_proxy
 from core.tenancy import rls_bypass
 

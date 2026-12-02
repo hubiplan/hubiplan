@@ -328,7 +328,7 @@ def publish(todo, user, org, scope, data: dict) -> None:
     from django.db import transaction
     from rest_framework.exceptions import PermissionDenied
 
-    from changes.tracking import active
+    from core.change_context import active
 
     from .sharing import log_change
 

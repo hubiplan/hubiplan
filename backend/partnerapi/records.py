@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from django.utils.translation import gettext as _
 
-from changes import tracking
+from core import change_context as tracking
 
 from .auth import Problem
 from .models import ApiAccess, WrittenRecord

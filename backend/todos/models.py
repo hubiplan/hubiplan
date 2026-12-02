@@ -118,7 +118,7 @@ class Todo(models.Model):
             self._save(*args, **kwargs)
 
     def _save(self, *args, **kwargs):
-        from changes.tracking import active
+        from core.change_context import active
         from core.tenancy import get_rls
 
         if self.pk and self.distributed and not get_rls().bypass:

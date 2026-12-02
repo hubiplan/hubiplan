@@ -13,7 +13,7 @@ from django.utils.translation import gettext
 from rest_framework import serializers
 from rest_framework.exceptions import PermissionDenied
 
-from changes.tracking import active
+from core.change_context import active
 from core.tenancy import rls_bypass
 
 from .access import can_delete

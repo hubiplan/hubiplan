@@ -6,7 +6,7 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from changes.tracking import active
+from core.change_context import active
 from core.tenancy import rls_bypass
 from peering import services
 from peering.models import Coupling

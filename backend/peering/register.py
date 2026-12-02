@@ -226,7 +226,7 @@ def _row_from_json(data: dict) -> dict | None:
 
 def apply_rows(coupling: Coupling, rows: list) -> None:
     """Stand der namentlichen Meldung beim Dachverband übernehmen."""
-    from changes.tracking import suppress
+    from core.change_context import suppress
 
     placeholder = coupling.remote_unit
     federation = placeholder.parent
@@ -491,7 +491,7 @@ def withdraw(rm: RemoteMember) -> None:
 
 
 def withdraw_all(coupling: Coupling) -> None:
-    from changes.tracking import suppress
+    from core.change_context import suppress
 
     with suppress():
         for rm in RemoteMember.objects.filter(coupling=coupling).exclude(
@@ -542,7 +542,7 @@ def decide_correction(rm: RemoteMember, apply: bool) -> RemoteMember:
 
     from django.core.exceptions import ValidationError
 
-    from changes.tracking import suppress
+    from core.change_context import suppress
     from core.tenancy import unit_context
 
     proposal = (rm.data or {}).get(CORRECTION)
@@ -572,7 +572,7 @@ def resolve(rm: RemoteMember, person_id: int | None) -> RemoteMember:
     """Klärfall entscheiden: ``person_id`` = dieselbe Person, None = andere Person."""
     from django.core.exceptions import ValidationError
 
-    from changes.tracking import suppress
+    from core.change_context import suppress
     from core.tenancy import unit_context
     from members.models import Person
 

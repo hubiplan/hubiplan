@@ -4,7 +4,7 @@
 # Verschwindet ein Import, wird seine Zeile gestrichen. Die Zahl der Importe in Funktionen
 # zwischen Bereichen darf nicht steigen; sinkt sie, wird sie hier gesenkt.
 
-Importe in Funktionen: 1869
+Importe in Funktionen: 1866
 
 admission -> portal
 admission -> website
@@ -17,8 +17,6 @@ billing -> portal
 billing -> registrations
 bookings -> portal
 cards -> portal
-changes -> billing
-changes -> music
 changes -> portal
 changes -> todos
 circulars -> greetings

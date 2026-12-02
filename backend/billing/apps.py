@@ -10,6 +10,10 @@ class BillingConfig(AppConfig):
         from access import modules
 
         modules.register_store("billing", target=_settings, is_on=_setting_on)
+        from . import locks
+
+        # Festgeschriebene Rechnungen bleiben beim Rückgängigmachen (changes/tracking.py)
+        locks.register()
 
 
 def _settings(org):
