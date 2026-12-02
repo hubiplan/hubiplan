@@ -22,7 +22,7 @@ from access.catalog import (
 from access.models import Role, RoleAssignment
 from accounts import step_up
 from audit.log import diff, record, snapshot
-from core import update_check, virenscan
+from core import backup_status, update_check, virenscan
 from core.ratelimit import too_many
 from core.tenancy import tenant_context
 
@@ -248,19 +248,41 @@ class PlatformBoardView(APIView):
 
 
 class PlatformUpdateView(APIView):
-    """Neueres HUBIplan-Release (E9) und Selbstupdate (konzepte/selbstupdate.md).
+    """Neueres HUBIplan-Release (E9) und Selbstupdate (konzepte/selbstupdate.md,
+    konzepte/update-ueber-weboberflaeche.md).
 
-    GET: verfügbares Release und Stand des Selbstupdates. POST {version, password}: Auftrag
-    an den Aktualisierer auf dem Server; nur mit Zwei-Faktor-Anmeldung und Passwort.
+    GET: verfügbares Release mit Changelog und Marken, Stand der Sicherung, Stand des
+    Selbstupdates und möglicher Rückweg. POST {version, password, backup, manual_done}: Auftrag
+    an den Aktualisierer; POST {action: "rollback", password}: zurück zur vorigen Fassung. Nur
+    mit Zwei-Faktor-Anmeldung, frischem Code und Passwort. Was ausgeführt wird, entscheidet der
+    Aktualisierer auf dem Server; die Prüfungen hier sind nur für eine klare Rückmeldung.
     """
 
     permission_classes = [IsPlatformAdmin]
 
+    @staticmethod
+    def _plan(update: dict | None) -> dict | None:
+        """Was vor dem Knopf zu sehen ist (U1, U2)."""
+        if not update:
+            return None
+        plan = update_check.pending_releases(update)
+        backup = backup_status.last_backup()
+        reasons = []
+        if plan["no_way_back"]:
+            reasons.append("no_way_back")
+        if not plan["complete"] or len(plan["releases"]) > 1:
+            reasons.append("skip")
+        if not backup or not backup["fresh"]:
+            reasons.append("backup_old")
+        return {**plan, "backup": backup, "backup_required": reasons}
+
     def get(self, request):
+        update = update_check.available()
         return Response(
             {
                 "enabled": settings.UPDATE_CHECK,
-                "update": update_check.available(),
+                "update": update,
+                "plan": self._plan(update),
                 "selfupdate": update_check.selbstupdate_status(),
                 # Hinweis für den Betreiber, wenn Weitergegebenes ungeprüft bleibt (F-02)
                 "virus_scan": {
@@ -295,6 +317,14 @@ class PlatformUpdateView(APIView):
                 {"detail": gettext("Das Passwort stimmt nicht.")},
                 status=status.HTTP_403_FORBIDDEN,
             )
+        if status_now["pending"]:
+            return Response(
+                {"detail": gettext("Es läuft schon eine Aktualisierung.")},
+                status=status.HTTP_409_CONFLICT,
+            )
+        if request.data.get("action") == "rollback":
+            return self._rollback(request, status_now, alarm)
+
         update = update_check.available()
         version = str(request.data.get("version") or "")
         if not update or update["version"] != version:
@@ -302,24 +332,65 @@ class PlatformUpdateView(APIView):
                 {"detail": gettext("Diese Version ist nicht als Update verfügbar.")},
                 status=status.HTTP_400_BAD_REQUEST,
             )
-        if status_now["pending"]:
+        plan = self._plan(update)
+        backup = request.data.get("backup", True) is not False
+        if not backup and plan["backup_required"]:
             return Response(
-                {"detail": gettext("Es läuft schon eine Aktualisierung.")},
-                status=status.HTTP_409_CONFLICT,
+                {"detail": gettext("Für dieses Update ist eine Sicherung vorher nötig.")},
+                status=status.HTTP_400_BAD_REQUEST,
             )
-        update_check.auftrag_anlegen(version, request.user.email)
+        if plan["manual"] and request.data.get("manual_done") is not True:
+            return Response(
+                {
+                    "detail": gettext(
+                        "Dieses Update braucht Schritte von Hand. Bitte erst bestätigen, dass sie "
+                        "erledigt sind."
+                    )
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        update_check.auftrag_anlegen(version, request.user.email, sicherung=backup)
         record(
             Organization.platform(),
             request.user,
             "update",
             PlatformSettings.load(),
-            {"Selbstupdate angestoßen": [update["running"], version]},
+            {
+                "Selbstupdate angestoßen": [update["running"], version],
+                **({} if backup else {"Ohne Sicherung vorher": [None, True]}),
+            },
         )
         alarm.send_alert(
             "Selbstupdate angestoßen",
             [
-                f"{request.user.email} hat das Update auf HUBIplan {version} angestoßen.",
+                f"{request.user.email} hat das Update auf HUBIplan {version} angestoßen"
+                + ("." if backup else ", ohne Sicherung vorher."),
                 f"Bisher lief {update['running']}. Der Server aktualisiert gleich.",
+            ],
+        )
+        return Response(update_check.selbstupdate_status(), status=status.HTTP_202_ACCEPTED)
+
+    @staticmethod
+    def _rollback(request, status_now, alarm):
+        rollback = status_now.get("rollback")
+        if not rollback:
+            return Response(
+                {"detail": gettext("Für den laufenden Stand gibt es keinen Rückweg mehr.")},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        update_check.rueckweg_anlegen(request.user.email)
+        record(
+            Organization.platform(),
+            request.user,
+            "update",
+            PlatformSettings.load(),
+            {"Zurück zur vorigen Version angestoßen": [None, rollback["version"]]},
+        )
+        alarm.send_alert(
+            "Rückweg angestoßen",
+            [
+                f"{request.user.email} hat die Rückkehr zu HUBIplan {rollback['version']} "
+                "angestoßen. Der Server wechselt gleich zurück.",
             ],
         )
         return Response(update_check.selbstupdate_status(), status=status.HTTP_202_ACCEPTED)

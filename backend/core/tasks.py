@@ -7,7 +7,7 @@ from celery import shared_task
 from .backup_status import check_backup  # noqa: F401
 from .einzeln import einzeln
 from .joblauf import check_jobs  # noqa: F401
-from .update_check import check_latest  # noqa: F401
+from .update_check import check_latest, selbstupdate_melden  # noqa: F401
 
 
 @shared_task

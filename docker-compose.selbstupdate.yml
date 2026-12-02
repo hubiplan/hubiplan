@@ -1,4 +1,5 @@
-# Selbstupdate (konzepte/selbstupdate.md): Das Backend darf in den Auftragsordner schreiben,
+# Selbstupdate (konzepte/selbstupdate.md): Das Backend darf in den Auftragsordner schreiben
+# (worker-zeitplan liest nur das Ergebnis),
 # sonst nichts. Ausgeführt wird der Auftrag vom Aktualisierer auf dem Server
 # (deploy/aktualisierer/). server-setup.sh nimmt diese Datei dazu, wenn in der .env
 # HUBIPLAN_SELBSTUPDATE=1 steht.
@@ -8,3 +9,9 @@ services:
       HUBIPLAN_SELBSTUPDATE: "1"
     volumes:
       - ${AKTUALISIERUNG_DIR:-/opt/hubiplan-aktualisierung}:/aktualisierung
+  # Ergebnis des Selbstupdates per Mail melden (core.update_check.selbstupdate_melden): nur lesen
+  worker-zeitplan:
+    environment:
+      HUBIPLAN_SELBSTUPDATE: "1"
+    volumes:
+      - ${AKTUALISIERUNG_DIR:-/opt/hubiplan-aktualisierung}:/aktualisierung:ro

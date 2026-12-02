@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 from celery import shared_task
@@ -20,6 +21,9 @@ from django.core.cache import cache
 from . import alarm
 
 STATUS_FILE = "status"
+# Letzter Stand für Plattform › Version (das Backend selbst sieht die Statusdatei nicht;
+# konzepte/update-ueber-weboberflaeche.md, §6)
+CACHE_KEY = "hubiplan:backup-stand"
 
 
 def read_status(directory: str) -> dict[str, str] | None:
@@ -65,7 +69,18 @@ def check_backup() -> str | None:
     directory = settings.BACKUP_STATUS_DIR
     if not directory or not Path(directory).is_dir():
         return None
-    text = problem(read_status(directory), time.time(), settings.BACKUP_MAX_AGE_HOURS)
+    status = read_status(directory)
+    if status is not None:
+        try:
+            last_ok = int(status.get("last_ok") or 0)
+        except ValueError:
+            last_ok = 0
+        cache.set(
+            CACHE_KEY,
+            {"state": status.get("state", ""), "last_ok": last_ok},
+            3 * 24 * 60 * 60,
+        )
+    text = problem(status, time.time(), settings.BACKUP_MAX_AGE_HOURS)
     # Höchstens eine Mail je Problem und Tag
     # Schlüssel ohne Leerzeichen (memcached-tauglich): Prüfsumme des Textes
     key = hashlib.sha256(text.encode()).hexdigest()[:32] if text else ""
@@ -75,3 +90,25 @@ def check_backup() -> str | None:
             [text, "Details: backup.log und restore-test.log im Backup-Ordner."],
         )
     return text
+
+
+# Ohne Sicherung aktualisieren nur, wenn die letzte vollständige so jung ist (wie der
+# Aktualisierer, deploy/aktualisierer/aktualisierer.sh)
+FRESH_SECONDS = 24 * 60 * 60
+
+
+def last_backup() -> dict | None:
+    """Letzter gemeldeter Stand: Zustand, Zeit der letzten vollständigen Sicherung, frisch?"""
+    stand = cache.get(CACHE_KEY)
+    if not stand:
+        return None
+    last_ok = int(stand.get("last_ok") or 0)
+    return {
+        "state": stand.get("state", ""),
+        "last_ok": (
+            datetime.fromtimestamp(last_ok, UTC).isoformat().replace("+00:00", "Z")
+            if last_ok
+            else None
+        ),
+        "fresh": stand.get("state") == "ok" and 0 < time.time() - last_ok <= FRESH_SECONDS,
+    }
