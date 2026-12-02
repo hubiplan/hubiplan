@@ -1110,9 +1110,9 @@ def unit_contacts(org, department) -> list[str]:
     """E-Mail-Adressen der Personen, die für die Untereinheit melden dürfen (Rolle der
     Untereinheit oder einer darüber, mit Zugang zur Anmeldung)."""
     from access.catalog import ENTRIES_EDIT, effective
+    from memberaccess.models import PortalAccess
     from members.models import DepartmentRoleHolder
     from organizations.tree import UnitTree
-    from portal.models import PortalAccess
 
     line = UnitTree.of(org.pk).ancestors(department.pk) or [department.pk]
     today = timezone.localdate()

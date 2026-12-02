@@ -28,6 +28,7 @@ from accounts.models import User
 from audit.log import diff, record, snapshot
 from core.tenancy import scope_of, set_rls
 from core.versioning import lock_and_check
+from memberaccess.models import PortalAccess
 from members import services as member_services
 from members.listing import filter_members, member_queryset, member_rows
 from members.models import (
@@ -49,7 +50,6 @@ from organizations.tree import UnitTree, subtree_ids
 
 from . import services
 from .changes import dept_member_detail
-from .models import PortalAccess
 
 
 class DepartmentScopedMixin:

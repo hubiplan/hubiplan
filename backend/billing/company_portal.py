@@ -132,7 +132,7 @@ def read_invite(org, token: str) -> tuple[Household, dict] | None:
 
 
 def _access(request, access_id: int, *, represent: bool = False):
-    from portal.access import _portal_access
+    from memberaccess.access import _portal_access
     from portal.services import contact_may
 
     access = _portal_access(request.user, access_id)

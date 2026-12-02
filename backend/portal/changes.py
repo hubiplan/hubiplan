@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from django.db.models import Q
 
+from memberaccess.models import PortalAccess
 from members import services as member_services
 from members.models import DepartmentMembership, Membership, today
 
 from . import services
-from .models import PortalAccess
 
 
 def current_values(club, membership) -> dict:

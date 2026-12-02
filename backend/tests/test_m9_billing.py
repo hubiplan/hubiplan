@@ -11,9 +11,9 @@ from billing.models import Invoice, Payment
 from billing.pdf import epc_payload
 from core.tenancy import tenant_context
 from finance.models import Booking
+from memberaccess.models import PortalAccess
 from members.models import ContactDetails, DepartmentRoleHolder, MembershipPeriod, MemberType
 from organizations.models import Department, DepartmentRole
-from portal.models import PortalAccess
 
 from .factories import give_role, make_member, make_user, named
 

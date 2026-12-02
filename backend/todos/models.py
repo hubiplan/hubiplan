@@ -448,7 +448,10 @@ class TodoPortalPublication(models.Model):
         choices=[("assigned", "Zugewiesen"), ("offer", "Zum Übernehmen")],
     )
     claimed_by = models.ForeignKey(
-        "portal.PortalAccess", on_delete=models.SET_NULL, null=True, related_name="claimed_tasks"
+        "memberaccess.PortalAccess",
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="claimed_tasks",
     )
     following = models.BooleanField(default=False)
 
@@ -462,7 +465,7 @@ class TodoPortalGrant(models.Model):
         TodoPortalPublication, on_delete=models.CASCADE, related_name="grants"
     )
     access = models.ForeignKey(
-        "portal.PortalAccess", on_delete=models.CASCADE, related_name="task_grants"
+        "memberaccess.PortalAccess", on_delete=models.CASCADE, related_name="task_grants"
     )
     can_complete = models.BooleanField(default=True)
 

@@ -6,9 +6,9 @@ from django.core import mail
 from access.catalog import DEPARTMENT_CODES
 from access.models import Role, RoleAssignment
 from core.tenancy import tenant_context
+from memberaccess.models import PortalAccess
 from members.models import ContactDetails, DepartmentRoleHolder
 from organizations.models import Department, DepartmentRole
-from portal.models import PortalAccess
 
 from .factories import PASSWORD, give_role, make_member, make_user
 

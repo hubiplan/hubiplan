@@ -2,10 +2,10 @@
 
 import pytest
 
+from memberaccess.models import PortalAccess
 from members.models import DepartmentRoleHolder
 from organizations.models import Department, DepartmentRole
 from organizations.tree import MAX_DEPTH, UnitTree
-from portal.models import PortalAccess
 
 from .factories import make_member
 

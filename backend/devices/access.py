@@ -31,6 +31,6 @@ def manages_in_app(user) -> bool:
 
 
 def may_connect(user) -> bool:
-    from portal import services as portal_services
+    from memberaccess import services as portal_services
 
     return bool(portal_services.portal_accesses(user)) or manages_in_app(user)

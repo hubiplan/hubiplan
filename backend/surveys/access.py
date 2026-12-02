@@ -30,7 +30,7 @@ class Scope:
 
 def scope_for(user, org_id=None, dept_id=None) -> Scope:
     if dept_id is not None:
-        from portal.services import department_contexts
+        from memberaccess.services import department_contexts
 
         ctx = department_contexts(user).get(int(dept_id))
         if ctx is None:

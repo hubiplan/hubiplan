@@ -6,9 +6,9 @@ import datetime
 
 from access.models import Role, RoleAssignment
 from core.tenancy import tenant_context
+from memberaccess.models import PortalAccess
 from oidc.models import clean_groups
 from organizations.models import Department, DepartmentRole
-from portal.models import PortalAccess
 
 from .factories import give_role, make_member, make_user
 from .test_nextcloud_anmeldung import (  # noqa: F401

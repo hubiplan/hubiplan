@@ -124,7 +124,7 @@ def own_membership_ids(user, org) -> set[int]:
     """Mitgliedschaften dieses Kontos im Verein (über den Mitgliederzugang)."""
     if not getattr(user, "is_authenticated", False):
         return set()
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     return set(
         PortalAccess.objects.filter(user=user, organization=org).values_list(

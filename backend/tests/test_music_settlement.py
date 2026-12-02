@@ -11,6 +11,7 @@ from django.utils import timezone
 from core.tenancy import tenant_context
 from finance import services
 from finance.models import Booking
+from memberaccess.models import PortalAccess
 from music.models import (
     Assignment,
     Musician,
@@ -19,7 +20,6 @@ from music.models import (
     PerformanceAccount,
     Position,
 )
-from portal.models import PortalAccess
 
 from .factories import give_role, make_member, make_user
 from .test_einvoice_workflow import payload  # noqa: F401

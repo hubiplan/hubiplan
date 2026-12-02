@@ -9,9 +9,9 @@ from django.utils import timezone
 
 from events.models import Event
 from meetings.models import AgendaItem, Meeting, MeetingKind
+from memberaccess.models import PortalAccess
 from members.models import DepartmentRoleHolder
 from organizations.models import Department, DepartmentRole
-from portal.models import PortalAccess
 
 from .factories import give_role, make_member, make_user
 

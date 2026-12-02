@@ -20,7 +20,7 @@ def _sees_tasks(user, scope, memo: dict) -> bool:
     gemerkten Abteilungsrechten je Konto: Die Auswahl fragt das für jedes Konto in jeder
     Einheit ab (Gesamtaudit 11.11., P-06)."""
     if scope.department_id is not None:
-        from portal.services import department_contexts
+        from memberaccess.services import department_contexts
 
         key = ("abteilungen", user.pk)
         if key not in memo:
@@ -43,7 +43,7 @@ def eligible_users(scope, memo: dict | None = None):
     )
     ids = set(assignments.filter(user__isnull=False).values_list("user_id", flat=True))
     if scope.department_id:
-        from portal.models import PortalAccess
+        from memberaccess.models import PortalAccess
 
         memberships = assignments.filter(membership__isnull=False).values("membership_id")
         ids.update(

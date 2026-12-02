@@ -93,7 +93,7 @@ def zugaenge() -> list[tuple[str, object, Client]]:
     ``app_pruefmitglied`` den Verein, damit die Antworten möglichst jedes Feld zeigen."""
     from accounts.models import User
     from demodaten import korps
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     from . import app_pruefmitglied
     from .test_app_devices import app, pair, pairing_code

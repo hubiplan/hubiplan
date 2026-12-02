@@ -31,8 +31,8 @@ def push_data(notice: Notice) -> dict:
 
 
 def send(notice_id: int) -> int:
+    from memberaccess.models import PortalAccess
     from outbox.push import app_accesses, send_to_user
-    from portal.models import PortalAccess
 
     with rls_bypass():
         notice = (

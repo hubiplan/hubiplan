@@ -73,7 +73,7 @@ def end_for(membership: Membership, user=None) -> int:
     """Erziehungsberechtigung einer volljährigen Person beenden: Zugänge der Eltern und
     ihre Einträge löschen."""
     from audit.log import diff, record, snapshot
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     count = 0
     for contact in guardians_of(membership):

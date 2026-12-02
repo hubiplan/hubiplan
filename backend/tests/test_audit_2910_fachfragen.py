@@ -12,8 +12,9 @@ from billing.models import AgeRate, DebitRun, Invoice, Mandate
 from core.tenancy import tenant_context
 from events import recurrence
 from events.models import Event, EventException
+from memberaccess.models import PortalAccess
 from members.models import ContactDetails
-from portal.models import ChangeRequest, PortalAccess
+from portal.models import ChangeRequest
 
 from .factories import make_member
 from .test_audit_finanzen import invoice, pay  # noqa: F401

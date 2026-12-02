@@ -20,8 +20,8 @@ from accounts.models import StoredSignature
 from core.tenancy import tenant_context
 from devices.models import Device
 from mcpserver.models import McpClient, McpGrant
+from memberaccess.models import PortalAccess
 from members.models import Membership
-from portal.models import PortalAccess
 from todos.models import Todo
 
 from .factories import make_user

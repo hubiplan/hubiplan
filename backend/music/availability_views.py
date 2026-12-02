@@ -10,7 +10,7 @@ from rest_framework.views import APIView
 from access.api_base import revalidate
 from changes import idempotency
 from core.tenancy import tenant_context
-from portal.access import _portal_access
+from memberaccess.access import _portal_access
 
 from .models import Musician, MusicianAbsence
 from .practice_portal import change_own_absence, own_musician

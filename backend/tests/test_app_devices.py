@@ -8,8 +8,8 @@ from django.test import Client
 from django.utils import timezone
 
 from devices.models import Device, PairingCode
+from memberaccess.models import PortalAccess
 from portal import services as portal_services
-from portal.models import PortalAccess
 
 from .factories import PASSWORD, give_role, make_user
 from .test_m12_events import (  # noqa: F401  (Fixtures)

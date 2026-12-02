@@ -1,6 +1,8 @@
 from django.contrib import admin
 
-from .models import ChangeRequest, LoginLink, PortalAccess
+from memberaccess.models import PortalAccess
+
+from .models import ChangeRequest, LoginLink
 
 admin.site.register(PortalAccess)
 admin.site.register(ChangeRequest)

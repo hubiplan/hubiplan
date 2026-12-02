@@ -206,7 +206,7 @@ def _mit_mitglied() -> tuple[Organization, Client, Client, object]:
     """Demoverein, gefüllt wie für die Apps (``app_pruefmitglied``): Vorstand und ein Mitglied
     legen über die Schnittstelle Rechnung, Mandat, Auslage, Versammlung mit Antrag und
     Protokoll an. Das Mitglied meldet sich im Browser an."""
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     from . import app_pruefmitglied
 

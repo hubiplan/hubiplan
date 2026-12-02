@@ -15,6 +15,7 @@ from billing.models import BusinessPartner
 from core.tenancy import tenant_context
 from events.models import Event
 from finance.models import Project
+from memberaccess.models import PortalAccess
 from music.models import (
     Assignment,
     Musician,
@@ -25,7 +26,6 @@ from music.models import (
     Uniform,
 )
 from music.performance_tasks import fingerprint
-from portal.models import PortalAccess
 
 from .factories import make_member, make_user
 from .test_music import JSON, KONZERT, c, club, music  # noqa: F401

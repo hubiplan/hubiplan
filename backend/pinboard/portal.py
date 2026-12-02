@@ -23,7 +23,7 @@ from .views import create_notice, photo_response, prefix_of, update_notice
 
 
 def portal_access(user, access_id):
-    from portal.access import _portal_access
+    from memberaccess.access import _portal_access
 
     with user_view(user.pk):
         access = _portal_access(user, access_id)
@@ -38,7 +38,7 @@ def portal_access(user, access_id):
 def targets(user, org) -> list[dict]:
     """Wohin dieses Konto schreiben darf: Verein und/oder Untereinheiten."""
     from access.permissions import permissions_in
-    from portal.services import department_contexts
+    from memberaccess.services import department_contexts
 
     out = []
     if pin_access.EDIT in permissions_in(user, org):

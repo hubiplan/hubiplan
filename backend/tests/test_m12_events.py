@@ -12,9 +12,9 @@ from audit.models import AuditEntry
 from core.tenancy import rls_bypass
 from events.models import CalendarPublication, Event, EventCategory, EventException
 from events.recurrence import occurrences
+from memberaccess.models import PortalAccess
 from members.models import DepartmentRoleHolder
 from organizations.models import Department, DepartmentRole
-from portal.models import PortalAccess
 
 from .factories import give_role, make_member, make_user
 

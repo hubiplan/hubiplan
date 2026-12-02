@@ -72,7 +72,7 @@ def test_ohne_mitgliederrecht_keine_auswahl(mitglied):
 
 
 def test_mitgliederbereich_zeigt_zugeordnete_buchung(mitglied, api):
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     s = mitglied
     org = s["org"]

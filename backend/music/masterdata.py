@@ -194,7 +194,7 @@ class OwnUniformImage(APIView):
     """Bild der Uniform für eingeteilte Musiker im Mitgliederbereich."""
 
     def get(self, request, access_id, pk):
-        from portal.access import _portal_access
+        from memberaccess.access import _portal_access
 
         access = _portal_access(request.user, access_id)
         if "music" not in access.organization.enabled_modules:

@@ -16,8 +16,8 @@ from access.models import RoleAssignment
 from accounts.models import User
 from accounts.signals import account_deleting
 from core.tenancy import rls_bypass
+from memberaccess.models import PortalAccess
 from members.models import DepartmentMembership, DepartmentRoleHolder, MembershipPeriod
-from portal.models import PortalAccess
 
 from .models import Account
 

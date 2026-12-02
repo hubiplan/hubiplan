@@ -5,7 +5,7 @@ des Mitgliederbereichs sind mit dem Geräteschlüssel der App erreichbar, ohne S
 import pytest
 
 from meetings.models import Meeting
-from portal.models import PortalAccess
+from memberaccess.models import PortalAccess
 
 from .factories import make_member, make_user
 from .test_app_devices import app, pair, pairing_code

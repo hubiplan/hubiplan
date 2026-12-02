@@ -9,7 +9,7 @@ from django.utils import timezone
 from access.models import RoleAssignment
 from core.tenancy import rls_bypass
 from devices.models import Device
-from portal.models import PortalAccess
+from memberaccess.models import PortalAccess
 
 from .factories import give_role, make_user
 from .test_app_devices import APP, app, pair, pairing_code

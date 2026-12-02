@@ -73,7 +73,7 @@ def has_right(user, ml) -> bool:
     """Terminrecht für die Einheit des Verteilers."""
     from access.catalog import EVENTS_EDIT
     from access.permissions import permissions_in
-    from portal.services import department_contexts
+    from memberaccess.services import department_contexts
 
     if user is None or not user.is_active:
         return False
@@ -875,7 +875,7 @@ def calendar_for(event: Event, membership_id: int | None, address: str, name: st
 
 
 def _has_feed(membership_id: int) -> bool:
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     from .models import PersonalCalendar
 

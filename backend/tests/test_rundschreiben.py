@@ -312,7 +312,7 @@ class TestRechte:
     def test_abteilung_nur_eigene_mitglieder(self, cal, members, zug, zug2, api):
         leader = members["anna"]
         user = make_user("oberleutnant@example.org")
-        from portal.models import PortalAccess
+        from memberaccess.models import PortalAccess
 
         PortalAccess.objects.create(organization=cal["a"], membership=leader, user=user)
         dept_role(zug, leader, ["circulars.edit"])
@@ -476,7 +476,7 @@ class TestAnAbteilungen:
 
     def test_abteilung_darf_nicht_an_abteilungen(self, cal, members, zug, api):
         user = make_user("leitung@example.org")
-        from portal.models import PortalAccess
+        from memberaccess.models import PortalAccess
 
         PortalAccess.objects.create(organization=cal["a"], membership=members["anna"], user=user)
         dept_role(zug, members["anna"], ["circulars.edit"])

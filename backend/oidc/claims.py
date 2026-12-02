@@ -21,8 +21,8 @@ from django.utils.translation import gettext
 
 from access.models import RoleAssignment
 from core.tenancy import tenant_context
+from memberaccess.models import PortalAccess
 from members.models import DepartmentMembership, DepartmentRoleHolder, today
-from portal.models import PortalAccess
 
 from .models import Client
 

@@ -7,10 +7,10 @@ import datetime
 import pytest
 
 from core.tenancy import tenant_context
+from memberaccess.models import PortalAccess
+from memberaccess.services import department_contexts
 from members.models import DepartmentRoleHolder
 from organizations.models import Department, DepartmentRole
-from portal.models import PortalAccess
-from portal.services import department_contexts
 
 from .factories import make_member, make_user
 

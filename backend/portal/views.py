@@ -25,6 +25,7 @@ from access.catalog import (
     LOGINS_VIEW,
 )
 from audit.log import record
+from memberaccess.models import PortalAccess
 from members.models import (
     Membership,
 )
@@ -35,7 +36,7 @@ from organizations.terms import fill
 
 from . import cancellation, services
 from .changes import current_values
-from .models import CancellationRequest, ChangeRequest, PortalAccess
+from .models import CancellationRequest, ChangeRequest
 
 # --- Vereinsseite: Zugänge und Datenänderungen ---
 

@@ -144,9 +144,9 @@ def test_vorschlaege_aus_bisherigen_eintraegen(setup):
 
 
 def test_untereinheit_sieht_und_speichert_orte_des_vereins(orgs, api):
+    from memberaccess.models import PortalAccess
     from members.models import DepartmentRoleHolder
     from organizations.models import Department, DepartmentRole
-    from portal.models import PortalAccess
 
     club = orgs["a"]
     club.department_access_enabled = True

@@ -684,7 +684,7 @@ def test_abteilungsrolle_exportiert(api, orgs, types, club_c, board_c):
             valid_from=datetime.date(2020, 1, 1),
         )
         membership = Membership.objects.get(pk=club_c["erika"]["id"])
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     user = make_user("spiess@example.org")
     with tenant_context(club.pk):

@@ -15,10 +15,10 @@ from accounts.models import User
 from core import safehttp
 from core.tenancy import rls_bypass, tenant_context
 from devices import devicekey
+from memberaccess.models import PortalAccess
+from memberaccess.services import department_contexts
 from members.models import ContactPerson, DepartmentRoleHolder
 from organizations.models import Department, DepartmentRole
-from portal.models import PortalAccess
-from portal.services import department_contexts
 
 from .factories import give_portal_access, give_role, make_member, make_user
 from .test_nextcloud_anmeldung import make_client

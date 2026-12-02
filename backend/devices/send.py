@@ -28,8 +28,8 @@ from circulars import recipients as rcp
 from circulars import services as circular_services
 from circulars.models import MAX_SHORT_BODY, Circular
 from core.tenancy import scope_of, set_rls
+from memberaccess import services as portal_services
 from organizations.models import Organization
-from portal import services as portal_services
 
 from .admin_api import AppAdminAccess
 from .auth import DeviceTokenAuthentication

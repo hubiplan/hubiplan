@@ -19,7 +19,7 @@ from audit.models import AuditEntry
 from circulars.models import Circular, CircularRecipient
 from devices import webpush
 from devices.models import Device
-from portal.models import PortalAccess
+from memberaccess.models import PortalAccess
 
 from .factories import give_role, make_member, make_user
 from .test_app_devices import APP, app, pair, pairing_code

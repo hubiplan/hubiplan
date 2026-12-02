@@ -15,10 +15,10 @@ from django.test import Client as HttpClient
 
 from access.models import RoleAssignment
 from core.tenancy import tenant_context
+from memberaccess.models import PortalAccess
 from oidc import keys
 from oidc.models import Client
 from organizations.models import Department, DepartmentRole
-from portal.models import PortalAccess
 
 from .factories import give_role, make_member, make_user
 

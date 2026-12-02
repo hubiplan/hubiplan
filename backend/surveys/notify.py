@@ -76,8 +76,8 @@ def push_data(survey: Survey, kind: str) -> dict:
 def send(survey_id: int, kind: str) -> int:
     """Bescheid an alle Befragten (Erinnerung: nur an die ohne Antwort)."""
     from events.rsvp import email_of
+    from memberaccess.models import PortalAccess
     from outbox.push import app_accesses, send_to_user
-    from portal.models import PortalAccess
 
     with rls_bypass():
         survey = (

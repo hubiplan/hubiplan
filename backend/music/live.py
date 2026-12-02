@@ -22,7 +22,7 @@ from rest_framework.views import APIView
 from access.api_base import AuditMixin, OrgScopedMixin
 from access.permissions import permissions_in
 from core.tenancy import tenant_context
-from portal.access import _portal_access
+from memberaccess.access import _portal_access
 
 from .models import Arrangement, MusicLeader
 from .practice_portal import own_musician, visible_folders

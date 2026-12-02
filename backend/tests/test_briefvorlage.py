@@ -16,9 +16,9 @@ from finance.models import Account
 from letterhead import data as service
 from letterhead.docx import build
 from letterhead.models import Letterhead, LetterheadChoice
+from memberaccess.models import PortalAccess
 from members.models import DepartmentRoleHolder, Membership
 from organizations.models import Department, DepartmentRole, SocialLink
-from portal.models import PortalAccess
 
 from .factories import give_role, make_member, make_user
 from .test_datatransfer import _eager, _on_commit_now, as_doc, export, upload  # noqa: F401

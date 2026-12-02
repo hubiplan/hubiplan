@@ -128,6 +128,11 @@ Paare, deren Richtung fachlich feststeht, stehen mit Grund in `FACHMODULE_BAUT_A
 „`billing` baut auf `finance` auf, weil Rechnungen in die Kasse buchen“. Braucht ein tieferes
 Modul etwas von einem höheren, meldet sich das höhere an, genau wie zwischen den Schichten.
 
+Der Zugang eines Mitglieds (`PortalAccess`) und die Frage, in welchen Untereinheiten ein Konto
+ein Amt hat (`department_contexts`), liegen deshalb in einem eigenen Bereich `memberaccess` bei
+den Stammdaten: Fast jedes Fachmodul braucht sie, der Mitgliederbereich (`portal`) baut nur
+darauf auf. Die Tabelle heißt weiter `portal_portalaccess`.
+
 Heute gilt das noch nicht überall. Der Bestand an Importen gegen diese Reihenfolge ist in
 `backend/tests/data/fachmodul_rueckwaerts.txt` eingefroren und wird schrittweise abgebaut: erst
 Grundbausteine, die viele Module brauchen, in die Grundlagen; dann Sammler über alle Bereiche

@@ -4,8 +4,8 @@ import pytest
 from django.db import DatabaseError, transaction
 
 from core.tenancy import tenant_context
+from memberaccess.models import PortalAccess
 from members.models import MembershipPeriod
-from portal.models import PortalAccess
 from todos.models import Todo
 from todos.portal import portal_scope
 

@@ -5,8 +5,8 @@ import pytest
 from django.core.cache import cache
 
 from core.tenancy import tenant_context
+from memberaccess.models import PortalAccess
 from music.models import Musician, MusicLeader, Skill
-from portal.models import PortalAccess
 
 from .factories import give_role, make_member, make_user
 from .test_music import JSON, c, club, music  # noqa: F401

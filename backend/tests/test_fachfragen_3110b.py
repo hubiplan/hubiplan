@@ -4,7 +4,7 @@ import pytest
 from django.core import mail
 
 from core.tenancy import tenant_context
-from portal.models import PortalAccess
+from memberaccess.models import PortalAccess
 
 from .factories import make_member
 

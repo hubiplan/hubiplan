@@ -7,8 +7,8 @@ from django.db import connection
 from access.models import Role
 from meetings import live
 from meetings.models import Attendance, Ballot, Meeting, Poll, VoteCast
+from memberaccess.models import PortalAccess
 from members.models import MemberType
-from portal.models import PortalAccess
 
 from .factories import make_member, make_user
 from .test_versammlungen import JSON, kind_named, new_meeting, ok, setup  # noqa: F401

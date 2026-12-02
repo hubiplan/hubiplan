@@ -14,8 +14,8 @@ from billing.models import HouseholdFeeRule, Invoice
 from billing.services import FeeItem, period
 from core.tenancy import tenant_context
 from finance.models import Booking
+from memberaccess.models import PortalAccess
 from members.models import HouseholdMember
-from portal.models import PortalAccess
 
 from .factories import make_member
 from .test_m9_billing import _private, base, c, club, setup, start_run, zug  # noqa: F401

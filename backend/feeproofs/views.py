@@ -676,7 +676,7 @@ class MemberProofsView(_MemberMixin, APIView):
 
 
 def _portal_access(user, access_id):
-    from portal.access import _portal_access as find
+    from memberaccess.access import _portal_access as find
 
     with user_view(user.pk):
         access = find(user, access_id)

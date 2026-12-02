@@ -9,7 +9,7 @@ from rest_framework.views import APIView
 
 from audit.log import record
 from core.tenancy import tenant_context
-from portal.access import _portal_access
+from memberaccess.access import _portal_access
 
 from .availability import Availability, ensure_performance, performance_interval
 from .models import Assignment, Musician, MusicianClaim, Performance

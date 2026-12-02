@@ -319,7 +319,7 @@ def test_bedarf_eines_einzeltermins_wird_buchung(setup):
 def test_anfrage_im_portal_und_benachrichtigung(
     setup, api, mailoutbox, django_capture_on_commit_callbacks
 ):
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     from .factories import make_member
 

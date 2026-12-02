@@ -17,9 +17,9 @@ from django.db import connection
 from cards import apple, passcontent, services, wallet
 from cards.models import MemberCard
 from core.tenancy import tenant_context
+from memberaccess.models import PortalAccess
 from members.models import MembershipPeriod
 from organizations.theme import effective_theme
-from portal.models import PortalAccess
 
 from .test_cards import club as club
 from .test_cards import erika as erika

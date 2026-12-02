@@ -124,7 +124,7 @@ def make_website(org: Organization, **fields):
 
 def give_portal_access(org: Organization, membership, user: User):
     """Zugang zum Mitgliederbereich (Testvorbereitung)."""
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     with rls_bypass():
         return PortalAccess.objects.create(organization=org, membership=membership, user=user)

@@ -7,7 +7,7 @@ from rest_framework import serializers
 from rest_framework.exceptions import NotFound
 
 from core.tenancy import rls_bypass, scope_of, set_rls, tenant_context, user_view
-from portal.models import PortalAccess
+from memberaccess.models import PortalAccess
 
 from .access import Scope
 from .attachments import attachment_rows, row_data
@@ -15,7 +15,7 @@ from .models import Todo, TodoPortalGrant, TodoPortalPublication, TodoSeries
 
 
 def current_access(user, access_id):
-    from portal.access import _portal_access
+    from memberaccess.access import _portal_access
 
     with user_view(user.pk):
         access = _portal_access(user, access_id)

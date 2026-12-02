@@ -49,9 +49,9 @@ def test_leser_druckt_nur_vorhandene(club, erika, api, board_a, leser):
 
 
 def test_leser_untereinheit(club, zug, erika, api, board_a):
+    from memberaccess.models import PortalAccess
     from members.models import DepartmentRoleHolder
     from organizations.models import DepartmentRole
-    from portal.models import PortalAccess
 
     role = DepartmentRole.objects.create(
         organization=club,

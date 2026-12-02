@@ -34,7 +34,9 @@ NICHT = {
     "exchange.ExportJob": "Auftrag der alten Instanz",
     "exchange.ImportJob": "Auftrag der alten Instanz",
     "outbox.OutgoingMail": "Postausgang der alten Instanz",
-    "portal.PortalAccess": "Zugänge hängen an Konten; Mitglieder werden am Ziel neu eingeladen",
+    "memberaccess.PortalAccess": (
+        "Zugänge hängen an Konten; Mitglieder werden am Ziel neu eingeladen"
+    ),
     "portal.LoginLink": "Anmeldelink, kurzlebig",
     "billing.IncomingMailbox": "Zugangsdaten des Postfachs, am Ziel neu einrichten",
     "finance.BankAccess": "Zugangsdaten zum Online-Banking, am Ziel neu einrichten",

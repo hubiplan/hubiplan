@@ -11,8 +11,8 @@ from django.test import Client
 from billing import company_portal
 from billing.company_portal import SALT, invite_token
 from core.tenancy import tenant_context
+from memberaccess.models import PortalAccess
 from members.models import Household, HouseholdMember, Membership, today
-from portal.models import PortalAccess
 
 from .factories import make_member
 from .test_mitgliedsantrag import (  # noqa: F401  (Fixtures, auch die automatische)

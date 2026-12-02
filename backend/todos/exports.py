@@ -26,7 +26,7 @@ def shared_rows(org, department=None):
     if user is None or not user.is_active:
         return Todo.objects.none()
     from core.tenancy import user_view
-    from portal.services import department_contexts
+    from memberaccess.services import department_contexts
 
     units = [department.pk] if department else [None]
     if department is None:
@@ -84,7 +84,7 @@ def personal_export(user, include_files=False):
 
     from access.permissions import organizations_for
     from core.tenancy import user_view
-    from portal.services import department_contexts
+    from memberaccess.services import department_contexts
 
     from .attachments import attachment_rows, document_for, row_data
     from .models import Todo, TodoPreference, TodoReminderConfig
@@ -217,7 +217,7 @@ def personal_export(user, include_files=False):
                 for deleted in (False, True):
                     for todo in visible(user, scope, deleted=deleted).filter(shared=True):
                         add(todo, scope)
-        from portal.services import portal_accesses
+        from memberaccess.services import portal_accesses
 
         from .portal import portal_scope, portal_visible
 

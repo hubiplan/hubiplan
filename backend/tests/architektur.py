@@ -93,6 +93,7 @@ FACHMODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
             "places",
             "qualifications",
             "members",
+            "memberaccess",
             "honors",
             "documents",
             "letterhead",
@@ -155,6 +156,7 @@ FACHMODULE_BAUT_AUF = {
     ("expenses", "billing"): "Auslagen werden wie Rechnungen erstattet und gebucht",
     ("circulars", "events"): "Rundschreiben laden zu Terminen ein",
     ("meetings", "events"): "eine Versammlung ist ein Termin",
+    ("memberaccess", "members"): "ein Zugang gehört zu einer Mitgliedschaft",
     ("portal", "members"): "der Mitgliederbereich zeigt die eigene Mitgliedschaft",
     ("peering", "members"): "der Verbund gleicht Mitglieder zwischen Vereinen ab",
 }

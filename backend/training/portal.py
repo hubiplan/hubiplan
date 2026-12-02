@@ -33,7 +33,7 @@ from .views import detail_data, membership_in
 
 
 def portal_access(user, access_id):
-    from portal.access import _portal_access
+    from memberaccess.access import _portal_access
 
     with user_view(user.pk):
         found = _portal_access(user, access_id)
@@ -50,7 +50,7 @@ def portal_access(user, access_id):
 def targets(user, org) -> list[dict]:
     """Wo dieses Konto die Anwesenheit erfassen darf: Verein und/oder Untereinheiten."""
     from access.permissions import permissions_in
-    from portal.services import department_contexts
+    from memberaccess.services import department_contexts
 
     out = []
     if access.EDIT in permissions_in(user, org):
