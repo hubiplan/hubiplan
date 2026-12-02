@@ -10,6 +10,7 @@ from django.utils.formats import date_format
 from django.utils.translation import gettext
 
 from access.catalog import CALLS_EDIT, ENTRIES_EDIT
+from members import open_tasks
 
 from .models import Call, Entry
 
@@ -68,3 +69,7 @@ def entry_tasks(org, perms: set[str]) -> list[dict]:
             }
         )
     return items
+
+
+def register() -> None:
+    open_tasks.register("entries", 150, "entries", entry_tasks)

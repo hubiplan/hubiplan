@@ -5,6 +5,8 @@ from __future__ import annotations
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from members import open_tasks
+
 from .access import EDIT
 from .services import breach_status, open_breaches
 
@@ -37,3 +39,7 @@ def breach_tasks(org, perms: set[str]) -> list[dict]:
             }
         )
     return items
+
+
+def register() -> None:
+    open_tasks.register("privacy", 140, "privacy", breach_tasks)

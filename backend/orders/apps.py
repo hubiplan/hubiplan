@@ -7,7 +7,7 @@ class OrdersConfig(AppConfig):
     verbose_name = "Bestellungen"
 
     def ready(self):
-        # Was dieser Bereich zur Person speichert: Auskunft und Löschen
+        # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, offene Aufgaben)
         from . import auskunft, loeschung
 
         auskunft.register()

@@ -3,6 +3,8 @@ import datetime
 from django.utils.formats import date_format
 from django.utils.translation import gettext
 
+from members import open_tasks
+
 from .access import can_edit, scope_for, visible
 from .reminders import highlight
 
@@ -48,3 +50,7 @@ def todo_tasks(user, org, perms, department_id=None):
         }
         for t in dated + undated
     ]
+
+
+def register() -> None:
+    open_tasks.register("todos", 160, "todos", todo_tasks, with_user=True)

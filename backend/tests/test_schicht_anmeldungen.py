@@ -167,3 +167,29 @@ def test_jeder_loeschschritt_der_fachmodule_ist_angemeldet():
         "portal",
     }
     assert set(loeschung._history_steps) == {"competitions", "entries", "honors", "website"}
+
+
+def test_jede_quelle_der_offenen_aufgaben_ist_angemeldet():
+    # Fehlte eine, verschwänden Aufgaben still aus „Zu erledigen“
+    from members import open_tasks
+
+    assert set(open_tasks._sources) == {
+        "admission",
+        "billing",
+        "billing.incoming",
+        "bookings",
+        "circulars",
+        "entries",
+        "events",
+        "expenses",
+        "feeproofs",
+        "finance",
+        "helpers",
+        "meetings",
+        "obligations",
+        "portal.accounts",
+        "portal.requests",
+        "privacy",
+        "todos",
+        "website",
+    }

@@ -7,10 +7,11 @@ class AdmissionConfig(AppConfig):
     verbose_name = "Mitgliedsanträge"
 
     def ready(self):
-        from . import auskunft, loeschung
+        from . import auskunft, loeschung, open_tasks
 
         auskunft.register()
         loeschung.register()
+        open_tasks.register()
         from organizations import facts
 
         facts.register("admission.privacy", _privacy)

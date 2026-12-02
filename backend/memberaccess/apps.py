@@ -7,7 +7,7 @@ class MemberaccessConfig(AppConfig):
     verbose_name = "Mitgliederzugang"
 
     def ready(self):
-        # Was dieser Bereich zur Person speichert, gehört in die Auskunft
+        # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, offene Aufgaben)
         from . import auskunft
 
         auskunft.register()

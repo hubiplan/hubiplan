@@ -148,7 +148,9 @@ bei `members/auskunft.py` an (`register_part`, für Angaben zum Konto `register_
 Ebenso das Löschen einer Mitgliedschaft: `members/loeschung.py` nimmt Löschschritte (vor dem
 Speichern als gelöscht), Spuren (danach) und Schritte für die Vereinsgeschichte an, die die
 Fachmodule in `<bereich>/loeschung.py` anmelden.
-`backend/tests/test_schicht_anmeldungen.py` führt die erwarteten Teile und Schritte auf.
+Die offenen Aufgaben unter „Zu erledigen“ melden die Fachmodule in `<bereich>/open_tasks.py` bei
+`members/open_tasks.py` an (Platz in der Liste, Bereich, Ladefunktion).
+`backend/tests/test_schicht_anmeldungen.py` führt die erwarteten Teile, Schritte und Quellen auf.
 
 ### Wächter
 

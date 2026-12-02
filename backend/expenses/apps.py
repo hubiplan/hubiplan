@@ -7,8 +7,9 @@ class ExpensesConfig(AppConfig):
     verbose_name = "Auslagen erstatten"
 
     def ready(self):
-        # Was dieser Bereich zur Person speichert: Auskunft und Löschen
-        from . import auskunft, loeschung
+        # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, offene Aufgaben)
+        from . import auskunft, loeschung, open_tasks
 
         auskunft.register()
         loeschung.register()
+        open_tasks.register()

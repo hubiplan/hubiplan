@@ -10,10 +10,8 @@ from __future__ import annotations
 import datetime
 
 from django.db import transaction
-from django.db.models import Q
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404
-from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers, status
 from rest_framework.exceptions import NotFound, PermissionDenied
@@ -491,59 +489,3 @@ class DeptFileView(DeptMixin, APIView):
         claim = self.get_claim(pk)
         row = get_object_or_404(ExpenseFile, claim=claim, pk=file_id)
         return file_response(row, request.query_params.get("download") == "1")
-
-
-def review_tasks(org, perms: set[str]) -> list[dict]:
-    """Offene Aufgaben für die Startseite und die Finanzen-Übersicht."""
-    if services.EDIT not in perms or not services.enabled(org):
-        return []
-    items = []
-    review = (
-        ExpenseClaim.objects.filter(organization=org, status__in=(S.SUBMITTED, S.CONFIRMED))
-        .select_related("membership__person", "department")
-        .prefetch_related("lines")
-        .order_by("submitted_at")[:20]
-    )
-    for claim in review:
-        if services.needs_confirm(claim):
-            continue
-        items.append(
-            {
-                "kind": "expense",
-                "kind_label": gettext("Auslage prüfen"),
-                "title": services.person_name(claim),
-                "detail": (
-                    f"{claim.number} · {services.comma(claim.total)} € · {claim.purpose[:60]}"
-                ),
-                "created_at": claim.submitted_at,
-                "link": f"/finanzen/auslagen/{claim.pk}",
-                "ref": claim.pk,
-            }
-        )
-    approved = ExpenseClaim.objects.filter(organization=org, status=S.APPROVED).count()
-    if approved and FINANCE_EDIT in perms:
-        items.append(
-            {
-                "kind": "expense_pay",
-                "kind_label": gettext("Auslagen auszahlen"),
-                "title": gettext("{n} freigegeben").format(n=approved),
-                "detail": gettext("Freigegebene Auslagen warten auf die Auszahlung"),
-                "created_at": timezone.now(),
-                "link": "/finanzen/auslagen?ansicht=approved",
-            }
-        )
-    unreviewed = ExpenseClaim.objects.filter(
-        Q(organization=org, self_approved=True, reviewed_at__isnull=True)
-    ).count()
-    if unreviewed:
-        items.append(
-            {
-                "kind": "expense_review",
-                "kind_label": gettext("Auslagen sichten"),
-                "title": gettext("{n} selbst freigegeben").format(n=unreviewed),
-                "detail": gettext("Eigene Auslagen der Kasse nachträglich sichten"),
-                "created_at": timezone.now(),
-                "link": "/finanzen/auslagen?ansicht=unreviewed",
-            }
-        )
-    return items

@@ -7,10 +7,11 @@ class FeeproofsConfig(AppConfig):
     verbose_name = "Beitragsnachweise"
 
     def ready(self):
-        from . import auskunft, loeschung
+        from . import auskunft, loeschung, open_tasks
 
         auskunft.register()
         loeschung.register()
+        open_tasks.register()
         from django.db.models.signals import post_delete
 
         from .models import ApplicationProof, FeeProof

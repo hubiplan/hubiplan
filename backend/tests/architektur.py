@@ -324,7 +324,6 @@ LANGE_VIEW_METHODEN = {
     "circulars.views._Options.get": "Ausgabe: Auswahlmöglichkeiten für Rundschreiben",
     "partnerapi.views.EventsView.get": "Ausgabe: Termine der Partnerschnittstelle",
     "feeproofs.views.OverviewView.get": "Ausgabe: Übersicht der Nachweise",
-    "members.open_task_views.OpenTasksView.get": "Ausgabe: sammelt die offenen Vorgänge",
     "finance.views.BookingViewSet.get_queryset": "Ausgabe: Filter der Buchungsliste",
     # Eingabe prüfen und auflösen
     "partnerapi.manage_views._Writer.cleaned": "Eingabe: Angaben eines Partnerzugangs prüfen",
