@@ -20,7 +20,7 @@ from rest_framework.views import APIView
 from access.api_base import OrgScopedMixin
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
 from audit.log import diff, record, snapshot
-from changes import idempotency
+from core import idempotency
 from core.versioning import check_request, stale_text
 from organizations.models import Organization
 

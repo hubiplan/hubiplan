@@ -56,6 +56,8 @@ IGNORED_MODELS = {
     "exchange.exporttemplate",
     "organizations.platformsettings",
     "core.datakey",
+    # Anfrageschlüssel gegen doppeltes Absenden (vorher im Bereich ``changes``)
+    "core.requestkey",
     # Bankzugang und -dialoge nicht 30 Tage im Verlauf (Sicherheitsprüfung 29.11.2026, M-11)
     "finance.bankaccess",
     "finance.banktask",

@@ -45,12 +45,10 @@ events -> surveys
 events -> website
 exchange -> competitions
 finance -> billing
-finance -> changes
 finance -> expenses
 finance -> materials
 finance -> meetings
 finance -> music
-honors -> changes
 honors -> exchange
 honors -> website
 letterhead -> finance

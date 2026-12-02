@@ -12,7 +12,7 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin, revalidate
 from audit.log import record
-from changes import idempotency
+from core import idempotency
 
 from .assigning import assign
 from .availability import Availability, performance_interval

@@ -18,7 +18,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import record
-from changes import idempotency
+from core import idempotency
 from core.tenancy import rls_bypass, tenant_context
 from organizations.addresses import base_url
 from organizations.imprint import ensure as ensure_imprint

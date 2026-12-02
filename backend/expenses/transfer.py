@@ -19,7 +19,7 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from changes import idempotency
+from core import idempotency
 
 from . import services
 from .data import masked

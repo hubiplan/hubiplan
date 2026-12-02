@@ -12,7 +12,7 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 
 from audit.log import record
-from changes import idempotency
+from core import idempotency
 from finance.models import Account
 from finance.services import lock_bank_sources
 

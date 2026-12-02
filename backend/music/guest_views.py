@@ -17,7 +17,7 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from audit.log import record
-from changes import idempotency
+from core import idempotency
 from core.tenancy import rls_bypass, tenant_context
 from organizations.imprint import ensure as ensure_imprint
 

@@ -26,7 +26,7 @@ from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
 from access.reorder import reorder_response
 from audit.log import diff, record, snapshot
-from changes import idempotency
+from core import idempotency
 from core.webslug import take_from_attrs
 from members.models import Membership
 from members.personsearch import filter_names, name_ids, ordered
