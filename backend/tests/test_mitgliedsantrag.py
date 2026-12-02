@@ -10,9 +10,9 @@ from django.utils import timezone
 from access.models import Role, RoleAssignment
 from admission import services
 from admission.models import Application, ApplicationForm, KioskLink
+from core import formschutz
 from core.tenancy import rls_bypass, tenant_context
 from members.models import ContactPerson, Membership, MemberType
-from website import contact
 
 from .factories import give_role, make_user, make_website
 from .test_rls import as_app_role
@@ -24,8 +24,8 @@ IBAN = "DE89370400440532013000"
 
 @pytest.fixture(autouse=True)
 def leichte_aufgabe(monkeypatch, settings, tmp_path):
-    monkeypatch.setattr(contact, "MIN_SECONDS", 0)
-    monkeypatch.setattr(contact, "DIFFICULTY", 4)
+    monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
+    monkeypatch.setattr(formschutz, "DIFFICULTY", 4)
     settings.PRIVATE_ROOT = tmp_path / "private"
 
 
@@ -85,7 +85,7 @@ def submit(key, **extra):
         "birth_date": "1990-05-01",
         "confirmations": ["privacy", "mandate"],
         "challenge": ch["token"],
-        "nonce": contact.solve(ch["salt"], ch["difficulty"]),
+        "nonce": formschutz.solve(ch["salt"], ch["difficulty"]),
         **extra,
     }
     return Client().post(f"/api/public/join/{key}/", body, "application/json")
@@ -201,7 +201,7 @@ class TestFormular:
             "adult": "yes",
             "confirmations": ["privacy"],
             "challenge": ch["token"],
-            "nonce": contact.solve(ch["salt"], ch["difficulty"]),
+            "nonce": formschutz.solve(ch["salt"], ch["difficulty"]),
         }
         url = f"/api/public/join/{club['key']}/"
         assert Client().post(url, body, "application/json").status_code == 201

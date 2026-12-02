@@ -31,7 +31,9 @@ NAMES = {
     "members.record": "Mitgliedsakte der Einheit mit dieser Nummer",
     "members.reports_types": "Einheit meldet Mitgliedsarten an den Dachverband",
     "members.titled_name": "Name mit Titel davor",
+    "website.consent_choices": "Einwilligungen zur Veröffentlichung, die ein Mitglied geben kann",
     "website.domain_taken": "Adresse gehört schon zu einer Vereinswebseite",
+    "website.public_url": "Adresse der öffentlichen Webseite der Einheit (oder None)",
     "website.published": "Einheit hat eine Webseite",
     "website.shows_titles": "Webseite nennt Titel vor dem Namen",
 }

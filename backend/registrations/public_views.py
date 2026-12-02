@@ -16,9 +16,9 @@ from rest_framework.response import Response
 
 from admission.public_views import _Public
 from audit.log import record
+from core import formschutz as spam
 from core.ratelimit import too_many, visitor_ip
 from core.tenancy import unit_context
-from website import contact as spam
 
 from . import notify, public, services
 from .models import Registration

@@ -15,7 +15,8 @@ from django.db import transaction
 from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 
-from . import content
+from core import webbild
+
 from .content_models import WebsiteDocument
 
 log = logging.getLogger(__name__)
@@ -81,7 +82,7 @@ def store(website, upload, *, section: str, title: str, source: str, date, user)
             doc.preview.save("vorschau.jpg", ContentFile(preview), save=False)
     else:
         try:
-            full, ext, _w, _h, small, ext_small = content.process_image(upload)
+            full, ext, _w, _h, small, ext_small = webbild.process_image(upload)
         except ValidationError as exc:
             raise ValidationError(
                 {

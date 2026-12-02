@@ -15,11 +15,11 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from core import formschutz as spam
 from core.i18n import normalize
 from core.ratelimit import too_many, visitor_ip
 from core.tenancy import rls_bypass, tenant_context
 from feeproofs import admission as proof_admission
-from website import contact as spam
 
 from . import public, services
 from .models import Application, ApplicationForm

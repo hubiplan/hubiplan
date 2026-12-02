@@ -2,17 +2,17 @@
 
 from __future__ import annotations
 
-import io
 import re
 
 from django.core.files.base import ContentFile
 from django.db import models, transaction
 from django.utils import timezone
 from django.utils.translation import gettext
-from PIL import Image, ImageOps
+from PIL import Image
 from rest_framework.exceptions import ValidationError
 
-from core.filecheck import BILD_FEHLER, JPEG_FORMATS, heic_message, is_heic
+from core import webbild
+from core.filecheck import BILD_FEHLER
 
 from .content_models import (
     TIMELINE_SLUG,
@@ -23,60 +23,7 @@ from .content_models import (
     WebsiteText,
 )
 
-MAX_BYTES = 15 * 1024 * 1024
-MAX_PIXELS = 60_000_000
-ALLOWED_FORMATS = {"PNG", "WEBP"} | JPEG_FORMATS
-FULL_SIZE = 2000
-SMALL_SIZE = 800
-ORIGINAL_SIZE = 4000
 MAX_REVISIONS = 5  # Ralf 01.11.: nur die letzten 5 Fassungen behalten, ältere löschen
-
-
-def _open(upload) -> Image.Image:
-    if upload.size > MAX_BYTES:
-        raise ValidationError({"file": gettext("Das Bild darf höchstens 15 MB groß sein.")})
-    try:
-        upload.seek(0)
-        probe = Image.open(upload)
-        if probe.format not in ALLOWED_FORMATS:
-            raise ValidationError(
-                {"file": gettext("Bitte ein JPEG-, PNG- oder WebP-Bild hochladen.")}
-            )
-        if probe.width * probe.height > MAX_PIXELS:
-            raise ValidationError({"file": gettext("Das Bild hat zu viele Pixel.")})
-        probe.verify()
-        upload.seek(0)
-        img = Image.open(upload)
-        img.load()
-    except ValidationError:
-        raise
-    except BILD_FEHLER as exc:
-        upload.seek(0)
-        if is_heic(upload.read(16)):
-            raise ValidationError({"file": heic_message()}) from exc
-        raise ValidationError({"file": gettext("Die Datei ist kein gültiges Bild.")}) from exc
-    return ImageOps.exif_transpose(img)
-
-
-def _encode(img: Image.Image, size: int) -> tuple[bytes, str, int, int]:
-    """Verkleinert und schreibt neu (ohne EXIF/GPS). Transparenz bleibt als PNG."""
-    img = img.copy()
-    img.thumbnail((size, size), Image.Resampling.LANCZOS)
-    buf = io.BytesIO()
-    if img.mode in ("RGBA", "LA", "P"):
-        img = img.convert("RGBA")
-        img.save(buf, "PNG", optimize=True)
-        return buf.getvalue(), "png", img.width, img.height
-    img.convert("RGB").save(buf, "JPEG", quality=85, optimize=True, progressive=True)
-    return buf.getvalue(), "jpg", img.width, img.height
-
-
-def process_image(upload) -> tuple[bytes, str, int, int, bytes, str]:
-    """Prüft das Bild und liefert groß und klein, neu geschrieben ohne Metadaten."""
-    img = _open(upload)
-    full, ext, width, height = _encode(img, FULL_SIZE)
-    small, ext_small, _, _ = _encode(img, SMALL_SIZE)
-    return full, ext, width, height, small, ext_small
 
 
 def clean_crop(value) -> dict:
@@ -116,7 +63,7 @@ def clean_crop(value) -> dict:
 def _save_files(image: WebsiteImage, upload, original=None) -> list:
     """Schreibt Bild (und ggf. Original) neu; liefert die alten Dateien zum Aufräumen."""
     old = []
-    full, ext, width, height, small, ext_small = process_image(upload)
+    full, ext, width, height, small, ext_small = webbild.process_image(upload)
     for f in (image.file, image.small):
         if f.name:
             old.append(f.name)
@@ -124,7 +71,7 @@ def _save_files(image: WebsiteImage, upload, original=None) -> list:
     image.file.save(f"bild.{ext}", ContentFile(full), save=False)
     image.small.save(f"bild-klein.{ext_small}", ContentFile(small), save=False)
     if original is not None:
-        orig, ext_orig, _, _ = _encode(_open(original), ORIGINAL_SIZE)
+        orig, ext_orig, _, _ = webbild.encode(webbild.open_image(original), webbild.ORIGINAL_SIZE)
         if image.original.name:
             old.append(image.original.name)
         image.original.save(f"original.{ext_orig}", ContentFile(orig), save=False)

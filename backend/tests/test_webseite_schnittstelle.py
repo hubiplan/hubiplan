@@ -10,6 +10,7 @@ from django.test import Client
 from django.utils import timezone
 
 from access.models import Role, RoleAssignment
+from core import formschutz
 from core.tenancy import rls_bypass
 from events.models import Event
 from organizations.models import Department, DepartmentRole
@@ -437,7 +438,7 @@ class TestKontakt:
             "subject": "Frage",
             "message": "Wann ist das nächste Schützenfest?",
             "challenge": ch["token"],
-            "nonce": contact.solve(ch["salt"], ch["difficulty"]),
+            "nonce": formschutz.solve(ch["salt"], ch["difficulty"]),
             **extra,
         }
         return body
@@ -452,7 +453,7 @@ class TestKontakt:
         assert "@" not in str(data["recipients"])
 
     def test_senden_an_rolle(self, setup, monkeypatch):
-        monkeypatch.setattr(contact, "MIN_SECONDS", 0)
+        monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
         rid = get("schluessel-a/contact/").json()["recipients"][1]["id"]
         resp = self.post(self.form(rid, copy=True))
         assert resp.status_code == 200, resp.content
@@ -472,14 +473,14 @@ class TestKontakt:
     def test_rechenaufgabe_falsch_und_nur_einmal(
         self, setup, monkeypatch, django_capture_on_commit_callbacks
     ):
-        monkeypatch.setattr(contact, "MIN_SECONDS", 0)
+        monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
         body = self.form("allgemein")
-        salt = signing.loads(body["challenge"], salt=contact.SALT)["s"]
+        salt = signing.loads(body["challenge"], salt=formschutz.SALT)["s"]
         wrong = next(
             n
             for n in range(1000)
-            if contact._leading_zero_bits(hashlib.sha256(f"{salt}{n}".encode()).digest())
-            < contact.DIFFICULTY
+            if formschutz._leading_zero_bits(hashlib.sha256(f"{salt}{n}".encode()).digest())
+            < formschutz.DIFFICULTY
         )
         resp = self.post({**body, "nonce": wrong})
         assert resp.status_code == 400 and "Sicherheitsprüfung" in resp.json()["detail"]
@@ -493,7 +494,7 @@ class TestKontakt:
         self, setup, monkeypatch, django_capture_on_commit_callbacks
     ):
         """Audit 31.10. R-CL-02: Fehler nach dem Belegen meldet nie „schon angekommen“."""
-        monkeypatch.setattr(contact, "MIN_SECONDS", 0)
+        monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
         body = self.form("allgemein")
 
         def kaputt(*args, **kwargs):
@@ -503,26 +504,26 @@ class TestKontakt:
         with pytest.raises(RuntimeError):
             self.post(body)
         monkeypatch.undo()
-        monkeypatch.setattr(contact, "MIN_SECONDS", 0)
+        monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
         with django_capture_on_commit_callbacks(execute=True):
             assert self.post(body).status_code == 200
         assert len(mail.outbox) >= 1
 
     def test_in_arbeit_ist_nicht_angekommen(self, setup, monkeypatch):
-        monkeypatch.setattr(contact, "MIN_SECONDS", 0)
+        monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
         body = self.form("allgemein")
-        salt = signing.loads(body["challenge"], salt=contact.SALT)["s"]
-        contact.consume_challenge(salt)  # andere Anfrage arbeitet noch
+        salt = signing.loads(body["challenge"], salt=formschutz.SALT)["s"]
+        formschutz.consume_challenge(salt)  # andere Anfrage arbeitet noch
         resp = self.post(body)
         assert resp.status_code == 409 and resp.json()["code"] == "busy"
 
     def test_honigtopf(self, setup, monkeypatch):
-        monkeypatch.setattr(contact, "MIN_SECONDS", 0)
+        monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
         resp = self.post(self.form("allgemein", homepage="http://spam.example"))
         assert resp.status_code == 200 and mail.outbox == []
 
     def test_spam_wird_zurueckgehalten(self, setup, monkeypatch, board_a, api):
-        monkeypatch.setattr(contact, "MIN_SECONDS", 0)
+        monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
         body = self.form("allgemein", message="Cheap viagra at http://a.example and more")
         assert self.post(body).status_code == 200
         assert mail.outbox == []
@@ -536,7 +537,7 @@ class TestKontakt:
         assert not HeldMessage.objects.exists()
 
     def test_obergrenze_je_stunde(self, setup, monkeypatch):
-        monkeypatch.setattr(contact, "MIN_SECONDS", 0)
+        monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
         setup["site"].contact_limit_per_hour = 1
         setup["site"].save()
         assert self.post(self.form("allgemein")).status_code == 200
@@ -547,8 +548,8 @@ class TestKontakt:
 
     def test_alte_challenge_abgelehnt(self, setup):
         body = self.form("allgemein")
-        with pytest.raises(contact.Rejected) as exc:
-            contact.check_challenge(
+        with pytest.raises(formschutz.Rejected) as exc:
+            formschutz.check_challenge(
                 setup["site"], body["challenge"], body["nonce"], now=time.time() + 3 * 3600
             )
         # Die Webseite holt dann ohne Neuladen eine neue Aufgabe (UX-Audit 31.10. S03)

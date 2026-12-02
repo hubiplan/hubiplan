@@ -1600,6 +1600,7 @@ urlpatterns = [
     path("portal/<int:access_id>/", portal_member_views.PortalDetailView.as_view(), name="portal"),
     *entry_urls.portal_patterns,
     *competition_urls.portal_patterns,
+    *website_urls.portal_patterns,
     path(
         "portal/<int:access_id>/invoices/",
         billing_portal_views.PortalInvoicesView.as_view(),

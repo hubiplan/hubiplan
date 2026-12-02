@@ -10,10 +10,10 @@ from django.core import mail
 from django.test import Client
 from django.utils import timezone
 
+from core import formschutz
 from core.tenancy import rls_bypass
 from registrations.models import PendingRegistration, Registration
 from registrations.public import purge_pending
-from website import contact
 
 from .test_anmeldungen import JSON, einrichten, fest, ok, soon  # noqa: F401
 from .test_m9_billing import base, c, club, setup, zug  # noqa: F401
@@ -23,8 +23,8 @@ pytestmark = pytest.mark.django_db
 
 @pytest.fixture(autouse=True)
 def leichte_aufgabe(monkeypatch):
-    monkeypatch.setattr(contact, "MIN_SECONDS", 0)
-    monkeypatch.setattr(contact, "DIFFICULTY", 4)
+    monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
+    monkeypatch.setattr(formschutz, "DIFFICULTY", 4)
 
 
 def _public(c, fest):
@@ -60,7 +60,7 @@ def _send(key: str, **extra):
         ],
         "privacy_accepted": True,
         "challenge": ch["token"],
-        "nonce": contact.solve(ch["salt"], ch["difficulty"]),
+        "nonce": formschutz.solve(ch["salt"], ch["difficulty"]),
         **extra,
     }
     return Client().post(f"/api/public/registration/{key}/", body, JSON)

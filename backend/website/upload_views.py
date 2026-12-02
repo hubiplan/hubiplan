@@ -30,7 +30,7 @@ from rest_framework.views import APIView
 
 from access.modules import module_on
 from audit.log import record
-from core import safehttp
+from core import safehttp, webbild
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import rls_bypass, tenant_context
 from organizations.addresses import base_url
@@ -207,7 +207,7 @@ def fetch(url: str, allowed: list[str]) -> SimpleUploadedFile:
             url.strip(),
             headers={"Accept": ", ".join(IMAGE_TYPES), "User-Agent": "HUBIplan"},
             timeout=FETCH_TIMEOUT,
-            max_body=content.MAX_BYTES,
+            max_body=webbild.MAX_BYTES,
         )
     except safehttp.SafeHTTPError as exc:
         raise ValidationError({"url": gettext("Bild nicht erreichbar: {x}").format(x=exc)}) from exc
@@ -215,7 +215,7 @@ def fetch(url: str, allowed: list[str]) -> SimpleUploadedFile:
         raise ValidationError(
             {"url": gettext("Der Server antwortet mit {status}.").format(status=resp.status)}
         )
-    if len(resp.body) > content.MAX_BYTES:
+    if len(resp.body) > webbild.MAX_BYTES:
         raise ValidationError({"url": gettext("Das Bild darf höchstens 15 MB groß sein.")})
     ctype = ""
     for key, value in resp.headers.items():

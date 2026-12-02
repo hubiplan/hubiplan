@@ -26,7 +26,7 @@ from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
 from access.reorder import reorder_response
 from audit.log import diff, record, snapshot
-from core import idempotency
+from core import idempotency, webbild
 from core.webslug import take_from_attrs
 from members.models import Membership
 from members.personsearch import filter_names, name_ids, ordered
@@ -464,13 +464,11 @@ class ReignPhotoView(_HonorsMixin, APIView):
 
     @transaction.atomic
     def post(self, request, org_id: int, pk: int):
-        from website.content import process_image
-
         reign = self.reign(pk)
         upload = request.FILES.get("file")
         if upload is None:
             raise ValidationError({"file": gettext("Bitte ein Foto auswählen.")})
-        full, ext, width, height, small, ext_small = process_image(upload)
+        full, ext, width, height, small, ext_small = webbild.process_image(upload)
         old = getattr(reign, "photo", None)
         if old is not None:
             _remove_photo(old)

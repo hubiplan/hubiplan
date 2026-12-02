@@ -14,6 +14,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from core import formschutz
 from core.features import site_features
 from core.ratelimit import too_many, visitor_ip
 from core.tenancy import rls_bypass
@@ -924,7 +925,7 @@ class ContactView(_Public):
         if not site.site.block_on("contact"):
             raise Http404
         response = self.respond(
-            {"recipients": site.recipients(), "challenge": contact.challenge(site.site)}, site
+            {"recipients": site.recipients(), "challenge": formschutz.challenge(site.site)}, site
         )
         response["Cache-Control"] = "private, no-store"
         return response
@@ -937,7 +938,7 @@ class ContactView(_Public):
         ser.is_valid(raise_exception=True)
         try:
             contact.submit(site, visitor_ip(request), ser.validated_data)
-        except contact.Rejected as exc:
+        except formschutz.Rejected as exc:
             body = {"detail": exc.message, **({"code": exc.code} if exc.code else {})}
             response = self.respond(body, site, status=exc.status)
             response["Cache-Control"] = "private, no-store"

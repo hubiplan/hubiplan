@@ -12,10 +12,10 @@ from django.utils import timezone
 from PIL import Image
 
 from accounts.validators import ContextWordValidator
+from core import formschutz
 from events.models import CalendarPublication
 from members.name_matching import plain as _plain
 from statutes.models import StatutePublication
-from website import contact
 from website import services as website_services
 from website.models import PreviewLink, Website
 
@@ -135,7 +135,7 @@ def test_kontakt_fehler_vor_annahme_verbraucht_aufgabe_nicht(
     setup, monkeypatch, django_capture_on_commit_callbacks
 ):
     """W-V01: Ein Fehler vor der Annahme verbraucht die Aufgabe nicht."""
-    monkeypatch.setattr(contact, "MIN_SECONDS", 0)
+    monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
     body = KONTAKT.form("gibt-es-nicht")
     assert KONTAKT.post(body).status_code == 400
     body["recipient"] = "allgemein"
