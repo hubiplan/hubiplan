@@ -858,7 +858,7 @@ def select(circular: Circular, only_registration: int | None = None) -> Selectio
         c.greeting = greeting
         c.short = circular.kind == Circular.Kind.SHORT
     if circular.via_app:
-        from devices.push import app_accesses
+        from outbox.push import app_accesses
 
         accesses = app_accesses({c.membership_id for c in candidates if c.membership_id})
         for c in candidates:

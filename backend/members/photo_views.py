@@ -21,10 +21,10 @@ from access.catalog import PHOTOS_EDIT, PHOTOS_VIEW
 from audit.log import record
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import rls_bypass, tenant_context
-from devices.push import notify_membership
 from organizations.addresses import base_url
 from organizations.imprint import ensure as ensure_imprint
 from organizations.theme import effective_theme
+from outbox.push import notify_membership
 
 from . import photos, services
 from .models import Membership

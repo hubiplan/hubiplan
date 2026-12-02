@@ -208,9 +208,9 @@ def member_notice(todo_id, access_id):
 
 def _member_notice(todo_id, access):
     from core.i18n import language_of, user_language
-    from devices.push import send_to_user
     from organizations.addresses import base_url
     from outbox import mail
+    from outbox.push import send_to_user
 
     from .models import TodoPreference
 

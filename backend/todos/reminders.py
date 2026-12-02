@@ -12,9 +12,9 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 
 from core.i18n import language_of, user_language
 from core.tenancy import rls_bypass, tenant_context
-from devices.push import send_to_user
 from organizations.addresses import base_url
 from outbox import mail
+from outbox.push import send_to_user
 
 from .access import Scope, current_scope, scope_for, visible
 from .models import Todo, TodoPreference, TodoReminder, TodoReminderConfig

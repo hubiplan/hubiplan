@@ -292,7 +292,7 @@ def decide(
     c.decided_by = user
     c.decided_at = timezone.now()
     c.save()
-    from devices.push import notify_membership
+    from outbox.push import notify_membership
 
     notify_membership(
         membership.pk,

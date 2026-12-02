@@ -212,7 +212,7 @@ def _calendar(event: Event, kind: str, membership, address: str):
 
 def push_app(event: Event, kind: str, membership_ids: list[int]) -> int:
     """Einladung oder Erinnerung auch als Push an die App (mit Zu- und Absage)."""
-    from devices.push import app_accesses, send_to_user
+    from outbox.push import app_accesses, send_to_user
     from portal.models import PortalAccess
 
     accesses = app_accesses(membership_ids)

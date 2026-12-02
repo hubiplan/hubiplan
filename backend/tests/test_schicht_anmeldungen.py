@@ -77,3 +77,10 @@ def test_baum_der_einheiten_ist_beim_kern_angemeldet():
     assert orgtree._node is not None
     assert orgtree._scope is not None
     assert orgtree._platform_id is not None
+
+
+def test_push_der_fachmodule_ist_beim_postausgang_angemeldet():
+    # sonst gingen Hinweise an die App still verloren
+    from outbox import push
+
+    assert push.registered()

@@ -406,7 +406,7 @@ def event_push(circular: Circular) -> dict:
 
 
 def deliver_app(recipient: CircularRecipient, circular: Circular) -> bool:
-    from devices.push import send_to_user
+    from outbox.push import send_to_user
     from portal.models import PortalAccess
 
     access = (
