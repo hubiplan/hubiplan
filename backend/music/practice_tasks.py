@@ -8,9 +8,9 @@ from django.utils.translation import gettext
 from core.i18n import language_of
 from core.tenancy import rls_bypass, tenant_context
 from events import recurrence
+from memberaccess.models import PortalAccess
 from organizations.addresses import base_url
 from outbox import mail
-from portal.models import PortalAccess
 
 from .models import RehearsalInvitation, RehearsalNotice
 from .practice import window

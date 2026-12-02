@@ -16,7 +16,7 @@ from billing.models import Invoice
 from core.tenancy import rls_bypass, tenant_context
 from feeproofs import notify, precheck, services
 from feeproofs.models import DiscountAssignment, FeeProof, ProofDiscount, ProofNotice
-from portal.models import PortalAccess
+from memberaccess.models import PortalAccess
 
 from .factories import make_member, make_user
 from .test_m9_billing import JSON, base, c, club, setup, start_run, zug  # noqa: F401

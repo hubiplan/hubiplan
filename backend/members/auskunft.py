@@ -154,8 +154,8 @@ def _org_ids(org) -> list[int]:
 
 
 def _emails(membership: Membership, org) -> set[str]:
+    from memberaccess.models import PortalAccess
     from members.models import ContactDetails
-    from portal.models import PortalAccess
 
     found = set()
     for c in ContactDetails.objects.filter(person=membership.person):
@@ -187,8 +187,8 @@ def _addresses_of_others(membership: Membership, org_ids: list[int]) -> set[str]
     Untereinheiten). Die Adressen sind verschlüsselt und lassen sich nicht abfragen; daher
     werden sie gelesen und verglichen."""
     from access.models import RoleAssignment
+    from memberaccess.models import PortalAccess
     from members.models import ContactDetails, ContactPerson
-    from portal.models import PortalAccess
 
     others = set()
     for c in ContactDetails.objects.filter(
@@ -439,7 +439,7 @@ def _further(membership: Membership, org_ids: list[int]) -> dict[str, str | byte
 def _users(membership: Membership, org_ids: list[int]) -> list:
     """Anmeldekonten der Person: Mitgliederzugang und Ämter in diesem Verein."""
     from access.models import RoleAssignment
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     ids = set(
         PortalAccess.objects.filter(membership=membership, user__isnull=False).values_list(
@@ -622,9 +622,9 @@ def build(membership: Membership, org) -> bytes:
     from devices.models import Device
     from events.models import EventResponse
     from finance.models import Donation
+    from memberaccess.models import PortalAccess
     from outbox.models import OutgoingMail
     from peering.models import RemoteMember
-    from portal.models import PortalAccess
 
     from .serializers import member_detail
 

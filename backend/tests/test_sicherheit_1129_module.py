@@ -10,7 +10,7 @@ from django.utils import timezone
 
 from bookings.models import Booking
 from core.tenancy import rls_bypass, tenant_context
-from portal.models import PortalAccess
+from memberaccess.models import PortalAccess
 from pushgateway import app as gw
 
 from .factories import make_member, make_user

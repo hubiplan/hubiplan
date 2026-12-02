@@ -101,6 +101,7 @@ INSTALLED_APPS = [
     "access",
     "audit",
     "members",
+    "memberaccess",
     "customfields",
     "exchange",
     "outbox",

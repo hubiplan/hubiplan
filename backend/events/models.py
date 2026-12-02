@@ -474,7 +474,7 @@ class PersonalCalendar(models.Model):
         "organizations.Organization", on_delete=models.CASCADE, related_name="+"
     )
     access = models.OneToOneField(
-        "portal.PortalAccess", on_delete=models.CASCADE, related_name="calendar_feed"
+        "memberaccess.PortalAccess", on_delete=models.CASCADE, related_name="calendar_feed"
     )
     # Nur der Hash des Schlüssels (Gesamtaudit 08.11., F-04)
     key_hash = models.CharField(max_length=64, unique=True, null=True, blank=True)

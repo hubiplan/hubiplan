@@ -10,8 +10,8 @@ pytestmark = pytest.mark.django_db
 
 
 def test_musiker_flag_im_mitgliederbereich(api):
+    from memberaccess.models import PortalAccess
     from music.models import Musician
-    from portal.models import PortalAccess
 
     org = make_org("Kapelle Muster", member_portal_enabled=True)
     org.enabled_modules = sorted({*org.enabled_modules, "events", "music"})

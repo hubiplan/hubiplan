@@ -7,10 +7,10 @@ import pytest
 
 from core.tenancy import tenant_context
 from finance.models import Account, Booking, Category
+from memberaccess.models import PortalAccess
 from members import workflows
 from members.models import DepartmentRoleHolder, MemberType
 from organizations.models import Department, DepartmentRole
-from portal.models import PortalAccess
 
 from .factories import give_role, make_member, make_user
 

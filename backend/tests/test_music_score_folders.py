@@ -9,6 +9,7 @@ from django.utils import timezone
 
 from core.tenancy import tenant_context
 from documents.models import Document, DocumentVersion, Folder
+from memberaccess.models import PortalAccess
 from music.models import (
     Arrangement,
     Assignment,
@@ -24,7 +25,6 @@ from music.models import (
     Skill,
 )
 from organizations.models import Department
-from portal.models import PortalAccess
 
 from .factories import give_role, make_member, make_user
 from .test_music import JSON, c, club, music  # noqa: F401

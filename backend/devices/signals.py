@@ -61,7 +61,7 @@ def _on_password_change(sender, request=None, user=None, **kwargs):
 def _nothing_left(user) -> bool:
     """Weder Zugang zum Mitgliederbereich noch etwas zu verwalten: Die App zeigt nichts mehr."""
     from core.tenancy import user_view
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     from .access import manages_in_app
 
@@ -106,7 +106,7 @@ def connect() -> None:
     from allauth.account import signals as account_signals
 
     from accounts import signals as konto
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     konto.devices_revoked.connect(_on_devices_revoked, dispatch_uid="devices-revoked")
     konto.links_revoked.connect(_on_links_revoked, dispatch_uid="devices-links-revoked")

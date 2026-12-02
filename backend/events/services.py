@@ -100,8 +100,8 @@ def has_own_calendar_admin(unit: Department) -> bool:
     Dann entscheidet sie selbst über die Weitergabe ihrer Termine, sonst die
     Einheit darüber.
     """
+    from memberaccess.models import PortalAccess
     from members.models import DepartmentRoleHolder, today
-    from portal.models import PortalAccess
 
     club = unit.organization
     if club is None or not club.department_access_enabled:

@@ -7,7 +7,7 @@ import pytest
 from django.utils import timezone
 
 from events.models import Event, EventResponse
-from portal.models import PortalAccess
+from memberaccess.models import PortalAccess
 
 from .factories import give_role, make_user
 from .test_meldungen import _call, _post, club, schuetzen, url  # noqa: F401

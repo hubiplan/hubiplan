@@ -59,9 +59,9 @@ def _member_text(claim: ExpenseClaim, what: str) -> tuple[str, str]:
 
 def _to_member(claim: ExpenseClaim, what: str) -> int:
     from events.rsvp import email_of
+    from memberaccess.models import PortalAccess
     from organizations.addresses import base_url
     from outbox.push import app_accesses, send_to_user
-    from portal.models import PortalAccess
 
     org = claim.organization
     with language_of_org(org):

@@ -4,7 +4,7 @@ Erfundene Daten."""
 
 import pytest
 
-from portal.models import PortalAccess
+from memberaccess.models import PortalAccess
 
 from .factories import make_member, make_user
 

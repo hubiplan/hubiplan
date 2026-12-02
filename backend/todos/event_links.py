@@ -10,7 +10,7 @@ def viewer_for(user, scope):
     if "events.view" not in scope.permissions or not services.module_on(scope.org):
         return None
     if scope.department_id:
-        from portal.services import department_contexts
+        from memberaccess.services import department_contexts
 
         ctx = department_contexts(user).get(scope.department_id)
         return services.department_viewer(ctx) if ctx else None

@@ -92,7 +92,7 @@ class MemberStatisticsView(OrgScopedMixin, APIView):
 class PortalStatisticsView(APIView):
     def get(self, request, access_id):
         from core.tenancy import tenant_context
-        from portal.access import _portal_access
+        from memberaccess.access import _portal_access
 
         access = _portal_access(request.user, access_id)
         org = access.organization

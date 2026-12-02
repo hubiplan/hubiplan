@@ -11,6 +11,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.tenancy import tenant_context
+from memberaccess.models import PortalAccess
 from members.models import (
     Gender,
     Membership,
@@ -24,7 +25,7 @@ from . import cancellation, services
 from .access import _portal_access
 from .changes import dept_member_detail, report_change
 from .department_views import department_summary
-from .models import ChangeRequest, PortalAccess
+from .models import ChangeRequest
 from .views import (
     change_request_data,
 )

@@ -237,7 +237,7 @@ def test_erinnerung_per_mail(setup, mailoutbox):
 
 
 def test_hinweis_bei_helferdiensten(setup, api):
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     s = setup
     org = s["org"]

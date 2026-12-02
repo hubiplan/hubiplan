@@ -319,7 +319,7 @@ def test_statistics_read_permissions_module_and_tenant(club, people, orgs, api):
 
 
 def test_portal_statistics_never_return_other_members(club, people, api):  # noqa: F811
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     club.member_portal_enabled = True
     club.save(update_fields=["member_portal_enabled"])

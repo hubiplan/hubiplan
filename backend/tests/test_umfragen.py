@@ -24,7 +24,7 @@ def later(days=7):
 
 @pytest.fixture
 def setup(orgs, api):
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     org = orgs["a"]
     org.enabled_modules = sorted({*org.enabled_modules, "surveys", "events", "portal"})
@@ -73,7 +73,7 @@ def mehr_leute(s, *names):
     """Weitere Mitglieder mit Mitgliederbereich (anonyme Ergebnisse brauchen fünf Antworten)."""
     from django.test import Client
 
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     for first in names:
         m = make_member(s["org"], first, "Muster", email=f"{first.lower()}@example.org")
@@ -375,9 +375,9 @@ def test_mail_link_bescheid_erinnerung_ende_aufraeumen(setup, api, mailoutbox):
 
 
 def test_zielgruppe_vorstand_untereinheit_und_modul(orgs, api):
+    from memberaccess.models import PortalAccess
     from members.models import DepartmentRoleHolder
     from organizations.models import Department, DepartmentRole
-    from portal.models import PortalAccess
 
     org = orgs["a"]
     user = make_user("vorstand-umfrage@example.org")

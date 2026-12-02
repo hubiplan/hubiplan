@@ -12,10 +12,11 @@ from accounts.mfa_policy import has_mfa
 from accounts.models import EmailChange, User
 from core.tenancy import rls_bypass, tenant_context
 from meetings.models import Meeting
+from memberaccess.models import PortalAccess
 from members.models import ContactPerson
 from organizations.decoys import AUTH_PATH
 from organizations.models import Department, DepartmentRole
-from portal.models import ChangeRequest, PortalAccess
+from portal.models import ChangeRequest
 
 from .factories import make_member, make_user
 from .test_nextcloud_anmeldung import make_client

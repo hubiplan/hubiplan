@@ -20,10 +20,10 @@ from accounts.models import StoredSignature
 from core.tenancy import rls_bypass
 from letterhead.models import LetterheadChoice
 from mcpserver.models import McpClient, McpGrant
+from memberaccess.models import PortalAccess
 from members.models import Membership
 from music.models import MusicReminderPreference
 from oidc.models import Account, Client
-from portal.models import PortalAccess
 from qualifications.models import Qualification, QualificationType
 from todos.models import (
     Todo,

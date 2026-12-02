@@ -110,7 +110,7 @@ def admin_units(user) -> list[dict]:
 
 def admin_departments(user) -> list[dict]:
     """Untereinheiten, in denen der Benutzer über eine Rolle dort etwas verwalten darf."""
-    from portal.services import department_contexts
+    from memberaccess.services import department_contexts
 
     rows = []
     for ctx in department_contexts(user).values():

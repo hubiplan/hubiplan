@@ -16,8 +16,8 @@ from billing.models import Invoice
 from core.rls import APP_ROLE
 from core.tenancy import set_rls, tenant_context
 from finance.models import Booking
+from memberaccess.models import PortalAccess
 from organizations.models import Department
-from portal.models import PortalAccess
 
 from .factories import make_member, make_user
 

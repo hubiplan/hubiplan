@@ -6,10 +6,11 @@ import pytest
 from django.core import mail
 from django.test import Client, override_settings
 
+from memberaccess.models import PortalAccess
 from members.models import ContactDetails, DepartmentRoleHolder
 from organizations.models import Department, DepartmentRole
 from outbox.models import OutgoingMail
-from portal.models import ChangeRequest, LoginLink, PortalAccess
+from portal.models import ChangeRequest, LoginLink
 
 from .factories import give_role, make_member, make_user
 

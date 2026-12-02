@@ -28,7 +28,7 @@ def push_devices(user_ids):
 
 def app_accesses(membership_ids) -> dict[int, int]:
     """Mitgliedschaften, deren Zugang ein Gerät mit Push hat: Mitgliedschaft → Zugang."""
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     ids = [m for m in membership_ids if m]
     if not ids:

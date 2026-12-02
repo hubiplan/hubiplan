@@ -22,7 +22,7 @@ _DROP = ("url", "version_url")
 
 def _site(request, access_id: int):
     """Webseite des Vereins zum Zugang, wenn sie Ergebnisse zeigt, sonst ``None``."""
-    from portal.access import _portal_access
+    from memberaccess.access import _portal_access
     from website import results
     from website.public import SiteView
 

@@ -8,8 +8,8 @@ from django.utils import timezone
 
 from core.tenancy import tenant_context
 from events.models import Event
+from memberaccess.models import PortalAccess
 from music.models import Assignment, Musician, Performance, Position, Skill
-from portal.models import PortalAccess
 
 from .factories import give_role, make_member, make_user
 from .test_m9_billing import JSON, c, club  # noqa: F401

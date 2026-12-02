@@ -16,7 +16,7 @@ from core.tenancy import tenant_context
 from devices.models import Device
 from devices.signals import retire_idle_devices
 from mcpserver.models import McpClient, McpGrant
-from portal.models import PortalAccess
+from memberaccess.models import PortalAccess
 from todos.models import Todo
 
 from .factories import give_role, make_member, make_org, make_user

@@ -235,9 +235,9 @@ def test_status_termin_und_loeschen(setup, orgs, api):
 
 
 def test_modul_und_untereinheit(orgs, api):
+    from memberaccess.models import PortalAccess
     from members.models import DepartmentRoleHolder
     from organizations.models import Department, DepartmentRole
-    from portal.models import PortalAccess
 
     org = orgs["a"]
     user = make_user("festwart2@example.org")
@@ -279,8 +279,8 @@ def test_modul_und_untereinheit(orgs, api):
 
 
 def test_selbst_eintragen_absagen_und_kalender(setup, api):
+    from memberaccess.models import PortalAccess
     from organizations.models import Department
-    from portal.models import PortalAccess
 
     s = setup
     org = s["org"]
@@ -410,9 +410,9 @@ def test_erinnerung_per_mail(setup, mailoutbox):
 
 def test_kontingente_fuer_untereinheiten(orgs, api):
     """H3: Der Verein vergibt Plätze an Züge, die Zugleitung füllt sie mit eigenen Leuten."""
+    from memberaccess.models import PortalAccess
     from members.models import DepartmentRoleHolder
     from organizations.models import Department, DepartmentRole
-    from portal.models import PortalAccess
 
     org = orgs["a"]
     org.enabled_modules = sorted({*org.enabled_modules, "members", "helpers", "events"})

@@ -12,6 +12,7 @@ from rest_framework.exceptions import ValidationError
 from core.tenancy import tenant_context
 from datatransfer.tables import IdMap, dump_rows, load_tables
 from events.models import Event, EventException, EventResponse
+from memberaccess.models import PortalAccess
 from music.availability import Availability, performance_interval
 from music.models import (
     Assignment,
@@ -25,7 +26,6 @@ from music.models import (
     RehearsalResponse,
 )
 from music.views import AssignmentViewSet, MusicAssignmentSerializer
-from portal.models import PortalAccess
 
 from .factories import give_role, make_user
 from .test_music import JSON, c, club, music  # noqa: F401

@@ -99,6 +99,7 @@ BLOCKING_APPS = {
     "accounts": "Betrifft Zugänge.",
     "access": "Betrifft Rollen und Rechte.",
     "portal": "Betrifft Zugänge für Mitglieder.",
+    "memberaccess": "Betrifft Zugänge für Mitglieder.",
     "cards": "Betrifft Mitgliedsausweise.",
     "statutes": "Betrifft Dateien von Satzung, Beitragsordnung oder Gründungsurkunde.",
     "website": "Betrifft die Webseite.",

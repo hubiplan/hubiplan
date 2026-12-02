@@ -70,7 +70,7 @@ def test_ohne_beitragsrecht_oder_modul_keine_rechnungen(api, orgs):
 
 def test_konto_nur_mit_zugangsrecht(api, orgs, board_a):
     from devices.models import Device
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     org = orgs["a"]
     erika = make_member(org, "Erika", "Muster")

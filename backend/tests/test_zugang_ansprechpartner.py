@@ -6,9 +6,9 @@ from django.core import mail
 from cards import services as card_services
 from cards.models import MemberCard
 from core.tenancy import tenant_context
+from memberaccess.models import PortalAccess
 from members.models import ContactPerson, Membership
 from members.workflows import _purge_membership
-from portal.models import PortalAccess
 
 from .test_m2_members import admit, make_types
 from .test_organisationsmitglieder import admit_org

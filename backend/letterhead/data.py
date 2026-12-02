@@ -462,8 +462,8 @@ class SenderContext:
 
 
 def contexts_for(user) -> list[SenderContext]:
+    from memberaccess.services import accesses_of
     from members.models import DepartmentRoleHolder, Membership
-    from portal.services import accesses_of
 
     if not user.is_authenticated:
         return []

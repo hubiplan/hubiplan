@@ -10,7 +10,7 @@ def rows(model, org, department=None):
     user = _actor.get()
     if user is None or not user.is_active or org.type not in ("club", "federation"):
         return model.objects.none()
-    from portal.services import department_contexts
+    from memberaccess.services import department_contexts
 
     with user_view(user.pk):
         units = (

@@ -111,8 +111,8 @@ def test_kasse_im_minus_und_nur_mit_recht(api, club, board_a):
 
 
 def test_mitglied_pinnwand_bei_neuen_beitraegen(api, club):
+    from memberaccess.models import PortalAccess
     from pinboard.models import Notice
-    from portal.models import PortalAccess
 
     m = make_member(club, "Anna", "Beispiel")
     user = make_user("anna-konto@example.org")
@@ -145,8 +145,8 @@ def test_app_pfad_vorhanden(club):
 def test_sammelbestellung_bei_vorstand_und_mitglied(api, club, board_a, monkeypatch):
     from django.utils import timezone
 
+    from memberaccess.models import PortalAccess
     from orders.models import MemberOrder, OrderCampaign
-    from portal.models import PortalAccess
 
     club.enabled_modules = sorted({*club.enabled_modules, "orders"})
     club.save()
@@ -188,7 +188,7 @@ def test_sammelbestellung_bei_vorstand_und_mitglied(api, club, board_a, monkeypa
 
 
 def test_training_und_schiessnachweis(api, club, board_a, monkeypatch):
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
     from training.models import ShootingEntry, TrainingSession
 
     club.enabled_modules = sorted({*club.enabled_modules, "events", "training", "shooting"})

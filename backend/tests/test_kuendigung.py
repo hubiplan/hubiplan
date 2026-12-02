@@ -5,9 +5,10 @@ import datetime
 import pytest
 from django.core import mail
 
+from memberaccess.models import PortalAccess
 from members.models import MembershipPeriod
 from portal import cancellation
-from portal.models import CancellationRequest, PortalAccess
+from portal.models import CancellationRequest
 
 from .factories import make_member
 

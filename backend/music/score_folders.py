@@ -18,9 +18,9 @@ from rest_framework.views import APIView
 
 from core.tenancy import tenant_context
 from documents.models import DocumentVersion
+from memberaccess.access import _portal_access
 from organizations.models import Department
 from organizations.tree import UnitTree
-from portal.access import _portal_access
 
 from .models import Arrangement, ScoreFolder, ScoreFolderItem, ScoreFolderUnit
 from .practice_portal import accessible_scores, own_musician, practice_rows, visible_folders

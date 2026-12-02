@@ -11,10 +11,10 @@ from accounts.models import User
 from accounts.tasks import expire_initial_passwords
 from core.tenancy import set_rls, tenant_context
 from devices.models import Device
+from memberaccess.models import PortalAccess
 from members.models import DepartmentMembership
 from organizations.models import Department, Organization
 from peering import sso
-from portal.models import PortalAccess
 from portal.services import has_admin_access
 
 from .factories import give_role, make_member, make_user

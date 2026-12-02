@@ -30,7 +30,7 @@ MAX_OWN = 5
 
 
 def portal_access(user, access_id):
-    from portal.access import _portal_access
+    from memberaccess.access import _portal_access
 
     with user_view(user.pk):
         access = _portal_access(user, access_id)

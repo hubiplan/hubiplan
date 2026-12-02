@@ -31,8 +31,8 @@ def jpeg(name="fest.jpg"):
 
 @pytest.fixture
 def setup(orgs, api):
+    from memberaccess.models import PortalAccess
     from organizations.models import Department
-    from portal.models import PortalAccess
 
     org = orgs["a"]
     org.enabled_modules = sorted({*org.enabled_modules, "pinboard", "portal"})
@@ -197,7 +197,7 @@ def test_aus_der_app_schreiben_und_loeschen(setup, api, django_capture_on_commit
     assert not Notice.objects.filter(pk=notice["id"]).exists()
     # Schreiber des Vereins auch aus dem Mitgliederbereich: Ziel Verein
     chef_member = make_member(s["org"], "Chef", "Muster")
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     acc = PortalAccess.objects.create(
         organization=s["org"], membership=chef_member, user=s["chef_user"]

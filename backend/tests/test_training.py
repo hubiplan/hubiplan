@@ -21,8 +21,8 @@ def ok(resp, code=(200, 201)):
 
 @pytest.fixture
 def setup(orgs, api):
+    from memberaccess.models import PortalAccess
     from organizations.models import Department
-    from portal.models import PortalAccess
 
     org = orgs["a"]
     org.enabled_modules = sorted(

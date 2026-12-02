@@ -49,7 +49,7 @@ def _account(membership: Membership, permissions: set[str]) -> dict | None:
         return None
     from accounts.mfa_policy import has_mfa
     from devices.models import Device
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     access = (
         PortalAccess.objects.filter(membership=membership, contact_person=None)

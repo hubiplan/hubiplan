@@ -33,7 +33,7 @@ def soon(days):
 
 @pytest.fixture
 def fest(club, c, setup, api):
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     club.enabled_modules = sorted(
         {*club.enabled_modules, "events", "portal", "registrations", "finance", "billing"}

@@ -201,7 +201,7 @@ def find_list(addresses: list[str]) -> tuple[MailingList | None, str]:
 def has_right(user, ml: MailingList) -> bool:
     """Hat das Konto das Recht „Rundschreiben versenden“ für die Einheit des Verteilers?"""
     from access.permissions import permissions_in
-    from portal.services import department_contexts
+    from memberaccess.services import department_contexts
 
     if user is None or not user.is_active:
         return False
@@ -227,7 +227,7 @@ def may_send(user, ml: MailingList) -> bool:
 def eligible_senders(ml: MailingList) -> list:
     """Konten, die das Recht für die Einheit des Verteilers haben (zur Auswahl)."""
     from access.models import RoleAssignment
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     User = get_user_model()
     with rls_bypass():

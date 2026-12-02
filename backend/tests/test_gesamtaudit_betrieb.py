@@ -19,9 +19,10 @@ from django.utils import timezone
 from accounts import mfa
 from core.tenancy import rls_bypass
 from customfields.models import FieldDefinition, FieldValue
+from memberaccess.models import PortalAccess
 from members.models import MembershipPeriod
 from members.workflows import purge_expired
-from portal.models import ChangeRequest, LoginLink, PortalAccess, hash_token
+from portal.models import ChangeRequest, LoginLink, hash_token
 
 from .factories import make_member, make_user
 from .test_auth import totp_code

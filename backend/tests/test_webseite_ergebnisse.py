@@ -372,7 +372,7 @@ class TestErgebnisse:
 
 class TestMeineErgebnisse:
     def test_mitgliederbereich(self, setup, api):
-        from portal.models import PortalAccess
+        from memberaccess.models import PortalAccess
 
         from .factories import make_user
 

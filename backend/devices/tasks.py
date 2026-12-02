@@ -8,7 +8,7 @@ from core.tenancy import rls_bypass
 @shared_task
 def notify_membership(membership_id: int, title: str, text: str) -> int:
     """Hinweis an die App des Mitglieds (z. B. „Deine Änderung wurde übernommen“)."""
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     from .push import send_to_user
 

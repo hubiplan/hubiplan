@@ -70,7 +70,7 @@ def clean_fields(data, *, partial=False) -> dict:
 
 def author_name(user, org) -> str:
     """Name unter dem Beitrag: Person der Mitgliedschaft im Verein, sonst Name des Kontos."""
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     with rls_bypass():
         access = (

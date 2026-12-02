@@ -392,7 +392,7 @@ RATE_PORTAL = (5, 600)  # 5 Uploads je 10 Minuten und Konto
 class _PortalPhotoMixin:
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        from portal.access import _portal_access
+        from memberaccess.access import _portal_access
 
         self.access = _portal_access(request.user, kwargs["access_id"])
         self.club = self.access.organization

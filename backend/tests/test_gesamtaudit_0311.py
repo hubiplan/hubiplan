@@ -94,9 +94,9 @@ def _totp(user):
 @pytest.fixture
 def zugfuehrer_in_b(orgs, api, board_b):
     """Konto mit Amt im Zug von Verein B (Rechte über den Mitgliederzugang)."""
+    from memberaccess.models import PortalAccess
     from members.models import DepartmentRoleHolder
     from organizations.models import Department, DepartmentRole
-    from portal.models import PortalAccess
 
     from .factories import make_member
 
@@ -125,7 +125,7 @@ def test_reset_mfa_nicht_bei_amt_in_fremder_untereinheit(orgs, api, board_a, zug
     from allauth.mfa.models import Authenticator
 
     from accounts.models import User
-    from portal.services import department_contexts
+    from memberaccess.services import department_contexts
 
     from .factories import give_role
 

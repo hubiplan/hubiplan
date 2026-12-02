@@ -16,8 +16,8 @@ from django.utils import timezone
 from access.models import Role
 from accounts.models import User
 from core.tenancy import tenant_context
+from memberaccess.models import PortalAccess
 from organizations.models import Department
-from portal.models import PortalAccess
 
 from .factories import give_role, make_member, make_user
 from .test_nextcloud_anmeldung import (  # noqa: F401  (_key: autouse-Fixture)

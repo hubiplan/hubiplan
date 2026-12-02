@@ -750,7 +750,7 @@ def _purge_related(membership: Membership, person, club) -> None:
 
     Rechnungen und Buchungen bleiben wegen der Aufbewahrungspflicht unverändert."""
     from customfields.models import FieldValue
-    from portal.models import CancellationRequest, ChangeRequest, LoginLink, PortalAccess
+    from portal.models import CancellationRequest, ChangeRequest, LoginLink
 
     # Zusatzfeldwerte des Vereins und seiner Untereinheiten; Felder übergeordneter
     # Ebenen (z. B. Dachverband) gehören nicht dem Verein und bleiben
@@ -780,7 +780,7 @@ def _purge_related(membership: Membership, person, club) -> None:
     _purge_traces(membership)
     # Zugang sperren: Mitgliederzugang und offene Anmeldelinks dieses Vereins
     # (bei Organisationen die Zugänge aller Ansprechpartner)
-    for access in PortalAccess.objects.filter(membership=membership):
+    for access in membership.portal_accesses.all():
         LoginLink.objects.filter(
             user_id=access.user_id, organization=club, used_at__isnull=True
         ).update(used_at=timezone.now())

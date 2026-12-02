@@ -12,9 +12,9 @@ from django.utils.translation import gettext
 
 from core.i18n import language_of, user_language
 from core.tenancy import rls_bypass, tenant_context
+from memberaccess.models import PortalAccess
 from organizations.addresses import base_url
 from outbox import mail
-from portal.models import PortalAccess
 
 from .availability import performance_interval
 from .models import Assignment, Performance, PerformanceNotice

@@ -604,7 +604,7 @@ class ContactPersonSerializer(serializers.ModelSerializer):
 
     def get_access_email(self, obj) -> str:
         """Anmelde-E-Mail des Mitgliederzugangs (leer ohne Zugang)."""
-        from portal.models import PortalAccess
+        from memberaccess.models import PortalAccess
 
         access = PortalAccess.objects.filter(contact_person=obj).select_related("user").first()
         return access.user.email if access else ""

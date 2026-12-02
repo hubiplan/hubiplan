@@ -11,6 +11,7 @@ from access.catalog import LOGINS_VIEW, ROLES_VIEW
 from access.models import RoleAssignment
 from accounts.mfa_policy import has_mfa
 from accounts.tokens import INVITATION_DAYS, is_invitation
+from memberaccess.models import PortalAccess
 
 
 def _name(person) -> str:
@@ -20,8 +21,6 @@ def _name(person) -> str:
 def collect(org, perms: set[str]) -> dict[int, dict]:
     """Konten der Einheit, je Konto eine Zeile (intern mit Rolle und Zugang)."""
     from members.models import Membership
-
-    from .models import PortalAccess
 
     rows: dict[int, dict] = {}
 

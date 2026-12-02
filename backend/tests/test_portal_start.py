@@ -25,7 +25,7 @@ def club(orgs):
 
 @pytest.fixture
 def zugang(club):
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     member = make_member(club, "Anna", "Beispiel")
     user = make_user("anna-start@example.org")

@@ -1,8 +1,7 @@
-"""Zugänge für Mitglieder und Abteilungen (Meilenstein 7).
+"""Mitgliederbereich (Meilenstein 7).
 
-- ``PortalAccess`` verknüpft ein Benutzerkonto mit einer Mitgliedschaft. Darüber
-  sieht das Mitglied seine Daten im Mitgliederbereich, und Inhaber von
-  Abteilungsrollen bekommen die Rechte ihrer Rolle.
+Den Zugang selbst (``PortalAccess``) führt der Bereich ``memberaccess``.
+
 - ``LoginLink`` ist ein persönlicher, einmal nutzbarer Anmeldelink.
 - ``ChangeRequest`` ist eine Änderungsmeldung des Mitglieds, die der Vorstand
   bestätigt oder ablehnt.
@@ -23,54 +22,6 @@ from core.encfields import EncryptedJSONField
 
 def hash_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
-
-
-class PortalAccess(models.Model):
-    organization = models.ForeignKey(
-        "organizations.Organization",
-        verbose_name="Verein",
-        on_delete=models.CASCADE,
-        related_name="+",
-    )
-    # Je Mitgliedschaft ein eigener Zugang; bei Organisationsmitgliedern zusätzlich einer
-    # je Ansprechpartner mit Mitgliederzugang (Konzept juristische Personen, J5)
-    membership = models.ForeignKey(
-        "members.Membership", on_delete=models.CASCADE, related_name="portal_accesses"
-    )
-    contact_person = models.ForeignKey(
-        "members.ContactPerson",
-        verbose_name="Ansprechpartner",
-        on_delete=models.CASCADE,
-        null=True,
-        blank=True,
-        related_name="portal_accesses",
-    )
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="portal_accesses"
-    )
-    created_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
-    )
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        verbose_name = "Zugang"
-        verbose_name_plural = "Zugänge"
-        constraints = [
-            models.UniqueConstraint(
-                fields=["membership"],
-                condition=models.Q(contact_person__isnull=True),
-                name="zugang_einmal_je_mitgliedschaft",
-            ),
-            models.UniqueConstraint(
-                fields=["contact_person"],
-                condition=models.Q(contact_person__isnull=False),
-                name="zugang_einmal_je_ansprechpartner",
-            ),
-        ]
-
-    def __str__(self) -> str:
-        return f"Zugang {self.user} → Mitgliedschaft {self.membership_id}"
 
 
 class LoginLink(models.Model):

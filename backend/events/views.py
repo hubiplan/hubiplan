@@ -25,12 +25,12 @@ from access.catalog import EVENTS_EDIT, EVENTS_VIEW
 from audit.log import diff, record, snapshot
 from core.tenancy import scope_of, set_rls
 from core.versioning import Conflict, check_request
+from memberaccess.access import _portal_access
 from members.models import DepartmentMembership, today
 from oidc import nc_talk
 from organizations.models import Organization
 from organizations.terms import fill
 from organizations.tree import UnitTree
-from portal.access import _portal_access
 from portal.department_views import DepartmentScopedMixin
 
 from . import (

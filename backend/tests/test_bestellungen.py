@@ -31,7 +31,7 @@ def day(n):
 
 @pytest.fixture
 def shop(club, c, setup, zug, api):
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     club.enabled_modules = sorted({*club.enabled_modules, "orders", "portal"})
     club.save()

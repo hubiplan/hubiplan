@@ -392,7 +392,7 @@ class OptionsView(ExpenseMixin, APIView):
 class DeptMixin:
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        from portal.services import department_contexts
+        from memberaccess.services import department_contexts
 
         ctx = department_contexts(request.user).get(int(kwargs["dept_id"]))
         if ctx is None:

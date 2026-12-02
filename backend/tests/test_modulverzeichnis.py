@@ -67,7 +67,7 @@ def test_aeltere_exportdateien_verlieren_nichts():
 def test_abgeschaltetes_modul_nimmt_rechte_und_mitgliederbereich(api):
     from access.permissions import permissions_in
     from core.tenancy import tenant_context
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     from .factories import give_role, make_member, make_org, make_user
 

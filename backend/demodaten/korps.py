@@ -483,7 +483,7 @@ def _unit_roles(club) -> None:
 
 def _portal(club, password: str, reset: bool, created: dict) -> None:
     """Zugang für den Major des Jägerkorps und für ein einfaches Mitglied."""
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     jaeger = Department.objects.get(organization=club, name="Jägerkorps")
     major = DepartmentRoleHolder.objects.filter(role__department=jaeger, role__name="Major").first()

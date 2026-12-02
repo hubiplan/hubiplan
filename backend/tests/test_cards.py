@@ -10,9 +10,9 @@ from access.models import Role
 from cards.models import MemberCard
 from core.rls import APP_ROLE
 from core.tenancy import set_rls, tenant_context
+from memberaccess.models import PortalAccess
 from members.models import MemberPhoto, Membership, MembershipPeriod
 from organizations.models import Department, DepartmentRole
-from portal.models import PortalAccess
 
 from .factories import audit_with, give_role, make_member, make_user
 

@@ -8,9 +8,9 @@ from dateutil.relativedelta import relativedelta
 from django.core import mail
 
 from core.tenancy import tenant_context
+from memberaccess.models import PortalAccess
 from members import guardians
 from members.models import ContactPerson, today
-from portal.models import PortalAccess
 
 from .factories import make_member
 from .test_m12_events import JSON, board_fed, cal, private_root  # noqa: F401  (Fixtures)

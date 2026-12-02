@@ -20,9 +20,9 @@ from access.catalog import DOCS_EDIT, DOCS_VIEW
 from audit.log import record
 from core import virenscan
 from core.tenancy import rls_bypass, scope_of, set_rls
+from memberaccess.access import _portal_access
 from members.models import DepartmentMembership, today
 from organizations.models import Department, Organization
-from portal.access import _portal_access
 from portal.department_views import DepartmentScopedMixin
 
 from . import services

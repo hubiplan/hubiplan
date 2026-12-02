@@ -41,7 +41,7 @@ def beleg(name="beleg.png"):
 
 @pytest.fixture
 def s(orgs, api):
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     org = orgs["a"]
     org.enabled_modules = sorted({*org.enabled_modules, "expenses", "finance", "portal"})
@@ -162,7 +162,7 @@ def test_eigene_auslage_der_kasse_bis_200_selbst_dann_sichten(s, api):
 
     with tenant_context(s["org"].pk):
         kasse = make_member(s["org"], "Karl", "Kasse", email="karl@example.org")
-    from portal.models import PortalAccess
+    from memberaccess.models import PortalAccess
 
     access = PortalAccess.objects.create(
         organization=s["org"], membership=kasse, user=s["kasse_user"]
@@ -457,9 +457,9 @@ def test_zweite_freigabe_ab_grenze_durch_andere_person(s):
 
 
 def test_untereinheit_bestaetigt_sachlich_vor_der_freigabe(s, api):
+    from memberaccess.models import PortalAccess
     from members.models import DepartmentRoleHolder
     from organizations.models import Department, DepartmentRole
-    from portal.models import PortalAccess
 
     org = s["org"]
     org.department_access_enabled = True
@@ -504,9 +504,9 @@ def test_untereinheit_bestaetigt_sachlich_vor_der_freigabe(s, api):
 
 
 def test_untereinheit_kann_zurueckfragen(s, api):
+    from memberaccess.models import PortalAccess
     from members.models import DepartmentRoleHolder
     from organizations.models import Department, DepartmentRole
-    from portal.models import PortalAccess
 
     org = s["org"]
     org.department_access_enabled = True

@@ -12,7 +12,7 @@ from billing import sepa
 from billing.models import Invoice, Mandate
 from core.tenancy import tenant_context
 from finance.models import Booking
-from portal.models import PortalAccess
+from memberaccess.models import PortalAccess
 
 from .factories import give_role, make_member, make_user
 

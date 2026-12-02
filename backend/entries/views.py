@@ -100,7 +100,7 @@ class _Mixin(OrgScopedMixin):
             self.department = get_object_or_404(Department, pk=self._unit_id, organization=self.org)
 
     def _init_unit_side(self, request):
-        from portal.services import department_contexts
+        from memberaccess.services import department_contexts
 
         ctx = department_contexts(request.user).get(int(self._dept_id))
         if ctx is None:

@@ -169,8 +169,8 @@ class TestFrischeBestaetigung:
     def test_abteilungsexport(self, api, club_c):
         """Export einer Abteilung durch ihr Amt (Weg über /api/depts/, wie
         test_datatransfer.test_abteilungsrolle_exportiert)."""
+        from memberaccess.models import PortalAccess
         from organizations.models import DepartmentRole
-        from portal.models import PortalAccess
 
         club, dept = club_c["club"], club_c["dept"]
         club.department_access_enabled = True

@@ -135,7 +135,7 @@ class PortalBoardFeedView(PortalCalendarMixin, APIView):
 
 def _feed_owner(feed: PersonalCalendar | None):
     """Zugang und Verein eines Abos, solange es gilt (unter ``rls_bypass``), sonst 404."""
-    from portal.services import portal_accesses
+    from memberaccess.services import portal_accesses
 
     if feed is None:
         raise Http404
