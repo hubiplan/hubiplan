@@ -12,7 +12,7 @@ import pytest
 from django.core.exceptions import ImproperlyConfigured
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.db import DatabaseError, IntegrityError, connection, connections, transaction
+from django.db import IntegrityError, connection, connections, transaction
 from django.db.migrations.executor import MigrationExecutor
 from django.test.utils import CaptureQueriesContext
 
@@ -22,6 +22,7 @@ from core.tenancy import rls_bypass
 from members import personmarks, services
 from members.models import Person
 
+from . import rueckweg
 from .factories import make_org
 
 BIRTH = datetime.date(1980, 5, 17)
@@ -245,10 +246,15 @@ def test_parallele_erste_anlage_verwendet_denselben_schluessel(orgs):
     assert crypto.key_for_org(orgs["c"].pk) == new
 
 
+GENERATIONEN = "0033_datenschluessel_generationen"
+
+
 @pytest.mark.langsam
 @pytest.mark.django_db(transaction=True)
 @pytest.mark.migration
 def test_migration_erhaelt_bestand_alte_inserts_und_sicheren_rueckweg(orgs):
+    # Genau ein echter Rückweg (er muss gelingen); die Sperre prüft ihr SQL direkt, siehe
+    # tests/rueckweg.py.
     old = crypto.key_for_org(orgs["c"].pk)
     before = DataKey.objects.values().get(pk=old[0])
     cipher = crypto.encrypt_bytes(b"Bestandsdatei", *old)
@@ -256,6 +262,7 @@ def test_migration_erhaelt_bestand_alte_inserts_und_sicheren_rueckweg(orgs):
     latest = executor.loader.graph.leaf_nodes()
     previous = [("core", "0032_datenschluessel")]
     try:
+        assert not rueckweg.gesperrt("core", GENERATIONEN, "Generationen erhalten")
         executor.migrate(previous)
         legacy = executor.loader.project_state(previous).apps.get_model("core", "DataKey")
         assert legacy.objects.get(pk=old[0]).wrapped == before["wrapped"]
@@ -272,30 +279,17 @@ def test_migration_erhaelt_bestand_alte_inserts_und_sicheren_rueckweg(orgs):
             inserted, active = cursor.fetchone()
         assert active and crypto.key_for_org(orgs["b"].pk) == (inserted, other_key)
         new = next_generation(orgs["c"])
-        with pytest.raises(DatabaseError, match="Generationen erhalten"):
-            MigrationExecutor(connection).migrate(previous)
-        # Frühere additive Migrationen können vor der gesperrten Stufe bereits
-        # rückgängig sein; vor Zugriff mit den aktuellen Modellen wiederherstellen.
-        MigrationExecutor(connection).migrate(latest)
+        assert rueckweg.gesperrt("core", GENERATIONEN, "Generationen erhalten")
         assert DataKey.objects.get(pk=new[0]).is_active
         assert crypto.key_by_id(old[0]) == old[1]
         assert crypto.decrypt_bytes(cipher) == b"Bestandsdatei"
-        # Nur im Test: Noch keine Nutzdaten der neuen Generation, daher entfernbar.
-        # Die leere spätere Auftragstabelle kann vor der gesperrten Rückmigration
-        # bereits entfernt sein. Den Modellstand dieser tatsächlichen Schemafassung
-        # verwenden, damit der Collector keine spätere Rückwärtsrelation abfragt.
-        current_keys = (
-            MigrationExecutor(connection)
-            .loader.project_state([("core", "0033_datenschluessel_generationen")])
-            .apps.get_model("core", "DataKey")
-        )
-        current_keys.objects.filter(pk=new[0]).delete()
+        # Nur im Test: Noch keine Nutzdaten der neuen Generation, daher entfernbar. Ein
+        # einzelner, aber inaktiver Schlüssel sperrt ebenfalls; erst ein aktiver gibt frei.
+        DataKey.objects.filter(pk=new[0]).delete()
         DataKey.objects.filter(pk=old[0]).update(is_active=False)
-        with pytest.raises(DatabaseError, match="Generationen erhalten"):
-            MigrationExecutor(connection).migrate(previous)
+        assert rueckweg.gesperrt("core", GENERATIONEN, "Generationen erhalten")
         DataKey.objects.filter(pk=old[0]).update(is_active=True)
-        MigrationExecutor(connection).migrate(previous)
-        assert legacy.objects.get(pk=old[0]).wrapped == before["wrapped"]
+        assert not rueckweg.gesperrt("core", GENERATIONEN, "Generationen erhalten")
     finally:
         MigrationExecutor(connection).migrate(latest)
         crypto.reset()

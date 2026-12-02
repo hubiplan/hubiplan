@@ -194,6 +194,17 @@ widersprüchliche Migrationen nach Sekunden.
 den Stand so testen (siehe [releases.md](releases.md)). Läufe mit eigenen
 pytest-Argumenten und `BACKUP_TEST=1` laufen ebenfalls vollständig.
 
+### Testabdeckung
+
+`TEST_ABDECKUNG=1 scripts/test.sh …` prüft alles wie `TEST_ALLES=1` und misst dabei, welche
+Zeilen die Tests ausführen: im Backend mit coverage.py (`pytest-cov`, Einstellungen in
+`backend/pyproject.toml`), im Frontend mit Vitest (istanbul, Einstellungen in
+`frontend/vite.config.ts`). Die Ergebnisse liegen danach unter
+`~/.local/state/hubiplan/abdeckung/<Commit>/` (`backend.json`, `frontend-summary.json`,
+`frontend-final.json`; anderer Ort mit `TEST_ABDECKUNG_ZIEL`). Er läuft ohne Vorlauf, dauert länger als ein gewöhnlicher Lauf und ist für
+gelegentliche Messungen gedacht, nicht für jeden PR.
+Auswertungen gehören nicht ins Repo.
+
 Fehlt der angegebene Commit im Klon, holt `scripts/test.sh` erst von allen Remotes
 (`git fetch --all`). Ist er dann immer noch nicht da, bricht es mit Exit 2 ab. Jeder
 Fehlschlag endet mit der Zeile `FEHLGESCHLAGEN (Exit …)`, nur ein vollständiger Lauf mit

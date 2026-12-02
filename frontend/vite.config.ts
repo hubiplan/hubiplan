@@ -30,5 +30,14 @@ export default defineConfig({
     hookTimeout: 60_000,
     // Platz für die längeren Wartezeiten von findBy… (setup.ts) unter Last
     testTimeout: 30_000,
+    // Nur mit --coverage (scripts/test.sh mit TEST_ABDECKUNG=1). istanbul statt v8, weil v8 die
+    // Module in vmThreads nicht zuordnen kann.
+    coverage: {
+      provider: 'istanbul',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/test/**', 'src/**/*.test.{ts,tsx}'],
+      reporter: ['json-summary', 'json'],
+      reportsDirectory: './abdeckung',
+    },
   },
 })

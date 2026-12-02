@@ -14,8 +14,7 @@ import pytest
 from django.core.files.base import ContentFile
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.db import DatabaseError, connection, connections, transaction
-from django.db.migrations.executor import MigrationExecutor
+from django.db import connection, connections, transaction
 
 from audit.chain import seal, verify
 from audit.models import AuditEntry
@@ -33,6 +32,7 @@ from organizations.models import Organization
 from outbox.models import OutgoingMail
 from todos.models import Todo
 
+from . import rueckweg
 from .factories import make_member, make_org
 
 pytestmark = pytest.mark.django_db(transaction=True)
@@ -463,19 +463,18 @@ def test_schluesselwechsel_erlaubt_spaetere_generation_ohne_alte_zu_loeschen(org
         assert not DataKey.objects.filter(pk__in=[first[0], second[0], third[0]]).exists()
 
 
+WECHSEL = "0034_datenschluesselwechsel"
+
+
 @pytest.mark.migration
 def test_migration_schuetzt_auftraege_vor_verlust_beim_rueckweg(orgs):
     org = orgs["c"]
     crypto.key_for_org(org.pk)
     start(org)
-    executor = MigrationExecutor(connection)
-    latest = executor.loader.graph.leaf_nodes()
-    try:
-        with pytest.raises(DatabaseError, match="Aufträge"):
-            executor.migrate([("core", "0033_datenschluessel_generationen")])
-        assert DataKeyRotation.objects.get(organization=org).completed_at
-    finally:
-        MigrationExecutor(connection).migrate(latest)
+    # Die Sperre direkt prüfen statt einer echten Rückmigration (tests/rueckweg.py)
+    rueckweg.spaetere_beruehren_nicht("core", WECHSEL, "datakeyrotation")
+    assert rueckweg.gesperrt("core", WECHSEL, "Aufträge")
+    assert DataKeyRotation.objects.get(organization=org).completed_at
 
 
 def test_protokollkette_bleibt_unveraendert_pruefbar(orgs):
