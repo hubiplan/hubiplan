@@ -16,7 +16,7 @@ from access.catalog import (
     MEMBERS_VIEW,
 )
 from audit.log import diff, record, snapshot
-from changes import idempotency
+from core import idempotency
 from core.versioning import lock_and_check
 from organizations.models import Organization
 from organizations.terms import fill

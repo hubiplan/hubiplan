@@ -16,8 +16,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 
 from audit.log import record
-from changes import idempotency
-from core import filecheck
+from core import filecheck, idempotency
 from core.versioning import check_request
 from finance import einvoice
 from finance.models import Booking, Category, Project

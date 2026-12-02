@@ -14,7 +14,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
-from changes import idempotency
+from core import idempotency
 from events import recurrence
 
 from . import scores

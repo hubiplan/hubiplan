@@ -24,7 +24,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
-from changes import idempotency
+from core import idempotency
 from core.tenancy import scope_of, set_rls, user_view
 
 from . import access, services

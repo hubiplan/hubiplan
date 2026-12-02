@@ -24,7 +24,7 @@ from rest_framework.views import APIView
 from access.api_base import OrgScopedMixin
 from access.catalog import BILLING_EDIT, BILLING_VIEW
 from audit.log import diff, record, snapshot
-from changes import idempotency
+from core import idempotency
 from core.versioning import check_request, lock_and_check
 from members.models import Membership
 from members.personsearch import name_ids

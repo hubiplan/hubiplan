@@ -114,8 +114,9 @@ Einheiten über `core/orgtree.py`. Abläufe, die durch die Daten aller Bereiche 
 der Zusammenführung: der Schlüsselwechsel im Bereich `datakeys`.
 
 Was alle Schichten brauchen, liegt im Kern: der Kontext der Änderungsverfolgung
-(`core/change_context.py`; das Mitschreiben selbst bleibt im Bereich `changes`) und der private
-Speicher für Dateien (`core/privatefiles.py`).
+(`core/change_context.py`; das Mitschreiben selbst bleibt im Bereich `changes`), der Schutz
+gegen doppeltes Absenden (`core/idempotency.py`, Modell `RequestKey`, Tabelle weiter
+`changes_requestkey`) und der private Speicher für Dateien (`core/privatefiles.py`).
 
 ### Reihenfolge der Fachmodule
 

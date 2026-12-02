@@ -32,7 +32,7 @@ from billing import serializers as billing_serializers
 from billing import services as billing_services
 from billing import views as billing_views
 from billing.models import Invoice
-from changes import idempotency
+from core import idempotency
 from finance import receipts, services, year_closing
 from finance import views as finance_views
 from finance.models import Account, Booking

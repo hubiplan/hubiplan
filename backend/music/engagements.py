@@ -12,7 +12,7 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 
 from audit.log import record
-from changes import idempotency
+from core import idempotency
 from core.i18n import language_of
 from finance.services import lock_bank_sources
 from letterhead.data import letter_data

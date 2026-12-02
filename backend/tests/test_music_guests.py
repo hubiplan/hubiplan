@@ -10,7 +10,7 @@ from django.core.cache import cache
 from django.test import Client, override_settings
 from django.utils import timezone
 
-from changes.models import RequestKey
+from core.models import RequestKey
 from core.tenancy import tenant_context
 from music.guest import access_token, token_hash
 from music.models import Assignment, GuestAccess, Musician, MusicianAbsence, Performance, Position

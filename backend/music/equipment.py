@@ -11,7 +11,7 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from audit.log import record
-from changes import idempotency
+from core import idempotency
 from materials import access, services
 
 from . import equipment_actions as actions

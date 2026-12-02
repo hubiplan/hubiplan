@@ -22,7 +22,7 @@ from rest_framework.views import APIView
 from access.api_base import revalidate
 from accounts.models import StoredSignature
 from audit.log import current_via, record
-from changes import idempotency
+from core import idempotency
 from core.versioning import lock_and_check
 from members.models import Membership
 from members.personsearch import name_ids

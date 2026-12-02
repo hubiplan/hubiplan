@@ -16,7 +16,7 @@ from audit.log import record
 from billing.einvoice_views import ElectronicInvoiceViewSet
 from billing.models import Invoice
 from billing.serializers import InvoiceDetailSerializer
-from changes import idempotency
+from core import idempotency
 from finance.services import lock_bank_sources
 
 from . import settlement_actions as actions

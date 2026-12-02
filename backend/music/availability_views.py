@@ -8,7 +8,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import revalidate
-from changes import idempotency
+from core import idempotency
 from core.tenancy import tenant_context
 from memberaccess.access import _portal_access
 

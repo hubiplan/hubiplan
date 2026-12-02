@@ -23,7 +23,7 @@ from rest_framework.views import APIView
 from access.api_base import OrgScopedMixin
 from access.catalog import FINANCE_EDIT
 from audit.log import record
-from changes import idempotency
+from core import idempotency
 from organizations.models import Organization
 
 from . import services, setup

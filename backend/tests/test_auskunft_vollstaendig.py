@@ -72,7 +72,7 @@ def test_ausnahmelisten_sind_aktuell():
 KONTO_AUSNAHMEN = {
     "access.RoleAssignment": "Ämter, in der Akte",
     "members.DepartmentRoleHolder": "Ämter in Untereinheiten, in der Akte",
-    "changes.RequestKey": "Schlüssel gegen doppelte Absendung, technische Kennung ohne Inhalt",
+    "core.RequestKey": "Schlüssel gegen doppelte Absendung, technische Kennung ohne Inhalt",
     "devices.PairingCode": "Kopplungscode der App, nur wenige Minuten gültig, nur Prüfsumme",
     "peering.LoginLink": "Anmeldelink über eine andere Instanz, kurzlebig, nur Prüfsumme",
     "portal.LoginLink": "Anmeldelink, nur Prüfsumme; nach 30 Tagen gelöscht",

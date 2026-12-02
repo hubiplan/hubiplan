@@ -1,6 +1,8 @@
 import uuid
 
+from django.conf import settings
 from django.db import models
+from django.utils import timezone
 from django.utils.translation import gettext_lazy
 
 
@@ -135,3 +137,29 @@ class JobRun(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+
+class RequestKey(models.Model):
+    """Schlüssel einer schon ausgeführten Anfrage (gegen doppeltes Absenden).
+
+    Der Browser schickt bei Zahlungen und Aufnahmen einen Schlüssel je Formular mit.
+    Kommt dieselbe Anfrage erneut (Doppelklick, Wiederholung nach Netzfehler), liefert
+    der Server das Ergebnis der ersten aus, statt noch einmal zu buchen.
+    """
+
+    key = models.UUIDField(primary_key=True)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    scope = models.CharField(max_length=50)
+    # Prüfsumme der Angaben: derselbe Schlüssel mit anderen Angaben ist ein Konflikt
+    fingerprint = models.CharField(max_length=64, blank=True, default="")
+    result = models.JSONField(default=dict)
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
+
+    class Meta:
+        verbose_name = "Anfrageschlüssel"
+        verbose_name_plural = "Anfrageschlüssel"
+        # Tabelle aus der Zeit im Bereich ``changes`` (Umzug ohne Datenänderung)
+        db_table = "changes_requestkey"
+
+    def __str__(self) -> str:
+        return f"{self.scope} {self.key}"
