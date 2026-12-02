@@ -12,6 +12,7 @@ from collections.abc import Callable
 
 # Name -> wozu
 NAMES = {
+    "admission.form_key": "Schlüssel des eingeschalteten Online-Mitgliedsantrags (oder None)",
     "admission.privacy": "Pflichtangaben des Online-Mitgliedsantrags (dict oder None)",
     "changes.retention_days": "Aufbewahrung des Rückgängig-Speichers in Tagen",
     "circulars.address_in_use": "Adressteil vor dem @ gehört zu einem Mailverteiler",
@@ -31,6 +32,7 @@ NAMES = {
     "members.record": "Mitgliedsakte der Einheit mit dieser Nummer",
     "members.reports_types": "Einheit meldet Mitgliedsarten an den Dachverband",
     "members.titled_name": "Name mit Titel davor",
+    "portal.open_change_requests": "offene Änderungswünsche aus dem Mitgliederbereich (Zahl)",
     "website.consent_choices": "Einwilligungen zur Veröffentlichung, die ein Mitglied geben kann",
     "website.domain_taken": "Adresse gehört schon zu einer Vereinswebseite",
     "website.public_url": "Adresse der öffentlichen Webseite der Einheit (oder None)",

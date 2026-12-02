@@ -15,6 +15,7 @@ class AdmissionConfig(AppConfig):
         from organizations import facts
 
         facts.register("admission.privacy", _privacy)
+        facts.register("admission.form_key", _form_key)
 
 
 def _privacy(org) -> dict | None:
@@ -38,3 +39,10 @@ def _privacy(org) -> dict | None:
         "minors": form.minors,
         "min_age": form.min_age,
     }
+
+
+def _form_key(org) -> str | None:
+    from .models import ApplicationForm
+
+    form = ApplicationForm.objects.filter(organization=org).first()
+    return form.public_key if form is not None and form.enabled else None

@@ -7,8 +7,9 @@ class PortalConfig(AppConfig):
     verbose_name = "Zugänge für Mitglieder und Abteilungen"
 
     def ready(self) -> None:
-        from . import auskunft, loeschung, open_tasks
+        from . import aufnahme, auskunft, loeschung, open_tasks
 
+        aufnahme.register()
         auskunft.register()
         loeschung.register()
         open_tasks.register()
@@ -33,8 +34,20 @@ class PortalConfig(AppConfig):
 
         steps.register("portal.setup_unit_manager", _setup_unit_manager)
 
+        from organizations import facts
+
+        facts.register("portal.open_change_requests", _open_change_requests)
+
 
 def _setup_unit_manager(club, unit, membership, actor):
     from .unit_manager import setup_unit_manager
 
     return setup_unit_manager(club, unit, membership, actor)
+
+
+def _open_change_requests(org) -> int:
+    from .models import ChangeRequest
+
+    return ChangeRequest.objects.filter(
+        organization=org, status=ChangeRequest.Status.PENDING
+    ).count()

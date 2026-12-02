@@ -107,7 +107,7 @@ class Base(APIView):
     def can_represent(self) -> bool:
         """Das Mitglied selbst, Erziehungsberechtigte und Ansprechpartner mit „vertritt“."""
         if not hasattr(self, "_can_represent"):
-            from portal.services import contact_may
+            from memberaccess.services import contact_may
 
             self._can_represent = contact_may(self.access, self.request.user, represent=True)
         return self._can_represent

@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime
 import logging
 import secrets
+from collections.abc import Callable
 
 from dateutil.relativedelta import relativedelta
 from django.db import transaction
@@ -921,19 +922,18 @@ def _join_company(app: Application, membership, household_id, user) -> None:
     )
 
 
-def _invite(org, membership, user) -> None:
-    from access.modules import module_on
-    from portal import services as portal_services
+# Einladung in den Mitgliederbereich nach der Aufnahme; der Mitgliederbereich (``portal``) baut
+# auf dem Antrag auf und meldet sie in seiner ``apps.py`` an
+_inviters: dict[str, Callable] = {}
 
-    if not (getattr(org, "member_portal_enabled", False) and module_on(org, "portal")):
-        return
-    if membership.person.is_organization:
-        return
-    try:
-        access = portal_services.ensure_access(org, membership, user)
-        portal_services.send_access_mail(org, access, user)
-    except Exception:  # noqa: BLE001 - Aufnahme gilt, Einladung kann später erfolgen
-        return
+
+def register_inviter(name: str, invite: Callable) -> None:
+    _inviters[name] = invite
+
+
+def _invite(org, membership, user) -> None:
+    for invite in _inviters.values():
+        invite(org, membership, user)
 
 
 def send_welcome(app: Application, form: ApplicationForm) -> None:

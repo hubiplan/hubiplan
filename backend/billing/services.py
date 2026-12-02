@@ -28,6 +28,7 @@ from members.models import (
 )
 from members.personsearch import ordered
 from members.services import contact_for, shared_contacts
+from organizations import facts
 from organizations.terms import fill
 
 from .models import (
@@ -46,6 +47,7 @@ from .models import (
     Rhythm,
     SizeRate,
 )
+from .verbund import verbund
 
 CENT = Decimal("0.01")
 MONTHS = [
@@ -561,8 +563,6 @@ def _in_blocks(ids: list[int]):
 
 def preview_checks(org, plan: RunPlan) -> dict:
     """Zahlen für die Prüfliste vor dem Beitragslauf (blockieren nie)."""
-    from portal.models import ChangeRequest
-
     from .sepa import mandate_usable
 
     memberships = [i.membership for i in plan.member_items]
@@ -582,9 +582,7 @@ def preview_checks(org, plan: RunPlan) -> dict:
     return {
         "unreachable": unreachable,
         "with_mandate": with_mandate,
-        "open_change_requests": ChangeRequest.objects.filter(
-            organization=org, status=ChangeRequest.Status.PENDING
-        ).count(),
+        "open_change_requests": facts.ask("portal.open_change_requests", org),
         "multi_units": plan.multi_units,
         "households": len(plan.household_items),
         "household_without_payer": plan.household_without_payer,
@@ -976,9 +974,7 @@ def finalize(invoice: Invoice) -> None:
 
         archive(invoice)
     if invoice.club_id is not None and invoice.club.is_remote:
-        from peering import packet_invoices
-
-        packet_invoices.on_finalize(invoice)
+        verbund().invoice_finalized(invoice)
 
 
 IN_DEBIT_RUN = (
@@ -1052,9 +1048,7 @@ def cancel(invoice: Invoice, reason: str = "", user=None) -> None:
     )
     release(invoice)
     if invoice.club_id is not None and invoice.club.is_remote:
-        from peering import packet_invoices
-
-        packet_invoices.on_cancel(invoice)
+        verbund().invoice_cancelled(invoice)
 
 
 def credit_of(invoice: Invoice) -> Decimal:
@@ -1267,9 +1261,7 @@ def _update_paid(invoice: Invoice) -> None:
 
         on_invoice_paid(invoice)
     if invoice.club_id is not None and invoice.club.is_remote:
-        from peering import packet_invoices
-
-        packet_invoices.on_paid_changed(invoice)
+        verbund().invoice_paid_changed(invoice)
 
 
 def payment_vat_rate(invoice: Invoice, category) -> str:
@@ -1442,9 +1434,7 @@ def reported_counts(
     stages = list(AgeRate.objects.filter(organization=federation, member_type__isnull=True))
     if club.is_remote:
         # Verein auf einer anderen Instanz: Zahlen aus seiner Meldung (Verbund, Stufe A)
-        from peering.packet_members import counts_for
-
-        remote = counts_for(federation, club, on, stages)
+        remote = verbund().counts_for(federation, club, on, stages)
         if remote is not None:
             return remote
     # Ehrungen des Dachverbands (eigene Zeilen, vor dem Wechsel in den Verein lesen)

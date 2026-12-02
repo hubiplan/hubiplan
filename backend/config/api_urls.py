@@ -37,6 +37,7 @@ from competitions import urls as competition_urls
 from core import views
 from customfields import views as field_views
 from datatransfer import views as transfer_views
+from devices import context_views as device_context_views
 from documents import views as doc_views
 from entries import urls as entry_urls
 from events import attachment_views as events_attachment_views
@@ -1594,7 +1595,7 @@ urlpatterns = [
     path("permissions/", access_views.permission_catalog, name="permission-catalog"),
     path("modules/templates/", access_views.module_templates, name="module-templates"),
     path("modules/", access_views.module_directory, name="module-directory"),
-    path("me/contexts/", portal_member_views.MyContextsView.as_view(), name="my-contexts"),
+    path("me/contexts/", device_context_views.MyContextsView.as_view(), name="my-contexts"),
     path("orgs/<int:org_id>/", include(org_patterns)),
     path("depts/<int:dept_id>/", include(dept_patterns)),
     path("portal/<int:access_id>/", portal_member_views.PortalDetailView.as_view(), name="portal"),

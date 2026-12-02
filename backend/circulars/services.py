@@ -24,6 +24,7 @@ from outbox import rate as mail_rate
 from . import recipients as rcp
 from . import text
 from .models import MAX_SHORT_BODY, MAX_SHORT_PER_DAY, Circular, CircularRecipient
+from .verbund import verbund
 
 logger = logging.getLogger(__name__)
 
@@ -235,9 +236,7 @@ def start_sending(circular: Circular, user) -> dict[str, int]:
         check_short_limit(circular)
     selection = rcp.select(circular)
     chosen = selection.chosen
-    from peering import packet_circulars
-
-    remote = packet_circulars.remote_targets(circular)
+    remote = verbund().remote_targets(circular)
     if not chosen and not remote:
         raise serializers.ValidationError(gettext("Für diese Auswahl gibt es keine Empfänger."))
     # Anhänge vor dem Versand noch einmal auf Viren prüfen (Fachfrage FQ16)
@@ -263,7 +262,7 @@ def start_sending(circular: Circular, user) -> dict[str, int]:
     circular.save(update_fields=["status", "sent_by", "sent_at", "reply_to", "updated_at"])
     if remote:
         # Vereine auf anderen Instanzen verschicken selbst (Verbund, ohne Mailadressen)
-        packet_circulars.forward(circular)
+        verbund().forward(circular)
     if mails:
         from .tasks import send_circular
 
@@ -421,9 +420,7 @@ def deliver_app(recipient: CircularRecipient, circular: Circular) -> bool:
 
 def _after_sending(circular: Circular) -> None:
     """Verbund: weitergegebene Rundschreiben melden ihre Zahlen nach oben."""
-    from peering import packet_circulars
-
-    packet_circulars.after_sending(circular)
+    verbund().after_sending(circular)
 
 
 RATE_RETRY_SECONDS = 5 * 60

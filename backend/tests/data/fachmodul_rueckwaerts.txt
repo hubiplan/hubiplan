@@ -4,18 +4,13 @@
 # Verschwindet ein Import, wird seine Zeile gestrichen. Die Zahl der Importe in Funktionen
 # zwischen Bereichen darf nicht steigen; sinkt sie, wird sie hier gesenkt.
 
-Importe in Funktionen: 1704
+Importe in Funktionen: 1694
 
-admission -> portal
-billing -> admission
 billing -> feeproofs
 billing -> helpers
 billing -> music
-billing -> peering
-billing -> portal
 billing -> registrations
 circulars -> greetings
-circulars -> peering
 competitions -> entries
 competitions -> peering
 documents -> billing
@@ -33,9 +28,7 @@ letterhead -> finance
 materials -> bookings
 materials -> competitions
 materials -> music
-meetings -> portal
 obligations -> meetings
-portal -> devices
 portal -> peering
 registrations -> circulars
 todos -> materials

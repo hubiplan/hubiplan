@@ -15,6 +15,7 @@ from audit.log import diff, record, snapshot
 from core.tenancy import tenant_context
 from members.households import end_member
 from members.models import HouseholdMember, today
+from organizations import facts
 
 from . import company_portal
 from .company_portal import (
@@ -35,12 +36,9 @@ class CompanyView(APIView):
         access = _access(request, access_id)
         club = access.organization
         with tenant_context(club.pk, request.user.pk):
-            from admission.models import ApplicationForm
-
-            form = ApplicationForm.objects.filter(organization=club).first()
             return Response(
                 {
-                    "can_report": bool(form and form.enabled),
+                    "can_report": facts.ask("admission.form_key", club) is not None,
                     "companies": [
                         {"id": h.pk, "name": h.name, "members": _rows(h)}
                         for h in company_households(access).order_by("pk")
