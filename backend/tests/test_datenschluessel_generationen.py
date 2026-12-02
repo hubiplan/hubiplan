@@ -2,6 +2,7 @@
 
 import base64
 import datetime
+import importlib
 import io
 import os
 from concurrent.futures import ThreadPoolExecutor
@@ -14,6 +15,7 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.db import DatabaseError, IntegrityError, connection, connections, transaction
 from django.db.migrations.executor import MigrationExecutor
+from django.db.migrations.operations import RunSQL
 from django.test.utils import CaptureQueriesContext
 
 from core import crypto
@@ -245,10 +247,32 @@ def test_parallele_erste_anlage_verwendet_denselben_schluessel(orgs):
     assert crypto.key_for_org(orgs["c"].pk) == new
 
 
+def rueckweg_sperre():
+    """Die Sperre der Rückmigration aus core 0033 (ihr ``reverse_sql``)."""
+    migration = importlib.import_module("core.migrations.0033_datenschluessel_generationen")
+    (sperre,) = [op for op in migration.Migration.operations if isinstance(op, RunSQL)]
+    return sperre.reverse_sql
+
+
+def rueckweg_gesperrt() -> bool:
+    try:
+        with transaction.atomic(), connection.cursor() as cursor:
+            cursor.execute(rueckweg_sperre())
+    except DatabaseError as error:
+        assert "Generationen erhalten" in str(error)
+        return True
+    return False
+
+
 @pytest.mark.langsam
 @pytest.mark.django_db(transaction=True)
 @pytest.mark.migration
 def test_migration_erhaelt_bestand_alte_inserts_und_sicheren_rueckweg(orgs):
+    # Jede echte Rückmigration bis core 0032 nimmt alle späteren Migrationen zurück und baut
+    # dabei den Modellstand Schritt für Schritt neu auf; das dauert inzwischen über zehn
+    # Minuten je Aufruf. Deshalb gibt es genau einen echten Rückweg (der gelingen muss).
+    # Die Sperre prüft ihr SQL direkt: Django nimmt die Schritte einer Migration in
+    # umgekehrter Reihenfolge zurück, die Sperre (letzter Schritt) läuft also zuerst.
     old = crypto.key_for_org(orgs["c"].pk)
     before = DataKey.objects.values().get(pk=old[0])
     cipher = crypto.encrypt_bytes(b"Bestandsdatei", *old)
@@ -256,6 +280,7 @@ def test_migration_erhaelt_bestand_alte_inserts_und_sicheren_rueckweg(orgs):
     latest = executor.loader.graph.leaf_nodes()
     previous = [("core", "0032_datenschluessel")]
     try:
+        assert not rueckweg_gesperrt()
         executor.migrate(previous)
         legacy = executor.loader.project_state(previous).apps.get_model("core", "DataKey")
         assert legacy.objects.get(pk=old[0]).wrapped == before["wrapped"]
@@ -272,30 +297,17 @@ def test_migration_erhaelt_bestand_alte_inserts_und_sicheren_rueckweg(orgs):
             inserted, active = cursor.fetchone()
         assert active and crypto.key_for_org(orgs["b"].pk) == (inserted, other_key)
         new = next_generation(orgs["c"])
-        with pytest.raises(DatabaseError, match="Generationen erhalten"):
-            MigrationExecutor(connection).migrate(previous)
-        # Frühere additive Migrationen können vor der gesperrten Stufe bereits
-        # rückgängig sein; vor Zugriff mit den aktuellen Modellen wiederherstellen.
-        MigrationExecutor(connection).migrate(latest)
+        assert rueckweg_gesperrt()
         assert DataKey.objects.get(pk=new[0]).is_active
         assert crypto.key_by_id(old[0]) == old[1]
         assert crypto.decrypt_bytes(cipher) == b"Bestandsdatei"
-        # Nur im Test: Noch keine Nutzdaten der neuen Generation, daher entfernbar.
-        # Die leere spätere Auftragstabelle kann vor der gesperrten Rückmigration
-        # bereits entfernt sein. Den Modellstand dieser tatsächlichen Schemafassung
-        # verwenden, damit der Collector keine spätere Rückwärtsrelation abfragt.
-        current_keys = (
-            MigrationExecutor(connection)
-            .loader.project_state([("core", "0033_datenschluessel_generationen")])
-            .apps.get_model("core", "DataKey")
-        )
-        current_keys.objects.filter(pk=new[0]).delete()
+        # Nur im Test: Noch keine Nutzdaten der neuen Generation, daher entfernbar. Ein
+        # einzelner, aber inaktiver Schlüssel sperrt ebenfalls; erst ein aktiver gibt frei.
+        DataKey.objects.filter(pk=new[0]).delete()
         DataKey.objects.filter(pk=old[0]).update(is_active=False)
-        with pytest.raises(DatabaseError, match="Generationen erhalten"):
-            MigrationExecutor(connection).migrate(previous)
+        assert rueckweg_gesperrt()
         DataKey.objects.filter(pk=old[0]).update(is_active=True)
-        MigrationExecutor(connection).migrate(previous)
-        assert legacy.objects.get(pk=old[0]).wrapped == before["wrapped"]
+        assert not rueckweg_gesperrt()
     finally:
         MigrationExecutor(connection).migrate(latest)
         crypto.reset()
