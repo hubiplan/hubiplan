@@ -26,7 +26,7 @@ from core import update_check, virenscan
 from core.ratelimit import too_many
 from core.tenancy import tenant_context
 
-from . import workspace_role
+from . import selbstupdate, workspace_role
 from .addresses import forget_hosts
 from .models import InstanceAddress, Organization, PlatformSettings
 from .serializers import (
@@ -248,19 +248,25 @@ class PlatformBoardView(APIView):
 
 
 class PlatformUpdateView(APIView):
-    """Neueres HUBIplan-Release (E9) und Selbstupdate (konzepte/selbstupdate.md).
+    """Neueres HUBIplan-Release (E9) und Selbstupdate (konzepte/selbstupdate.md,
+    konzepte/update-ueber-weboberflaeche.md).
 
-    GET: verfügbares Release und Stand des Selbstupdates. POST {version, password}: Auftrag
-    an den Aktualisierer auf dem Server; nur mit Zwei-Faktor-Anmeldung und Passwort.
+    GET: verfügbares Release mit Changelog und Marken, Stand der Sicherung, Stand des
+    Selbstupdates und möglicher Rückweg. POST {version, password, backup, manual_done}: Auftrag
+    an den Aktualisierer; POST {action: "rollback", password}: zurück zur vorigen Fassung. Nur
+    mit Zwei-Faktor-Anmeldung, frischem Code und Passwort. Was ausgeführt wird, entscheidet der
+    Aktualisierer auf dem Server; die Prüfungen hier sind nur für eine klare Rückmeldung.
     """
 
     permission_classes = [IsPlatformAdmin]
 
     def get(self, request):
+        update = update_check.available()
         return Response(
             {
                 "enabled": settings.UPDATE_CHECK,
-                "update": update_check.available(),
+                "update": update,
+                "plan": selbstupdate.plan(update),
                 "selfupdate": update_check.selbstupdate_status(),
                 # Hinweis für den Betreiber, wenn Weitergegebenes ungeprüft bleibt (F-02)
                 "virus_scan": {
@@ -274,7 +280,6 @@ class PlatformUpdateView(APIView):
 
     def post(self, request):
         from accounts.mfa_policy import has_mfa
-        from core import alarm
 
         status_now = update_check.selbstupdate_status()
         if not status_now["enabled"]:
@@ -295,33 +300,18 @@ class PlatformUpdateView(APIView):
                 {"detail": gettext("Das Passwort stimmt nicht.")},
                 status=status.HTTP_403_FORBIDDEN,
             )
-        update = update_check.available()
-        version = str(request.data.get("version") or "")
-        if not update or update["version"] != version:
-            return Response(
-                {"detail": gettext("Diese Version ist nicht als Update verfügbar.")},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
         if status_now["pending"]:
             return Response(
                 {"detail": gettext("Es läuft schon eine Aktualisierung.")},
                 status=status.HTTP_409_CONFLICT,
             )
-        update_check.auftrag_anlegen(version, request.user.email)
-        record(
-            Organization.platform(),
-            request.user,
-            "update",
-            PlatformSettings.load(),
-            {"Selbstupdate angestoßen": [update["running"], version]},
-        )
-        alarm.send_alert(
-            "Selbstupdate angestoßen",
-            [
-                f"{request.user.email} hat das Update auf HUBIplan {version} angestoßen.",
-                f"Bisher lief {update['running']}. Der Server aktualisiert gleich.",
-            ],
-        )
+        try:
+            if request.data.get("action") == "rollback":
+                selbstupdate.rueckweg_anstossen(request.user, status_now)
+            else:
+                selbstupdate.update_anstossen(request.user, request.data)
+        except selbstupdate.Abgelehnt as exc:
+            return Response({"detail": exc.detail}, status=status.HTTP_400_BAD_REQUEST)
         return Response(update_check.selbstupdate_status(), status=status.HTTP_202_ACCEPTED)
 
 

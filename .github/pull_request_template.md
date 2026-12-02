@@ -11,6 +11,7 @@ für Entwickler, auf Deutsch und Englisch. „–“, wenn nichts sichtbar ist. 
 - en: –
 - Art: neu | verbessert | behoben | sicherheit | betrieb
 - Migration: nein · Rückweg möglich: ja
+- Von Hand: –  <!-- Schritt, den Betreiber auf dem Server selbst erledigen müssen (z. B. neuer .env-Eintrag); sperrt das Selbstupdate bis zur Bestätigung -->
 
 ## Geprüft
 

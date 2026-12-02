@@ -130,6 +130,16 @@ Das Ziel steht nur lokal in `~/.config/hubiplan/ziele/<name>` (Zeilen `SSH=…`,
 Ob ein Stand lokal getestet ist und die Sperre gegen gleichzeitige Läufe prüft weiter
 `deploy.sh`. Ungetaggte, getestete Stände rollt man wie bisher mit `deploy/deploy.sh <sha>` aus.
 
+## Schritte von Hand
+
+Braucht eine Änderung einen Schritt, den Betreiber auf dem Server selbst erledigen müssen (neuer
+Eintrag in der `.env`, Änderung an Proxy oder Hestia-Vorlage), steht er im PR unter
+„Für die Änderungshinweise“ als `- Von Hand: <Schritt>`. `release.sh entwurf` schreibt ihn als
+Marke `> **Von Hand nötig:** …` oben in den Abschnitt des Release. Das Selbstupdate rollt ein
+solches Release erst aus, wenn der Betreiber `HUBIPLAN_VON_HAND_ERLEDIGT=<Version>` in die `.env`
+eingetragen hat ([betrieb.md](betrieb.md#selbstupdate)); `release-ausrollen.sh` zeigt die
+Schritte vorher an.
+
 ## Migrationen und Rückweg
 
 `deploy/zurueck.sh` tauscht Code und Images, angewendete Migrationen bleiben. Damit das

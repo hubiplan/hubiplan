@@ -105,7 +105,7 @@ def hinweise_aus_pr(body: str) -> dict[str, str]:
     teil = re.sub(r"<!--.*?-->", "", m.group(1), flags=re.S)
     werte: dict[str, str] = {}
     for zeile in teil.splitlines():
-        z = re.match(r"^\s*-\s*(de|en|Art|Migration)\s*:\s*(.*)$", zeile, re.I)
+        z = re.match(r"^\s*-\s*(de|en|Art|Migration|Von Hand)\s*:\s*(.*)$", zeile, re.I)
         if z:
             werte[z.group(1).lower()] = z.group(2).strip()
     return werte
@@ -127,6 +127,10 @@ def entwurf(args: argparse.Namespace) -> None:
 
     gruppen: dict[str, dict[str, list[str]]] = {"de": {}, "en": {}}
     ohne_hinweis, kein_rueckweg = [], []
+    # Schritte, die Betreiber auf dem Server von Hand erledigen müssen (neue .env-Einträge u. Ä.).
+    # Die Marke „Von Hand nötig“ sperrt das Selbstupdate, bis der Betreiber sie bestätigt
+    # (konzepte/update-ueber-weboberflaeche.md, U1; deploy/aktualisierer/aktualisierer.sh).
+    von_hand: list[tuple[int, str]] = []
     for nr in pr_nummern(vorher, ref):
         daten = json.loads(
             gh("pr", "view", str(nr), "--repo", f"hubiplan/{repo}", "--json", "title,body")
@@ -135,6 +139,10 @@ def entwurf(args: argparse.Namespace) -> None:
         if not h:
             ohne_hinweis.append(nr)
             h = {"de": daten["title"], "en": f"(Englisch fehlt) {daten['title']}"}
+        if not leer(h.get("von hand", "")):
+            von_hand.append((nr, h["von hand"]))
+        if re.search(r"rückweg möglich\s*:\s*nein", h.get("migration", ""), re.I):
+            kein_rueckweg.append(nr)
         if leer(h.get("de", "")) and leer(h.get("en", "")):
             continue
         art = (h.get("art") or "verbessert").split()[0].lower()
@@ -142,8 +150,6 @@ def entwurf(args: argparse.Namespace) -> None:
         for sprache in ("de", "en"):
             text = h.get(sprache) or f"(fehlt) {h.get('de', '')}"
             gruppen[sprache].setdefault(art, []).append(f"- {text} (#{nr})")
-        if re.search(r"rückweg möglich\s*:\s*nein", h.get("migration", ""), re.I):
-            kein_rueckweg.append(nr)
 
     # Neue Migrationen seit dem letzten Release (ohne Release: seit dem leeren Stand)
     basis = vorher or git("hash-object", "-t", "tree", "/dev/null")
@@ -187,6 +193,8 @@ def entwurf(args: argparse.Namespace) -> None:
         )
     if kein_rueckweg:
         print("Kein Rückweg laut PR: " + ", ".join(f"#{n}" for n in kein_rueckweg))
+    if von_hand:
+        print("Von Hand nötig laut PR: " + ", ".join(f"#{n}" for n, _ in von_hand))
     print(f"Weiter: CHANGELOG.md und CHANGELOG.en.md lesen, als PR „Release {version}“ mergen,")
     print("scripts/test.sh auf dem Merge-Commit (geht ohne neuen Lauf), dann release.sh taggen.")
 

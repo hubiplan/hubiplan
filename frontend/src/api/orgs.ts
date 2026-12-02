@@ -821,13 +821,43 @@ export const platformApi = {
   /** Neueres Release laut täglicher Prüfung (abschaltbar mit HUBIPLAN_UPDATE_CHECK=0) */
   newRelease: () => api.get<PlatformUpdate>('/api/platform/update/'),
   /** Selbstupdate anstoßen: legt nur einen Auftrag für den Aktualisierer auf dem Server ab. */
-  startUpdate: (version: string, password: string) =>
-    api.post<SelfUpdate>('/api/platform/update/', { version, password }),
+  startUpdate: (
+    version: string,
+    password: string,
+    options: { backup: boolean; manual_done: boolean } = { backup: true, manual_done: false },
+  ) => api.post<SelfUpdate>('/api/platform/update/', { version, password, ...options }),
+  /** Zurück zur Fassung vor dem letzten Selbstupdate (nur solange der Server es anbietet). */
+  rollbackUpdate: (password: string) =>
+    api.post<SelfUpdate>('/api/platform/update/', { action: 'rollback', password }),
+}
+
+/** Ein Release mit Changelog-Text und den Marken aus scripts/release.py */
+export interface ReleaseNotes {
+  version: string
+  url: string
+  notes: string
+  no_way_back: boolean
+  manual: string[]
+}
+
+/** Warum vor dem Update gesichert werden muss (konzepte/update-ueber-weboberflaeche.md, §6) */
+export type BackupReason = 'no_way_back' | 'skip' | 'backup_old'
+
+export interface UpdatePlan {
+  /** Releases zwischen laufendem und angebotenem, älteste zuerst */
+  releases: ReleaseNotes[]
+  /** false: Liste fehlt oder unvollständig, Sprung unbekannt */
+  complete: boolean
+  no_way_back: boolean
+  manual: string[]
+  backup: { state: string; last_ok: string | null; fresh: boolean } | null
+  backup_required: BackupReason[]
 }
 
 export interface PlatformUpdate {
   enabled: boolean
   update: { version: string; url: string; running: string } | null
+  plan?: UpdatePlan | null
   selfupdate?: SelfUpdate
   virus_scan?: {
     enabled: boolean
@@ -841,6 +871,8 @@ export interface SelfUpdate {
   enabled: boolean
   pending: boolean
   result: { status?: string; version?: string; zeit?: string; text?: string } | null
+  /** Rückweg zur vorigen Fassung, solange die Frist läuft */
+  rollback?: { version: string; until: string } | null
 }
 
 /** Vorgang, der eine Entscheidung braucht (Startseite „Offene Aufgaben“) */

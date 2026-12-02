@@ -103,6 +103,10 @@ pruefen() {
         fi
         git -C "$repo" merge-base --is-ancestor "$laufend" "$commit" ||
             abbruch "$name: $tag enthält den laufenden Stand ${laufend:0:7} nicht (Rückschritt). Zurück nur mit deploy/zurueck.sh."
+        # Schritte von Hand (scripts/release.py, „Von Hand nötig“): vorher auf dem Server erledigen
+        if git -C "$repo" diff "$laufend" "$commit" -- CHANGELOG.md | grep '^+> \*\*Von Hand nötig' >&2; then
+            echo "$name: Diese Schritte vor dem Ausrollen auf $ZIEL von Hand erledigen (siehe oben)." >&2
+        fi
         if git -C "$repo" diff "$laufend" "$commit" -- CHANGELOG.md | grep -q '^+.*Kein Rückweg'; then
             echo "kein-rueckweg"
             return

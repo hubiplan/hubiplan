@@ -546,6 +546,11 @@ CELERY_BEAT_SCHEDULE = {
     "jobs-pruefen": {"task": "core.joblauf.check_jobs", "schedule": crontab(minute=45)},
     # Neueres Release auf GitHub? (abschaltbar mit HUBIPLAN_UPDATE_CHECK=0)
     "release-pruefen": {"task": "core.update_check.check_latest", "schedule": taeglich(5, 10)},
+    # Ergebnis des Selbstupdates per Mail melden (ohne HUBIPLAN_SELBSTUPDATE: nichts)
+    "selbstupdate-melden": {
+        "task": "core.update_check.selbstupdate_melden",
+        "schedule": 2 * 60.0,
+    },
 }
 
 # Warteschlangen und Grenzen (Gesamtaudit 15.11., PF-08): Ein Worker mit zwei Plätzen erledigte

@@ -5236,6 +5236,18 @@ msgstr "This version is not available as an update."
 msgid "Es läuft schon eine Aktualisierung."
 msgstr "An update is already running."
 
+msgid "Für dieses Update ist eine Sicherung vorher nötig."
+msgstr "This update needs a backup first."
+
+msgid ""
+"Dieses Update braucht Schritte von Hand. Bitte erst bestätigen, dass sie "
+"erledigt sind."
+msgstr ""
+"This update needs manual steps. Please confirm first that they are done."
+
+msgid "Für den laufenden Stand gibt es keinen Rückweg mehr."
+msgstr "There is no longer a way back for the running version."
+
 msgid "Rolleninhaber in den {pl_dat}"
 msgstr "Role holders in the {pl_dat}"
 

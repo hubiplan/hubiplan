@@ -218,7 +218,13 @@ describe('Neuigkeiten', () => {
     await user.type(screen.getByLabelText('Dein Passwort zur Bestätigung'), 'geheim-test')
     await user.click(button)
     expect(await screen.findByText(/Die Aktualisierung läuft/)).toBeVisible()
-    expect(sent).toEqual({ version: '2026.12.0', password: 'geheim-test' })
+    // Ohne Plan (ältere Antwort) gilt die Sicherung als nötig
+    expect(sent).toEqual({
+      version: '2026.12.0',
+      password: 'geheim-test',
+      backup: true,
+      manual_done: false,
+    })
     expect(screen.queryByRole('button', { name: /aktualisieren/ })).toBeNull()
   })
 

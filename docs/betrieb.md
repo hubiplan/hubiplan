@@ -1466,14 +1466,33 @@ der `.env` und einmal ausrollen. Nötig sind systemd, `git` und `ssh-keygen` auf
   - er den laufenden Stand enthält (kein Rückschritt),
   - genug Platz zum Bauen da ist und keine Sperre (`/opt/hubiplan.sperre`) besteht.
 
-  Dann sichert er die Datenbank über den Backup-Dienst und rollt aus wie `deploy.sh`
-  (`server-setup.sh` mit automatischem Rückweg). Meldet die Sicherung „unvollständig“ (Dateien
-  oder Schlüsselkopie fehlen), rollt er nicht aus. Ergebnis in `ergebnis` (in HUBIplan
+  Steht im Changelog seit dem laufenden Stand „Von Hand nötig“ (scripts/release.py, Feld
+  „Von Hand“ der PR-Vorlage), rollt er erst aus, wenn der Betreiber die Schritte erledigt und
+  `HUBIPLAN_VON_HAND_ERLEDIGT=<Version>` in die `.env` eingetragen hat (wirkt ohne Neustart).
+
+  Dann sichert er über den Backup-Dienst und rollt aus wie `deploy.sh` (`server-setup.sh` mit
+  automatischem Rückweg). Meldet die Sicherung „unvollständig“ (Dateien oder Schlüsselkopie
+  fehlen), rollt er nicht aus. Die Sicherung lässt sich in der Oberfläche abwählen
+  (`sicherung=nein` im Auftrag); der Aktualisierer sichert trotzdem, wenn seit dem laufenden
+  Stand „Kein Rückweg“ im Changelog steht, mehr als ein Release dazukommt oder die letzte
+  vollständige Sicherung (Statusdatei des Backup-Dienstes) älter als 24 Stunden ist. Ohne
+  Sicherung steht „(ohne Sicherung)“ im Ergebnis und im Rollout-Protokoll. Ergebnis in `ergebnis` (in HUBIplan
   sichtbar), Ausgaben in `ausrollen.log` und `sicherung.log` im Ordner
   `/opt/hubiplan-aktualisierung.root` (nur root), eine Zeile im Rollout-Protokoll. Im
   Auftragsordner, der dem Backend gehört, schreibt der Aktualisierer keine Datei direkt; er
   legt das Ergebnis nur per Umbenennen hinein. Der root-Ordner muss auf demselben
   Dateisystem liegen wie der Auftragsordner.
+- **Rückweg:** Nach einem Update um höchstens ein Release ohne „Kein Rückweg“ vermerkt der
+  Aktualisierer den Rückweg (`rueckweg` im root-Ordner, eine Anzeige im Auftragsordner). Sieben
+  Tage lang bietet Plattform › Version dann „Zurück auf …“ an; der Auftrag `aktion=zurueck`
+  führt `deploy/zurueck.sh` aus, aber nur, wenn noch genau die Fassungen laufen bzw. in
+  `/opt/hubiplan.vorher` liegen, die das Update hinterlassen hat. Ausgaben in `zurueck.log`.
+- **Abgebrochene Läufe:** Endet ein Lauf hart (Neustart, `kill -9`, Speicher), meldet der nächste
+  Lauf „hart abgebrochen“ in HUBIplan und im Rollout-Protokoll, räumt aber nichts auf. Der
+  Betreiber prüft dann, welche Fassung läuft (`.fassung`, `docker compose ps`), und entfernt
+  erst danach eine liegengebliebene Sperre.
+- **Ergebnis-Mail:** `worker-zeitplan` liest das Ergebnis (nur lesend eingebunden) und schickt
+  es einmal per Mail an die Empfänger der Alarm-Mails (`core.update_check.selbstupdate_melden`).
 - Ausschalten: `HUBIPLAN_SELBSTUPDATE=0` und einmal ausrollen; `server-setup.sh` schaltet den
   Timer dann ab.
 

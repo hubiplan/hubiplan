@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Prüft deploy/aktualisierer/aktualisierer.sh (Selbstupdate) mit einem Wegwerf-Repository:
-# Signatur, Rückschritt, Sperre, ungültige Aufträge, Ergebnis und Protokoll. Docker, systemd
+# Signatur, Rückschritt, Sperre, ungültige Aufträge, Ergebnis und Protokoll, Sicherung nach
+# Wunsch mit Untergrenze, „Von Hand nötig“, Rückweg und abgebrochene Läufe. Docker, systemd
 # und das echte Ausrollen ersetzt ein Platzhalter (HUBIPLAN_SETUP). Aufruf aus scripts/test.sh:
 #   scripts/pruefe-aktualisierer.sh <Ordner mit deploy/aktualisierer>
 set -euo pipefail
@@ -131,15 +132,17 @@ pruefe "  kein Auftrag im root-Ordner übrig" "$([ -e "$T/auftrag.root/auftrag.l
 git -C "$T/repo" rev-parse v2026.11.0^{commit} > "$ZIEL/.fassung"
 cat > "$T/compose" << 'SH'
 #!/usr/bin/env bash
-# Platzhalter für „docker compose“: backup.sh gelingt, Marker nach Wunsch
+# Platzhalter für „docker compose“: backup.sh gelingt (und wird vermerkt), Marker nach Wunsch,
+# Statusdatei des Backups nur mit STATUS_ALTER (Sekunden seit der letzten vollständigen)
 case "$*" in
-    *backup.sh*) exit 0 ;;
+    *backup.sh*) echo backup >> "$COMPOSE_LOG" ;;
     *unvollstaendig*) [ ! -e "$MARKER" ] ;;
+    *status*) [ -z "${STATUS_ALTER:-}" ] || printf 'state=ok\nlast_ok=%s\n' "$(($(date +%s) - STATUS_ALTER))" ;;
     *) exit 0 ;;
 esac
 SH
 chmod +x "$T/compose"
-export HUBIPLAN_COMPOSE="$T/compose" MARKER="$T/unvollstaendig"
+export HUBIPLAN_COMPOSE="$T/compose" MARKER="$T/unvollstaendig" COMPOSE_LOG="$T/compose.log"
 unset HUBIPLAN_OHNE_SICHERUNG
 touch "$T/unvollstaendig"
 lauf "2026.12.0"
@@ -148,6 +151,128 @@ pruefe "  dabei nichts ausgerollt" "$([ -f "$T/setup.lauf" ] && echo ja || echo 
 rm -f "$T/unvollstaendig"
 lauf "2026.12.0"
 pruefe "vollständige Sicherung: ausgerollt" "$(status)" ok
+
+# --- Etappe 1 (konzepte/update-ueber-weboberflaeche.md): Marken im Changelog, Sicherung nach
+# Wunsch mit Untergrenze, Rückweg, abgebrochene Läufe ---
+# Weitere Releases mit Changelog: 2027.1.0 (Von Hand nötig), 2027.1.1, 2027.1.2 (Kein Rückweg)
+changelog() {
+    printf '%s\n\n' "$1" | cat - "$T/repo/CHANGELOG.md" 2> /dev/null > "$T/cl.neu" || true
+    mv "$T/cl.neu" "$T/repo/CHANGELOG.md"
+    "${G[@]}" -C "$T/repo" add CHANGELOG.md
+    "${G[@]}" -C "$T/repo" commit -q -m "$2"
+    "${G[@]}" -C "$T/repo" -c user.signingkey="$T/schluessel.pub" tag -s -m "$2" "v$2"
+}
+changelog "## 2027.1.0 (2027-01-05)
+
+> **Von Hand nötig:** neuer Eintrag in der .env" 2027.1.0
+changelog "## 2027.1.1 (2027-01-12)
+
+- Kleinigkeit" 2027.1.1
+changelog "## 2027.1.2 (2027-01-19)
+
+> **Kein Rückweg über deploy/zurueck.sh – vorher eine Sicherung anlegen.**" 2027.1.2
+sha() { git -C "$T/repo" rev-parse "v$1^{commit}"; }
+auftrag() {
+    rm -f "$T/auftrag/ergebnis" "$T/setup.lauf" "$COMPOSE_LOG"
+    printf '%s\n' "$@" > "$T/auftrag/auftrag"
+    bash "$QUELLE_SKRIPT" "$ZIEL" > /dev/null 2>&1 || true
+}
+gesichert() { [ -s "$COMPOSE_LOG" ] && echo ja || echo nein; }
+text() { sed -n 's/^text=//p' "$T/auftrag/ergebnis" 2> /dev/null; }
+
+echo "Etappe 1:"
+sha 2026.12.0 > "$ZIEL/.fassung"
+auftrag version=2027.1.0
+pruefe "Von Hand nötig: abgelehnt" "$(status)" fehler
+pruefe "  dabei nichts ausgerollt" "$([ -f "$T/setup.lauf" ] && echo ja || echo nein)" nein
+echo "HUBIPLAN_VON_HAND_ERLEDIGT=2027.1.0" >> "$ZIEL/.env"
+auftrag version=2027.1.0 sicherung=nein
+pruefe "Von Hand bestätigt: ausgerollt" "$(status)" ok
+pruefe "  Wunsch ohne Sicherung, aber kein Backup-Stand: gesichert" "$(gesichert)" ja
+
+# Ein Release weiter, frische Sicherung: Wunsch „ohne“ gilt
+sha 2027.1.0 > "$ZIEL/.fassung"
+echo 2027.1.0 > "$ZIEL/.version"
+export STATUS_ALTER=3600
+auftrag version=2027.1.1 sicherung=nein
+pruefe "ohne Sicherung erlaubt: ausgerollt" "$(status)" ok
+pruefe "  nicht gesichert" "$(gesichert)" nein
+pruefe "  im Ergebnis vermerkt" "$(text)" "v2027.1.1 läuft. (ohne Sicherung)"
+pruefe "  im Protokoll vermerkt" "$(tail -n1 "$ZIEL.protokoll" | cut -d ' ' -f 4-)" "selbstupdate ausgerollt (ohne Sicherung)"
+pruefe "  Rückweg angeboten" "$(sed -n 's/^version=//p' "$T/auftrag/rueckweg" 2> /dev/null)" 2027.1.0
+pruefe "  Rückweg-Vermerk nur für root" "$([ -f "$T/auftrag.root/rueckweg" ] && echo ja || echo nein)" ja
+auftrag version=2027.1.1 sicherung=ja
+pruefe "Wunsch mit Sicherung: gesichert" "$(gesichert)" ja
+
+# Alte Sicherung: Pflicht
+STATUS_ALTER=$((30 * 3600))
+sha 2027.1.0 > "$ZIEL/.fassung"
+auftrag version=2027.1.1 sicherung=nein
+pruefe "Sicherung älter als 24 h: trotzdem gesichert" "$(gesichert)" ja
+STATUS_ALTER=3600
+# Zwei Releases Sprung: Pflicht, kein Rückweg
+sha 2026.12.0 > "$ZIEL/.fassung"
+echo "HUBIPLAN_VON_HAND_ERLEDIGT=2027.1.1" >> "$ZIEL/.env"
+auftrag version=2027.1.1 sicherung=nein
+pruefe "mehr als ein Release: ausgerollt" "$(status)" ok
+pruefe "  trotzdem gesichert" "$(gesichert)" ja
+pruefe "  kein Rückweg angeboten" "$([ -e "$T/auftrag/rueckweg" ] && echo ja || echo nein)" nein
+# Kein Rückweg: Pflicht
+sha 2027.1.1 > "$ZIEL/.fassung"
+auftrag version=2027.1.2 sicherung=nein
+pruefe "Kein Rückweg: ausgerollt" "$(status)" ok
+pruefe "  trotzdem gesichert" "$(gesichert)" ja
+pruefe "  kein Rückweg angeboten" "$([ -e "$T/auftrag/rueckweg" ] && echo ja || echo nein)" nein
+
+# Ungültige Felder
+auftrag version=2027.1.2 sicherung=vielleicht
+pruefe "ungültiger Sicherungswunsch abgelehnt" "$(status)" fehler
+auftrag aktion=loeschen
+pruefe "ungültige Aktion abgelehnt" "$(status)" fehler
+
+# Rückweg: nach einem Update um ein Release (Platzhalter tauscht nicht, also von Hand)
+sha 2027.1.0 > "$ZIEL/.fassung"
+echo 2027.1.0 > "$ZIEL/.version"
+auftrag version=2027.1.1 sicherung=nein
+mkdir -p "$ZIEL.vorher"
+sha 2027.1.0 > "$ZIEL.vorher/.fassung"
+sha 2027.1.1 > "$ZIEL/.fassung"
+export HUBIPLAN_ZURUECK="echo zurueck > '$T/zurueck.lauf'"
+cp "$T/auftrag.root/rueckweg" "$T/rueckweg.kopie"
+sha 2027.1.2 > "$ZIEL/.fassung"
+auftrag aktion=zurueck
+pruefe "Rückweg nach anderem Ausrollen abgelehnt" "$(status)" fehler
+pruefe "  nicht zurückgegangen" "$([ -f "$T/zurueck.lauf" ] && echo ja || echo nein)" nein
+pruefe "  Rückweg nicht mehr angeboten" "$([ -e "$T/auftrag/rueckweg" ] && echo ja || echo nein)" nein
+cp "$T/rueckweg.kopie" "$T/auftrag.root/rueckweg"
+sha 2027.1.1 > "$ZIEL/.fassung"
+mkdir "$ZIEL.sperre"
+auftrag aktion=zurueck
+pruefe "Rückweg beachtet die Sperre" "$(status)" fehler
+rmdir "$ZIEL.sperre"
+auftrag aktion=zurueck
+pruefe "Rückweg ausgeführt" "$(status)" ok
+pruefe "  zurueck.sh gelaufen" "$(cat "$T/zurueck.lauf" 2> /dev/null)" zurueck
+pruefe "  Ergebnis nennt die Version" "$(text)" "Zurück auf 2027.1.0."
+auftrag aktion=zurueck
+pruefe "zweiter Rückweg abgelehnt" "$(status)" fehler
+# Abgelaufene Frist
+sed 's/^zeit=.*/zeit=1000/' "$T/rueckweg.kopie" > "$T/auftrag.root/rueckweg"
+rm -f "$T/zurueck.lauf"
+auftrag aktion=zurueck
+pruefe "Rückweg nach 7 Tagen abgelehnt" "$(status)" fehler
+pruefe "  nicht zurückgegangen" "$([ -f "$T/zurueck.lauf" ] && echo ja || echo nein)" nein
+
+# Hart abgebrochener Lauf: übernommener Auftrag liegt noch im root-Ordner
+rm -f "$T/auftrag/ergebnis"
+echo version=2027.1.2 > "$T/auftrag.root/auftrag.laeuft"
+: > "$T/auftrag/auftrag.laeuft"
+bash "$QUELLE_SKRIPT" "$ZIEL" > /dev/null 2>&1 || true
+pruefe "abgebrochener Lauf gemeldet" "$(status)" fehler
+pruefe "  Anzeige „läuft“ beendet" "$([ -e "$T/auftrag/auftrag.laeuft" ] && echo ja || echo nein)" nein
+pruefe "  im Protokoll" "$(tail -n1 "$ZIEL.protokoll" | cut -d ' ' -f 3-)" "2027.1.2 selbstupdate abgebrochen"
+bash "$QUELLE_SKRIPT" "$ZIEL" > /dev/null 2>&1 || true
+pruefe "  nur einmal gemeldet" "$(grep -c abgebrochen "$ZIEL.protokoll")" 1
 
 [ "$FEHLER" = 0 ] || { echo "Aktualisierer: Fehler" >&2; exit 1; }
 echo "Aktualisierer: ok"
