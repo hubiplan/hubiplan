@@ -89,7 +89,9 @@ Braucht eine tiefere Schicht etwas aus einer höheren, meldet sich die höhere b
 Aufgaben, Geräte, Mitgliederbereich, Verbund und die Anmeldung für andere Dienste hängen sich in
 ihrer `signals.py` an. Ebenso melden die Fachmodule ihre Einrichtungspunkte in ihrer `apps.py`
 bei `organizations/setup_status.py` an (`setup.py` je Modul), und die Rundschreiben melden dem
-Postausgang ihre zugesagten Mails für die Stundengrenze (`outbox/rate.py`). Zugänge außerhalb der
+Postausgang ihre zugesagten Mails für die Stundengrenze (`outbox/rate.py`). Push an die App schicken die
+Fachmodule ebenfalls über den Postausgang (`outbox/push.py`); den Versand meldet der Bereich
+`devices` dort an, so hängt kein Fachmodul an den Geräten. Zugänge außerhalb der
 Rollen (Mitgliederbereich, Anmeldung für andere Dienste, KI-Assistenten) melden ihre Bereiche bei
 `access/elsewhere.py` an, der Mitgliederbereich seine Zugänge bei den Konten
 (`accounts/member_access.py`) und die Datenübernahme den Export für die Ausgliederung beim Verbund. Die Modulverwaltung

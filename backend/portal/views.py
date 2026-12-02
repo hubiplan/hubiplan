@@ -275,7 +275,7 @@ class ChangeRequestDecisionView(_ClubMixin, APIView):
         cr.decided_by = request.user
         cr.decided_at = timezone.now()
         cr.save()
-        from devices.push import notify_membership
+        from outbox.push import notify_membership
 
         accepted = cr.status == ChangeRequest.Status.ACCEPTED
         notify_membership(

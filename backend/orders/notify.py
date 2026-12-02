@@ -28,7 +28,7 @@ def push_data(campaign: OrderCampaign) -> dict:
 
 
 def send(campaign_id: int) -> int:
-    from devices.push import app_accesses, send_to_user
+    from outbox.push import app_accesses, send_to_user
     from portal.models import PortalAccess
 
     with rls_bypass():

@@ -6,7 +6,6 @@
 
 Importe in Funktionen: 1869
 
-admission -> devices
 admission -> portal
 admission -> website
 billing -> admission
@@ -22,7 +21,6 @@ changes -> billing
 changes -> music
 changes -> portal
 changes -> todos
-circulars -> devices
 circulars -> greetings
 circulars -> peering
 circulars -> portal
@@ -41,7 +39,6 @@ documents -> todos
 entries -> portal
 events -> circulars
 events -> competitions
-events -> devices
 events -> finance
 events -> helpers
 events -> meetings
@@ -52,7 +49,6 @@ events -> registrations
 events -> surveys
 events -> website
 exchange -> competitions
-expenses -> devices
 expenses -> portal
 feeproofs -> portal
 finance -> billing
@@ -107,9 +103,7 @@ members -> training
 members -> website
 music -> portal
 obligations -> meetings
-orders -> devices
 orders -> portal
-pinboard -> devices
 pinboard -> portal
 places -> competitions
 places -> events
@@ -123,9 +117,7 @@ qualifications -> members
 registrations -> circulars
 registrations -> website
 statutes -> exchange
-surveys -> devices
 surveys -> portal
-todos -> devices
 todos -> materials
 todos -> music
 todos -> peering
