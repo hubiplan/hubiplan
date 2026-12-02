@@ -368,3 +368,229 @@ def test_teil_storno_gibt_aufgeteilte_auslage_nicht_frei(s):
         assert row.receipt_id is None
         assert Receipt.objects.filter(booking=head, file=row.file.name).exists()
         assert services.file_is_booking_receipt(row)
+
+
+def einstellungen(s, **felder):
+    from expenses.models import ExpenseSettings
+
+    with tenant_context(s["org"].pk):
+        cfg = services.settings_for(s["org"])
+        ExpenseSettings.objects.filter(pk=cfg.pk).update(**felder)
+
+
+def test_rueckfrage_antwort_und_ablehnung(s):
+    claim = einreichen(s)
+    url = f"{s['url']}{claim['id']}/"
+    # Rückfrage braucht einen Text und den aktuellen Stand
+    assert s["kasse"].post(url + "ask/", {"text": "?"}, content_type=JSON).status_code == 400
+    veraltet = {"text": "Bitte den Kassenbon nachreichen", "version": claim["version"] + 5}
+    assert s["kasse"].post(url + "ask/", veraltet, content_type=JSON).status_code == 400
+    frage = ok(
+        s["kasse"].post(
+            url + "ask/", {"text": "Bitte den Kassenbon nachreichen"}, content_type=JSON
+        )
+    )
+    assert frage["status"] == "question"
+    # Ohne Rückfrage keine Antwort, mit Rückfrage geht der Antrag erneut zur Prüfung
+    portal = f"{s['portal']}{claim['id']}/"
+    antwort = ok(s["anna"].post(portal + "answer/", {"text": "Bon liegt bei"}, content_type=JSON))
+    assert antwort["status"] == "submitted"
+    assert (
+        s["anna"].post(portal + "answer/", {"text": "noch mal"}, content_type=JSON).status_code
+        == 400
+    )
+    # Ablehnen nur mit Grund; danach weder ablehnen noch zurückziehen
+    assert s["kasse"].post(url + "reject/", {"reason": ""}, content_type=JSON).status_code == 400
+    abgelehnt = ok(
+        s["kasse"].post(url + "reject/", {"reason": "Kein Vereinszweck"}, content_type=JSON)
+    )
+    assert (abgelehnt["status"], abgelehnt["reject_reason"]) == ("rejected", "Kein Vereinszweck")
+    assert (
+        s["kasse"].post(url + "reject/", {"reason": "doppelt"}, content_type=JSON).status_code
+        == 400
+    )
+    assert s["anna"].post(portal + "withdraw/", {}, content_type=JSON).status_code == 400
+    assert s["kasse"].post(url + "approve/", {}, content_type=JSON).status_code == 400
+
+
+def test_zurueckziehen_loescht_entwurf_und_beendet_antrag(s):
+    entwurf = ok(
+        s["anna"].post(
+            s["portal"], {"purpose": "Noch offen", "lines": '[{"amount": "5"}]'}, **key()
+        ),
+        (200, 201),
+    )
+    r = s["anna"].post(f"{s['portal']}{entwurf['id']}/withdraw/", {}, content_type=JSON)
+    assert r.status_code == 204
+    with tenant_context(s["org"].pk):
+        assert not ExpenseClaim.objects.filter(pk=entwurf["id"]).exists()
+    claim = einreichen(s)
+    weg = ok(s["anna"].post(f"{s['portal']}{claim['id']}/withdraw/", {}, content_type=JSON))
+    assert weg["status"] == "withdrawn"
+    # Die Nummer bleibt, die Kasse kann nichts mehr freigeben
+    assert weg["number"] == claim["number"]
+    url = f"{s['url']}{claim['id']}/"
+    assert s["kasse"].post(url + "approve/", {}, content_type=JSON).status_code == 400
+    # Freigegeben lässt sich nicht mehr zurückziehen
+    zweiter = einreichen(s, amount="12.00")
+    ok(s["kasse"].post(f"{s['url']}{zweiter['id']}/approve/", {}, content_type=JSON))
+    r = s["anna"].post(f"{s['portal']}{zweiter['id']}/withdraw/", {}, content_type=JSON)
+    assert r.status_code == 400
+
+
+def test_zweite_freigabe_ab_grenze_durch_andere_person(s):
+    einstellungen(s, second_from=Decimal("100.00"))
+    claim = einreichen(s, amount="150.00")
+    url = f"{s['url']}{claim['id']}/"
+    erste = ok(s["kasse"].post(url + "approve/", {}, content_type=JSON))
+    assert erste["status"] == "submitted"
+    # Dieselbe Person gibt nicht zweimal frei, und die zweite ändert den Betrag nicht
+    assert s["kasse"].post(url + "approve/", {}, content_type=JSON).status_code == 400
+    weniger = {"amount": "120.00", "reason": "Pfand abgezogen"}
+    assert s["zweite"].post(url + "approve/", weniger, content_type=JSON).status_code == 400
+    fertig = ok(s["zweite"].post(url + "approve/", {}, content_type=JSON))
+    assert fertig["status"] == "approved"
+    with tenant_context(s["org"].pk):
+        row = ExpenseClaim.objects.get(pk=claim["id"])
+        assert row.approved_by_id == s["kasse_user"].pk
+        assert row.second_by_id != row.approved_by_id
+
+
+def test_untereinheit_bestaetigt_sachlich_vor_der_freigabe(s, api):
+    from members.models import DepartmentRoleHolder
+    from organizations.models import Department, DepartmentRole
+    from portal.models import PortalAccess
+
+    org = s["org"]
+    org.department_access_enabled = True
+    org.save()
+    with tenant_context(org.pk):
+        zug = Department.objects.create(
+            self_managed=True, organization=org, name="Jägerzug", short_name="Jäger"
+        )
+        andere = Department.objects.create(
+            self_managed=True, organization=org, name="Grenadiere", short_name="Gren"
+        )
+    einstellungen(s, confirm_departments=[zug.pk])
+    max_ = make_member(org, "Max", "Muster", departments=[zug])
+    rolle = DepartmentRole.objects.create(
+        department=zug, name="Zugführer", permissions=["expenses.view", "expenses.edit"]
+    )
+    DepartmentRoleHolder.objects.create(
+        organization=org, membership=max_, role=rolle, valid_from=datetime.date(2020, 1, 1)
+    )
+    zf_user = make_user("zugfuehrer-auslagen@example.org")
+    PortalAccess.objects.create(organization=org, membership=max_, user=zf_user)
+    zf = api(zf_user)
+    dept = f"/api/depts/{zug.pk}/expenses/"
+
+    claim = einreichen(s, department=str(zug.pk))
+    url = f"{s['url']}{claim['id']}/"
+    # Die Kasse gibt erst nach der sachlichen Bestätigung frei
+    r = s["kasse"].post(url + "approve/", {}, content_type=JSON)
+    assert r.status_code == 400
+    assert "Jägerzug" in r.content.decode()
+    liste = ok(zf.get(dept))
+    assert (liste["waiting"], [c["id"] for c in liste["claims"]]) == (1, [claim["id"]])
+    detail = ok(zf.get(f"{dept}{claim['id']}/"))
+    assert (detail["can_confirm"], detail["confirm_unit"]) == (True, "Jägerzug")
+    # Eine fremde Untereinheit sieht die Auslage nicht
+    assert zf.get(f"/api/depts/{andere.pk}/expenses/").status_code == 404
+    assert zf.post(f"{dept}{claim['id']}/unbekannt/", {}, content_type=JSON).status_code == 404
+    bestaetigt = ok(zf.post(f"{dept}{claim['id']}/confirm/", {}, content_type=JSON))
+    assert (bestaetigt["status"], bestaetigt["needs_confirm"]) == ("confirmed", False)
+    assert zf.post(f"{dept}{claim['id']}/confirm/", {}, content_type=JSON).status_code == 400
+    assert ok(s["kasse"].post(url + "approve/", {}, content_type=JSON))["status"] == "approved"
+
+
+def test_untereinheit_kann_zurueckfragen(s, api):
+    from members.models import DepartmentRoleHolder
+    from organizations.models import Department, DepartmentRole
+    from portal.models import PortalAccess
+
+    org = s["org"]
+    org.department_access_enabled = True
+    org.save()
+    with tenant_context(org.pk):
+        zug = Department.objects.create(
+            self_managed=True, organization=org, name="Jägerzug", short_name="Jäger"
+        )
+    einstellungen(s, confirm_departments=[zug.pk])
+    max_ = make_member(org, "Max", "Muster", departments=[zug])
+    rolle = DepartmentRole.objects.create(
+        department=zug, name="Zugführer", permissions=["expenses.view"]
+    )
+    DepartmentRoleHolder.objects.create(
+        organization=org, membership=max_, role=rolle, valid_from=datetime.date(2020, 1, 1)
+    )
+    nur_lesen = make_user("zug-lesen@example.org")
+    PortalAccess.objects.create(organization=org, membership=max_, user=nur_lesen)
+    claim = einreichen(s, department=str(zug.pk))
+    dept = f"/api/depts/{zug.pk}/expenses/{claim['id']}/"
+    leser = api(nur_lesen)
+    assert ok(leser.get(dept))["can_confirm"] is False
+    assert leser.post(dept + "confirm/", {}, content_type=JSON).status_code == 403
+    rolle.permissions = ["expenses.view", "expenses.edit"]
+    rolle.save()
+    frage = ok(leser.post(dept + "ask/", {"text": "Wofür genau?"}, content_type=JSON))
+    assert frage["status"] == "question"
+
+
+def test_verzicht_wird_zuwendung(s):
+    org = s["org"]
+    org.enabled_modules = sorted({*org.enabled_modules, "donations"})
+    org.save()
+    claim = einreichen(s, amount="30.00")
+    portal = f"{s['portal']}{claim['id']}/"
+    ok(s["kasse"].post(f"{s['url']}{claim['id']}/approve/", {}, content_type=JSON))
+    # Ohne Beschluss des Vorstands kein Verzicht
+    assert s["anna"].post(portal + "waive/", {}, content_type=JSON).status_code == 400
+    einstellungen(
+        s,
+        waiver_basis="Vorstandsbeschluss",
+        waiver_basis_date=timezone.localdate() - datetime.timedelta(days=30),
+    )
+    verzicht = ok(s["anna"].post(portal + "waive/", {}, content_type=JSON))
+    assert verzicht["status"] == "waived"
+    from finance.models import Donation
+
+    with tenant_context(org.pk):
+        spende = Donation.objects.get(organization=org)
+        assert (spende.amount, spende.waiver) == (Decimal("30.00"), True)
+        assert ExpenseClaim.objects.get(pk=claim["id"]).payee == {}
+    assert s["anna"].post(portal + "waive/", {}, content_type=JSON).status_code == 400
+
+
+def test_aufbewahrung_loescht_belege_eckdaten_und_alte_entwuerfe(s):
+    claim = einreichen(s)
+    ok(
+        s["kasse"].post(
+            f"{s['url']}{claim['id']}/reject/", {"reason": "Kein Vereinszweck"}, content_type=JSON
+        )
+    )
+    entwurf = ok(
+        s["anna"].post(
+            s["portal"], {"purpose": "Vergessen", "lines": '[{"amount": "5"}]'}, **key()
+        ),
+        (200, 201),
+    )
+    jetzt = timezone.now()
+    # Nach einem halben Jahr: Belege und Bankdaten weg, Eckdaten bleiben; alte Entwürfe weg
+    halb = services.purge(jetzt + datetime.timedelta(days=services.PURGE_FILES_DAYS + 1))
+    assert halb == {"files": 1, "claims": 0, "drafts": 1}
+    with tenant_context(s["org"].pk):
+        row = ExpenseClaim.objects.get(pk=claim["id"])
+        assert (row.files.count(), row.payee) == (0, {})
+        assert row.files_purged_at is not None
+        assert not ExpenseClaim.objects.filter(pk=entwurf["id"]).exists()
+    # Ein zweiter Lauf ändert nichts mehr
+    assert services.purge(jetzt + datetime.timedelta(days=200)) == {
+        "files": 0,
+        "claims": 0,
+        "drafts": 0,
+    }
+    # Nach Ende des Folgejahres auch die Eckdaten
+    spaeter = jetzt + datetime.timedelta(days=800)
+    assert services.purge(spaeter)["claims"] == 1
+    with tenant_context(s["org"].pk):
+        assert not ExpenseClaim.objects.filter(pk=claim["id"]).exists()
