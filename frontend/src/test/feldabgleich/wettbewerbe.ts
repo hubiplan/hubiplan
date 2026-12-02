@@ -14,7 +14,16 @@ export const fotoproben: (PhotoSamples)[] = [
 ]
 
 export const gaeste: (GuestAdult[])[] = [
- []
+ [],
+ [
+  {
+   "adult": false,
+   "club": "SV Nachbardorf",
+   "id": 19372,
+   "kind": "starter",
+   "name": "Gerd Gast"
+  }
+ ]
 ]
 
 export const liste: (Competition[])[] = [
@@ -30,13 +39,13 @@ export const liste: (Competition[])[] = [
    "fixed_order": false,
    "form": "rangliste",
    "generation": 0,
-   "id": 525,
+   "id": 1308,
    "location": "Schießstand am Schützenhaus",
    "lots": null,
    "occasion": "",
    "organizer": "",
    "own": true,
-   "series": 141,
+   "series": 335,
    "share_ranking": false,
    "starter_count": 28,
    "status": "endgueltig",
@@ -59,13 +68,13 @@ export const liste: (Competition[])[] = [
    "fixed_order": false,
    "form": "rangliste",
    "generation": 0,
-   "id": 526,
+   "id": 1309,
    "location": "Schießstand am Schützenhaus",
    "lots": null,
    "occasion": "",
    "organizer": "",
    "own": true,
-   "series": 141,
+   "series": 335,
    "share_ranking": false,
    "starter_count": 29,
    "status": "endgueltig",
@@ -88,7 +97,7 @@ export const liste: (Competition[])[] = [
    "fixed_order": false,
    "form": "rangliste",
    "generation": 0,
-   "id": 527,
+   "id": 1310,
    "location": "Schießstand am Schützenhaus",
    "lots": null,
    "occasion": "",
@@ -117,7 +126,7 @@ export const liste: (Competition[])[] = [
    "fixed_order": false,
    "form": "vogel",
    "generation": 0,
-   "id": 528,
+   "id": 1311,
    "location": "",
    "lots": null,
    "occasion": "",
@@ -146,7 +155,7 @@ export const liste: (Competition[])[] = [
    "fixed_order": false,
    "form": "rangliste",
    "generation": 0,
-   "id": 529,
+   "id": 1312,
    "location": "Beispielhausen",
    "lots": null,
    "occasion": "",
@@ -163,6 +172,40 @@ export const liste: (Competition[])[] = [
    "web_slug_auto": true,
    "website": "aus",
    "website_depth": "top3"
+  },
+  {
+   "certificate_template": 5,
+   "date": "2026-12-22",
+   "description": "",
+   "details": [
+    {
+     "label": "Startgeld",
+     "value": "5 €"
+    }
+   ],
+   "discipline": "Luftgewehr",
+   "drop_out": true,
+   "event": 7725,
+   "fixed_order": false,
+   "form": "rangliste",
+   "generation": 1,
+   "id": 1313,
+   "location": "",
+   "lots": 30,
+   "occasion": "",
+   "organizer": "",
+   "own": true,
+   "series": null,
+   "share_ranking": false,
+   "starter_count": 1,
+   "status": "vorbereitung",
+   "status_label": "Vorbereitung",
+   "title": "Frühjahrsprobe",
+   "total_shots": 10,
+   "web_slug": "fruehjahrsprobe-2026",
+   "web_slug_auto": true,
+   "website": "aus",
+   "website_depth": "top3"
   }
  ]
 ]
@@ -170,10 +213,10 @@ export const liste: (Competition[])[] = [
 export const mannschaften: (Team[])[] = [
  [
   {
-   "id": 5,
+   "id": 18,
    "members": [
-    8107,
-    8108
+    19370,
+    19371
    ],
    "name": "SV Musterstadt I",
    "sort_order": 1
@@ -185,1458 +228,1458 @@ export const mitglieder: (MemberChoice[])[] = [
  [
   {
    "birth_year": 2003,
-   "membership": 43196,
+   "membership": 86410,
    "name": "Anke Annahmer",
-   "unit": 4407,
+   "unit": 9076,
    "unit_name": "Batterie Donnerhall"
   },
   {
    "birth_year": 1996,
-   "membership": 43282,
+   "membership": 86496,
    "name": "Carsten Annahmer",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1964,
-   "membership": 43151,
+   "membership": 86365,
    "name": "Dennis Annahmer",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 2005,
-   "membership": 43101,
+   "membership": 86315,
    "name": "Emil Annahmer",
-   "unit": 4395,
+   "unit": 9064,
    "unit_name": "Grenadierzug Eichenlaub"
   },
   {
    "birth_year": 1997,
-   "membership": 43186,
+   "membership": 86400,
    "name": "Hannes Annahmer",
-   "unit": 4405,
+   "unit": 9074,
    "unit_name": "Zug Gut Schuss"
   },
   {
    "birth_year": 1995,
-   "membership": 43105,
+   "membership": 86319,
    "name": "Jakob Annahmer",
-   "unit": 4396,
+   "unit": 9065,
    "unit_name": "Grenadierzug Treue Kameraden"
   },
   {
    "birth_year": 1992,
-   "membership": 43205,
+   "membership": 86419,
    "name": "Kurt Annahmer",
-   "unit": 4407,
+   "unit": 9076,
    "unit_name": "Batterie Donnerhall"
   },
   {
    "birth_year": 1955,
-   "membership": 43160,
+   "membership": 86374,
    "name": "Nils Annahmer",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 1949,
-   "membership": 43108,
+   "membership": 86322,
    "name": "Theresa Annahmer",
-   "unit": 4396,
+   "unit": 9065,
    "unit_name": "Grenadierzug Treue Kameraden"
   },
   {
    "birth_year": 1969,
-   "membership": 43134,
+   "membership": 86348,
    "name": "Ulrich Annahmer",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 1975,
-   "membership": 43135,
+   "membership": 86349,
    "name": "Ulrich Annahmer",
-   "unit": 4400,
+   "unit": 9069,
    "unit_name": "Jägerzug Waldeslust"
   },
   {
    "birth_year": 1968,
-   "membership": 43211,
+   "membership": 86425,
    "name": "Viktor Annahmer",
-   "unit": 4408,
+   "unit": 9077,
    "unit_name": "Batterie Pulverdampf"
   },
   {
    "birth_year": 1980,
-   "membership": 43277,
+   "membership": 86491,
    "name": "Viktor Annahmer",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1950,
-   "membership": 43292,
+   "membership": 86506,
    "name": "Viktor Annahmer",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1954,
-   "membership": 43119,
+   "membership": 86333,
    "name": "Walter Annahmer",
-   "unit": 4397,
+   "unit": 9066,
    "unit_name": "Grenadierzug Frohsinn"
   },
   {
    "birth_year": 2005,
-   "membership": 43154,
+   "membership": 86368,
    "name": "Bruno Ausdenk",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 1952,
-   "membership": 43200,
+   "membership": 86414,
    "name": "Carsten Ausdenk",
-   "unit": 4407,
+   "unit": 9076,
    "unit_name": "Batterie Donnerhall"
   },
   {
    "birth_year": 1986,
-   "membership": 43138,
+   "membership": 86352,
    "name": "Felix Ausdenk",
-   "unit": 4400,
+   "unit": 9069,
    "unit_name": "Jägerzug Waldeslust"
   },
   {
    "birth_year": 2000,
-   "membership": 43110,
+   "membership": 86324,
    "name": "Greta Ausdenk",
-   "unit": 4396,
+   "unit": 9065,
    "unit_name": "Grenadierzug Treue Kameraden"
   },
   {
    "birth_year": 1967,
-   "membership": 43198,
+   "membership": 86412,
    "name": "Luise Ausdenk",
-   "unit": 4407,
+   "unit": 9076,
    "unit_name": "Batterie Donnerhall"
   },
   {
    "birth_year": 1987,
-   "membership": 43111,
+   "membership": 86325,
    "name": "Albert Ausgedachtler",
-   "unit": 4396,
+   "unit": 9065,
    "unit_name": "Grenadierzug Treue Kameraden"
   },
   {
    "birth_year": 1950,
-   "membership": 43240,
+   "membership": 86454,
    "name": "Bruno Ausgedachtler",
-   "unit": 4411,
+   "unit": 9080,
    "unit_name": "Reiterzug Hufeisen"
   },
   {
    "birth_year": 1964,
-   "membership": 43104,
+   "membership": 86318,
    "name": "Carsten Ausgedachtler",
-   "unit": 4396,
+   "unit": 9065,
    "unit_name": "Grenadierzug Treue Kameraden"
   },
   {
    "birth_year": 1972,
-   "membership": 43153,
+   "membership": 86367,
    "name": "Carsten Ausgedachtler",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 1981,
-   "membership": 43209,
+   "membership": 86423,
    "name": "Dennis Ausgedachtler",
-   "unit": 4408,
+   "unit": 9077,
    "unit_name": "Batterie Pulverdampf"
   },
   {
    "birth_year": 1986,
-   "membership": 43273,
+   "membership": 86487,
    "name": "Hanna Ausgedachtler",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1978,
-   "membership": 43148,
+   "membership": 86362,
    "name": "Hannes Ausgedachtler",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 1952,
-   "membership": 43093,
+   "membership": 86307,
    "name": "Ida Ausgedachtler",
-   "unit": 4395,
+   "unit": 9064,
    "unit_name": "Grenadierzug Eichenlaub"
   },
   {
    "birth_year": 1998,
-   "membership": 43137,
+   "membership": 86351,
    "name": "Klara Ausgedachtler",
-   "unit": 4400,
+   "unit": 9069,
    "unit_name": "Jägerzug Waldeslust"
   },
   {
    "birth_year": 1979,
-   "membership": 43267,
+   "membership": 86481,
    "name": "Kurt Ausgedachtler",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1947,
-   "membership": 43179,
+   "membership": 86393,
    "name": "Paula Ausgedachtler",
-   "unit": 4404,
+   "unit": 9073,
    "unit_name": "Zug Fröhliche Runde"
   },
   {
    "birth_year": 1992,
-   "membership": 43295,
+   "membership": 86509,
    "name": "Sven Ausgedachtler",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 2009,
-   "membership": 43099,
+   "membership": 86313,
    "name": "Walter Ausgedachtler",
-   "unit": 4395,
+   "unit": 9064,
    "unit_name": "Grenadierzug Eichenlaub"
   },
   {
    "birth_year": 1979,
-   "membership": 43290,
+   "membership": 86504,
    "name": "Bruno Beispielhoff",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1956,
-   "membership": 43229,
+   "membership": 86443,
    "name": "Dennis Beispielhoff",
-   "unit": 4411,
+   "unit": 9080,
    "unit_name": "Reiterzug Hufeisen"
   },
   {
    "birth_year": 2002,
-   "membership": 43176,
+   "membership": 86390,
    "name": "Frieda Beispielhoff",
-   "unit": 4404,
+   "unit": 9073,
    "unit_name": "Zug Fröhliche Runde"
   },
   {
    "birth_year": 2008,
-   "membership": 43162,
+   "membership": 86376,
    "name": "Hannes Beispielhoff",
-   "unit": 4402,
+   "unit": 9071,
    "unit_name": "Jägerzug Edelweiß"
   },
   {
    "birth_year": 1992,
-   "membership": 43252,
+   "membership": 86466,
    "name": "Klara Beispielhoff",
-   "unit": 4413,
+   "unit": 9082,
    "unit_name": "Zug Ins Schwarze"
   },
   {
    "birth_year": 1966,
-   "membership": 43281,
+   "membership": 86495,
    "name": "Klara Beispielhoff",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1959,
-   "membership": 43124,
+   "membership": 86338,
    "name": "Ludwig Beispielhoff",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 2002,
-   "membership": 43113,
+   "membership": 86327,
    "name": "Nora Beispielhoff",
-   "unit": 4396,
+   "unit": 9065,
    "unit_name": "Grenadierzug Treue Kameraden"
   },
   {
    "birth_year": 1986,
-   "membership": 43194,
+   "membership": 86408,
    "name": "Oskar Beispielhoff",
-   "unit": 4405,
+   "unit": 9074,
    "unit_name": "Zug Gut Schuss"
   },
   {
    "birth_year": 1983,
-   "membership": 43127,
+   "membership": 86341,
    "name": "Paul Beispielhoff",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 1991,
-   "membership": 43299,
+   "membership": 86513,
    "name": "Robert Beispielhoff",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 1954,
-   "membership": 43293,
+   "membership": 86507,
    "name": "Sven Beispielhoff",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1986,
-   "membership": 43181,
+   "membership": 86395,
    "name": "Yannick Beispielhoff",
-   "unit": 4404,
+   "unit": 9073,
    "unit_name": "Zug Fröhliche Runde"
   },
   {
    "birth_year": 1989,
-   "membership": 43309,
+   "membership": 86523,
    "name": "Anke Entwurfner",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 1989,
-   "membership": 43274,
+   "membership": 86488,
    "name": "Carsten Entwurfner",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1953,
-   "membership": 43152,
+   "membership": 86366,
    "name": "Jakob Entwurfner",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 1970,
-   "membership": 43204,
+   "membership": 86418,
    "name": "Nils Entwurfner",
-   "unit": 4407,
+   "unit": 9076,
    "unit_name": "Batterie Donnerhall"
   },
   {
    "birth_year": 1998,
-   "membership": 43096,
+   "membership": 86310,
    "name": "Oskar Entwurfner",
-   "unit": 4395,
+   "unit": 9064,
    "unit_name": "Grenadierzug Eichenlaub"
   },
   {
    "birth_year": 1988,
-   "membership": 43224,
+   "membership": 86438,
    "name": "Paul Entwurfner",
-   "unit": 4410,
+   "unit": 9079,
    "unit_name": "Reiterzug Steigbügel"
   },
   {
    "birth_year": 1971,
-   "membership": 43172,
+   "membership": 86386,
    "name": "Rita Entwurfner",
-   "unit": 4402,
+   "unit": 9071,
    "unit_name": "Jägerzug Edelweiß"
   },
   {
    "birth_year": 1957,
-   "membership": 43136,
+   "membership": 86350,
    "name": "Ulrich Entwurfner",
-   "unit": 4400,
+   "unit": 9069,
    "unit_name": "Jägerzug Waldeslust"
   },
   {
    "birth_year": 1944,
-   "membership": 43237,
+   "membership": 86451,
    "name": "Gregor Erdachtberg",
-   "unit": 4411,
+   "unit": 9080,
    "unit_name": "Reiterzug Hufeisen"
   },
   {
    "birth_year": 1945,
-   "membership": 43203,
+   "membership": 86417,
    "name": "Hannes Erdachtberg",
-   "unit": 4407,
+   "unit": 9076,
    "unit_name": "Batterie Donnerhall"
   },
   {
    "birth_year": 1948,
-   "membership": 43207,
+   "membership": 86421,
    "name": "Hannes Erdachtberg",
-   "unit": 4407,
+   "unit": 9076,
    "unit_name": "Batterie Donnerhall"
   },
   {
    "birth_year": 1984,
-   "membership": 43121,
+   "membership": 86335,
    "name": "Mia Erdachtberg",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 1962,
-   "membership": 43178,
+   "membership": 86392,
    "name": "Felix Exemplarius",
-   "unit": 4404,
+   "unit": 9073,
    "unit_name": "Zug Fröhliche Runde"
   },
   {
    "birth_year": 1974,
-   "membership": 43157,
+   "membership": 86371,
    "name": "Hanna Exemplarius",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 1984,
-   "membership": 43254,
+   "membership": 86468,
    "name": "Hanna Exemplarius",
-   "unit": 4414,
+   "unit": 9083,
    "unit_name": "Zug Zehner"
   },
   {
    "birth_year": 1998,
-   "membership": 43106,
+   "membership": 86320,
    "name": "Hannes Exemplarius",
-   "unit": 4396,
+   "unit": 9065,
    "unit_name": "Grenadierzug Treue Kameraden"
   },
   {
    "birth_year": 1995,
-   "membership": 43298,
+   "membership": 86512,
    "name": "Jakob Exemplarius",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 1968,
-   "membership": 43230,
+   "membership": 86444,
    "name": "Malte Exemplarius",
-   "unit": 4411,
+   "unit": 9080,
    "unit_name": "Reiterzug Hufeisen"
   },
   {
    "birth_year": 1945,
-   "membership": 43115,
+   "membership": 86329,
    "name": "Nils Exemplarius",
-   "unit": 4397,
+   "unit": 9066,
    "unit_name": "Grenadierzug Frohsinn"
   },
   {
    "birth_year": 1997,
-   "membership": 43125,
+   "membership": 86339,
    "name": "Robert Exemplarius",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 1965,
-   "membership": 43130,
+   "membership": 86344,
    "name": "Sven Exemplarius",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 1974,
-   "membership": 43223,
+   "membership": 86437,
    "name": "Sven Exemplarius",
-   "unit": 4410,
+   "unit": 9079,
    "unit_name": "Reiterzug Steigbügel"
   },
   {
    "birth_year": 1968,
-   "membership": 43236,
+   "membership": 86450,
    "name": "Bruno Fiktiwski",
-   "unit": 4411,
+   "unit": 9080,
    "unit_name": "Reiterzug Hufeisen"
   },
   {
    "birth_year": 1999,
-   "membership": 43146,
+   "membership": 86360,
    "name": "Carsten Fiktiwski",
-   "unit": 4400,
+   "unit": 9069,
    "unit_name": "Jägerzug Waldeslust"
   },
   {
    "birth_year": 1999,
-   "membership": 43166,
+   "membership": 86380,
    "name": "Dana Fiktiwski",
-   "unit": 4402,
+   "unit": 9071,
    "unit_name": "Jägerzug Edelweiß"
   },
   {
    "birth_year": 2001,
-   "membership": 43216,
+   "membership": 86430,
    "name": "Felix Fiktiwski",
-   "unit": 4408,
+   "unit": 9077,
    "unit_name": "Batterie Pulverdampf"
   },
   {
    "birth_year": 1977,
-   "membership": 43265,
+   "membership": 86479,
    "name": "Ingo Fiktiwski",
-   "unit": 4414,
+   "unit": 9083,
    "unit_name": "Zug Zehner"
   },
   {
    "birth_year": 1948,
-   "membership": 43208,
+   "membership": 86422,
    "name": "Jakob Fiktiwski",
-   "unit": 4408,
+   "unit": 9077,
    "unit_name": "Batterie Pulverdampf"
   },
   {
    "birth_year": 1977,
-   "membership": 43294,
+   "membership": 86508,
    "name": "Jakob Fiktiwski",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1962,
-   "membership": 43114,
+   "membership": 86328,
    "name": "Mia Fiktiwski",
-   "unit": 4397,
+   "unit": 9066,
    "unit_name": "Grenadierzug Frohsinn"
   },
   {
    "birth_year": 1953,
-   "membership": 43220,
+   "membership": 86434,
    "name": "Paul Fiktiwski",
-   "unit": 4410,
+   "unit": 9079,
    "unit_name": "Reiterzug Steigbügel"
   },
   {
    "birth_year": 1951,
-   "membership": 43288,
+   "membership": 86502,
    "name": "Rita Fiktiwski",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1977,
-   "membership": 43214,
+   "membership": 86428,
    "name": "Robert Fiktiwski",
-   "unit": 4408,
+   "unit": 9077,
    "unit_name": "Batterie Pulverdampf"
   },
   {
    "birth_year": 1983,
-   "membership": 43156,
+   "membership": 86370,
    "name": "Viktor Fiktiwski",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 1979,
-   "membership": 43311,
+   "membership": 86525,
    "name": "Karl Kassenprüfer",
-   "unit": 4395,
+   "unit": 9064,
    "unit_name": "Grenadierzug Eichenlaub"
   },
   {
    "birth_year": 1975,
-   "membership": 43174,
+   "membership": 86388,
    "name": "Albert Modellhaus",
-   "unit": 4404,
+   "unit": 9073,
    "unit_name": "Zug Fröhliche Runde"
   },
   {
    "birth_year": 1972,
-   "membership": 43260,
+   "membership": 86474,
    "name": "Carsten Modellhaus",
-   "unit": 4414,
+   "unit": 9083,
    "unit_name": "Zug Zehner"
   },
   {
    "birth_year": 1992,
-   "membership": 43175,
+   "membership": 86389,
    "name": "Gregor Modellhaus",
-   "unit": 4404,
+   "unit": 9073,
    "unit_name": "Zug Fröhliche Runde"
   },
   {
    "birth_year": 1962,
-   "membership": 43280,
+   "membership": 86494,
    "name": "Gregor Modellhaus",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1989,
-   "membership": 43184,
+   "membership": 86398,
    "name": "Ingo Modellhaus",
-   "unit": 4405,
+   "unit": 9074,
    "unit_name": "Zug Gut Schuss"
   },
   {
    "birth_year": 1972,
-   "membership": 43123,
+   "membership": 86337,
    "name": "Nils Modellhaus",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 1993,
-   "membership": 43284,
+   "membership": 86498,
    "name": "Oskar Modellhaus",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1971,
-   "membership": 43307,
+   "membership": 86521,
    "name": "Robert Modellhaus",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 1960,
-   "membership": 43275,
+   "membership": 86489,
    "name": "Viktor Modellhaus",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1984,
-   "membership": 43117,
+   "membership": 86331,
    "name": "Britta Musterfeld",
-   "unit": 4397,
+   "unit": 9066,
    "unit_name": "Grenadierzug Frohsinn"
   },
   {
    "birth_year": 1986,
-   "membership": 43188,
+   "membership": 86402,
    "name": "Britta Musterfeld",
-   "unit": 4405,
+   "unit": 9074,
    "unit_name": "Zug Gut Schuss"
   },
   {
    "birth_year": 1981,
-   "membership": 43189,
+   "membership": 86403,
    "name": "Carsten Musterfeld",
-   "unit": 4405,
+   "unit": 9074,
    "unit_name": "Zug Gut Schuss"
   },
   {
    "birth_year": 1960,
-   "membership": 43192,
+   "membership": 86406,
    "name": "Felix Musterfeld",
-   "unit": 4405,
+   "unit": 9074,
    "unit_name": "Zug Gut Schuss"
   },
   {
    "birth_year": 1948,
-   "membership": 43249,
+   "membership": 86463,
    "name": "Frieda Musterfeld",
-   "unit": 4413,
+   "unit": 9082,
    "unit_name": "Zug Ins Schwarze"
   },
   {
    "birth_year": 1958,
-   "membership": 43180,
+   "membership": 86394,
    "name": "Greta Musterfeld",
-   "unit": 4404,
+   "unit": 9073,
    "unit_name": "Zug Fröhliche Runde"
   },
   {
    "birth_year": 1947,
-   "membership": 43143,
+   "membership": 86357,
    "name": "Mia Musterfeld",
-   "unit": 4400,
+   "unit": 9069,
    "unit_name": "Jägerzug Waldeslust"
   },
   {
    "birth_year": 1951,
-   "membership": 43222,
+   "membership": 86436,
    "name": "Anke Musterkötter",
-   "unit": 4410,
+   "unit": 9079,
    "unit_name": "Reiterzug Steigbügel"
   },
   {
    "birth_year": 1964,
-   "membership": 43248,
+   "membership": 86462,
    "name": "Britta Musterkötter",
-   "unit": 4413,
+   "unit": 9082,
    "unit_name": "Zug Ins Schwarze"
   },
   {
    "birth_year": 2006,
-   "membership": 43253,
+   "membership": 86467,
    "name": "Carsten Musterkötter",
-   "unit": 4414,
+   "unit": 9083,
    "unit_name": "Zug Zehner"
   },
   {
    "birth_year": 1947,
-   "membership": 43259,
+   "membership": 86473,
    "name": "Dana Musterkötter",
-   "unit": 4414,
+   "unit": 9083,
    "unit_name": "Zug Zehner"
   },
   {
    "birth_year": 1999,
-   "membership": 43235,
+   "membership": 86449,
    "name": "Eva Musterkötter",
-   "unit": 4411,
+   "unit": 9080,
    "unit_name": "Reiterzug Hufeisen"
   },
   {
    "birth_year": 1954,
-   "membership": 43195,
+   "membership": 86409,
    "name": "Ida Musterkötter",
-   "unit": 4407,
+   "unit": 9076,
    "unit_name": "Batterie Donnerhall"
   },
   {
    "birth_year": 1996,
-   "membership": 43155,
+   "membership": 86369,
    "name": "Julia Musterkötter",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 1998,
-   "membership": 43308,
+   "membership": 86522,
    "name": "Kurt Musterkötter",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 1994,
-   "membership": 43142,
+   "membership": 86356,
    "name": "Malte Musterkötter",
-   "unit": 4400,
+   "unit": 9069,
    "unit_name": "Jägerzug Waldeslust"
   },
   {
    "birth_year": 1977,
-   "membership": 43197,
+   "membership": 86411,
    "name": "Malte Musterkötter",
-   "unit": 4407,
+   "unit": 9076,
    "unit_name": "Batterie Donnerhall"
   },
   {
    "birth_year": 1966,
-   "membership": 43112,
+   "membership": 86326,
    "name": "Nils Musterkötter",
-   "unit": 4396,
+   "unit": 9065,
    "unit_name": "Grenadierzug Treue Kameraden"
   },
   {
    "birth_year": 1955,
-   "membership": 43225,
+   "membership": 86439,
    "name": "Nils Musterkötter",
-   "unit": 4410,
+   "unit": 9079,
    "unit_name": "Reiterzug Steigbügel"
   },
   {
    "birth_year": 1984,
-   "membership": 43161,
+   "membership": 86375,
    "name": "Nora Musterkötter",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 1951,
-   "membership": 43238,
+   "membership": 86452,
    "name": "Paul Musterkötter",
-   "unit": 4411,
+   "unit": 9080,
    "unit_name": "Reiterzug Hufeisen"
   },
   {
    "birth_year": 1988,
-   "membership": 43217,
+   "membership": 86431,
    "name": "Rita Musterkötter",
-   "unit": 4408,
+   "unit": 9077,
    "unit_name": "Batterie Pulverdampf"
   },
   {
    "birth_year": 1956,
-   "membership": 43132,
+   "membership": 86346,
    "name": "Sven Musterkötter",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 1954,
-   "membership": 43128,
+   "membership": 86342,
    "name": "Theresa Musterkötter",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 1996,
-   "membership": 43303,
+   "membership": 86517,
    "name": "Anke Platzhalter-Berg",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 1977,
-   "membership": 43218,
+   "membership": 86432,
    "name": "Emil Platzhalter-Berg",
-   "unit": 4408,
+   "unit": 9077,
    "unit_name": "Batterie Pulverdampf"
   },
   {
    "birth_year": 1972,
-   "membership": 43141,
+   "membership": 86355,
    "name": "Gregor Platzhalter-Berg",
-   "unit": 4400,
+   "unit": 9069,
    "unit_name": "Jägerzug Waldeslust"
   },
   {
    "birth_year": 1956,
-   "membership": 43206,
+   "membership": 86420,
    "name": "Gregor Platzhalter-Berg",
-   "unit": 4407,
+   "unit": 9076,
    "unit_name": "Batterie Donnerhall"
   },
   {
    "birth_year": 1991,
-   "membership": 43262,
+   "membership": 86476,
    "name": "Klara Platzhalter-Berg",
-   "unit": 4414,
+   "unit": 9083,
    "unit_name": "Zug Zehner"
   },
   {
    "birth_year": 1958,
-   "membership": 43163,
+   "membership": 86377,
    "name": "Malte Platzhalter-Berg",
-   "unit": 4402,
+   "unit": 9071,
    "unit_name": "Jägerzug Edelweiß"
   },
   {
    "birth_year": 2003,
-   "membership": 43306,
+   "membership": 86520,
    "name": "Malte Platzhalter-Berg",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 1963,
-   "membership": 43268,
+   "membership": 86482,
    "name": "Viktor Platzhalter-Berg",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1988,
-   "membership": 43091,
+   "membership": 86305,
    "name": "Walter Platzhalter-Berg",
-   "unit": 4395,
+   "unit": 9064,
    "unit_name": "Grenadierzug Eichenlaub"
   },
   {
    "birth_year": 1999,
-   "membership": 43107,
+   "membership": 86321,
    "name": "Albert Probandt",
-   "unit": 4396,
+   "unit": 9065,
    "unit_name": "Grenadierzug Treue Kameraden"
   },
   {
    "birth_year": 1960,
-   "membership": 43199,
+   "membership": 86413,
    "name": "Britta Probandt",
-   "unit": 4407,
+   "unit": 9076,
    "unit_name": "Batterie Donnerhall"
   },
   {
    "birth_year": 1978,
-   "membership": 43095,
+   "membership": 86309,
    "name": "Eva Probandt",
-   "unit": 4395,
+   "unit": 9064,
    "unit_name": "Grenadierzug Eichenlaub"
   },
   {
    "birth_year": 2001,
-   "membership": 43302,
+   "membership": 86516,
    "name": "Hannes Probandt",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 1988,
-   "membership": 43185,
+   "membership": 86399,
    "name": "Ida Probandt",
-   "unit": 4405,
+   "unit": 9074,
    "unit_name": "Zug Gut Schuss"
   },
   {
    "birth_year": 1965,
-   "membership": 43169,
+   "membership": 86383,
    "name": "Ingo Probandt",
-   "unit": 4402,
+   "unit": 9071,
    "unit_name": "Jägerzug Edelweiß"
   },
   {
    "birth_year": 1949,
-   "membership": 43291,
+   "membership": 86505,
    "name": "Ingo Probandt",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 2001,
-   "membership": 43149,
+   "membership": 86363,
    "name": "Klara Probandt",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 1979,
-   "membership": 43191,
+   "membership": 86405,
    "name": "Klara Probandt",
-   "unit": 4405,
+   "unit": 9074,
    "unit_name": "Zug Gut Schuss"
   },
   {
    "birth_year": 1968,
-   "membership": 43182,
+   "membership": 86396,
    "name": "Nils Probandt",
-   "unit": 4404,
+   "unit": 9073,
    "unit_name": "Zug Fröhliche Runde"
   },
   {
    "birth_year": 1992,
-   "membership": 43131,
+   "membership": 86345,
    "name": "Timo Probandt",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 1961,
-   "membership": 43170,
+   "membership": 86384,
    "name": "Ulrich Probandt",
-   "unit": 4402,
+   "unit": 9071,
    "unit_name": "Jägerzug Edelweiß"
   },
   {
    "birth_year": 1957,
-   "membership": 43301,
+   "membership": 86515,
    "name": "Dennis Probst-Erfunden",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 1971,
-   "membership": 43289,
+   "membership": 86503,
    "name": "Julia Probst-Erfunden",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1992,
-   "membership": 43243,
+   "membership": 86457,
    "name": "Malte Probst-Erfunden",
-   "unit": 4413,
+   "unit": 9082,
    "unit_name": "Zug Ins Schwarze"
   },
   {
    "birth_year": 1964,
-   "membership": 43122,
+   "membership": 86336,
    "name": "Nils Probst-Erfunden",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 2001,
-   "membership": 43213,
+   "membership": 86427,
    "name": "Nils Probst-Erfunden",
-   "unit": 4408,
+   "unit": 9077,
    "unit_name": "Batterie Pulverdampf"
   },
   {
    "birth_year": 1948,
-   "membership": 43120,
+   "membership": 86334,
    "name": "Timo Probst-Erfunden",
-   "unit": 4397,
+   "unit": 9066,
    "unit_name": "Grenadierzug Frohsinn"
   },
   {
    "birth_year": 1967,
-   "membership": 43100,
+   "membership": 86314,
    "name": "Viktor Probst-Erfunden",
-   "unit": 4395,
+   "unit": 9064,
    "unit_name": "Grenadierzug Eichenlaub"
   },
   {
    "birth_year": 1971,
-   "membership": 43097,
+   "membership": 86311,
    "name": "Albert Pseudonymer",
-   "unit": 4395,
+   "unit": 9064,
    "unit_name": "Grenadierzug Eichenlaub"
   },
   {
    "birth_year": 2006,
-   "membership": 43304,
+   "membership": 86518,
    "name": "Albert Pseudonymer",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 1985,
-   "membership": 43126,
+   "membership": 86340,
    "name": "Dennis Pseudonymer",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 1953,
-   "membership": 43102,
+   "membership": 86316,
    "name": "Jakob Pseudonymer",
-   "unit": 4396,
+   "unit": 9065,
    "unit_name": "Grenadierzug Treue Kameraden"
   },
   {
    "birth_year": 1979,
-   "membership": 43103,
+   "membership": 86317,
    "name": "Jakob Pseudonymer",
-   "unit": 4396,
+   "unit": 9065,
    "unit_name": "Grenadierzug Treue Kameraden"
   },
   {
    "birth_year": 1962,
-   "membership": 43239,
+   "membership": 86453,
    "name": "Kurt Pseudonymer",
-   "unit": 4411,
+   "unit": 9080,
    "unit_name": "Reiterzug Hufeisen"
   },
   {
    "birth_year": 1994,
-   "membership": 43256,
+   "membership": 86470,
    "name": "Rita Pseudonymer",
-   "unit": 4414,
+   "unit": 9083,
    "unit_name": "Zug Zehner"
   },
   {
    "birth_year": 1992,
-   "membership": 43109,
+   "membership": 86323,
    "name": "Viktor Pseudonymer",
-   "unit": 4396,
+   "unit": 9065,
    "unit_name": "Grenadierzug Treue Kameraden"
   },
   {
    "birth_year": 1987,
-   "membership": 43242,
+   "membership": 86456,
    "name": "Yannick Pseudonymer",
-   "unit": 4413,
+   "unit": 9082,
    "unit_name": "Zug Ins Schwarze"
   },
   {
    "birth_year": 1954,
-   "membership": 43233,
+   "membership": 86447,
    "name": "Albert Schablonenkamp",
-   "unit": 4411,
+   "unit": 9080,
    "unit_name": "Reiterzug Hufeisen"
   },
   {
    "birth_year": 1991,
-   "membership": 43226,
+   "membership": 86440,
    "name": "Carsten Schablonenkamp",
-   "unit": 4410,
+   "unit": 9079,
    "unit_name": "Reiterzug Steigbügel"
   },
   {
    "birth_year": 1974,
-   "membership": 43241,
+   "membership": 86455,
    "name": "Frieda Schablonenkamp",
-   "unit": 4413,
+   "unit": 9082,
    "unit_name": "Zug Ins Schwarze"
   },
   {
    "birth_year": 1947,
-   "membership": 43287,
+   "membership": 86501,
    "name": "Frieda Schablonenkamp",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1963,
-   "membership": 43246,
+   "membership": 86460,
    "name": "Gregor Schablonenkamp",
-   "unit": 4413,
+   "unit": 9082,
    "unit_name": "Zug Ins Schwarze"
   },
   {
    "birth_year": 2007,
-   "membership": 43190,
+   "membership": 86404,
    "name": "Ingo Schablonenkamp",
-   "unit": 4405,
+   "unit": 9074,
    "unit_name": "Zug Gut Schuss"
   },
   {
    "birth_year": 1977,
-   "membership": 43094,
+   "membership": 86308,
    "name": "Jakob Schablonenkamp",
-   "unit": 4395,
+   "unit": 9064,
    "unit_name": "Grenadierzug Eichenlaub"
   },
   {
    "birth_year": 1997,
-   "membership": 43283,
+   "membership": 86497,
    "name": "Jakob Schablonenkamp",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1964,
-   "membership": 43177,
+   "membership": 86391,
    "name": "Ludwig Schablonenkamp",
-   "unit": 4404,
+   "unit": 9073,
    "unit_name": "Zug Fröhliche Runde"
   },
   {
    "birth_year": 1985,
-   "membership": 43201,
+   "membership": 86415,
    "name": "Ludwig Schablonenkamp",
-   "unit": 4407,
+   "unit": 9076,
    "unit_name": "Batterie Donnerhall"
   },
   {
    "birth_year": 2010,
-   "membership": 43187,
+   "membership": 86401,
    "name": "Malte Schablonenkamp",
-   "unit": 4405,
+   "unit": 9074,
    "unit_name": "Zug Gut Schuss"
   },
   {
    "birth_year": 1993,
-   "membership": 43279,
+   "membership": 86493,
    "name": "Malte Schablonenkamp",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1984,
-   "membership": 43139,
+   "membership": 86353,
    "name": "Mia Schablonenkamp",
-   "unit": 4400,
+   "unit": 9069,
    "unit_name": "Jägerzug Waldeslust"
   },
   {
    "birth_year": 1946,
-   "membership": 43215,
+   "membership": 86429,
    "name": "Nora Schablonenkamp",
-   "unit": 4408,
+   "unit": 9077,
    "unit_name": "Batterie Pulverdampf"
   },
   {
    "birth_year": 1979,
-   "membership": 43300,
+   "membership": 86514,
    "name": "Oskar Schablonenkamp",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 1958,
-   "membership": 43145,
+   "membership": 86359,
    "name": "Theresa Schablonenkamp",
-   "unit": 4400,
+   "unit": 9069,
    "unit_name": "Jägerzug Waldeslust"
   },
   {
    "birth_year": 1983,
-   "membership": 43312,
+   "membership": 86526,
    "name": "Sonja Schreiber",
-   "unit": 4395,
+   "unit": 9064,
    "unit_name": "Grenadierzug Eichenlaub"
   },
   {
    "birth_year": 1964,
-   "membership": 43285,
+   "membership": 86499,
    "name": "Albert Simulanski",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1972,
-   "membership": 43244,
+   "membership": 86458,
    "name": "Anke Simulanski",
-   "unit": 4413,
+   "unit": 9082,
    "unit_name": "Zug Ins Schwarze"
   },
   {
    "birth_year": 1990,
-   "membership": 43171,
+   "membership": 86385,
    "name": "Bruno Simulanski",
-   "unit": 4402,
+   "unit": 9071,
    "unit_name": "Jägerzug Edelweiß"
   },
   {
    "birth_year": 1984,
-   "membership": 43210,
+   "membership": 86424,
    "name": "Carsten Simulanski",
-   "unit": 4408,
+   "unit": 9077,
    "unit_name": "Batterie Pulverdampf"
   },
   {
    "birth_year": 2000,
-   "membership": 43164,
+   "membership": 86378,
    "name": "Emil Simulanski",
-   "unit": 4402,
+   "unit": 9071,
    "unit_name": "Jägerzug Edelweiß"
   },
   {
    "birth_year": 1992,
-   "membership": 43261,
+   "membership": 86475,
    "name": "Emil Simulanski",
-   "unit": 4414,
+   "unit": 9083,
    "unit_name": "Zug Zehner"
   },
   {
    "birth_year": 2001,
-   "membership": 43297,
+   "membership": 86511,
    "name": "Emil Simulanski",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 1974,
-   "membership": 43158,
+   "membership": 86372,
    "name": "Felix Simulanski",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 1997,
-   "membership": 43092,
+   "membership": 86306,
    "name": "Hanna Simulanski",
-   "unit": 4395,
+   "unit": 9064,
    "unit_name": "Grenadierzug Eichenlaub"
   },
   {
    "birth_year": 2000,
-   "membership": 43221,
+   "membership": 86435,
    "name": "Hannes Simulanski",
-   "unit": 4410,
+   "unit": 9079,
    "unit_name": "Reiterzug Steigbügel"
   },
   {
    "birth_year": 1998,
-   "membership": 43251,
+   "membership": 86465,
    "name": "Hannes Simulanski",
-   "unit": 4413,
+   "unit": 9082,
    "unit_name": "Zug Ins Schwarze"
   },
   {
    "birth_year": 1946,
-   "membership": 43183,
+   "membership": 86397,
    "name": "Klara Simulanski",
-   "unit": 4405,
+   "unit": 9074,
    "unit_name": "Zug Gut Schuss"
   },
   {
    "birth_year": 1974,
-   "membership": 43150,
+   "membership": 86364,
    "name": "Ludwig Simulanski",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 1956,
-   "membership": 43234,
+   "membership": 86448,
    "name": "Sven Simulanski",
-   "unit": 4411,
+   "unit": 9080,
    "unit_name": "Reiterzug Hufeisen"
   },
   {
    "birth_year": 1982,
-   "membership": 43116,
+   "membership": 86330,
    "name": "Viktor Simulanski",
-   "unit": 4397,
+   "unit": 9066,
    "unit_name": "Grenadierzug Frohsinn"
   },
   {
    "birth_year": 2003,
-   "membership": 43159,
+   "membership": 86373,
    "name": "Bruno Skizzenbach",
-   "unit": 4401,
+   "unit": 9070,
    "unit_name": "Jägerzug Hörnerklang"
   },
   {
    "birth_year": 2005,
-   "membership": 43118,
+   "membership": 86332,
    "name": "Felix Skizzenbach",
-   "unit": 4397,
+   "unit": 9066,
    "unit_name": "Grenadierzug Frohsinn"
   },
   {
    "birth_year": 1953,
-   "membership": 43167,
+   "membership": 86381,
    "name": "Gregor Skizzenbach",
-   "unit": 4402,
+   "unit": 9071,
    "unit_name": "Jägerzug Edelweiß"
   },
   {
    "birth_year": 1945,
-   "membership": 43219,
+   "membership": 86433,
    "name": "Julia Skizzenbach",
-   "unit": 4408,
+   "unit": 9077,
    "unit_name": "Batterie Pulverdampf"
   },
   {
    "birth_year": 1989,
-   "membership": 43133,
+   "membership": 86347,
    "name": "Ludwig Skizzenbach",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 1972,
-   "membership": 43305,
+   "membership": 86519,
    "name": "Timo Skizzenbach",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 1972,
-   "membership": 43258,
+   "membership": 86472,
    "name": "Gregor Testermann",
-   "unit": 4414,
+   "unit": 9083,
    "unit_name": "Zug Zehner"
   },
   {
    "birth_year": 1995,
-   "membership": 43212,
+   "membership": 86426,
    "name": "Hannes Testermann",
-   "unit": 4408,
+   "unit": 9077,
    "unit_name": "Batterie Pulverdampf"
   },
   {
    "birth_year": 1986,
-   "membership": 43272,
+   "membership": 86486,
    "name": "Klara Testermann",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1981,
-   "membership": 43173,
+   "membership": 86387,
    "name": "Nils Testermann",
-   "unit": 4402,
+   "unit": 9071,
    "unit_name": "Jägerzug Edelweiß"
   },
   {
    "birth_year": 2004,
-   "membership": 43271,
+   "membership": 86485,
    "name": "Nora Testermann",
-   "unit": 4415,
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt"
   },
   {
    "birth_year": 1969,
-   "membership": 43147,
+   "membership": 86361,
    "name": "Oskar Testermann",
-   "unit": 4400,
+   "unit": 9069,
    "unit_name": "Jägerzug Waldeslust"
   },
   {
    "birth_year": 1971,
-   "membership": 43227,
+   "membership": 86441,
    "name": "Paula Testermann",
-   "unit": 4411,
+   "unit": 9080,
    "unit_name": "Reiterzug Hufeisen"
   },
   {
    "birth_year": 1968,
-   "membership": 43193,
+   "membership": 86407,
    "name": "Svenja Testermann",
-   "unit": 4405,
+   "unit": 9074,
    "unit_name": "Zug Gut Schuss"
   },
   {
    "birth_year": 1978,
-   "membership": 43255,
+   "membership": 86469,
    "name": "Walter Testermann",
-   "unit": 4414,
+   "unit": 9083,
    "unit_name": "Zug Zehner"
   },
   {
    "birth_year": 1984,
-   "membership": 43247,
+   "membership": 86461,
    "name": "Dennis Vorlagenberg",
-   "unit": 4413,
+   "unit": 9082,
    "unit_name": "Zug Ins Schwarze"
   },
   {
    "birth_year": 1945,
-   "membership": 43231,
+   "membership": 86445,
    "name": "Ida Vorlagenberg",
-   "unit": 4411,
+   "unit": 9080,
    "unit_name": "Reiterzug Hufeisen"
   },
   {
    "birth_year": 1968,
-   "membership": 43168,
+   "membership": 86382,
    "name": "Klara Vorlagenberg",
-   "unit": 4402,
+   "unit": 9071,
    "unit_name": "Jägerzug Edelweiß"
   },
   {
    "birth_year": 1960,
-   "membership": 43296,
+   "membership": 86510,
    "name": "Ludwig Vorlagenberg",
    "unit": null,
    "unit_name": ""
   },
   {
    "birth_year": 2005,
-   "membership": 43165,
+   "membership": 86379,
    "name": "Luise Vorlagenberg",
-   "unit": 4402,
+   "unit": 9071,
    "unit_name": "Jägerzug Edelweiß"
   },
   {
    "birth_year": 1962,
-   "membership": 43129,
+   "membership": 86343,
    "name": "Oskar Vorlagenberg",
-   "unit": 4399,
+   "unit": 9068,
    "unit_name": "Jägerzug Grünröcke"
   },
   {
    "birth_year": 1953,
-   "membership": 43250,
+   "membership": 86464,
    "name": "Oskar Vorlagenberg",
-   "unit": 4413,
+   "unit": 9082,
    "unit_name": "Zug Ins Schwarze"
   },
   {
    "birth_year": 1985,
-   "membership": 43257,
+   "membership": 86471,
    "name": "Sven Vorlagenberg",
-   "unit": 4414,
+   "unit": 9083,
    "unit_name": "Zug Zehner"
   },
   {
    "birth_year": 2004,
-   "membership": 43245,
+   "membership": 86459,
    "name": "Ulrich Vorlagenberg",
-   "unit": 4413,
+   "unit": 9082,
    "unit_name": "Zug Ins Schwarze"
   },
   {
    "birth_year": 1978,
-   "membership": 43310,
+   "membership": 86524,
    "name": "Vera Vorstand",
-   "unit": 4395,
+   "unit": 9064,
    "unit_name": "Grenadierzug Eichenlaub"
   }
  ]
@@ -2329,8 +2372,8 @@ export const stand: (Standings)[] = [
     "open": [
      {
       "keys": [
-       "s8057",
-       "s8066"
+       "s19320",
+       "s19329"
       ],
       "names": [
        "Eva Musterkötter",
@@ -2346,15 +2389,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8065",
+      "key": "s19328",
       "name": "Paul Entwurfner",
       "out_of_competition": false,
       "place": 1,
       "prize": true,
       "shootoff": {},
-      "starter": 8065,
+      "starter": 19328,
       "tie": false,
-      "unit": 4409,
+      "unit": 9078,
       "unit_name": "Reiterkorps",
       "value": "98.000",
       "value_text": "98"
@@ -2364,15 +2407,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8066",
+      "key": "s19329",
       "name": "Eva Musterkötter",
       "out_of_competition": false,
       "place": 2,
       "prize": true,
       "shootoff": {},
-      "starter": 8066,
+      "starter": 19329,
       "tie": true,
-      "unit": 4409,
+      "unit": 9078,
       "unit_name": "Reiterkorps",
       "value": "95.000",
       "value_text": "95"
@@ -2382,15 +2425,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8057",
+      "key": "s19320",
       "name": "Klara Probandt",
       "out_of_competition": false,
       "place": 2,
       "prize": true,
       "shootoff": {},
-      "starter": 8057,
+      "starter": 19320,
       "tie": true,
-      "unit": 4403,
+      "unit": 9072,
       "unit_name": "Schützenlust",
       "value": "95.000",
       "value_text": "95"
@@ -2400,15 +2443,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8075",
+      "key": "s19338",
       "name": "Rita Fiktiwski",
       "out_of_competition": false,
       "place": 4,
       "prize": false,
       "shootoff": {},
-      "starter": 8075,
+      "starter": 19338,
       "tie": false,
-      "unit": 4415,
+      "unit": 9084,
       "unit_name": "Tambourkorps Musterstadt",
       "value": "91.000",
       "value_text": "91"
@@ -2418,15 +2461,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8049",
+      "key": "s19312",
       "name": "Viktor Probst-Erfunden",
       "out_of_competition": false,
       "place": 5,
       "prize": false,
       "shootoff": {},
-      "starter": 8049,
+      "starter": 19312,
       "tie": false,
-      "unit": 4394,
+      "unit": 9063,
       "unit_name": "Grenadierkorps",
       "value": "89.000",
       "value_text": "89"
@@ -2436,15 +2479,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8071",
+      "key": "s19334",
       "name": "Felix Platzhalter-Berg",
       "out_of_competition": false,
       "place": 6,
       "prize": false,
       "shootoff": {},
-      "starter": 8071,
+      "starter": 19334,
       "tie": false,
-      "unit": 4412,
+      "unit": 9081,
       "unit_name": "Scheibenschützen",
       "value": "88.000",
       "value_text": "88"
@@ -2454,15 +2497,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8051",
+      "key": "s19314",
       "name": "Hanna Simulanski",
       "out_of_competition": false,
       "place": 7,
       "prize": false,
       "shootoff": {},
-      "starter": 8051,
+      "starter": 19314,
       "tie": true,
-      "unit": 4394,
+      "unit": 9063,
       "unit_name": "Grenadierkorps",
       "value": "87.000",
       "value_text": "87"
@@ -2472,15 +2515,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8053",
+      "key": "s19316",
       "name": "Ludwig Simulanski",
       "out_of_competition": false,
       "place": 7,
       "prize": false,
       "shootoff": {},
-      "starter": 8053,
+      "starter": 19316,
       "tie": true,
-      "unit": 4398,
+      "unit": 9067,
       "unit_name": "Jägerkorps",
       "value": "87.000",
       "value_text": "87"
@@ -2490,15 +2533,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8060",
+      "key": "s19323",
       "name": "Paula Ausgedachtler",
       "out_of_competition": false,
       "place": 9,
       "prize": false,
       "shootoff": {},
-      "starter": 8060,
+      "starter": 19323,
       "tie": false,
-      "unit": 4403,
+      "unit": 9072,
       "unit_name": "Schützenlust",
       "value": "85.000",
       "value_text": "85"
@@ -2508,15 +2551,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8074",
+      "key": "s19337",
       "name": "Julia Probst-Erfunden",
       "out_of_competition": false,
       "place": 10,
       "prize": false,
       "shootoff": {},
-      "starter": 8074,
+      "starter": 19337,
       "tie": false,
-      "unit": 4415,
+      "unit": 9084,
       "unit_name": "Tambourkorps Musterstadt",
       "value": "84.000",
       "value_text": "84"
@@ -2526,15 +2569,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8063",
+      "key": "s19326",
       "name": "Luise Ausdenk",
       "out_of_competition": false,
       "place": 11,
       "prize": false,
       "shootoff": {},
-      "starter": 8063,
+      "starter": 19326,
       "tie": false,
-      "unit": 4406,
+      "unit": 9075,
       "unit_name": "Artilleriekorps",
       "value": "83.000",
       "value_text": "83"
@@ -2544,15 +2587,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8070",
+      "key": "s19333",
       "name": "Anke Simulanski",
       "out_of_competition": false,
       "place": 12,
       "prize": false,
       "shootoff": {},
-      "starter": 8070,
+      "starter": 19333,
       "tie": true,
-      "unit": 4412,
+      "unit": 9081,
       "unit_name": "Scheibenschützen",
       "value": "82.000",
       "value_text": "82"
@@ -2562,15 +2605,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8069",
+      "key": "s19332",
       "name": "Britta Musterkötter",
       "out_of_competition": false,
       "place": 12,
       "prize": false,
       "shootoff": {},
-      "starter": 8069,
+      "starter": 19332,
       "tie": true,
-      "unit": 4412,
+      "unit": 9081,
       "unit_name": "Scheibenschützen",
       "value": "82.000",
       "value_text": "82"
@@ -2580,15 +2623,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8059",
+      "key": "s19322",
       "name": "Ida Probandt",
       "out_of_competition": false,
       "place": 12,
       "prize": false,
       "shootoff": {},
-      "starter": 8059,
+      "starter": 19322,
       "tie": true,
-      "unit": 4403,
+      "unit": 9072,
       "unit_name": "Schützenlust",
       "value": "82.000",
       "value_text": "82"
@@ -2598,15 +2641,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8073",
+      "key": "s19336",
       "name": "Klara Beispielhoff",
       "out_of_competition": false,
       "place": 15,
       "prize": false,
       "shootoff": {},
-      "starter": 8073,
+      "starter": 19336,
       "tie": false,
-      "unit": 4415,
+      "unit": 9084,
       "unit_name": "Tambourkorps Musterstadt",
       "value": "81.000",
       "value_text": "81"
@@ -2616,15 +2659,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8076",
+      "key": "s19339",
       "name": "Gregor Modellhaus",
       "out_of_competition": false,
       "place": 16,
       "prize": false,
       "shootoff": {},
-      "starter": 8076,
+      "starter": 19339,
       "tie": false,
-      "unit": 4415,
+      "unit": 9084,
       "unit_name": "Tambourkorps Musterstadt",
       "value": "80.000",
       "value_text": "80"
@@ -2634,15 +2677,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8054",
+      "key": "s19317",
       "name": "Gregor Platzhalter-Berg",
       "out_of_competition": false,
       "place": 17,
       "prize": false,
       "shootoff": {},
-      "starter": 8054,
+      "starter": 19317,
       "tie": false,
-      "unit": 4398,
+      "unit": 9067,
       "unit_name": "Jägerkorps",
       "value": "79.000",
       "value_text": "79"
@@ -2652,15 +2695,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8055",
+      "key": "s19318",
       "name": "Gregor Skizzenbach",
       "out_of_competition": false,
       "place": 18,
       "prize": false,
       "shootoff": {},
-      "starter": 8055,
+      "starter": 19318,
       "tie": false,
-      "unit": 4398,
+      "unit": 9067,
       "unit_name": "Jägerkorps",
       "value": "78.000",
       "value_text": "78"
@@ -2670,15 +2713,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8067",
+      "key": "s19330",
       "name": "Sven Exemplarius",
       "out_of_competition": false,
       "place": 19,
       "prize": false,
       "shootoff": {},
-      "starter": 8067,
+      "starter": 19330,
       "tie": false,
-      "unit": 4409,
+      "unit": 9078,
       "unit_name": "Reiterkorps",
       "value": "76.000",
       "value_text": "76"
@@ -2688,15 +2731,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8064",
+      "key": "s19327",
       "name": "Rita Musterkötter",
       "out_of_competition": false,
       "place": 20,
       "prize": false,
       "shootoff": {},
-      "starter": 8064,
+      "starter": 19327,
       "tie": true,
-      "unit": 4406,
+      "unit": 9075,
       "unit_name": "Artilleriekorps",
       "value": "75.000",
       "value_text": "75"
@@ -2706,15 +2749,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8068",
+      "key": "s19331",
       "name": "Timo Probandt",
       "out_of_competition": false,
       "place": 20,
       "prize": false,
       "shootoff": {},
-      "starter": 8068,
+      "starter": 19331,
       "tie": true,
-      "unit": 4409,
+      "unit": 9078,
       "unit_name": "Reiterkorps",
       "value": "75.000",
       "value_text": "75"
@@ -2724,15 +2767,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8058",
+      "key": "s19321",
       "name": "Ingo Schablonenkamp",
       "out_of_competition": false,
       "place": 22,
       "prize": false,
       "shootoff": {},
-      "starter": 8058,
+      "starter": 19321,
       "tie": true,
-      "unit": 4403,
+      "unit": 9072,
       "unit_name": "Schützenlust",
       "value": "74.000",
       "value_text": "74"
@@ -2742,15 +2785,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8072",
+      "key": "s19335",
       "name": "Ulrich Vorlagenberg",
       "out_of_competition": false,
       "place": 22,
       "prize": false,
       "shootoff": {},
-      "starter": 8072,
+      "starter": 19335,
       "tie": true,
-      "unit": 4412,
+      "unit": 9081,
       "unit_name": "Scheibenschützen",
       "value": "74.000",
       "value_text": "74"
@@ -2760,15 +2803,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8050",
+      "key": "s19313",
       "name": "Sonja Schreiber",
       "out_of_competition": false,
       "place": 24,
       "prize": false,
       "shootoff": {},
-      "starter": 8050,
+      "starter": 19313,
       "tie": false,
-      "unit": 4394,
+      "unit": 9063,
       "unit_name": "Grenadierkorps",
       "value": "71.000",
       "value_text": "71"
@@ -2778,15 +2821,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8056",
+      "key": "s19319",
       "name": "Mia Musterfeld",
       "out_of_competition": false,
       "place": 25,
       "prize": false,
       "shootoff": {},
-      "starter": 8056,
+      "starter": 19319,
       "tie": false,
-      "unit": 4398,
+      "unit": 9067,
       "unit_name": "Jägerkorps",
       "value": "70.000",
       "value_text": "70"
@@ -2796,15 +2839,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8052",
+      "key": "s19315",
       "name": "Mia Fiktiwski",
       "out_of_competition": false,
       "place": 26,
       "prize": false,
       "shootoff": {},
-      "starter": 8052,
+      "starter": 19315,
       "tie": false,
-      "unit": 4394,
+      "unit": 9063,
       "unit_name": "Grenadierkorps",
       "value": "69.000",
       "value_text": "69"
@@ -2814,15 +2857,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8062",
+      "key": "s19325",
       "name": "Britta Probandt",
       "out_of_competition": false,
       "place": 27,
       "prize": false,
       "shootoff": {},
-      "starter": 8062,
+      "starter": 19325,
       "tie": true,
-      "unit": 4406,
+      "unit": 9075,
       "unit_name": "Artilleriekorps",
       "value": "68.000",
       "value_text": "68"
@@ -2832,21 +2875,21 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8061",
+      "key": "s19324",
       "name": "Ida Musterkötter",
       "out_of_competition": false,
       "place": 27,
       "prize": false,
       "shootoff": {},
-      "starter": 8061,
+      "starter": 19324,
       "tie": true,
-      "unit": 4406,
+      "unit": 9075,
       "unit_name": "Artilleriekorps",
       "value": "68.000",
       "value_text": "68"
      }
     ],
-    "scoring": 569,
+    "scoring": 1371,
     "unit_label": "Ringe",
     "without_value": []
    },
@@ -2857,146 +2900,146 @@ export const stand: (Standings)[] = [
     "rows": [
      {
       "best": "Paul Entwurfner",
-      "best_starter": 8065,
+      "best_starter": 19328,
       "count": 4,
       "counted": [
-       8065,
-       8066,
-       8067
+       19328,
+       19329,
+       19330
       ],
-      "key": "u4409",
+      "key": "u9078",
       "name": "Reiterkorps",
       "place": 1,
       "prize": true,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4409,
+      "unit": 9078,
       "value": "269.000",
       "value_text": "269"
      },
      {
       "best": "Klara Probandt",
-      "best_starter": 8057,
+      "best_starter": 19320,
       "count": 4,
       "counted": [
-       8057,
-       8060,
-       8059
+       19320,
+       19323,
+       19322
       ],
-      "key": "u4403",
+      "key": "u9072",
       "name": "Schützenlust",
       "place": 2,
       "prize": true,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4403,
+      "unit": 9072,
       "value": "262.000",
       "value_text": "262"
      },
      {
       "best": "Rita Fiktiwski",
-      "best_starter": 8075,
+      "best_starter": 19338,
       "count": 4,
       "counted": [
-       8075,
-       8074,
-       8073
+       19338,
+       19337,
+       19336
       ],
-      "key": "u4415",
+      "key": "u9084",
       "name": "Tambourkorps Musterstadt",
       "place": 3,
       "prize": true,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4415,
+      "unit": 9084,
       "value": "256.000",
       "value_text": "256"
      },
      {
       "best": "Felix Platzhalter-Berg",
-      "best_starter": 8071,
+      "best_starter": 19334,
       "count": 4,
       "counted": [
-       8071,
-       8070,
-       8069
+       19334,
+       19333,
+       19332
       ],
-      "key": "u4412",
+      "key": "u9081",
       "name": "Scheibenschützen",
       "place": 4,
       "prize": false,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4412,
+      "unit": 9081,
       "value": "252.000",
       "value_text": "252"
      },
      {
       "best": "Viktor Probst-Erfunden",
-      "best_starter": 8049,
+      "best_starter": 19312,
       "count": 4,
       "counted": [
-       8049,
-       8051,
-       8050
+       19312,
+       19314,
+       19313
       ],
-      "key": "u4394",
+      "key": "u9063",
       "name": "Grenadierkorps",
       "place": 5,
       "prize": false,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4394,
+      "unit": 9063,
       "value": "247.000",
       "value_text": "247"
      },
      {
       "best": "Ludwig Simulanski",
-      "best_starter": 8053,
+      "best_starter": 19316,
       "count": 4,
       "counted": [
-       8053,
-       8054,
-       8055
+       19316,
+       19317,
+       19318
       ],
-      "key": "u4398",
+      "key": "u9067",
       "name": "Jägerkorps",
       "place": 6,
       "prize": false,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4398,
+      "unit": 9067,
       "value": "244.000",
       "value_text": "244"
      },
      {
       "best": "Luise Ausdenk",
-      "best_starter": 8063,
+      "best_starter": 19326,
       "count": 4,
       "counted": [
-       8063,
-       8064,
-       8062
+       19326,
+       19327,
+       19325
       ],
-      "key": "u4406",
+      "key": "u9075",
       "name": "Artilleriekorps",
       "place": 7,
       "prize": false,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4406,
+      "unit": 9075,
       "value": "226.000",
       "value_text": "226"
      }
     ],
-    "scoring": 570,
+    "scoring": 1372,
     "unit_label": "Punkte",
     "without_value": []
    }
@@ -3017,7 +3060,7 @@ export const stand: (Standings)[] = [
      "members": 0,
      "name": "Artilleriekorps",
      "participation": null,
-     "unit": 4406
+     "unit": 9075
     },
     {
      "average": "79,00",
@@ -3026,7 +3069,7 @@ export const stand: (Standings)[] = [
      "members": 0,
      "name": "Grenadierkorps",
      "participation": null,
-     "unit": 4394
+     "unit": 9063
     },
     {
      "average": "78,50",
@@ -3035,7 +3078,7 @@ export const stand: (Standings)[] = [
      "members": 0,
      "name": "Jägerkorps",
      "participation": null,
-     "unit": 4398
+     "unit": 9067
     },
     {
      "average": "86,00",
@@ -3044,7 +3087,7 @@ export const stand: (Standings)[] = [
      "members": 0,
      "name": "Reiterkorps",
      "participation": null,
-     "unit": 4409
+     "unit": 9078
     },
     {
      "average": "81,50",
@@ -3053,7 +3096,7 @@ export const stand: (Standings)[] = [
      "members": 0,
      "name": "Scheibenschützen",
      "participation": null,
-     "unit": 4412
+     "unit": 9081
     },
     {
      "average": "84,00",
@@ -3062,7 +3105,7 @@ export const stand: (Standings)[] = [
      "members": 0,
      "name": "Schützenlust",
      "participation": null,
-     "unit": 4403
+     "unit": 9072
     },
     {
      "average": "84,00",
@@ -3071,11 +3114,11 @@ export const stand: (Standings)[] = [
      "members": 23,
      "name": "Tambourkorps Musterstadt",
      "participation": 17,
-     "unit": 4415
+     "unit": 9084
     }
    ],
    "registered": 28,
-   "scoring": 569
+   "scoring": 1371
   },
   "status": "endgueltig"
  },
@@ -3088,8 +3131,8 @@ export const stand: (Standings)[] = [
     "open": [
      {
       "keys": [
-       "s8093",
-       "s8101"
+       "s19356",
+       "s19364"
       ],
       "names": [
        "Gregor Erdachtberg",
@@ -3105,13 +3148,13 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8105",
+      "key": "s19368",
       "name": "Mia Erdachtberg",
       "out_of_competition": false,
       "place": 1,
       "prize": true,
       "shootoff": {},
-      "starter": 8105,
+      "starter": 19368,
       "tie": false,
       "unit": null,
       "unit_name": "",
@@ -3123,15 +3166,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8087",
+      "key": "s19350",
       "name": "Oskar Beispielhoff",
       "out_of_competition": false,
       "place": 2,
       "prize": true,
       "shootoff": {},
-      "starter": 8087,
+      "starter": 19350,
       "tie": false,
-      "unit": 4403,
+      "unit": 9072,
       "unit_name": "Schützenlust",
       "value": "99.000",
       "value_text": "99"
@@ -3141,15 +3184,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8093",
+      "key": "s19356",
       "name": "Gregor Erdachtberg",
       "out_of_competition": false,
       "place": 3,
       "prize": true,
       "shootoff": {},
-      "starter": 8093,
+      "starter": 19356,
       "tie": true,
-      "unit": 4409,
+      "unit": 9078,
       "unit_name": "Reiterkorps",
       "value": "97.000",
       "value_text": "97"
@@ -3159,15 +3202,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8101",
+      "key": "s19364",
       "name": "Rita Fiktiwski",
       "out_of_competition": false,
       "place": 3,
       "prize": true,
       "shootoff": {},
-      "starter": 8101,
+      "starter": 19364,
       "tie": true,
-      "unit": 4415,
+      "unit": 9084,
       "unit_name": "Tambourkorps Musterstadt",
       "value": "97.000",
       "value_text": "97"
@@ -3177,15 +3220,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8098",
+      "key": "s19361",
       "name": "Frieda Schablonenkamp",
       "out_of_competition": false,
       "place": 5,
       "prize": false,
       "shootoff": {},
-      "starter": 8098,
+      "starter": 19361,
       "tie": true,
-      "unit": 4412,
+      "unit": 9081,
       "unit_name": "Scheibenschützen",
       "value": "95.000",
       "value_text": "95"
@@ -3195,15 +3238,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8097",
+      "key": "s19360",
       "name": "Klara Platzhalter-Berg",
       "out_of_competition": false,
       "place": 5,
       "prize": false,
       "shootoff": {},
-      "starter": 8097,
+      "starter": 19360,
       "tie": true,
-      "unit": 4412,
+      "unit": 9081,
       "unit_name": "Scheibenschützen",
       "value": "95.000",
       "value_text": "95"
@@ -3213,15 +3256,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8094",
+      "key": "s19357",
       "name": "Kurt Pseudonymer",
       "out_of_competition": false,
       "place": 5,
       "prize": false,
       "shootoff": {},
-      "starter": 8094,
+      "starter": 19357,
       "tie": true,
-      "unit": 4409,
+      "unit": 9078,
       "unit_name": "Reiterkorps",
       "value": "95.000",
       "value_text": "95"
@@ -3231,15 +3274,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8078",
+      "key": "s19341",
       "name": "Jakob Annahmer",
       "out_of_competition": false,
       "place": 8,
       "prize": false,
       "shootoff": {},
-      "starter": 8078,
+      "starter": 19341,
       "tie": false,
-      "unit": 4394,
+      "unit": 9063,
       "unit_name": "Grenadierkorps",
       "value": "94.000",
       "value_text": "94"
@@ -3249,15 +3292,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8083",
+      "key": "s19346",
       "name": "Felix Simulanski",
       "out_of_competition": false,
       "place": 9,
       "prize": false,
       "shootoff": {},
-      "starter": 8083,
+      "starter": 19346,
       "tie": false,
-      "unit": 4398,
+      "unit": 9067,
       "unit_name": "Jägerkorps",
       "value": "93.000",
       "value_text": "93"
@@ -3267,15 +3310,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8080",
+      "key": "s19343",
       "name": "Albert Ausgedachtler",
       "out_of_competition": false,
       "place": 10,
       "prize": false,
       "shootoff": {},
-      "starter": 8080,
+      "starter": 19343,
       "tie": false,
-      "unit": 4394,
+      "unit": 9063,
       "unit_name": "Grenadierkorps",
       "value": "92.000",
       "value_text": "92"
@@ -3285,15 +3328,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8077",
+      "key": "s19340",
       "name": "Mia Fiktiwski",
       "out_of_competition": false,
       "place": 11,
       "prize": false,
       "shootoff": {},
-      "starter": 8077,
+      "starter": 19340,
       "tie": false,
-      "unit": 4394,
+      "unit": 9063,
       "unit_name": "Grenadierkorps",
       "value": "89.000",
       "value_text": "89"
@@ -3303,15 +3346,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8102",
+      "key": "s19365",
       "name": "Jakob Schablonenkamp",
       "out_of_competition": false,
       "place": 12,
       "prize": false,
       "shootoff": {},
-      "starter": 8102,
+      "starter": 19365,
       "tie": false,
-      "unit": 4415,
+      "unit": 9084,
       "unit_name": "Tambourkorps Musterstadt",
       "value": "86.000",
       "value_text": "86"
@@ -3321,15 +3364,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8091",
+      "key": "s19354",
       "name": "Anke Annahmer",
       "out_of_competition": false,
       "place": 13,
       "prize": false,
       "shootoff": {},
-      "starter": 8091,
+      "starter": 19354,
       "tie": true,
-      "unit": 4406,
+      "unit": 9075,
       "unit_name": "Artilleriekorps",
       "value": "85.000",
       "value_text": "85"
@@ -3339,15 +3382,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8081",
+      "key": "s19344",
       "name": "Hannes Beispielhoff",
       "out_of_competition": false,
       "place": 13,
       "prize": false,
       "shootoff": {},
-      "starter": 8081,
+      "starter": 19344,
       "tie": true,
-      "unit": 4398,
+      "unit": 9067,
       "unit_name": "Jägerkorps",
       "value": "85.000",
       "value_text": "85"
@@ -3357,15 +3400,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8089",
+      "key": "s19352",
       "name": "Robert Fiktiwski",
       "out_of_competition": false,
       "place": 13,
       "prize": false,
       "shootoff": {},
-      "starter": 8089,
+      "starter": 19352,
       "tie": true,
-      "unit": 4406,
+      "unit": 9075,
       "unit_name": "Artilleriekorps",
       "value": "85.000",
       "value_text": "85"
@@ -3375,15 +3418,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8099",
+      "key": "s19362",
       "name": "Dennis Vorlagenberg",
       "out_of_competition": false,
       "place": 16,
       "prize": false,
       "shootoff": {},
-      "starter": 8099,
+      "starter": 19362,
       "tie": false,
-      "unit": 4412,
+      "unit": 9081,
       "unit_name": "Scheibenschützen",
       "value": "82.000",
       "value_text": "82"
@@ -3393,15 +3436,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8086",
+      "key": "s19349",
       "name": "Gregor Modellhaus",
       "out_of_competition": false,
       "place": 17,
       "prize": false,
       "shootoff": {},
-      "starter": 8086,
+      "starter": 19349,
       "tie": true,
-      "unit": 4403,
+      "unit": 9072,
       "unit_name": "Schützenlust",
       "value": "81.000",
       "value_text": "81"
@@ -3411,15 +3454,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8095",
+      "key": "s19358",
       "name": "Malte Exemplarius",
       "out_of_competition": false,
       "place": 17,
       "prize": false,
       "shootoff": {},
-      "starter": 8095,
+      "starter": 19358,
       "tie": true,
-      "unit": 4409,
+      "unit": 9078,
       "unit_name": "Reiterkorps",
       "value": "81.000",
       "value_text": "81"
@@ -3429,15 +3472,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8096",
+      "key": "s19359",
       "name": "Dennis Beispielhoff",
       "out_of_competition": false,
       "place": 19,
       "prize": false,
       "shootoff": {},
-      "starter": 8096,
+      "starter": 19359,
       "tie": true,
-      "unit": 4409,
+      "unit": 9078,
       "unit_name": "Reiterkorps",
       "value": "78.000",
       "value_text": "78"
@@ -3447,15 +3490,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8088",
+      "key": "s19351",
       "name": "Svenja Testermann",
       "out_of_competition": false,
       "place": 19,
       "prize": false,
       "shootoff": {},
-      "starter": 8088,
+      "starter": 19351,
       "tie": true,
-      "unit": 4403,
+      "unit": 9072,
       "unit_name": "Schützenlust",
       "value": "78.000",
       "value_text": "78"
@@ -3465,15 +3508,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8100",
+      "key": "s19363",
       "name": "Britta Musterkötter",
       "out_of_competition": false,
       "place": 21,
       "prize": false,
       "shootoff": {},
-      "starter": 8100,
+      "starter": 19363,
       "tie": true,
-      "unit": 4412,
+      "unit": 9081,
       "unit_name": "Scheibenschützen",
       "value": "74.000",
       "value_text": "74"
@@ -3483,15 +3526,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8085",
+      "key": "s19348",
       "name": "Nils Probandt",
       "out_of_competition": false,
       "place": 21,
       "prize": false,
       "shootoff": {},
-      "starter": 8085,
+      "starter": 19348,
       "tie": true,
-      "unit": 4403,
+      "unit": 9072,
       "unit_name": "Schützenlust",
       "value": "74.000",
       "value_text": "74"
@@ -3501,15 +3544,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8104",
+      "key": "s19367",
       "name": "Frieda Schablonenkamp",
       "out_of_competition": false,
       "place": 23,
       "prize": false,
       "shootoff": {},
-      "starter": 8104,
+      "starter": 19367,
       "tie": true,
-      "unit": 4415,
+      "unit": 9084,
       "unit_name": "Tambourkorps Musterstadt",
       "value": "73.000",
       "value_text": "73"
@@ -3519,15 +3562,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8103",
+      "key": "s19366",
       "name": "Luise Probst-Erfunden",
       "out_of_competition": false,
       "place": 23,
       "prize": false,
       "shootoff": {},
-      "starter": 8103,
+      "starter": 19366,
       "tie": true,
-      "unit": 4415,
+      "unit": 9084,
       "unit_name": "Tambourkorps Musterstadt",
       "value": "73.000",
       "value_text": "73"
@@ -3537,15 +3580,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8079",
+      "key": "s19342",
       "name": "Nils Musterkötter",
       "out_of_competition": false,
       "place": 25,
       "prize": false,
       "shootoff": {},
-      "starter": 8079,
+      "starter": 19342,
       "tie": true,
-      "unit": 4394,
+      "unit": 9063,
       "unit_name": "Grenadierkorps",
       "value": "72.000",
       "value_text": "72"
@@ -3555,15 +3598,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8092",
+      "key": "s19355",
       "name": "Nora Schablonenkamp",
       "out_of_competition": false,
       "place": 25,
       "prize": false,
       "shootoff": {},
-      "starter": 8092,
+      "starter": 19355,
       "tie": true,
-      "unit": 4406,
+      "unit": 9075,
       "unit_name": "Artilleriekorps",
       "value": "72.000",
       "value_text": "72"
@@ -3573,15 +3616,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8082",
+      "key": "s19345",
       "name": "Ulrich Entwurfner",
       "out_of_competition": false,
       "place": 25,
       "prize": false,
       "shootoff": {},
-      "starter": 8082,
+      "starter": 19345,
       "tie": true,
-      "unit": 4398,
+      "unit": 9067,
       "unit_name": "Jägerkorps",
       "value": "72.000",
       "value_text": "72"
@@ -3591,15 +3634,15 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8090",
+      "key": "s19353",
       "name": "Gregor Platzhalter-Berg",
       "out_of_competition": false,
       "place": 28,
       "prize": false,
       "shootoff": {},
-      "starter": 8090,
+      "starter": 19353,
       "tie": false,
-      "unit": 4406,
+      "unit": 9075,
       "unit_name": "Artilleriekorps",
       "value": "70.000",
       "value_text": "70"
@@ -3609,21 +3652,21 @@ export const stand: (Standings)[] = [
       "club": "",
       "decided_by": "",
       "guest": false,
-      "key": "s8084",
+      "key": "s19347",
       "name": "Jakob Entwurfner",
       "out_of_competition": false,
       "place": 29,
       "prize": false,
       "shootoff": {},
-      "starter": 8084,
+      "starter": 19347,
       "tie": false,
-      "unit": 4398,
+      "unit": 9067,
       "unit_name": "Jägerkorps",
       "value": "68.000",
       "value_text": "68"
      }
     ],
-    "scoring": 571,
+    "scoring": 1373,
     "unit_label": "Ringe",
     "without_value": []
    },
@@ -3634,146 +3677,146 @@ export const stand: (Standings)[] = [
     "rows": [
      {
       "best": "Jakob Annahmer",
-      "best_starter": 8078,
+      "best_starter": 19341,
       "count": 4,
       "counted": [
-       8078,
-       8080,
-       8077
+       19341,
+       19343,
+       19340
       ],
-      "key": "u4394",
+      "key": "u9063",
       "name": "Grenadierkorps",
       "place": 1,
       "prize": true,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4394,
+      "unit": 9063,
       "value": "275.000",
       "value_text": "275"
      },
      {
       "best": "Gregor Erdachtberg",
-      "best_starter": 8093,
+      "best_starter": 19356,
       "count": 4,
       "counted": [
-       8093,
-       8094,
-       8095
+       19356,
+       19357,
+       19358
       ],
-      "key": "u4409",
+      "key": "u9078",
       "name": "Reiterkorps",
       "place": 2,
       "prize": true,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4409,
+      "unit": 9078,
       "value": "273.000",
       "value_text": "273"
      },
      {
       "best": "Frieda Schablonenkamp",
-      "best_starter": 8098,
+      "best_starter": 19361,
       "count": 4,
       "counted": [
-       8098,
-       8097,
-       8099
+       19361,
+       19360,
+       19362
       ],
-      "key": "u4412",
+      "key": "u9081",
       "name": "Scheibenschützen",
       "place": 3,
       "prize": true,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4412,
+      "unit": 9081,
       "value": "272.000",
       "value_text": "272"
      },
      {
       "best": "Oskar Beispielhoff",
-      "best_starter": 8087,
+      "best_starter": 19350,
       "count": 4,
       "counted": [
-       8087,
-       8086,
-       8088
+       19350,
+       19349,
+       19351
       ],
-      "key": "u4403",
+      "key": "u9072",
       "name": "Schützenlust",
       "place": 4,
       "prize": false,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4403,
+      "unit": 9072,
       "value": "258.000",
       "value_text": "258"
      },
      {
       "best": "Rita Fiktiwski",
-      "best_starter": 8101,
+      "best_starter": 19364,
       "count": 4,
       "counted": [
-       8101,
-       8102,
-       8104
+       19364,
+       19365,
+       19367
       ],
-      "key": "u4415",
+      "key": "u9084",
       "name": "Tambourkorps Musterstadt",
       "place": 5,
       "prize": false,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4415,
+      "unit": 9084,
       "value": "256.000",
       "value_text": "256"
      },
      {
       "best": "Felix Simulanski",
-      "best_starter": 8083,
+      "best_starter": 19346,
       "count": 4,
       "counted": [
-       8083,
-       8081,
-       8082
+       19346,
+       19344,
+       19345
       ],
-      "key": "u4398",
+      "key": "u9067",
       "name": "Jägerkorps",
       "place": 6,
       "prize": false,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4398,
+      "unit": 9067,
       "value": "250.000",
       "value_text": "250"
      },
      {
       "best": "Anke Annahmer",
-      "best_starter": 8091,
+      "best_starter": 19354,
       "count": 4,
       "counted": [
-       8091,
-       8089,
-       8092
+       19354,
+       19352,
+       19355
       ],
-      "key": "u4406",
+      "key": "u9075",
       "name": "Artilleriekorps",
       "place": 7,
       "prize": false,
       "reason": "",
       "shootoff": {},
       "tie": false,
-      "unit": 4406,
+      "unit": 9075,
       "value": "242.000",
       "value_text": "242"
      }
     ],
-    "scoring": 572,
+    "scoring": 1374,
     "unit_label": "Punkte",
     "without_value": []
    }
@@ -3794,7 +3837,7 @@ export const stand: (Standings)[] = [
      "members": 0,
      "name": "Artilleriekorps",
      "participation": null,
-     "unit": 4406
+     "unit": 9075
     },
     {
      "average": "86,75",
@@ -3803,7 +3846,7 @@ export const stand: (Standings)[] = [
      "members": 0,
      "name": "Grenadierkorps",
      "participation": null,
-     "unit": 4394
+     "unit": 9063
     },
     {
      "average": "79,50",
@@ -3812,7 +3855,7 @@ export const stand: (Standings)[] = [
      "members": 0,
      "name": "Jägerkorps",
      "participation": null,
-     "unit": 4398
+     "unit": 9067
     },
     {
      "average": "87,75",
@@ -3821,7 +3864,7 @@ export const stand: (Standings)[] = [
      "members": 0,
      "name": "Reiterkorps",
      "participation": null,
-     "unit": 4409
+     "unit": 9078
     },
     {
      "average": "86,50",
@@ -3830,7 +3873,7 @@ export const stand: (Standings)[] = [
      "members": 0,
      "name": "Scheibenschützen",
      "participation": null,
-     "unit": 4412
+     "unit": 9081
     },
     {
      "average": "83,00",
@@ -3839,7 +3882,7 @@ export const stand: (Standings)[] = [
      "members": 0,
      "name": "Schützenlust",
      "participation": null,
-     "unit": 4403
+     "unit": 9072
     },
     {
      "average": "82,25",
@@ -3848,11 +3891,11 @@ export const stand: (Standings)[] = [
      "members": 24,
      "name": "Tambourkorps Musterstadt",
      "participation": 17,
-     "unit": 4415
+     "unit": 9084
     }
    ],
    "registered": 29,
-   "scoring": 571
+   "scoring": 1373
   },
   "status": "endgueltig"
  },
@@ -3879,8 +3922,8 @@ export const stand: (Standings)[] = [
      "award": "Orden",
      "club": "",
      "fallen": true,
-     "fallen_at": "2026-12-02T07:29:35.960600+00:00",
-     "id": 201,
+     "fallen_at": "2026-12-02T08:53:02.932856+00:00",
+     "id": 577,
      "live": false,
      "name": "Kopf",
      "number": "",
@@ -3888,7 +3931,7 @@ export const stand: (Standings)[] = [
      "shots_for": null,
      "sort_order": 0,
      "unit_name": "",
-     "winner": 8106,
+     "winner": 19369,
      "winner_name": "Mia Erdachtberg"
     },
     {
@@ -3896,7 +3939,7 @@ export const stand: (Standings)[] = [
      "club": "",
      "fallen": false,
      "fallen_at": null,
-     "id": 202,
+     "id": 578,
      "live": false,
      "name": "Rumpf",
      "number": "",
@@ -3945,30 +3988,30 @@ export const stand: (Standings)[] = [
     "rows": [
      {
       "club": "",
-      "key": "s8107",
+      "key": "s19370",
       "name": "Anke Annahmer",
       "note": "",
       "place": null,
       "prize": false,
-      "starter": 8107,
+      "starter": 19370,
       "unit_name": "Batterie Donnerhall",
       "value": null,
       "value_text": ""
      },
      {
       "club": "",
-      "key": "s8108",
+      "key": "s19371",
       "name": "Carsten Annahmer",
       "note": "",
       "place": null,
       "prize": false,
-      "starter": 8108,
+      "starter": 19371,
       "unit_name": "Tambourkorps Musterstadt",
       "value": null,
       "value_text": ""
      }
     ],
-    "scoring": 573,
+    "scoring": 1375,
     "unit_label": "Punkte",
     "without_value": []
    },
@@ -3979,10 +4022,10 @@ export const stand: (Standings)[] = [
     "open": [],
     "rows": [
      {
-      "key": "t5",
+      "key": "t18",
       "member_starters": [
-       8107,
-       8108
+       19370,
+       19371
       ],
       "members": [
        "Anke Annahmer",
@@ -3992,23 +4035,73 @@ export const stand: (Standings)[] = [
       "note": "",
       "place": null,
       "prize": false,
-      "team": 5,
+      "team": 18,
       "value": null,
       "value_text": ""
      }
     ],
-    "scoring": 574,
+    "scoring": 1376,
     "unit_label": "Punkte",
     "without_value": []
    }
   ],
   "stats": {},
   "status": "vorbereitung"
+ },
+ {
+  "open_shootoffs": 0,
+  "scorings": [
+   {
+    "kind": "einzel",
+    "name": "Einzelwertung",
+    "open": [],
+    "rows": [],
+    "scoring": 1377,
+    "unit_label": "Ringe",
+    "without_value": [
+     {
+      "key": "s19372",
+      "name": "Gerd Gast"
+     }
+    ]
+   },
+   {
+    "kind": "einheit",
+    "name": "Korpswertung",
+    "open": [],
+    "rows": [],
+    "scoring": 1378,
+    "unit_label": "Punkte",
+    "without_value": []
+   }
+  ],
+  "stats": {
+   "average": "",
+   "count": 0,
+   "full": 0,
+   "guests": 0,
+   "max": "",
+   "members": 0,
+   "min": "",
+   "per_unit": [],
+   "registered": 1,
+   "scoring": 1377
+  },
+  "status": "vorbereitung"
  }
 ]
 
 export const standzugang: (StandAccessInfo[])[] = [
- []
+ [],
+ [
+  {
+   "active": true,
+   "created_at": "2026-12-02T08:53:04.157468+00:00",
+   "expires_at": "2026-12-22T22:59:59+00:00",
+   "id": 1,
+   "label": "Tablet am Stand"
+  }
+ ]
 ]
 
 export const starter: (Starter[])[] = [
@@ -4019,18 +4112,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8070,
+   "id": 19333,
    "key": null,
-   "membership": 43244,
+   "membership": 86458,
    "name": "Anke Simulanski",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.401526+00:00",
-   "unit": 4412,
+   "scored_at": "2026-12-02T08:52:52.424895+00:00",
+   "unit": 9081,
    "unit_name": "Scheibenschützen",
    "values": {
-    "569": "82.000"
+    "1371": "82.000"
    }
   },
   {
@@ -4039,18 +4132,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8069,
+   "id": 19332,
    "key": null,
-   "membership": 43248,
+   "membership": 86462,
    "name": "Britta Musterkötter",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.399922+00:00",
-   "unit": 4412,
+   "scored_at": "2026-12-02T08:52:52.423053+00:00",
+   "unit": 9081,
    "unit_name": "Scheibenschützen",
    "values": {
-    "569": "82.000"
+    "1371": "82.000"
    }
   },
   {
@@ -4059,18 +4152,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8062,
+   "id": 19325,
    "key": null,
-   "membership": 43199,
+   "membership": 86413,
    "name": "Britta Probandt",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.341444+00:00",
-   "unit": 4406,
+   "scored_at": "2026-12-02T08:52:52.358664+00:00",
+   "unit": 9075,
    "unit_name": "Artilleriekorps",
    "values": {
-    "569": "68.000"
+    "1371": "68.000"
    }
   },
   {
@@ -4079,18 +4172,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8066,
+   "id": 19329,
    "key": null,
-   "membership": 43235,
+   "membership": 86449,
    "name": "Eva Musterkötter",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.369672+00:00",
-   "unit": 4409,
+   "scored_at": "2026-12-02T08:52:52.389539+00:00",
+   "unit": 9078,
    "unit_name": "Reiterkorps",
    "values": {
-    "569": "95.000"
+    "1371": "95.000"
    }
   },
   {
@@ -4099,18 +4192,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8071,
+   "id": 19334,
    "key": null,
-   "membership": 43264,
+   "membership": 86478,
    "name": "Felix Platzhalter-Berg",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.403045+00:00",
-   "unit": 4412,
+   "scored_at": "2026-12-02T08:52:52.426421+00:00",
+   "unit": 9081,
    "unit_name": "Scheibenschützen",
    "values": {
-    "569": "88.000"
+    "1371": "88.000"
    }
   },
   {
@@ -4119,18 +4212,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8076,
+   "id": 19339,
    "key": null,
-   "membership": 43280,
+   "membership": 86494,
    "name": "Gregor Modellhaus",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.438972+00:00",
-   "unit": 4415,
+   "scored_at": "2026-12-02T08:52:52.462057+00:00",
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt",
    "values": {
-    "569": "80.000"
+    "1371": "80.000"
    }
   },
   {
@@ -4139,18 +4232,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8054,
+   "id": 19317,
    "key": null,
-   "membership": 43141,
+   "membership": 86355,
    "name": "Gregor Platzhalter-Berg",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.283491+00:00",
-   "unit": 4398,
+   "scored_at": "2026-12-02T08:52:52.290542+00:00",
+   "unit": 9067,
    "unit_name": "Jägerkorps",
    "values": {
-    "569": "79.000"
+    "1371": "79.000"
    }
   },
   {
@@ -4159,18 +4252,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8055,
+   "id": 19318,
    "key": null,
-   "membership": 43167,
+   "membership": 86381,
    "name": "Gregor Skizzenbach",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.285062+00:00",
-   "unit": 4398,
+   "scored_at": "2026-12-02T08:52:52.292531+00:00",
+   "unit": 9067,
    "unit_name": "Jägerkorps",
    "values": {
-    "569": "78.000"
+    "1371": "78.000"
    }
   },
   {
@@ -4179,18 +4272,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8051,
+   "id": 19314,
    "key": null,
-   "membership": 43092,
+   "membership": 86306,
    "name": "Hanna Simulanski",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.230691+00:00",
-   "unit": 4394,
+   "scored_at": "2026-12-02T08:52:52.233514+00:00",
+   "unit": 9063,
    "unit_name": "Grenadierkorps",
    "values": {
-    "569": "87.000"
+    "1371": "87.000"
    }
   },
   {
@@ -4199,18 +4292,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8061,
+   "id": 19324,
    "key": null,
-   "membership": 43195,
+   "membership": 86409,
    "name": "Ida Musterkötter",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.339448+00:00",
-   "unit": 4406,
+   "scored_at": "2026-12-02T08:52:52.357019+00:00",
+   "unit": 9075,
    "unit_name": "Artilleriekorps",
    "values": {
-    "569": "68.000"
+    "1371": "68.000"
    }
   },
   {
@@ -4219,18 +4312,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8059,
+   "id": 19322,
    "key": null,
-   "membership": 43185,
+   "membership": 86399,
    "name": "Ida Probandt",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.312583+00:00",
-   "unit": 4403,
+   "scored_at": "2026-12-02T08:52:52.323491+00:00",
+   "unit": 9072,
    "unit_name": "Schützenlust",
    "values": {
-    "569": "82.000"
+    "1371": "82.000"
    }
   },
   {
@@ -4239,18 +4332,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8058,
+   "id": 19321,
    "key": null,
-   "membership": 43190,
+   "membership": 86404,
    "name": "Ingo Schablonenkamp",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.310841+00:00",
-   "unit": 4403,
+   "scored_at": "2026-12-02T08:52:52.322035+00:00",
+   "unit": 9072,
    "unit_name": "Schützenlust",
    "values": {
-    "569": "74.000"
+    "1371": "74.000"
    }
   },
   {
@@ -4259,18 +4352,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8074,
+   "id": 19337,
    "key": null,
-   "membership": 43289,
+   "membership": 86503,
    "name": "Julia Probst-Erfunden",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.434081+00:00",
-   "unit": 4415,
+   "scored_at": "2026-12-02T08:52:52.459096+00:00",
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt",
    "values": {
-    "569": "84.000"
+    "1371": "84.000"
    }
   },
   {
@@ -4279,18 +4372,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8073,
+   "id": 19336,
    "key": null,
-   "membership": 43281,
+   "membership": 86495,
    "name": "Klara Beispielhoff",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.432228+00:00",
-   "unit": 4415,
+   "scored_at": "2026-12-02T08:52:52.457650+00:00",
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt",
    "values": {
-    "569": "81.000"
+    "1371": "81.000"
    }
   },
   {
@@ -4299,18 +4392,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8057,
+   "id": 19320,
    "key": null,
-   "membership": 43191,
+   "membership": 86405,
    "name": "Klara Probandt",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.308809+00:00",
-   "unit": 4403,
+   "scored_at": "2026-12-02T08:52:52.320319+00:00",
+   "unit": 9072,
    "unit_name": "Schützenlust",
    "values": {
-    "569": "95.000"
+    "1371": "95.000"
    }
   },
   {
@@ -4319,18 +4412,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8053,
+   "id": 19316,
    "key": null,
-   "membership": 43150,
+   "membership": 86364,
    "name": "Ludwig Simulanski",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.281665+00:00",
-   "unit": 4398,
+   "scored_at": "2026-12-02T08:52:52.288724+00:00",
+   "unit": 9067,
    "unit_name": "Jägerkorps",
    "values": {
-    "569": "87.000"
+    "1371": "87.000"
    }
   },
   {
@@ -4339,18 +4432,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8063,
+   "id": 19326,
    "key": null,
-   "membership": 43198,
+   "membership": 86412,
    "name": "Luise Ausdenk",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.343553+00:00",
-   "unit": 4406,
+   "scored_at": "2026-12-02T08:52:52.360158+00:00",
+   "unit": 9075,
    "unit_name": "Artilleriekorps",
    "values": {
-    "569": "83.000"
+    "1371": "83.000"
    }
   },
   {
@@ -4359,18 +4452,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8052,
+   "id": 19315,
    "key": null,
-   "membership": 43114,
+   "membership": 86328,
    "name": "Mia Fiktiwski",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.232249+00:00",
-   "unit": 4394,
+   "scored_at": "2026-12-02T08:52:52.235732+00:00",
+   "unit": 9063,
    "unit_name": "Grenadierkorps",
    "values": {
-    "569": "69.000"
+    "1371": "69.000"
    }
   },
   {
@@ -4379,18 +4472,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8056,
+   "id": 19319,
    "key": null,
-   "membership": 43143,
+   "membership": 86357,
    "name": "Mia Musterfeld",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.286431+00:00",
-   "unit": 4398,
+   "scored_at": "2026-12-02T08:52:52.294396+00:00",
+   "unit": 9067,
    "unit_name": "Jägerkorps",
    "values": {
-    "569": "70.000"
+    "1371": "70.000"
    }
   },
   {
@@ -4399,18 +4492,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8065,
+   "id": 19328,
    "key": null,
-   "membership": 43224,
+   "membership": 86438,
    "name": "Paul Entwurfner",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.368189+00:00",
-   "unit": 4409,
+   "scored_at": "2026-12-02T08:52:52.387915+00:00",
+   "unit": 9078,
    "unit_name": "Reiterkorps",
    "values": {
-    "569": "98.000"
+    "1371": "98.000"
    }
   },
   {
@@ -4419,18 +4512,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8060,
+   "id": 19323,
    "key": null,
-   "membership": 43179,
+   "membership": 86393,
    "name": "Paula Ausgedachtler",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.314003+00:00",
-   "unit": 4403,
+   "scored_at": "2026-12-02T08:52:52.325399+00:00",
+   "unit": 9072,
    "unit_name": "Schützenlust",
    "values": {
-    "569": "85.000"
+    "1371": "85.000"
    }
   },
   {
@@ -4439,18 +4532,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8075,
+   "id": 19338,
    "key": null,
-   "membership": 43288,
+   "membership": 86502,
    "name": "Rita Fiktiwski",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.436242+00:00",
-   "unit": 4415,
+   "scored_at": "2026-12-02T08:52:52.460602+00:00",
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt",
    "values": {
-    "569": "91.000"
+    "1371": "91.000"
    }
   },
   {
@@ -4459,18 +4552,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8064,
+   "id": 19327,
    "key": null,
-   "membership": 43217,
+   "membership": 86431,
    "name": "Rita Musterkötter",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.345271+00:00",
-   "unit": 4406,
+   "scored_at": "2026-12-02T08:52:52.361656+00:00",
+   "unit": 9075,
    "unit_name": "Artilleriekorps",
    "values": {
-    "569": "75.000"
+    "1371": "75.000"
    }
   },
   {
@@ -4479,18 +4572,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8050,
+   "id": 19313,
    "key": null,
-   "membership": 43312,
+   "membership": 86526,
    "name": "Sonja Schreiber",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.228999+00:00",
-   "unit": 4394,
+   "scored_at": "2026-12-02T08:52:52.231633+00:00",
+   "unit": 9063,
    "unit_name": "Grenadierkorps",
    "values": {
-    "569": "71.000"
+    "1371": "71.000"
    }
   },
   {
@@ -4499,18 +4592,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8067,
+   "id": 19330,
    "key": null,
-   "membership": 43223,
+   "membership": 86437,
    "name": "Sven Exemplarius",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.371045+00:00",
-   "unit": 4409,
+   "scored_at": "2026-12-02T08:52:52.390905+00:00",
+   "unit": 9078,
    "unit_name": "Reiterkorps",
    "values": {
-    "569": "76.000"
+    "1371": "76.000"
    }
   },
   {
@@ -4519,18 +4612,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8068,
+   "id": 19331,
    "key": null,
-   "membership": 43228,
+   "membership": 86442,
    "name": "Timo Probandt",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.372522+00:00",
-   "unit": 4409,
+   "scored_at": "2026-12-02T08:52:52.392401+00:00",
+   "unit": 9078,
    "unit_name": "Reiterkorps",
    "values": {
-    "569": "75.000"
+    "1371": "75.000"
    }
   },
   {
@@ -4539,18 +4632,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8072,
+   "id": 19335,
    "key": null,
-   "membership": 43245,
+   "membership": 86459,
    "name": "Ulrich Vorlagenberg",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.404544+00:00",
-   "unit": 4412,
+   "scored_at": "2026-12-02T08:52:52.428328+00:00",
+   "unit": 9081,
    "unit_name": "Scheibenschützen",
    "values": {
-    "569": "74.000"
+    "1371": "74.000"
    }
   },
   {
@@ -4559,18 +4652,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8049,
+   "id": 19312,
    "key": null,
-   "membership": 43100,
+   "membership": 86314,
    "name": "Viktor Probst-Erfunden",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.226782+00:00",
-   "unit": 4394,
+   "scored_at": "2026-12-02T08:52:52.229528+00:00",
+   "unit": 9063,
    "unit_name": "Grenadierkorps",
    "values": {
-    "569": "89.000"
+    "1371": "89.000"
    }
   }
  ],
@@ -4581,18 +4674,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8080,
+   "id": 19343,
    "key": null,
-   "membership": 43111,
+   "membership": 86325,
    "name": "Albert Ausgedachtler",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.494410+00:00",
-   "unit": 4394,
+   "scored_at": "2026-12-02T08:52:52.501842+00:00",
+   "unit": 9063,
    "unit_name": "Grenadierkorps",
    "values": {
-    "571": "92.000"
+    "1373": "92.000"
    }
   },
   {
@@ -4601,18 +4694,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8091,
+   "id": 19354,
    "key": null,
-   "membership": 43196,
+   "membership": 86410,
    "name": "Anke Annahmer",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.629570+00:00",
-   "unit": 4406,
+   "scored_at": "2026-12-02T08:52:52.612450+00:00",
+   "unit": 9075,
    "unit_name": "Artilleriekorps",
    "values": {
-    "571": "85.000"
+    "1373": "85.000"
    }
   },
   {
@@ -4621,18 +4714,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8100,
+   "id": 19363,
    "key": null,
-   "membership": 43248,
+   "membership": 86462,
    "name": "Britta Musterkötter",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.696654+00:00",
-   "unit": 4412,
+   "scored_at": "2026-12-02T08:52:52.669235+00:00",
+   "unit": 9081,
    "unit_name": "Scheibenschützen",
    "values": {
-    "571": "74.000"
+    "1373": "74.000"
    }
   },
   {
@@ -4641,18 +4734,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8096,
+   "id": 19359,
    "key": null,
-   "membership": 43229,
+   "membership": 86443,
    "name": "Dennis Beispielhoff",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.665847+00:00",
-   "unit": 4409,
+   "scored_at": "2026-12-02T08:52:52.638690+00:00",
+   "unit": 9078,
    "unit_name": "Reiterkorps",
    "values": {
-    "571": "78.000"
+    "1373": "78.000"
    }
   },
   {
@@ -4661,18 +4754,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8099,
+   "id": 19362,
    "key": null,
-   "membership": 43247,
+   "membership": 86461,
    "name": "Dennis Vorlagenberg",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.695056+00:00",
-   "unit": 4412,
+   "scored_at": "2026-12-02T08:52:52.667467+00:00",
+   "unit": 9081,
    "unit_name": "Scheibenschützen",
    "values": {
-    "571": "82.000"
+    "1373": "82.000"
    }
   },
   {
@@ -4681,18 +4774,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8083,
+   "id": 19346,
    "key": null,
-   "membership": 43158,
+   "membership": 86372,
    "name": "Felix Simulanski",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.554277+00:00",
-   "unit": 4398,
+   "scored_at": "2026-12-02T08:52:52.555126+00:00",
+   "unit": 9067,
    "unit_name": "Jägerkorps",
    "values": {
-    "571": "93.000"
+    "1373": "93.000"
    }
   },
   {
@@ -4701,18 +4794,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8098,
+   "id": 19361,
    "key": null,
-   "membership": 43241,
+   "membership": 86455,
    "name": "Frieda Schablonenkamp",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.693209+00:00",
-   "unit": 4412,
+   "scored_at": "2026-12-02T08:52:52.665393+00:00",
+   "unit": 9081,
    "unit_name": "Scheibenschützen",
    "values": {
-    "571": "95.000"
+    "1373": "95.000"
    }
   },
   {
@@ -4721,18 +4814,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8104,
+   "id": 19367,
    "key": null,
-   "membership": 43287,
+   "membership": 86501,
    "name": "Frieda Schablonenkamp",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.747017+00:00",
-   "unit": 4415,
+   "scored_at": "2026-12-02T08:52:52.701685+00:00",
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt",
    "values": {
-    "571": "73.000"
+    "1373": "73.000"
    }
   },
   {
@@ -4741,18 +4834,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8093,
+   "id": 19356,
    "key": null,
-   "membership": 43237,
+   "membership": 86451,
    "name": "Gregor Erdachtberg",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.660331+00:00",
-   "unit": 4409,
+   "scored_at": "2026-12-02T08:52:52.634378+00:00",
+   "unit": 9078,
    "unit_name": "Reiterkorps",
    "values": {
-    "571": "97.000"
+    "1373": "97.000"
    }
   },
   {
@@ -4761,18 +4854,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8086,
+   "id": 19349,
    "key": null,
-   "membership": 43175,
+   "membership": 86389,
    "name": "Gregor Modellhaus",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.587371+00:00",
-   "unit": 4403,
+   "scored_at": "2026-12-02T08:52:52.580926+00:00",
+   "unit": 9072,
    "unit_name": "Schützenlust",
    "values": {
-    "571": "81.000"
+    "1373": "81.000"
    }
   },
   {
@@ -4781,18 +4874,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8090,
+   "id": 19353,
    "key": null,
-   "membership": 43206,
+   "membership": 86420,
    "name": "Gregor Platzhalter-Berg",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.626940+00:00",
-   "unit": 4406,
+   "scored_at": "2026-12-02T08:52:52.610872+00:00",
+   "unit": 9075,
    "unit_name": "Artilleriekorps",
    "values": {
-    "571": "70.000"
+    "1373": "70.000"
    }
   },
   {
@@ -4801,18 +4894,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8081,
+   "id": 19344,
    "key": null,
-   "membership": 43162,
+   "membership": 86376,
    "name": "Hannes Beispielhoff",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.550203+00:00",
-   "unit": 4398,
+   "scored_at": "2026-12-02T08:52:52.552146+00:00",
+   "unit": 9067,
    "unit_name": "Jägerkorps",
    "values": {
-    "571": "85.000"
+    "1373": "85.000"
    }
   },
   {
@@ -4821,18 +4914,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8078,
+   "id": 19341,
    "key": null,
-   "membership": 43105,
+   "membership": 86319,
    "name": "Jakob Annahmer",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.490407+00:00",
-   "unit": 4394,
+   "scored_at": "2026-12-02T08:52:52.498678+00:00",
+   "unit": 9063,
    "unit_name": "Grenadierkorps",
    "values": {
-    "571": "94.000"
+    "1373": "94.000"
    }
   },
   {
@@ -4841,18 +4934,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8084,
+   "id": 19347,
    "key": null,
-   "membership": 43152,
+   "membership": 86366,
    "name": "Jakob Entwurfner",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.556436+00:00",
-   "unit": 4398,
+   "scored_at": "2026-12-02T08:52:52.556537+00:00",
+   "unit": 9067,
    "unit_name": "Jägerkorps",
    "values": {
-    "571": "68.000"
+    "1373": "68.000"
    }
   },
   {
@@ -4861,18 +4954,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8102,
+   "id": 19365,
    "key": null,
-   "membership": 43283,
+   "membership": 86497,
    "name": "Jakob Schablonenkamp",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.741958+00:00",
-   "unit": 4415,
+   "scored_at": "2026-12-02T08:52:52.698905+00:00",
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt",
    "values": {
-    "571": "86.000"
+    "1373": "86.000"
    }
   },
   {
@@ -4881,18 +4974,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8097,
+   "id": 19360,
    "key": null,
-   "membership": 43262,
+   "membership": 86476,
    "name": "Klara Platzhalter-Berg",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.691639+00:00",
-   "unit": 4412,
+   "scored_at": "2026-12-02T08:52:52.663792+00:00",
+   "unit": 9081,
    "unit_name": "Scheibenschützen",
    "values": {
-    "571": "95.000"
+    "1373": "95.000"
    }
   },
   {
@@ -4901,18 +4994,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8094,
+   "id": 19357,
    "key": null,
-   "membership": 43239,
+   "membership": 86453,
    "name": "Kurt Pseudonymer",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.662320+00:00",
-   "unit": 4409,
+   "scored_at": "2026-12-02T08:52:52.635853+00:00",
+   "unit": 9078,
    "unit_name": "Reiterkorps",
    "values": {
-    "571": "95.000"
+    "1373": "95.000"
    }
   },
   {
@@ -4921,18 +5014,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8103,
+   "id": 19366,
    "key": null,
-   "membership": 43269,
+   "membership": 86483,
    "name": "Luise Probst-Erfunden",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.744446+00:00",
-   "unit": 4415,
+   "scored_at": "2026-12-02T08:52:52.700311+00:00",
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt",
    "values": {
-    "571": "73.000"
+    "1373": "73.000"
    }
   },
   {
@@ -4941,18 +5034,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8095,
+   "id": 19358,
    "key": null,
-   "membership": 43230,
+   "membership": 86444,
    "name": "Malte Exemplarius",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.664021+00:00",
-   "unit": 4409,
+   "scored_at": "2026-12-02T08:52:52.637252+00:00",
+   "unit": 9078,
    "unit_name": "Reiterkorps",
    "values": {
-    "571": "81.000"
+    "1373": "81.000"
    }
   },
   {
@@ -4961,18 +5054,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8105,
+   "id": 19368,
    "key": null,
-   "membership": 43121,
+   "membership": 86335,
    "name": "Mia Erdachtberg",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:35.952501+00:00",
+   "scored_at": "2026-12-02T08:53:02.927922+00:00",
    "unit": null,
    "unit_name": "",
    "values": {
-    "571": "100.000"
+    "1373": "100.000"
    }
   },
   {
@@ -4981,18 +5074,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8077,
+   "id": 19340,
    "key": null,
-   "membership": 43114,
+   "membership": 86328,
    "name": "Mia Fiktiwski",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.488341+00:00",
-   "unit": 4394,
+   "scored_at": "2026-12-02T08:52:52.497215+00:00",
+   "unit": 9063,
    "unit_name": "Grenadierkorps",
    "values": {
-    "571": "89.000"
+    "1373": "89.000"
    }
   },
   {
@@ -5001,18 +5094,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8079,
+   "id": 19342,
    "key": null,
-   "membership": 43112,
+   "membership": 86326,
    "name": "Nils Musterkötter",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.492444+00:00",
-   "unit": 4394,
+   "scored_at": "2026-12-02T08:52:52.500191+00:00",
+   "unit": 9063,
    "unit_name": "Grenadierkorps",
    "values": {
-    "571": "72.000"
+    "1373": "72.000"
    }
   },
   {
@@ -5021,18 +5114,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8085,
+   "id": 19348,
    "key": null,
-   "membership": 43182,
+   "membership": 86396,
    "name": "Nils Probandt",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.585043+00:00",
-   "unit": 4403,
+   "scored_at": "2026-12-02T08:52:52.579381+00:00",
+   "unit": 9072,
    "unit_name": "Schützenlust",
    "values": {
-    "571": "74.000"
+    "1373": "74.000"
    }
   },
   {
@@ -5041,18 +5134,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8092,
+   "id": 19355,
    "key": null,
-   "membership": 43215,
+   "membership": 86429,
    "name": "Nora Schablonenkamp",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.631962+00:00",
-   "unit": 4406,
+   "scored_at": "2026-12-02T08:52:52.613849+00:00",
+   "unit": 9075,
    "unit_name": "Artilleriekorps",
    "values": {
-    "571": "72.000"
+    "1373": "72.000"
    }
   },
   {
@@ -5061,18 +5154,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8087,
+   "id": 19350,
    "key": null,
-   "membership": 43194,
+   "membership": 86408,
    "name": "Oskar Beispielhoff",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.589163+00:00",
-   "unit": 4403,
+   "scored_at": "2026-12-02T08:52:52.582433+00:00",
+   "unit": 9072,
    "unit_name": "Schützenlust",
    "values": {
-    "571": "99.000"
+    "1373": "99.000"
    }
   },
   {
@@ -5081,18 +5174,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8101,
+   "id": 19364,
    "key": null,
-   "membership": 43288,
+   "membership": 86502,
    "name": "Rita Fiktiwski",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.739238+00:00",
-   "unit": 4415,
+   "scored_at": "2026-12-02T08:52:52.697477+00:00",
+   "unit": 9084,
    "unit_name": "Tambourkorps Musterstadt",
    "values": {
-    "571": "97.000"
+    "1373": "97.000"
    }
   },
   {
@@ -5101,18 +5194,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8089,
+   "id": 19352,
    "key": null,
-   "membership": 43214,
+   "membership": 86428,
    "name": "Robert Fiktiwski",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.624385+00:00",
-   "unit": 4406,
+   "scored_at": "2026-12-02T08:52:52.609304+00:00",
+   "unit": 9075,
    "unit_name": "Artilleriekorps",
    "values": {
-    "571": "85.000"
+    "1373": "85.000"
    }
   },
   {
@@ -5121,18 +5214,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8088,
+   "id": 19351,
    "key": null,
-   "membership": 43193,
+   "membership": 86407,
    "name": "Svenja Testermann",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.591317+00:00",
-   "unit": 4403,
+   "scored_at": "2026-12-02T08:52:52.583942+00:00",
+   "unit": 9072,
    "unit_name": "Schützenlust",
    "values": {
-    "571": "78.000"
+    "1373": "78.000"
    }
   },
   {
@@ -5141,18 +5234,18 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8082,
+   "id": 19345,
    "key": null,
-   "membership": 43136,
+   "membership": 86350,
    "name": "Ulrich Entwurfner",
    "number": "",
    "out_of_competition": false,
    "presence": "",
-   "scored_at": "2026-12-02T07:29:25.552475+00:00",
-   "unit": 4398,
+   "scored_at": "2026-12-02T08:52:52.553655+00:00",
+   "unit": 9067,
    "unit_name": "Jägerkorps",
    "values": {
-    "571": "72.000"
+    "1373": "72.000"
    }
   }
  ],
@@ -5163,10 +5256,30 @@ export const starter: (Starter[])[] = [
    "drawn_how": "",
    "guest": false,
    "hits": {},
-   "id": 8106,
+   "id": 19369,
    "key": null,
-   "membership": 43121,
+   "membership": 86335,
    "name": "Mia Erdachtberg",
+   "number": "",
+   "out_of_competition": false,
+   "presence": "",
+   "scored_at": null,
+   "unit": null,
+   "unit_name": "",
+   "values": {}
+  }
+ ],
+ [
+  {
+   "adult": false,
+   "club": "SV Nachbardorf",
+   "drawn_how": "",
+   "guest": true,
+   "hits": {},
+   "id": 19372,
+   "key": null,
+   "membership": null,
+   "name": "Gerd Gast",
    "number": "",
    "out_of_competition": false,
    "presence": "",
@@ -5189,7 +5302,7 @@ export const termine: (CompetitionCandidates)[] = [
    {
     "competition": null,
     "date": "2026-11-08",
-    "id": 3426,
+    "id": 7718,
     "is_cancelled": false,
     "location": "Schützenhaus",
     "registered_count": null,
@@ -5202,7 +5315,7 @@ export const termine: (CompetitionCandidates)[] = [
    {
     "competition": null,
     "date": "2026-11-12",
-    "id": 3430,
+    "id": 7722,
     "is_cancelled": false,
     "location": "",
     "registered_count": null,
@@ -5213,14 +5326,27 @@ export const termine: (CompetitionCandidates)[] = [
     "yes_count": 0
    },
    {
+    "competition": "Frühjahrsprobe",
+    "date": "2026-12-22",
+    "id": 7725,
+    "is_cancelled": false,
+    "location": "",
+    "registered_count": null,
+    "rsvp_enabled": false,
+    "time": null,
+    "title": "Frühjahrsprobe",
+    "unit_name": "",
+    "yes_count": 0
+   },
+   {
     "competition": null,
     "date": "2026-12-23",
-    "id": 3431,
+    "id": 7723,
     "is_cancelled": false,
     "location": "Marktplatz Musterstadt",
     "registered_count": null,
     "rsvp_enabled": false,
-    "time": "08:29",
+    "time": "09:53",
     "title": "Platzkonzert",
     "unit_name": "",
     "yes_count": 0
@@ -5228,7 +5354,7 @@ export const termine: (CompetitionCandidates)[] = [
    {
     "competition": null,
     "date": "2027-01-01",
-    "id": 3429,
+    "id": 7721,
     "is_cancelled": false,
     "location": "Schützenhaus",
     "registered_count": null,
@@ -5241,7 +5367,7 @@ export const termine: (CompetitionCandidates)[] = [
    {
     "competition": null,
     "date": "2027-03-06",
-    "id": 3411,
+    "id": 7703,
     "is_cancelled": false,
     "location": "Schützenhaus",
     "registered_count": null,
@@ -5254,7 +5380,7 @@ export const termine: (CompetitionCandidates)[] = [
    {
     "competition": null,
     "date": "2027-04-01",
-    "id": 3432,
+    "id": 7724,
     "is_cancelled": false,
     "location": "Beispielhausen",
     "registered_count": null,
@@ -5267,7 +5393,7 @@ export const termine: (CompetitionCandidates)[] = [
    {
     "competition": null,
     "date": "2027-05-23",
-    "id": 3414,
+    "id": 7706,
     "is_cancelled": false,
     "location": "Festwiese",
     "registered_count": null,
@@ -5280,7 +5406,7 @@ export const termine: (CompetitionCandidates)[] = [
    {
     "competition": null,
     "date": "2027-06-20",
-    "id": 3412,
+    "id": 7704,
     "is_cancelled": false,
     "location": "Schießstand am Schützenhaus",
     "registered_count": null,
@@ -5293,7 +5419,7 @@ export const termine: (CompetitionCandidates)[] = [
    {
     "competition": null,
     "date": "2027-07-10",
-    "id": 3425,
+    "id": 7717,
     "is_cancelled": false,
     "location": "Vor dem Haus des Königspaars",
     "registered_count": null,
@@ -5306,7 +5432,7 @@ export const termine: (CompetitionCandidates)[] = [
    {
     "competition": null,
     "date": "2027-07-11",
-    "id": 3410,
+    "id": 7702,
     "is_cancelled": false,
     "location": "Festplatz Musterstadt",
     "registered_count": null,
@@ -5338,8 +5464,8 @@ export const vogel: (BirdState)[] = [
     "award": "Orden",
     "club": "",
     "fallen": true,
-    "fallen_at": "2026-12-02T07:29:35.960600+00:00",
-    "id": 201,
+    "fallen_at": "2026-12-02T08:53:02.932856+00:00",
+    "id": 577,
     "live": false,
     "name": "Kopf",
     "number": "",
@@ -5347,7 +5473,7 @@ export const vogel: (BirdState)[] = [
     "shots_for": null,
     "sort_order": 0,
     "unit_name": "",
-    "winner": 8106,
+    "winner": 19369,
     "winner_name": "Mia Erdachtberg"
    },
    {
@@ -5355,7 +5481,7 @@ export const vogel: (BirdState)[] = [
     "club": "",
     "fallen": false,
     "fallen_at": null,
-    "id": 202,
+    "id": 578,
     "live": false,
     "name": "Rumpf",
     "number": "",
@@ -5412,7 +5538,7 @@ export const wettbewerb: (CompetitionDetail)[] = [
   "from_call": true,
   "generation": 0,
   "grants": [],
-  "id": 525,
+  "id": 1308,
   "location": "Schießstand am Schützenhaus",
   "lots": null,
   "occasion": "",
@@ -5421,11 +5547,11 @@ export const wettbewerb: (CompetitionDetail)[] = [
   "prizes": [],
   "programs": [
    {
-    "competition": 525,
+    "competition": 1308,
     "custom_target": {},
     "distance": null,
     "has_results": true,
-    "id": 281,
+    "id": 669,
     "name": "Einzelwertung",
     "position": "",
     "shots": 10,
@@ -5437,20 +5563,20 @@ export const wettbewerb: (CompetitionDetail)[] = [
   ],
   "scorings": [
    {
-    "competition": 525,
+    "competition": 1308,
     "counted_shots": null,
     "custom_target": {},
     "decimals": 0,
     "field_size": null,
     "has_results": true,
     "higher_better": true,
-    "id": 569,
+    "id": 1371,
     "kind": "einzel",
     "max_per_shot": null,
     "method": "frei",
     "name": "Einzelwertung",
     "prize_places": 3,
-    "program": 281,
+    "program": 669,
     "series_size": 10,
     "shootoff_counted": null,
     "shootoff_shots": null,
@@ -5466,14 +5592,14 @@ export const wettbewerb: (CompetitionDetail)[] = [
     "version": 1
    },
    {
-    "competition": 525,
+    "competition": 1308,
     "counted_shots": null,
     "custom_target": {},
     "decimals": 0,
     "field_size": null,
     "has_results": true,
     "higher_better": true,
-    "id": 570,
+    "id": 1372,
     "kind": "einheit",
     "max_per_shot": null,
     "method": "frei",
@@ -5485,7 +5611,7 @@ export const wettbewerb: (CompetitionDetail)[] = [
     "shootoff_shots": null,
     "shots": null,
     "sort_order": 1,
-    "source": 569,
+    "source": 1371,
     "target": "",
     "target_info": null,
     "team_mode": "beste",
@@ -5495,7 +5621,7 @@ export const wettbewerb: (CompetitionDetail)[] = [
     "version": 1
    }
   ],
-  "series": 141,
+  "series": 335,
   "series_name": "Korpspokal",
   "share_ranking": false,
   "starter_count": 28,
@@ -5505,95 +5631,95 @@ export const wettbewerb: (CompetitionDetail)[] = [
   "total_shots": null,
   "units": [
    {
-    "id": 4407,
+    "id": 9076,
     "name": "Batterie Donnerhall"
    },
    {
-    "id": 4394,
+    "id": 9063,
     "name": "Grenadierkorps"
    },
    {
-    "id": 4395,
+    "id": 9064,
     "name": "Grenadierzug Eichenlaub"
    },
    {
-    "id": 4399,
+    "id": 9068,
     "name": "Jägerzug Grünröcke"
    },
    {
-    "id": 4410,
+    "id": 9079,
     "name": "Reiterzug Steigbügel"
    },
    {
-    "id": 4404,
+    "id": 9073,
     "name": "Zug Fröhliche Runde"
    },
    {
-    "id": 4413,
+    "id": 9082,
     "name": "Zug Ins Schwarze"
    },
    {
-    "id": 4408,
+    "id": 9077,
     "name": "Batterie Pulverdampf"
    },
    {
-    "id": 4396,
+    "id": 9065,
     "name": "Grenadierzug Treue Kameraden"
    },
    {
-    "id": 4398,
+    "id": 9067,
     "name": "Jägerkorps"
    },
    {
-    "id": 4400,
+    "id": 9069,
     "name": "Jägerzug Waldeslust"
    },
    {
-    "id": 4411,
+    "id": 9080,
     "name": "Reiterzug Hufeisen"
    },
    {
-    "id": 4405,
+    "id": 9074,
     "name": "Zug Gut Schuss"
    },
    {
-    "id": 4414,
+    "id": 9083,
     "name": "Zug Zehner"
    },
    {
-    "id": 4397,
+    "id": 9066,
     "name": "Grenadierzug Frohsinn"
    },
    {
-    "id": 4401,
+    "id": 9070,
     "name": "Jägerzug Hörnerklang"
    },
    {
-    "id": 4403,
+    "id": 9072,
     "name": "Schützenlust"
    },
    {
-    "id": 4406,
+    "id": 9075,
     "name": "Artilleriekorps"
    },
    {
-    "id": 4402,
+    "id": 9071,
     "name": "Jägerzug Edelweiß"
    },
    {
-    "id": 4409,
+    "id": 9078,
     "name": "Reiterkorps"
    },
    {
-    "id": 4412,
+    "id": 9081,
     "name": "Scheibenschützen"
    },
    {
-    "id": 4415,
+    "id": 9084,
     "name": "Tambourkorps Musterstadt"
    },
    {
-    "id": 4416,
+    "id": 9085,
     "name": "Jugendgruppe"
    }
   ],
@@ -5624,31 +5750,31 @@ export const wettbewerb: (CompetitionDetail)[] = [
   "generation": 0,
   "grants": [
    {
-    "competition": 526,
+    "competition": 1309,
     "competition_title": "Korpspokalschießen 2026",
     "dignity": null,
     "dignity_name": "",
     "dignity_state": "",
     "full_title": "Korpspokalsieger 2026",
-    "id": 101,
+    "id": 289,
     "item": "",
     "manual": false,
-    "membership": 43121,
+    "membership": 86335,
     "name": "Mia Erdachtberg",
     "note": "",
     "place": null,
     "reign": null,
     "scoring_name": "",
-    "series": 141,
+    "series": 335,
     "title": "Korpspokalsieger",
-    "trophy": 101,
+    "trophy": 289,
     "trophy_name": "Korpspokal",
     "unit": null,
     "value_text": "",
     "year": 2026
    }
   ],
-  "id": 526,
+  "id": 1309,
   "location": "Schießstand am Schützenhaus",
   "lots": null,
   "occasion": "",
@@ -5657,11 +5783,11 @@ export const wettbewerb: (CompetitionDetail)[] = [
   "prizes": [],
   "programs": [
    {
-    "competition": 526,
+    "competition": 1309,
     "custom_target": {},
     "distance": null,
     "has_results": true,
-    "id": 282,
+    "id": 670,
     "name": "Einzelwertung",
     "position": "",
     "shots": 10,
@@ -5673,20 +5799,20 @@ export const wettbewerb: (CompetitionDetail)[] = [
   ],
   "scorings": [
    {
-    "competition": 526,
+    "competition": 1309,
     "counted_shots": null,
     "custom_target": {},
     "decimals": 0,
     "field_size": null,
     "has_results": true,
     "higher_better": true,
-    "id": 571,
+    "id": 1373,
     "kind": "einzel",
     "max_per_shot": null,
     "method": "frei",
     "name": "Einzelwertung",
     "prize_places": 3,
-    "program": 282,
+    "program": 670,
     "series_size": 10,
     "shootoff_counted": null,
     "shootoff_shots": null,
@@ -5702,14 +5828,14 @@ export const wettbewerb: (CompetitionDetail)[] = [
     "version": 1
    },
    {
-    "competition": 526,
+    "competition": 1309,
     "counted_shots": null,
     "custom_target": {},
     "decimals": 0,
     "field_size": null,
     "has_results": true,
     "higher_better": true,
-    "id": 572,
+    "id": 1374,
     "kind": "einheit",
     "max_per_shot": null,
     "method": "frei",
@@ -5721,7 +5847,7 @@ export const wettbewerb: (CompetitionDetail)[] = [
     "shootoff_shots": null,
     "shots": null,
     "sort_order": 1,
-    "source": 571,
+    "source": 1373,
     "target": "",
     "target_info": null,
     "team_mode": "beste",
@@ -5731,7 +5857,7 @@ export const wettbewerb: (CompetitionDetail)[] = [
     "version": 1
    }
   ],
-  "series": 141,
+  "series": 335,
   "series_name": "Korpspokal",
   "share_ranking": false,
   "starter_count": 29,
@@ -5741,95 +5867,95 @@ export const wettbewerb: (CompetitionDetail)[] = [
   "total_shots": null,
   "units": [
    {
-    "id": 4407,
+    "id": 9076,
     "name": "Batterie Donnerhall"
    },
    {
-    "id": 4394,
+    "id": 9063,
     "name": "Grenadierkorps"
    },
    {
-    "id": 4395,
+    "id": 9064,
     "name": "Grenadierzug Eichenlaub"
    },
    {
-    "id": 4399,
+    "id": 9068,
     "name": "Jägerzug Grünröcke"
    },
    {
-    "id": 4410,
+    "id": 9079,
     "name": "Reiterzug Steigbügel"
    },
    {
-    "id": 4404,
+    "id": 9073,
     "name": "Zug Fröhliche Runde"
    },
    {
-    "id": 4413,
+    "id": 9082,
     "name": "Zug Ins Schwarze"
    },
    {
-    "id": 4408,
+    "id": 9077,
     "name": "Batterie Pulverdampf"
    },
    {
-    "id": 4396,
+    "id": 9065,
     "name": "Grenadierzug Treue Kameraden"
    },
    {
-    "id": 4398,
+    "id": 9067,
     "name": "Jägerkorps"
    },
    {
-    "id": 4400,
+    "id": 9069,
     "name": "Jägerzug Waldeslust"
    },
    {
-    "id": 4411,
+    "id": 9080,
     "name": "Reiterzug Hufeisen"
    },
    {
-    "id": 4405,
+    "id": 9074,
     "name": "Zug Gut Schuss"
    },
    {
-    "id": 4414,
+    "id": 9083,
     "name": "Zug Zehner"
    },
    {
-    "id": 4397,
+    "id": 9066,
     "name": "Grenadierzug Frohsinn"
    },
    {
-    "id": 4401,
+    "id": 9070,
     "name": "Jägerzug Hörnerklang"
    },
    {
-    "id": 4403,
+    "id": 9072,
     "name": "Schützenlust"
    },
    {
-    "id": 4406,
+    "id": 9075,
     "name": "Artilleriekorps"
    },
    {
-    "id": 4402,
+    "id": 9071,
     "name": "Jägerzug Edelweiß"
    },
    {
-    "id": 4409,
+    "id": 9078,
     "name": "Reiterkorps"
    },
    {
-    "id": 4412,
+    "id": 9081,
     "name": "Scheibenschützen"
    },
    {
-    "id": 4415,
+    "id": 9084,
     "name": "Tambourkorps Musterstadt"
    },
    {
-    "id": 4416,
+    "id": 9085,
     "name": "Jugendgruppe"
    }
   ],
@@ -5859,7 +5985,7 @@ export const wettbewerb: (CompetitionDetail)[] = [
   "from_call": false,
   "generation": 0,
   "grants": [],
-  "id": 527,
+  "id": 1310,
   "location": "Schießstand am Schützenhaus",
   "lots": null,
   "occasion": "",
@@ -5878,95 +6004,95 @@ export const wettbewerb: (CompetitionDetail)[] = [
   "total_shots": null,
   "units": [
    {
-    "id": 4407,
+    "id": 9076,
     "name": "Batterie Donnerhall"
    },
    {
-    "id": 4394,
+    "id": 9063,
     "name": "Grenadierkorps"
    },
    {
-    "id": 4395,
+    "id": 9064,
     "name": "Grenadierzug Eichenlaub"
    },
    {
-    "id": 4399,
+    "id": 9068,
     "name": "Jägerzug Grünröcke"
    },
    {
-    "id": 4410,
+    "id": 9079,
     "name": "Reiterzug Steigbügel"
    },
    {
-    "id": 4404,
+    "id": 9073,
     "name": "Zug Fröhliche Runde"
    },
    {
-    "id": 4413,
+    "id": 9082,
     "name": "Zug Ins Schwarze"
    },
    {
-    "id": 4408,
+    "id": 9077,
     "name": "Batterie Pulverdampf"
    },
    {
-    "id": 4396,
+    "id": 9065,
     "name": "Grenadierzug Treue Kameraden"
    },
    {
-    "id": 4398,
+    "id": 9067,
     "name": "Jägerkorps"
    },
    {
-    "id": 4400,
+    "id": 9069,
     "name": "Jägerzug Waldeslust"
    },
    {
-    "id": 4411,
+    "id": 9080,
     "name": "Reiterzug Hufeisen"
    },
    {
-    "id": 4405,
+    "id": 9074,
     "name": "Zug Gut Schuss"
    },
    {
-    "id": 4414,
+    "id": 9083,
     "name": "Zug Zehner"
    },
    {
-    "id": 4397,
+    "id": 9066,
     "name": "Grenadierzug Frohsinn"
    },
    {
-    "id": 4401,
+    "id": 9070,
     "name": "Jägerzug Hörnerklang"
    },
    {
-    "id": 4403,
+    "id": 9072,
     "name": "Schützenlust"
    },
    {
-    "id": 4406,
+    "id": 9075,
     "name": "Artilleriekorps"
    },
    {
-    "id": 4402,
+    "id": 9071,
     "name": "Jägerzug Edelweiß"
    },
    {
-    "id": 4409,
+    "id": 9078,
     "name": "Reiterkorps"
    },
    {
-    "id": 4412,
+    "id": 9081,
     "name": "Scheibenschützen"
    },
    {
-    "id": 4415,
+    "id": 9084,
     "name": "Tambourkorps Musterstadt"
    },
    {
-    "id": 4416,
+    "id": 9085,
     "name": "Jugendgruppe"
    }
   ],
@@ -5996,7 +6122,7 @@ export const wettbewerb: (CompetitionDetail)[] = [
   "from_call": false,
   "generation": 0,
   "grants": [],
-  "id": 528,
+  "id": 1311,
   "location": "",
   "lots": null,
   "occasion": "",
@@ -6005,13 +6131,13 @@ export const wettbewerb: (CompetitionDetail)[] = [
   "prizes": [
    {
     "award": "Orden",
-    "id": 201,
+    "id": 577,
     "name": "Kopf",
     "sort_order": 0
    },
    {
     "award": "",
-    "id": 202,
+    "id": 578,
     "name": "Rumpf",
     "sort_order": 0
    }
@@ -6028,95 +6154,95 @@ export const wettbewerb: (CompetitionDetail)[] = [
   "total_shots": null,
   "units": [
    {
-    "id": 4407,
+    "id": 9076,
     "name": "Batterie Donnerhall"
    },
    {
-    "id": 4394,
+    "id": 9063,
     "name": "Grenadierkorps"
    },
    {
-    "id": 4395,
+    "id": 9064,
     "name": "Grenadierzug Eichenlaub"
    },
    {
-    "id": 4399,
+    "id": 9068,
     "name": "Jägerzug Grünröcke"
    },
    {
-    "id": 4410,
+    "id": 9079,
     "name": "Reiterzug Steigbügel"
    },
    {
-    "id": 4404,
+    "id": 9073,
     "name": "Zug Fröhliche Runde"
    },
    {
-    "id": 4413,
+    "id": 9082,
     "name": "Zug Ins Schwarze"
    },
    {
-    "id": 4408,
+    "id": 9077,
     "name": "Batterie Pulverdampf"
    },
    {
-    "id": 4396,
+    "id": 9065,
     "name": "Grenadierzug Treue Kameraden"
    },
    {
-    "id": 4398,
+    "id": 9067,
     "name": "Jägerkorps"
    },
    {
-    "id": 4400,
+    "id": 9069,
     "name": "Jägerzug Waldeslust"
    },
    {
-    "id": 4411,
+    "id": 9080,
     "name": "Reiterzug Hufeisen"
    },
    {
-    "id": 4405,
+    "id": 9074,
     "name": "Zug Gut Schuss"
    },
    {
-    "id": 4414,
+    "id": 9083,
     "name": "Zug Zehner"
    },
    {
-    "id": 4397,
+    "id": 9066,
     "name": "Grenadierzug Frohsinn"
    },
    {
-    "id": 4401,
+    "id": 9070,
     "name": "Jägerzug Hörnerklang"
    },
    {
-    "id": 4403,
+    "id": 9072,
     "name": "Schützenlust"
    },
    {
-    "id": 4406,
+    "id": 9075,
     "name": "Artilleriekorps"
    },
    {
-    "id": 4402,
+    "id": 9071,
     "name": "Jägerzug Edelweiß"
    },
    {
-    "id": 4409,
+    "id": 9078,
     "name": "Reiterkorps"
    },
    {
-    "id": 4412,
+    "id": 9081,
     "name": "Scheibenschützen"
    },
    {
-    "id": 4415,
+    "id": 9084,
     "name": "Tambourkorps Musterstadt"
    },
    {
-    "id": 4416,
+    "id": 9085,
     "name": "Jugendgruppe"
    }
   ],
@@ -6124,5 +6250,380 @@ export const wettbewerb: (CompetitionDetail)[] = [
   "web_slug_auto": true,
   "website": "live",
   "website_depth": "alle"
+ },
+ {
+  "awards": [
+   {
+    "dignity": null,
+    "dignity_name": "",
+    "id": 1,
+    "item": "Medaille",
+    "place_from": 1,
+    "place_to": 3,
+    "prize": null,
+    "scoring": 1377,
+    "sort_order": 0,
+    "title": "",
+    "trophy": null,
+    "trophy_name": ""
+   }
+  ],
+  "calendar": {
+   "can_create": true,
+   "on": true
+  },
+  "can_manage": true,
+  "can_stand_access": true,
+  "certificate_template": 5,
+  "date": "2026-12-22",
+  "description": "",
+  "details": [
+   {
+    "label": "Startgeld",
+    "value": "5 €"
+   }
+  ],
+  "discipline": "Luftgewehr",
+  "drop_out": true,
+  "event": 7725,
+  "event_info": {
+   "date": "2026-12-22",
+   "id": 7725,
+   "is_cancelled": false,
+   "location": "",
+   "registered_count": null,
+   "rsvp_enabled": false,
+   "time": null,
+   "title": "Frühjahrsprobe",
+   "unit_name": "",
+   "yes_count": 0
+  },
+  "fixed_order": false,
+  "form": "rangliste",
+  "from_call": false,
+  "generation": 1,
+  "grants": [],
+  "id": 1313,
+  "location": "",
+  "lots": 30,
+  "occasion": "",
+  "organizer": "",
+  "own": true,
+  "prizes": [],
+  "programs": [
+   {
+    "competition": 1313,
+    "custom_target": {},
+    "distance": 10,
+    "has_results": false,
+    "id": 671,
+    "name": "Einzelwertung",
+    "position": "",
+    "shots": 5,
+    "sort_order": 1,
+    "target": "lg10_kyf",
+    "target_info": {
+     "black_diameter": 29,
+     "caliber": 4.5,
+     "distances": [
+      10
+     ],
+     "facility_keys": [
+      "lg10"
+     ],
+     "group": "Luftgewehr",
+     "inner_diameter": null,
+     "inner_mode": "beruehren",
+     "key": "lg10_kyf",
+     "lowest": 1,
+     "max_decimal": "10.7",
+     "name": "Luftgewehr 10 m Kyffhäuser",
+     "note": "Alte Kyffhäuser-Scheibe: Zehn 2 mm, Ringe 4,5 mm breit.",
+     "photo": true,
+     "ring_width": 4.5,
+     "rings": [
+      {
+       "diameter": 83,
+       "ring": 1
+      },
+      {
+       "diameter": 74,
+       "ring": 2
+      },
+      {
+       "diameter": 65,
+       "ring": 3
+      },
+      {
+       "diameter": 56,
+       "ring": 4
+      },
+      {
+       "diameter": 47,
+       "ring": 5
+      },
+      {
+       "diameter": 38,
+       "ring": 6
+      },
+      {
+       "diameter": 29,
+       "ring": 7
+      },
+      {
+       "diameter": 20,
+       "ring": 8
+      },
+      {
+       "diameter": 11,
+       "ring": 9
+      },
+      {
+       "diameter": 2,
+       "ring": 10
+      }
+     ],
+     "spots": 1,
+     "teiler_factor": 1,
+     "top": 10,
+     "top_diameter": 2
+    },
+    "version": 2
+   }
+  ],
+  "scorings": [
+   {
+    "competition": 1313,
+    "counted_shots": 3,
+    "custom_target": {},
+    "decimals": 0,
+    "field_size": 20,
+    "has_results": false,
+    "higher_better": true,
+    "id": 1377,
+    "kind": "einzel",
+    "max_per_shot": "10.000",
+    "method": "ringe",
+    "name": "Einzelwertung",
+    "prize_places": 10,
+    "program": 671,
+    "series_size": 10,
+    "shootoff_counted": 3,
+    "shootoff_shots": 3,
+    "shots": 5,
+    "sort_order": 1,
+    "source": null,
+    "target": "lg10_kyf",
+    "target_info": {
+     "black_diameter": 29,
+     "caliber": 4.5,
+     "distances": [
+      10
+     ],
+     "facility_keys": [
+      "lg10"
+     ],
+     "group": "Luftgewehr",
+     "inner_diameter": null,
+     "inner_mode": "beruehren",
+     "key": "lg10_kyf",
+     "lowest": 1,
+     "max_decimal": "10.7",
+     "name": "Luftgewehr 10 m Kyffhäuser",
+     "note": "Alte Kyffhäuser-Scheibe: Zehn 2 mm, Ringe 4,5 mm breit.",
+     "photo": true,
+     "ring_width": 4.5,
+     "rings": [
+      {
+       "diameter": 83,
+       "ring": 1
+      },
+      {
+       "diameter": 74,
+       "ring": 2
+      },
+      {
+       "diameter": 65,
+       "ring": 3
+      },
+      {
+       "diameter": 56,
+       "ring": 4
+      },
+      {
+       "diameter": 47,
+       "ring": 5
+      },
+      {
+       "diameter": 38,
+       "ring": 6
+      },
+      {
+       "diameter": 29,
+       "ring": 7
+      },
+      {
+       "diameter": 20,
+       "ring": 8
+      },
+      {
+       "diameter": 11,
+       "ring": 9
+      },
+      {
+       "diameter": 2,
+       "ring": 10
+      }
+     ],
+     "spots": 1,
+     "teiler_factor": 1,
+     "top": 10,
+     "top_diameter": 2
+    },
+    "team_mode": "beste",
+    "team_size": null,
+    "tie_breaks": [
+     "ringzahlen",
+     "innenzehner"
+    ],
+    "unit_label": "Ringe",
+    "version": 3
+   },
+   {
+    "competition": 1313,
+    "counted_shots": null,
+    "custom_target": {},
+    "decimals": 0,
+    "field_size": null,
+    "has_results": false,
+    "higher_better": true,
+    "id": 1378,
+    "kind": "einheit",
+    "max_per_shot": null,
+    "method": "frei",
+    "name": "Korpswertung",
+    "prize_places": 3,
+    "program": null,
+    "series_size": 10,
+    "shootoff_counted": null,
+    "shootoff_shots": 1,
+    "shots": null,
+    "sort_order": 2,
+    "source": 1377,
+    "target": "",
+    "target_info": null,
+    "team_mode": "beste",
+    "team_size": 5,
+    "tie_breaks": [],
+    "unit_label": "Punkte",
+    "version": 1
+   }
+  ],
+  "series": null,
+  "series_name": "",
+  "share_ranking": false,
+  "starter_count": 1,
+  "status": "vorbereitung",
+  "status_label": "Vorbereitung",
+  "title": "Frühjahrsprobe",
+  "total_shots": 10,
+  "units": [
+   {
+    "id": 9076,
+    "name": "Batterie Donnerhall"
+   },
+   {
+    "id": 9063,
+    "name": "Grenadierkorps"
+   },
+   {
+    "id": 9064,
+    "name": "Grenadierzug Eichenlaub"
+   },
+   {
+    "id": 9068,
+    "name": "Jägerzug Grünröcke"
+   },
+   {
+    "id": 9079,
+    "name": "Reiterzug Steigbügel"
+   },
+   {
+    "id": 9073,
+    "name": "Zug Fröhliche Runde"
+   },
+   {
+    "id": 9082,
+    "name": "Zug Ins Schwarze"
+   },
+   {
+    "id": 9077,
+    "name": "Batterie Pulverdampf"
+   },
+   {
+    "id": 9065,
+    "name": "Grenadierzug Treue Kameraden"
+   },
+   {
+    "id": 9067,
+    "name": "Jägerkorps"
+   },
+   {
+    "id": 9069,
+    "name": "Jägerzug Waldeslust"
+   },
+   {
+    "id": 9080,
+    "name": "Reiterzug Hufeisen"
+   },
+   {
+    "id": 9074,
+    "name": "Zug Gut Schuss"
+   },
+   {
+    "id": 9083,
+    "name": "Zug Zehner"
+   },
+   {
+    "id": 9066,
+    "name": "Grenadierzug Frohsinn"
+   },
+   {
+    "id": 9070,
+    "name": "Jägerzug Hörnerklang"
+   },
+   {
+    "id": 9072,
+    "name": "Schützenlust"
+   },
+   {
+    "id": 9075,
+    "name": "Artilleriekorps"
+   },
+   {
+    "id": 9071,
+    "name": "Jägerzug Edelweiß"
+   },
+   {
+    "id": 9078,
+    "name": "Reiterkorps"
+   },
+   {
+    "id": 9081,
+    "name": "Scheibenschützen"
+   },
+   {
+    "id": 9084,
+    "name": "Tambourkorps Musterstadt"
+   },
+   {
+    "id": 9085,
+    "name": "Jugendgruppe"
+   }
+  ],
+  "web_slug": "fruehjahrsprobe-2026",
+  "web_slug_auto": true,
+  "website": "aus",
+  "website_depth": "top3"
  }
 ]

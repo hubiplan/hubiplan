@@ -16,7 +16,7 @@ export const bescheinigungen: (Page<DonationStatement>)[] = [
     "donor_address": "Musterweg 1\n12345 Musterstadt",
     "donor_name": "Max Muster",
     "goods": false,
-    "id": 1,
+    "id": 4,
     "issued_by_name": "Vera Vorstand",
     "issued_on": "2026-12-02",
     "items": [
@@ -26,7 +26,7 @@ export const bescheinigungen: (Page<DonationStatement>)[] = [
       "goods_description": "",
       "goods_documents": false,
       "goods_origin": "",
-      "id": 3,
+      "id": 9,
       "kind": "money",
       "waiver": false
      }
@@ -81,7 +81,7 @@ export const jahresende: (YearEndPreview)[] = [
     "count": 1,
     "donor_name": "Erika Beispiel",
     "ids": [
-     4
+     10
     ],
     "incomplete": "",
     "total": "100.00"
@@ -103,19 +103,19 @@ export const liste: (Page<Donation>)[] = [
     "amount": "100.00",
     "booking": null,
     "booking_number": null,
-    "created_at": "2026-12-02T08:49:02.156672+01:00",
+    "created_at": "2026-12-02T09:57:45.159234+01:00",
     "date": "2026-12-01",
     "donor_address": "Musterweg 1\n12345 Musterstadt",
     "donor_name": "Erika Beispiel",
-    "earmark": null,
-    "earmark_name": null,
+    "earmark": 10,
+    "earmark_name": "Jugendarbeit",
     "goods_description": "",
     "goods_documents": false,
     "goods_origin": "",
-    "id": 4,
+    "id": 10,
     "kind": "money",
     "kind_label": "Geldzuwendung",
-    "membership": null,
+    "membership": 88111,
     "note": "",
     "statement": null,
     "statement_number": null,
@@ -127,7 +127,7 @@ export const liste: (Page<Donation>)[] = [
     "amount": "100.00",
     "booking": null,
     "booking_number": null,
-    "created_at": "2026-12-02T08:49:02.124588+01:00",
+    "created_at": "2026-12-02T09:57:45.102108+01:00",
     "date": "2026-12-01",
     "donor_address": "Musterweg 1\n12345 Musterstadt",
     "donor_name": "Max Muster",
@@ -136,12 +136,12 @@ export const liste: (Page<Donation>)[] = [
     "goods_description": "",
     "goods_documents": false,
     "goods_origin": "",
-    "id": 3,
+    "id": 9,
     "kind": "money",
     "kind_label": "Geldzuwendung",
     "membership": null,
     "note": "",
-    "statement": 1,
+    "statement": 4,
     "statement_number": "ZB-2026-0001",
     "version": 1,
     "waiver": false
@@ -170,15 +170,15 @@ export const vereinfacht: (SimplifiedText)[] = [
 export const zwecke: (Earmark[])[] = [
  [
   {
-   "first_donation": null,
-   "id": 5,
+   "first_donation": "2026-12-01",
+   "id": 10,
    "is_active": true,
-   "last_donation": null,
+   "last_donation": "2026-12-01",
    "name": "Jugendarbeit",
    "note": "",
    "overdue": false,
-   "received": "0.00",
-   "rest": "-120.00",
+   "received": "100.00",
+   "rest": "-20.00",
    "used": "120.00"
   }
  ]
