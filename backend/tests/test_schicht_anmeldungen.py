@@ -141,3 +141,29 @@ def test_ruecknahme_von_aufgaben_prueft_der_aufgabenbereich():
     from todos.access import undo_problem
 
     assert tracking._undo_checks == {"todos": undo_problem}
+
+
+def test_jeder_loeschschritt_der_fachmodule_ist_angemeldet():
+    # Fehlte ein Schritt, blieben beim Löschen einer Mitgliedschaft still Daten stehen
+    from members import loeschung
+
+    assert set(loeschung._purge_steps) == {
+        "billing",
+        "feeproofs",
+        "orders",
+        "registrations",
+        "surveys",
+        "training",
+    }
+    assert set(loeschung._trace_steps) == {
+        "admission",
+        "bookings",
+        "circulars",
+        "events",
+        "expenses",
+        "helpers",
+        "music",
+        "pinboard",
+        "portal",
+    }
+    assert set(loeschung._history_steps) == {"competitions", "entries", "honors", "website"}

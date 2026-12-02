@@ -7,7 +7,8 @@ class TrainingConfig(AppConfig):
     verbose_name = "Training und Anwesenheit"
 
     def ready(self):
-        # Was dieser Bereich zur Person speichert, gehört in die Auskunft
-        from . import auskunft
+        # Was dieser Bereich zur Person speichert: Auskunft und Löschen
+        from . import auskunft, loeschung
 
         auskunft.register()
+        loeschung.register()

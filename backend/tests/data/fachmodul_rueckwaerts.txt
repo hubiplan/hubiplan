@@ -4,7 +4,7 @@
 # Verschwindet ein Import, wird seine Zeile gestrichen. Die Zahl der Importe in Funktionen
 # zwischen Bereichen darf nicht steigen; sinkt sie, wird sie hier gesenkt.
 
-Importe in Funktionen: 1821
+Importe in Funktionen: 1799
 
 admission -> portal
 admission -> website
@@ -67,17 +67,11 @@ members -> helpers
 members -> honors
 members -> meetings
 members -> memberaccess
-members -> music
 members -> obligations
-members -> orders
 members -> peering
-members -> pinboard
 members -> portal
 members -> privacy
-members -> registrations
-members -> surveys
 members -> todos
-members -> training
 members -> website
 obligations -> meetings
 places -> competitions

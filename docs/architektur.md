@@ -145,7 +145,10 @@ stehen, weil sie meist nur einen Kreis umgehen und die Abhängigkeit verstecken.
 Sammelstellen über alle Bereiche nutzen Anmeldungen: Für die Auskunft nach Art. 15 DSGVO
 liefert jedes Fachmodul in `<bereich>/auskunft.py` seinen Teil und meldet ihn in seiner `apps.py`
 bei `members/auskunft.py` an (`register_part`, für Angaben zum Konto `register_account_part`);
-`backend/tests/test_schicht_anmeldungen.py` führt die erwarteten Teile auf.
+Ebenso das Löschen einer Mitgliedschaft: `members/loeschung.py` nimmt Löschschritte (vor dem
+Speichern als gelöscht), Spuren (danach) und Schritte für die Vereinsgeschichte an, die die
+Fachmodule in `<bereich>/loeschung.py` anmelden.
+`backend/tests/test_schicht_anmeldungen.py` führt die erwarteten Teile und Schritte auf.
 
 ### Wächter
 

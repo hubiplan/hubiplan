@@ -18,13 +18,13 @@ from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 
 from audit.models import AuditEntry
-from core.encfields import update_encrypted
 from core.i18n import date_text
 from core.tenancy import rls_bypass, tenant_context
 from organizations.models import Organization, PlatformSettings
 from organizations.terms import fill
 
-from . import services
+from . import loeschung, services
+from .auskunft import _org_ids
 from .models import (
     BillingAddress,
     ContactDetails,
@@ -529,8 +529,6 @@ def purge_membership(
     from changes.purge import forget_person
     from core.change_context import suppress
 
-    from .auskunft import _org_ids
-
     with suppress():
         _purge_membership(membership, after_deadline)
         # Auch in den Untereinheiten (Gesamtaudit 15.11., PF-17)
@@ -555,11 +553,6 @@ def _purge_membership(membership: Membership, after_deadline: bool = False) -> N
     ContactPerson.objects.filter(membership=membership).delete()
     ContactPerson.objects.filter(organization=club, person=person).delete()
     BillingAddress.objects.filter(membership=membership).delete()
-    # Ermäßigung mit Nachweis: Zuordnungen, Nachweise (samt Dateien), Hinweise, Links
-    from feeproofs.models import DiscountAssignment, FeeProof, ProofLink, ProofNotice
-
-    for model in (FeeProof, DiscountAssignment, ProofLink, ProofNotice):
-        model.objects.filter(membership=membership).delete()
     # Haushalte und Firmen (H1): Zugehörigkeiten; leere Haushalte entfallen
     homes = list(
         HouseholdMember.objects.filter(membership=membership).values_list("household_id", flat=True)
@@ -569,29 +562,15 @@ def _purge_membership(membership: Membership, after_deadline: bool = False) -> N
     Household.objects.filter(pk__in=homes, members__isnull=True).exclude(
         mandates__debits__isnull=False
     ).delete()
-    _purge_household_payers(homes)
     from .photos import remove_all
 
     remove_all(membership)
     membership.photo_consent_at = None
     membership.photo_consent_source = ""
     ContactDetails.objects.filter(person=person, organization=club).delete()
-    # Umfragen: Teilnahmen bleiben gezählt, ohne Person
-    from surveys.services import forget_membership
-
-    forget_membership(membership)
-    # Training: Anwesenheit und Schießbuch entfallen
-    from training.services import forget_membership as forget_training
-
-    forget_training(membership)
-    # Anmeldungen zu Terminen: bleiben gezählt, ohne Verweis auf die Person
-    from registrations.services import forget_membership as forget_registrations
-
-    forget_registrations(membership)
-    # Sammelbestellungen: eigene Bestellungen löschen (Rechnungen bleiben in den Finanzen)
-    from orders.services import forget_membership as forget_orders
-
-    forget_orders(membership)
+    # Was die Fachmodule zur Mitgliedschaft speichern (Umfragen, Training, Anmeldungen,
+    # Bestellungen, Beitragsnachweise, Zahler der Haushalte …), angemeldet in ihrer apps.py
+    loeschung.purge(loeschung.Loeschung(membership, _org_ids(club), homes))
     membership.club_number = ""
     membership.purged_at = timezone.now()
     membership.save()
@@ -612,8 +591,6 @@ def _purge_membership(membership: Membership, after_deadline: bool = False) -> N
     # Personenbezogene Inhalte aus dem Protokoll dieses Vereins und seiner Untereinheiten
     # entfernen (Gesamtaudit 15.11., PF-17)
     from finance.retention import ANON
-
-    from .auskunft import _org_ids
 
     AuditEntry.objects.filter(organization_id__in=_org_ids(club), person_id=person.pk).update(
         object_repr=ANON, changes={}, cleared=True
@@ -645,112 +622,11 @@ def _reduce_identity(person) -> None:
 NAME_PURGED = "–"
 
 
-def _purge_traces(membership: Membership) -> None:
-    """Weitere Spuren der Mitgliedschaft (Gesamtaudit 15.11., PF-03, PF-04, PF-18).
-
-    - Online-Antrag: PDF (mit Unterschrift, Erziehungsberechtigten, Mandat) und Angaben
-      löschen; Nummer, Daten und Entscheidung bleiben (Fachfrage FF-28 (a)).
-    - Rundschreiben: Name, Mail, Anschrift und Platzhalterwerte der Empfängerzeilen leeren;
-      Zustellstand bleibt (Zahlen des Rundschreibens).
-    - Termine: Bemerkungen der Rückmeldungen leeren; Helferdienste: Name und Telefon.
-    """
-    from admission.models import Application
-    from circulars.models import CircularRecipient
-    from events.models import EventResponse
-    from helpers.models import ShiftAssignment
-
-    for app in Application.objects.filter(membership=membership):
-        if app.pdf:
-            app.pdf.delete(save=False)
-        data = app.data or {}
-        app.data = {k: data[k] for k in ("first_name", "last_name") if data.get(k)}
-        app.mandate = {}
-        app.guardians = []
-        app.signature = {}
-        app.data_purged_at = app.data_purged_at or timezone.now()
-        app.save()
-    update_encrypted(
-        CircularRecipient.objects.filter(membership=membership),
-        first_name="",
-        last_name="",
-        email="",
-        address="",
-        values={},
-    )
-    EventResponse.objects.filter(membership=membership).update(note="")
-    update_encrypted(
-        ShiftAssignment.objects.filter(membership=membership), name=NAME_PURGED, phone=""
-    )
-    _purge_newer_traces(membership)
-
-
-def _purge_newer_traces(membership: Membership) -> None:
-    """Spuren in Noten, Auslagen, Belegung und Pinnwand (Sicherheitsprüfung 29.11.2026, M-14).
-
-    - Noten: Name und Kontakt des Musikers leeren, Musiker inaktiv.
-    - Auslagen: persönliche Links sperren; Entwürfe verlieren Name, E-Mail und Bankdaten.
-      Eingereichte und ausgezahlte Anträge bleiben (Aufbewahrung nach § 147 AO).
-    - Belegung: Notizen der Buchungen für das Mitglied leeren.
-    - Pinnwand: Lesestand löschen.
-    """
-    from bookings.models import Booking
-    from expenses.models import ExpenseClaim, ExpenseLink
-    from music.models import Musician
-    from pinboard.models import NoticeSeen
-
-    update_encrypted(
-        Musician.objects.filter(membership=membership),
-        name=NAME_PURGED,
-        contact="",
-        guest_email="",
-    )
-    Musician.objects.filter(membership=membership).update(active=False)
-    ExpenseLink.objects.filter(membership=membership, revoked_at__isnull=True).update(
-        revoked_at=timezone.now()
-    )
-    update_encrypted(
-        ExpenseClaim.objects.filter(membership=membership, status=ExpenseClaim.Status.DRAFT),
-        name="",
-        email="",
-        payee={},
-    )
-    update_encrypted(Booking.objects.filter(member=membership), note="")
-    NoticeSeen.objects.filter(membership=membership).delete()
-
-
-def _purge_household_payers(homes: list[int]) -> None:
-    """Zahler eines Haushalts leeren, wenn niemand darin mehr ungelöscht Mitglied ist
-    (Gesamtaudit 15.11., PF-16): Name, Anschrift und Mail eines externen Zahlers blieben
-    sonst unbefristet. Rechnungen haben eigene Kopien und bleiben; das Mandat am Haushalt
-    folgt den Büchern (finance/retention.py)."""
-    from billing.models import HouseholdPayer
-
-    for household_id in set(homes):
-        others = HouseholdMember.objects.filter(
-            household_id=household_id, membership__purged_at__isnull=True
-        ).exists()
-        if others:
-            continue
-        update_encrypted(
-            HouseholdPayer.objects.filter(household_id=household_id),
-            name="",
-            attention="",
-            street="",
-            postal_code="",
-            city="",
-            email="",
-        )
-        HouseholdPayer.objects.filter(household_id=household_id).update(
-            country="", order_reference="", leitweg_id="", membership=None, partner=None
-        )
-
-
 def _purge_related(membership: Membership, person, club) -> None:
     """Zusatzfelder, Datenänderungen und Zugang dieser Mitgliedschaft (Gesamtaudit A-S03).
 
     Rechnungen und Buchungen bleiben wegen der Aufbewahrungspflicht unverändert."""
     from customfields.models import FieldValue
-    from portal.models import CancellationRequest, ChangeRequest, LoginLink
 
     # Zusatzfeldwerte des Vereins und seiner Untereinheiten; Felder übergeordneter
     # Ebenen (z. B. Dachverband) gehören nicht dem Verein und bleiben
@@ -761,30 +637,11 @@ def _purge_related(membership: Membership, person, club) -> None:
     # niemand mehr
     from qualifications.models import Qualification
 
-    from .auskunft import _org_ids
-
     org_ids = _org_ids(club)
     Qualification.objects.filter(organization_id__in=org_ids, person=person).delete()
-    # Meldungen: Inhalte leeren; offene gelten als erledigt, damit nichts später
-    # gelöschte Daten zurückschreibt
-    ChangeRequest.objects.filter(membership=membership).update(
-        data={}, previous={}, message="", response=""
-    )
-    ChangeRequest.objects.filter(membership=membership, status=ChangeRequest.Status.PENDING).update(
-        status=ChangeRequest.Status.REJECTED, decided_at=timezone.now()
-    )
-    CancellationRequest.objects.filter(membership=membership).update(message="", response="")
-    CancellationRequest.objects.filter(
-        membership=membership, status=CancellationRequest.Status.PENDING
-    ).update(status=CancellationRequest.Status.REJECTED, decided_at=timezone.now())
-    _purge_traces(membership)
-    # Zugang sperren: Mitgliederzugang und offene Anmeldelinks dieses Vereins
-    # (bei Organisationen die Zugänge aller Ansprechpartner)
-    for access in membership.portal_accesses.all():
-        LoginLink.objects.filter(
-            user_id=access.user_id, organization=club, used_at__isnull=True
-        ).update(used_at=timezone.now())
-        access.delete()
+    # Spuren in den Fachmodulen: Anträge, Rundschreiben, Termine, Helferdienste, Noten,
+    # Auslagen, Belegung, Pinnwand, Meldungen und Zugang zum Mitgliederbereich
+    loeschung.traces(loeschung.Loeschung(membership, org_ids))
 
 
 # Sitzungssperre der Datenbank für den täglichen Löschlauf (Löschliste und Löschfrist):
@@ -882,38 +739,14 @@ def report_failures(what: str, pks: list[int]) -> None:
 # Steht statt des Namens in Chronik und Wettbewerben, wenn er auf Wunsch entfernt wurde
 NAME_REMOVED = "Name auf Wunsch entfernt"
 
-
-def _object_everywhere(membership: Membership, orgs: list[int]) -> int:
-    """Widerspruch gegen die Namensnennung in allen öffentlichen Ausgaben (Fachfrage FF-25,
-    Gesamtaudit 15.11., PF-05): Ranglisten, Preise, Ämter, Chronik.
-
-    Der Name stand weiter in Ergebnislisten und Preisen, solange die Person noch in einem
-    anderen Verein Mitglied war (dann bleibt ihr Name an der Person). Deshalb gelten jetzt
-    alle Widersprüche der Webseite für diese Mitgliedschaft, alle Einwilligungen enden, und
-    die Namenskopien in Wettbewerben (Starter, Stechen, Meldungen, Preise) werden ersetzt.
-    Interne Protokolle (Versammlungen, Änderungsprotokoll) bleiben. Rückgabe: Zahl der neu
-    eingetragenen Widersprüche (0, wenn schon alles gilt)."""
-    from competitions.models import Prize, ShootOffEntry, Starter
-    from entries.models import EntryPerson
-    from website.models import PublicationConsent
-    from website.services import set_entry
-
-    in_orgs = {"organization_id__in": orgs, "membership": membership}
-    update_encrypted(Starter.objects.filter(**in_orgs), name=NAME_REMOVED)
-    update_encrypted(ShootOffEntry.objects.filter(**in_orgs), name=NAME_REMOVED)
-    update_encrypted(EntryPerson.objects.filter(**in_orgs), name=NAME_REMOVED)
-    update_encrypted(
-        Prize.objects.filter(organization_id__in=orgs, winner__membership=membership),
-        winner_name=NAME_REMOVED,
-    )
-    Source = PublicationConsent.Source
-    new = 0
-    for category, _ in PublicationConsent.Category.choices:
-        objection = category in PublicationConsent.OBJECTION_CATEGORIES
-        before, _after = set_entry(membership, category, objection, Source.BOARD, None)
-        if objection and not before:
-            new += 1
-    return new
+HISTORY_COUNTS = (
+    "Würden",
+    "Begleitungen",
+    "Ehrungen",
+    "Qualifikationen",
+    "Wettbewerbe",
+    "Widersprüche",
+)
 
 
 @transaction.atomic
@@ -924,42 +757,27 @@ def erase_history(membership: Membership, *, listed: bool = False) -> dict[str, 
     Nach der Löschfrist bleiben Name und Zeiträume für die Vereinsgeschichte (berechtigtes
     Interesse, docs/aufbewahrung.md). Widerspricht die Person, entfernt das hier den Namen;
     Jahre und Würden bleiben als Lücke stehen. Ist die Person in keinem anderen Verein
-    erfasst, wird auch ihr Name anonymisiert."""
-    from competitions.models import AwardGrant
-    from honors.models import Companion, Reign, ReignPhoto
-    from honors.photos import _remove_photo
+    erfasst, wird auch ihr Name anonymisiert. Würden, Wettbewerbe, Meldungen und die
+    Widersprüche der Webseite erledigen die Fachmodule (``loeschung.register_history_step``);
+    interne Protokolle (Versammlungen, Änderungsprotokoll) bleiben."""
     from qualifications.models import Qualification
 
-    from .auskunft import _org_ids
     from .models import HonoraryTitleAward, Person
 
     services.lock_person(membership.person_id)
     person = Person.objects.get(pk=membership.person_id)
     with rls_bypass():
         orgs = _org_ids(membership.organization)
-        reigns = Reign.objects.filter(organization_id__in=orgs, person=person)
-        for photo in ReignPhoto.objects.filter(reign__in=reigns):
-            _remove_photo(photo)
-        counts = {
-            "Würden": update_encrypted(reigns, person=None, name=NAME_REMOVED),
-            "Begleitungen": update_encrypted(
-                Companion.objects.filter(organization_id__in=orgs, person=person),
-                person=None,
-                name=NAME_REMOVED,
-            ),
-            "Ehrungen": HonoraryTitleAward.objects.filter(
-                organization_id__in=orgs, person=person
-            ).delete()[0],
-            "Qualifikationen": Qualification.objects.filter(
-                organization_id__in=orgs, person=person
-            ).delete()[0],
-            "Wettbewerbe": update_encrypted(
-                AwardGrant.objects.filter(organization_id__in=orgs, membership=membership),
-                membership=None,
-                name=NAME_REMOVED,
-            ),
-        }
-        counts["Widersprüche"] = _object_everywhere(membership, orgs)
+        found = loeschung.history(membership, orgs)
+        found["Ehrungen"] = HonoraryTitleAward.objects.filter(
+            organization_id__in=orgs, person=person
+        ).delete()[0]
+        found["Qualifikationen"] = Qualification.objects.filter(
+            organization_id__in=orgs, person=person
+        ).delete()[0]
+        # Reihenfolge der Rückmeldung an den Vorstand
+        counts = {name: found.pop(name) for name in HISTORY_COUNTS if name in found}
+        counts.update(found)
         elsewhere = (
             Membership.objects.filter(person=person).exclude(organization_id__in=orgs).exists()
         )
