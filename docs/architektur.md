@@ -244,8 +244,11 @@ Mitgliederbereich und in der Verwaltung lesen (`/api/app/v1/…`, `/api/portal/<
 
 `backend/tests/app_pruefmitglied.py` füllt den Demoverein vorher über die Schnittstelle
 (Rückmeldung, Umfrage, Versammlung mit Antrag, Aushang, Aufgabe, Rechnung, Mandat, Auslage,
-Dienstplan, Rundschreiben) und die Untereinheit des Majors (Aufgabe, Termin mit Rückmeldung,
-Versammlung; die Rolle bekommt dafür die Rechte für Aufgaben, Belegung und Versammlungen).
+Dienstplan, Rundschreiben, Beitragsnachweis, abgegebene Meldung zu einer fremden Ausschreibung,
+Start mit Titel und Pfand in veröffentlichten Wettbewerben, Notenmappe mit Auftritt und
+Abwesenheit) und die Untereinheit des Majors (Aufgabe, Termin mit Rückmeldung, Versammlung,
+Training mit offenem Einchecken; die Rolle bekommt dafür die Rechte für Aufgaben, Belegung,
+Versammlungen und Training).
 `backend/tests/test_app_form.py` hält die Dateien aktuell. Wer eine
 dieser Antworten ändert, schreibt sie neu und zieht die Kopien in den Apps nach:
 

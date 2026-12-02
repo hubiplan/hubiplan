@@ -430,17 +430,199 @@ def fuelle(club, vorstand: Client, mitglied: Client, access) -> None:
             )
         else:
             fehler.append("Belegung: Anfrage des Mitglieds nicht gefunden")
+    _beitragsnachweis(sende, vorstand, mitglied, b, p, access)
+    _meldung(sende, vorstand, b, access)
+    _wettbewerbe(club, access)
+    _musik(club, access)
     assert not fehler, "\n".join(fehler)
 
 
-MEHR_RECHTE = ["todos.edit", "bookings.edit", "meetings.edit", "events.edit"]
+def _meldung(sende, vorstand, b, access) -> None:
+    """Fremde Ausschreibung: Der Verein meldet eine Mannschaft mit dem Mitglied als
+    Mannschaftsführer und gibt die Meldung ab. Das Mitglied sieht sie unter „Meldungen“."""
+    heute = timezone.localdate()
+    ruf = sende(
+        vorstand,
+        "post",
+        f"{b}entries/calls/",
+        {
+            "title": "Kreisvergleichsschießen",
+            "organizer": "Kreisverband Musterland e. V.",
+            "organizer_email": "meldung@kreis-musterland.example",
+            "date": (heute + datetime.timedelta(days=60)).isoformat(),
+            "deadline": (heute + datetime.timedelta(days=40)).isoformat(),
+            "location": "Beispielhausen",
+            "template": "mannschaften",
+        },
+    )
+    if not ruf:
+        return
+    nr, block = ruf["id"], ruf["blocks"][0]["id"]
+    sende(
+        vorstand,
+        "patch",
+        f"{b}entries/calls/{nr}/blocks/{block}/",
+        {
+            "settings": {
+                "min_teams": 1,
+                "max_teams": 2,
+                "min_size": 1,
+                "max_size": 5,
+                "substitutes": 1,
+                "positions": ["Mannschaftsführer"],
+            }
+        },
+    )
+    meldung = sende(vorstand, "post", f"{b}entries/calls/{nr}/entry/teams/", {"block": block})
+    if not meldung:
+        return
+    sende(
+        vorstand,
+        "post",
+        f"{b}entries/calls/{nr}/entry/persons/",
+        {
+            "block": block,
+            "team": meldung["teams"][0]["id"],
+            "membership": access.membership_id,
+            "position": "Mannschaftsführer",
+        },
+    )
+    sende(vorstand, "post", f"{b}entries/calls/{nr}/entry/submit/", {"channel": "brief"})
+
+
+def _wettbewerbe(club, access) -> None:
+    """Das Mitglied startet im jüngsten abgeschlossenen Wettbewerb, trägt einen Titel mit
+    Wanderpokal und hat beim laufenden Vogelschießen ein Pfand geschossen; die Webseite zeigt
+    Ergebnisse. Wie ``webseite_pruefverein.ergebnisse`` unmittelbar in der Datenbank: Ein
+    festgeschriebener Wettbewerb nimmt über die Schnittstelle keine Starter mehr an."""
+    from decimal import Decimal
+
+    from competitions.models import (
+        AwardGrant,
+        Competition,
+        Prize,
+        Score,
+        Starter,
+        Trophy,
+    )
+    from core.tenancy import rls_bypass
+    from website.models import Website
+
+    with rls_bypass():
+        mitglied = access.membership
+        name = f"{mitglied.person.first_name} {mitglied.person.last_name}"
+        fertig = (
+            Competition.objects.filter(organization=club, status=Competition.Status.FINAL)
+            .order_by("-date")
+            .first()
+        )
+        starter = Starter.objects.create(
+            organization=club, competition=fertig, membership=mitglied, name=name
+        )
+        Score.objects.create(
+            organization=club,
+            scoring=fertig.scorings.order_by("sort_order", "pk").first(),
+            starter=starter,
+            value=Decimal(100),
+        )
+        pokal = Trophy.objects.create(organization=club, name="Korpspokal", description="Silber")
+        AwardGrant.objects.create(
+            organization=club,
+            competition=fertig,
+            series=fertig.series,
+            year=fertig.date.year,
+            title="Korpspokalsieger",
+            membership=mitglied,
+            name=name,
+            trophy=pokal,
+        )
+        vogel = Competition.objects.create(
+            organization=club,
+            title="Vogelschießen",
+            form=Competition.Form.BIRD,
+            date=timezone.localdate(),
+            status=Competition.Status.RUNNING,
+            website=Competition.Website.LIVE,
+            website_depth=Competition.WebsiteDepth.ALL,
+        )
+        schuetze = Starter.objects.create(
+            organization=club, competition=vogel, membership=mitglied, name=name
+        )
+        Prize.objects.create(
+            organization=club,
+            competition=vogel,
+            name="Kopf",
+            award="Orden",
+            winner=schuetze,
+            shot_number=12,
+            fallen_at=timezone.now(),
+        )
+        Prize.objects.create(organization=club, competition=vogel, name="Rumpf")
+        seite = Website.objects.filter(organization=club).first()
+        if seite is None:
+            seite = Website(organization=club, public_key=Website.new_key())
+        seite.blocks = {**(seite.blocks or {}), "results": True}
+        seite.save()
+
+
+def _bescheinigung() -> bytes:
+    import io
+
+    from reportlab.pdfgen import canvas
+
+    puffer = io.BytesIO()
+    seite = canvas.Canvas(puffer)
+    for nr, zeile in enumerate(
+        ("Universität Musterstadt", "Immatrikulationsbescheinigung", "Wintersemester")
+    ):
+        seite.drawString(50, 800 - 20 * nr, zeile)
+    seite.save()
+    return puffer.getvalue()
+
+
+def _beitragsnachweis(sende, vorstand, mitglied, b, p, access) -> None:
+    """Ermäßigung mit Nachweis: Das Mitglied reicht für das offene Jahr eine Bescheinigung ein."""
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    rabatt = sende(
+        vorstand,
+        "post",
+        f"{b}fee-proofs/discounts/",
+        {"name": "Studierende", "discount_percent": "50"},
+    )
+    if not rabatt:
+        return
+    sende(
+        vorstand,
+        "post",
+        f"{b}members/{access.membership_id}/fee-discounts/",
+        {"discount": rabatt["id"], "valid_from": "2015-01-01"},
+    )
+    stand = sende(mitglied, "get", f"{p}fee-proofs/") or {"states": []}
+    for jahr in [zeile["year"] for zeile in stand["states"]][:1]:
+        sende(
+            mitglied,
+            "post",
+            f"{p}fee-proofs/",
+            {
+                "discount": rabatt["id"],
+                "year": jahr,
+                "file": SimpleUploadedFile(
+                    "bescheinigung.pdf", _bescheinigung(), content_type="application/pdf"
+                ),
+            },
+            multipart=True,
+        )
+
+
+MEHR_RECHTE = ["todos.edit", "bookings.edit", "meetings.edit", "events.edit", "training.edit"]
 
 
 def fuelle_untereinheit(club, vorstand: Client, access) -> None:
     """Die Untereinheit des Majors (Jägerkorps) so füllen, dass die Verwaltung der
     Untereinheit in der App jede Liste zeigt: Der Vorstand gibt der Rolle die Rechte für
-    Aufgaben, Belegung und Versammlungen, der Major legt Aufgabe, Termin mit Rückmeldung und
-    Versammlung an."""
+    Aufgaben, Belegung, Versammlungen und Training, der Major legt Aufgabe, Termin mit
+    Rückmeldung, Versammlung und ein Training mit offenem Einchecken an."""
     from members.models import DepartmentRoleHolder
 
     heute = timezone.localdate()
@@ -535,4 +717,150 @@ def fuelle_untereinheit(club, vorstand: Client, access) -> None:
                 "location": "Vereinsheim",
             },
         )
+    # Training der Untereinheit heute: Der Major hakt sich an und öffnet das Einchecken; im
+    # Mitgliederbereich erscheint es unter „Einchecken“ und in „Anwesenheit erfassen“
+    einheit = sende(
+        major,
+        "post",
+        f"{d}training/",
+        {
+            "date": heute.isoformat(),
+            "title": "Korpstraining",
+            "kind": "training",
+            "starts_at": "19:00",
+            "ends_at": "21:00",
+        },
+    )
+    if einheit:
+        sende(
+            major,
+            "post",
+            f"{d}training/{einheit['id']}/attendance/",
+            {"membership": access.membership_id, "present": True},
+        )
+        sende(major, "post", f"{d}training/{einheit['id']}/checkin/", {"open": True})
+    # Schießnachweis mit eigener Waffe, vom Vorstand eingetragen
+    sende(
+        vorstand,
+        "post",
+        f"{b}members/{access.membership_id}/shooting-log/",
+        {
+            "date": heute.isoformat(),
+            "discipline": "KK-Pistole",
+            "weapon_class": "short",
+            "caliber": ".22 lfB",
+            "place": "Schießstand am Schützenhaus",
+            "permit_required": True,
+            "own_weapon": True,
+        },
+    )
     assert not fehler, "\n".join(fehler)
+
+
+def _musik(club, access) -> None:
+    """Das Mitglied spielt Tenorhorn: Marschbuch mit eigener Stimme, ein Auftritt in drei
+    Wochen mit Programm (Stück und Pause) und eine gemeldete Abwesenheit. Unmittelbar in der
+    Datenbank wie in ``test_music_score_folders``: Noten sind hochgeladene Dokumente."""
+    from django.core.files.base import ContentFile
+
+    from core.tenancy import rls_bypass
+    from documents.models import Document, DocumentVersion, Folder
+    from events.models import Event
+    from music.models import (
+        Arrangement,
+        Assignment,
+        Musician,
+        MusicianAbsence,
+        Performance,
+        Piece,
+        Position,
+        ProgramEntry,
+        ScoreDocument,
+        ScoreFolder,
+        ScoreFolderItem,
+        ScorePart,
+        Skill,
+    )
+
+    pdf = b"%PDF-1.4\n%Musterseite\n"
+    jetzt = timezone.now()
+    with rls_bypass():
+        musiker = Musician.objects.create(organization=club, membership=access.membership)
+        Skill.objects.create(
+            organization=club, musician=musiker, instrument="Tenorhorn", primary=True
+        )
+        noten = Folder.objects.create(
+            organization=club, name="Noten", visibility="members", public_key=Folder.new_key()
+        )
+        fassungen = []
+        for titel, komponist in (("Alte Kameraden", "Carl Teike"), ("Florentiner Marsch", "")):
+            stueck = Piece.objects.create(organization=club, title=titel, composer=komponist)
+            fassung = Arrangement.objects.create(
+                organization=club, piece=stueck, name=f"{titel} (Blasorchester)"
+            )
+            stimme = ScorePart.objects.create(
+                organization=club,
+                arrangement=fassung,
+                instrument="Tenorhorn",
+                paper_format="march",
+            )
+            dokument = Document.objects.create(
+                organization=club, folder=noten, title=f"{titel} Tenorhorn"
+            )
+            DocumentVersion.objects.create(
+                organization=club,
+                document=dokument,
+                name=f"{titel}.pdf",
+                size=len(pdf),
+                content_type="application/pdf",
+                file=ContentFile(pdf, name=f"{titel}.pdf"),
+            )
+            ScoreDocument.objects.create(
+                organization=club, arrangement=fassung, part=stimme, document=dokument
+            )
+            fassungen.append(fassung)
+        buch = ScoreFolder.objects.create(
+            organization=club, name="Marschbuch", kind="marchbook", note="Blaue Mappe"
+        )
+        for nr, fassung in enumerate(fassungen, start=1):
+            ScoreFolderItem.objects.create(
+                organization=club,
+                folder=buch,
+                arrangement=fassung,
+                position=nr,
+                number=str(11 + nr),
+            )
+        termin = Event.objects.create(
+            organization=club,
+            title="Platzkonzert",
+            starts_at=jetzt + datetime.timedelta(days=21),
+            ends_at=jetzt + datetime.timedelta(days=21, hours=2),
+            location="Marktplatz Musterstadt",
+        )
+        auftritt = Performance.objects.create(organization=club, event=termin)
+        platz = Position.objects.create(
+            organization=club, performance=auftritt, instrument="Tenorhorn"
+        )
+        Assignment.objects.create(
+            organization=club,
+            performance=auftritt,
+            position=platz,
+            musician=musiker,
+            status="accepted",
+        )
+        ProgramEntry.objects.create(
+            organization=club,
+            performance=auftritt,
+            arrangement=fassungen[0],
+            position=1,
+            note="Auftakt",
+        )
+        ProgramEntry.objects.create(
+            organization=club, performance=auftritt, position=2, kind="pause", note="Pause"
+        )
+        MusicianAbsence.objects.create(
+            organization=club,
+            musician=musiker,
+            starts_at=jetzt + datetime.timedelta(days=40),
+            ends_at=jetzt + datetime.timedelta(days=47),
+        )
