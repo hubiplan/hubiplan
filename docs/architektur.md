@@ -150,6 +150,9 @@ Speichern als gelöscht), Spuren (danach) und Schritte für die Vereinsgeschicht
 Fachmodule in `<bereich>/loeschung.py` anmelden.
 Die offenen Aufgaben unter „Zu erledigen“ melden die Fachmodule in `<bereich>/open_tasks.py` bei
 `members/open_tasks.py` an (Platz in der Liste, Bereich, Ladefunktion).
+Für Aufbewahrung und Prüfexport bestimmt die Kasse Fristen und Ablauf (`finance/retention.py`,
+`finance/gobd_export.py`); Rechnungen, Auslagen und Musik melden ihre Bestände (`Holding`) und
+Tabellen dort an.
 `backend/tests/test_schicht_anmeldungen.py` führt die erwarteten Teile, Schritte und Quellen auf.
 
 ### Wächter

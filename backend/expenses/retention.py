@@ -9,6 +9,9 @@ nach 10 Jahren anonymisiert. Abgelehnte und zurückgezogene Anträge räumt
 from __future__ import annotations
 
 from core.encfields import update_encrypted
+from finance import retention
+
+from .models import ExpenseClaim
 
 ANON = "anonymisiert"
 
@@ -51,3 +54,23 @@ def anonymize(org, bookings) -> int:
     runs = TransferRun.objects.filter(organization=org, items__in=items).distinct()
     update_encrypted(runs.order_by(), debtor={"holder": ANON, "iban": "", "bic": ""})
     return n
+
+
+def _early_documents(org, start, end, bookings, delete_file) -> dict[str, int]:
+    return {"Auslagenbelege": purge_documents(org, bookings, delete_file)}
+
+
+def _records(org, start, end, bookings, ids) -> dict[str, int]:
+    return {"Auslagen": anonymize(org, bookings)}
+
+
+def register() -> None:
+    retention.register(
+        "expenses",
+        20,
+        retention.Holding(
+            days=((ExpenseClaim, "created_at__date"),),
+            early_documents=_early_documents,
+            records=_records,
+        ),
+    )

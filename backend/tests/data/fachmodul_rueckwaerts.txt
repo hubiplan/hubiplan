@@ -4,7 +4,7 @@
 # Verschwindet ein Import, wird seine Zeile gestrichen. Die Zahl der Importe in Funktionen
 # zwischen Bereichen darf nicht steigen; sinkt sie, wird sie hier gesenkt.
 
-Importe in Funktionen: 1775
+Importe in Funktionen: 1755
 
 admission -> portal
 admission -> website
@@ -42,7 +42,6 @@ finance -> billing
 finance -> expenses
 finance -> materials
 finance -> meetings
-finance -> music
 honors -> exchange
 honors -> website
 letterhead -> finance

@@ -7,11 +7,13 @@ class BillingConfig(AppConfig):
     verbose_name = "Beiträge und Rechnungen"
 
     def ready(self):
-        from . import auskunft, loeschung, open_tasks
+        from . import auskunft, gobd_export, loeschung, open_tasks, retention
 
         auskunft.register()
+        gobd_export.register()
         loeschung.register()
         open_tasks.register()
+        retention.register()
         from access import modules
 
         modules.register_store("billing", target=_settings, is_on=_setting_on)

@@ -23,6 +23,8 @@ Rechtsstreit, Fachfrage FQ10); solange sie gilt, löscht ``purge`` nichts.
 from __future__ import annotations
 
 import datetime
+from collections.abc import Callable
+from dataclasses import dataclass
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
@@ -40,21 +42,48 @@ DOCUMENT_YEARS = 8
 RECORD_YEARS = 10
 
 
+@dataclass(frozen=True)
+class Holding:
+    """Bücher und Belege, die ein anderer Bereich führt (Rechnungen, Auslagen, Musik).
+
+    Der Bereich meldet sie in seiner ``apps.py`` an (``register``); die Fristen und der Ablauf
+    bleiben hier. ``tests/test_schicht_anmeldungen.py`` hält fest, dass keiner fehlt.
+
+    - ``sources``: ``(Modell, Datumsfeld)`` für die Fristen (``due_dates``)
+    - ``drafts``: Modelle, deren spätere Ausgabe auch die Belegfrist verschiebt
+    - ``document_dates(org, start, end)``: weitere Zeitpunkte, die die Belegfrist verschieben
+    - ``days``: ``(Modell, Datumsfeld)`` für den ersten und letzten Tag mit Finanzdaten
+    - ``early_documents(org, start, end, bookings, delete_file)``: Belege, die vor der
+      Freigabe der Buchungsbelege gehen (sie hängen an ihnen); Anzahlen je Art
+    - ``documents(org, start, end, delete_file)``: übrige Belegdateien; Anzahlen je Art
+    - ``records(org, start, end, bookings, ids)``: Bücher anonymisieren; ``ids(qs, art)``
+      merkt sich die Zeilen für das Leeren der Protokolleinträge; Anzahlen je Art
+    """
+
+    sources: tuple = ()
+    drafts: tuple = ()
+    document_dates: Callable | None = None
+    days: tuple = ()
+    early_documents: Callable | None = None
+    documents: Callable | None = None
+    records: Callable | None = None
+
+
+_holdings: dict[str, tuple[int, Holding]] = {}
+
+
+def register(name: str, order: int, holding: Holding) -> None:
+    _holdings[name] = (order, holding)
+
+
+def holdings() -> list[Holding]:
+    return [h for _, h in sorted(_holdings.values(), key=lambda entry: entry[0])]
+
+
 def due_dates(org, year: int) -> tuple[datetime.date, datetime.date]:
     """Konservative Jahresfristen nach Entstehung und letzter Bucheintragung."""
     from audit.log import OBJECT_TYPES
     from audit.models import AuditEntry
-    from billing.models import (
-        DebitRun,
-        Dunning,
-        IncomingInvoice,
-        IncomingValidation,
-        Invoice,
-        InvoiceAdvance,
-        InvoiceArtifact,
-        InvoiceDelivery,
-        InvoiceHybridArtifact,
-    )
 
     from .models import (
         Booking,
@@ -68,37 +97,19 @@ def due_dates(org, year: int) -> tuple[datetime.date, datetime.date]:
     )
 
     start, end = org.fiscal_range(year)
-    from music.models import (
-        EngagementDocument,
-        MusicianClaim,
-        PayoutRun,
-        PerformanceAccount,
-        PerformanceExpense,
-    )
-
     document_year = record_year = end.year
     sources = [
-        (EngagementDocument, "created_at__date"),
-        (PayoutRun, "execution_date"),
-        (PerformanceAccount, "date"),
-        (MusicianClaim, "assignment__performance__performanceaccount__date"),
-        (PerformanceExpense, "booking__date"),
-        (IncomingInvoice, "created_at__date"),
-        (IncomingValidation, "incoming__created_at__date"),
-        (InvoiceArtifact, "invoice__date"),
-        (InvoiceAdvance, "final_invoice__date"),
-        (InvoiceDelivery, "invoice__date"),
-        (InvoiceHybridArtifact, "invoice__date"),
         (Booking, "date"),
-        (Invoice, "date"),
-        (Dunning, "date"),
         (CashCount, "date"),
         (CashReceipt, "receipt_date"),
         (Donation, "date"),
         (DonationStatement, "issued_on"),
         (ReserveMovement, "date"),
-        (DebitRun, "collection_date"),
     ]
+    drafts: set = set()
+    for holding in holdings():
+        sources += holding.sources
+        drafts |= set(holding.drafts)
     for model, field in sources:
         rows = model.objects.filter(
             organization=org, **{f"{field}__gte": start, f"{field}__lte": end}
@@ -115,7 +126,7 @@ def due_dates(org, year: int) -> tuple[datetime.date, datetime.date]:
         if latest_change:
             record_year = max(record_year, timezone.localdate(latest_change).year)
             # Ein Entwurf kann erst in einem späteren Jahr ausgegeben werden.
-            if model in (Invoice, IncomingInvoice, PerformanceAccount, MusicianClaim):
+            if model in drafts:
                 document_year = max(document_year, timezone.localdate(latest_change).year)
     for rows in (
         Receipt.objects.filter(organization=org, booking__date__gte=start, booking__date__lte=end),
@@ -124,13 +135,9 @@ def due_dates(org, year: int) -> tuple[datetime.date, datetime.date]:
         latest = rows.aggregate(latest=Max("created_at"))["latest"]
         if latest:
             document_year = max(document_year, timezone.localdate(latest).year)
-    # A later final invoice keeps the underlying advance evidence for at least
-    # as long as the reconciliation, including delayed issue/cancellation.
-    latest_final = InvoiceAdvance.objects.filter(
-        organization=org, advance__date__gte=start, advance__date__lte=end
-    ).aggregate(latest=Max("final_invoice__updated_at"))["latest"]
-    if latest_final:
-        document_year = max(document_year, timezone.localdate(latest_final).year)
+    for holding in holdings():
+        for latest in holding.document_dates(org, start, end) if holding.document_dates else ():
+            document_year = max(document_year, timezone.localdate(latest).year)
     closed = YearClosing.objects.filter(organization=org, year=year).aggregate(
         latest=Max("closed_at")
     )["latest"]
@@ -212,8 +219,6 @@ def _delete_file(field) -> None:
 
 
 def _purge_documents(org, year, start, end) -> dict[str, int]:
-    from billing.models import DebitRun, Dunning, Invoice
-
     from .models import (
         BankStatement,
         Booking,
@@ -259,9 +264,9 @@ def _purge_documents(org, year, start, end) -> dict[str, int]:
     for r in receipts:
         _delete_file(r.file)
         n += 1
-    from expenses.retention import purge_documents as expense_documents
-
-    counts["Auslagenbelege"] = expense_documents(org, bookings, _delete_file)
+    for holding in holdings():
+        if holding.early_documents:
+            counts.update(holding.early_documents(org, start, end, bookings, _delete_file))
     # Aufbewahrungsfrist abgelaufen: Freigabe prüft die Datenbank (finance/0032)
     from . import gobd
 
@@ -269,43 +274,9 @@ def _purge_documents(org, year, start, end) -> dict[str, int]:
     receipts.delete()
     counts["Belege"] = n
 
-    n = 0
-    for i in Invoice.objects.filter(organization=org, date__gte=start, date__lte=end).exclude(
-        issued_pdf=""
-    ):
-        _delete_file(i.issued_pdf)
-        i.issued_pdf = ""
-        i.save(update_fields=["issued_pdf"])
-        n += 1
-    for i in Invoice.objects.filter(organization=org, date__gte=start, date__lte=end).exclude(
-        cancellation_pdf=""
-    ):
-        _delete_file(i.cancellation_pdf)
-        i.cancellation_pdf = ""
-        i.save(update_fields=["cancellation_pdf"])
-        n += 1
-    counts["Rechnungs-PDFs"] = n
-    from billing.einvoice_retention import purge_files
-
-    counts["E-Rechnungsdateien"] = purge_files(org, start, end, _delete_file)
-    from music.models import EngagementDocument
-
-    for document in EngagementDocument.objects.filter(
-        organization=org, created_at__date__range=(start, end)
-    ).exclude(file=""):
-        _delete_file(document.file)
-        document.file = ""
-        document.save(update_fields=["file"])
-
-    n = 0
-    for d in Dunning.objects.filter(organization=org, date__gte=start, date__lte=end).exclude(
-        issued_pdf=""
-    ):
-        _delete_file(d.issued_pdf)
-        d.issued_pdf = ""
-        d.save(update_fields=["issued_pdf"])
-        n += 1
-    counts["Mahnungs-PDFs"] = n
+    for holding in holdings():
+        if holding.documents:
+            counts.update(holding.documents(org, start, end, _delete_file))
 
     n = 0
     for s in DonationStatement.objects.filter(
@@ -344,31 +315,12 @@ def _purge_documents(org, year, start, end) -> dict[str, int]:
         n += 1
     counts["Kontoauszugsdateien"] = n
 
-    counts["SEPA-Dateien"] = (
-        DebitRun.objects.filter(
-            organization=org, collection_date__gte=start, collection_date__lte=end
-        )
-        .exclude(xml="")
-        .update(xml="")
-    )
     return counts
-
-
-def _mandate_end(mandate) -> datetime.date:
-    """Ende eines Mandats: Widerruf, sonst 36 Monate nach der letzten Nutzung (SEPA-Regel);
-    ein laufendes Mandat endet frühestens heute plus 36 Monate."""
-    from dateutil.relativedelta import relativedelta
-
-    if mandate.revoked_on:
-        return mandate.revoked_on
-    last = mandate.last_used_on or mandate.signed_on
-    return last + relativedelta(months=36)
 
 
 def _anonymize_records(org, start, end) -> dict[str, int]:
     from audit.log import OBJECT_TYPES
     from audit.models import AuditEntry
-    from billing.models import Dunning, Invoice, InvoiceLine
 
     from .models import (
         BankLine,
@@ -399,103 +351,10 @@ def _anonymize_records(org, start, end) -> dict[str, int]:
         membership=None,
         cancel_reason="",
     )
-    invoices = ids(
-        Invoice.objects.filter(organization=org, date__gte=start, date__lte=end), "invoice"
-    )
-    Dunning.objects.filter(invoice__in=invoices).update(text="")
-    # Mitgliedsrechnungen brauchen sonst ein Mitglied (Constraint rechnung_empfaenger)
-    invoices.filter(
-        recipient_kind__in=[
-            Invoice.Recipient.MEMBER,
-            Invoice.Recipient.PARTNER,
-            Invoice.Recipient.HOUSEHOLD,
-            Invoice.Recipient.REGISTRATION,
-        ]
-    ).update(
-        recipient_kind=Invoice.Recipient.ANONYMIZED, membership=None, partner=None, household=None
-    )
-    counts["Rechnungen"] = update_encrypted(
-        invoices,
-        recipient_name=ANON,
-        recipient_address="",
-        recipient_email="",
-        note="",
-        membership=None,
-        electronic_data={},
-    )
-    # SEPA-Mandate (Gesamtaudit 15.11., PF-16): Sie bleiben als Beleg mit den Büchern
-    # (docs/aufbewahrung.md) und werden mit den Büchern des Jahres anonymisiert, in dem sie
-    # endeten: Widerruf, sonst 36 Monate nach der letzten Lastschrift bzw. der Unterschrift
-    # (SEPA-Regel). Mandatsreferenz, Daten und Stand bleiben; laufende Mandate nie.
-    from billing.models import Mandate
-
-    ended = [m.pk for m in Mandate.objects.filter(organization=org) if _mandate_end(m) <= end]
-    counts["SEPA-Mandate"] = update_encrypted(
-        ids(Mandate.objects.filter(pk__in=ended), "mandate"), holder=ANON, iban="", bic=""
-    )
-
-    from expenses.retention import anonymize as anonymize_expenses
-
-    counts["Auslagen"] = anonymize_expenses(org, bookings)
-    from billing.einvoice_retention import anonymize, incoming_for_period
-
-    ids(incoming_for_period(org, start, end), "incominginvoice")
-    anonymize(org, start, end)
-    from music.models import (
-        EngagementDocument,
-        MusicianClaim,
-        PayoutItem,
-        PayoutRun,
-        PerformanceAccount,
-    )
-
-    update_encrypted(
-        ids(
-            EngagementDocument.objects.filter(
-                organization=org, created_at__date__range=(start, end)
-            ),
-            "engagementdocument",
-        ),
-        snapshot={},
-        acceptance_note="",
-        resolution_note="",
-    )
-
-    payout_runs = PayoutRun.objects.filter(organization=org, execution_date__range=(start, end))
-    update_encrypted(ids(payout_runs, "payoutrun"), debtor={"holder": ANON, "iban": "", "bic": ""})
-    update_encrypted(
-        ids(PayoutItem.objects.filter(organization=org, run__in=payout_runs), "payoutitem"),
-        payee={"holder": ANON, "iban": "", "bic": ""},
-    )
-
-    update_encrypted(
-        ids(
-            PerformanceAccount.objects.filter(organization=org, date__range=(start, end)),
-            "performanceaccount",
-        ),
-        note="",
-    )
-    update_encrypted(
-        ids(
-            MusicianClaim.objects.filter(
-                organization=org,
-                assignment__performance__performanceaccount__date__range=(start, end),
-            ),
-            "musicianclaim",
-        ),
-        note="",
-    )
-    commercial_lines = InvoiceLine.objects.filter(invoice__in=invoices).exclude(electronic_data={})
-    update_encrypted(commercial_lines, text=ANON, detail="")
-    update_encrypted(InvoiceLine.objects.filter(invoice__in=invoices), electronic_data={})
-    # Posten nennen in Sammelrechnungen Mitglieder mit Namen (Audit 02.11. BP-F03)
-    counts["Rechnungsposten"] = update_encrypted(
-        InvoiceLine.objects.filter(invoice__in=invoices, membership__isnull=False),
-        text=ANON,
-        detail="",
-        membership=None,
-    )
-    InvoiceLine.objects.filter(invoice__in=invoices).exclude(detail="").update(detail="")
+    # Rechnungen, Mandate, E-Rechnungen, Auslagen und Musik (angemeldet, ``register``)
+    for holding in holdings():
+        if holding.records:
+            counts.update(holding.records(org, start, end, bookings, ids))
     counts["Quittungen"] = update_encrypted(
         ids(CashReceipt.objects.filter(organization=org, booking__in=bookings), "cashreceipt"),
         counterparty_name=ANON,
@@ -615,10 +474,6 @@ def purge(org, year: int, user) -> dict:
 
 def record_days(org) -> tuple[datetime.date | None, datetime.date | None]:
     """Frühester und spätester Tag mit Finanzdaten der Einheit (eigener Datenbereich)."""
-    from billing.models import DebitRun, Dunning, IncomingInvoice, Invoice
-    from expenses.models import ExpenseClaim
-    from music.models import EngagementDocument, PayoutRun, PerformanceAccount
-
     from .models import (
         Booking,
         CashCount,
@@ -630,20 +485,14 @@ def record_days(org) -> tuple[datetime.date | None, datetime.date | None]:
 
     sources = [
         (Booking, "date"),
-        (Invoice, "date"),
-        (Dunning, "date"),
-        (DebitRun, "collection_date"),
-        (IncomingInvoice, "created_at__date"),
         (CashCount, "date"),
         (CashReceipt, "receipt_date"),
         (Donation, "date"),
         (DonationStatement, "issued_on"),
         (ReserveMovement, "date"),
-        (ExpenseClaim, "created_at__date"),
-        (EngagementDocument, "created_at__date"),
-        (PayoutRun, "execution_date"),
-        (PerformanceAccount, "date"),
     ]
+    for holding in holdings():
+        sources += holding.days
     days: list[datetime.date] = []
     for model, field in sources:
         found = model._base_manager.filter(organization=org).aggregate(

@@ -193,3 +193,11 @@ def test_jede_quelle_der_offenen_aufgaben_ist_angemeldet():
         "todos",
         "website",
     }
+
+
+def test_aufbewahrung_und_pruefexport_kennen_alle_bestaende():
+    # Fehlte eine Anmeldung, blieben Belege über die Frist oder fehlten im GoBD-Export
+    from finance import gobd_export, retention
+
+    assert set(retention._holdings) == {"billing", "expenses", "music"}
+    assert set(gobd_export._table_sources) == {"billing", "billing.einvoices", "music"}
