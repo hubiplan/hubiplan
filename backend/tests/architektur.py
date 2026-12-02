@@ -337,7 +337,6 @@ LANGE_VIEW_METHODEN = {
     "peering.server._Signed.post": "Protokoll: Unterschrift und Paket einer Partnerinstanz",
     # Verteilt nur an vorhandene Fachfunktionen
     "finance.bank_views.BankLineViewSet.assign": "verteilt an bank_import",
-    "events.views._EventDetail.patch": "verteilt an Folgen der Terminänderung",
 }
 
 

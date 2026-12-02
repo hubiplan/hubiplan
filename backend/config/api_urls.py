@@ -942,7 +942,9 @@ org_patterns = [
     path("events/<int:pk>/notify/", event_views.OrgEventNotifyView.as_view(), name="event-notify"),
     path("events/<int:pk>/video/", event_views.OrgEventVideoView.as_view(), name="event-video"),
     path(
-        "events/<int:pk>/project/", event_views.OrgEventProjectView.as_view(), name="event-project"
+        "events/<int:pk>/project/",
+        finance_project_views.OrgEventProjectView.as_view(),
+        name="event-project",
     ),
     path(
         "events/<int:pk>/registration/",

@@ -8,7 +8,8 @@ class SurveysConfig(AppConfig):
 
     def ready(self):
         # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, offene Aufgaben)
-        from . import auskunft, loeschung
+        from . import auskunft, loeschung, termin
 
         auskunft.register()
         loeschung.register()
+        termin.register()

@@ -31,11 +31,11 @@ DAYS_AHEAD = 120
 def _events(request, access) -> tuple[dict | None, int]:
     """Nächster Termin und Zahl der Termine, die noch auf eine Rückmeldung warten."""
     from events import services
+    from events import video as video_rooms
     from events.data import occurrence_data
     from events.models import EventResponse
     from events.recurrence import occurrences
     from members.models import DepartmentMembership, today
-    from oidc import nc_talk
 
     club = access.organization
     if not services.module_on(club):
@@ -72,7 +72,9 @@ def _events(request, access) -> tuple[dict | None, int]:
     if not items:
         return None, 0
     first = items[0]
-    return occurrence_data(first, viewer, mine, nc_talk.rooms_for([first])), len(waiting)
+    return occurrence_data(first, viewer, mine, video_rooms.raeume().rooms_for([first])), len(
+        waiting
+    )
 
 
 def _todo(access, open_rsvps: int) -> list[dict]:

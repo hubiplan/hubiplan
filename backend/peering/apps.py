@@ -25,9 +25,13 @@ class PeeringConfig(AppConfig):
         )
 
         signals.connect()
+        from events import anschluesse
         from members import verbund
 
-        from . import register, transfers
+        from . import register, services, transfers
+
+        # Übermittelte Termine der fernen Einheit darüber
+        anschluesse.register_remote_parent(services.remote_parent)
 
         verbund.register(
             verbund.Verbund(

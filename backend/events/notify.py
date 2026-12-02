@@ -19,6 +19,7 @@ from organizations.addresses import base_url
 from outbox import mail, rate
 
 from . import maps, rsvp, rsvp_link
+from . import video as video_rooms
 from .models import Event, EventResponse
 
 logger = logging.getLogger(__name__)
@@ -69,9 +70,7 @@ def body(
         lines.append(f"Wo: {', '.join(x for x in (event.location, event.address) if x)}")
     if kind != CANCEL:
         lines += maps.mail_lines(event)
-        from oidc import nc_talk
-
-        lines += nc_talk.mail_lines(event)
+        lines += video_rooms.raeume().mail_lines(event)
     if kind == CANCEL and event.cancel_note:
         lines.append(f"Hinweis: {event.cancel_note}")
     if event.description and kind in (INVITE, REMIND):

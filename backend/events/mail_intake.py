@@ -16,7 +16,7 @@ Kalenderteil (iMIP, ``events.imip``). Der Abruf des Verteiler-Sammelpostfachs
    Vorstand“, sonst „Mitglieder“; nie automatisch öffentlich.
 4. Einladung: ein Rundschreiben nach dem Muster des Verteilers mit Wann, Wo, Videolink
    und (bei Mitgliederterminen) Rückmeldelink. Videolink aus der Einladung oder, wenn der
-   Verteiler es so will, ein neuer Talk-Raum (``oidc.nc_talk``).
+   Verteiler es so will, ein neuer Talk-Raum (``events/video.py``).
 5. Der Organisator bekommt „angenommen“ (``METHOD:REPLY``) und eine Mail mit dem Ergebnis.
 
 Antworten auf HUBIplans eigene Einladungen (W1b) verarbeitet ``handle_reply``.
@@ -48,6 +48,7 @@ from organizations.platform_public import instance_name
 from outbox import mail
 
 from . import imip
+from . import video as video_rooms
 from .models import MAX_ATTACHMENT_BYTES, MAX_ATTACHMENTS, Event, EventAttachment, EventResponse
 
 logger = logging.getLogger(__name__)
@@ -398,11 +399,7 @@ def options_for(entry) -> dict:
 
 def talk_available(org) -> bool:
     try:
-        from oidc import nc_talk  # Talk-Räume (T2), wo eingerichtet
-    except ImportError:
-        return False
-    try:
-        return nc_talk.client_for(org) is not None
+        return video_rooms.raeume().available(org)
     except Exception:  # noqa: BLE001
         logger.exception("Talk: Einrichtung nicht prüfbar")
         return False
@@ -411,11 +408,7 @@ def talk_available(org) -> bool:
 def create_room(event: Event, user) -> str:
     """Neuer Talk-Raum für den Termin; leer, wenn das nicht geht."""
     try:
-        from oidc import nc_talk
-    except ImportError:
-        return ""
-    try:
-        room = nc_talk.create(event, user)
+        room = video_rooms.raeume().create(event, user)
     except Exception:  # noqa: BLE001 – Termin bleibt, nur ohne Raum
         logger.exception("Talk-Raum zum Termin %s nicht angelegt", event.pk)
         return ""

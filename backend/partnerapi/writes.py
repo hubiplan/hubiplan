@@ -384,13 +384,13 @@ class EventView(WriteMixin, PartnerView):
             if fields:
                 event.save(update_fields=fields)
             if event.starts_at != old_start:
-                from competitions.event_views import follow_event
+                from events import anschluesse
 
-                follow_event(None, event)
+                anschluesse.moved(None, event)
             if event.is_cancelled and not was_cancelled:
-                from registrations.services import event_cancelled
+                from events import anschluesse
 
-                event_cancelled(event, None)
+                anschluesse.cancelled(event, None)
             changes = diff(before, snapshot(event))
             if changes:
                 record(self.org, None, "update", event, changes)

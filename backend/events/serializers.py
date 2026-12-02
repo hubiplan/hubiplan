@@ -10,6 +10,7 @@ from rest_framework import serializers
 
 from access.api_base import ModelCleanMixin
 
+from . import anschluesse
 from .models import Event, EventCategory, EventException
 
 
@@ -127,17 +128,8 @@ class EventWriteSerializer(ModelCleanMixin, serializers.ModelSerializer):
         if not attrs.get("is_cancelled", inst.is_cancelled if inst else False):
             attrs["cancel_note"] = ""
         if attrs.get("rsvp_enabled") and inst is not None:
-            from registrations.services import setup_of
-
-            if setup_of(inst) is not None:
-                raise serializers.ValidationError(
-                    {
-                        "rsvp_enabled": gettext(
-                            "Der Termin hat eine verbindliche Anmeldung. Zu- und Absagen gibt es "
-                            "dann nicht."
-                        )
-                    }
-                )
+            if reason := anschluesse.rsvp_blocked(inst):
+                raise serializers.ValidationError({"rsvp_enabled": reason})
         if not attrs.get("rsvp_enabled", inst.rsvp_enabled if inst else False):
             attrs["rsvp_deadline"] = None
             attrs["rsvp_capacity"] = None

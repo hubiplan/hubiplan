@@ -7,11 +7,16 @@ from django.db.models import Count, Q
 from django.utils.translation import gettext
 from rest_framework import serializers, status, viewsets
 from rest_framework.decorators import action
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from access.api_base import AuditMixin
 from audit.log import record
+from events.data import event_data
+from events.views import OrgCalendarMixin
 
+from . import projects
 from .models import (
     Booking,
     Project,
@@ -251,3 +256,37 @@ class ProjectViewSet(FinanceMixin, AuditMixin, viewsets.ModelViewSet):
         from .projects import evaluation
 
         return Response(evaluation(project))
+
+
+class OrgEventProjectView(OrgCalendarMixin, APIView):
+    """Termin einer Veranstaltung (Finanzen) zuordnen, eine neue dafür anlegen oder lösen.
+
+    ``{"project": id}`` zuordnen, ``{"project": null}`` lösen, ``{"create": true}``
+    neue Veranstaltung mit Titel und Datum des Termins anlegen und zuordnen.
+    """
+
+    @transaction.atomic
+    def post(self, request, org_id: int, pk: int):
+        event = self.own_event(pk)
+        if self.viewer.finance != "edit":
+            raise PermissionDenied(gettext("Dafür fehlt dir das Recht, die Kasse zu bearbeiten."))
+        before = event.project.name if event.project else None
+        if request.data.get("create"):
+            project = projects.create_for_event(self.org, request.user, event)
+        elif request.data.get("project") is None:
+            project = None
+        else:
+            try:
+                wanted = int(request.data["project"])
+                project = Project.objects.get(organization=self.org, pk=wanted)
+            except (Project.DoesNotExist, TypeError, ValueError) as exc:
+                raise serializers.ValidationError(
+                    {"project": gettext("Unbekannte Veranstaltung.")}
+                ) from exc
+        event.project = project
+        event.save(update_fields=["project"])
+        after = project.name if project else None
+        if before != after:
+            self.audit("update", event, {"Veranstaltung": [before, after]})
+        event = self.visible_event(pk)
+        return Response(event_data(event, self.viewer, self.base_url))

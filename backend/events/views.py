@@ -28,18 +28,19 @@ from core.versioning import Conflict, check_request
 from memberaccess.access import _portal_access
 from memberaccess.views import DepartmentScopedMixin
 from members.models import DepartmentMembership, today
-from oidc import nc_talk
 from organizations.models import Organization
 from organizations.terms import fill
 from organizations.tree import UnitTree
 
 from . import (
+    anschluesse,
     external,
     notify,
     pdf,
     recurrence,
     services,
 )
+from . import video as video_rooms
 from .data import (
     category_data,
     event_data,
@@ -212,7 +213,7 @@ class _EventList(APIView):
                     event_id__in={o.event.pk for o in items if o.event.rsvp_enabled},
                 ).values_list("event_id", "status")
             )
-        video = nc_talk.rooms_for(items)
+        video = video_rooms.raeume().rooms_for(items)
         return Response(
             {
                 "from": start,
@@ -299,18 +300,14 @@ class _EventDetail(APIView):
             event.save(update_fields=["changed_at"])
         if event.starts_at != old_start and not event.is_series:
             # Verknüpfte Wettbewerbe bekommen das neue Datum (Ralf 2026-11-09)
-            from competitions.event_views import follow_event
-
-            follow_event(request.user, event)
+            anschluesse.moved(request.user, event)
         if event.starts_at != old_start and event.reminded_at:
             # Neuer Zeitpunkt: Erinnerung noch einmal
             event.reminded_at = None
             event.save(update_fields=["reminded_at"])
         if event.is_cancelled and not was_cancelled and not event.is_series:
             # Abgesagt: Anmeldungen kostenfrei stornieren, Rechnungen gutschreiben (A3)
-            from registrations.services import event_cancelled
-
-            event_cancelled(event, request.user)
+            anschluesse.cancelled(event, request.user)
         if data.notify:
             if event.is_cancelled and not was_cancelled:
                 mails(event, notify.CANCEL)
@@ -345,17 +342,8 @@ class _EventDetail(APIView):
                     )
                 }
             )
-        from registrations.models import Registration
-
-        if Registration.objects.filter(setup__event=event).exists():
-            raise serializers.ValidationError(
-                {
-                    "detail": gettext(
-                        "Zu diesem Termin gibt es Anmeldungen. Bitte den Termin absagen statt "
-                        "ihn zu löschen."
-                    )
-                }
-            )
+        if reason := anschluesse.delete_blocked(event):
+            raise serializers.ValidationError({"detail": reason})
         self.audit("delete", event, diff(snapshot(event), {}))
         event.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
@@ -390,17 +378,19 @@ class _EventVideo(APIView):
             raise serializers.ValidationError(
                 {"detail": gettext("Zu diesem Termin lässt sich kein Videoraum anlegen.")}
             )
+        raeume = video_rooms.raeume()
         try:
-            nc_talk.create(event, request.user)
-        except nc_talk.FilesError as exc:
+            raeume.create(event, request.user)
+        except raeume.error as exc:
             raise serializers.ValidationError({"detail": str(exc)}) from exc
         event = self.visible_event(event.pk)
         return Response(event_data(event, self.viewer, self.base_url), status=201)
 
     def delete(self, request, pk: int, **kwargs):
         event = self.own_event(pk)
-        room = nc_talk.room_of(event)
-        if room is not None and not nc_talk.delete(room, request.user):
+        raeume = video_rooms.raeume()
+        room = raeume.room_of(event)
+        if room is not None and not raeume.delete(room, request.user):
             raise serializers.ValidationError(
                 {
                     "detail": gettext(
@@ -557,44 +547,6 @@ class OrgEventNotifyView(OrgCalendarMixin, _EventNotify):
 
 class OrgEventVideoView(OrgCalendarMixin, _EventVideo):
     pass
-
-
-class OrgEventProjectView(OrgCalendarMixin, APIView):
-    """Termin einer Veranstaltung (Finanzen) zuordnen, eine neue dafür anlegen oder lösen.
-
-    ``{"project": id}`` zuordnen, ``{"project": null}`` lösen, ``{"create": true}``
-    neue Veranstaltung mit Titel und Datum des Termins anlegen und zuordnen.
-    """
-
-    @transaction.atomic
-    def post(self, request, org_id: int, pk: int):
-        from finance.models import Project
-
-        event = self.own_event(pk)
-        if self.viewer.finance != "edit":
-            raise PermissionDenied(gettext("Dafür fehlt dir das Recht, die Kasse zu bearbeiten."))
-        before = event.project.name if event.project else None
-        if request.data.get("create"):
-            from finance import projects
-
-            project = projects.create_for_event(self.org, request.user, event)
-        elif request.data.get("project") is None:
-            project = None
-        else:
-            try:
-                wanted = int(request.data["project"])
-                project = Project.objects.get(organization=self.org, pk=wanted)
-            except (Project.DoesNotExist, TypeError, ValueError) as exc:
-                raise serializers.ValidationError(
-                    {"project": gettext("Unbekannte Veranstaltung.")}
-                ) from exc
-        event.project = project
-        event.save(update_fields=["project"])
-        after = project.name if project else None
-        if before != after:
-            self.audit("update", event, {"Veranstaltung": [before, after]})
-        event = self.visible_event(pk)
-        return Response(event_data(event, self.viewer, self.base_url))
 
 
 class OrgEventOccurrenceView(OrgCalendarMixin, _EventOccurrence):

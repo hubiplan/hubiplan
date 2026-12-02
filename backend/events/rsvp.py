@@ -19,6 +19,7 @@ from members.models import DepartmentMembership, Membership, MembershipPeriod, t
 from members.personsearch import ordered
 from organizations.tree import with_descendants
 
+from . import anschluesse
 from .models import Event, EventResponse
 
 
@@ -173,9 +174,7 @@ def save_response(
         and before["status"] == EventResponse.Status.YES
     ):
         # Umfragen „nur wer zugesagt hat“: Antworten mit Namen entfallen mit der Zusage
-        from surveys.services import drop_after_decline
-
-        drop_after_decline(event.pk, membership.pk)
+        anschluesse.declined(event.pk, membership.pk)
     return response, before
 
 

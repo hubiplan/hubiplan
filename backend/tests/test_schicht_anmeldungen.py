@@ -212,3 +212,25 @@ def test_aufbewahrung_und_pruefexport_kennen_alle_bestaende():
 
     assert set(retention._holdings) == {"billing", "expenses", "music"}
     assert set(gobd_export._table_sources) == {"billing", "billing.einvoices", "music"}
+
+
+def test_anschluesse_am_termin_sind_angemeldet():
+    # Fehlte einer, zeigte der Termin still weniger oder stieße eine Änderung nichts mehr an
+    from events import anschluesse, video
+
+    assert set(anschluesse._details) == {"registration"}
+    assert set(anschluesse._related) == {"helpers", "meetings", "website"}
+    assert set(anschluesse._rsvp_blockers) == {"registrations"}
+    assert set(anschluesse._delete_blockers) == {"registrations"}
+    assert set(anschluesse._on_moved) == {"competitions"}
+    assert set(anschluesse._on_cancelled) == {"registrations"}
+    assert set(anschluesse._on_declined) == {"surveys"}
+    assert anschluesse._remote_parent is not None
+    assert video.raeume() is not None
+
+
+def test_verbund_und_vorlagen_sind_bei_den_mitgliedern_angemeldet():
+    from members import type_usage, verbund
+
+    assert verbund.verbund() is not None
+    assert len(type_usage._sources) == 1

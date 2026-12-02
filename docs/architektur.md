@@ -164,6 +164,14 @@ liegen im Kern: Excel und CSV einlesen (`core/tabellen.py`), Berichte als PDF un
 Mitgliederbereichs und der Abteilungen liegen in `portal`, auch wenn sie Daten der Mitglieder
 zeigen (eigenes Foto, Mitgliederentwicklung der Abteilung).
 
+Termine sind die Grundlage für Anmeldungen, Versammlungen, Dienstpläne, Wettbewerbe und Umfragen.
+Was diese am Termin zeigen oder bei einer Änderung anstoßen (Stand der Anmeldung, Sperren für
+Zusagen und Löschen, Folgen einer Verschiebung oder Absage), melden sie in
+`<bereich>/termin.py` bei `events/anschluesse.py` an. Den Videoraum am Termin liefert ein
+angemeldeter Anbieter (`events/video.py`, heute Nextcloud Talk in `oidc/nc_talk.py`).
+Qualifikationen gehören zu den Stammdaten nach den Mitgliedern und melden sich wie die
+Fachmodule an.
+
 ### Wächter
 
 `backend/tests/test_architektur.py` schlägt bei jedem Import gegen die Schichtrichtung fehl; es
