@@ -71,8 +71,8 @@ LISTEN = (
     "music/folders/",
 )
 # Listen, die die Apps lesen, für die der Demoverein aber noch keinen passenden Zugang hat
-# (Firmenmitglied mit Ansprechpartner, Übungsleitung). Bis dahin ohne aufgezeichnete Antwort.
-OHNE_ZUGANG = ("company/", "training/manage/")
+# (Firmenmitglied mit Ansprechpartner). Bis dahin ohne aufgezeichnete Antwort.
+OHNE_ZUGANG = ("company/",)
 # Einzelansichten: Liste, Schlüssel der Einträge in der Antwort (leer: die Antwort ist die
 # Liste), Adresse der Einzelansicht
 EINZELN = (
@@ -163,6 +163,12 @@ def abrufe(access, client: Client) -> list[tuple[str, str, object]]:
     for liste, schluessel, einzeln in EINZELN:
         for nummer in _nummern(listen.get(liste), schluessel):
             hole(muster + einzeln, basis + einzeln.replace("<id>", str(nummer)))
+    # Stand des Notenpults je Mappe und Termin (Ziel wie ``folder-3``)
+    mappen = listen.get("music/folders/") or {}
+    for ziel in [m["key"] for m in mappen.get("folders", [])] + [
+        t["live_key"] for t in mappen.get("events", [])
+    ]:
+        hole(muster + "music/live/<ziel>/", f"{basis}music/live/{ziel}/")
     return out
 
 
