@@ -5,7 +5,7 @@ from django.db.models.signals import post_save, pre_delete, pre_save
 
 def erase_private(sender, instance, **kwargs):
     from changes.models import ChangeSet
-    from changes.tracking import suppress
+    from core.change_context import suppress
     from core.tenancy import rls_bypass
 
     from .models import Todo, TodoSeries

@@ -166,7 +166,7 @@ def apply(coupling: Coupling, data: dict) -> None:
 
 
 def apply_rows(coupling: Coupling, club, rows: list[dict]) -> None:
-    from changes.tracking import suppress
+    from core.change_context import suppress
 
     seen, linked = set(), set()
     with suppress():
@@ -401,7 +401,7 @@ def _adopt(coupling, membership, row) -> None:
 
 def resolve(rm: RemoteMember, person_id: int | None) -> RemoteMember:
     """Klärfall entscheiden: ``person_id`` = dieselbe Person, None = andere Person."""
-    from changes.tracking import suppress
+    from core.change_context import suppress
     from core.tenancy import unit_context
     from members import services
     from members.models import Person

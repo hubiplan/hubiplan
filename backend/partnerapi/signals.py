@@ -16,7 +16,7 @@ from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
 from django.utils import timezone
 
-from changes import tracking
+from core import change_context as tracking
 from core.tenancy import rls_bypass
 
 from . import refs, webhooks

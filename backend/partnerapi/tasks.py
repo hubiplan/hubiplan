@@ -19,7 +19,7 @@ from .models import (
 @shared_task
 def remind_expiring() -> int:
     """30 Tage vor dem Ablauf einmal an alle erinnern, die API-Zugänge verwalten dürfen."""
-    from changes import tracking
+    from core import change_context as tracking
     from core.tenancy import rls_bypass
 
     from . import notify
@@ -61,7 +61,7 @@ def purge_logs() -> int:
     Wiederholungsschutz des Schreibens nach 24 Stunden."""
     from django.db.models import Q
 
-    from changes import tracking
+    from core import change_context as tracking
     from core.tenancy import rls_bypass
 
     before = timezone.now() - LOG_KEEP

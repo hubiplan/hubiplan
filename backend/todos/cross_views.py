@@ -6,8 +6,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from changes.models import ChangeRecord, ChangeSet
-from changes.tracking import active
 from changes.undo import UndoProblem, undo
+from core.change_context import active
 from core.tenancy import rls_bypass, task_undo
 from organizations.models import Organization
 

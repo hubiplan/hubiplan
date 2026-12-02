@@ -12,7 +12,7 @@ from django.utils.translation import gettext, gettext_lazy
 from rest_framework import serializers
 from rest_framework.exceptions import APIException, PermissionDenied
 
-from changes.tracking import suppress
+from core.change_context import suppress
 from core.tenancy import rls_bypass, tenant_context
 from peering import services, transport
 from peering.models import Coupling

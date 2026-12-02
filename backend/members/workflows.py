@@ -527,7 +527,7 @@ def purge_membership(
     Wird nicht für „Rückgängig“ mitgeschrieben; ältere Änderungspakete mit
     Daten der Person werden gelöscht."""
     from changes.purge import forget_person
-    from changes.tracking import suppress
+    from core.change_context import suppress
 
     from .auskunft import _org_ids
 

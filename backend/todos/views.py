@@ -273,7 +273,7 @@ class PersonalExportView(APIView):
 class PersonalTaskDeleteView(APIView):
     @transaction.atomic
     def delete(self, request, pk):
-        from changes.tracking import suppress
+        from core.change_context import suppress
         from core.tenancy import rls_bypass, tenant_context
 
         from .models import TodoSeries

@@ -107,8 +107,6 @@ DEFAULT_BLOCK = "Lässt sich nicht rückgängig machen."
 
 TRACK, BLOCK, IGNORE = "track", "block", "ignore"
 
-LOCKED_INVOICE = "Betrifft eine festgeschriebene Rechnung."
-
 
 def lock_reason(model: type[models.Model], values: dict | None) -> str:
     """Festgeschriebenes (abgeschlossenes Geschäftsjahr, Rechnung) bleibt, wie es ist."""
@@ -135,18 +133,30 @@ def lock_reason(model: type[models.Model], values: dict | None) -> str:
         return "Die Zuwendung ist bestätigt."
     if label == "finance.cashreceipt" and values.get("status") not in (None, "draft"):
         return "Die Quittung ist abgeschlossen."
-    if label == "billing.invoice" and values.get("status") not in (None, "draft"):
-        return LOCKED_INVOICE
-    if label == "billing.invoiceline" and values.get("invoice_id"):
-        from billing.models import Invoice
-
-        status = (
-            Invoice._base_manager.filter(pk=values["invoice_id"])
-            .values_list("status", flat=True)
-            .first()
-        )
-        return LOCKED_INVOICE if status not in (None, "draft") else ""
+    for check in _locks.get(label, ()):
+        if why := check(values):
+            return why
     return ""
+
+
+# Sperren, die höhere Fachmodule anmelden (in ihrer ``apps.py``), damit dieser Bereich sie
+# nicht importieren muss: je Modell eine Prüfung der gespeicherten Werte (``billing``: Rechnungen)
+# und für Buchungen, die zu einem Vorgang gehören (``billing``, ``music``).
+_locks: dict[str, list] = {}
+_booking_owners: list = []
+
+
+def register_lock(label: str, check) -> None:
+    """``check(values) -> str``: Grund, warum die Zeile nicht rückgängig gemacht wird."""
+    checks = _locks.setdefault(label, [])
+    if check not in checks:
+        checks.append(check)
+
+
+def register_booking_owner(check) -> None:
+    """``check(booking_id) -> str``: Die Buchung gehört zu einem Vorgang und bleibt."""
+    if check not in _booking_owners:
+        _booking_owners.append(check)
 
 
 def _booking_lock(values: dict) -> str:
@@ -162,14 +172,9 @@ def _booking_lock(values: dict) -> str:
     if values.get("id") and Booking._base_manager.filter(cancels_id=values["id"]).exists():
         return "Betrifft eine stornierte Buchung."
     if booking_id := values.get("id"):
-        from music.models import PerformanceExpense
-
-        if PerformanceExpense._base_manager.filter(booking_id=booking_id).exists():
-            return "Die Ausgabe gehört zu einer Auftrittsabrechnung."
-        from billing.models import IncomingInvoice
-
-        if IncomingInvoice._base_manager.filter(booking_id=booking_id).exists():
-            return "Die Buchung ist einer freigegebenen Eingangsrechnung zugeordnet."
+        for owner in _booking_owners:
+            if why := owner(booking_id):
+                return why
         try:
             services.editable_booking_donation(booking_id, lock=connection.in_atomic_block)
         except ValidationError as exc:
