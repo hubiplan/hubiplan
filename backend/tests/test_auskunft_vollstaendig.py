@@ -50,8 +50,19 @@ def _modelle():
                 break
 
 
+def _quellen() -> str:
+    """``members/auskunft.py`` samt aller Teile, die die Fachmodule dort anmelden."""
+    teile = [
+        *auskunft._parts.values(),
+        *auskunft._account_parts.values(),
+        *auskunft._logins.values(),
+    ]
+    module = {inspect.getmodule(teil) for teil in teile}
+    return inspect.getsource(auskunft) + "".join(inspect.getsource(m) for m in module)
+
+
 def test_jeder_bestand_zur_person_ist_in_der_auskunft():
-    source = inspect.getsource(auskunft)
+    source = _quellen()
     fehlend = [
         label
         for label, name in _modelle()
@@ -100,10 +111,8 @@ def _konto_modelle():
 
 
 def test_jeder_bestand_zum_konto_ist_in_der_auskunft():
-    # samt der Teile, die höhere Bereiche zur Auskunft anmelden (KI-Assistenten)
-    source = inspect.getsource(auskunft) + "".join(
-        inspect.getsource(part) for part in auskunft._account_parts.values()
-    )
+    # samt der Teile, die die Bereiche zur Auskunft anmelden (Geräte, Aufgaben, KI-Assistenten …)
+    source = _quellen()
     fehlend = [
         label
         for label, name in _konto_modelle()

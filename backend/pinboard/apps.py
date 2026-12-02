@@ -7,6 +7,9 @@ class PinboardConfig(AppConfig):
     verbose_name = "Pinnwand"
 
     def ready(self):
+        from . import auskunft
+
+        auskunft.register()
         from django.db.models.signals import post_delete
 
         from .services import photo_deleted

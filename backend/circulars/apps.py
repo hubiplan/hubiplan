@@ -7,6 +7,9 @@ class CircularsConfig(AppConfig):
     verbose_name = "Rundschreiben"
 
     def ready(self):
+        from . import auskunft
+
+        auskunft.register()
         from outbox import rate
 
         from .services import pending_recipients

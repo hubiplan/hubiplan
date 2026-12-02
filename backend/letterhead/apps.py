@@ -7,6 +7,9 @@ class LetterheadConfig(AppConfig):
     verbose_name = "Briefvorlage"
 
     def ready(self):
+        from . import auskunft
+
+        auskunft.register()
         from organizations import facts
 
         facts.register("letterhead.shows_board", _shows_board)

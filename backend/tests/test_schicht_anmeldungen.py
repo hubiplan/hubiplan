@@ -21,6 +21,47 @@ def test_auskunft_kennt_die_ki_assistenten():
     assert "ki_assistenten" in auskunft._account_parts
 
 
+def test_jeder_teil_der_auskunft_ist_angemeldet():
+    # Fehlte ein Teil, fehlten der Person still Daten in der Auskunft (Art. 15 DSGVO)
+    assert set(auskunft._parts) == {
+        "admission",
+        "billing",
+        "bookings",
+        "cards",
+        "circulars",
+        "competitions",
+        "devices",
+        "entries",
+        "events",
+        "expenses",
+        "feeproofs",
+        "finance",
+        "helpers",
+        "honors",
+        "materials",
+        "meetings",
+        "music",
+        "orders",
+        "peering",
+        "pinboard",
+        "portal",
+        "registrations",
+        "surveys",
+        "training",
+        "website",
+    }
+    assert set(auskunft._account_parts) == {
+        "aufgaben",
+        "andere_instanzen",
+        "briefbogen",
+        "geräte",
+        "ki_assistenten",
+        "musik_erinnerungen",
+        "nextcloud",
+    }
+    assert set(auskunft._logins) == {"own", "others"}
+
+
 def test_hochladelinks_der_assistenten_werden_geprueft():
     assert upload_grants._grant_checks
 

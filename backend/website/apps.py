@@ -7,6 +7,9 @@ class WebsiteConfig(AppConfig):
     verbose_name = "Webseite"
 
     def ready(self):
+        from . import auskunft
+
+        auskunft.register()
         from organizations import facts
 
         facts.register("website.domain_taken", _domain_taken)

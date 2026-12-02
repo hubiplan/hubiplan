@@ -142,6 +142,11 @@ Grundbausteine, die viele Module brauchen, in die Grundlagen; dann Sammler über
 Ebenso eingefroren ist die Zahl der Importe zwischen Bereichen, die innerhalb einer Funktion
 stehen, weil sie meist nur einen Kreis umgehen und die Abhängigkeit verstecken.
 
+Sammelstellen über alle Bereiche nutzen Anmeldungen: Für die Auskunft nach Art. 15 DSGVO
+liefert jedes Fachmodul in `<bereich>/auskunft.py` seinen Teil und meldet ihn in seiner `apps.py`
+bei `members/auskunft.py` an (`register_part`, für Angaben zum Konto `register_account_part`);
+`backend/tests/test_schicht_anmeldungen.py` führt die erwarteten Teile auf.
+
 ### Wächter
 
 `backend/tests/test_architektur.py` schlägt bei jedem Import gegen die Schichtrichtung fehl; es

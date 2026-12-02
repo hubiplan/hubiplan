@@ -7,6 +7,9 @@ class MeetingsConfig(AppConfig):
     verbose_name = "Versammlungen"
 
     def ready(self):
+        from . import auskunft
+
+        auskunft.register()
         from django.db.models.signals import post_save
 
         from .signals import circular_saved

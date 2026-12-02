@@ -7,6 +7,9 @@ class BookingsConfig(AppConfig):
     verbose_name = "Buchungen"
 
     def ready(self):
+        from . import auskunft
+
+        auskunft.register()
         from django.db.models.signals import post_save
 
         from .signals import competition_saved, event_saved

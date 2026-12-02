@@ -110,11 +110,12 @@ def test_mitgliederbereich_zeigt_zugeordnete_buchung(mitglied, api):
 def test_auskunft_nennt_belegungen(mitglied):
     import json
 
-    from members import auskunft
+    from bookings import auskunft as belegungen
+    from members.auskunft import Anfrage
 
     s = mitglied
     book(s["vorstand"], s["url"], s["hall"], at(2, 18), at(2, 20), member=s["membership"].pk)
-    files = auskunft._further(s["membership"], [s["org"].pk])
+    files = belegungen.teil(Anfrage(s["membership"], s["org"], [s["org"].pk]))
     rows = json.loads(files["belegungen.json"])
     assert [(r["objekt"], r["title"]) for r in rows] == [("Saal", "Training")]
     assert not {"contact", "booked_by_id", "member_id"} & set(rows[0])

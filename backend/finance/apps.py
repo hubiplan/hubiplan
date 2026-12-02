@@ -7,6 +7,9 @@ class FinanceConfig(AppConfig):
     verbose_name = "Kasse"
 
     def ready(self):
+        from . import auskunft
+
+        auskunft.register()
         from organizations import setup_status
 
         from . import setup
