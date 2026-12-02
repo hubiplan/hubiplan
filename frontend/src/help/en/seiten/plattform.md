@@ -34,14 +34,14 @@ Platform › Version shows which version is running and whether a newer release 
 
 Before the button, the page shows the changes of all releases since the running version. Two cases are highlighted in red:
 
-- **No way back:** the update changes the database so that the previous version no longer runs afterwards. The server then always makes a backup first.
-- **Manual steps needed:** the operator first has to do something on the server, for example add a new entry to the `.env`. Afterwards they add `HUBIPLAN_VON_HAND_ERLEDIGT=<version>` to the `.env`, and you confirm it with the checkbox. Without this entry the server refuses the update.
+- No way back: the update changes the database so that the previous version no longer runs afterwards. The server then always makes a backup first.
+- Manual steps needed: the operator first has to do something on the server, for example add a new entry to the `.env`. Afterwards they add `HUBIPLAN_VON_HAND_ERLEDIGT=<version>` to the `.env`, and you confirm it with the checkbox. Without this entry the server refuses the update.
 
-The **Back up first** checkbox is ticked. You can only untick it if the last complete backup is less than 24 hours old, the update has a way back and does not skip releases. Otherwise the checkbox is locked, with the reason next to it. The server checks this again itself during the update and makes a backup anyway if needed.
+The Back up first checkbox is ticked. You can only untick it if the last complete backup is less than 24 hours old, the update has a way back and does not skip releases. Otherwise the checkbox is locked, with the reason next to it. The server checks this again itself during the update and makes a backup anyway if needed.
 
 HUBIplan only leaves an order. A service on the server checks the release signature and that it is newer than the running version, makes a backup as chosen and then installs it. HUBIplan is unavailable for a few minutes meanwhile; the page checks back on its own and then shows the result. If anything fails, the previous version keeps running. Every order is recorded in the change log. The operator receives an email when the update starts and with the result.
 
-**Back to the previous version:** if the new version runs but causes problems, the page offers “Back to …” for seven days. This only works after an update by exactly one release without “No way back”. Data entered since the update is kept. After that, or if the server has been updated differently in the meantime, only a backup helps; the operator does that.
+Back to the previous version: if the new version runs but causes problems, the page offers “Back to …” for seven days. This only works after an update by exactly one release without “No way back”. Data entered since the update is kept. After that, or if the server has been updated differently in the meantime, only a backup helps; the operator does that.
 
 ## Virus scanning
 

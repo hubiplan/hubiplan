@@ -34,14 +34,14 @@ Unter Plattform › Version steht, welche Version läuft und ob es ein neueres R
 
 Vor dem Knopf zeigt die Seite die Änderungen aller Releases seit der laufenden Version. Rot hervorgehoben sind zwei Fälle:
 
-- **Kein Rückweg:** Das Update ändert die Datenbank so, dass die bisherige Version danach nicht mehr läuft. Der Server sichert dann in jedem Fall vorher.
-- **Von Hand nötig:** Der Betreiber muss auf dem Server erst etwas erledigen, zum Beispiel einen neuen Eintrag in der `.env`. Danach trägt er `HUBIPLAN_VON_HAND_ERLEDIGT=<Version>` in die `.env` ein, und du bestätigst es mit dem Häkchen. Ohne diesen Eintrag lehnt der Server das Update ab.
+- Kein Rückweg: Das Update ändert die Datenbank so, dass die bisherige Version danach nicht mehr läuft. Der Server sichert dann in jedem Fall vorher.
+- Von Hand nötig: Der Betreiber muss auf dem Server erst etwas erledigen (etwa einen neuen Eintrag in der `.env`). Danach trägt er `HUBIPLAN_VON_HAND_ERLEDIGT=<Version>` in die `.env` ein, und du bestätigst es mit dem Häkchen. Ohne diesen Eintrag lehnt der Server das Update ab.
 
-Das Häkchen **Vorher sichern** ist angekreuzt. Du kannst es nur abwählen, wenn die letzte vollständige Sicherung jünger als 24 Stunden ist, das Update einen Rückweg hat und keine Releases überspringt. Sonst ist das Häkchen gesperrt, und daneben steht, warum. Der Server prüft das beim Update noch einmal selbst und sichert notfalls trotzdem.
+Das Häkchen Vorher sichern ist angekreuzt. Du kannst es nur abwählen, wenn die letzte vollständige Sicherung jünger als 24 Stunden ist, das Update einen Rückweg hat und keine Releases überspringt. Sonst ist das Häkchen gesperrt, und daneben steht, warum. Der Server prüft das beim Update noch einmal selbst und sichert notfalls trotzdem.
 
 HUBIplan legt dabei nur einen Auftrag ab. Ein Dienst auf dem Server prüft die Signatur des Releases und dass es neuer ist als die laufende Version, sichert wie gewählt und spielt es dann ein. HUBIplan ist dabei einige Minuten nicht erreichbar; die Seite fragt von selbst nach und zeigt danach das Ergebnis. Schlägt etwas fehl, läuft die bisherige Version weiter. Jeder Auftrag steht im Änderungsprotokoll. Der Betreiber bekommt beim Anstoßen und mit dem Ergebnis eine Mail.
 
-**Zur vorigen Version zurück:** Läuft die neue Version, macht aber Probleme, bietet die Seite sieben Tage lang „Zurück auf …“ an. Das geht nur nach einem Update um genau ein Release ohne „Kein Rückweg“. Daten, die seit dem Update eingegeben wurden, bleiben erhalten. Danach, oder wenn der Server inzwischen anders ausgerollt wurde, geht es nur noch über eine Sicherung; das macht der Betreiber.
+Zur vorigen Version zurück: Läuft die neue Version, macht aber Probleme, bietet die Seite sieben Tage lang „Zurück auf …“ an. Das geht nur nach einem Update um genau ein Release ohne „Kein Rückweg“. Seitdem eingegebene Daten bleiben erhalten. Danach, oder wenn der Server inzwischen anders ausgerollt wurde, hilft nur noch eine Sicherung (macht der Betreiber).
 
 ## Virenprüfung
 
