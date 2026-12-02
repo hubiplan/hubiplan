@@ -774,8 +774,9 @@ if [ "$RUN_BACKEND" = 1 ]; then
     if [ "${TEST_ABDECKUNG:-0}" = 1 ] && [ -s "$WORK/berichte/abdeckung.json" ]; then
         mkdir -p "$ABDECKUNG_ZIEL/$SHA"
         cp "$WORK/berichte/abdeckung.json" "$ABDECKUNG_ZIEL/$SHA/backend.json"
-        echo "Backend: Abdeckung $(grep -oE '"totals": *\{[^}]*"percent_covered_display": *"[0-9]+' \
-            "$WORK/berichte/abdeckung.json" | grep -oE '[0-9]+$') % (Zeilen), Bericht in $ABDECKUNG_ZIEL/$SHA/"
+        # Nur der Gesamtwert: Funktionen und Klassen haben in coverage.py eigene "totals"
+        echo "Backend: Abdeckung $(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["totals"]["percent_covered_display"])' \
+            "$WORK/berichte/abdeckung.json") % (Zeilen), Bericht in $ABDECKUNG_ZIEL/$SHA/"
     fi
     # Gleich vermerken: scheitert danach etwas anderes, läuft das Backend nicht noch einmal
     teil_vermerken backend "$B_KEY"
