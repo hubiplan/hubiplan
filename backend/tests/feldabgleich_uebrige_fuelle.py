@@ -353,3 +353,25 @@ def qualifikationen_dauer(vorstand: Client, club) -> None:
     sende = Sender(vorstand, club)
     sende("post", "qualification-types/", {"name": "Jugendleiter", "validity_months": 24})
     sende.fertig()
+
+
+def nextcloud(vorstand: Client, club) -> None:
+    """Eine erfundene Nextcloud mit Dienstkonto und Ablage. HUBIplan speichert nur die
+    Einstellungen; ohne Kalenderabgleich ruft dabei nichts die Nextcloud selbst auf."""
+    sende = Sender(vorstand, club)
+    sende(
+        "post",
+        "nextcloud/",
+        {
+            "name": "Vereinscloud",
+            "base_url": "https://cloud.example.org",
+            "service_user": "hubiplan-dienst",
+            "service_password": "nur-ein-beispiel",
+            "files_enabled": True,
+            "files_root": "HUBIplan",
+            "files_board_group": "Vorstand",
+            "files_retention": {"records": 10},
+            "usernames": "max.muster@example.org = mmuster",
+        },
+    )
+    sende.fertig()
