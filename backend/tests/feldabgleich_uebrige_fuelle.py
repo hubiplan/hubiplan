@@ -20,7 +20,57 @@ def _bald(tage: float) -> str:
 
 
 def webseite(vorstand: Client, club) -> None:
-    """Der Demoverein bringt die Webseite mit; nichts weiter nötig."""
+    """Zur Webseite des Demovereins: zwei Bilder, ein Album mit Unteralbum und Bildern und
+    ein veröffentlichter Beitrag mit Bild."""
+    from .feldabgleich_mitglieder import _foto
+
+    sende = Sender(vorstand, club)
+    bilder = [
+        sende(
+            "post",
+            "website/images/",
+            {"file": _foto(), "caption": f"Schützenfest {n}"},
+            multipart=True,
+        )
+        for n in (1, 2)
+    ]
+    nummern = [b["id"] for b in bilder if b]
+    album = sende(
+        "post",
+        "website/albums/",
+        {"title": "Schützenfest", "date": timezone.localdate().isoformat()},
+    )
+    if album:
+        sende("post", f"website/albums/{album['id']}/images/", {"images": nummern})
+        sende("put", f"website/albums/{album['id']}/", {"cover": nummern[0] if nummern else None})
+        sende("post", "website/albums/", {"title": "Umzug", "parent": album["id"]})
+    beitrag = sende(
+        "post",
+        "website/news/",
+        {
+            "title": "Sommerfest",
+            "date": timezone.localdate().isoformat(),
+            "body": "Ein schöner Tag.",
+            "images": nummern[:1],
+        },
+    )
+    if beitrag:
+        sende("post", f"website/news/{beitrag['id']}/publish/", {"version": beitrag.get("version")})
+    heute = timezone.localdate()
+    sende(
+        "put",
+        "website/",
+        {
+            "notice_text": "Schützenfest am Wochenende",
+            "notice_from": heute.isoformat(),
+            "notice_until": (heute + datetime.timedelta(days=7)).isoformat(),
+            "notice_date": (heute + datetime.timedelta(days=5)).isoformat(),
+            "header_image": nummern[0] if nummern else None,
+            "header_image_narrow": nummern[-1:] or None,
+            "image_hosts": ["bilder.example.org"],
+        },
+    )
+    sende.fertig()
 
 
 def anmeldungen(vorstand: Client, mitglied: Client, club, access) -> int:
@@ -32,10 +82,12 @@ def anmeldungen(vorstand: Client, mitglied: Client, club, access) -> int:
         {"title": "Vereinsausflug", "starts_at": _bald(40), "ends_at": _bald(40.3)},
     )
     url = f"events/{termin['id']}/registration/"
+    einnahme = next(k for k in sende("get", "finance/categories/") if k["kind"] == "income")
     sende(
         "put",
         url,
         {
+            "category": einnahme["id"],
             "opens_at": _bald(-1),
             "closes_at": _bald(30),
             "capacity": 50,
@@ -55,16 +107,26 @@ def anmeldungen(vorstand: Client, mitglied: Client, club, access) -> int:
                     ],
                 },
                 {"name": "Kinder bis 14", "age_to": 14, "steps": [{"amount": "0"}]},
-                {"name": "Gäste", "applies": "guests", "steps": [{"amount": "35.00"}]},
+                {
+                    "name": "Gäste",
+                    "applies": "guests",
+                    "vat_rate": "19.00",
+                    "steps": [{"amount": "35.00"}],
+                },
             ],
             "addons": [
                 {
                     "name": "Busfahrt",
                     "per": "person",
-                    "choices": [{"name": "Busfahrt", "amount": "12.00", "capacity": 20}],
+                    "choices": [
+                        {"name": "Busfahrt", "amount": "12.00", "capacity": 20, "vat_rate": "7.00"}
+                    ],
                 },
             ],
-            "questions": [{"text": "Tischwunsch", "kind": "text", "per": "registration"}],
+            "questions": [
+                {"text": "Tischwunsch", "kind": "text", "per": "registration"},
+                {"text": "Essen", "kind": "choice", "choices": ["Fleisch", "Vegetarisch"]},
+            ],
         },
     )
     sende("post", f"{url}scan-links/", {"label": "Eingang Nord"})
@@ -82,7 +144,7 @@ def anmeldungen(vorstand: Client, mitglied: Client, club, access) -> int:
     return termin["id"]
 
 
-def spenden(vorstand: Client, club) -> int:
+def spenden(vorstand: Client, club, mitglied: int) -> int:
     """Buchungen und Zweckbindung wie im Bereich Finanzen, dazu Einstellungen mit Bescheid,
     eine bestätigte und eine offene Spende; liefert das Jahr."""
     feldabgleich_finanzen.fuelle(vorstand, club)
@@ -109,7 +171,13 @@ def spenden(vorstand: Client, club) -> int:
         "donor_address": "Musterweg 1\n12345 Musterstadt",
     }
     bestaetigt = sende("post", "finance/donations/", spende)
-    sende("post", "finance/donations/", {**spende, "donor_name": "Erika Beispiel"})
+    zweck = (sende("get", "finance/earmarks/") or [{}])[0].get("id")
+    sende(
+        "post",
+        "finance/donations/",
+        {**spende, "donor_name": "Erika Beispiel", "earmark": zweck, "membership": mitglied},
+    )
+    sende("post", "finance/donations/import/", {"year": heute.year}, erwartet=(200, 201))
     sende("post", "finance/donation-statements/", {"donations": [bestaetigt["id"]]})
     sende.fertig()
     return heute.year
@@ -177,12 +245,24 @@ def _partei(name: str) -> dict:
     }
 
 
-def erechnungen(vorstand: Client, club) -> int:
+def erechnungen(vorstand: Client, club, access) -> int:
     """Zwei Entwürfe elektronischer Rechnungen an einen Geschäftspartner; liefert die Nummer
     des ersten. Festschreiben braucht die E-Rechnungsprüfung (nur im Docker-Abbild)."""
     sende = Sender(vorstand, club)
     kaeufer = _partei("Veranstalter Beispiel")
-    partner = sende("post", "billing/partners/", {"name": kaeufer["name"], "details": kaeufer})
+    partner = sende(
+        "post",
+        "billing/partners/",
+        {
+            "name": kaeufer["name"],
+            "details": kaeufer,
+            "roles": ["customer"],
+            "payment_terms_days": 30,
+            "first_contact_on": timezone.localdate().replace(month=1, day=1).isoformat(),
+            "membership": access.membership_id,
+            "liaison": access.membership_id,
+        },
+    )
     einnahme = next(k for k in sende("get", "finance/categories/") if k["kind"] == "income")
     heute = timezone.localdate()
     daten = {
@@ -253,4 +333,23 @@ def datenuebernahme(vorstand: Client, club) -> None:
     """Ein Export des ganzen Vereins zur Übernahme in eine andere Instanz."""
     sende = Sender(vorstand, club)
     sende("post", "datatransfer/exports/", {})
+    sende.fertig()
+
+
+def beitragsnachweise(vorstand: Client, club) -> None:
+    """Eine Ermäßigung um einen festen Betrag für eine Mitgliedsart, mit Nachfrist."""
+    sende = Sender(vorstand, club)
+    art = (sende("get", "member-types/") or [{}])[0].get("id")
+    sende(
+        "post",
+        "fee-proofs/discounts/",
+        {"name": "Auszubildende", "amount": "12.00", "member_type": art, "grace_days": 14},
+    )
+    sende.fertig()
+
+
+def qualifikationen_dauer(vorstand: Client, club) -> None:
+    """Eine Befähigung, die nach zwei Jahren erneuert werden muss."""
+    sende = Sender(vorstand, club)
+    sende("post", "qualification-types/", {"name": "Jugendleiter", "validity_months": 24})
     sende.fertig()

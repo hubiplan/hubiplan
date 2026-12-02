@@ -34,6 +34,8 @@ def zugaenge(vorstand: Client, club) -> None:
             "partner": partner["id"] if partner else None,
             "legal_basis": "processing",
             "legal_confirmed": True,
+            "allowed_networks": ["192.0.2.0/24"],
+            "member_fields": ["contact", "membership"],
         },
     )
     sende.fertig()
@@ -277,3 +279,120 @@ def _antrag(gast: Client, schluessel: str, schema: dict, aufgabe: dict, contact)
         },
         "application/json",
     )
+
+
+def wettbewerbe(vorstand: Client, club) -> None:
+    """Ein eigener Wettbewerb mit allen Einstellungen: Angaben, Lose, Schusszahl,
+    Urkundenvorlage, Termin, Durchgang mit Scheibe, Wertung mit Stechen, Feldgröße und
+    Gleichstandsregeln, Auszeichnung, ein Gast und ein Zugang für den Stand."""
+    sende = Sender(vorstand, club)
+    urkunden(vorstand, club)
+    vorlage = (sende("get", "competitions/certificate-templates/") or [{}])[0].get("id")
+    wettbewerb = sende(
+        "post",
+        "competitions/",
+        {"title": "Frühjahrsprobe", "date": _tag(20), "template": "schiessen"},
+    )
+    if not wettbewerb:
+        sende.fertig()
+        return
+    basis = f"competitions/{wettbewerb['id']}/"
+    sende(
+        "patch",
+        basis,
+        {
+            "details": [{"label": "Startgeld", "value": "5 €"}],
+            "lots": 30,
+            "total_shots": 10,
+            "certificate_template": vorlage,
+        },
+    )
+    sende("post", f"{basis}event/", {"create": True})
+    daten = sende("get", basis)
+    durchgang = daten["programs"][0]["id"]
+    sende(
+        "patch", f"{basis}programs/{durchgang}/", {"target": "lg10_kyf", "shots": 5, "distance": 10}
+    )
+    wertung = daten["scorings"][0]["id"]
+    sende(
+        "patch",
+        f"{basis}scorings/{wertung}/",
+        {
+            "counted_shots": 3,
+            "max_per_shot": "10",
+            "shootoff_shots": 3,
+            "shootoff_counted": 3,
+            "field_size": 20,
+            "tie_breaks": ["ringzahlen", "innenzehner"],
+        },
+    )
+    sende(
+        "post",
+        f"{basis}awards/",
+        {"scoring": wertung, "place_from": 1, "place_to": 3, "item": "Medaille"},
+    )
+    sende("post", f"{basis}starters/", {"name": "Gerd Gast", "club": "SV Nachbardorf"})
+    sende("post", f"{basis}stand-access/", {"label": "Tablet am Stand"})
+    sende.fertig()
+
+
+def einheit(vorstand: Client, club) -> None:
+    """Eine weitere Farbe, eine eigene Anordnung des Menüs und eine Prüfung der
+    Protokollkette."""
+    from .feldabgleich_mitglieder import _foto
+
+    sende = Sender(vorstand, club)
+    sende(
+        "patch",
+        "theme/",
+        {
+            "extra_colors": [{"color": "#336699", "name": "Himmelblau"}],
+            "gradients": [{"name": "Himmel", "from": 0, "to": 2, "direction": "right"}],
+        },
+    )
+    sende("post", "logo/", {"logo": _foto()}, multipart=True, erwartet=(200, 201))
+    sende("post", "logo-dark/", {"logo": _foto()}, multipart=True, erwartet=(200, 201))
+    abteilung = (sende("get", "departments/") or [None])[0]
+    if abteilung:
+        pfad = f"departments/{abteilung['id']}/"
+        sende(
+            "patch",
+            pfad,
+            {
+                "version": abteilung.get("version"),
+                "extra_colors": [{"color": "#669933", "name": "Wiesengrün"}],
+                "gradients": [{"name": "Wiese", "from": 0, "to": 2, "direction": "down"}],
+                "unit_hidden_modules": ["music"],
+            },
+        )
+        for art in ("logo", "logo-dark", "homepage-image"):
+            feld = "image" if art == "homepage-image" else "logo"
+            sende("post", f"{pfad}{art}/", {feld: _foto()}, multipart=True, erwartet=(200, 201))
+    stand = sende("get", "menu-layout/")
+    bereiche = [{"id": b["id"]} for b in stand["standard"]["areas"]]
+    sende(
+        "put",
+        "menu-layout/",
+        {"layout": {"v": 1, "areas": [*bereiche, {"id": "wettbewerbe"}], "items": {}}},
+    )
+    sende("post", "audit/kette/", {})
+    # Eine befristete Zuweisung; das Ende liegt in der Zukunft, die Rechte bleiben
+    zuweisung = (sende("get", "assignments/") or [None])[-1]
+    if zuweisung:
+        ende = timezone.localdate() + datetime.timedelta(days=365)
+        sende("patch", f"assignments/{zuweisung['id']}/", {"valid_until": ende.isoformat()})
+    sende.fertig()
+
+
+def kuendigung(vorstand: Client, mitglied: Client, club, access) -> None:
+    """Das Prüfmitglied kündigt im Mitgliederbereich; der Vorstand hat das freigeschaltet."""
+    sende = Sender(vorstand, club)
+    sende("patch", "member-settings/", {"member_cancellation_enabled": True})
+    eigene = Sender(mitglied, club)
+    eigene(
+        "post",
+        f"/api/portal/{access.pk}/cancellation/",
+        {"message": "Ich ziehe um.", "confirm": True},
+    )
+    sende.fehler += eigene.fehler
+    sende.fertig()

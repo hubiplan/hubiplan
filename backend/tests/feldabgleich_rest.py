@@ -155,6 +155,7 @@ def wettbewerbe() -> dict[str, tuple[str, list]]:
     club, client, mitglied, access, hole = _lesen("competitions/")
     # fremder Wettbewerb aus einer abgegebenen Meldung: nur er hat Mannschaften
     feldabgleich_weitere_fuelle.meldungen(client, club)
+    fuelle.wettbewerbe(client, club)
     liste = hole()
     ids = [w["id"] for w in liste]
     vogel = [w["id"] for w in liste if w.get("form") == "vogel"]
@@ -211,6 +212,7 @@ def wettbewerbsstatistik() -> dict[str, tuple[str, list]]:
 
 def einheit() -> dict[str, tuple[str, list]]:
     club, client, mitglied, access, hole = _lesen()
+    fuelle.einheit(client, club)
     return {
         "ansicht": ("RolePreviewState", [hole("ansicht/")]),
         "meine": ("OrgSummary[]", [hole("/api/me/organizations/")]),
@@ -240,6 +242,7 @@ def mitgliederbereich() -> dict[str, tuple[str, list]]:
         membership_id=access.membership_id, role__name="Major"
     )
     d = f"/api/depts/{amt.role.department_id}/"
+    fuelle.kuendigung(client, mitglied, club, access)
     zeilen = _als(mitglied, f"{d}members/?page=1")
     return {
         "kontexte": ("Contexts", [_als(mitglied, "/api/me/contexts/")]),
@@ -251,7 +254,7 @@ def mitgliederbereich() -> dict[str, tuple[str, list]]:
         "zugang": ("PortalDetail", [_als(mitglied, f"/api/portal/{access.pk}/")]),
         "zugang_verein": ("MemberAccess", [hole(f"members/{access.membership_id}/access/")]),
         "aenderungen": ("ChangeRequest[]", [hole("change-requests/?status=pending")]),
-        "kuendigungen": ("Cancellation[]", [hole("cancellations/?status=all")]),
+        "kuendigungen": ("Cancellation[]", [hole("cancellations/?status=alle")]),
         "postausgang": ("OutboxPage", [hole("outbox/")]),
         "postausgang_einstellungen": ("OutboxSettings", [hole("outbox/settings/")]),
     }
@@ -295,10 +298,8 @@ BEREICHE = {
 # Felder ohne Beispiel, mit Grund (siehe OHNE_BEISPIEL in tests/feldabgleich.py)
 OHNE_BEISPIEL: dict[str, dict[str, str]] = {
     "zugaenge": {
-        "liste[].accesses[].allowed_networks": "kein Beispiel im Demoverein",
         "liste[].accesses[].last_used_at": "erst nach späterem Schritt",
         "liste[].accesses[].last_write_at": "erst nach späterem Schritt",
-        "liste[].accesses[].member_fields": "kein Beispiel im Demoverein",
         "liste[].accesses[].previous_until": "keine früheren Fassungen",
         "liste[].accesses[].reads": "kein Beispiel im Demoverein",
         "liste[].accesses[].unit": "Untereinheit",
@@ -344,13 +345,14 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "zahler[].payer.partner": "kein Beispiel im Demoverein",
     },
     "wettbewerbe": {
+        "wettbewerb[].awards[].dignity": "Auszeichnung als Gegenstand",
+        "wettbewerb[].awards[].prize": "Auszeichnung als Gegenstand",
+        "wettbewerb[].awards[].trophy": "Auszeichnung als Gegenstand",
+        "wettbewerb[].event_info.registered_count": "Termin ohne Rückmeldung",
+        "wettbewerb[].event_info.time": "Termin ganztägig",
+        "wettbewerb[].programs[].target_info.inner_diameter": "Scheibe ohne Innenzehn",
+        "wettbewerb[].scorings[].target_info.inner_diameter": "Scheibe ohne Innenzehn",
         "fotoproben[].changed_at": "kein Beispiel im Demoverein",
-        "gaeste[]": "keine Einträge im Demoverein",
-        "liste[][].certificate_template": "kein Beispiel im Demoverein",
-        "liste[][].details": "kein Beispiel im Demoverein",
-        "liste[][].event": "kein Beispiel im Demoverein",
-        "liste[][].lots": "kein Beispiel im Demoverein",
-        "liste[][].total_shots": "kein Beispiel im Demoverein",
         "stand[].bird.draw.duplicates": "Vogelschießen noch ohne Schüsse",
         "stand[].bird.draw.gaps": "Vogelschießen noch ohne Schüsse",
         "stand[].bird.last": "Vogelschießen noch ohne Schüsse",
@@ -363,11 +365,8 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "stand[].bird.upcoming": "Vogelschießen noch ohne Schüsse",
         "stand[].scorings[].field_size": "kein Beispiel im Demoverein",
         "stand[].scorings[].open[].shootoff": "kein Beispiel im Demoverein",
-        "stand[].scorings[].without_value": "kein Beispiel im Demoverein",
-        "standzugang[]": "keine Einträge im Demoverein",
         "starter[][].key": "kein Beispiel im Demoverein",
         "stechen[]": "keine Einträge im Demoverein",
-        "termine[].events[].competition": "kein Beispiel im Demoverein",
         "termine[].events[].registered_count": "kein Beispiel im Demoverein",
         "vogel[].draw.duplicates": "Vogelschießen noch ohne Schüsse",
         "vogel[].draw.gaps": "Vogelschießen noch ohne Schüsse",
@@ -379,26 +378,10 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "vogel[].stats.rounds": "Vogelschießen noch ohne Schüsse",
         "vogel[].stats.started": "Vogelschießen noch ohne Schüsse",
         "vogel[].upcoming": "Vogelschießen noch ohne Schüsse",
-        "wettbewerb[].awards": "kein Beispiel im Demoverein",
-        "wettbewerb[].certificate_template": "kein Beispiel im Demoverein",
-        "wettbewerb[].details": "kein Beispiel im Demoverein",
-        "wettbewerb[].event": "kein Beispiel im Demoverein",
-        "wettbewerb[].event_info": "kein Beispiel im Demoverein",
         "wettbewerb[].grants[].dignity": "keine Würde oder Regentschaft",
         "wettbewerb[].grants[].place": "kein Beispiel im Demoverein",
         "wettbewerb[].grants[].reign": "keine Würde oder Regentschaft",
         "wettbewerb[].grants[].unit": "Untereinheit",
-        "wettbewerb[].lots": "kein Beispiel im Demoverein",
-        "wettbewerb[].programs[].distance": "kein Beispiel im Demoverein",
-        "wettbewerb[].programs[].target_info": "kein Beispiel im Demoverein",
-        "wettbewerb[].scorings[].counted_shots": "kein Beispiel im Demoverein",
-        "wettbewerb[].scorings[].field_size": "kein Beispiel im Demoverein",
-        "wettbewerb[].scorings[].max_per_shot": "kein Beispiel im Demoverein",
-        "wettbewerb[].scorings[].shootoff_counted": "kein Beispiel im Demoverein",
-        "wettbewerb[].scorings[].shootoff_shots": "kein Beispiel im Demoverein",
-        "wettbewerb[].scorings[].target_info": "kein Beispiel im Demoverein",
-        "wettbewerb[].scorings[].tie_breaks": "kein Beispiel im Demoverein",
-        "wettbewerb[].total_shots": "kein Beispiel im Demoverein",
     },
     "wettbewerbsgeschichte": {
         "archiv[].titles[].dignity": "keine Würde oder Regentschaft",
@@ -438,54 +421,19 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "verein[].selected_group.maximum": "Ergebnisse nur aus einem Jahr",
     },
     "einheit": {
+        "kette[].check.problems": "Kette unversehrt",
         "ansicht[].active": "kein Beispiel im Demoverein",
-        "einheit[].logo_dark_url": "kein Bild hochgeladen",
-        "einheit[].logo_url": "kein Bild hochgeladen",
         "einheit[].shooting_facilities": "kein Beispiel im Demoverein",
         "farben[].addresses": "kein Beispiel im Demoverein",
-        "farben[].effective.gradients": "keine Farbverläufe eingerichtet",
-        "farben[].effective.inherited_from.logo": "kein Bild hochgeladen",
-        "farben[].effective.logo_dark_url": "kein Bild hochgeladen",
-        "farben[].effective.logo_url": "kein Bild hochgeladen",
-        "farben[].extra_colors": "kein Beispiel im Demoverein",
-        "farben[].gradients": "keine Farbverläufe eingerichtet",
-        "farben[].logo_dark_url": "kein Bild hochgeladen",
-        "farben[].logo_url": "kein Bild hochgeladen",
-        "kette[].check": "kein Beispiel im Demoverein",
         "meine[][].federation_member_access": "Dachverband",
         "meine[][].home_focus": "kein Beispiel im Demoverein",
-        "meine[][].menu_layout": "kein Beispiel im Demoverein",
         "meine[][].parent_display_name": "Untereinheit",
         "meine[][].parent_name": "Untereinheit",
         "meine[][].role_preview.active": "kein Beispiel im Demoverein",
-        "meine[][].theme.gradients": "keine Farbverläufe eingerichtet",
-        "meine[][].theme.inherited_from.logo": "kein Bild hochgeladen",
-        "meine[][].theme.logo_dark_url": "kein Bild hochgeladen",
-        "meine[][].theme.logo_url": "kein Bild hochgeladen",
-        "menue[].layout": "kein Beispiel im Demoverein",
-        "protokoll[].results[].changes.Abschnitte[]": "Protokoll: vorher und nachher leer",
         "protokoll[].results[].changes.Angaben je Person[]": "Protokoll: vorher und nachher leer",
-        "protokoll[].results[].changes.Bilderkarussell[]": "Protokoll: vorher und nachher leer",
         "protokoll[].results[].changes.Untereinheiten[]": "Protokoll: vorher und nachher leer",
-        "protokoll[].results[].changes.Verläufe[]": "Protokoll: vorher und nachher leer",
-        "protokoll[].results[].changes.Zeitleiste[]": "Protokoll: vorher und nachher leer",
         "protokoll[].results[].changes.persons[]": "Protokoll: vorher und nachher leer",
-        "protokoll[].results[].changes.published gallery[]": "Protokoll: vorher und nachher leer",
-        "protokoll[].results[].changes.published sections[]": "Protokoll: vorher und nachher leer",
-        "protokoll[].results[].changes.published timeline[]": "Protokoll: vorher und nachher leer",
-        "protokoll[].results[].changes.weitere Farben[]": "Protokoll: vorher und nachher leer",
-        "untereinheiten[][].effective_theme.gradients": "keine Farbverläufe eingerichtet",
-        "untereinheiten[][].effective_theme.inherited_from.logo": "kein Bild hochgeladen",
-        "untereinheiten[][].effective_theme.logo_dark_url": "kein Bild hochgeladen",
-        "untereinheiten[][].effective_theme.logo_url": "kein Bild hochgeladen",
-        "untereinheiten[][].extra_colors": "kein Beispiel im Demoverein",
-        "untereinheiten[][].gradients": "keine Farbverläufe eingerichtet",
-        "untereinheiten[][].logo_dark_url": "kein Bild hochgeladen",
-        "untereinheiten[][].logo_url": "kein Bild hochgeladen",
-        "untereinheiten[][].unit_hidden_modules": "Untereinheit",
-        "untereinheiten[][].website_image_url": "kein Bild hochgeladen",
         "zuweisungen[][].ended": "unbefristet",
-        "zuweisungen[][].valid_until": "unbefristet",
     },
     "mitgliederbereich": {
         "aenderungen[][].decided_at": "erst nach späterem Schritt",
@@ -498,7 +446,6 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "kontexte[].portal[].theme.inherited_from.logo": "kein Bild hochgeladen",
         "kontexte[].portal[].theme.logo_dark_url": "kein Bild hochgeladen",
         "kontexte[].portal[].theme.logo_url": "kein Bild hochgeladen",
-        "kuendigungen[]": "keine Einträge im Demoverein",
         "postausgang[].results": "keine Einträge im Demoverein",
         "untereinheit[].previous": "nur eine Seite",
         "untereinheit[].results[].exit_date": "unbefristet",

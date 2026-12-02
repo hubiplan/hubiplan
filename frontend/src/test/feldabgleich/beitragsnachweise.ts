@@ -11,16 +11,16 @@ export const akte: (MemberProofs)[] = [
     "auto_accepted": false,
     "channel": "portal",
     "content_type": "application/pdf",
-    "discount": 113,
+    "discount": 295,
     "discount_name": "Studierende",
     "file_deleted": false,
     "file_name": "bescheinigung.pdf",
     "has_file": true,
-    "id": 113,
+    "id": 295,
     "kind": "",
     "late": false,
     "member_note": "",
-    "membership": 44897,
+    "membership": 87445,
     "note": "",
     "outside_deadline": false,
     "precheck": {
@@ -44,7 +44,7 @@ export const akte: (MemberProofs)[] = [
   "states": [
    {
     "applies": false,
-    "discount": 113,
+    "discount": 295,
     "discount_name": "Studierende",
     "due": "2026-02-28",
     "final": "2026-02-28",
@@ -57,16 +57,16 @@ export const akte: (MemberProofs)[] = [
      "auto_accepted": false,
      "channel": "portal",
      "content_type": "application/pdf",
-     "discount": 113,
+     "discount": 295,
      "discount_name": "Studierende",
      "file_deleted": false,
      "file_name": "bescheinigung.pdf",
      "has_file": true,
-     "id": 113,
+     "id": 295,
      "kind": "",
      "late": false,
      "member_note": "",
-     "membership": 44897,
+     "membership": 87445,
      "note": "",
      "outside_deadline": false,
      "precheck": {
@@ -92,7 +92,7 @@ export const akte: (MemberProofs)[] = [
    },
    {
     "applies": true,
-    "discount": 113,
+    "discount": 295,
     "discount_name": "Studierende",
     "due": "2027-02-28",
     "final": "2027-02-28",
@@ -116,11 +116,11 @@ export const eigene: (MemberProofs)[] = [
    {
     "channel": "portal",
     "content_type": "application/pdf",
-    "discount": 113,
+    "discount": 295,
     "discount_name": "Studierende",
     "file_name": "bescheinigung.pdf",
     "has_file": true,
-    "id": 113,
+    "id": 295,
     "kind": "",
     "late": false,
     "member_note": "",
@@ -137,7 +137,7 @@ export const eigene: (MemberProofs)[] = [
   "states": [
    {
     "applies": false,
-    "discount": 113,
+    "discount": 295,
     "discount_name": "Studierende",
     "due": "2026-02-28",
     "final": "2026-02-28",
@@ -149,11 +149,11 @@ export const eigene: (MemberProofs)[] = [
     "proof": {
      "channel": "portal",
      "content_type": "application/pdf",
-     "discount": 113,
+     "discount": 295,
      "discount_name": "Studierende",
      "file_name": "bescheinigung.pdf",
      "has_file": true,
-     "id": 113,
+     "id": 295,
      "kind": "",
      "late": false,
      "member_note": "",
@@ -172,7 +172,7 @@ export const eigene: (MemberProofs)[] = [
    },
    {
     "applies": true,
-    "discount": 113,
+    "discount": 295,
     "discount_name": "Studierende",
     "due": "2027-02-28",
     "final": "2027-02-28",
@@ -205,7 +205,7 @@ export const ermaessigungen: (ProofDiscount[])[] = [
    "deadline_month": 2,
    "discount_percent": "50.00",
    "grace_days": null,
-   "id": 113,
+   "id": 295,
    "in_use": true,
    "is_archived": false,
    "kinds": [
@@ -223,6 +223,31 @@ export const ermaessigungen: (ProofDiscount[])[] = [
    "remind_month": 1,
    "sort_order": 1,
    "version": 1
+  },
+  {
+   "amount": "12.00",
+   "deadline_day": 28,
+   "deadline_month": 2,
+   "discount_percent": null,
+   "grace_days": 14,
+   "id": 296,
+   "in_use": false,
+   "is_archived": false,
+   "kinds": [
+    "Immatrikulationsbescheinigung",
+    "Bestätigung der Annahme als Doktorand/in",
+    "Vergleichbarer Nachweis"
+   ],
+   "late_join_days": 28,
+   "member_type": 1500,
+   "member_type_name": "aktiv",
+   "name": "Auszubildende",
+   "notify_after": true,
+   "remind_before_days": 14,
+   "remind_day": 15,
+   "remind_month": 1,
+   "sort_order": 2,
+   "version": 1
   }
  ]
 ]
@@ -233,18 +258,18 @@ export const liste: (FeeProof[])[] = [
    "auto_accepted": false,
    "channel": "portal",
    "content_type": "application/pdf",
-   "discount": 113,
+   "discount": 295,
    "discount_name": "Studierende",
    "file_deleted": false,
    "file_name": "bescheinigung.pdf",
    "first_name": "Mia",
    "has_file": true,
-   "id": 113,
+   "id": 295,
    "kind": "",
    "last_name": "Erdachtberg",
    "late": false,
    "member_note": "",
-   "membership": 44897,
+   "membership": 87445,
    "note": "",
    "outside_deadline": false,
    "precheck": {
@@ -270,18 +295,18 @@ export const liste: (FeeProof[])[] = [
    "auto_accepted": false,
    "channel": "portal",
    "content_type": "application/pdf",
-   "discount": 113,
+   "discount": 295,
    "discount_name": "Studierende",
    "file_deleted": false,
    "file_name": "bescheinigung.pdf",
    "first_name": "Mia",
    "has_file": true,
-   "id": 113,
+   "id": 295,
    "kind": "",
    "last_name": "Erdachtberg",
    "late": false,
    "member_note": "",
-   "membership": 44897,
+   "membership": 87445,
    "note": "",
    "outside_deadline": false,
    "precheck": {
@@ -316,7 +341,7 @@ export const ueberblick: (Overview)[] = [
   "rows": [
    {
     "applies": false,
-    "discount": 113,
+    "discount": 295,
     "discount_name": "Studierende",
     "due": "2026-02-28",
     "final": "2026-02-28",
@@ -327,21 +352,21 @@ export const ueberblick: (Overview)[] = [
      "Vergleichbarer Nachweis"
     ],
     "last_name": "Erdachtberg",
-    "membership": 44897,
+    "membership": 87445,
     "proof": {
      "auto_accepted": false,
      "channel": "portal",
      "content_type": "application/pdf",
-     "discount": 113,
+     "discount": 295,
      "discount_name": "Studierende",
      "file_deleted": false,
      "file_name": "bescheinigung.pdf",
      "has_file": true,
-     "id": 113,
+     "id": 295,
      "kind": "",
      "late": false,
      "member_note": "",
-     "membership": 44897,
+     "membership": 87445,
      "note": "",
      "outside_deadline": false,
      "precheck": {
@@ -375,11 +400,11 @@ export const veraltet: (StaleList)[] = [
  {
   "stale": [
    {
-    "assignment": 113,
+    "assignment": 295,
     "discount_name": "Studierende",
     "first_name": "Mia",
     "last_name": "Erdachtberg",
-    "membership": 44897,
+    "membership": 87445,
     "valid_from": "2015-01-01"
    }
   ]
@@ -389,9 +414,9 @@ export const veraltet: (StaleList)[] = [
 export const zuordnungen: (Assignment[])[] = [
  [
   {
-   "discount": 113,
+   "discount": 295,
    "discount_name": "Studierende",
-   "id": 113,
+   "id": 295,
    "valid_from": "2015-01-01",
    "valid_until": null
   }

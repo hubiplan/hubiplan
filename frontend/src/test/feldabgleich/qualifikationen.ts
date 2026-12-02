@@ -8,7 +8,7 @@ export const arten: (QualificationType[])[] = [
  [
   {
    "description": "",
-   "id": 4,
+   "id": 9,
    "in_use": true,
    "inspection_only": false,
    "is_archived": false,
@@ -16,6 +16,18 @@ export const arten: (QualificationType[])[] = [
    "remind_days": 60,
    "sort_order": 1,
    "validity_months": null,
+   "version": 1
+  },
+  {
+   "description": "",
+   "id": 10,
+   "in_use": false,
+   "inspection_only": false,
+   "is_archived": false,
+   "name": "Jugendleiter",
+   "remind_days": 60,
+   "sort_order": 2,
+   "validity_months": 24,
    "version": 1
   }
  ]
@@ -26,12 +38,12 @@ export const liste: (QualificationRow[])[] = [
   {
    "acquired_on": "2026-10-03",
    "first_name": "Mia",
-   "id": 3,
+   "id": 8,
    "inspection_only": false,
-   "kind": 4,
+   "kind": 9,
    "kind_name": "Erste Hilfe",
    "last_name": "Erdachtberg",
-   "member": 52445,
+   "member": 87889,
    "status": "valid",
    "valid_until": null
   }
@@ -43,9 +55,9 @@ export const mitglied: (Qualification[])[] = [
   {
    "acquired_on": "2026-10-03",
    "current": true,
-   "id": 3,
+   "id": 8,
    "inspection_only": false,
-   "kind": 4,
+   "kind": 9,
    "kind_name": "Erste Hilfe",
    "note": "",
    "status": "valid",

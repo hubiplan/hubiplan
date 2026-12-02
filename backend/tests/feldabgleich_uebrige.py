@@ -66,8 +66,8 @@ def anmeldungen() -> dict[str, tuple[str, list]]:
 
 
 def spenden() -> dict[str, tuple[str, list]]:
-    club, client, _mitglied, _access, hole = _lesen("finance/")
-    jahr = fuelle.spenden(client, club)
+    club, client, _mitglied, access, hole = _lesen("finance/")
+    jahr = fuelle.spenden(client, club, access.membership_id)
     return {
         "zwecke": ("Earmark[]", [hole("earmarks/")]),
         "einstellungen": ("DonationSettings", [hole("donation-settings/")]),
@@ -114,8 +114,8 @@ def bank() -> dict[str, tuple[str, list]]:
 
 
 def erechnungen() -> dict[str, tuple[str, list]]:
-    club, client, _mitglied, _access, hole = _lesen()
-    rechnung = fuelle.erechnungen(client, club)
+    club, client, _mitglied, access, hole = _lesen()
+    rechnung = fuelle.erechnungen(client, club, access)
     return {
         "partner": ("Partner[]", [hole("billing/partners/")]),
         "liste": ("Page<InvoiceRow>", [hole("billing/electronic/?page=1")]),
@@ -141,6 +141,7 @@ def austausch() -> dict[str, tuple[str, list]]:
 
 def beitragsnachweise() -> dict[str, tuple[str, list]]:
     club, client, mitglied, access, hole = _lesen("fee-proofs/")
+    fuelle.beitragsnachweise(client, club)
     pk = access.membership_id
     return {
         "ermaessigungen": ("ProofDiscount[]", [hole("discounts/")]),
@@ -224,6 +225,7 @@ def konten() -> dict[str, tuple[str, list]]:
 def qualifikationen() -> dict[str, tuple[str, list]]:
     club, client, _mitglied, access, hole = _lesen()
     fuelle.qualifikationen(client, club, access)
+    fuelle.qualifikationen_dauer(client, club)
     return {
         "arten": ("QualificationType[]", [hole("qualification-types/")]),
         "mitglied": ("Qualification[]", [hole(f"members/{access.membership_id}/qualifications/")]),
@@ -338,8 +340,19 @@ BEREICHE = {
 # Felder ohne Beispiel, mit Grund (siehe OHNE_BEISPIEL in tests/feldabgleich.py)
 OHNE_BEISPIEL: dict[str, dict[str, str]] = {
     "webseite": {
-        "alben[].albums": "kein Beispiel im Demoverein",
-        "bilder[]": "keine Einträge im Demoverein",
+        "album[].images[].department": "Bild des Vereins, keiner Untereinheit",
+        "album[].images[].department_name": "Bild des Vereins, keiner Untereinheit",
+        "album[].images[].taken_at": "Beispielbild ohne Aufnahmedatum",
+        "bild[].department": "Bild des Vereins, keiner Untereinheit",
+        "bild[].department_name": "Bild des Vereins, keiner Untereinheit",
+        "bild[].taken_at": "Beispielbild ohne Aufnahmedatum",
+        "bild[].usage[].text": "Bild nur in Album und Beitrag verwendet",
+        "bilder[][].department": "Bild des Vereins, keiner Untereinheit",
+        "bilder[][].department_name": "Bild des Vereins, keiner Untereinheit",
+        "bilder[][].taken_at": "Beispielbild ohne Aufnahmedatum",
+        "neuigkeiten[].posts[].department": "Beitrag des Vereins, keiner Untereinheit",
+        "neuigkeiten[].posts[].department_name": "Beitrag des Vereins, keiner Untereinheit",
+        "neuigkeiten[].posts[].videos": "Beitrag ohne Video",
         "chronik[].text.area_label": "kein Beispiel im Demoverein",
         "chronik[].text.department": "Untereinheit",
         "chronik[].text.department_name": "Untereinheit",
@@ -354,7 +367,6 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "dokumente[]": "keine Einträge im Demoverein",
         "einwilligungen[].categories[].history": "kein Beispiel im Demoverein",
         "einwilligungen[].categories[].since": "kein Beispiel im Demoverein",
-        "neuigkeiten[].posts": "kein Beispiel im Demoverein",
         "social_beitraege[][].comment_count": "kein Kanal für soziale Medien verbunden",
         "social_beitraege[][].comments": "kein Kanal für soziale Medien verbunden",
         "social_beitraege[][].like_count": "kein Kanal für soziale Medien verbunden",
@@ -375,7 +387,6 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "text[].revisions": "keine früheren Fassungen",
         "text[].timeline[].images": "kein Beispiel im Demoverein",
         "texte[].section_options.gradients": "keine Farbverläufe eingerichtet",
-        "texte[].section_options.home_choices.albums": "kein Beispiel im Demoverein",
         "texte[].section_options.home_choices.documents": "kein Beispiel im Demoverein",
         "texte[].section_options.home_choices.places": "kein Beispiel im Demoverein",
         "texte[].section_options.menu_items[].url": "kein Beispiel im Demoverein",
@@ -383,12 +394,10 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "texte[].texts[].department": "Untereinheit",
         "texte[].texts[].department_name": "Untereinheit",
         "texte[].unit_section_options.gradients": "keine Farbverläufe eingerichtet",
-        "texte[].unit_section_options.home_choices.albums": "kein Beispiel im Demoverein",
         "texte[].unit_section_options.home_choices.documents": "kein Beispiel im Demoverein",
         "texte[].unit_section_options.home_choices.places": "kein Beispiel im Demoverein",
         "texte[].unit_section_options.menu_items[].url": "kein Beispiel im Demoverein",
         "webseite[].gradients": "keine Farbverläufe eingerichtet",
-        "webseite[].home_choices.albums": "kein Beispiel im Demoverein",
         "webseite[].home_choices.documents": "kein Beispiel im Demoverein",
         "webseite[].home_choices.places": "kein Beispiel im Demoverein",
         "webseite[].style_catalog.locks.newspaper.hero_side": "Stil ohne Sperren",
@@ -406,15 +415,9 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "webseite[].style_catalog.locks.stage.hero_stage_width": "Stil ohne Sperren",
         "webseite[].style_catalog.locks.stage.hero_width": "Stil ohne Sperren",
         "webseite[].website.design_versions": "keine früheren Fassungen",
-        "webseite[].website.header_image": "kein Bild hochgeladen",
-        "webseite[].website.header_image_narrow": "kein Bild hochgeladen",
         "webseite[].website.home_sections[].days": "kein Beispiel im Demoverein",
-        "webseite[].website.image_hosts": "kein Beispiel im Demoverein",
         "webseite[].website.menu[].children[].children": "kein Beispiel im Demoverein",
         "webseite[].website.menu_items[].url": "kein Beispiel im Demoverein",
-        "webseite[].website.notice_date": "kein Beispiel im Demoverein",
-        "webseite[].website.notice_from": "kein Beispiel im Demoverein",
-        "webseite[].website.notice_until": "kein Beispiel im Demoverein",
         "webseite[].website.preview_links": "kein Beispiel im Demoverein",
         "webseite[].website.text_versions": "keine früheren Fassungen",
         "webseite[].website.unit_ids": "Untereinheit",
@@ -432,24 +435,16 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "mitglied[].mine[].participants[].bookings": "keine Buchungen der Veranstaltung",
         "mitglied[].mine[].participants[].guardians": "kein Minderjähriger",
         "mitglied[].mine[].waitlist_position": "kein Beispiel im Demoverein",
-        "mitglied[].offer.addons[].choices[].vat_rate": "kein Beispiel im Demoverein",
-        "mitglied[].offer.category": "kein Beispiel im Demoverein",
         "mitglied[].offer.prices[].current.remaining": "kein Beispiel im Demoverein",
         "mitglied[].offer.prices[].next.until_date": "kein Beispiel im Demoverein",
-        "mitglied[].offer.prices[].vat_rate": "kein Beispiel im Demoverein",
         "mitglied[].offer.public_url": "kein Beispiel im Demoverein",
-        "mitglied[].offer.questions[].choices": "kein Beispiel im Demoverein",
         "scanlinks[].links[].addon_id": "kein Beispiel im Demoverein",
         "scanlinks[].links[].last_used_at": "erst nach späterem Schritt",
         "scanlinks[].links[].material_id": "kein Beispiel im Demoverein",
         "scanlinks[].materials": "kein Beispiel im Demoverein",
-        "vorstand[].offer.addons[].choices[].vat_rate": "kein Beispiel im Demoverein",
-        "vorstand[].offer.category": "kein Beispiel im Demoverein",
         "vorstand[].offer.prices[].current.remaining": "kein Beispiel im Demoverein",
         "vorstand[].offer.prices[].next.until_date": "kein Beispiel im Demoverein",
-        "vorstand[].offer.prices[].vat_rate": "kein Beispiel im Demoverein",
         "vorstand[].offer.public_url": "kein Beispiel im Demoverein",
-        "vorstand[].offer.questions[].choices": "kein Beispiel im Demoverein",
         "vorstand[].qualification_kinds": "kein Beispiel im Demoverein",
         "vorstand[].registrations[].bookings": "keine Buchungen der Veranstaltung",
         "vorstand[].registrations[].cancelled_at": "nichts storniert oder abgesagt",
@@ -476,11 +471,6 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "liste[].previous": "nur eine Seite",
         "liste[].results[].booking": "kein Beispiel im Demoverein",
         "liste[].results[].booking_number": "kein Beispiel im Demoverein",
-        "liste[].results[].earmark": "kein Beispiel im Demoverein",
-        "liste[].results[].earmark_name": "kein Beispiel im Demoverein",
-        "liste[].results[].membership": "kein Beispiel im Demoverein",
-        "zwecke[][].first_donation": "kein Beispiel im Demoverein",
-        "zwecke[][].last_donation": "kein Beispiel im Demoverein",
     },
     "geschaeftspartner": {
         "dokumente[]": "keine Einträge im Demoverein",
@@ -528,11 +518,6 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "liste[].results[].sent_at": "erst nach späterem Schritt",
         "mails[]": "keine Einträge im Demoverein",
         "partner[][].default_category": "ohne Standardkategorie",
-        "partner[][].first_contact_on": "kein Beispiel im Demoverein",
-        "partner[][].liaison": "kein Beispiel im Demoverein",
-        "partner[][].membership": "kein Beispiel im Demoverein",
-        "partner[][].payment_terms_days": "kein Beispiel im Demoverein",
-        "partner[][].roles": "kein Beispiel im Demoverein",
         "partner[][].unit": "Untereinheit",
         "rechnung[].advance_invoices": "kein Beispiel im Demoverein",
         "rechnung[].cancellation_date": "nichts storniert oder abgesagt",
@@ -570,10 +555,6 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "eigene[].proofs[].valid_until": "unbefristet",
         "eigene[].states[].proof.reviewed_at": "erst nach späterem Schritt",
         "eigene[].states[].proof.valid_until": "unbefristet",
-        "ermaessigungen[][].amount": "kein Beispiel im Demoverein",
-        "ermaessigungen[][].grace_days": "kein Beispiel im Demoverein",
-        "ermaessigungen[][].member_type": "kein Beispiel im Demoverein",
-        "ermaessigungen[][].member_type_name": "kein Beispiel im Demoverein",
         "liste[][].reviewed_at": "erst nach späterem Schritt",
         "liste[][].valid_until": "unbefristet",
         "ueberblick[].rows[].proof.reviewed_at": "erst nach späterem Schritt",
@@ -606,7 +587,6 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
     "aemter": {},
     "konten": {},
     "qualifikationen": {
-        "arten[][].validity_months": "kein Beispiel im Demoverein",
         "liste[][].valid_until": "unbefristet",
         "mitglied[][].valid_until": "unbefristet",
     },
@@ -628,12 +608,12 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "geraete[]": "keine App gekoppelt",
     },
     "verbund": {
-        "ausgruendungen[].spin_offs": "kein Beispiel im Demoverein",
-        "sso_konto[].accounts": "kein Beispiel im Demoverein",
-        "sso_konto[].linkable": "kein Beispiel im Demoverein",
-        "sso_konto[].links": "kein Beispiel im Demoverein",
-        "ueberblick[].couplings": "kein Beispiel im Demoverein",
-        "ueberblick[].instance": "kein Beispiel im Demoverein",
+        "ausgruendungen[].spin_offs": "braucht eine zweite Instanz im Verbund",
+        "sso_konto[].accounts": "braucht eine zweite Instanz im Verbund",
+        "sso_konto[].linkable": "braucht eine zweite Instanz im Verbund",
+        "sso_konto[].links": "braucht eine zweite Instanz im Verbund",
+        "ueberblick[].couplings": "braucht eine zweite Instanz im Verbund",
+        "ueberblick[].instance": "braucht eine zweite Instanz im Verbund",
     },
     "meldeergebnisse": {},
     "anmeldung": {

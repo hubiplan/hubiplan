@@ -9,26 +9,31 @@ export const liste: (ApiAccessList)[] = [
   "accesses": [
    {
     "adults_only": false,
-    "allowed_networks": [],
-    "created_at": "2026-12-02T08:30:34.276122+01:00",
+    "allowed_networks": [
+     "192.0.2.0/24"
+    ],
+    "created_at": "2026-12-02T09:58:03.558180+01:00",
     "created_by": "Vera Vorstand",
     "embeddable": false,
     "expires_at": "2027-06-20T23:59:59+02:00",
-    "id": 2,
-    "idle_at": "2027-03-02T08:30:34.263660+01:00",
-    "key_created_at": "2026-12-02T08:30:34.263739+01:00",
-    "key_hint": "PHrk",
+    "id": 5,
+    "idle_at": "2027-03-02T09:58:03.548003+01:00",
+    "key_created_at": "2026-12-02T09:58:03.548069+01:00",
+    "key_hint": "RMN0",
     "last_used_at": null,
     "last_used_ip": "",
     "last_write_at": null,
     "legal_basis": "processing",
-    "legal_confirmed_at": "2026-12-02T08:30:34.263811+01:00",
+    "legal_confirmed_at": "2026-12-02T09:58:03.548090+01:00",
     "legal_confirmed_by": "Vera Vorstand",
-    "member_fields": [],
+    "member_fields": [
+     "contact",
+     "membership"
+    ],
     "name": "Verbandssoftware",
     "only_active": true,
     "partner": {
-     "id": 17,
+     "id": 39,
      "name": "Musterverband Software GmbH"
     },
     "personal": true,
@@ -69,7 +74,7 @@ export const liste: (ApiAccessList)[] = [
   "overlap_days": 7,
   "partners": [
    {
-    "id": 17,
+    "id": 39,
     "name": "Musterverband Software GmbH",
     "processor": true
    }
@@ -241,95 +246,95 @@ export const liste: (ApiAccessList)[] = [
   ],
   "units": [
    {
-    "id": 4466,
+    "id": 9279,
     "name": "Grenadierkorps"
    },
    {
-    "id": 4467,
+    "id": 9280,
     "name": "Grenadierzug Eichenlaub"
    },
    {
-    "id": 4468,
+    "id": 9281,
     "name": "Grenadierzug Treue Kameraden"
    },
    {
-    "id": 4469,
+    "id": 9282,
     "name": "Grenadierzug Frohsinn"
    },
    {
-    "id": 4470,
+    "id": 9283,
     "name": "Jägerkorps"
    },
    {
-    "id": 4471,
+    "id": 9284,
     "name": "Jägerzug Grünröcke"
    },
    {
-    "id": 4472,
+    "id": 9285,
     "name": "Jägerzug Waldeslust"
    },
    {
-    "id": 4473,
+    "id": 9286,
     "name": "Jägerzug Hörnerklang"
    },
    {
-    "id": 4474,
+    "id": 9287,
     "name": "Jägerzug Edelweiß"
    },
    {
-    "id": 4475,
+    "id": 9288,
     "name": "Schützenlust"
    },
    {
-    "id": 4476,
+    "id": 9289,
     "name": "Zug Fröhliche Runde"
    },
    {
-    "id": 4477,
+    "id": 9290,
     "name": "Zug Gut Schuss"
    },
    {
-    "id": 4478,
+    "id": 9291,
     "name": "Artilleriekorps"
    },
    {
-    "id": 4479,
+    "id": 9292,
     "name": "Batterie Donnerhall"
    },
    {
-    "id": 4480,
+    "id": 9293,
     "name": "Batterie Pulverdampf"
    },
    {
-    "id": 4481,
+    "id": 9294,
     "name": "Reiterkorps"
    },
    {
-    "id": 4482,
+    "id": 9295,
     "name": "Reiterzug Steigbügel"
    },
    {
-    "id": 4483,
+    "id": 9296,
     "name": "Reiterzug Hufeisen"
    },
    {
-    "id": 4484,
+    "id": 9297,
     "name": "Scheibenschützen"
    },
    {
-    "id": 4485,
+    "id": 9298,
     "name": "Zug Ins Schwarze"
    },
    {
-    "id": 4486,
+    "id": 9299,
     "name": "Zug Zehner"
    },
    {
-    "id": 4487,
+    "id": 9300,
     "name": "Tambourkorps Musterstadt"
    },
    {
-    "id": 4488,
+    "id": 9301,
     "name": "Jugendgruppe"
    }
   ],
