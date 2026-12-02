@@ -76,6 +76,11 @@ export type BreachInput = Partial<
   Omit<Breach, 'id' | 'report_deadline' | 'status' | 'created_by' | 'closed_at'>
 > & { closed?: boolean }
 
+export interface BreachList {
+  items: Breach[]
+  can_edit: boolean
+}
+
 export interface PrivacyOverview {
   controller: { name: string; address: string; representatives: string; contact: string }
   settings: PrivacySettings
@@ -100,7 +105,7 @@ export const dsgvoApi = {
   updateActivity: (base: string, id: number, data: ActivityInput) =>
     api.patch<Activity>(`${base}activities/${id}/`, data),
   removeActivity: (base: string, id: number) => api.del(`${base}activities/${id}/`),
-  breaches: (base: string) => api.get<{ items: Breach[]; can_edit: boolean }>(`${base}breaches/`),
+  breaches: (base: string) => api.get<BreachList>(`${base}breaches/`),
   createBreach: (base: string, data: BreachInput) => api.post<Breach>(`${base}breaches/`, data),
   updateBreach: (base: string, id: number, data: BreachInput) =>
     api.patch<Breach>(`${base}breaches/${id}/`, data),

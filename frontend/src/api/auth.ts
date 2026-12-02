@@ -9,6 +9,8 @@ export interface User {
   id: number
   email: string
   display: string
+  // false: Konto ohne eigenes Passwort (nur Passkey oder Anmeldelink)
+  has_usable_password?: boolean
   // Noch mit dem ausgegebenen Startpasswort angemeldet: erst eigenes Passwort festlegen
   must_change_password?: boolean
   // Pflicht-2FA: bis dahin einrichten, danach ruhen Rollenverwaltung, Exporte und Kasse
@@ -27,13 +29,15 @@ interface Flow {
   types?: string[]
 }
 
-interface AuthBody {
+export interface AuthBody {
   status: number
   data?: {
     user?: User
     flows?: Flow[]
     request_options?: Record<string, unknown>
     creation_options?: Record<string, unknown>
+    /** Anmeldeschritte dieser Sitzung (Passwort, Passkey, 2FA) */
+    methods?: Record<string, unknown>[]
   }
   meta?: { is_authenticated?: boolean }
   errors?: { message: string; param?: string }[]

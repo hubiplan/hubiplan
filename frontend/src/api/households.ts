@@ -30,6 +30,8 @@ export interface Household {
   name: string
   note: string
   members: HouseholdMember[]
+  created_at?: string
+  updated_at?: string
 }
 
 /** Vorschläge und Mitglieder ohne verwertbare Anschrift (fehlt oder Platzhalter wie „00000“). */

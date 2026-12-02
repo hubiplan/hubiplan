@@ -1,0 +1,13 @@
+{
+ "aktionen": {
+  "antworten": [
+   {
+    "chosen": {},
+    "hidden": [],
+    "layout": {}
+   }
+  ],
+  "quelle": "../../api/homeActions.ts",
+  "typ": "HomeActionsData"
+ }
+}

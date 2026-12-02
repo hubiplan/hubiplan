@@ -1,0 +1,37 @@
+{
+ "auszuege": {
+  "antworten": [
+   {
+    "count": 0,
+    "next": null,
+    "previous": null,
+    "results": []
+   }
+  ],
+  "quelle": "../../api/bank.ts",
+  "typ": "Page<BankStatement>"
+ },
+ "zeilen": {
+  "antworten": [
+   {
+    "count": 0,
+    "next": null,
+    "previous": null,
+    "results": []
+   }
+  ],
+  "quelle": "../../api/bank.ts",
+  "typ": "Page<BankLine>"
+ },
+ "zugaenge": {
+  "antworten": [
+   {
+    "accesses": [],
+    "available": false,
+    "enabled": false
+   }
+  ],
+  "quelle": "../../api/bank.ts",
+  "typ": "BankAccessList"
+ }
+}

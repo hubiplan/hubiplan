@@ -1,0 +1,18 @@
+{
+ "links": {
+  "antworten": [
+   [
+    {
+     "created_at": "2026-12-02T07:48:03.565124Z",
+     "expires_at": "2026-12-16T07:48:03.564899Z",
+     "id": 1,
+     "sent_to": "",
+     "state": "open",
+     "used_at": null
+    }
+   ]
+  ],
+  "quelle": "../../api/photos.ts",
+  "typ": "UploadLink[]"
+ }
+}

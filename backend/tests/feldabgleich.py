@@ -316,10 +316,11 @@ BEREICHE = {
 
 def _weitere() -> None:
     # erst hier: feldabgleich_weitere benutzt die Hilfen dieser Datei
-    from . import feldabgleich_weitere
+    from . import feldabgleich_rest, feldabgleich_uebrige, feldabgleich_weitere
 
-    BEREICHE.update(feldabgleich_weitere.BEREICHE)
-    OHNE_BEISPIEL.update(feldabgleich_weitere.OHNE_BEISPIEL)
+    for modul in (feldabgleich_weitere, feldabgleich_rest, feldabgleich_uebrige):
+        BEREICHE.update(modul.BEREICHE)
+        OHNE_BEISPIEL.update(modul.OHNE_BEISPIEL)
 
 
 # Felder, die kein Beispiel belegt, mit Grund. Sie sind in der Oberfläche ungeprüft; die
@@ -404,8 +405,23 @@ def luecken(daten: dict[str, tuple[str, list]]) -> list[str]:
     return sorted(weg for weg, arten in gesehen.items() if arten <= {"null", "leer"})
 
 
+def _ohne_nummern(wert):
+    """Schlüssel, die nur eine Datensatznummer sind (z. B. die Nummer einer Wertung unter
+    ``values``) zusammen als Liste unter „<nr>“: Die Nummern hängen davon ab, was vorher in
+    der Datenbank lag."""
+    if isinstance(wert, dict):
+        out = {k: _ohne_nummern(v) for k, v in wert.items() if not k.isdigit()}
+        nummern = [_ohne_nummern(v) for k, v in sorted(wert.items()) if k.isdigit()]
+        if nummern:
+            out["<nr>"] = nummern
+        return out
+    if isinstance(wert, list):
+        return [_ohne_nummern(v) for v in wert]
+    return wert
+
+
 def formen(daten: dict[str, tuple[str, list]]) -> dict:
-    return {name: [typ, form(antworten)] for name, (typ, antworten) in daten.items()}
+    return {name: [typ, form(_ohne_nummern(antworten))] for name, (typ, antworten) in daten.items()}
 
 
 def als_json(bereich: str, daten: dict[str, tuple[str, list]]) -> str:

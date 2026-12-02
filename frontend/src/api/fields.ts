@@ -83,6 +83,15 @@ export interface MemberField {
   value: FieldValue
 }
 
+export interface Period<T> {
+  von: string
+  bis: string
+  results: T[]
+}
+export type JubileeList = Period<JubileeRow>
+export type UnitJubileeList = Period<UnitJubileeRow>
+export type BirthdayList = Period<BirthdayRow>
+
 export interface JubileeRow {
   member_id: number
   last_name: string
@@ -91,6 +100,7 @@ export interface JubileeRow {
   member_number: number | null
   kind: 'club' | 'federation'
   organization: string
+  organization_label?: string
   organization_short?: string
   /** Untereinheiten (z. B. Züge) des Mitglieds, kommagetrennt; leer, wenn keine */
   units?: string
@@ -122,17 +132,11 @@ export const fieldApi = {
   saveMemberValues: (org: number, member: number, values: Record<string, FieldValue>) =>
     api.put<MemberField[]>(`${base(org)}/members/${member}/fields/`, { values }),
   jubilees: (org: number, von: string, bis: string) =>
-    api.get<{ von: string; bis: string; results: JubileeRow[] }>(
-      `${base(org)}/jubilees/?von=${von}&bis=${bis}`,
-    ),
+    api.get<JubileeList>(`${base(org)}/jubilees/?von=${von}&bis=${bis}`),
   unitJubilees: (org: number, von: string, bis: string) =>
-    api.get<{ von: string; bis: string; results: UnitJubileeRow[] }>(
-      `${base(org)}/unit-jubilees/?von=${von}&bis=${bis}`,
-    ),
+    api.get<UnitJubileeList>(`${base(org)}/unit-jubilees/?von=${von}&bis=${bis}`),
   birthdays: (org: number, von: string, bis: string) =>
-    api.get<{ von: string; bis: string; results: BirthdayRow[] }>(
-      `${base(org)}/birthdays/?von=${von}&bis=${bis}`,
-    ),
+    api.get<BirthdayList>(`${base(org)}/birthdays/?von=${von}&bis=${bis}`),
 }
 
 /** Geburtstag eines aktuellen Mitglieds im Zeitraum */

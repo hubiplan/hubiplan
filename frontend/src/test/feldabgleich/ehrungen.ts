@@ -11,95 +11,95 @@ export const geteilt: (SharedDignity[])[] = [
 export const herkunft: (Origin[])[] = [
  [
   {
-   "id": 4508,
+   "id": 3833,
    "name": "Batterie Donnerhall"
   },
   {
-   "id": 4495,
+   "id": 3820,
    "name": "Grenadierkorps"
   },
   {
-   "id": 4496,
+   "id": 3821,
    "name": "Grenadierzug Eichenlaub"
   },
   {
-   "id": 4500,
+   "id": 3825,
    "name": "Jägerzug Grünröcke"
   },
   {
-   "id": 4511,
+   "id": 3836,
    "name": "Reiterzug Steigbügel"
   },
   {
-   "id": 4505,
+   "id": 3830,
    "name": "Zug Fröhliche Runde"
   },
   {
-   "id": 4514,
+   "id": 3839,
    "name": "Zug Ins Schwarze"
   },
   {
-   "id": 4509,
+   "id": 3834,
    "name": "Batterie Pulverdampf"
   },
   {
-   "id": 4497,
+   "id": 3822,
    "name": "Grenadierzug Treue Kameraden"
   },
   {
-   "id": 4499,
+   "id": 3824,
    "name": "Jägerkorps"
   },
   {
-   "id": 4501,
+   "id": 3826,
    "name": "Jägerzug Waldeslust"
   },
   {
-   "id": 4512,
+   "id": 3837,
    "name": "Reiterzug Hufeisen"
   },
   {
-   "id": 4506,
+   "id": 3831,
    "name": "Zug Gut Schuss"
   },
   {
-   "id": 4515,
+   "id": 3840,
    "name": "Zug Zehner"
   },
   {
-   "id": 4498,
+   "id": 3823,
    "name": "Grenadierzug Frohsinn"
   },
   {
-   "id": 4502,
+   "id": 3827,
    "name": "Jägerzug Hörnerklang"
   },
   {
-   "id": 4504,
+   "id": 3829,
    "name": "Schützenlust"
   },
   {
-   "id": 4507,
+   "id": 3832,
    "name": "Artilleriekorps"
   },
   {
-   "id": 4503,
+   "id": 3828,
    "name": "Jägerzug Edelweiß"
   },
   {
-   "id": 4510,
+   "id": 3835,
    "name": "Reiterkorps"
   },
   {
-   "id": 4513,
+   "id": 3838,
    "name": "Scheibenschützen"
   },
   {
-   "id": 4516,
+   "id": 3841,
    "name": "Tambourkorps Musterstadt"
   },
   {
-   "id": 4517,
+   "id": 3842,
    "name": "Jugendgruppe"
   }
  ]
@@ -110,61 +110,61 @@ export const personen: (HonorsPerson[])[] = [
   {
    "birth_year": 2003,
    "first_name": "Anke",
-   "id": 17908,
+   "id": 37868,
    "last_name": "Annahmer"
   },
   {
    "birth_year": 1996,
    "first_name": "Carsten",
-   "id": 17994,
+   "id": 37954,
    "last_name": "Annahmer"
   },
   {
    "birth_year": 1964,
    "first_name": "Dennis",
-   "id": 17863,
+   "id": 37823,
    "last_name": "Annahmer"
   },
   {
    "birth_year": 2005,
    "first_name": "Emil",
-   "id": 17813,
+   "id": 37773,
    "last_name": "Annahmer"
   },
   {
    "birth_year": 1997,
    "first_name": "Hannes",
-   "id": 17898,
+   "id": 37858,
    "last_name": "Annahmer"
   },
   {
    "birth_year": 1995,
    "first_name": "Jakob",
-   "id": 17817,
+   "id": 37777,
    "last_name": "Annahmer"
   },
   {
    "birth_year": 1992,
    "first_name": "Kurt",
-   "id": 17917,
+   "id": 37877,
    "last_name": "Annahmer"
   },
   {
    "birth_year": 1955,
    "first_name": "Nils",
-   "id": 17872,
+   "id": 37832,
    "last_name": "Annahmer"
   },
   {
    "birth_year": 1949,
    "first_name": "Theresa",
-   "id": 17820,
+   "id": 37780,
    "last_name": "Annahmer"
   },
   {
    "birth_year": 1969,
    "first_name": "Ulrich",
-   "id": 17846,
+   "id": 37806,
    "last_name": "Annahmer"
   }
  ]
@@ -174,11 +174,11 @@ export const regentschaften: (Reign[])[] = [
  [
   {
    "companions": [],
-   "dignity": 780,
+   "dignity": 1210,
    "dignity_name": "Korpskönig",
    "display_name": "Nora Testermann",
    "end_year": null,
-   "id": 2575,
+   "id": 4042,
    "name": "Nora Testermann",
    "note": "",
    "numbered_name": "Nora Testermann",
@@ -188,7 +188,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2025",
-   "person": 17983,
+   "person": 37943,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -197,11 +197,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 779,
+   "dignity": 1209,
    "dignity_name": "Korpskönig",
    "display_name": "Anke Simulanski",
    "end_year": null,
-   "id": 2573,
+   "id": 4040,
    "name": "Anke Simulanski",
    "note": "",
    "numbered_name": "Anke Simulanski",
@@ -211,7 +211,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2025",
-   "person": 17956,
+   "person": 37916,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -220,11 +220,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 778,
+   "dignity": 1208,
    "dignity_name": "Korpskönig",
    "display_name": "Sven Exemplarius",
    "end_year": null,
-   "id": 2571,
+   "id": 4038,
    "name": "Sven Exemplarius",
    "note": "",
    "numbered_name": "Sven Exemplarius",
@@ -234,7 +234,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2025",
-   "person": 17935,
+   "person": 37895,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -243,11 +243,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 777,
+   "dignity": 1207,
    "dignity_name": "Korpskönig",
    "display_name": "Luise Ausdenk",
    "end_year": null,
-   "id": 2569,
+   "id": 4036,
    "name": "Luise Ausdenk",
    "note": "",
    "numbered_name": "Luise Ausdenk",
@@ -257,7 +257,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2025",
-   "person": 17910,
+   "person": 37870,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -266,11 +266,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 776,
+   "dignity": 1206,
    "dignity_name": "Korpskönig",
    "display_name": "Ludwig Schablonenkamp",
    "end_year": null,
-   "id": 2567,
+   "id": 4034,
    "name": "Ludwig Schablonenkamp",
    "note": "",
    "numbered_name": "Ludwig Schablonenkamp",
@@ -280,7 +280,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2025",
-   "person": 17889,
+   "person": 37849,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -289,11 +289,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 775,
+   "dignity": 1205,
    "dignity_name": "Korpskönig",
    "display_name": "Ludwig Beispielhoff",
    "end_year": null,
-   "id": 2565,
+   "id": 4032,
    "name": "Ludwig Beispielhoff",
    "note": "",
    "numbered_name": "Ludwig Beispielhoff",
@@ -303,7 +303,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2025",
-   "person": 17836,
+   "person": 37796,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -312,11 +312,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 774,
+   "dignity": 1204,
    "dignity_name": "Korpskönig",
    "display_name": "Jakob Schablonenkamp",
    "end_year": null,
-   "id": 2563,
+   "id": 4030,
    "name": "Jakob Schablonenkamp",
    "note": "",
    "numbered_name": "Jakob I. Schablonenkamp",
@@ -326,7 +326,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2025",
-   "person": 17806,
+   "person": 37766,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -335,11 +335,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 773,
+   "dignity": 1203,
    "dignity_name": "Schülerprinz",
    "display_name": "Leon Kinderling",
    "end_year": null,
-   "id": 2562,
+   "id": 4029,
    "name": "Leon Kinderling",
    "note": "",
    "numbered_name": "Leon Kinderling",
@@ -358,11 +358,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 772,
+   "dignity": 1202,
    "dignity_name": "Jungschützenkönig",
    "display_name": "Walter Ausgedachtler",
    "end_year": null,
-   "id": 2558,
+   "id": 4025,
    "name": "Walter Ausgedachtler",
    "note": "",
    "numbered_name": "Walter Ausgedachtler",
@@ -372,7 +372,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2025",
-   "person": 17811,
+   "person": 37771,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -383,18 +383,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Irmgard Annahmer",
-     "id": 1091,
+     "id": 1767,
      "label": "Königin",
      "name": "Irmgard Annahmer",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Walter Annahmer",
    "end_year": null,
-   "id": 2552,
+   "id": 4019,
    "name": "Walter Annahmer",
    "note": "",
    "numbered_name": "Walter Annahmer",
@@ -404,7 +404,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2025",
-   "person": 17831,
+   "person": 37791,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -413,11 +413,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 780,
+   "dignity": 1210,
    "dignity_name": "Korpskönig",
    "display_name": "Carsten Entwurfner",
    "end_year": null,
-   "id": 2576,
+   "id": 4043,
    "name": "Carsten Entwurfner",
    "note": "",
    "numbered_name": "Carsten Entwurfner",
@@ -427,7 +427,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2024",
-   "person": 17986,
+   "person": 37946,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -436,11 +436,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 779,
+   "dignity": 1209,
    "dignity_name": "Korpskönig",
    "display_name": "Dennis Vorlagenberg",
    "end_year": null,
-   "id": 2574,
+   "id": 4041,
    "name": "Dennis Vorlagenberg",
    "note": "",
    "numbered_name": "Dennis Vorlagenberg",
@@ -450,7 +450,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2024",
-   "person": 17959,
+   "person": 37919,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -459,11 +459,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 778,
+   "dignity": 1208,
    "dignity_name": "Korpskönig",
    "display_name": "Carsten Schablonenkamp",
    "end_year": null,
-   "id": 2572,
+   "id": 4039,
    "name": "Carsten Schablonenkamp",
    "note": "",
    "numbered_name": "Carsten Schablonenkamp",
@@ -473,7 +473,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2024",
-   "person": 17938,
+   "person": 37898,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -482,11 +482,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 777,
+   "dignity": 1207,
    "dignity_name": "Korpskönig",
    "display_name": "Ludwig Schablonenkamp",
    "end_year": null,
-   "id": 2570,
+   "id": 4037,
    "name": "Ludwig Schablonenkamp",
    "note": "",
    "numbered_name": "Ludwig Schablonenkamp",
@@ -496,7 +496,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2024",
-   "person": 17913,
+   "person": 37873,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -505,11 +505,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 776,
+   "dignity": 1206,
    "dignity_name": "Korpskönig",
    "display_name": "Greta Musterfeld",
    "end_year": null,
-   "id": 2568,
+   "id": 4035,
    "name": "Greta Musterfeld",
    "note": "",
    "numbered_name": "Greta Musterfeld",
@@ -519,7 +519,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2024",
-   "person": 17892,
+   "person": 37852,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -528,11 +528,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 775,
+   "dignity": 1205,
    "dignity_name": "Korpskönig",
    "display_name": "Paul Beispielhoff",
    "end_year": null,
-   "id": 2566,
+   "id": 4033,
    "name": "Paul Beispielhoff",
    "note": "",
    "numbered_name": "Paul Beispielhoff",
@@ -542,7 +542,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2024",
-   "person": 17839,
+   "person": 37799,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -551,11 +551,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 774,
+   "dignity": 1204,
    "dignity_name": "Korpskönig",
    "display_name": "Albert Pseudonymer",
    "end_year": null,
-   "id": 2564,
+   "id": 4031,
    "name": "Albert Pseudonymer",
    "note": "",
    "numbered_name": "Albert I. Pseudonymer",
@@ -565,7 +565,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2024",
-   "person": 17809,
+   "person": 37769,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -574,11 +574,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 772,
+   "dignity": 1202,
    "dignity_name": "Jungschützenkönig",
    "display_name": "Emil Annahmer",
    "end_year": null,
-   "id": 2559,
+   "id": 4026,
    "name": "Emil Annahmer",
    "note": "",
    "numbered_name": "Emil Annahmer",
@@ -588,7 +588,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2024",
-   "person": 17813,
+   "person": 37773,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -599,18 +599,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Liesel Pseudonymer",
-     "id": 1092,
+     "id": 1768,
      "label": "Königin",
      "name": "Liesel Pseudonymer",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Dennis Pseudonymer",
    "end_year": null,
-   "id": 2553,
+   "id": 4020,
    "name": "Dennis Pseudonymer",
    "note": "",
    "numbered_name": "Dennis Pseudonymer",
@@ -620,7 +620,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2024",
-   "person": 17838,
+   "person": 37798,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -629,11 +629,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 772,
+   "dignity": 1202,
    "dignity_name": "Jungschützenkönig",
    "display_name": "Felix Skizzenbach",
    "end_year": null,
-   "id": 2560,
+   "id": 4027,
    "name": "Felix Skizzenbach",
    "note": "",
    "numbered_name": "Felix Skizzenbach",
@@ -643,7 +643,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2023",
-   "person": 17830,
+   "person": 37790,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -654,18 +654,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Gisela Skizzenbach",
-     "id": 1093,
+     "id": 1769,
      "label": "Königin",
      "name": "Gisela Skizzenbach",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Ludwig Skizzenbach",
    "end_year": null,
-   "id": 2554,
+   "id": 4021,
    "name": "Ludwig Skizzenbach",
    "note": "",
    "numbered_name": "Ludwig Skizzenbach",
@@ -675,7 +675,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2023",
-   "person": 17845,
+   "person": 37805,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -684,11 +684,11 @@ export const regentschaften: (Reign[])[] = [
   },
   {
    "companions": [],
-   "dignity": 772,
+   "dignity": 1202,
    "dignity_name": "Jungschützenkönig",
    "display_name": "Bruno Ausdenk",
    "end_year": null,
-   "id": 2561,
+   "id": 4028,
    "name": "Bruno Ausdenk",
    "note": "",
    "numbered_name": "Bruno Ausdenk",
@@ -698,7 +698,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2022",
-   "person": 17866,
+   "person": 37826,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -709,18 +709,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Erna Platzhalter-Berg",
-     "id": 1094,
+     "id": 1770,
      "label": "Königin",
      "name": "Erna Platzhalter-Berg",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Gregor Platzhalter-Berg",
    "end_year": null,
-   "id": 2555,
+   "id": 4022,
    "name": "Gregor Platzhalter-Berg",
    "note": "",
    "numbered_name": "Gregor Platzhalter-Berg",
@@ -730,7 +730,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2022",
-   "person": 17853,
+   "person": 37813,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -741,18 +741,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Ursula Probandt",
-     "id": 1095,
+     "id": 1771,
      "label": "Königin",
      "name": "Ursula Probandt",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Klara Probandt",
    "end_year": null,
-   "id": 2556,
+   "id": 4023,
    "name": "Klara Probandt",
    "note": "",
    "numbered_name": "Klara Probandt",
@@ -762,7 +762,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2021",
-   "person": 17861,
+   "person": 37821,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -773,18 +773,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Hedwig Fiktiwski",
-     "id": 1096,
+     "id": 1772,
      "label": "Königin",
      "name": "Hedwig Fiktiwski",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Viktor Fiktiwski",
    "end_year": null,
-   "id": 2557,
+   "id": 4024,
    "name": "Viktor Fiktiwski",
    "note": "",
    "numbered_name": "Viktor Fiktiwski",
@@ -794,7 +794,7 @@ export const regentschaften: (Reign[])[] = [
    "origin_name": "",
    "origin_text": "",
    "period_text": "2020",
-   "person": 17868,
+   "person": 37828,
    "photo": null,
    "valid_from": null,
    "valid_until": null,
@@ -805,41 +805,41 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Carsten Annahmer",
-     "id": 1097,
+     "id": 1773,
      "label": "Königin",
      "name": "Carsten Annahmer",
-     "person": 17994,
+     "person": 37954,
      "sort_order": 0
     },
     {
      "display_name": "Max Mustermann",
-     "id": 1098,
+     "id": 1774,
      "label": "Minister",
      "name": "Max Mustermann",
      "person": null,
      "sort_order": 1
     }
    ],
-   "dignity": 774,
+   "dignity": 1204,
    "dignity_name": "Korpskönig",
    "display_name": "Anke Annahmer",
    "end_year": 2021,
-   "id": 2577,
+   "id": 4044,
    "name": "Anke Annahmer",
    "note": "Regentschaft über zwei Jahre, weil das Fest ausfiel",
    "numbered_name": "Anke VII. Annahmer",
    "ordinal": 7,
    "ordinal_text": "VII",
-   "origin": 4508,
+   "origin": 3833,
    "origin_name": "",
    "origin_text": "Batterie Donnerhall",
    "period_text": "2019–2021",
-   "person": 17908,
+   "person": 37868,
    "photo": {
     "consent": false,
     "free_names": true,
-    "small_url": "/api/orgs/4494/honors/reigns/2577/photo/?size=small",
-    "url": "/api/orgs/4494/honors/reigns/2577/photo/",
+    "small_url": "/api/orgs/3819/honors/reigns/4044/photo/?size=small",
+    "url": "/api/orgs/3819/honors/reigns/4044/photo/",
     "width": 600
    },
    "valid_from": "2019-07-14",
@@ -851,18 +851,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Christa Früherer",
-     "id": 1090,
+     "id": 1766,
      "label": "Königin",
      "name": "Christa Früherer",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Anton Früherer",
    "end_year": null,
-   "id": 2551,
+   "id": 4018,
    "name": "Anton Früherer",
    "note": "",
    "numbered_name": "Anton Früherer",
@@ -883,18 +883,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Hedwig Seinerzeit",
-     "id": 1089,
+     "id": 1765,
      "label": "Königin",
      "name": "Hedwig Seinerzeit",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Fritz Seinerzeit",
    "end_year": null,
-   "id": 2550,
+   "id": 4017,
    "name": "Fritz Seinerzeit",
    "note": "",
    "numbered_name": "Fritz Seinerzeit",
@@ -915,18 +915,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Ursula Ehedem",
-     "id": 1088,
+     "id": 1764,
      "label": "Königin",
      "name": "Ursula Ehedem",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Konrad Ehedem",
    "end_year": null,
-   "id": 2549,
+   "id": 4016,
    "name": "Konrad Ehedem",
    "note": "",
    "numbered_name": "Konrad Ehedem",
@@ -947,18 +947,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Erna Vormalig",
-     "id": 1087,
+     "id": 1763,
      "label": "Königin",
      "name": "Erna Vormalig",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Wilhelm Vormalig",
    "end_year": null,
-   "id": 2548,
+   "id": 4015,
    "name": "Wilhelm Vormalig",
    "note": "",
    "numbered_name": "Wilhelm Vormalig",
@@ -979,18 +979,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Gisela Längstvergangen",
-     "id": 1086,
+     "id": 1762,
      "label": "Königin",
      "name": "Gisela Längstvergangen",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Hubert Längstvergangen",
    "end_year": null,
-   "id": 2547,
+   "id": 4014,
    "name": "Hubert Längstvergangen",
    "note": "",
    "numbered_name": "Hubert Längstvergangen",
@@ -1011,18 +1011,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Liesel Damalig",
-     "id": 1085,
+     "id": 1761,
      "label": "Königin",
      "name": "Liesel Damalig",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Alfons Damalig",
    "end_year": null,
-   "id": 2546,
+   "id": 4013,
    "name": "Alfons Damalig",
    "note": "",
    "numbered_name": "Alfons Damalig",
@@ -1043,18 +1043,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Irmgard Einstmals",
-     "id": 1084,
+     "id": 1760,
      "label": "Königin",
      "name": "Irmgard Einstmals",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Ernst Einstmals",
    "end_year": null,
-   "id": 2545,
+   "id": 4012,
    "name": "Ernst Einstmals",
    "note": "",
    "numbered_name": "Ernst Einstmals",
@@ -1075,18 +1075,18 @@ export const regentschaften: (Reign[])[] = [
    "companions": [
     {
      "display_name": "Margot Vorjahr",
-     "id": 1083,
+     "id": 1759,
      "label": "Königin",
      "name": "Margot Vorjahr",
      "person": null,
      "sort_order": 0
     }
    ],
-   "dignity": 771,
+   "dignity": 1201,
    "dignity_name": "Schützenkönig",
    "display_name": "Gustav Vorjahr",
    "end_year": null,
-   "id": 2544,
+   "id": 4011,
    "name": "Gustav Vorjahr",
    "note": "",
    "numbered_name": "Gustav Vorjahr",
@@ -1110,7 +1110,7 @@ export const wuerden: (Dignity[])[] = [
  [
   {
    "count_each_reign": false,
-   "id": 774,
+   "id": 1204,
    "is_archived": false,
    "is_public": true,
    "name": "Korpskönig",
@@ -1120,7 +1120,7 @@ export const wuerden: (Dignity[])[] = [
    "reign_count": 3,
    "share_down": false,
    "sort_order": 10,
-   "unit": 4495,
+   "unit": 3820,
    "unit_name": "Grenadierkorps",
    "version": 2,
    "web_slug": "korpskoenige",
@@ -1128,7 +1128,7 @@ export const wuerden: (Dignity[])[] = [
   },
   {
    "count_each_reign": false,
-   "id": 775,
+   "id": 1205,
    "is_archived": false,
    "is_public": true,
    "name": "Korpskönig",
@@ -1138,7 +1138,7 @@ export const wuerden: (Dignity[])[] = [
    "reign_count": 2,
    "share_down": false,
    "sort_order": 11,
-   "unit": 4499,
+   "unit": 3824,
    "unit_name": "Jägerkorps",
    "version": 1,
    "web_slug": "korpskoenige-2",
@@ -1146,7 +1146,7 @@ export const wuerden: (Dignity[])[] = [
   },
   {
    "count_each_reign": false,
-   "id": 776,
+   "id": 1206,
    "is_archived": false,
    "is_public": true,
    "name": "Korpskönig",
@@ -1156,7 +1156,7 @@ export const wuerden: (Dignity[])[] = [
    "reign_count": 2,
    "share_down": false,
    "sort_order": 12,
-   "unit": 4504,
+   "unit": 3829,
    "unit_name": "Schützenlust",
    "version": 1,
    "web_slug": "korpskoenige-3",
@@ -1164,7 +1164,7 @@ export const wuerden: (Dignity[])[] = [
   },
   {
    "count_each_reign": false,
-   "id": 777,
+   "id": 1207,
    "is_archived": false,
    "is_public": true,
    "name": "Korpskönig",
@@ -1174,7 +1174,7 @@ export const wuerden: (Dignity[])[] = [
    "reign_count": 2,
    "share_down": false,
    "sort_order": 13,
-   "unit": 4507,
+   "unit": 3832,
    "unit_name": "Artilleriekorps",
    "version": 1,
    "web_slug": "korpskoenige-4",
@@ -1182,7 +1182,7 @@ export const wuerden: (Dignity[])[] = [
   },
   {
    "count_each_reign": false,
-   "id": 778,
+   "id": 1208,
    "is_archived": false,
    "is_public": true,
    "name": "Korpskönig",
@@ -1192,7 +1192,7 @@ export const wuerden: (Dignity[])[] = [
    "reign_count": 2,
    "share_down": false,
    "sort_order": 14,
-   "unit": 4510,
+   "unit": 3835,
    "unit_name": "Reiterkorps",
    "version": 1,
    "web_slug": "korpskoenige-5",
@@ -1200,7 +1200,7 @@ export const wuerden: (Dignity[])[] = [
   },
   {
    "count_each_reign": false,
-   "id": 779,
+   "id": 1209,
    "is_archived": false,
    "is_public": true,
    "name": "Korpskönig",
@@ -1210,7 +1210,7 @@ export const wuerden: (Dignity[])[] = [
    "reign_count": 2,
    "share_down": false,
    "sort_order": 15,
-   "unit": 4513,
+   "unit": 3838,
    "unit_name": "Scheibenschützen",
    "version": 1,
    "web_slug": "korpskoenige-6",
@@ -1218,7 +1218,7 @@ export const wuerden: (Dignity[])[] = [
   },
   {
    "count_each_reign": false,
-   "id": 780,
+   "id": 1210,
    "is_archived": false,
    "is_public": true,
    "name": "Korpskönig",
@@ -1228,7 +1228,7 @@ export const wuerden: (Dignity[])[] = [
    "reign_count": 2,
    "share_down": false,
    "sort_order": 16,
-   "unit": 4516,
+   "unit": 3841,
    "unit_name": "Tambourkorps Musterstadt",
    "version": 1,
    "web_slug": "korpskoenige-7",
@@ -1236,7 +1236,7 @@ export const wuerden: (Dignity[])[] = [
   },
   {
    "count_each_reign": false,
-   "id": 771,
+   "id": 1201,
    "is_archived": false,
    "is_public": true,
    "name": "Schützenkönig",
@@ -1254,7 +1254,7 @@ export const wuerden: (Dignity[])[] = [
   },
   {
    "count_each_reign": false,
-   "id": 772,
+   "id": 1202,
    "is_archived": false,
    "is_public": true,
    "name": "Jungschützenkönig",
@@ -1272,7 +1272,7 @@ export const wuerden: (Dignity[])[] = [
   },
   {
    "count_each_reign": false,
-   "id": 773,
+   "id": 1203,
    "is_archived": false,
    "is_public": true,
    "name": "Schülerprinz",

@@ -5,6 +5,7 @@ import type { ListQuery, Paged } from './client.ts'
 import type { CatalogModule, EffectiveTheme } from './orgs.ts'
 import type { MenuLayout } from '../menuLayout.ts'
 import type { MemberRow, Page } from './members.ts'
+export type { MemberRow, Page }
 import type { DeptTerms } from '../org/terms.ts'
 import type { DatePrecision } from '../components/forms.ts'
 
@@ -33,12 +34,28 @@ export interface DeptSummary {
   bookings_enabled?: boolean
   expenses_enabled?: boolean
   imprint_key?: string
+  /** eingeschaltete Module */
+  modules?: string[]
   /** Anordnung des Menüs: die des Vereins */
   menu_layout?: MenuLayout | null
 }
 
+export interface MemberAccess {
+  access: AccessInfo | null
+  portal_enabled: boolean
+  department_access_enabled: boolean
+}
+
+export type OutboxPage = Paged<OutgoingMail>
+
+export interface OutboxSettings {
+  platform_content: boolean
+}
+
 export interface PortalEntry {
   id: number
+  /** eingeschaltete Module */
+  modules?: string[]
   club_id: number
   club_name: string
   club_display_name?: string
@@ -88,6 +105,8 @@ export interface PortalEntry {
 }
 
 export interface Contexts {
+  /** Anmeldung aus der App */
+  app?: boolean
   departments: DeptSummary[]
   portal: PortalEntry[]
 }
@@ -320,11 +339,7 @@ export const portalApi = {
 
   // Vereinsseite
   memberAccess: (orgId: number, member: number, contact?: number) =>
-    api.get<{
-      access: AccessInfo | null
-      portal_enabled: boolean
-      department_access_enabled: boolean
-    }>(`${org(orgId)}/members/${member}/access/${contactQuery(contact)}`),
+    api.get<MemberAccess>(`${org(orgId)}/members/${member}/access/${contactQuery(contact)}`),
   sendMemberAccess: (orgId: number, member: number, transfer = false, contact?: number) =>
     api.post<{ access: AccessInfo; sent: 'link' | 'password' }>(
       `${org(orgId)}/members/${member}/access/${contactQuery(contact)}`,
@@ -350,9 +365,8 @@ export const portalApi = {
 
   // Postausgang
   outbox: (orgId: number, query: ListQuery = {}) =>
-    api.get<Paged<OutgoingMail>>(`${org(orgId)}/outbox/${listParams(query)}`),
-  outboxSettings: (orgId: number) =>
-    api.get<{ platform_content: boolean }>(`${org(orgId)}/outbox/settings/`),
+    api.get<OutboxPage>(`${org(orgId)}/outbox/${listParams(query)}`),
+  outboxSettings: (orgId: number) => api.get<OutboxSettings>(`${org(orgId)}/outbox/settings/`),
   saveOutboxSettings: (orgId: number, platform_content: boolean) =>
     api.patch<{ platform_content: boolean }>(`${org(orgId)}/outbox/settings/`, {
       platform_content,

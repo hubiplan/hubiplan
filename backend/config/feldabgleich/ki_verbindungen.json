@@ -1,0 +1,13 @@
+{
+ "verbindungen": {
+  "antworten": [
+   {
+    "address": "http://localhost:5173/api/mcp/verein/",
+    "connections": [],
+    "enabled": true
+   }
+  ],
+  "quelle": "../../api/mcp.ts",
+  "typ": "McpConnections"
+ }
+}

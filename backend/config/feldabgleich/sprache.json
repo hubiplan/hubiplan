@@ -1,0 +1,33 @@
+{
+ "eigene": {
+  "antworten": [
+   {
+    "default": "de",
+    "language": "de",
+    "languages": [
+     {
+      "code": "de",
+      "name": "Deutsch"
+     }
+    ]
+   }
+  ],
+  "quelle": "../../api/language.ts",
+  "typ": "LanguageState"
+ },
+ "oeffentlich": {
+  "antworten": [
+   {
+    "default": "de",
+    "languages": [
+     {
+      "code": "de",
+      "name": "Deutsch"
+     }
+    ]
+   }
+  ],
+  "quelle": "../../api/language.ts",
+  "typ": "LanguageState"
+ }
+}

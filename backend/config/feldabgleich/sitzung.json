@@ -1,0 +1,14 @@
+{
+ "sitzung": {
+  "antworten": [
+   {
+    "expires_in": 43190
+   },
+   {
+    "expires_in": 43190
+   }
+  ],
+  "quelle": "../../api/session.ts",
+  "typ": "SessionInfo"
+ }
+}

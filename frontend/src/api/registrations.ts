@@ -185,6 +185,12 @@ export interface InvoiceBrief {
 
 export interface Registration {
   id: number
+  /** Bestätigung an die anmeldende Person verschickt */
+  confirmation_sent_at?: string | null
+  /** Einwilligung zu Gesundheitsangaben gegeben */
+  health_consent_at?: string | null
+  /** Zahlung bestätigt */
+  payment_confirmed_at?: string | null
   /** Eintrittskarten mit QR-Code als PDF (A6) */
   has_tickets?: boolean
   number: string

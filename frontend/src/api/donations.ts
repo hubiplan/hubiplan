@@ -2,6 +2,8 @@
 import { api } from './client.ts'
 import type { Page } from './members.ts'
 
+export type { Page }
+
 export type DonationKind = 'money' | 'fee' | 'goods'
 export type GoodsOrigin = '' | 'business' | 'private' | 'unknown'
 
@@ -27,6 +29,7 @@ export interface Donation {
   /** Fassung gegen gleichzeitiges Bearbeiten */
   version?: number
   id: number
+  created_at?: string
   date: string
   kind: DonationKind
   kind_label: string
@@ -77,6 +80,19 @@ export interface Earmark {
 
 export interface DonationStatement {
   id: number
+  membership?: number | null
+  /** bestätigte Zuwendungen */
+  items?: Pick<
+    Donation,
+    | 'id'
+    | 'date'
+    | 'amount'
+    | 'kind'
+    | 'waiver'
+    | 'goods_description'
+    | 'goods_documents'
+    | 'goods_origin'
+  >[]
   number: string
   year: number
   kind: 'single' | 'collective'
@@ -134,7 +150,7 @@ export const donationApi = {
     api.put<DonationSettings>(`${base(org)}/donation-settings/`, data),
   /** Vereinfachter Zuwendungsnachweis bis 300 € als Text für die Webseite */
   simplified: (org: number) =>
-    api.get<{ text: string }>(`${base(org)}/donation-settings/simplified/`),
+    api.get<SimplifiedText>(`${base(org)}/donation-settings/simplified/`),
   simplifiedPdfUrl: (org: number) => `${base(org)}/donation-settings/simplified/?als=pdf`,
   list: (org: number, query: { jahr?: number; offen?: boolean; suche?: string; page?: number }) => {
     const p = new URLSearchParams()
@@ -151,11 +167,11 @@ export const donationApi = {
   remove: (org: number, id: number) => api.del(`${base(org)}/donations/${id}/`),
   importBookings: (org: number, year: number) =>
     api.post<{ created: number }>(`${base(org)}/donations/import/`, { year }),
-  years: (org: number) => api.get<number[]>(`${base(org)}/donations/years/`),
+  years: (org: number) => api.get<Years>(`${base(org)}/donations/years/`),
   /** Zahlen für die Prüfliste vor den Jahresbestätigungen */
   checks: (org: number, year: number) =>
     api.get<DonationCheckData>(`${base(org)}/donations/checks/?jahr=${year}`),
-  statementYears: (org: number) => api.get<number[]>(`${base(org)}/donation-statements/years/`),
+  statementYears: (org: number) => api.get<Years>(`${base(org)}/donation-statements/years/`),
   yearEnd: (org: number, year: number) =>
     api.get<YearEndPreview>(`${base(org)}/donations/year-end/?jahr=${year}`),
   statements: (org: number, query: { jahr?: number; suche?: string; page?: number }) => {
@@ -176,3 +192,10 @@ export const donationApi = {
     api.post<DonationStatement>(`${base(org)}/donation-statements/${id}/cancel/`, { reason }),
   pdfUrl: (org: number, id: number) => `${base(org)}/donation-statements/${id}/pdf/`,
 }
+
+export interface SimplifiedText {
+  text: string
+}
+
+/** Jahre mit Spenden bzw. Zuwendungsbestätigungen */
+export type Years = number[]

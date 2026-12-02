@@ -1,0 +1,26 @@
+{
+ "konto": {
+  "antworten": [
+   {
+    "delete_blockers": [
+     "Schützenverein Musterstadt 1823 e.V."
+    ],
+    "email": "vorstand@sv-musterstadt.test",
+    "first_name": "Vera",
+    "has_password": true,
+    "last_name": "Vorstand",
+    "pending_email": null
+   },
+   {
+    "delete_blockers": [],
+    "email": "major.jaeger@sv-musterstadt.test",
+    "first_name": "Mia",
+    "has_password": true,
+    "last_name": "Erdachtberg",
+    "pending_email": null
+   }
+  ],
+  "quelle": "../../api/account.ts",
+  "typ": "AccountData"
+ }
+}

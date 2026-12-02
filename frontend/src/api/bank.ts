@@ -2,6 +2,8 @@
 import { api } from './client.ts'
 import type { Page } from './members.ts'
 
+export type { Page }
+
 export interface BalanceCheck {
   bank: string
   book: string

@@ -5,12 +5,15 @@ export type CardAction = 'create' | 'renew' | 'revoke' | 'restore'
 
 export interface CardInfo {
   state: 'none' | 'active' | 'revoked'
+  token?: string
   url?: string
   issued_at?: string
   revoked_at?: string | null
   /** QR-Code als data:-URL (SVG) */
   qr?: string
   wallet?: { google: boolean; apple?: boolean }
+  /** Nur im Mitgliederbereich: was der Ausweis zeigt */
+  display?: PublicCard
 }
 
 export interface PublicCard {
@@ -24,6 +27,7 @@ export interface PublicCard {
   member_type: string | null
   club: string
   club_label?: string
+  club_number?: string
   federation: string | null
   federation_label?: string | null
   department_label: string

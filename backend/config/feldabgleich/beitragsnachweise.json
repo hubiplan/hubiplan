@@ -1,0 +1,420 @@
+{
+ "akte": {
+  "antworten": [
+   {
+    "proofs": [
+     {
+      "auto_accepted": false,
+      "channel": "portal",
+      "content_type": "application/pdf",
+      "discount": 113,
+      "discount_name": "Studierende",
+      "file_deleted": false,
+      "file_name": "bescheinigung.pdf",
+      "has_file": true,
+      "id": 113,
+      "kind": "",
+      "late": false,
+      "member_note": "",
+      "membership": 44897,
+      "note": "",
+      "outside_deadline": false,
+      "precheck": {
+       "kind_hint": "study",
+       "level": "red",
+       "reasons": [
+        "name_missing",
+        "birth_missing",
+        "keyword_ok",
+        "valid_missing"
+       ]
+      },
+      "received_on": "2026-12-02",
+      "reviewed_at": null,
+      "status": "received",
+      "valid_until": null,
+      "year": 2026,
+      "year_label": "2026"
+     }
+    ],
+    "states": [
+     {
+      "applies": false,
+      "discount": 113,
+      "discount_name": "Studierende",
+      "due": "2026-02-28",
+      "final": "2026-02-28",
+      "kinds": [
+       "Immatrikulationsbescheinigung",
+       "Bestätigung der Annahme als Doktorand/in",
+       "Vergleichbarer Nachweis"
+      ],
+      "proof": {
+       "auto_accepted": false,
+       "channel": "portal",
+       "content_type": "application/pdf",
+       "discount": 113,
+       "discount_name": "Studierende",
+       "file_deleted": false,
+       "file_name": "bescheinigung.pdf",
+       "has_file": true,
+       "id": 113,
+       "kind": "",
+       "late": false,
+       "member_note": "",
+       "membership": 44897,
+       "note": "",
+       "outside_deadline": false,
+       "precheck": {
+        "kind_hint": "study",
+        "level": "red",
+        "reasons": [
+         "name_missing",
+         "birth_missing",
+         "keyword_ok",
+         "valid_missing"
+        ]
+       },
+       "received_on": "2026-12-02",
+       "reviewed_at": null,
+       "status": "received",
+       "valid_until": null,
+       "year": 2026,
+       "year_label": "2026"
+      },
+      "state": "missing",
+      "year": 2026,
+      "year_label": "2026"
+     },
+     {
+      "applies": true,
+      "discount": 113,
+      "discount_name": "Studierende",
+      "due": "2027-02-28",
+      "final": "2027-02-28",
+      "kinds": [
+       "Immatrikulationsbescheinigung",
+       "Bestätigung der Annahme als Doktorand/in",
+       "Vergleichbarer Nachweis"
+      ],
+      "proof": null,
+      "state": "open",
+      "year": 2027,
+      "year_label": "2027"
+     }
+    ]
+   }
+  ],
+  "quelle": "../../api/feeProofs.ts",
+  "typ": "MemberProofs"
+ },
+ "eigene": {
+  "antworten": [
+   {
+    "proofs": [
+     {
+      "channel": "portal",
+      "content_type": "application/pdf",
+      "discount": 113,
+      "discount_name": "Studierende",
+      "file_name": "bescheinigung.pdf",
+      "has_file": true,
+      "id": 113,
+      "kind": "",
+      "late": false,
+      "member_note": "",
+      "note": "",
+      "outside_deadline": false,
+      "received_on": "2026-12-02",
+      "reviewed_at": null,
+      "status": "received",
+      "valid_until": null,
+      "year": 2026,
+      "year_label": "2026"
+     }
+    ],
+    "states": [
+     {
+      "applies": false,
+      "discount": 113,
+      "discount_name": "Studierende",
+      "due": "2026-02-28",
+      "final": "2026-02-28",
+      "kinds": [
+       "Immatrikulationsbescheinigung",
+       "Bestätigung der Annahme als Doktorand/in",
+       "Vergleichbarer Nachweis"
+      ],
+      "proof": {
+       "channel": "portal",
+       "content_type": "application/pdf",
+       "discount": 113,
+       "discount_name": "Studierende",
+       "file_name": "bescheinigung.pdf",
+       "has_file": true,
+       "id": 113,
+       "kind": "",
+       "late": false,
+       "member_note": "",
+       "note": "",
+       "outside_deadline": false,
+       "received_on": "2026-12-02",
+       "reviewed_at": null,
+       "status": "received",
+       "valid_until": null,
+       "year": 2026,
+       "year_label": "2026"
+      },
+      "state": "missing",
+      "year": 2026,
+      "year_label": "2026"
+     },
+     {
+      "applies": true,
+      "discount": 113,
+      "discount_name": "Studierende",
+      "due": "2027-02-28",
+      "final": "2027-02-28",
+      "kinds": [
+       "Immatrikulationsbescheinigung",
+       "Bestätigung der Annahme als Doktorand/in",
+       "Vergleichbarer Nachweis"
+      ],
+      "proof": null,
+      "state": "open",
+      "year": 2027,
+      "year_label": "2027"
+     }
+    ]
+   }
+  ],
+  "quelle": "../../api/feeProofs.ts",
+  "typ": "MemberProofs"
+ },
+ "einstellungen": {
+  "antworten": [
+   {
+    "auto_accept": false,
+    "mail_replies": false
+   }
+  ],
+  "quelle": "../../api/feeProofs.ts",
+  "typ": "ProofSettings"
+ },
+ "ermaessigungen": {
+  "antworten": [
+   [
+    {
+     "amount": null,
+     "deadline_day": 28,
+     "deadline_month": 2,
+     "discount_percent": "50.00",
+     "grace_days": null,
+     "id": 113,
+     "in_use": true,
+     "is_archived": false,
+     "kinds": [
+      "Immatrikulationsbescheinigung",
+      "Bestätigung der Annahme als Doktorand/in",
+      "Vergleichbarer Nachweis"
+     ],
+     "late_join_days": 28,
+     "member_type": null,
+     "member_type_name": null,
+     "name": "Studierende",
+     "notify_after": true,
+     "remind_before_days": 14,
+     "remind_day": 15,
+     "remind_month": 1,
+     "sort_order": 1,
+     "version": 1
+    }
+   ]
+  ],
+  "quelle": "../../api/feeProofs.ts",
+  "typ": "ProofDiscount[]"
+ },
+ "liste": {
+  "antworten": [
+   [
+    {
+     "auto_accepted": false,
+     "channel": "portal",
+     "content_type": "application/pdf",
+     "discount": 113,
+     "discount_name": "Studierende",
+     "file_deleted": false,
+     "file_name": "bescheinigung.pdf",
+     "first_name": "Mia",
+     "has_file": true,
+     "id": 113,
+     "kind": "",
+     "last_name": "Erdachtberg",
+     "late": false,
+     "member_note": "",
+     "membership": 44897,
+     "note": "",
+     "outside_deadline": false,
+     "precheck": {
+      "kind_hint": "study",
+      "level": "red",
+      "reasons": [
+       "name_missing",
+       "birth_missing",
+       "keyword_ok",
+       "valid_missing"
+      ]
+     },
+     "received_on": "2026-12-02",
+     "reviewed_at": null,
+     "status": "received",
+     "valid_until": null,
+     "year": 2026,
+     "year_label": "2026"
+    }
+   ],
+   [
+    {
+     "auto_accepted": false,
+     "channel": "portal",
+     "content_type": "application/pdf",
+     "discount": 113,
+     "discount_name": "Studierende",
+     "file_deleted": false,
+     "file_name": "bescheinigung.pdf",
+     "first_name": "Mia",
+     "has_file": true,
+     "id": 113,
+     "kind": "",
+     "last_name": "Erdachtberg",
+     "late": false,
+     "member_note": "",
+     "membership": 44897,
+     "note": "",
+     "outside_deadline": false,
+     "precheck": {
+      "kind_hint": "study",
+      "level": "red",
+      "reasons": [
+       "name_missing",
+       "birth_missing",
+       "keyword_ok",
+       "valid_missing"
+      ]
+     },
+     "received_on": "2026-12-02",
+     "reviewed_at": null,
+     "status": "received",
+     "valid_until": null,
+     "year": 2026,
+     "year_label": "2026"
+    }
+   ]
+  ],
+  "quelle": "../../api/feeProofs.ts",
+  "typ": "FeeProof[]"
+ },
+ "ueberblick": {
+  "antworten": [
+   {
+    "counts": {
+     "accepted": 0,
+     "missing": 1,
+     "open": 0,
+     "pending": 0,
+     "question": 0
+    },
+    "rows": [
+     {
+      "applies": false,
+      "discount": 113,
+      "discount_name": "Studierende",
+      "due": "2026-02-28",
+      "final": "2026-02-28",
+      "first_name": "Mia",
+      "kinds": [
+       "Immatrikulationsbescheinigung",
+       "Bestätigung der Annahme als Doktorand/in",
+       "Vergleichbarer Nachweis"
+      ],
+      "last_name": "Erdachtberg",
+      "membership": 44897,
+      "proof": {
+       "auto_accepted": false,
+       "channel": "portal",
+       "content_type": "application/pdf",
+       "discount": 113,
+       "discount_name": "Studierende",
+       "file_deleted": false,
+       "file_name": "bescheinigung.pdf",
+       "has_file": true,
+       "id": 113,
+       "kind": "",
+       "late": false,
+       "member_note": "",
+       "membership": 44897,
+       "note": "",
+       "outside_deadline": false,
+       "precheck": {
+        "kind_hint": "study",
+        "level": "red",
+        "reasons": [
+         "name_missing",
+         "birth_missing",
+         "keyword_ok",
+         "valid_missing"
+        ]
+       },
+       "received_on": "2026-12-02",
+       "reviewed_at": null,
+       "status": "received",
+       "valid_until": null,
+       "year": 2026,
+       "year_label": "2026"
+      },
+      "state": "missing",
+      "year": 2026,
+      "year_label": "2026"
+     }
+    ],
+    "year": 2026,
+    "year_label": "2026"
+   }
+  ],
+  "quelle": "../../api/feeProofs.ts",
+  "typ": "Overview"
+ },
+ "veraltet": {
+  "antworten": [
+   {
+    "stale": [
+     {
+      "assignment": 113,
+      "discount_name": "Studierende",
+      "first_name": "Mia",
+      "last_name": "Erdachtberg",
+      "membership": 44897,
+      "valid_from": "2015-01-01"
+     }
+    ]
+   }
+  ],
+  "quelle": "../../api/feeProofs.ts",
+  "typ": "StaleList"
+ },
+ "zuordnungen": {
+  "antworten": [
+   [
+    {
+     "discount": 113,
+     "discount_name": "Studierende",
+     "id": 113,
+     "valid_from": "2015-01-01",
+     "valid_until": null
+    }
+   ]
+  ],
+  "quelle": "../../api/feeProofs.ts",
+  "typ": "Assignment[]"
+ }
+}

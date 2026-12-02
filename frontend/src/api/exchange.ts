@@ -83,7 +83,7 @@ export interface ImportTemplate {
 const base = (org: number) => `/api/orgs/${org}`
 
 export const exchangeApi = {
-  columns: (org: number) => api.get<Record<string, ColumnOption[]>>(`${base(org)}/export-columns/`),
+  columns: (org: number) => api.get<ExportColumns>(`${base(org)}/export-columns/`),
   startExport: (org: number, data: Partial<ExportJob>) =>
     api.post<ExportJob>(`${base(org)}/exports/`, data),
   exportJob: (org: number, id: number) => api.get<ExportJob>(`${base(org)}/exports/${id}/`),
@@ -151,3 +151,5 @@ export async function waitFor<T extends { status: string }>(
   }
   return job
 }
+
+export type ExportColumns = Record<string, ColumnOption[]>

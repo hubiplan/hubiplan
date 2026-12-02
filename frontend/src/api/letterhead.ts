@@ -52,6 +52,8 @@ export interface LetterheadFields {
 }
 
 export interface LetterheadState {
+  /** Schriften, die die Briefvorlage einbetten kann */
+  web_fonts?: string[]
   organization: { id: number; name: string; type: string }
   letterhead: LetterheadFields & { updated_at: string }
   may_have_own: boolean

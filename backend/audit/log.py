@@ -207,7 +207,7 @@ def record(
         if not getattr(instance, "shared", False):
             return None
         # Vereinsprotokoll enthält keine privaten oder lokal ergänzten Aufgabeninhalte.
-        changes = {"Aufgabe": {"before": "", "after": action}}
+        changes = {"Aufgabe": ["", action]}
     model = instance._meta.model_name
     # Rollen und Inhaber von Untereinheiten (auch ohne die Sicht DepartmentRole)
     if model == "role" and getattr(instance, "department_id", None):

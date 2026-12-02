@@ -362,6 +362,12 @@ export interface StandingRow {
   shootoff?: Record<string, string>
   tie?: boolean
   prize?: boolean
+  /** erwachsen (für Jugendwertungen) */
+  adult?: boolean
+  /** Untereinheit: gewertete Starts */
+  counted?: number[]
+  /** Untereinheit: Start mit dem besten Wert */
+  best_starter?: number | null
   /** Gleichstandsregel, die den Platz entschieden hat */
   decided_by?: string
   // Einzel
@@ -378,8 +384,12 @@ export interface StandingRow {
   // fremder Wettbewerb
   team?: number
   members?: string[]
+  /** Starts eigener Mitglieder in der Mannschaft */
+  member_starters?: number[]
   note?: string
 }
+
+export type CompetitionCandidates = CalendarAccess & { events: CompetitionEvent[] }
 
 export interface OpenTie {
   keys: string[]
@@ -397,6 +407,8 @@ export interface StandingBlock {
   open: OpenTie[]
   without_value: { key: string; name: string }[]
   field_size?: number | null
+  /** Einheit der Werte, z. B. „Ringe“ */
+  unit_label?: string
 }
 
 export interface Stats {
@@ -630,7 +642,7 @@ export const competitionsApi = {
     data: Partial<Competition> & { template?: string; create_event?: boolean },
   ) => api.post<Competition>(base(org), data),
   eventCandidates: (org: number, search = '') =>
-    api.get<CalendarAccess & { events: CompetitionEvent[] }>(
+    api.get<CompetitionCandidates>(
       `${base(org)}event-candidates/${search ? `?suche=${encodeURIComponent(search)}` : ''}`,
     ),
   setEvent: (org: number, id: number, data: { event: number | null } | { create: true }) =>

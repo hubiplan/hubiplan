@@ -1,0 +1,58 @@
+{
+ "ausgruendungen": {
+  "antworten": [
+   {
+    "checklist": {
+     "keep": [
+      {
+       "key": "privacy",
+       "label": "Die Datenschutzhinweise des Vereins nennen die neue Instanz."
+      },
+      {
+       "key": "processing",
+       "label": "Die Auftragsverarbeitung mit dem Betreiber der neuen Instanz ist geregelt."
+      }
+     ],
+     "move": [
+      {
+       "key": "statute",
+       "label": "Der Wechsel der Mitglieder ist nach der Satzung beschlossen (z. B. Mitgliederversammlung) und den Mitgliedern mitgeteilt."
+      },
+      {
+       "key": "processing",
+       "label": "Die Übergabe der Mitgliederdaten an die neue Einheit ist geregelt."
+      }
+     ]
+    },
+    "spin_offs": []
+   }
+  ],
+  "quelle": "../../api/peering.ts",
+  "typ": "SpinOffs"
+ },
+ "sso_konto": {
+  "antworten": [
+   {
+    "accounts": [],
+    "linkable": [],
+    "links": [],
+    "login_enabled": false
+   }
+  ],
+  "quelle": "../../api/peering.ts",
+  "typ": "SsoAccount"
+ },
+ "ueberblick": {
+  "antworten": [
+   {
+    "can_join": false,
+    "can_offer": false,
+    "couplings": [],
+    "enabled": false,
+    "instance": null
+   }
+  ],
+  "quelle": "../../api/peering.ts",
+  "typ": "PeeringOverview"
+ }
+}

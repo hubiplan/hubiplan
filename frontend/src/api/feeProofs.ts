@@ -145,8 +145,7 @@ export const feeProofApi = {
     api.get<FeeProof[]>(`${org(orgId)}?status=${status}${year ? `&year=${year}` : ''}`),
   overview: (orgId: number, year?: number) =>
     api.get<Overview>(`${org(orgId)}overview/${year ? `?year=${year}` : ''}`),
-  stale: (orgId: number) =>
-    api.get<{ stale: StaleRow[] }>(`${org(orgId)}overview/?stand=zwei-jahre`),
+  stale: (orgId: number) => api.get<StaleList>(`${org(orgId)}overview/?stand=zwei-jahre`),
   fileUrl: (orgId: number, id: number) => `${org(orgId)}${id}/file/`,
   decide: (orgId: number, id: number, data: DecideInput) =>
     api.post<FeeProof>(`${org(orgId)}${id}/decide/`, data),
@@ -219,4 +218,8 @@ export const publicFeeProofApi = {
   get: (token: string) => api.get<PublicFeeProof>(pub(token)),
   submit: (token: string, data: { kind?: string; note?: string }, file: File) =>
     api.post<PublicFeeProof>(pub(token), uploadForm(data, file)),
+}
+
+export interface StaleList {
+  stale: StaleRow[]
 }

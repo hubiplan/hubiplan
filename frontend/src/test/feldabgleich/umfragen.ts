@@ -9,49 +9,56 @@ export const auswahl: (SurveyChoices)[] = [
   "board": true,
   "events": [
    {
-    "id": 2228,
+    "id": 3363,
     "rsvp_deadline": null,
     "rsvp_enabled": true,
-    "starts_at": "2026-12-21T17:00:00Z",
+    "starts_at": "2026-12-22T17:00:00Z",
     "title": "Helferessen"
    },
    {
-    "id": 2224,
+    "id": 3358,
     "rsvp_deadline": null,
     "rsvp_enabled": false,
-    "starts_at": "2026-12-21T18:00:00Z",
+    "starts_at": "2026-12-22T18:00:00Z",
     "title": "Bezirksversammlung"
    },
    {
-    "id": 2226,
+    "id": 3362,
     "rsvp_deadline": null,
     "rsvp_enabled": false,
-    "starts_at": "2026-12-31T18:00:00Z",
+    "starts_at": "2026-12-23T07:28:35.832419Z",
+    "title": "Platzkonzert"
+   },
+   {
+    "id": 3360,
+    "rsvp_deadline": null,
+    "rsvp_enabled": false,
+    "starts_at": "2027-01-01T18:00:00Z",
     "title": "Jahreshauptversammlung"
    },
    {
-    "id": 2208,
+    "id": 3342,
     "rsvp_deadline": null,
     "rsvp_enabled": true,
     "starts_at": "2027-03-06T18:00:00Z",
     "title": "Generalversammlung"
    },
    {
-    "id": 2211,
+    "id": 3345,
     "rsvp_deadline": "2027-05-21T09:00:00Z",
     "rsvp_enabled": true,
     "starts_at": "2027-05-23T10:00:00Z",
     "title": "Biwak"
    },
    {
-    "id": 2209,
+    "id": 3343,
     "rsvp_deadline": null,
     "rsvp_enabled": true,
     "starts_at": "2027-06-20T12:00:00Z",
     "title": "Königsschießen"
    },
    {
-    "id": 2207,
+    "id": 3341,
     "rsvp_deadline": null,
     "rsvp_enabled": false,
     "starts_at": "2027-07-10T22:00:00Z",
@@ -60,113 +67,113 @@ export const auswahl: (SurveyChoices)[] = [
   ],
   "member_types": [
    {
-    "id": 883,
+    "id": 685,
     "name": "Ehrenmitglied"
    },
    {
-    "id": 884,
+    "id": 686,
     "name": "Jungschütze"
    },
    {
-    "id": 881,
+    "id": 683,
     "name": "aktiv"
    },
    {
-    "id": 882,
+    "id": 684,
     "name": "passiv"
    }
   ],
   "units": [
    {
-    "id": 4855,
+    "id": 4334,
     "name": "Artilleriekorps"
    },
    {
-    "id": 4856,
+    "id": 4335,
     "name": "Batterie Donnerhall"
    },
    {
-    "id": 4857,
+    "id": 4336,
     "name": "Batterie Pulverdampf"
    },
    {
-    "id": 4843,
+    "id": 4322,
     "name": "Grenadierkorps"
    },
    {
-    "id": 4844,
+    "id": 4323,
     "name": "Grenadierzug Eichenlaub"
    },
    {
-    "id": 4846,
+    "id": 4325,
     "name": "Grenadierzug Frohsinn"
    },
    {
-    "id": 4845,
+    "id": 4324,
     "name": "Grenadierzug Treue Kameraden"
    },
    {
-    "id": 4865,
+    "id": 4344,
     "name": "Jugendgruppe"
    },
    {
-    "id": 4847,
+    "id": 4326,
     "name": "Jägerkorps"
    },
    {
-    "id": 4851,
+    "id": 4330,
     "name": "Jägerzug Edelweiß"
    },
    {
-    "id": 4848,
+    "id": 4327,
     "name": "Jägerzug Grünröcke"
    },
    {
-    "id": 4850,
+    "id": 4329,
     "name": "Jägerzug Hörnerklang"
    },
    {
-    "id": 4849,
+    "id": 4328,
     "name": "Jägerzug Waldeslust"
    },
    {
-    "id": 4858,
+    "id": 4337,
     "name": "Reiterkorps"
    },
    {
-    "id": 4860,
+    "id": 4339,
     "name": "Reiterzug Hufeisen"
    },
    {
-    "id": 4859,
+    "id": 4338,
     "name": "Reiterzug Steigbügel"
    },
    {
-    "id": 4861,
+    "id": 4340,
     "name": "Scheibenschützen"
    },
    {
-    "id": 4852,
+    "id": 4331,
     "name": "Schützenlust"
    },
    {
-    "id": 4864,
+    "id": 4343,
     "name": "Tambourkorps Musterstadt"
    },
    {
-    "id": 4853,
+    "id": 4332,
     "name": "Zug Fröhliche Runde"
    },
    {
-    "id": 4854,
+    "id": 4333,
     "name": "Zug Gut Schuss"
    },
    {
-    "id": 4862,
+    "id": 4341,
     "name": "Zug Ins Schwarze"
    },
    {
-    "id": 4863,
+    "id": 4342,
     "name": "Zug Zehner"
    }
   ]
@@ -179,24 +186,24 @@ export const liste: (Survey[])[] = [
    "audience": "persons",
    "can_create_event": true,
    "can_edit": true,
-   "closed_at": "2026-12-01T21:13:55.617278Z",
-   "closes_at": "2026-12-11T21:13:55.147781Z",
+   "closed_at": "2026-12-02T07:28:36.238151Z",
+   "closes_at": "2026-12-12T07:28:35.897162Z",
    "description": "",
    "event": null,
    "event_starts_at": null,
    "event_title": "",
    "filters": {},
-   "follow_event": 2228,
-   "id": 102,
+   "follow_event": 3363,
+   "id": 132,
    "invited": 3,
    "keep_months": 12,
    "names": "open",
-   "opened_at": "2026-12-01T21:13:55.218239Z",
+   "opened_at": "2026-12-02T07:28:35.954153Z",
    "participants": 3,
    "persons": [
-    20974,
-    21019,
-    21105
+    42484,
+    42529,
+    42615
    ],
    "purged_at": null,
    "remind_days": 2,
@@ -210,18 +217,18 @@ export const liste: (Survey[])[] = [
    "can_create_event": true,
    "can_edit": true,
    "closed_at": null,
-   "closes_at": "2026-12-08T21:13:48.775460Z",
+   "closes_at": "2026-12-09T07:28:29.705744Z",
    "description": "",
-   "event": 2208,
+   "event": 3342,
    "event_starts_at": "2027-03-06T18:00:00Z",
    "event_title": "Generalversammlung",
    "filters": {},
    "follow_event": null,
-   "id": 101,
+   "id": 131,
    "invited": null,
    "keep_months": 12,
    "names": "open",
-   "opened_at": "2026-12-01T21:13:49.348549Z",
+   "opened_at": "2026-12-02T07:28:30.286548Z",
    "participants": 1,
    "persons": [],
    "purged_at": null,
@@ -238,61 +245,61 @@ export const mitglieder: (SurveyMember[])[] = [
  [
   {
    "first_name": "Anke",
-   "id": 21019,
+   "id": 42529,
    "last_name": "Annahmer",
    "name": "Anke Annahmer"
   },
   {
    "first_name": "Carsten",
-   "id": 21105,
+   "id": 42615,
    "last_name": "Annahmer",
    "name": "Carsten Annahmer"
   },
   {
    "first_name": "Dennis",
-   "id": 20974,
+   "id": 42484,
    "last_name": "Annahmer",
    "name": "Dennis Annahmer"
   },
   {
    "first_name": "Emil",
-   "id": 20924,
+   "id": 42434,
    "last_name": "Annahmer",
    "name": "Emil Annahmer"
   },
   {
    "first_name": "Hannes",
-   "id": 21009,
+   "id": 42519,
    "last_name": "Annahmer",
    "name": "Hannes Annahmer"
   },
   {
    "first_name": "Jakob",
-   "id": 20928,
+   "id": 42438,
    "last_name": "Annahmer",
    "name": "Jakob Annahmer"
   },
   {
    "first_name": "Kurt",
-   "id": 21028,
+   "id": 42538,
    "last_name": "Annahmer",
    "name": "Kurt Annahmer"
   },
   {
    "first_name": "Nils",
-   "id": 20983,
+   "id": 42493,
    "last_name": "Annahmer",
    "name": "Nils Annahmer"
   },
   {
    "first_name": "Theresa",
-   "id": 20931,
+   "id": 42441,
    "last_name": "Annahmer",
    "name": "Theresa Annahmer"
   },
   {
    "first_name": "Ulrich",
-   "id": 20957,
+   "id": 42467,
    "last_name": "Annahmer",
    "name": "Ulrich Annahmer"
   }
@@ -304,44 +311,44 @@ export const umfrage: (Survey)[] = [
   "audience": "persons",
   "can_create_event": true,
   "can_edit": true,
-  "closed_at": "2026-12-01T21:13:55.617278Z",
-  "closes_at": "2026-12-11T21:13:55.147781Z",
+  "closed_at": "2026-12-02T07:28:36.238151Z",
+  "closes_at": "2026-12-12T07:28:35.897162Z",
   "description": "",
   "event": null,
   "event_starts_at": null,
   "event_title": "",
   "filters": {},
-  "follow_event": 2228,
-  "id": 102,
+  "follow_event": 3363,
+  "id": 132,
   "invited": 3,
   "keep_months": 12,
   "names": "open",
-  "opened_at": "2026-12-01T21:13:55.218239Z",
+  "opened_at": "2026-12-02T07:28:35.954153Z",
   "participants": 3,
   "persons": [
-   20974,
-   21019,
-   21105
+   42484,
+   42529,
+   42615
   ],
   "persons_named": [
    {
-    "id": 21019,
+    "id": 42484,
+    "name": "Dennis Annahmer"
+   },
+   {
+    "id": 42529,
     "name": "Anke Annahmer"
    },
    {
-    "id": 21105,
+    "id": 42615,
     "name": "Carsten Annahmer"
-   },
-   {
-    "id": 20974,
-    "name": "Dennis Annahmer"
    }
   ],
   "purged_at": null,
   "questions": [
    {
     "allow_maybe": true,
-    "id": 540,
+    "id": 779,
     "kind": "yesno",
     "max_choices": null,
     "options": [],
@@ -350,25 +357,25 @@ export const umfrage: (Survey)[] = [
    },
    {
     "allow_maybe": true,
-    "id": 541,
+    "id": 780,
     "kind": "dates",
     "max_choices": null,
     "options": [
      {
       "all_day": false,
       "capacity": null,
-      "ends_at": "2026-12-21T21:00:00Z",
-      "id": 809,
+      "ends_at": "2026-12-22T21:00:00Z",
+      "id": 1166,
       "label": "",
-      "starts_at": "2026-12-21T17:00:00Z"
+      "starts_at": "2026-12-22T17:00:00Z"
      },
      {
       "all_day": false,
       "capacity": null,
-      "ends_at": "2026-12-22T21:00:00Z",
-      "id": 810,
+      "ends_at": "2026-12-23T21:00:00Z",
+      "id": 1167,
       "label": "",
-      "starts_at": "2026-12-22T17:00:00Z"
+      "starts_at": "2026-12-23T17:00:00Z"
      }
     ],
     "required": false,
@@ -382,7 +389,7 @@ export const umfrage: (Survey)[] = [
    "questions": [
     {
      "answered": 3,
-     "id": 540,
+     "id": 779,
      "kind": "yesno",
      "text": "Kommst du?",
      "values": {
@@ -409,18 +416,18 @@ export const umfrage: (Survey)[] = [
     {
      "answered": 3,
      "best": [
-      809
+      1166
      ],
-     "id": 541,
+     "id": 780,
      "kind": "dates",
      "options": [
       {
        "all_day": false,
        "capacity": null,
        "count": 1,
-       "ends_at": "2026-12-21T21:00:00Z",
-       "id": 809,
-       "label": "21.12.2026 18:00",
+       "ends_at": "2026-12-22T21:00:00Z",
+       "id": 1166,
+       "label": "22.12.2026 18:00",
        "maybe": 1,
        "maybe_names": [
         "Anke Annahmer"
@@ -428,19 +435,19 @@ export const umfrage: (Survey)[] = [
        "names": [
         "Dennis Annahmer"
        ],
-       "starts_at": "2026-12-21T17:00:00Z"
+       "starts_at": "2026-12-22T17:00:00Z"
       },
       {
        "all_day": false,
        "capacity": null,
        "count": 0,
-       "ends_at": "2026-12-22T21:00:00Z",
-       "id": 810,
-       "label": "22.12.2026 18:00",
+       "ends_at": "2026-12-23T21:00:00Z",
+       "id": 1167,
+       "label": "23.12.2026 18:00",
        "maybe": 0,
        "maybe_names": [],
        "names": [],
-       "starts_at": "2026-12-22T17:00:00Z"
+       "starts_at": "2026-12-23T17:00:00Z"
       }
      ],
      "text": "Welcher Abend passt?"
@@ -457,18 +464,18 @@ export const umfrage: (Survey)[] = [
   "can_create_event": true,
   "can_edit": true,
   "closed_at": null,
-  "closes_at": "2026-12-08T21:13:48.775460Z",
+  "closes_at": "2026-12-09T07:28:29.705744Z",
   "description": "",
-  "event": 2208,
+  "event": 3342,
   "event_starts_at": "2027-03-06T18:00:00Z",
   "event_title": "Generalversammlung",
   "filters": {},
   "follow_event": null,
-  "id": 101,
+  "id": 131,
   "invited": 212,
   "keep_months": 12,
   "names": "open",
-  "opened_at": "2026-12-01T21:13:49.348549Z",
+  "opened_at": "2026-12-02T07:28:30.286548Z",
   "participants": 1,
   "pending": [
    "Anke Annahmer",
@@ -689,7 +696,7 @@ export const umfrage: (Survey)[] = [
   "questions": [
    {
     "allow_maybe": true,
-    "id": 534,
+    "id": 773,
     "kind": "single",
     "max_choices": null,
     "options": [
@@ -697,7 +704,7 @@ export const umfrage: (Survey)[] = [
       "all_day": false,
       "capacity": null,
       "ends_at": null,
-      "id": 800,
+      "id": 1157,
       "label": "See",
       "starts_at": null
      },
@@ -705,7 +712,7 @@ export const umfrage: (Survey)[] = [
       "all_day": false,
       "capacity": null,
       "ends_at": null,
-      "id": 801,
+      "id": 1158,
       "label": "Berge",
       "starts_at": null
      }
@@ -715,7 +722,7 @@ export const umfrage: (Survey)[] = [
    },
    {
     "allow_maybe": true,
-    "id": 535,
+    "id": 774,
     "kind": "multiple",
     "max_choices": 2,
     "options": [
@@ -723,7 +730,7 @@ export const umfrage: (Survey)[] = [
       "all_day": false,
       "capacity": 5,
       "ends_at": null,
-      "id": 802,
+      "id": 1159,
       "label": "Salat",
       "starts_at": null
      },
@@ -731,7 +738,7 @@ export const umfrage: (Survey)[] = [
       "all_day": false,
       "capacity": 4,
       "ends_at": null,
-      "id": 803,
+      "id": 1160,
       "label": "Kuchen",
       "starts_at": null
      },
@@ -739,7 +746,7 @@ export const umfrage: (Survey)[] = [
       "all_day": false,
       "capacity": null,
       "ends_at": null,
-      "id": 804,
+      "id": 1161,
       "label": "Getränke",
       "starts_at": null
      }
@@ -749,25 +756,25 @@ export const umfrage: (Survey)[] = [
    },
    {
     "allow_maybe": true,
-    "id": 536,
+    "id": 775,
     "kind": "dates",
     "max_choices": null,
     "options": [
      {
       "all_day": false,
       "capacity": null,
-      "ends_at": "2027-01-10T17:00:00Z",
-      "id": 805,
+      "ends_at": "2027-01-11T17:00:00Z",
+      "id": 1162,
       "label": "",
-      "starts_at": "2027-01-10T09:00:00Z"
+      "starts_at": "2027-01-11T09:00:00Z"
      },
      {
       "all_day": false,
       "capacity": null,
-      "ends_at": "2027-01-17T17:00:00Z",
-      "id": 806,
+      "ends_at": "2027-01-18T17:00:00Z",
+      "id": 1163,
       "label": "",
-      "starts_at": "2027-01-17T09:00:00Z"
+      "starts_at": "2027-01-18T09:00:00Z"
      }
     ],
     "required": false,
@@ -775,7 +782,7 @@ export const umfrage: (Survey)[] = [
    },
    {
     "allow_maybe": true,
-    "id": 537,
+    "id": 776,
     "kind": "yesno",
     "max_choices": null,
     "options": [],
@@ -784,7 +791,7 @@ export const umfrage: (Survey)[] = [
    },
    {
     "allow_maybe": true,
-    "id": 538,
+    "id": 777,
     "kind": "quantity",
     "max_choices": 4,
     "options": [
@@ -792,7 +799,7 @@ export const umfrage: (Survey)[] = [
       "all_day": false,
       "capacity": null,
       "ends_at": null,
-      "id": 807,
+      "id": 1164,
       "label": "Erwachsene",
       "starts_at": null
      },
@@ -800,7 +807,7 @@ export const umfrage: (Survey)[] = [
       "all_day": false,
       "capacity": null,
       "ends_at": null,
-      "id": 808,
+      "id": 1165,
       "label": "Kinder",
       "starts_at": null
      }
@@ -810,7 +817,7 @@ export const umfrage: (Survey)[] = [
    },
    {
     "allow_maybe": true,
-    "id": 539,
+    "id": 778,
     "kind": "text",
     "max_choices": null,
     "options": [],
@@ -825,7 +832,7 @@ export const umfrage: (Survey)[] = [
    "questions": [
     {
      "answered": 1,
-     "id": 534,
+     "id": 773,
      "kind": "single",
      "options": [
       {
@@ -833,7 +840,7 @@ export const umfrage: (Survey)[] = [
        "capacity": null,
        "count": 1,
        "ends_at": null,
-       "id": 800,
+       "id": 1157,
        "label": "See",
        "names": [
         "Mia Erdachtberg"
@@ -845,7 +852,7 @@ export const umfrage: (Survey)[] = [
        "capacity": null,
        "count": 0,
        "ends_at": null,
-       "id": 801,
+       "id": 1158,
        "label": "Berge",
        "names": [],
        "starts_at": null
@@ -855,7 +862,7 @@ export const umfrage: (Survey)[] = [
     },
     {
      "answered": 1,
-     "id": 535,
+     "id": 774,
      "kind": "multiple",
      "options": [
       {
@@ -863,7 +870,7 @@ export const umfrage: (Survey)[] = [
        "capacity": 5,
        "count": 0,
        "ends_at": null,
-       "id": 802,
+       "id": 1159,
        "label": "Salat",
        "names": [],
        "starts_at": null
@@ -873,7 +880,7 @@ export const umfrage: (Survey)[] = [
        "capacity": 4,
        "count": 1,
        "ends_at": null,
-       "id": 803,
+       "id": 1160,
        "label": "Kuchen",
        "names": [
         "Mia Erdachtberg"
@@ -885,7 +892,7 @@ export const umfrage: (Survey)[] = [
        "capacity": null,
        "count": 0,
        "ends_at": null,
-       "id": 804,
+       "id": 1161,
        "label": "Getränke",
        "names": [],
        "starts_at": null
@@ -896,43 +903,43 @@ export const umfrage: (Survey)[] = [
     {
      "answered": 1,
      "best": [
-      805
+      1162
      ],
-     "id": 536,
+     "id": 775,
      "kind": "dates",
      "options": [
       {
        "all_day": false,
        "capacity": null,
        "count": 1,
-       "ends_at": "2027-01-10T17:00:00Z",
-       "id": 805,
-       "label": "10.01.2027 10:00",
+       "ends_at": "2027-01-11T17:00:00Z",
+       "id": 1162,
+       "label": "11.01.2027 10:00",
        "maybe": 0,
        "maybe_names": [],
        "names": [
         "Mia Erdachtberg"
        ],
-       "starts_at": "2027-01-10T09:00:00Z"
+       "starts_at": "2027-01-11T09:00:00Z"
       },
       {
        "all_day": false,
        "capacity": null,
        "count": 0,
-       "ends_at": "2027-01-17T17:00:00Z",
-       "id": 806,
-       "label": "17.01.2027 10:00",
+       "ends_at": "2027-01-18T17:00:00Z",
+       "id": 1163,
+       "label": "18.01.2027 10:00",
        "maybe": 0,
        "maybe_names": [],
        "names": [],
-       "starts_at": "2027-01-17T09:00:00Z"
+       "starts_at": "2027-01-18T09:00:00Z"
       }
      ],
      "text": "Wann passt es?"
     },
     {
      "answered": 1,
-     "id": 537,
+     "id": 776,
      "kind": "yesno",
      "text": "Soll ein Bus fahren?",
      "values": {
@@ -954,7 +961,7 @@ export const umfrage: (Survey)[] = [
     },
     {
      "answered": 1,
-     "id": 538,
+     "id": 777,
      "kind": "quantity",
      "options": [
       {
@@ -962,7 +969,7 @@ export const umfrage: (Survey)[] = [
        "capacity": null,
        "count": 2,
        "ends_at": null,
-       "id": 807,
+       "id": 1164,
        "label": "Erwachsene",
        "names": [
         "Mia Erdachtberg (2)"
@@ -974,7 +981,7 @@ export const umfrage: (Survey)[] = [
        "capacity": null,
        "count": 0,
        "ends_at": null,
-       "id": 808,
+       "id": 1165,
        "label": "Kinder",
        "names": [],
        "starts_at": null
@@ -984,7 +991,7 @@ export const umfrage: (Survey)[] = [
     },
     {
      "answered": 1,
-     "id": 539,
+     "id": 778,
      "kind": "text",
      "text": "Was sollen wir noch wissen?",
      "texts": [

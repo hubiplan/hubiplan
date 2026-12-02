@@ -3,6 +3,8 @@
 import { api, requestBlob } from './client.ts'
 import type { FieldDefinition, FieldUsage, FieldValue, MemberField } from './fields.ts'
 
+export type { FieldDefinition, FieldUsage, MemberField }
+
 export const PARTNER_KINDS = ['company', 'authority', 'association', 'person', 'other'] as const
 export type PartnerKind = (typeof PARTNER_KINDS)[number]
 
