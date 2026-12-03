@@ -4,12 +4,8 @@
 # Verschwindet ein Import, wird seine Zeile gestrichen. Die Zahl der Importe in Funktionen
 # zwischen Bereichen darf nicht steigen; sinkt sie, wird sie hier gesenkt.
 
-Importe in Funktionen: 1694
+Importe in Funktionen: 1682
 
-billing -> feeproofs
-billing -> helpers
-billing -> music
-billing -> registrations
 circulars -> greetings
 competitions -> entries
 competitions -> peering
@@ -22,9 +18,6 @@ events -> circulars
 exchange -> competitions
 finance -> billing
 finance -> expenses
-finance -> materials
-finance -> meetings
-letterhead -> finance
 materials -> bookings
 materials -> competitions
 materials -> music

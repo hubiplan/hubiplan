@@ -262,9 +262,7 @@ class CashAuditViewSet(
                     raise serializers.ValidationError(
                         {"meeting": gettext("Unbekannte Versammlung.")}
                     )
-                from meetings.models import Meeting
-
-                fields["meeting"] = Meeting.objects.get(pk=meeting_id)
+                fields["meeting"] = cash_audit.meeting_model().objects.get(pk=meeting_id)
         return fields
 
     @extend_schema(request=dict, responses=CashAuditDetailSerializer)

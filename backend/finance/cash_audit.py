@@ -213,14 +213,19 @@ def stamp(obj, user) -> None:
     obj.checked_at = timezone.now()
 
 
+def meeting_model():
+    """Versammlung über den Fremdschlüssel an der Kassenprüfung: Die Kasse kennt Versammlungen
+    nur über diese Verknüpfung und importiert den Bereich nicht."""
+    return CashAudit._meta.get_field("meeting").related_model
+
+
 def meetings(org) -> list[dict]:
     """Versammlungen der Einheit zur Auswahl (nur mit Modul Versammlungen)."""
     from access.modules import module_on
 
     if not module_on(org, "meetings"):
         return []
-    from meetings.models import Meeting
-
+    Meeting = meeting_model()
     qs = (
         Meeting.objects.filter(organization=org, department__isnull=True)
         .exclude(status=Meeting.Status.CANCELLED)

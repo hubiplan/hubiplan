@@ -309,13 +309,22 @@ class PartnerAccess(OrgScopedMixin):
     allowed_org_types = ORG_TYPES
 
 
+# Verweise höherer Bereiche auf Geschäftspartner (z. B. Auftritte der Musik), angemeldet in deren
+# ``apps.py``: ``(Modell, Feld)``
+_registered_references: list[tuple] = []
+
+
+def register_references(*references: tuple) -> None:
+    for ref in references:
+        if ref not in _registered_references:
+            _registered_references.append(ref)
+
+
 # Verweise, die beim Zusammenführen auf den bleibenden Partner wandern
 def _references():
-    from music.models import Performance
-
     from .models import Invoice
 
-    refs = [(Invoice, "partner"), (Performance, "customer"), (PartnerContact, "partner")]
+    refs = [(Invoice, "partner"), *_registered_references, (PartnerContact, "partner")]
     refs += extra_references()
     return refs
 

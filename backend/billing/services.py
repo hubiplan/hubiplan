@@ -5,6 +5,7 @@ from __future__ import annotations
 import calendar
 import datetime
 import hashlib
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 
@@ -363,10 +364,10 @@ def plan_run(org, p: Period, exclude: set[int] | None = None) -> RunPlan:
 
     paying = hh.paying_links(org, ids)
     payers = hh.payers_for(org) if paying else {}
-    from feeproofs.services import BillingContext
+    from . import ermaessigung
 
     # Ermäßigung nur mit Nachweis (docs/beitragsnachweise.md)
-    proofs = BillingContext(org, ids, p.year, timezone.localdate())
+    proofs = ermaessigung.context(org, ids, p.year, timezone.localdate())
     # Arbeitsstunden des Vorjahres im ersten Zeitraum des Geschäftsjahres abrechnen
     from . import workhours
 
@@ -1238,6 +1239,15 @@ def copy_as_draft(invoice: Invoice, user=None) -> Invoice:
     return copy
 
 
+# Nach dem vollständigen Bezahlen einer Rechnung: ``hook(invoice)``; höhere Bereiche (Anmeldungen)
+# melden sich in ihrer ``apps.py`` an
+_on_paid: dict[str, Callable] = {}
+
+
+def register_on_paid(name: str, hook: Callable) -> None:
+    _on_paid[name] = hook
+
+
 # --- Zahlungen ---
 
 
@@ -1256,10 +1266,9 @@ def _update_paid(invoice: Invoice) -> None:
         invoice.status = Invoice.Status.SETTLED
     invoice.save(update_fields=["paid", "status", "updated_at"])
     if invoice.status == Invoice.Status.PAID:
-        # Anmeldung zu einem Termin: Zahlungseingang bestätigen
-        from registrations.services import on_invoice_paid
-
-        on_invoice_paid(invoice)
+        # z. B. Anmeldung zu einem Termin: Zahlungseingang bestätigen
+        for hook in _on_paid.values():
+            hook(invoice)
     if invoice.club_id is not None and invoice.club.is_remote:
         verbund().invoice_paid_changed(invoice)
 

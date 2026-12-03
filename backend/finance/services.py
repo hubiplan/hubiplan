@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime
 from collections import defaultdict
+from collections.abc import Callable
 from decimal import Decimal
 
 from django.core.exceptions import ValidationError
@@ -569,6 +570,15 @@ def booking_donation_problem(donation: Donation) -> str:
     return ""
 
 
+# Nach dem Stornieren einer Buchung: ``hook(booking)``; höhere Bereiche (Auslagen) melden sich in
+# ihrer ``apps.py`` an
+_on_cancelled: dict[str, Callable] = {}
+
+
+def register_on_cancelled(name: str, hook: Callable) -> None:
+    _on_cancelled[name] = hook
+
+
 def cancel_booking(booking: Booking, user, reason: str, *, check_links: bool = True) -> Booking:
     """Storno: Gegenbuchung im offenen Geschäftsjahr mit heutigem Datum; die Buchung bleibt.
 
@@ -639,10 +649,9 @@ def cancel_booking(booking: Booking, user, reason: str, *, check_links: bool = T
         counter.account = booking.account
     # Ohne full_clean: Die Kategorie passt evtl. nur zur Richtung der ursprünglichen Buchung
     counter.save()
-    # Ausgezahlte Auslage: wieder freigegeben (docs/auslagen.md)
-    from expenses.services import booking_cancelled
-
-    booking_cancelled(booking)
+    # z. B. ausgezahlte Auslage: wieder freigegeben (docs/auslagen.md)
+    for hook in _on_cancelled.values():
+        hook(booking)
     # Zugeordneter Kontoumsatz: im offenen Jahr wieder offen, damit er richtig gebucht wird
     from .models import BankLine
 

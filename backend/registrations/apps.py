@@ -13,3 +13,8 @@ class RegistrationsConfig(AppConfig):
         auskunft.register()
         loeschung.register()
         termin.register()
+        from billing import services as billing_services
+
+        from .services import on_invoice_paid
+
+        billing_services.register_on_paid("registrations", on_invoice_paid)
