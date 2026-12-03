@@ -234,3 +234,12 @@ def test_verbund_und_vorlagen_sind_bei_den_mitgliedern_angemeldet():
 
     assert verbund.verbund() is not None
     assert len(type_usage._sources) == 1
+
+
+def test_speicherplatz_der_ablage_kennt_alle_bereiche_mit_dateien():
+    # Fehlte einer, zählte das Speicherbudget dessen Dateien nicht mit, oder das Aufräumen
+    # löschte Dateien, die Rückgängig noch zurückholen soll
+    from documents import speicher
+
+    assert speicher.usage_names() == {"billing", "materials", "pinboard", "todos"}
+    assert set(speicher._kept) == {"changes"}

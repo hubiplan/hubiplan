@@ -9,11 +9,6 @@ Importe in Funktionen: 1682
 circulars -> greetings
 competitions -> entries
 competitions -> peering
-documents -> billing
-documents -> changes
-documents -> materials
-documents -> pinboard
-documents -> todos
 events -> circulars
 exchange -> competitions
 finance -> billing

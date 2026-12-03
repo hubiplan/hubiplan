@@ -6,6 +6,9 @@ class MaterialsConfig(AppConfig):
     name = "materials"
 
     def ready(self):
+        from documents import speicher
+
+        speicher.register_usage("materials", "materials.MaterialPhoto")
         from . import auskunft
 
         auskunft.register()

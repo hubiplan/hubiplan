@@ -7,6 +7,9 @@ class TodosConfig(AppConfig):
     verbose_name = "Aufgaben"
 
     def ready(self):
+        from documents import speicher
+
+        speicher.register_usage("todos", "todos.TodoAttachment", kind="file")
         from . import auskunft, open_tasks
 
         auskunft.register()
