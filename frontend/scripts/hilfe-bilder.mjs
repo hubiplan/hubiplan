@@ -10,6 +10,8 @@ import { chromium } from 'playwright'
 const base = process.env.BASE_URL ?? 'http://localhost:5173'
 const password = process.env.DEMO_PASSWORD
 const out = process.env.OUT ?? new URL('../public/hilfe-bilder', import.meta.url).pathname
+// Zugnamen aus seed_testdata (von scripts/hilfe-bilder.sh): dürfen in keinem Bild stehen
+const echteZugnamen = JSON.parse(process.env.ECHTE_ZUGNAMEN || '[]')
 if (!password) throw new Error('DEMO_PASSWORD fehlt')
 const spec = JSON.parse(readFileSync(new URL('../src/help/bilder.json', import.meta.url), 'utf8'))
 const only = new Set(process.argv.slice(2))
@@ -72,6 +74,11 @@ for (const language of dark ? ['de'] : ['de', 'en']) {
       locale,
     })
     const page = await context.newPage()
+    // Formulare mit ungesicherten Eingaben fragen vor dem Verlassen nach („Seite verlassen?“);
+    // ohne Antwort bliebe der Browser dort stehen und alle folgenden Bilder schlügen fehl
+    page.on('dialog', (dialog) =>
+      (dialog.type() === 'beforeunload' ? dialog.accept() : dialog.dismiss()).catch(() => {}),
+    )
     await page.goto(`${base}/anmelden`)
     await page.locator('input[autocomplete^="username"]').fill(user)
     await page.locator('input[autocomplete="current-password"]').fill(password)
@@ -303,10 +310,19 @@ for (const language of dark ? ['de'] : ['de', 'en']) {
         // nicht mehr im Inhalt: deshalb die ganze Seite prüfen
         // Listen laden nach dem Inhalt nach: erst auf die Namen warten, dann prüfen
         for (const name of requiredNames)
-          await page.getByText(name).first().waitFor({ timeout: 15000 }).catch(() => {})
+          await page
+            .getByText(name)
+            .first()
+            .waitFor({ timeout: 15000 })
+            .catch(() => {})
         const visibleText = await page.locator('body').innerText()
         for (const name of requiredNames) {
           if (!visibleText.includes(name)) throw new Error('Erfundene Organisationsanzeige fehlt')
+        }
+        // Die Züge der Testdaten tragen Namen eines echten Vereins; im Bild nur erfundene
+        for (const name of echteZugnamen) {
+          if (visibleText.includes(name))
+            throw new Error(`Zugname aus den Testdaten im Bild: ${name}`)
         }
         // Hinweise mit Datum (z. B. Frist für die Zwei-Faktor-Anmeldung) veralten im Bild
         await page.addStyleTag({
