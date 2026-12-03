@@ -20,7 +20,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext
 
-from . import services, signature
+from . import betraege, quittung_pdf, rechnungen, services, signature
 from .models import Account, Booking, CashReceipt, Receipt
 
 # Wie weit eine offline geleistete Unterschrift zurückliegen darf
@@ -28,9 +28,7 @@ MAX_OFFLINE_AGE = datetime.timedelta(days=30)
 
 
 def euro(value) -> str:
-    from billing.pdf import euro as fmt
-
-    return fmt(value)
+    return betraege.euro(value)
 
 
 def confirmation_text(receipt: CashReceipt) -> str:
@@ -178,8 +176,6 @@ def _booking_vat(receipt: CashReceipt) -> str:
 
 def finalize(receipt: CashReceipt, user, *, confirmed: bool, signed_at=None) -> CashReceipt:
     """Abschluss: Buchung im Kassenbuch, Belegnummer, unveränderliches PDF als Beleg."""
-    from billing import pdf
-    from billing import services as billing_services
 
     receipt = CashReceipt.objects.select_for_update().get(pk=receipt.pk)
     _draft(receipt)
@@ -209,7 +205,7 @@ def finalize(receipt: CashReceipt, user, *, confirmed: bool, signed_at=None) -> 
     services.ensure_bookable(org, date)
     year = org.fiscal_year_of(date)
     if receipt.invoice_id:
-        payment = billing_services.add_payment(
+        payment = rechnungen.rechnungen().add_payment(
             receipt.invoice,
             date=date,
             amount=receipt.amount,
@@ -246,9 +242,9 @@ def finalize(receipt: CashReceipt, user, *, confirmed: bool, signed_at=None) -> 
     receipt.status = CashReceipt.Status.FINAL
     receipt.finalized_at = timezone.now()
     receipt.finalized_by = user
-    content = pdf.render_cash_receipt(receipt)
+    content = quittung_pdf.render_cash_receipt(receipt)
     receipt.document, receipt.pdf_sha256 = _store_pdf(
-        receipt, booking, content, pdf.cash_receipt_filename(receipt), user
+        receipt, booking, content, quittung_pdf.cash_receipt_filename(receipt), user
     )
     receipt.save()
     return receipt
@@ -257,8 +253,6 @@ def finalize(receipt: CashReceipt, user, *, confirmed: bool, signed_at=None) -> 
 @transaction.atomic
 def cancel(receipt: CashReceipt, user, reason: str) -> CashReceipt:
     """Storno: Gegenbuchung und neues PDF mit Vermerk. Die Quittung bleibt erhalten."""
-    from billing import pdf
-    from billing import services as billing_services
 
     receipt = CashReceipt.objects.select_for_update().get(pk=receipt.pk)
     if receipt.status != CashReceipt.Status.FINAL:
@@ -287,13 +281,12 @@ def cancel(receipt: CashReceipt, user, reason: str) -> CashReceipt:
     if receipt.payment_id:
         # Die Rechnung ist wieder offen; Buchung und Beleg bleiben, die Gegenbuchung gleicht aus
         invoice = receipt.payment.invoice
-        billing_services.lock_invoice(invoice)
-        from billing.advances import ensure_unallocated
+        rechnungen.rechnungen().lock_invoice(invoice)
 
-        ensure_unallocated(invoice)
+        rechnungen.rechnungen().ensure_unallocated(invoice)
         receipt.payment.delete()
         receipt.payment = None
-        billing_services._update_paid(invoice)
+        rechnungen.rechnungen().update_paid(invoice)
     year = org.fiscal_year_of(today)
     counter = Booking(
         organization=org,
@@ -328,9 +321,9 @@ def cancel(receipt: CashReceipt, user, reason: str) -> CashReceipt:
     receipt.cancel_reason = reason[:300]
     receipt.cancelled_at = timezone.now()
     receipt.cancelled_by = user
-    content = pdf.render_cash_receipt(receipt, cancelled=True)
+    content = quittung_pdf.render_cash_receipt(receipt, cancelled=True)
     receipt.cancel_document, receipt.cancel_sha256 = _store_pdf(
-        receipt, counter, content, pdf.cash_receipt_filename(receipt, cancelled=True), user
+        receipt, counter, content, quittung_pdf.cash_receipt_filename(receipt, cancelled=True), user
     )
     receipt.save()
     return receipt
@@ -338,11 +331,12 @@ def cancel(receipt: CashReceipt, user, reason: str) -> CashReceipt:
 
 def document_bytes(receipt: CashReceipt) -> tuple[bytes, str]:
     """Gespeichertes PDF (bei Storno das mit Vermerk), sonst die Entwurfsvorschau."""
-    from billing import pdf
 
     doc = receipt.cancel_document or receipt.document
     if doc is None:
-        return pdf.render_cash_receipt(receipt), pdf.cash_receipt_filename(receipt)
+        return quittung_pdf.render_cash_receipt(receipt), quittung_pdf.cash_receipt_filename(
+            receipt
+        )
     with doc.file.open("rb") as fh:
         return fh.read(), doc.name
 
@@ -384,12 +378,11 @@ def invoice_draft_values(org, invoice, data: dict) -> dict:
     """Angaben für den Quittungsentwurf zur Barzahlung einer Rechnung (ohne Betrag: der Rest)."""
     from rest_framework import serializers
 
-    from billing.models import Invoice
-    from billing.services import settings_for
+    Invoice = rechnungen.invoice_model()
 
     if invoice.status != Invoice.Status.OPEN or invoice.outstanding <= 0:
         raise serializers.ValidationError(gettext("Die Rechnung ist nicht offen."))
-    cfg = settings_for(org)
+    cfg = rechnungen.rechnungen().settings_for(org)
     if cfg.category is None:
         raise serializers.ValidationError(
             gettext(

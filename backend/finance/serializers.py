@@ -7,10 +7,10 @@ from django.utils.translation import gettext, gettext_lazy
 from rest_framework import serializers
 
 from access.api_base import ModelCleanMixin
-from billing.models import BusinessPartner
 from members.models import Membership
 from organizations.models import Department
 
+from . import rechnungen
 from .models import Account, Booking, Category, Earmark, Project, ProjectSeries, Receipt
 
 
@@ -215,7 +215,7 @@ class BookingSerializer(ModelCleanMixin, serializers.ModelSerializer):
     project_name = serializers.CharField(source="project.name", read_only=True, default=None)
     # Geschäftspartner (konzepte/geschaeftspartner.md, P2)
     partner = OrgRelatedField(
-        queryset=BusinessPartner.objects.none(), allow_null=True, required=False
+        queryset=rechnungen.partner_model().objects.none(), allow_null=True, required=False
     )
     partner_name = serializers.CharField(source="partner.name", read_only=True, default=None)
     earmark = OrgRelatedField(queryset=Earmark.objects.none(), allow_null=True, required=False)
@@ -346,10 +346,9 @@ class BookingSerializer(ModelCleanMixin, serializers.ModelSerializer):
         }
 
     def get_member_name(self, obj) -> str | None:
-        from billing.units import visible_membership
 
         # Zahlung im Arbeitsbereich einer Untereinheit: Mitglied liegt darüber
-        membership = visible_membership(obj)
+        membership = rechnungen.rechnungen().visible_membership(obj)
         if membership is None:
             return None
         p = membership.person

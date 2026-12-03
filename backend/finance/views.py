@@ -20,7 +20,7 @@ from audit.log import diff, record, snapshot
 from members.personsearch import name_ids
 from organizations.models import Organization
 
-from . import booking_rules, services
+from . import booking_rules, rechnungen, services
 from .models import (
     Account,
     BankLine,
@@ -165,7 +165,7 @@ class CategoryViewSet(FinanceMixin, AuditMixin, viewsets.ModelViewSet):
         return {"organization": self.org}
 
     def _reasons(self, category: Category) -> list[str]:
-        from billing.models import BillingSettings
+        BillingSettings = rechnungen.settings_model()
 
         reasons = []
         count = category.bookings.count()
@@ -382,7 +382,7 @@ class BookingViewSet(FinanceMixin, AuditMixin, _ProtectedDeleteMixin, viewsets.M
             names.values(), key=lambda e: (-e["same"], -e["count"], e["name"].casefold())
         )
         # Geschäftspartner zuerst (P2), mit Standardkategorie; frühere Freitexte danach
-        from billing.models import BusinessPartner
+        BusinessPartner = rechnungen.partner_model()
 
         partners = []
         taken = set()

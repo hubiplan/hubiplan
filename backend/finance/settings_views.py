@@ -18,7 +18,7 @@ from access.modules import module_on
 from audit.log import record
 from organizations.models import Organization
 
-from . import retention, services, tax
+from . import rechnungen, retention, services, tax
 from .models import (
     ReopenedClosing,
     TaxArea,
@@ -134,7 +134,7 @@ class FinanceSettingsView(FinanceMixin, APIView):
     def _vat_registered(self, request):
         """Umsatzsteuerpflichtig (kein Kleinunternehmer); dieselbe Angabe wie „Umsatzsteuer
         auf Rechnungen ausweisen“ in den Rechnungseinstellungen."""
-        from billing.models import BillingSettings
+        BillingSettings = rechnungen.settings_model()
 
         value = request.data.get("vat_registered")
         if not isinstance(value, bool):

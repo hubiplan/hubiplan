@@ -14,13 +14,17 @@ class BillingConfig(AppConfig):
             auskunft,
             finanzdaten,
             gobd_export,
+            kasse,
             loeschung,
             net_assets,
             open_tasks,
             retention,
+            setup,
         )
 
         finanzdaten.register()
+        setup.register()
+        kasse.register()
 
         auskunft.register()
         gobd_export.register()

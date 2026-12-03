@@ -18,6 +18,7 @@ from django.utils.translation import gettext, gettext_lazy
 
 from access.catalog import BILLING_VIEW, effective
 from finance import services as finance_services
+from finance.betraege import included_vat
 from finance.models import Booking, CashReceipt
 from members.honorary import adjusted_fee
 from members.models import (
@@ -1607,14 +1608,6 @@ def build_federation_run(run: FeeRun, user) -> dict:
 
 
 # --- Umsatzsteuer ---
-
-
-def included_vat(gross: Decimal, rate: Decimal) -> Decimal:
-    """Enthaltene Umsatzsteuer eines Bruttobetrags, kaufmännisch auf Cent gerundet.
-
-    Gemeinsam für Rechnungen und Quittungen (Audit 31.10. FIN31-06: vorher rundete die
-    Quittung einen halben Cent ab, die Rechnung auf)."""
-    return (gross * rate / (Decimal(100) + rate)).quantize(CENT, ROUND_HALF_UP)
 
 
 def vat_breakdown(invoice: Invoice) -> list[dict]:

@@ -307,3 +307,15 @@ def test_antwortdomain_der_termineinladungen_ist_angemeldet():
     from events import imip
 
     assert imip._domains is inbound.domains
+
+
+def test_rechnungen_sind_bei_der_kasse_angemeldet():
+    # Fehlte die Anmeldung, scheiterten Bankabgleich und Quittungen zu Rechnungen
+    from billing.models import BillingSettings, Invoice, Mandate
+    from finance import rechnungen
+
+    assert rechnungen.rechnungen() is not None
+    assert rechnungen.invoice_model() is Invoice
+    assert rechnungen.settings_model() is BillingSettings
+    assert rechnungen.mandate_model() is Mandate
+    assert setup_status._parts["billing"] is not None

@@ -23,7 +23,7 @@ NOT_IN_TASKS = {"/einstellungen/impressum"}
 # Einrichtungspunkte der Fachmodule: Jedes Modul meldet seine Punkte in seiner ``apps.py`` an
 # (docs/architektur.md, „Schichten“), statt dass dieser Bereich die Module importiert.
 # Die Reihenfolge ist die der Übersicht.
-ORDER = ("places", "members", "events", "finance")
+ORDER = ("places", "members", "events", "finance", "billing")
 _parts: dict = {}
 
 

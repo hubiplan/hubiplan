@@ -27,7 +27,7 @@ from core.versioning import lock_and_check
 from members.models import Membership
 from members.personsearch import name_ids
 
-from . import quittung, signature
+from . import quittung, rechnungen, signature
 from .models import Account, CashReceipt, Category, Project
 from .serializers import OrgRelatedField
 from .views import BookingPagination, FinanceMixin
@@ -486,7 +486,7 @@ class CashReceiptViewSet(
     @transaction.atomic
     def from_invoice(self, request, org_id: int, invoice_id: str):
         """Entwurf zur Barzahlung einer Rechnung: ``{account, amount?}`` (ohne Betrag: Rest)."""
-        from billing.models import Invoice
+        Invoice = rechnungen.invoice_model()
 
         if "billing" not in (self.org.enabled_modules or []):
             raise serializers.ValidationError(gettext("Beiträge sind nicht freigeschaltet."))
