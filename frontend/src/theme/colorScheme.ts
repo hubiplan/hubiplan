@@ -7,7 +7,8 @@
 import { setThemeScheme } from './theme.ts'
 import type { Scheme } from './theme.ts'
 
-export type ColorSchemeChoice = 'auto' | 'light' | 'dark'
+import type { ColorSchemeChoice } from '../api/typen.ts'
+export type { ColorSchemeChoice }
 
 const KEY = 'hubiplan.darstellung'
 const CHOICES: readonly ColorSchemeChoice[] = ['auto', 'light', 'dark']

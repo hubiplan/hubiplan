@@ -350,14 +350,8 @@ export function debitChecks(input: DebitInput): CheckItem[] {
 
 // --- vor dem Jahresabschluss ---
 
-export interface ClosingInput {
-  bookings: number
-  without_receipt: number
-  tax_areas_enabled: boolean
-  categories_without_area: number
-  open_invoices?: number
-  unbooked_debit_runs?: number
-}
+import type { ClosingInput } from '../api/typen.ts'
+export type { ClosingInput }
 
 export function closingChecks(c: ClosingInput): CheckItem[] {
   const items: CheckItem[] = []

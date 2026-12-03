@@ -1,6 +1,6 @@
 // Darstellung der Web-App am eigenen Konto: wie Gerät, hell oder dunkel (X-02).
 import { api } from './client.ts'
-import type { ColorSchemeChoice } from '../theme/colorScheme.ts'
+import type { ColorSchemeChoice } from './typen.ts'
 
 export interface AppearanceData {
   color_scheme: ColorSchemeChoice

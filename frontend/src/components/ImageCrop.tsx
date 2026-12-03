@@ -15,16 +15,8 @@ import { Alert } from './ui.tsx'
 import { t } from '../i18n/index.ts'
 
 /** Gewählter Ausschnitt in Prozent des (gedrehten) Originals, zum späteren Neuwählen */
-export interface CropArea {
-  x: number
-  y: number
-  width: number
-  height: number
-  /** Drehung in Grad (0, 90, 180, 270) */
-  rotation: number
-  /** Schlüssel des Formats, z. B. '1' oder '16:9' */
-  aspect?: string
-}
+import type { CropArea } from '../api/typen.ts'
+export type { CropArea }
 
 /** Ergebnis mit Ausschnitt: ``crop`` ist null bei „Unverändert übernehmen“. */
 export interface CropResult {

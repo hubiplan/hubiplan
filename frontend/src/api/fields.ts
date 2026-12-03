@@ -1,7 +1,7 @@
 import { t } from '../i18n/index.ts'
 // Zusatzfelder und Jubiläen (Meilenstein 4).
 import { api } from './client.ts'
-import type { DatePrecision } from '../components/forms.ts'
+import type { DatePrecision } from './typen.ts'
 
 export type FieldType = 'text' | 'number' | 'date' | 'bool' | 'choice' | 'yearrange'
 

@@ -3,7 +3,7 @@ import { api } from './client.ts'
 import type { Page } from './members.ts'
 
 export type { Page }
-import type { ClosingInput } from '../learning/checks.ts'
+import type { ClosingInput } from './typen.ts'
 import { locale, t } from '../i18n/index.ts'
 
 export type AccountKind = 'bank' | 'cash' | 'savings'

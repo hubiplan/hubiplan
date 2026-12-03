@@ -1,13 +1,11 @@
 // Zugänge: Abteilungsbereich, Mitgliederbereich, Anmeldelinks, Postausgang.
+import type { DatePrecision, DeptTerms, MenuLayout } from './typen.ts'
 import { t } from '../i18n/index.ts'
 import { api, listParams, request } from './client.ts'
 import type { ListQuery, Paged } from './client.ts'
 import type { CatalogModule, EffectiveTheme } from './orgs.ts'
-import type { MenuLayout } from '../menuLayout.ts'
 import type { MemberRow, Page } from './members.ts'
 export type { MemberRow, Page }
-import type { DeptTerms } from '../org/terms.ts'
-import type { DatePrecision } from '../components/forms.ts'
 
 export interface DeptSummary {
   id: number

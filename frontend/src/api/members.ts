@@ -2,7 +2,7 @@
 import { t } from '../i18n/index.ts'
 import { api, requestBlob } from './client.ts'
 import type { AuditEntry } from './orgs.ts'
-import type { DatePrecision } from '../components/forms.ts'
+import type { DatePrecision } from './typen.ts'
 import type { MemberHousehold } from './households.ts'
 
 /** Ob eine Mitgliedsart gelöscht werden kann oder nur archiviert, und warum. */

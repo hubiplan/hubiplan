@@ -26,6 +26,22 @@ describe('Schichten der Web-Oberfläche', () => {
     expect(gefunden, 'Aufruf in eine Datei unter api/ verlegen').toEqual([])
   })
 
+  it('api/ bindet nur api/ und die Übersetzung ein, keine Oberflächenteile', () => {
+    const gefunden: string[] = []
+    for (const [pfad, text] of Object.entries(QUELLEN)) {
+      if (!pfad.startsWith('../api/')) continue
+      for (const treffer of ohneKommentare(text).matchAll(/from\s+'(\.\.?\/[^']+)'/g)) {
+        const ziel = treffer[1]
+        if (ziel.startsWith('./') || ziel.startsWith('../i18n/')) continue
+        gefunden.push(`${pfad.replace('../', '')}: ${ziel}`)
+      }
+    }
+    expect(
+      gefunden,
+      'Gemeinsame Formen nach api/typen.ts, Oberflächenteile geben sie weiter',
+    ).toEqual([])
+  })
+
   it('Rechte stehen als PERM.… im Code, nicht als Text', () => {
     const codes = new Set<string>(Object.values(PERM))
     const gefunden: string[] = []

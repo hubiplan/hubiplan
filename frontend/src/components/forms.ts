@@ -384,7 +384,8 @@ export function formatDateTime(value: string): string {
 }
 
 // Genauigkeit für Mitgliedschaften und Jubiläen, je Organisation bzw. Abteilung.
-export type DatePrecision = 'day' | 'month' | 'year'
+import type { DatePrecision } from '../api/typen.ts'
+export type { DatePrecision }
 
 export const DATE_PRECISION_WORD: Record<DatePrecision, string> = {
   get day() {

@@ -1,10 +1,8 @@
+import type { DatePrecision, DeptTerms, MenuLayout } from './typen.ts'
 import { t } from '../i18n/index.ts'
-import type { MenuLayout } from '../menuLayout.ts'
 // Organisationen, Abteilungen, Rollen, Erscheinungsbild, Protokoll, Plattform.
 import { api, listParams } from './client.ts'
 import type { ListQuery, Paged } from './client.ts'
-import type { DeptTerms } from '../org/terms.ts'
-import type { DatePrecision } from '../components/forms.ts'
 
 export type OrgType = 'platform' | 'federation' | 'club' | 'unit'
 

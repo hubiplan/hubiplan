@@ -11,20 +11,8 @@ import type { AppModule } from './modules.tsx'
 import { lang, t } from './i18n/index.ts'
 import { EXTRA_ICONS, svgIcon } from './menuIcons.tsx'
 
-export interface MenuLayoutArea {
-  id: string
-  label?: string
-  label_en?: string
-  /** Kennung eines Bereichs oder Menüpunkts, dessen Zeichen der Bereich trägt */
-  icon?: string
-}
-
-export interface MenuLayout {
-  v: 1
-  areas: MenuLayoutArea[]
-  /** Nur Abweichungen: Menüpunkt → Bereich */
-  items: Record<string, string>
-}
+import type { MenuLayout, MenuLayoutArea } from './api/typen.ts'
+export type { MenuLayout, MenuLayoutArea }
 
 export const MAX_AREAS = 12
 export const MIN_AREAS = 2
