@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import datetime
 import re
+from dataclasses import dataclass
+from functools import partial
 
 from django.utils import timezone
 from django.utils.translation import gettext, gettext_noop
@@ -25,105 +27,233 @@ from events.recurrence import occurrences
 from members.models import Membership
 from places.models import Place
 
-# Eigene Abschnitte: Art → Name in der Verwaltung
-KINDS = {
-    "text": "Text",
-    "text_image": "Text mit Bild",
-    "banner": "Banner",
-    "buttons": "Knopfleiste",
-    "tiles": "Kacheln",
-    "event": "Hervorgehobener Termin",
-    "album": "Album-Auszug",
-    "quote": "Zitat",
-    "contacts": "Ansprechpartner",
-    # Weitere Arten (Ralf 10.11.2026 „alle 9“)
-    "faq": "Häufige Fragen",
-    "partners": "Partner und Sponsoren",
-    "directions": "Anfahrt",
-    "event_list": "Termine einer Art",
-    "document": "Dokument zum Herunterladen",
-    "video": "Video als Link",
-    "chronicle": "Auszug aus der Chronik",
-    "facts": "Zahlen auf einen Blick",
-    "divider": "Trenner",
-    # Ralf 14.11.2026: laufender Zähler bis zu einem Termin oder Zeitpunkt
-    "countdown": "Countdown",
-    # Ralf 14.11.2026: weitere Arten (Inhalte ohne Datenbezug)
-    "join": "Mitglied werden",
-    "donation": "Spendenaufruf",
-    "hours": "Öffnungs- und Trainingszeiten",
-    "columns": "Zwei Spalten",
-    "table": "Tabelle",
-    "timeline": "Zeitstrahl",
-    "program": "Programm",
-    "callout": "Hinweis-Kasten",
-    "accordion": "Aufklappbare Abschnitte",
-    "images": "Bilder",
-    "downloads": "Download-Liste",
-    # Ralf 14.11.2026: weitere Arten mit Daten aus HUBIplan
-    "unit_honors": "Würdenträger einer Untereinheit",
-    "competition": "Ergebnisse eines Wettbewerbs",
-    "albums": "Galerie-Übersicht",
-    "posts": "Neueste Beiträge",
-    "app": "Mitgliederbereich und App",
-    "live_facts": "Zahlen aus HUBIplan",
-}
-KIND_HINTS = {
-    "text": "Überschrift und Text",
-    "text_image": "Überschrift, Text und ein Bild daneben, darüber oder darunter",
-    "banner": "ein breites Bild, auf Wunsch mit einer Zeile darauf",
-    "buttons": "ein bis drei Knöpfe zu Seiten, zum Kontakt oder nach außen",
-    "tiles": "zwei bis sechs Kacheln mit Bild, Titel, Ziel und auf Wunsch einem Knopf",
-    "event": (
-        "ein Termin groß mit „noch N Tage“, bei öffentlicher Anmeldung mit Preisen und "
-        "Anmeldeknopf; verschwindet danach"
+
+@dataclass(frozen=True)
+class Art:
+    """Eine Art eigener Abschnitte. Prüfen und Zeigen stehen als ``_pruefe_<art>`` und
+    ``_zeige_<art>`` weiter unten (``PRUEFEN``, ``ZEIGEN``)."""
+
+    name: str  # in der Verwaltung
+    hinweis: str = ""  # Erklärung unter dem Namen
+    bereich: str = ""  # Bereich der Webseite, der eingeschaltet sein muss
+    felder: str = ""  # Felder in ``data``, als Hilfe für den Assistenten (KI-Verbindung)
+    nur_seite: bool = False  # nur auf Textseiten (G6), nicht auf der Startseite
+
+
+# Eigene Abschnitte: Art → Beschreibung. Eine neue Art beginnt hier.
+ARTEN: dict[str, Art] = {
+    "text": Art("Text", hinweis="Überschrift und Text", felder="title, text (Markdown)"),
+    "text_image": Art(
+        "Text mit Bild",
+        hinweis="Überschrift, Text und ein Bild daneben, darüber oder darunter",
+        felder=(
+            "title, text (Markdown), image (Bildnummer), side (left|right|top|bottom: Bild links, "
+            "rechts, über oder unter dem Text), size (small|half; bei top/bottom: klein oder ganze "
+            "Breite)"
+        ),
     ),
-    "album": "vier bis acht Bilder aus einem Album der Galerie",
-    "quote": "ein kurzer Text mit Namen",
-    "contacts": "ein bis vier Rollen mit Foto, Name und „Nachricht schreiben“",
-    "faq": "Fragen mit Antworten zum Aufklappen",
-    "partners": "Logos mit Link, z. B. Unterstützer und Sponsoren",
-    "directions": "Anschrift eines Orts mit „Route planen“",
-    "event_list": "die nächsten Termine einer Kategorie",
-    "document": "eine Datei aus Webseite › Dokumente als Knopf",
-    "video": "Vorschaubild mit Link zum Video, ohne Einbettung",
-    "chronicle": "die neuesten Einträge der Zeitleiste",
-    "facts": "zwei bis sechs Zahlen mit kurzem Text",
-    "divider": "Linie oder Abstand zwischen Abschnitten",
-    "countdown": "Tage, Stunden, Minuten und Sekunden bis zu einem Termin oder Zeitpunkt",
-    "join": "kurzer Werbetext mit Knopf zum Online-Mitgliedsantrag",
-    "donation": "Spendenzweck, Bankverbindung und auf Wunsch ein Fortschrittsbalken",
-    "hours": "Wochentage mit Uhrzeiten, z. B. für Training oder Probe",
-    "columns": "zwei Textblöcke nebeneinander",
-    "table": "eine einfache Tabelle mit Kopfzeile",
-    "timeline": "eigene Stationen mit Zeitangabe und Text",
-    "program": "Ablauf einer Veranstaltung mit Tagen und Uhrzeiten",
-    "callout": "farbiger Kasten für Info, Achtung oder Erfolg",
-    "accordion": "Überschriften mit Text zum Aufklappen",
-    "images": "ein bis acht eigene Bilder mit Bildunterschrift",
-    "downloads": "mehrere Dateien aus Webseite › Dokumente als Liste",
-    "unit_honors": "die aktuellen Würdenträger einer Untereinheit",
-    "competition": "Sieger und Stand eines bestimmten Wettbewerbs",
-    "albums": "die ersten Alben der Galerie als Kacheln",
-    "posts": "die neuesten eigenen Beiträge und die aus Instagram und Facebook",
-    "app": "Knopf zum Mitgliederbereich, QR-Code und Hinweis auf die App",
-    "live_facts": "Mitgliederzahl, Jahre seit der Gründung und Untereinheiten, immer aktuell",
+    "banner": Art(
+        "Banner",
+        hinweis="ein breites Bild, auf Wunsch mit einer Zeile darauf",
+        felder="image (Bildnummer), line, height (low|high)",
+    ),
+    "buttons": Art(
+        "Knopfleiste",
+        hinweis="ein bis drei Knöpfe zu Seiten, zum Kontakt oder nach außen",
+        felder="title, buttons [{label, target}] (höchstens 3), align (left|center|right)",
+    ),
+    "tiles": Art(
+        "Kacheln",
+        hinweis="zwei bis sechs Kacheln mit Bild, Titel, Ziel und auf Wunsch einem Knopf",
+        felder=(
+            "title, tiles [{title, text, image, target, button}] (2–6), columns (2|3); button: "
+            "Knopftext unten in der Kachel, nur mit target (dann ist der Titel kein Link)"
+        ),
+    ),
+    "event": Art(
+        "Hervorgehobener Termin",
+        hinweis=(
+            "ein Termin groß mit „noch N Tage“, bei öffentlicher Anmeldung mit Preisen und "
+            "Anmeldeknopf; verschwindet danach"
+        ),
+        bereich="events",
+        felder="title, event (Terminnummer aus auswahl.events)",
+    ),
+    "album": Art(
+        "Album-Auszug",
+        hinweis="vier bis acht Bilder aus einem Album der Galerie",
+        bereich="gallery",
+        felder="title, album (Albumnummer), count (4–8)",
+    ),
+    "quote": Art("Zitat", hinweis="ein kurzer Text mit Namen", felder="text, name"),
+    "contacts": Art(
+        "Ansprechpartner",
+        hinweis="ein bis vier Rollen mit Foto, Name und „Nachricht schreiben“",
+        felder="title, roles [Rollennummern] (höchstens 4)",
+    ),
+    "faq": Art(
+        "Häufige Fragen",
+        hinweis="Fragen mit Antworten zum Aufklappen",
+        felder="title, items [{question, answer}] (höchstens 12)",
+    ),
+    "partners": Art(
+        "Partner und Sponsoren",
+        hinweis="Logos mit Link, z. B. Unterstützer und Sponsoren",
+        felder="title, items [{name, image, url}] (höchstens 12)",
+    ),
+    "directions": Art(
+        "Anfahrt",
+        hinweis="Anschrift eines Orts mit „Route planen“",
+        felder="title, place (Ortsnummer), text",
+    ),
+    "event_list": Art(
+        "Termine einer Art",
+        hinweis="die nächsten Termine einer Kategorie",
+        bereich="events",
+        felder="title, category (Kategorienummer), count (2–10)",
+    ),
+    "document": Art(
+        "Dokument zum Herunterladen",
+        hinweis="eine Datei aus Webseite › Dokumente als Knopf",
+        felder="title, document (Dokumentnummer), label",
+    ),
+    "video": Art(
+        "Video als Link",
+        hinweis="Vorschaubild mit Link zum Video, ohne Einbettung",
+        felder="title, url, image (Bildnummer), text",
+    ),
+    "chronicle": Art(
+        "Auszug aus der Chronik",
+        hinweis="die neuesten Einträge der Zeitleiste",
+        bereich="history",
+        felder="title, count (2–6)",
+    ),
+    "facts": Art(
+        "Zahlen auf einen Blick",
+        hinweis="zwei bis sechs Zahlen mit kurzem Text",
+        felder="title, items [{value, label}] (2–6)",
+    ),
+    "divider": Art(
+        "Trenner",
+        hinweis="Linie oder Abstand zwischen Abschnitten",
+        felder="style (line|space), size (small|large)",
+    ),
+    "countdown": Art(
+        "Countdown",
+        hinweis="Tage, Stunden, Minuten und Sekunden bis zu einem Termin oder Zeitpunkt",
+        felder=(
+            "title, mode (event|date), event (Terminnummer aus auswahl.events, bei mode event), at "
+            "(Ortszeit JJJJ-MM-TTTHH:MM, bei mode date), text, after (hide|text), after_text"
+        ),
+    ),
+    "join": Art(
+        "Mitglied werden",
+        hinweis="kurzer Werbetext mit Knopf zum Online-Mitgliedsantrag",
+        bereich="join",
+        felder="title, text (Markdown), label (Knopf zum Online-Antrag; Bereich join muss an sein)",
+    ),
+    "donation": Art(
+        "Spendenaufruf",
+        hinweis="Spendenzweck, Bankverbindung und auf Wunsch ein Fortschrittsbalken",
+        felder=(
+            "title, text (Markdown), holder, iban, bic, purpose, goal (Euro, ganze Zahl), raised "
+            "(Euro), label, url (https://…, z. B. Spendenseite)"
+        ),
+    ),
+    "hours": Art(
+        "Öffnungs- und Trainingszeiten",
+        hinweis="Wochentage mit Uhrzeiten, z. B. für Training oder Probe",
+        felder="title, items [{day, time, note}] (höchstens 14), text",
+    ),
+    "columns": Art(
+        "Zwei Spalten",
+        hinweis="zwei Textblöcke nebeneinander",
+        felder="title, items [{title, text (Markdown)}] (genau 2)",
+    ),
+    "table": Art(
+        "Tabelle",
+        hinweis="eine einfache Tabelle mit Kopfzeile",
+        felder="title, head [Spaltenköpfe] (1–6), rows [[Zellen]] (höchstens 40), text",
+    ),
+    "timeline": Art(
+        "Zeitstrahl",
+        hinweis="eigene Stationen mit Zeitangabe und Text",
+        felder="title, items [{when, title, text}] (höchstens 12)",
+    ),
+    "program": Art(
+        "Programm",
+        hinweis="Ablauf einer Veranstaltung mit Tagen und Uhrzeiten",
+        felder="title, items [{day, time, text}] (höchstens 40, gleiche Tage hintereinander), text",
+    ),
+    "callout": Art(
+        "Hinweis-Kasten",
+        hinweis="farbiger Kasten für Info, Achtung oder Erfolg",
+        felder="title, text (Markdown), style (info|warning|success)",
+    ),
+    "accordion": Art(
+        "Aufklappbare Abschnitte",
+        hinweis="Überschriften mit Text zum Aufklappen",
+        felder="title, items [{title, text (Markdown)}] (höchstens 12)",
+    ),
+    "images": Art(
+        "Bilder",
+        hinweis="ein bis acht eigene Bilder mit Bildunterschrift",
+        felder=(
+            "title, items [{image (Bildnummer), caption}] (1–8; ein einzelnes Bild steht groß über "
+            "die ganze Breite), columns (2|3|4)"
+        ),
+    ),
+    "downloads": Art(
+        "Download-Liste",
+        hinweis="mehrere Dateien aus Webseite › Dokumente als Liste",
+        felder="title, documents [Dokumentnummern] (höchstens 10)",
+    ),
+    "unit_honors": Art(
+        "Würdenträger einer Untereinheit",
+        hinweis="die aktuellen Würdenträger einer Untereinheit",
+        bereich="honors",
+        felder="title, unit (Nummer aus auswahl.units)",
+    ),
+    "competition": Art(
+        "Ergebnisse eines Wettbewerbs",
+        hinweis="Sieger und Stand eines bestimmten Wettbewerbs",
+        felder="title, competition (Nummer aus auswahl.competitions), days (Frist)",
+    ),
+    "albums": Art(
+        "Galerie-Übersicht",
+        hinweis="die ersten Alben der Galerie als Kacheln",
+        bereich="gallery",
+        felder="title, count (2–8), days (Frist)",
+    ),
+    "posts": Art(
+        "Neueste Beiträge",
+        hinweis="die neuesten eigenen Beiträge und die aus Instagram und Facebook",
+        bereich="posts",
+        felder="title, count (1–6), channel (all|instagram|facebook), days (Frist)",
+    ),
+    "app": Art(
+        "Mitgliederbereich und App",
+        hinweis="Knopf zum Mitgliederbereich, QR-Code und Hinweis auf die App",
+        felder="title, text (Markdown), qr (true|false), store (true|false)",
+    ),
+    "live_facts": Art(
+        "Zahlen aus HUBIplan",
+        hinweis="Mitgliederzahl, Jahre seit der Gründung und Untereinheiten, immer aktuell",
+        felder="title, items [{fact (members|years|units), label (optional)}]",
+    ),
+    "cover": Art(
+        "Titelbild",
+        hinweis="ein schmales Bild über der Überschrift der Seite",
+        nur_seite=True,
+    ),
 }
-# Nur auf Textseiten (G6): Titelbild, ein schmales Bild über der Überschrift, höchstens eins
-PAGE_KINDS = {"cover": "Titelbild"}
-PAGE_KIND_HINTS = {"cover": "ein schmales Bild über der Überschrift der Seite"}
+KINDS = {k: a.name for k, a in ARTEN.items() if not a.nur_seite}
+KIND_HINTS = {k: a.hinweis for k, a in ARTEN.items() if a.hinweis and not a.nur_seite}
+PAGE_KINDS = {k: a.name for k, a in ARTEN.items() if a.nur_seite}
+PAGE_KIND_HINTS = {k: a.hinweis for k, a in ARTEN.items() if a.hinweis and a.nur_seite}
 ALL_KINDS = {**KINDS, **PAGE_KINDS}
 # Welcher Bereich der Webseite eingeschaltet sein muss
-KIND_NEEDS_BLOCK = {
-    "event": "events",
-    "album": "gallery",
-    "event_list": "events",
-    "chronicle": "history",
-    "join": "join",
-    "unit_honors": "honors",
-    "albums": "gallery",
-    "posts": "posts",
-}
+KIND_NEEDS_BLOCK = {k: a.bereich for k, a in ARTEN.items() if a.bereich}
 
 # Wie lange etwas als aktuell gilt (Ralf 14.11.2026): Tage nach dem Wettbewerb, Album oder
 # Beitrag; ``None`` heißt immer. Gilt für den festen Baustein „Aktuelle Ergebnisse“ und die
@@ -396,352 +526,426 @@ def _url(value) -> str:
     return url
 
 
+def _pruefe_text(data: dict, refs: dict, title: str) -> dict:
+    return {"title": title, "text": _text(data.get("text"), TEXT_MAX, gettext("Text"))}
+
+
+def _pruefe_text_image(data: dict, refs: dict, title: str) -> dict:
+    return {
+        "title": title,
+        "text": _text(data.get("text"), TEXT_MAX, gettext("Text")),
+        "image": _ref(data.get("image"), refs["images"]),
+        "side": _choice(data.get("side"), ("left", "right", "top", "bottom"), "right"),
+        "size": _choice(data.get("size"), ("small", "half"), "half"),
+        # #491: Bildplatz ohne Bild im Entwurf, mit Notiz für die Vorschau
+        "image_note": _text(data.get("image_note"), NOTE_MAX, gettext("Notiz zum Bild")),
+    }
+
+
+def _pruefe_banner(data: dict, refs: dict, title: str) -> dict:
+    return {
+        "image": _ref(data.get("image"), refs["images"]),
+        "line": _text(data.get("line"), TITLE_MAX, gettext("Zeile")),
+        "height": _choice(data.get("height"), ("low", "high"), "low"),
+    }
+
+
+def _pruefe_cover(data: dict, refs: dict, title: str) -> dict:
+    return {"image": _ref(data.get("image"), refs["images"])}
+
+
+def _pruefe_buttons(data: dict, refs: dict, title: str) -> dict:
+    items = data.get("buttons") if isinstance(data.get("buttons"), list) else []
+    if len(items) > 3:
+        raise Invalid(gettext("Höchstens drei Knöpfe."))
+    buttons = []
+    for b in items:
+        b = b if isinstance(b, dict) else {}
+        buttons.append(
+            {
+                "label": _text(b.get("label"), LABEL_MAX, gettext("Beschriftung")),
+                "target": _target(b.get("target"), refs),
+            }
+        )
+    return {
+        "title": title,
+        "buttons": buttons,
+        "align": _choice(data.get("align"), ("left", "center", "right"), "left"),
+    }
+
+
+def _pruefe_tiles(data: dict, refs: dict, title: str) -> dict:
+    items = data.get("tiles") if isinstance(data.get("tiles"), list) else []
+    if len(items) > 6:
+        raise Invalid(gettext("Höchstens sechs Kacheln."))
+    tiles = []
+    for k in items:
+        k = k if isinstance(k, dict) else {}
+        tiles.append(
+            {
+                "title": _text(k.get("title"), TITLE_MAX, gettext("Titel")),
+                "text": _text(k.get("text"), SHORT_MAX, gettext("Text")),
+                "image": _ref(k.get("image"), refs["images"]),
+                "target": _target(k.get("target"), refs),
+                # Webseite #115: Knopf unten in der Kachel (nur mit Ziel sichtbar)
+                "button": _text(k.get("button"), LABEL_MAX, gettext("Knopftext")),
+            }
+        )
+    columns = data.get("columns")
+    return {"title": title, "tiles": tiles, "columns": columns if columns in (2, 3) else 3}
+
+
+def _pruefe_event(data: dict, refs: dict, title: str) -> dict:
+    return {"title": title, "event": _ref(data.get("event"), refs["events"])}
+
+
+def _pruefe_album(data: dict, refs: dict, title: str) -> dict:
+    count = data.get("count")
+    return {
+        "title": title,
+        "album": _ref(data.get("album"), refs["albums"]),
+        "count": count if isinstance(count, int) and 4 <= count <= 8 else 4,
+    }
+
+
+def _pruefe_quote(data: dict, refs: dict, title: str) -> dict:
+    return {
+        "text": _text(data.get("text"), SHORT_MAX * 2, gettext("Zitat")),
+        "name": _text(data.get("name"), TITLE_MAX, gettext("Name")),
+    }
+
+
+def _pruefe_faq(data: dict, refs: dict, title: str) -> dict:
+    items = _items(data, 12, gettext("Höchstens zwölf Fragen."))
+    return {
+        "title": title,
+        "items": [
+            {
+                "question": _text(i.get("question"), TITLE_MAX, gettext("Frage")),
+                "answer": _text(i.get("answer"), TEXT_MAX // 5, gettext("Antwort")),
+            }
+            for i in items
+        ],
+    }
+
+
+def _pruefe_partners(data: dict, refs: dict, title: str) -> dict:
+    items = _items(data, 12, gettext("Höchstens zwölf Partner."))
+    return {
+        "title": title,
+        "items": [
+            {
+                "name": _text(i.get("name"), LABEL_MAX * 2, gettext("Name")),
+                "image": _ref(i.get("image"), refs["images"]),
+                "url": _url(i.get("url")),
+            }
+            for i in items
+        ],
+    }
+
+
+def _pruefe_directions(data: dict, refs: dict, title: str) -> dict:
+    return {
+        "title": title,
+        "place": _ref(data.get("place"), refs["places"]),
+        "text": _text(data.get("text"), SHORT_MAX * 2, gettext("Text")),
+    }
+
+
+def _pruefe_event_list(data: dict, refs: dict, title: str) -> dict:
+    count = data.get("count")
+    return {
+        "title": title,
+        "category": _ref(data.get("category"), refs["categories"]),
+        "count": count if isinstance(count, int) and 2 <= count <= 10 else 4,
+    }
+
+
+def _pruefe_document(data: dict, refs: dict, title: str) -> dict:
+    return {
+        "title": title,
+        "document": _ref(data.get("document"), refs["documents"]),
+        "label": _text(data.get("label"), LABEL_MAX, gettext("Beschriftung")),
+    }
+
+
+def _pruefe_video(data: dict, refs: dict, title: str) -> dict:
+    return {
+        "title": title,
+        "url": _url(data.get("url")),
+        "image": _ref(data.get("image"), refs["images"]),
+        "text": _text(data.get("text"), SHORT_MAX, gettext("Text")),
+    }
+
+
+def _pruefe_chronicle(data: dict, refs: dict, title: str) -> dict:
+    count = data.get("count")
+    return {"title": title, "count": count if isinstance(count, int) and 2 <= count <= 6 else 3}
+
+
+def _pruefe_facts(data: dict, refs: dict, title: str) -> dict:
+    items = _items(data, 6, gettext("Höchstens sechs Zahlen."))
+    return {
+        "title": title,
+        "items": [
+            {
+                "value": _text(i.get("value"), 20, gettext("Zahl")),
+                "label": _text(i.get("label"), LABEL_MAX, gettext("Text")),
+            }
+            for i in items
+        ],
+    }
+
+
+def _pruefe_divider(data: dict, refs: dict, title: str) -> dict:
+    return {
+        "style": _choice(data.get("style"), ("line", "space"), "line"),
+        "size": _choice(data.get("size"), ("small", "large"), "small"),
+    }
+
+
+def _pruefe_countdown(data: dict, refs: dict, title: str) -> dict:
+    mode = _choice(data.get("mode"), ("event", "date"), "event")
+    return {
+        "title": title,
+        "mode": mode,
+        "event": _ref(data.get("event"), refs["events"]) if mode == "event" else None,
+        "at": _local_time(data.get("at")) if mode == "date" else "",
+        "text": _text(data.get("text"), SHORT_MAX, gettext("Text")),
+        "after": _choice(data.get("after"), ("hide", "text"), "hide"),
+        "after_text": _text(data.get("after_text"), SHORT_MAX, gettext("Text nach Ablauf")),
+    }
+
+
+def _pruefe_join(data: dict, refs: dict, title: str) -> dict:
+    return {
+        "title": title,
+        "text": _text(data.get("text"), TEXT_MAX // 5, gettext("Text")),
+        "label": _text(data.get("label"), LABEL_MAX, gettext("Beschriftung")),
+    }
+
+
+def _pruefe_donation(data: dict, refs: dict, title: str) -> dict:
+    return {
+        "title": title,
+        "text": _text(data.get("text"), TEXT_MAX // 5, gettext("Text")),
+        "holder": _text(data.get("holder"), LABEL_MAX * 2, gettext("Kontoinhaber")),
+        "iban": _iban(data.get("iban")),
+        "bic": _text(data.get("bic"), 11, gettext("BIC")),
+        "purpose": _text(data.get("purpose"), LABEL_MAX * 2, gettext("Verwendungszweck")),
+        "goal": _amount(data.get("goal")),
+        "raised": _amount(data.get("raised")),
+        "label": _text(data.get("label"), LABEL_MAX, gettext("Beschriftung")),
+        "url": _url(data.get("url")),
+    }
+
+
+def _pruefe_hours(data: dict, refs: dict, title: str) -> dict:
+    items = _items(data, 14, gettext("Höchstens 14 Zeilen."))
+    return {
+        "title": title,
+        "items": [
+            {
+                "day": _text(i.get("day"), LABEL_MAX, gettext("Tag")),
+                "time": _text(i.get("time"), LABEL_MAX, gettext("Uhrzeit")),
+                "note": _text(i.get("note"), LABEL_MAX * 2, gettext("Hinweis")),
+            }
+            for i in items
+        ],
+        "text": _text(data.get("text"), SHORT_MAX, gettext("Text")),
+    }
+
+
+def _pruefe_columns(data: dict, refs: dict, title: str) -> dict:
+    items = _items(data, 2, gettext("Höchstens zwei Spalten."))
+    items += [{}] * (2 - len(items))
+    return {
+        "title": title,
+        "items": [
+            {
+                "title": _text(i.get("title"), TITLE_MAX, gettext("Überschrift")),
+                "text": _text(i.get("text"), TEXT_MAX // 2, gettext("Text")),
+            }
+            for i in items
+        ],
+    }
+
+
+def _pruefe_table(data: dict, refs: dict, title: str) -> dict:
+    head = data.get("head") if isinstance(data.get("head"), list) else []
+    if not 1 <= len(head) <= 6:
+        raise Invalid(gettext("Eine Tabelle hat eine bis sechs Spalten."))
+    rows = data.get("rows") if isinstance(data.get("rows"), list) else []
+    if len(rows) > 40:
+        raise Invalid(gettext("Höchstens 40 Zeilen."))
+    cell = gettext("Zelle")
+    return {
+        "title": title,
+        "head": [_text(h, LABEL_MAX, cell) for h in head],
+        "rows": [
+            [
+                _text(r[c] if isinstance(r, list) and c < len(r) else "", LABEL_MAX * 2, cell)
+                for c in range(len(head))
+            ]
+            for r in rows
+        ],
+        "text": _text(data.get("text"), SHORT_MAX, gettext("Text")),
+    }
+
+
+def _pruefe_timeline(data: dict, refs: dict, title: str) -> dict:
+    items = _items(data, 12, gettext("Höchstens zwölf Stationen."))
+    return {
+        "title": title,
+        "items": [
+            {
+                "when": _text(i.get("when"), LABEL_MAX, gettext("Zeitangabe")),
+                "title": _text(i.get("title"), TITLE_MAX, gettext("Titel")),
+                "text": _text(i.get("text"), SHORT_MAX, gettext("Text")),
+            }
+            for i in items
+        ],
+    }
+
+
+def _pruefe_program(data: dict, refs: dict, title: str) -> dict:
+    items = _items(data, 40, gettext("Höchstens 40 Programmpunkte."))
+    return {
+        "title": title,
+        "items": [
+            {
+                "day": _text(i.get("day"), LABEL_MAX, gettext("Tag")),
+                "time": _text(i.get("time"), 20, gettext("Uhrzeit")),
+                "text": _text(i.get("text"), SHORT_MAX, gettext("Programmpunkt")),
+            }
+            for i in items
+        ],
+        "text": _text(data.get("text"), SHORT_MAX, gettext("Text")),
+    }
+
+
+def _pruefe_callout(data: dict, refs: dict, title: str) -> dict:
+    return {
+        "title": title,
+        "text": _text(data.get("text"), TEXT_MAX // 5, gettext("Text")),
+        "style": _choice(data.get("style"), ("info", "warning", "success"), "info"),
+    }
+
+
+def _pruefe_accordion(data: dict, refs: dict, title: str) -> dict:
+    items = _items(data, 12, gettext("Höchstens zwölf Abschnitte."))
+    return {
+        "title": title,
+        "items": [
+            {
+                "title": _text(i.get("title"), TITLE_MAX, gettext("Überschrift")),
+                "text": _text(i.get("text"), TEXT_MAX // 2, gettext("Text")),
+            }
+            for i in items
+        ],
+    }
+
+
+def _pruefe_images(data: dict, refs: dict, title: str) -> dict:
+    items = _items(data, 8, gettext("Höchstens acht Bilder."))
+    columns = data.get("columns")
+    return {
+        "title": title,
+        "items": [
+            {
+                "image": _ref(i.get("image"), refs["images"]),
+                "caption": _text(i.get("caption"), SHORT_MAX // 2, gettext("Bildunterschrift")),
+                "note": _text(i.get("note"), NOTE_MAX, gettext("Notiz zum Bild")),
+            }
+            for i in items
+        ],
+        "columns": columns if columns in (2, 3, 4) else 3,
+    }
+
+
+def _pruefe_downloads(data: dict, refs: dict, title: str) -> dict:
+    docs = data.get("documents") if isinstance(data.get("documents"), list) else []
+    if len(docs) > 10:
+        raise Invalid(gettext("Höchstens zehn Dokumente."))
+    result = []
+    for d in docs:
+        d = _ref(d, refs["documents"])
+        if d is not None and d not in result:
+            result.append(d)
+    return {"title": title, "documents": result}
+
+
+def _pruefe_unit_honors(data: dict, refs: dict, title: str) -> dict:
+    return {"title": title, "unit": _ref(data.get("unit"), refs["units"])}
+
+
+def _pruefe_competition(data: dict, refs: dict, title: str) -> dict:
+    return {
+        "title": title,
+        "competition": _ref(data.get("competition"), refs["competitions"]),
+        "days": clean_days(data.get("days")),
+    }
+
+
+def _pruefe_albums(data: dict, refs: dict, title: str) -> dict:
+    count = data.get("count")
+    return {
+        "title": title,
+        "count": count if isinstance(count, int) and 2 <= count <= 8 else 4,
+        "days": clean_days(data.get("days")),
+    }
+
+
+def _pruefe_posts(data: dict, refs: dict, title: str) -> dict:
+    count = data.get("count")
+    return {
+        "title": title,
+        "count": count if isinstance(count, int) and 1 <= count <= 6 else 3,
+        "channel": _choice(data.get("channel"), ("all", "own", "instagram", "facebook"), "all"),
+        "days": clean_days(data.get("days")),
+    }
+
+
+def _pruefe_app(data: dict, refs: dict, title: str) -> dict:
+    return {
+        "title": title,
+        "text": _text(data.get("text"), TEXT_MAX // 5, gettext("Text")),
+        "qr": data.get("qr") is not False,
+        "store": data.get("store") is not False,
+    }
+
+
+def _pruefe_live_facts(data: dict, refs: dict, title: str) -> dict:
+    items = data.get("items") if isinstance(data.get("items"), list) else []
+    if len(items) > len(LIVE_FACTS):
+        raise Invalid(gettext("Jede Zahl nur einmal."))
+    result = []
+    for i in items:
+        i = i if isinstance(i, dict) else {}
+        fact = i.get("fact")
+        if fact not in LIVE_FACTS or any(r["fact"] == fact for r in result):
+            raise Invalid(gettext("Unbekannte Zahl."))
+        result.append({"fact": fact, "label": _text(i.get("label"), LABEL_MAX, gettext("Text"))})
+    return {"title": title, "items": result}
+
+
+def _pruefe_contacts(data: dict, refs: dict, title: str) -> dict:
+    items = data.get("roles") if isinstance(data.get("roles"), list) else []
+    if len(items) > 4:
+        raise Invalid(gettext("Höchstens vier Ansprechpartner."))
+    roles = []
+    for r in items:
+        r = _ref(r, refs["roles"])
+        if r is not None and r not in roles:
+            roles.append(r)
+    return {"title": title, "roles": roles}
+
+
 def _clean_data(kind: str, data: dict, refs: dict) -> dict:
+    if kind not in PRUEFEN:
+        raise Invalid(gettext("Unbekannte Abschnittsart."))
     title = _text(data.get("title"), TITLE_MAX, gettext("Überschrift"))
-    if kind == "text":
-        return {"title": title, "text": _text(data.get("text"), TEXT_MAX, gettext("Text"))}
-    if kind == "text_image":
-        return {
-            "title": title,
-            "text": _text(data.get("text"), TEXT_MAX, gettext("Text")),
-            "image": _ref(data.get("image"), refs["images"]),
-            "side": _choice(data.get("side"), ("left", "right", "top", "bottom"), "right"),
-            "size": _choice(data.get("size"), ("small", "half"), "half"),
-            # #491: Bildplatz ohne Bild im Entwurf, mit Notiz für die Vorschau
-            "image_note": _text(data.get("image_note"), NOTE_MAX, gettext("Notiz zum Bild")),
-        }
-    if kind == "banner":
-        return {
-            "image": _ref(data.get("image"), refs["images"]),
-            "line": _text(data.get("line"), TITLE_MAX, gettext("Zeile")),
-            "height": _choice(data.get("height"), ("low", "high"), "low"),
-        }
-    if kind == "cover":
-        return {"image": _ref(data.get("image"), refs["images"])}
-    if kind == "buttons":
-        items = data.get("buttons") if isinstance(data.get("buttons"), list) else []
-        if len(items) > 3:
-            raise Invalid(gettext("Höchstens drei Knöpfe."))
-        buttons = []
-        for b in items:
-            b = b if isinstance(b, dict) else {}
-            buttons.append(
-                {
-                    "label": _text(b.get("label"), LABEL_MAX, gettext("Beschriftung")),
-                    "target": _target(b.get("target"), refs),
-                }
-            )
-        return {
-            "title": title,
-            "buttons": buttons,
-            "align": _choice(data.get("align"), ("left", "center", "right"), "left"),
-        }
-    if kind == "tiles":
-        items = data.get("tiles") if isinstance(data.get("tiles"), list) else []
-        if len(items) > 6:
-            raise Invalid(gettext("Höchstens sechs Kacheln."))
-        tiles = []
-        for k in items:
-            k = k if isinstance(k, dict) else {}
-            tiles.append(
-                {
-                    "title": _text(k.get("title"), TITLE_MAX, gettext("Titel")),
-                    "text": _text(k.get("text"), SHORT_MAX, gettext("Text")),
-                    "image": _ref(k.get("image"), refs["images"]),
-                    "target": _target(k.get("target"), refs),
-                    # Webseite #115: Knopf unten in der Kachel (nur mit Ziel sichtbar)
-                    "button": _text(k.get("button"), LABEL_MAX, gettext("Knopftext")),
-                }
-            )
-        columns = data.get("columns")
-        return {"title": title, "tiles": tiles, "columns": columns if columns in (2, 3) else 3}
-    if kind == "event":
-        return {"title": title, "event": _ref(data.get("event"), refs["events"])}
-    if kind == "album":
-        count = data.get("count")
-        return {
-            "title": title,
-            "album": _ref(data.get("album"), refs["albums"]),
-            "count": count if isinstance(count, int) and 4 <= count <= 8 else 4,
-        }
-    if kind == "quote":
-        return {
-            "text": _text(data.get("text"), SHORT_MAX * 2, gettext("Zitat")),
-            "name": _text(data.get("name"), TITLE_MAX, gettext("Name")),
-        }
-    if kind == "faq":
-        items = _items(data, 12, gettext("Höchstens zwölf Fragen."))
-        return {
-            "title": title,
-            "items": [
-                {
-                    "question": _text(i.get("question"), TITLE_MAX, gettext("Frage")),
-                    "answer": _text(i.get("answer"), TEXT_MAX // 5, gettext("Antwort")),
-                }
-                for i in items
-            ],
-        }
-    if kind == "partners":
-        items = _items(data, 12, gettext("Höchstens zwölf Partner."))
-        return {
-            "title": title,
-            "items": [
-                {
-                    "name": _text(i.get("name"), LABEL_MAX * 2, gettext("Name")),
-                    "image": _ref(i.get("image"), refs["images"]),
-                    "url": _url(i.get("url")),
-                }
-                for i in items
-            ],
-        }
-    if kind == "directions":
-        return {
-            "title": title,
-            "place": _ref(data.get("place"), refs["places"]),
-            "text": _text(data.get("text"), SHORT_MAX * 2, gettext("Text")),
-        }
-    if kind == "event_list":
-        count = data.get("count")
-        return {
-            "title": title,
-            "category": _ref(data.get("category"), refs["categories"]),
-            "count": count if isinstance(count, int) and 2 <= count <= 10 else 4,
-        }
-    if kind == "document":
-        return {
-            "title": title,
-            "document": _ref(data.get("document"), refs["documents"]),
-            "label": _text(data.get("label"), LABEL_MAX, gettext("Beschriftung")),
-        }
-    if kind == "video":
-        return {
-            "title": title,
-            "url": _url(data.get("url")),
-            "image": _ref(data.get("image"), refs["images"]),
-            "text": _text(data.get("text"), SHORT_MAX, gettext("Text")),
-        }
-    if kind == "chronicle":
-        count = data.get("count")
-        return {"title": title, "count": count if isinstance(count, int) and 2 <= count <= 6 else 3}
-    if kind == "facts":
-        items = _items(data, 6, gettext("Höchstens sechs Zahlen."))
-        return {
-            "title": title,
-            "items": [
-                {
-                    "value": _text(i.get("value"), 20, gettext("Zahl")),
-                    "label": _text(i.get("label"), LABEL_MAX, gettext("Text")),
-                }
-                for i in items
-            ],
-        }
-    if kind == "divider":
-        return {
-            "style": _choice(data.get("style"), ("line", "space"), "line"),
-            "size": _choice(data.get("size"), ("small", "large"), "small"),
-        }
-    if kind == "countdown":
-        mode = _choice(data.get("mode"), ("event", "date"), "event")
-        return {
-            "title": title,
-            "mode": mode,
-            "event": _ref(data.get("event"), refs["events"]) if mode == "event" else None,
-            "at": _local_time(data.get("at")) if mode == "date" else "",
-            "text": _text(data.get("text"), SHORT_MAX, gettext("Text")),
-            "after": _choice(data.get("after"), ("hide", "text"), "hide"),
-            "after_text": _text(data.get("after_text"), SHORT_MAX, gettext("Text nach Ablauf")),
-        }
-    if kind == "join":
-        return {
-            "title": title,
-            "text": _text(data.get("text"), TEXT_MAX // 5, gettext("Text")),
-            "label": _text(data.get("label"), LABEL_MAX, gettext("Beschriftung")),
-        }
-    if kind == "donation":
-        return {
-            "title": title,
-            "text": _text(data.get("text"), TEXT_MAX // 5, gettext("Text")),
-            "holder": _text(data.get("holder"), LABEL_MAX * 2, gettext("Kontoinhaber")),
-            "iban": _iban(data.get("iban")),
-            "bic": _text(data.get("bic"), 11, gettext("BIC")),
-            "purpose": _text(data.get("purpose"), LABEL_MAX * 2, gettext("Verwendungszweck")),
-            "goal": _amount(data.get("goal")),
-            "raised": _amount(data.get("raised")),
-            "label": _text(data.get("label"), LABEL_MAX, gettext("Beschriftung")),
-            "url": _url(data.get("url")),
-        }
-    if kind == "hours":
-        items = _items(data, 14, gettext("Höchstens 14 Zeilen."))
-        return {
-            "title": title,
-            "items": [
-                {
-                    "day": _text(i.get("day"), LABEL_MAX, gettext("Tag")),
-                    "time": _text(i.get("time"), LABEL_MAX, gettext("Uhrzeit")),
-                    "note": _text(i.get("note"), LABEL_MAX * 2, gettext("Hinweis")),
-                }
-                for i in items
-            ],
-            "text": _text(data.get("text"), SHORT_MAX, gettext("Text")),
-        }
-    if kind == "columns":
-        items = _items(data, 2, gettext("Höchstens zwei Spalten."))
-        items += [{}] * (2 - len(items))
-        return {
-            "title": title,
-            "items": [
-                {
-                    "title": _text(i.get("title"), TITLE_MAX, gettext("Überschrift")),
-                    "text": _text(i.get("text"), TEXT_MAX // 2, gettext("Text")),
-                }
-                for i in items
-            ],
-        }
-    if kind == "table":
-        head = data.get("head") if isinstance(data.get("head"), list) else []
-        if not 1 <= len(head) <= 6:
-            raise Invalid(gettext("Eine Tabelle hat eine bis sechs Spalten."))
-        rows = data.get("rows") if isinstance(data.get("rows"), list) else []
-        if len(rows) > 40:
-            raise Invalid(gettext("Höchstens 40 Zeilen."))
-        cell = gettext("Zelle")
-        return {
-            "title": title,
-            "head": [_text(h, LABEL_MAX, cell) for h in head],
-            "rows": [
-                [
-                    _text(r[c] if isinstance(r, list) and c < len(r) else "", LABEL_MAX * 2, cell)
-                    for c in range(len(head))
-                ]
-                for r in rows
-            ],
-            "text": _text(data.get("text"), SHORT_MAX, gettext("Text")),
-        }
-    if kind == "timeline":
-        items = _items(data, 12, gettext("Höchstens zwölf Stationen."))
-        return {
-            "title": title,
-            "items": [
-                {
-                    "when": _text(i.get("when"), LABEL_MAX, gettext("Zeitangabe")),
-                    "title": _text(i.get("title"), TITLE_MAX, gettext("Titel")),
-                    "text": _text(i.get("text"), SHORT_MAX, gettext("Text")),
-                }
-                for i in items
-            ],
-        }
-    if kind == "program":
-        items = _items(data, 40, gettext("Höchstens 40 Programmpunkte."))
-        return {
-            "title": title,
-            "items": [
-                {
-                    "day": _text(i.get("day"), LABEL_MAX, gettext("Tag")),
-                    "time": _text(i.get("time"), 20, gettext("Uhrzeit")),
-                    "text": _text(i.get("text"), SHORT_MAX, gettext("Programmpunkt")),
-                }
-                for i in items
-            ],
-            "text": _text(data.get("text"), SHORT_MAX, gettext("Text")),
-        }
-    if kind == "callout":
-        return {
-            "title": title,
-            "text": _text(data.get("text"), TEXT_MAX // 5, gettext("Text")),
-            "style": _choice(data.get("style"), ("info", "warning", "success"), "info"),
-        }
-    if kind == "accordion":
-        items = _items(data, 12, gettext("Höchstens zwölf Abschnitte."))
-        return {
-            "title": title,
-            "items": [
-                {
-                    "title": _text(i.get("title"), TITLE_MAX, gettext("Überschrift")),
-                    "text": _text(i.get("text"), TEXT_MAX // 2, gettext("Text")),
-                }
-                for i in items
-            ],
-        }
-    if kind == "images":
-        items = _items(data, 8, gettext("Höchstens acht Bilder."))
-        columns = data.get("columns")
-        return {
-            "title": title,
-            "items": [
-                {
-                    "image": _ref(i.get("image"), refs["images"]),
-                    "caption": _text(i.get("caption"), SHORT_MAX // 2, gettext("Bildunterschrift")),
-                    "note": _text(i.get("note"), NOTE_MAX, gettext("Notiz zum Bild")),
-                }
-                for i in items
-            ],
-            "columns": columns if columns in (2, 3, 4) else 3,
-        }
-    if kind == "downloads":
-        docs = data.get("documents") if isinstance(data.get("documents"), list) else []
-        if len(docs) > 10:
-            raise Invalid(gettext("Höchstens zehn Dokumente."))
-        result = []
-        for d in docs:
-            d = _ref(d, refs["documents"])
-            if d is not None and d not in result:
-                result.append(d)
-        return {"title": title, "documents": result}
-    if kind == "unit_honors":
-        return {"title": title, "unit": _ref(data.get("unit"), refs["units"])}
-    if kind == "competition":
-        return {
-            "title": title,
-            "competition": _ref(data.get("competition"), refs["competitions"]),
-            "days": clean_days(data.get("days")),
-        }
-    if kind == "albums":
-        count = data.get("count")
-        return {
-            "title": title,
-            "count": count if isinstance(count, int) and 2 <= count <= 8 else 4,
-            "days": clean_days(data.get("days")),
-        }
-    if kind == "posts":
-        count = data.get("count")
-        return {
-            "title": title,
-            "count": count if isinstance(count, int) and 1 <= count <= 6 else 3,
-            "channel": _choice(data.get("channel"), ("all", "own", "instagram", "facebook"), "all"),
-            "days": clean_days(data.get("days")),
-        }
-    if kind == "app":
-        return {
-            "title": title,
-            "text": _text(data.get("text"), TEXT_MAX // 5, gettext("Text")),
-            "qr": data.get("qr") is not False,
-            "store": data.get("store") is not False,
-        }
-    if kind == "live_facts":
-        items = data.get("items") if isinstance(data.get("items"), list) else []
-        if len(items) > len(LIVE_FACTS):
-            raise Invalid(gettext("Jede Zahl nur einmal."))
-        result = []
-        for i in items:
-            i = i if isinstance(i, dict) else {}
-            fact = i.get("fact")
-            if fact not in LIVE_FACTS or any(r["fact"] == fact for r in result):
-                raise Invalid(gettext("Unbekannte Zahl."))
-            result.append(
-                {"fact": fact, "label": _text(i.get("label"), LABEL_MAX, gettext("Text"))}
-            )
-        return {"title": title, "items": result}
-    if kind == "contacts":
-        items = data.get("roles") if isinstance(data.get("roles"), list) else []
-        if len(items) > 4:
-            raise Invalid(gettext("Höchstens vier Ansprechpartner."))
-        roles = []
-        for r in items:
-            r = _ref(r, refs["roles"])
-            if r is not None and r not in roles:
-                roles.append(r)
-        return {"title": title, "roles": roles}
-    raise Invalid(gettext("Unbekannte Abschnittsart."))
+    return PRUEFEN[kind](data, refs, title)
 
 
 def references(website) -> dict:
@@ -1185,264 +1389,383 @@ def _placeholder(site, image, note) -> str:
     return note.strip() or ""
 
 
+def _zeige_text(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    return {"title": title, "text": data.get("text") or ""} if title or data.get("text") else None
+
+
+def _zeige_text_image(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    image = images.get(data.get("image"))
+    placeholder = _placeholder(site, image, data.get("image_note"))
+    if not (title or data.get("text") or image or placeholder):
+        return None
+    result = {
+        "title": title,
+        "text": data.get("text") or "",
+        "image": image,
+        "side": data.get("side", "right"),
+        "size": data.get("size", "half"),
+    }
+    if placeholder:
+        result["placeholder"] = placeholder
+    return result
+
+
+def _zeige_cover(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    image = images.get(data.get("image"))
+    return {"image": image} if image is not None else None
+
+
+def _zeige_banner(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    image = images.get(data.get("image"))
+    if image is None:
+        return None
+    return {"image": image, "line": data.get("line") or "", "height": data.get("height", "low")}
+
+
+def _zeige_buttons(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    buttons = []
+    for b in data.get("buttons") or []:
+        target = _public_target(site, b.get("target"), known, event_entry)
+        if b.get("label") and target:
+            buttons.append({"label": b["label"], "target": target})
+    if not buttons:
+        return None
+    return {"title": title, "buttons": buttons, "align": data.get("align", "left")}
+
+
+def _zeige_tiles(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    tiles = [
+        {
+            "title": k.get("title") or "",
+            "text": k.get("text") or "",
+            "image": images.get(k.get("image")),
+            "target": _public_target(site, k.get("target"), known, event_entry),
+            "button": k.get("button") or "",
+        }
+        for k in data.get("tiles") or []
+        if k.get("title")
+    ]
+    if not tiles:
+        return None
+    return {"title": title, "tiles": tiles, "columns": data.get("columns", 3)}
+
+
+def _zeige_event(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    if not data.get("event"):
+        return None
+    occurrence = next_occurrence(site, data["event"])
+    if occurrence is None:
+        return None
+    return {"title": title, "event": event_entry(site, occurrence)}
+
+
+def _zeige_album(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    return _album(site, title, data)
+
+
+def _zeige_quote(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    if not data.get("text"):
+        return None
+    return {"text": data["text"], "name": data.get("name") or ""}
+
+
+def _zeige_contacts(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    roles = site.role_cards(data.get("roles") or [])
+    return {"title": title, "roles": roles} if roles else None
+
+
+def _zeige_faq(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    items = [
+        {"question": i["question"], "answer": i.get("answer") or ""}
+        for i in data.get("items") or []
+        if isinstance(i, dict) and i.get("question")
+    ]
+    return {"title": title, "items": items} if items else None
+
+
+def _zeige_partners(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    items = [
+        {"name": i["name"], "image": images.get(i.get("image")), "url": i.get("url") or ""}
+        for i in data.get("items") or []
+        if isinstance(i, dict) and i.get("name")
+    ]
+    return {"title": title, "items": items} if items else None
+
+
+def _zeige_directions(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    return _directions(site, title, data)
+
+
+def _zeige_event_list(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    return _event_list(site, title, data, event_entry)
+
+
+def _zeige_document(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    return _document(site, title, data)
+
+
+def _zeige_video(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    if not data.get("url"):
+        return None
+    return {
+        "title": title,
+        "url": data["url"],
+        "image": images.get(data.get("image")),
+        "text": data.get("text") or "",
+    }
+
+
+def _zeige_chronicle(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    return _chronicle(site, title, data)
+
+
+def _zeige_facts(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    items = [
+        {"value": i["value"], "label": i.get("label") or ""}
+        for i in data.get("items") or []
+        if isinstance(i, dict) and i.get("value")
+    ]
+    return {"title": title, "items": items} if items else None
+
+
+def _zeige_divider(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    return {"style": data.get("style", "line"), "size": data.get("size", "small")}
+
+
+def _zeige_countdown(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    return _countdown(site, title, data)
+
+
+def _zeige_join(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    target = _public_target(site, {"page": "join"}, known, event_entry)
+    if target is None:
+        return None
+    return {
+        "title": title,
+        "text": data.get("text") or "",
+        "label": data.get("label") or "",
+        "target": target,
+    }
+
+
+def _zeige_donation(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    if not (title or data.get("text") or data.get("iban") or data.get("url")):
+        return None
+    goal = data.get("goal")
+    raised = data.get("raised")
+    return {
+        "title": title,
+        "text": data.get("text") or "",
+        "holder": data.get("holder") or "",
+        "iban": data.get("iban") or "",
+        "bic": data.get("bic") or "",
+        "purpose": data.get("purpose") or "",
+        "goal": goal or None,
+        "raised": raised if goal else None,
+        "percent": min(100, round(100 * (raised or 0) / goal)) if goal else None,
+        "label": data.get("label") or "",
+        "url": data.get("url") or "",
+    }
+
+
+def _zeige_hours(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    items = [
+        {"day": i["day"], "time": i.get("time") or "", "note": i.get("note") or ""}
+        for i in data.get("items") or []
+        if isinstance(i, dict) and i.get("day")
+    ]
+    return {"title": title, "items": items, "text": data.get("text") or ""} if items else None
+
+
+# Spalten und Aufklapper: Einträge mit Titel und Text; Aufklapper brauchen einen Titel
+def _zeige_eintraege(
+    kind: str, site, data: dict, title: str, images, known, event_entry
+) -> dict | None:
+    items = [
+        {"title": i.get("title") or "", "text": i.get("text") or ""}
+        for i in data.get("items") or []
+        if isinstance(i, dict)
+        and (i.get("title") or i.get("text"))
+        and (kind == "columns" or i.get("title"))
+    ]
+    return {"title": title, "items": items} if items else None
+
+
+def _zeige_table(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    rows = [r for r in data.get("rows") or [] if isinstance(r, list) and any(r)]
+    if not rows:
+        return None
+    return {
+        "title": title,
+        "head": data.get("head") or [],
+        "rows": rows,
+        "text": data.get("text") or "",
+    }
+
+
+def _zeige_timeline(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    items = [
+        {"when": i.get("when") or "", "title": i["title"], "text": i.get("text") or ""}
+        for i in data.get("items") or []
+        if isinstance(i, dict) and i.get("title")
+    ]
+    return {"title": title, "items": items} if items else None
+
+
+def _zeige_program(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    days: list[dict] = []
+    for i in data.get("items") or []:
+        if not isinstance(i, dict) or not i.get("text"):
+            continue
+        day = i.get("day") or ""
+        if not days or days[-1]["day"] != day:
+            days.append({"day": day, "items": []})
+        days[-1]["items"].append({"time": i.get("time") or "", "text": i["text"]})
+    if not days:
+        return None
+    return {"title": title, "days": days, "text": data.get("text") or ""}
+
+
+def _zeige_callout(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    if not (title or data.get("text")):
+        return None
+    return {"title": title, "text": data.get("text") or "", "style": data.get("style", "info")}
+
+
+def _zeige_images(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    items = []
+    for i in data.get("items") or []:
+        if not isinstance(i, dict):
+            continue
+        image = images.get(i.get("image"))
+        if image:
+            items.append({"image": image, "caption": i.get("caption") or ""})
+        elif placeholder := _placeholder(site, None, i.get("note")):
+            # Bildplatz ohne Bild (#491), nur in der Vorschau
+            items.append(
+                {"image": None, "caption": i.get("caption") or "", "placeholder": placeholder}
+            )
+    if not items:
+        return None
+    return {"title": title, "items": items, "columns": data.get("columns", 3)}
+
+
+def _zeige_downloads(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    return _downloads(site, title, data)
+
+
+def _zeige_unit_honors(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    return _unit_honors(site, title, data)
+
+
+def _zeige_competition(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    return _competition(site, title, data)
+
+
+def _zeige_albums(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    from . import gallery
+
+    albums = gallery.public_list(site.site, site.image)
+    since = cutoff(clean_days(data.get("days")))
+    if since is not None:
+        # Alben ohne Datum lassen sich nicht einordnen und gelten dann nicht als aktuell
+        albums = [a for a in albums if a.get("date") and a["date"] >= since.isoformat()]
+    albums = albums[: data.get("count", 4)]
+    return {"title": title, "albums": albums} if albums else None
+
+
+def _zeige_posts(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    if not site.site.block_on("posts"):
+        return None
+    channel = data.get("channel", "all")
+    posts = site.posts(
+        None if channel == "all" else channel,
+        None,
+        data.get("count", 3),
+        days=clean_days(data.get("days")),
+    )
+    return {"title": title, "posts": posts, "channel": channel} if posts else None
+
+
+def _zeige_app(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    from organizations.addresses import base_url
+
+    return {
+        "title": title,
+        "text": data.get("text") or "",
+        "login_url": f"{base_url(site.org)}/anmelden",
+        "qr": data.get("qr", True),
+        "store_url": APP_STORE_URL if data.get("store", True) else "",
+    }
+
+
+def _zeige_live_facts(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    values = _live_values(site, {i.get("fact") for i in data.get("items") or []})
+    items = [
+        {
+            "value": str(values[i["fact"]]),
+            "label": i.get("label")
+            or (
+                site.org.department_label_plural
+                if i["fact"] == "units" and site.org.department_label_plural
+                else gettext(LIVE_FACTS[i["fact"]])
+            ),
+        }
+        for i in data.get("items") or []
+        if values.get(i.get("fact")) is not None
+    ]
+    return {"title": title, "items": items} if items else None
+
+
 def _content(site, kind, data, images, known, event_entry) -> dict | None:
-    title = data.get("title") or ""
-    if kind == "text":
-        return (
-            {"title": title, "text": data.get("text") or ""} if title or data.get("text") else None
-        )
-    if kind == "text_image":
-        image = images.get(data.get("image"))
-        placeholder = _placeholder(site, image, data.get("image_note"))
-        if not (title or data.get("text") or image or placeholder):
-            return None
-        result = {
-            "title": title,
-            "text": data.get("text") or "",
-            "image": image,
-            "side": data.get("side", "right"),
-            "size": data.get("size", "half"),
-        }
-        if placeholder:
-            result["placeholder"] = placeholder
-        return result
-    if kind == "cover":
-        image = images.get(data.get("image"))
-        return {"image": image} if image is not None else None
-    if kind == "banner":
-        image = images.get(data.get("image"))
-        if image is None:
-            return None
-        return {"image": image, "line": data.get("line") or "", "height": data.get("height", "low")}
-    if kind == "buttons":
-        buttons = []
-        for b in data.get("buttons") or []:
-            target = _public_target(site, b.get("target"), known, event_entry)
-            if b.get("label") and target:
-                buttons.append({"label": b["label"], "target": target})
-        if not buttons:
-            return None
-        return {"title": title, "buttons": buttons, "align": data.get("align", "left")}
-    if kind == "tiles":
-        tiles = [
-            {
-                "title": k.get("title") or "",
-                "text": k.get("text") or "",
-                "image": images.get(k.get("image")),
-                "target": _public_target(site, k.get("target"), known, event_entry),
-                "button": k.get("button") or "",
-            }
-            for k in data.get("tiles") or []
-            if k.get("title")
-        ]
-        if not tiles:
-            return None
-        return {"title": title, "tiles": tiles, "columns": data.get("columns", 3)}
-    if kind == "event":
-        if not data.get("event"):
-            return None
-        occurrence = next_occurrence(site, data["event"])
-        if occurrence is None:
-            return None
-        return {"title": title, "event": event_entry(site, occurrence)}
-    if kind == "album":
-        return _album(site, title, data)
-    if kind == "quote":
-        if not data.get("text"):
-            return None
-        return {"text": data["text"], "name": data.get("name") or ""}
-    if kind == "contacts":
-        roles = site.role_cards(data.get("roles") or [])
-        return {"title": title, "roles": roles} if roles else None
-    if kind == "faq":
-        items = [
-            {"question": i["question"], "answer": i.get("answer") or ""}
-            for i in data.get("items") or []
-            if isinstance(i, dict) and i.get("question")
-        ]
-        return {"title": title, "items": items} if items else None
-    if kind == "partners":
-        items = [
-            {"name": i["name"], "image": images.get(i.get("image")), "url": i.get("url") or ""}
-            for i in data.get("items") or []
-            if isinstance(i, dict) and i.get("name")
-        ]
-        return {"title": title, "items": items} if items else None
-    if kind == "directions":
-        return _directions(site, title, data)
-    if kind == "event_list":
-        return _event_list(site, title, data, event_entry)
-    if kind == "document":
-        return _document(site, title, data)
-    if kind == "video":
-        if not data.get("url"):
-            return None
-        return {
-            "title": title,
-            "url": data["url"],
-            "image": images.get(data.get("image")),
-            "text": data.get("text") or "",
-        }
-    if kind == "chronicle":
-        return _chronicle(site, title, data)
-    if kind == "facts":
-        items = [
-            {"value": i["value"], "label": i.get("label") or ""}
-            for i in data.get("items") or []
-            if isinstance(i, dict) and i.get("value")
-        ]
-        return {"title": title, "items": items} if items else None
-    if kind == "divider":
-        return {"style": data.get("style", "line"), "size": data.get("size", "small")}
-    if kind == "countdown":
-        return _countdown(site, title, data)
-    if kind == "join":
-        target = _public_target(site, {"page": "join"}, known, event_entry)
-        if target is None:
-            return None
-        return {
-            "title": title,
-            "text": data.get("text") or "",
-            "label": data.get("label") or "",
-            "target": target,
-        }
-    if kind == "donation":
-        if not (title or data.get("text") or data.get("iban") or data.get("url")):
-            return None
-        goal = data.get("goal")
-        raised = data.get("raised")
-        return {
-            "title": title,
-            "text": data.get("text") or "",
-            "holder": data.get("holder") or "",
-            "iban": data.get("iban") or "",
-            "bic": data.get("bic") or "",
-            "purpose": data.get("purpose") or "",
-            "goal": goal or None,
-            "raised": raised if goal else None,
-            "percent": min(100, round(100 * (raised or 0) / goal)) if goal else None,
-            "label": data.get("label") or "",
-            "url": data.get("url") or "",
-        }
-    if kind == "hours":
-        items = [
-            {"day": i["day"], "time": i.get("time") or "", "note": i.get("note") or ""}
-            for i in data.get("items") or []
-            if isinstance(i, dict) and i.get("day")
-        ]
-        return {"title": title, "items": items, "text": data.get("text") or ""} if items else None
-    if kind in ("columns", "accordion"):
-        items = [
-            {"title": i.get("title") or "", "text": i.get("text") or ""}
-            for i in data.get("items") or []
-            if isinstance(i, dict)
-            and (i.get("title") or i.get("text"))
-            and (kind == "columns" or i.get("title"))
-        ]
-        return {"title": title, "items": items} if items else None
-    if kind == "table":
-        rows = [r for r in data.get("rows") or [] if isinstance(r, list) and any(r)]
-        if not rows:
-            return None
-        return {
-            "title": title,
-            "head": data.get("head") or [],
-            "rows": rows,
-            "text": data.get("text") or "",
-        }
-    if kind == "timeline":
-        items = [
-            {"when": i.get("when") or "", "title": i["title"], "text": i.get("text") or ""}
-            for i in data.get("items") or []
-            if isinstance(i, dict) and i.get("title")
-        ]
-        return {"title": title, "items": items} if items else None
-    if kind == "program":
-        days: list[dict] = []
-        for i in data.get("items") or []:
-            if not isinstance(i, dict) or not i.get("text"):
-                continue
-            day = i.get("day") or ""
-            if not days or days[-1]["day"] != day:
-                days.append({"day": day, "items": []})
-            days[-1]["items"].append({"time": i.get("time") or "", "text": i["text"]})
-        if not days:
-            return None
-        return {"title": title, "days": days, "text": data.get("text") or ""}
-    if kind == "callout":
-        if not (title or data.get("text")):
-            return None
-        return {"title": title, "text": data.get("text") or "", "style": data.get("style", "info")}
-    if kind == "images":
-        items = []
-        for i in data.get("items") or []:
-            if not isinstance(i, dict):
-                continue
-            image = images.get(i.get("image"))
-            if image:
-                items.append({"image": image, "caption": i.get("caption") or ""})
-            elif placeholder := _placeholder(site, None, i.get("note")):
-                # Bildplatz ohne Bild (#491), nur in der Vorschau
-                items.append(
-                    {"image": None, "caption": i.get("caption") or "", "placeholder": placeholder}
-                )
-        if not items:
-            return None
-        return {"title": title, "items": items, "columns": data.get("columns", 3)}
-    if kind == "downloads":
-        return _downloads(site, title, data)
-    if kind == "unit_honors":
-        return _unit_honors(site, title, data)
-    if kind == "competition":
-        return _competition(site, title, data)
-    if kind == "albums":
-        from . import gallery
+    zeigen = ZEIGEN.get(kind)
+    if zeigen is None:
+        return None
+    return zeigen(site, data, data.get("title") or "", images, known, event_entry)
 
-        albums = gallery.public_list(site.site, site.image)
-        since = cutoff(clean_days(data.get("days")))
-        if since is not None:
-            # Alben ohne Datum lassen sich nicht einordnen und gelten dann nicht als aktuell
-            albums = [a for a in albums if a.get("date") and a["date"] >= since.isoformat()]
-        albums = albums[: data.get("count", 4)]
-        return {"title": title, "albums": albums} if albums else None
-    if kind == "posts":
-        if not site.site.block_on("posts"):
-            return None
-        channel = data.get("channel", "all")
-        posts = site.posts(
-            None if channel == "all" else channel,
-            None,
-            data.get("count", 3),
-            days=clean_days(data.get("days")),
-        )
-        return {"title": title, "posts": posts, "channel": channel} if posts else None
-    if kind == "app":
-        from organizations.addresses import base_url
 
-        return {
-            "title": title,
-            "text": data.get("text") or "",
-            "login_url": f"{base_url(site.org)}/anmelden",
-            "qr": data.get("qr", True),
-            "store_url": APP_STORE_URL if data.get("store", True) else "",
-        }
-    if kind == "live_facts":
-        values = _live_values(site, {i.get("fact") for i in data.get("items") or []})
-        items = [
-            {
-                "value": str(values[i["fact"]]),
-                "label": i.get("label")
-                or (
-                    site.org.department_label_plural
-                    if i["fact"] == "units" and site.org.department_label_plural
-                    else gettext(LIVE_FACTS[i["fact"]])
-                ),
-            }
-            for i in data.get("items") or []
-            if values.get(i.get("fact")) is not None
-        ]
-        return {"title": title, "items": items} if items else None
-    return None
+# Prüfen und Zeigen je Art (Codequalität Punkt 3): Eine neue Art braucht einen Eintrag in
+# ``ARTEN`` oben und hier je eine Funktion; der Test prüft, dass zu jeder Art beide da sind.
+PRUEFEN = {kind: globals()[f"_pruefe_{kind}"] for kind in ARTEN}
+ZEIGEN = {
+    "text": _zeige_text,
+    "text_image": _zeige_text_image,
+    "banner": _zeige_banner,
+    "cover": _zeige_cover,
+    "buttons": _zeige_buttons,
+    "tiles": _zeige_tiles,
+    "event": _zeige_event,
+    "album": _zeige_album,
+    "quote": _zeige_quote,
+    "faq": _zeige_faq,
+    "partners": _zeige_partners,
+    "directions": _zeige_directions,
+    "event_list": _zeige_event_list,
+    "document": _zeige_document,
+    "video": _zeige_video,
+    "chronicle": _zeige_chronicle,
+    "facts": _zeige_facts,
+    "divider": _zeige_divider,
+    "countdown": _zeige_countdown,
+    "join": _zeige_join,
+    "donation": _zeige_donation,
+    "hours": _zeige_hours,
+    "columns": partial(_zeige_eintraege, "columns"),
+    "table": _zeige_table,
+    "timeline": _zeige_timeline,
+    "program": _zeige_program,
+    "callout": _zeige_callout,
+    "accordion": partial(_zeige_eintraege, "accordion"),
+    "images": _zeige_images,
+    "downloads": _zeige_downloads,
+    "unit_honors": _zeige_unit_honors,
+    "competition": _zeige_competition,
+    "albums": _zeige_albums,
+    "posts": _zeige_posts,
+    "app": _zeige_app,
+    "live_facts": _zeige_live_facts,
+    "contacts": _zeige_contacts,
+}
 
 
 def _live_values(site, wanted: set) -> dict:

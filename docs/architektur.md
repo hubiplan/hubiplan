@@ -321,6 +321,20 @@ schreibt beide Dateien neu und zieht die Kopien in `hubiplan-website` nach (dort
 cd backend && WEBSEITE_SCHNITTSTELLE_SCHREIBEN=1 pytest tests/test_webseite_form.py
 ```
 
+### Abschnittsarten der Startseite und Textseiten
+
+Jede Art ist an einer Stelle je Teil beschrieben, nicht in vielen Fallunterscheidungen:
+
+- Server: `ARTEN` in `backend/website/home.py` (Name, Hinweis, nötiger Bereich, Felder für das
+  MCP-Werkzeug). Prüfen und Anzeigen gehen über `_pruefe_<art>` und `_zeige_<art>`;
+  `tests/test_abschnittsarten.py` prüft, dass es beide für jede Art gibt.
+- Web: `ARTEN` in `frontend/src/pages/website/abschnittsarten.ts` (Name, Hinweis, Inhalt eines
+  neuen Abschnitts, Formular), dazu die Skizze in `Sketch.tsx`. Beide Tabellen sind
+  `Record<HomeKind, …>`, eine fehlende Art fällt also schon bei `tsc` auf.
+- Vereinswebseite: Zuordnung Art → Vorlage in `seite/views/aufbau.py` (`hubiplan-website`).
+
+Eine neue Art braucht damit einen Eintrag an jeder dieser Stellen und ein Beispiel im Prüfverein.
+
 ### Antworten für die Apps
 
 Die Apps für Android und iOS (`hubiplan-android`, `hubiplan-ios`) schreiben die Typen der
