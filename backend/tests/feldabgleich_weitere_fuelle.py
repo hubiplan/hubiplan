@@ -103,6 +103,31 @@ def _in_tagen(tage: int, stunde: int) -> str:
     return timezone.make_aware(datetime.datetime.combine(tag, datetime.time(stunde))).isoformat()
 
 
+def _frei(sende, item: int, ab_tag: int, von: int, bis: int, wochen: int = 0) -> int:
+    """Erster Tag ab heute + ``ab_tag``, an dem der Gegenstand von ``von`` bis ``bis`` Uhr frei
+    ist, bei ``wochen`` > 0 auch in so vielen Folgewochen. Die Termine und Belegungen des
+    Demovereins liegen an festen Tagen im Jahr; so stößt keine Buchung des Abgleichs je nach
+    Tag des Laufs mit ihnen zusammen."""
+    heute = timezone.localdate()
+    von_tag = heute + datetime.timedelta(days=ab_tag)
+    bis_tag = von_tag + datetime.timedelta(days=60 + 7 * wochen)
+    kalender = sende("get", f"bookings/?start={von_tag.isoformat()}&end={bis_tag.isoformat()}")
+    zeit = datetime.datetime.fromisoformat
+    belegt = [
+        (zeit(o["starts_at"]), zeit(o["ends_at"]))
+        for o in (kalender or {"occurrences": []})["occurrences"]
+        if o.get("item") == item
+    ]
+    for tag in range(ab_tag, ab_tag + 60):
+        zeiten = [
+            (zeit(_in_tagen(tag + 7 * w, von)), zeit(_in_tagen(tag + 7 * w, bis)))
+            for w in range(wochen + 1)
+        ]
+        if not any(a < e and s < b for a, b in zeiten for s, e in belegt):
+            return tag
+    return ab_tag
+
+
 def belegung(vorstand: Client, mitglied: Client, club, access) -> None:
     """Gegenstand, der in einem Raum liegt; Serie für einen Termin mit abgesagtem Vorkommen;
     einmalige Buchung für ein Mitglied, ausgegeben, zurückgenommen und abgerechnet; offene
@@ -131,22 +156,24 @@ def belegung(vorstand: Client, mitglied: Client, club, access) -> None:
         f"events/?from={heute.isoformat()}&to={(heute + datetime.timedelta(days=300)).isoformat()}",
     ) or {"items": []}
     termin = termine["items"][0]["event_id"] if termine["items"] else None
+    # Zuerst die Belegung zum Termin: Ihre Zeit gibt der Termin vor, die übrigen weichen aus
+    if termin:
+        sende("post", "bookings/", {"item": raum["id"], "event": termin})
+    probe = _frei(sende, raum["id"], 5, 6, 8, wochen=5)
     serie = sende(
         "post",
         "bookings/",
         {
             "item": raum["id"],
             "title": "Probe",
-            # Morgens: Abends liegen Termine des Demovereins, und die Belegung zum Termin unten
-            # stieße je nach Wochentag des Laufs mit einem Vorkommen der Serie zusammen
-            "starts_at": _in_tagen(5, 6),
-            "ends_at": _in_tagen(5, 8),
+            "starts_at": _in_tagen(probe, 6),
+            "ends_at": _in_tagen(probe, 8),
             "repeat": "weekly",
-            "repeat_until": (heute + datetime.timedelta(days=40)).isoformat(),
+            "repeat_until": (heute + datetime.timedelta(days=probe + 35)).isoformat(),
         },
     )
     if serie:
-        von, bis = heute.isoformat(), (heute + datetime.timedelta(days=60)).isoformat()
+        von, bis = heute.isoformat(), (heute + datetime.timedelta(days=probe + 60)).isoformat()
         kalender = sende("get", f"bookings/?start={von}&end={bis}") or {"occurrences": []}
         vorkommen = [o for o in kalender["occurrences"] if o.get("booking") == serie["id"]]
         if len(vorkommen) > 1:
@@ -157,20 +184,19 @@ def belegung(vorstand: Client, mitglied: Client, club, access) -> None:
             )
         else:
             sende.fehler.append("Belegung: Serie ohne Vorkommen im Kalender")
-    if termin:
-        sende("post", "bookings/", {"item": raum["id"], "event": termin})
     wettbewerbe = sende("get", "competitions/") or []
     if wettbewerbe:
         # der jüngste: Die Belegung übernimmt die Zeit des Wettbewerbs
         letzter = max(wettbewerbe, key=lambda w: w.get("date") or "")
+        aufbau = _frei(sende, raum["id"], 50, 8, 12)
         sende(
             "post",
             "bookings/",
             {
                 "item": raum["id"],
                 "title": "Aufbau",
-                "starts_at": _in_tagen(50, 8),
-                "ends_at": _in_tagen(50, 12),
+                "starts_at": _in_tagen(aufbau, 8),
+                "ends_at": _in_tagen(aufbau, 12),
                 "competition": letzter["id"],
             },
         )
@@ -201,13 +227,14 @@ def belegung(vorstand: Client, mitglied: Client, club, access) -> None:
                 {"version": miete["version"], "amount": "25.00"},
             )
     p = f"/api/portal/{access.pk}/"
+    skat = _frei(sende, raum["id"], 30, 18, 22)
     offen = mitglied.post(
         f"{p}bookings/",
         {
             "item": raum["id"],
             "title": "Skatabend",
-            "starts_at": _in_tagen(30, 18),
-            "ends_at": _in_tagen(30, 22),
+            "starts_at": _in_tagen(skat, 18),
+            "ends_at": _in_tagen(skat, 22),
         },
         content_type=JSON,
         HTTP_IDEMPOTENCY_KEY=str(uuid.uuid4()),
