@@ -375,3 +375,109 @@ def nextcloud(vorstand: Client, club) -> None:
         },
     )
     sende.fertig()
+
+
+def rueckmeldelink(vorstand: Client, club, access) -> list[str]:
+    """Zwei Termine mit Rückmeldung per Link aus der Mail: einer mit Ort, Anfahrt, Frist, Plätzen,
+    Gästen, Bemerkung und Anhang, einer abgesagt (ohne Frist und Plätze). Liefert die Links des
+    Mitglieds; beim ersten antwortet es über den Link."""
+    from events import rsvp_link
+
+    from .feldabgleich_mitglieder import _foto
+
+    sende = Sender(vorstand, club)
+    voll = sende(
+        "post",
+        "events/",
+        {
+            "title": "Sommerfest",
+            "starts_at": _bald(20),
+            "ends_at": _bald(20.2),
+            "visibility": "members",
+            "location": "Festplatz",
+            "address": "Musterweg 1, 12345 Musterstadt",
+            "directions": "Parkplatz hinter der Halle",
+            "description": "Mit Kuchen und Musik.",
+            "latitude": 51.2,
+            "longitude": 6.7,
+            "rsvp_enabled": True,
+            "rsvp_deadline": _bald(18),
+            "rsvp_capacity": 80,
+            "rsvp_guests": True,
+            "rsvp_maybe": True,
+            "rsvp_note": True,
+            "rsvp_note_question": "Essenswunsch?",
+        },
+    )
+    abgesagt = sende(
+        "post",
+        "events/",
+        {
+            "title": "Herbstwanderung",
+            "starts_at": _bald(30),
+            "ends_at": _bald(30.2),
+            "visibility": "members",
+            "rsvp_enabled": True,
+        },
+    )
+    sende.fertig()
+    sende("post", f"events/{voll['id']}/attachments/", {"file": _foto()}, multipart=True)
+    sende("patch", f"events/{abgesagt['id']}/", {"is_cancelled": True, "cancel_note": "Regen"})
+    sende.fertig()
+    links = [rsvp_link.token(e["id"], access.membership_id) for e in (voll, abgesagt)]
+    antwort = Client().post(
+        f"/api/public/rsvp/{links[0]}/",
+        {"status": "yes", "guests": 1, "note": "Vegetarisch"},
+        content_type="application/json",
+    )
+    assert antwort.status_code == 200, antwort.content[:300]
+    return links
+
+
+def sicherheit() -> Client:
+    """Plattform › Sicherheit: zwei Meldungen des Browsers (Skript und Bild), ein Köder mit einem
+    Abruf. Liefert eine angemeldete Person der Plattformverwaltung."""
+    import json
+
+    from organizations.models import Organization
+
+    from .factories import give_role, make_user
+
+    person = make_user("plattform@beispiel.example")
+    give_role(person, Organization.platform())
+    plattform = Client()
+    plattform.force_login(person)
+    meldungen = [
+        (
+            {
+                "csp-report": {
+                    "document-uri": "https://verein.example/finanzen",
+                    "effective-directive": "script-src-elem",
+                    "blocked-uri": "https://fremd.example/werbung.js",
+                }
+            },
+            "application/csp-report",
+        ),
+        (
+            [
+                {
+                    "type": "csp-violation",
+                    "url": "https://verein.example/termine",
+                    "body": {
+                        "documentURL": "https://verein.example/termine",
+                        "effectiveDirective": "img-src",
+                        "blockedURL": "https://bilder.example/a.png",
+                    },
+                }
+            ],
+            "application/reports+json",
+        ),
+    ]
+    for daten, art in meldungen:
+        antwort = Client().post("/api/csp-report/", json.dumps(daten), content_type=art)
+        assert antwort.status_code == 204, antwort.content[:300]
+    antwort = plattform.post(
+        "/api/platform/decoys/", {"email": "lockvogel@postfach.example"}, "application/json"
+    )
+    assert antwort.status_code in (200, 201), antwort.content[:300]
+    return plattform

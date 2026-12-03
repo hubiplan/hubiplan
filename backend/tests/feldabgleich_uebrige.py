@@ -308,6 +308,37 @@ def anmeldung() -> dict[str, tuple[str, list]]:
     }
 
 
+
+def rueckmeldelink() -> dict[str, tuple[str, list]]:
+    """Rückmeldeseite hinter dem Link aus der Mail (ohne Anmeldung)."""
+    from django.test import Client
+
+    club, client, _mitglied, access, _hole = _lesen()
+    voll, abgesagt = fuelle.rueckmeldelink(client, club, access)
+    gast = Client()
+    return {
+        "rueckmeldung": (
+            "PublicRsvp",
+            [_als(gast, f"/api/public/rsvp/{voll}/"), _als(gast, f"/api/public/rsvp/{abgesagt}/")],
+        ),
+    }
+
+
+def sicherheit() -> dict[str, tuple[str, list]]:
+    """Plattform › Sicherheit: Meldungen über Verstöße gegen die Inhaltsregeln und Köder."""
+    from django.test import override_settings
+
+    club, client, _mitglied, _access, _hole = _lesen()
+    with override_settings(INBOUND_DOMAINS=["verteiler.example"]):
+        plattform = fuelle.sicherheit()
+        koeder = _als(plattform, "/api/platform/decoys/")["decoys"][0]
+        # Abruf der Nummer des Köders in einem Verein löst aus
+        assert client.get(f"/api/orgs/{club.pk}/members/{koeder['id']}/").status_code == 404
+        return {
+            "meldungen": ("CspState", [_als(plattform, "/api/platform/csp-reports/")]),
+            "koeder": ("DecoyState", [_als(plattform, "/api/platform/decoys/")]),
+        }
+
 BEREICHE = {
     "webseite": ("../../api/website.ts", webseite),
     "anmeldungen": ("../../api/registrations.ts", anmeldungen),
@@ -336,10 +367,14 @@ BEREICHE = {
     "nextcloud": ("../../api/nextcloud.ts", nextcloud),
     "meldeergebnisse": ("../../api/entryResults.ts", meldeergebnisse),
     "anmeldung": ("../../api/auth.ts", anmeldung),
+    "rueckmeldelink": ("../../api/publicRsvp.ts", rueckmeldelink),
+    "sicherheit": ("../../api/security.ts", sicherheit),
 }
 
 # Felder ohne Beispiel, mit Grund (siehe OHNE_BEISPIEL in tests/feldabgleich.py)
 OHNE_BEISPIEL: dict[str, dict[str, str]] = {
+    "rueckmeldelink": {},
+    "sicherheit": {},
     "webseite": {
         "album[].images[].department": "Bild des Vereins, keiner Untereinheit",
         "album[].images[].department_name": "Bild des Vereins, keiner Untereinheit",
