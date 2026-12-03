@@ -1,25 +1,17 @@
 """Geschäftspartner P4 (Konzept geschaeftspartner.md): Vereinbarungen mit Erinnerung,
 Dankesbrief und Einwilligung für die Webseite."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 
 from billing.models import PartnerAgreement
 from core.tenancy import tenant_context
+from tests.vorrat.geschaeftspartner import JSON, base, c, club, create  # noqa: F401
+from tests.vorrat.geschaeftspartner_sponsoring import (
+    with_todos,  # noqa: F401
+)
 from todos.models import Todo
 
-from .test_geschaeftspartner import JSON, base, c, club, create  # noqa: F401
-
 pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture
-def with_todos(club):
-    modules = list(club.enabled_modules or [])
-    if "todos" not in modules:
-        club.enabled_modules = [*modules, "todos"]
-        club.save(update_fields=["enabled_modules"])
-    return club
 
 
 def agreements(base, partner):

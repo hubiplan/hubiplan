@@ -251,8 +251,7 @@ class TestDatenuebernahme:
     ):
         from core.tenancy import rls_bypass
         from organizations.models import Organization
-
-        from .test_datatransfer import upload
+        from tests.vorrat.datatransfer import upload
 
         settings.CELERY_TASK_ALWAYS_EAGER = True
         settings.PRIVATE_ROOT = tmp_path / "private"

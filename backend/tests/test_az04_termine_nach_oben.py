@@ -5,16 +5,15 @@ an die Einheit selbst (``o.id = o.organization_id``). Im Betrieb sah der Vorstan
 Dachverbands deshalb keinen nach oben freigegebenen Termin seiner Vereine. Die Anfragen laufen
 hier wie im Betrieb unter der Rolle der Anwendung. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 
 from core.tenancy import tenant_context
 from events.models import Event
+from tests.vorrat.m12_events import create, org_base, titles
+from tests.vorrat.termine_weitergabe import board_fed, cal  # noqa: F401
 
 from .factories import make_org
-from .test_m12_events import create, org_base, titles
-from .test_termine_weitergabe import board_fed, cal  # noqa: F401
 from .verbund_netz import app_role
 
 pytestmark = pytest.mark.django_db

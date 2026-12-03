@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_verbund_kopplung)
 """Verbund Schritt 5: Rundschreiben zur Weitergabe nach unten (erfundene Daten)."""
 
 import pytest
@@ -8,30 +7,22 @@ from circulars import services as circular_services
 from circulars.models import Circular, CircularAttachment
 from core.tenancy import tenant_context
 from peering.models import RemoteCircular
+from tests.vorrat.verbund_kopplung import (
+    VERBAND,
+    VEREIN,
+    _setup,  # noqa: F401
+    api,
+    net,  # noqa: F401
+    world,  # noqa: F401
+)
+from tests.vorrat.verbund_rundschreiben import (
+    setup,  # noqa: F401
+)
 
-from .factories import make_member, make_org
-from .test_verbund_kopplung import VERBAND, VEREIN, _setup, api, couple, net, world  # noqa: F401
 from .verbund_netz import release
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"
-
-
-@pytest.fixture
-def setup(net, world, settings):
-    settings.CELERY_TASK_ALWAYS_EAGER = True
-    club, fed = world["club"], world["fed"]
-    with net.on(VEREIN):
-        make_member(club, "Anna", "Aktiv", email="anna@verein.example")
-        make_member(club, "Bert", "Aktiv", email="bert@verein.example")
-    with net.on(VERBAND):
-        fed.federation_member_access = "read"
-        fed.contact_email = "info@verband.example"
-        fed.save()
-        nachbar = make_org("Nachbarverein Musterstadt", parent=fed)
-        make_member(nachbar, "Gerd", "Gewechselt", email="gerd@nachbar.example")
-    lower, upper = couple(net, world)
-    return {"lower": lower, "upper": upper, "nachbar": nachbar}
 
 
 def fed_circular(net, world, **extra):

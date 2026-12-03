@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_verbund_kopplung)
 """Härtung H4: versiegelter Postausgang, Höchstalter, Höchststufe beim Empfänger (erfunden)."""
 
 import datetime
@@ -10,9 +9,17 @@ from django.utils import timezone
 
 from peering import services
 from peering.models import Coupling, Message, RemoteState
+from tests.vorrat.verbund_kopplung import (
+    VERBAND,
+    VEREIN,
+    _setup,  # noqa: F401
+    api,
+    couple,
+    net,  # noqa: F401
+    world,  # noqa: F401
+)
 
 from .factories import make_member
-from .test_verbund_kopplung import VERBAND, VEREIN, _setup, api, couple, net, world  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

@@ -1,21 +1,20 @@
 """Dokumente der Ablage an Termine knüpfen."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events)
 
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 
 from audit.models import AuditEntry
 from events.models import EventAttachment
-
-from .factories import make_user
-from .test_m12_events import (  # noqa: F401
-    cal,
+from tests.vorrat.m12_events import (
+    cal,  # noqa: F401
     create,
     member_with_access,
     org_base,
-    private_root,
-    zug,
+    private_root,  # noqa: F401
+    zug,  # noqa: F401
 )
+
+from .factories import make_user
 
 JSON = "application/json"
 

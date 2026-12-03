@@ -9,10 +9,10 @@ import json
 import pytest
 
 from audit.models import AuditEntry
+from tests.vorrat.mcp_verein import call, club, connect, editor, rpc, site  # noqa: F401
 from website.content_models import TIMELINE_SLUG, WebsiteImage, WebsiteText
 
 from .factories import give_role, make_user, make_website
-from .test_mcp_verein import call, club, connect, editor, rpc, site  # noqa: F401
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

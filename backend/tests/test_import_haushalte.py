@@ -7,9 +7,8 @@ from openpyxl import load_workbook
 
 from core.tenancy import tenant_context
 from members.models import Household, HouseholdMember
-
-from .test_import_organisationen import ADDRESS, run_import
-from .test_m2_members import make_types
+from tests.vorrat.import_organisationen import ADDRESS, run_import
+from tests.vorrat.m2_members import make_types
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"
@@ -48,7 +47,7 @@ def person(last, first, birth, number, *household):
 
 
 def test_spalten_werden_erkannt(api, orgs, types, board_a):
-    from .test_m5_exchange import upload
+    from tests.vorrat.m5_exchange import upload
 
     job = upload(api(board_a), orgs["a"], [HEADER]).json()
     mapped = [job["mapping"].get(str(i)) for i in range(10, len(HEADER))]

@@ -1,45 +1,26 @@
 """Android-App, Schritt B4: Kasse mit Belegfoto und Verwaltung für Untereinheiten."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import uuid
 
 import pytest
-from allauth.mfa.totp.internal.auth import TOTP, generate_totp_secret
 from django.core.files.uploadedfile import SimpleUploadedFile
 
 from audit.models import AuditEntry
 from core.tenancy import tenant_context
 from finance.models import Booking
+from tests.vorrat.app_devices import app, pair, pairing_code
+from tests.vorrat.app_verwaltung_b4 import (
+    ADMIN,
+    _private,  # noqa: F401
+    unlocked,
+)
+from tests.vorrat.m12_events import JSON, cal, dept_role, member_with_access, zug  # noqa: F401
+from tests.vorrat.m13_rsvp import soon
 
-from .factories import PASSWORD, give_role, make_member
-from .test_app_devices import APP, app, pair, pairing_code
-from .test_app_verwaltung import fresh_code
-from .test_m12_events import JSON, cal, dept_role, member_with_access, zug  # noqa: F401
-from .test_m13_rsvp import soon
+from .factories import give_role, make_member
 
 pytestmark = pytest.mark.django_db
-ADMIN = f"{APP}admin/"
 JPEG = b"\xff\xd8\xff\xe0" + b"0" * 100
-
-
-@pytest.fixture(autouse=True)
-def _private(settings, tmp_path):
-    settings.PRIVATE_ROOT = tmp_path / "private"
-
-
-def unlocked(api, user) -> str:
-    """Gerät verbinden, 2FA einrichten, Verwaltung freischalten: Vorstandsschlüssel."""
-    from django.core.cache import cache
-
-    cache.clear()
-    secret = generate_totp_secret()
-    TOTP.activate(user, secret)
-    token = pair(pairing_code(api(user))).json()["token"]
-    resp = app(token).post(
-        f"{ADMIN}unlock/", {"password": PASSWORD, "code": fresh_code(secret)}, content_type=JSON
-    )
-    assert resp.status_code == 201, resp.json()
-    return resp.json()["token"]
 
 
 @pytest.fixture

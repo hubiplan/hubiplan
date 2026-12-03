@@ -6,43 +6,18 @@ from django.utils import timezone
 from access.catalog import DEFAULT_MODULES, SWITCHABLE_MODULES
 from audit.models import AuditEntry
 from organizations.models import Department
+from tests.vorrat.webseite_verwaltung import (
+    enable,
+    ready,
+    site,  # noqa: F401
+    url,
+)
 from website import services
 from website.models import PreviewLink, PublicationConsent, Website
 
 from .factories import give_role, make_member, make_user, make_website
 
 pytestmark = pytest.mark.django_db(transaction=True)
-
-
-def enable(org):
-    org.enabled_modules = [*org.enabled_modules, "website"]
-    org.save(update_fields=["enabled_modules"])
-
-
-def url(org, rest=""):
-    return f"/api/orgs/{org.pk}/website/{rest}"
-
-
-def ready(org, site):
-    """Prüfliste erfüllen: eigenes Impressum (Link), Datenschutzhinweise, Domain."""
-    from organizations import imprint as imprint_service
-
-    imprint = imprint_service.ensure(org)
-    imprint.mode = "link"
-    imprint.external_url = "https://beispiel.example/impressum"
-    imprint.save()
-    site.privacy_text = "Datenschutzhinweise (erfunden)"
-    site.privacy_published_text = site.privacy_text
-    site.save()
-    site.domains.create(organization=org, hostname=f"www.verein-{org.pk}.example", is_primary=True)
-
-
-@pytest.fixture
-def site(orgs, board_a, api):
-    enable(orgs["a"])
-    resp = api(board_a).post(url(orgs["a"]))
-    assert resp.status_code == 201, resp.content
-    return Website.objects.get(organization=orgs["a"])
 
 
 class TestModul:

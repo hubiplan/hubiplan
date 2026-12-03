@@ -15,8 +15,7 @@ from circulars import inbound
 from core import filecheck, virenscan
 from documents import notation
 from feeproofs import precheck
-
-from .test_beitragsnachweise import bescheinigung, pdf
+from tests.vorrat.beitragsnachweise import bescheinigung, pdf
 
 NEEDED = datetime.date(2026, 3, 31)
 BIRTH = datetime.date(1980, 5, 17)

@@ -17,10 +17,10 @@ from django.utils import timezone
 
 from access.models import RoleAssignment
 from core.tenancy import rls_bypass
+from tests.vorrat.todos import create, url
+from tests.vorrat.todos import patch as change
 
 from .factories import give_role, make_user
-from .test_todos import create, url
-from .test_todos import patch as change
 
 pytestmark = pytest.mark.django_db
 

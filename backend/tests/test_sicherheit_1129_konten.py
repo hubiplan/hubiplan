@@ -1,6 +1,5 @@
 """Sicherheitsprüfung 29.11.2026, Paket 1: Konten, Vertretung, frische Bestätigung."""
 
-# ruff: noqa: F811  (Fixtures als Parameter)
 from __future__ import annotations
 
 import time
@@ -17,11 +16,11 @@ from members.models import ContactPerson
 from organizations.decoys import AUTH_PATH
 from organizations.models import Department, DepartmentRole
 from portal.models import ChangeRequest
+from tests.vorrat.nextcloud_anmeldung import make_client
+from tests.vorrat.sicherheit_1126_zugang import ansprechpartner  # noqa: F401
+from tests.vorrat.versammlungen import kind_named, new_meeting, ok, setup  # noqa: F401
 
 from .factories import make_member, make_user
-from .test_nextcloud_anmeldung import make_client
-from .test_sicherheit_1126_zugang import ansprechpartner  # noqa: F401
-from .test_versammlungen import kind_named, new_meeting, ok, setup  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

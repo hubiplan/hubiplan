@@ -6,27 +6,14 @@ import pytest
 from django.utils import timezone
 
 from bookings.models import Booking
+from tests.vorrat.belegung_mitglied import (
+    mitglied,  # noqa: F401
+)
+from tests.vorrat.buchungen import JSON, at, book, setup  # noqa: F401
 
-from .factories import give_role, make_member, make_user
-from .test_buchungen import JSON, at, book, setup  # noqa: F401  (Fixture)
+from .factories import make_member, make_user
 
 pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture
-def mitglied(setup, api):  # noqa: F811
-    s = setup
-    org = s["org"]
-    admin = make_user("vorstand@example.org")
-    give_role(
-        admin,
-        org,
-        permissions=["infrastructure.edit", "material.edit", "members.view"],
-        name="Schriftführung",
-    )
-    s["vorstand"] = api(admin)
-    s["membership"] = make_member(org, "Erika", "Beispiel", email="erika@example.org")
-    return s
 
 
 def test_buchung_fuer_ein_mitglied(mitglied):

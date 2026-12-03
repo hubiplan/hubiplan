@@ -2,7 +2,6 @@
 
 Die Bank ist der nachgebaute FinTS-Server aus ``tests/fints_server.py``.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import base64
 import datetime
@@ -19,10 +18,10 @@ from audit.models import AuditEntry
 from core.tenancy import tenant_context
 from finance import bank_fetch, bankweg, camt, mt940
 from finance.models import Account, BankAccess, BankLine, BankStatement, BankTask
+from tests.vorrat.kontoauszug import camt_xml, entry
+from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
 
 from . import fints_server
-from .test_kontoauszug import camt_xml, entry
-from .test_m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

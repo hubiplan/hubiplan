@@ -7,9 +7,9 @@ Bei der direkten Aufnahme bleibt die gemeinsame Anschrift des anderen Vereins un
 import pytest
 
 from members.models import ContactDetails, Membership, TransferRequest
+from tests.vorrat.m2_members import JSON, admit, make_types
 
 from .factories import found
-from .test_m2_members import JSON, admit, make_types
 
 pytestmark = pytest.mark.django_db
 

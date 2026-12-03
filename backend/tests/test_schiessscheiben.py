@@ -10,18 +10,12 @@ import pytest
 
 from competitions import ranking, targets, tiebreak
 from competitions.models import Hit, Score
-
-from .test_wettbewerbe import _starter, url
+from tests.vorrat.schiessscheiben import (
+    verein,  # noqa: F401
+)
+from tests.vorrat.wettbewerbe import _starter, url
 
 D = Decimal
-
-
-@pytest.fixture
-def verein(orgs):
-    org = orgs["a"]
-    org.enabled_modules = ["members", "competitions", "shooting"]
-    org.save()
-    return org
 
 
 def at(key, d):

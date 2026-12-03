@@ -5,7 +5,6 @@ Gesamtaudit 15.11., UM-1: Das Feld „Befragte sehen das Ergebnis“ ließ sich 
 der Zusage „nur für die Verwaltung“ abgegeben waren. Fachfrage FF-22 (a): Anonyme Umfragen
 zeigen ihr Ergebnis erst nach dem Ende, auch der Verwaltung. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import importlib
 
@@ -13,8 +12,7 @@ import pytest
 from django.apps import apps as django_apps
 
 from surveys.models import Survey
-
-from .test_umfragen import JSON, answer, new_survey, ok, setup, start  # noqa: F401
+from tests.vorrat.umfragen import JSON, answer, new_survey, ok, setup, start  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 TEXT = {"kind": "text", "text": "Was stört dich?", "required": False}

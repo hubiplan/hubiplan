@@ -18,16 +18,16 @@ from accounts.models import User
 from core.tenancy import tenant_context
 from memberaccess.models import PortalAccess
 from organizations.models import Department
-
-from .factories import give_role, make_member, make_user
-from .test_nextcloud_anmeldung import (  # noqa: F401  (_key: autouse-Fixture)
-    _key,
+from tests.vorrat.nextcloud_anmeldung import (
+    _key,  # noqa: F401
     code_of,
     make_client,
     redeem,
     start,
 )
-from .test_nextcloud_gruppen import groups_of
+from tests.vorrat.nextcloud_gruppen import groups_of
+
+from .factories import give_role, make_member, make_user
 
 pytestmark = pytest.mark.django_db
 
@@ -43,7 +43,7 @@ def test_vorstand_ohne_2fa_nach_frist_nicht_in_vorstandsgruppe(api, orgs, board_
     redirect = erste.json().get("redirect", "") if erste.status_code == 200 else ""
     if "code=" not in redirect:
         return  # Anmeldung abgelehnt: Rolle zählt ohne zweiten Faktor nicht
-    from .test_nextcloud_anmeldung import verify_jwt
+    from tests.vorrat.nextcloud_anmeldung import verify_jwt
 
     resp = redeem(client, secret, code_of(erste))
     assert resp.status_code == 200, resp.content

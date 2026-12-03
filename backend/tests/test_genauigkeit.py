@@ -5,8 +5,7 @@ import datetime
 import pytest
 
 from members.duration import Duration, jubilee_date
-
-from .test_m2_members import admit, make_types
+from tests.vorrat.m2_members import admit, make_types
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

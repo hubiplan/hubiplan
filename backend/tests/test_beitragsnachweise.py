@@ -1,9 +1,7 @@
-# ruff: noqa: F811
 """Ermäßigung mit Nachweis (docs/beitragsnachweise.md): Fristen, Beitragslauf, Einreichen über
 Mitgliederbereich, Link und Mail, Prüfung, Vorprüfung, Erinnerungen, Online-Antrag."""
 
 import datetime
-import io
 from decimal import Decimal
 from email.message import EmailMessage
 
@@ -17,75 +15,21 @@ from core.tenancy import rls_bypass, tenant_context
 from feeproofs import notify, precheck, services
 from feeproofs.models import DiscountAssignment, FeeProof, ProofDiscount, ProofNotice
 from memberaccess.models import PortalAccess
+from tests.vorrat.beitragsnachweise import (
+    JAHR,
+    anna_portal,  # noqa: F401
+    bescheinigung,
+    ok,
+    pdf,
+    rabatt,  # noqa: F401
+    stichtag,  # noqa: F401
+    zuordnen,
+)
+from tests.vorrat.m9_billing import JSON, base, c, club, setup, start_run, zug  # noqa: F401
 
 from .factories import make_member, make_user
-from .test_m9_billing import JSON, base, c, club, setup, start_run, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
-
-
-def ok(resp, code=(200, 201)):
-    assert resp.status_code in ((code,) if isinstance(code, int) else code), resp.content
-    return resp.json() if resp.content else None
-
-
-def pdf(*lines: str) -> bytes:
-    from reportlab.pdfgen import canvas
-
-    buf = io.BytesIO()
-    page = canvas.Canvas(buf)
-    y = 800
-    for line in lines:
-        page.drawString(50, y, line)
-        y -= 20
-    page.save()
-    return buf.getvalue()
-
-
-# Fester Stichtag: Fristen hängen am Datum (Januar 2026, Frist 28.02. läuft noch)
-TAG = datetime.date(2026, 1, 20)
-JAHR = 2026
-
-
-@pytest.fixture
-def stichtag(monkeypatch):
-    import feeproofs.views
-    import members.models
-
-    monkeypatch.setattr(members.models, "today", lambda: TAG)
-    monkeypatch.setattr(feeproofs.views, "today", lambda: TAG)
-    return TAG
-
-
-def bescheinigung(first="Anna", last="Muster", birth="17.05.1980") -> bytes:
-    return pdf(
-        "Universitaet Musterstadt",
-        "Immatrikulationsbescheinigung",
-        f"{first} {last}, geboren am {birth}",
-        "ist im Wintersemester 2025/26 immatrikuliert.",
-    )
-
-
-@pytest.fixture
-def rabatt(club, c, setup):  # noqa: F811
-    data = ok(
-        c.post(
-            f"/api/orgs/{club.pk}/fee-proofs/discounts/",
-            {"name": "Studierende", "discount_percent": "50"},
-            content_type=JSON,
-        )
-    )
-    return data
-
-
-def zuordnen(c, club, membership, discount_id, valid_from="2015-01-01"):  # noqa: F811
-    return ok(
-        c.post(
-            f"/api/orgs/{club.pk}/members/{membership.pk}/fee-discounts/",
-            {"discount": discount_id, "valid_from": valid_from},
-            content_type=JSON,
-        )
-    )
 
 
 # --- Fristen ---
@@ -235,19 +179,6 @@ def test_vorlaeufig_waehrend_der_frist(club, rabatt):  # noqa: F811
 
 
 # --- Mitgliederbereich, Prüfung, Vorprüfung ---
-
-
-@pytest.fixture
-def anna_portal(club, c, setup, rabatt, settings, tmp_path, stichtag):  # noqa: F811
-    settings.PRIVATE_ROOT = tmp_path / "private"
-    anna = make_member(club, "Anna", "Muster", email="anna@example.org")
-    zuordnen(c, club, anna, rabatt["id"])
-    user = make_user("anna-konto@example.org")
-    with tenant_context(club.pk):
-        access = PortalAccess.objects.create(organization=club, membership=anna, user=user)
-    member = Client()
-    member.force_login(user)
-    return {"anna": anna, "member": member, "url": f"/api/portal/{access.pk}/fee-proofs/"}
 
 
 def hochladen(s, rabatt, data, name="bescheinigung.pdf", content_type="application/pdf"):

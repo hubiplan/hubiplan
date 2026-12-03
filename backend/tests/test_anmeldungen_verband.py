@@ -9,9 +9,9 @@ from django.utils import timezone
 from billing.models import Invoice
 from core.tenancy import tenant_context
 from registrations.models import Participant, Registration
+from tests.vorrat.anmeldungen import JSON, ok, soon
 
 from .factories import give_role, make_member, make_user
-from .test_anmeldungen import JSON, ok, soon
 
 pytestmark = pytest.mark.django_db
 

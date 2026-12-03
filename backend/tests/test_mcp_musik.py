@@ -9,9 +9,9 @@ import pytest
 from core.tenancy import tenant_context
 from events.models import Event
 from music.models import Performance
+from tests.vorrat.mcp_verein import call, club, connect, rpc  # noqa: F401
 
 from .factories import give_role, make_user
-from .test_mcp_verein import call, club, connect, rpc  # noqa: F401
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

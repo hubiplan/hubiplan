@@ -8,9 +8,8 @@ from reportlab.pdfbase.pdfmetrics import stringWidth
 from letterhead import data as service
 from letterhead.headname import MIN_ONE_LINE, head_lines
 from letterhead.models import Letterhead
-
-from .test_briefbogen_gestaltung import letter_pdf, word_parts
-from .test_briefvorlage import club  # noqa: F401
+from tests.vorrat.briefbogen_gestaltung import letter_pdf, word_parts
+from tests.vorrat.briefvorlage import club  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

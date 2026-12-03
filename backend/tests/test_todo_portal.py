@@ -4,31 +4,18 @@ import pytest
 from django.db import DatabaseError, transaction
 
 from core.tenancy import tenant_context
-from memberaccess.models import PortalAccess
 from members.models import MembershipPeriod
+from tests.vorrat.rls import as_app_role
+from tests.vorrat.todo_portal import (
+    member,
+    portal_url,
+)
+from tests.vorrat.todos import create, url
 from todos.models import Todo
 from todos.portal import portal_scope
 
-from .factories import make_member, make_user
-from .test_rls import as_app_role
-from .test_todos import create, url
-
 pytestmark = pytest.mark.django_db
 JSON = "application/json"
-
-
-def member(org, suffix="eins"):
-    org.member_portal_enabled = True
-    org.save(update_fields=["member_portal_enabled"])
-    user = make_user(f"mitglied-{suffix}@example.org")
-    membership = make_member(org, "Erika", suffix, user.email)
-    with tenant_context(org.pk):
-        access = PortalAccess.objects.create(organization=org, membership=membership, user=user)
-    return user, access
-
-
-def portal_url(access, pk=None):
-    return f"/api/portal/{access.pk}/todos/" + (f"{pk}/" if pk else "")
 
 
 def publish(api, board, org, todo, **values):

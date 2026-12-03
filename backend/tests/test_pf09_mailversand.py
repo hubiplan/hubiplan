@@ -4,7 +4,6 @@ Gesamtaudit 15.11., PF-09 (Fachfrage FF-41): eine SMTP-Verbindung je Mail, keine
 bei vorübergehenden Fehlern, Stundengrenze nur bei Rundschreiben; Termin-Einladungen an viele
 Mitglieder liefen am Postfach-Limit auf. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import smtplib
 from unittest import mock
@@ -17,17 +16,16 @@ from events import notify
 from outbox import mail
 from outbox.backend import OutboxBackend
 from outbox.models import OutgoingMail
+from tests.vorrat.m12_events import (
+    cal,  # noqa: F401
+    create,
+    org_base,
+    private_root,  # noqa: F401
+    zug,  # noqa: F401
+    zug2,  # noqa: F401
+)
 
 from .factories import make_member
-from .test_m12_events import (  # noqa: F401  (Fixtures)
-    cal,
-    create,
-    member_with_access,
-    org_base,
-    private_root,
-    zug,
-    zug2,
-)
 
 pytestmark = pytest.mark.django_db
 

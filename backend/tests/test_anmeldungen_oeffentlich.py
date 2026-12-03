@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_m9_billing und test_anmeldungen)
 """Öffentliche Anmeldung für Nichtmitglieder (konzepte/veranstaltungen-anmeldung-gebuehr.md,
 Stufe A4): Formular mit Spamschutz, Bestätigungslink, erst danach Platz und Rechnung, Link
 „Anmeldung ansehen“ zum Abmelden. Alle Daten erfunden."""
@@ -10,33 +9,18 @@ from django.core import mail
 from django.test import Client
 from django.utils import timezone
 
-from core import formschutz
 from core.tenancy import rls_bypass
 from registrations.models import PendingRegistration, Registration
 from registrations.public import purge_pending
-
-from .test_anmeldungen import JSON, einrichten, fest, ok, soon  # noqa: F401
-from .test_m9_billing import base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.anmeldungen import JSON, einrichten, fest, ok, soon  # noqa: F401
+from tests.vorrat.anmeldungen_oeffentlich import (
+    _public,
+    _send,
+    leichte_aufgabe,  # noqa: F401
+)
+from tests.vorrat.m9_billing import base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def leichte_aufgabe(monkeypatch):
-    monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
-    monkeypatch.setattr(formschutz, "DIFFICULTY", 4)
-
-
-def _public(c, fest):
-    """Termin öffentlich machen und die öffentliche Anmeldung einschalten."""
-    ok(
-        c.patch(
-            f"{fest['org']}/events/{fest['event']['id']}/",
-            {"visibility": "public"},
-            content_type=JSON,
-        )
-    )
-    return einrichten(c, fest, public=True)
 
 
 def _token(message, marker: str) -> str:
@@ -44,26 +28,6 @@ def _token(message, marker: str) -> str:
         if marker in word:
             return word.rstrip("/").rsplit("/", 1)[-1]
     raise AssertionError(message.body)
-
-
-def _send(key: str, **extra):
-    form = ok(Client().get(f"/api/public/registration/{key}/"))
-    ch = form["challenge"]
-    guest = next(p for p in form["offer"]["prices"] if p["name"] == "Gäste")
-    body = {
-        "name": "Erika Beispiel",
-        "email": "erika@example.org",
-        "phone": "0123 456789",
-        "persons": [
-            {"name": "Erika Beispiel", "price_id": guest["id"]},
-            {"name": "Max Beispiel", "price_id": guest["id"]},
-        ],
-        "privacy_accepted": True,
-        "challenge": ch["token"],
-        "nonce": formschutz.solve(ch["salt"], ch["difficulty"]),
-        **extra,
-    }
-    return Client().post(f"/api/public/registration/{key}/", body, JSON)
 
 
 def test_nur_bei_oeffentlichen_terminen(c, fest):

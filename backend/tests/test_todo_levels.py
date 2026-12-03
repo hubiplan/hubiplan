@@ -5,13 +5,13 @@ import pytest
 from django.db import DatabaseError, transaction
 
 from core.tenancy import rls_bypass, tenant_context
+from tests.vorrat.rls import as_app_role
+from tests.vorrat.todo_attachments import add, endpoint
+from tests.vorrat.todo_series import complete, start
+from tests.vorrat.todos import create, patch, url
 from todos.models import Todo, TodoProgress
 
 from .factories import give_role, make_user
-from .test_rls import as_app_role
-from .test_todo_attachments import add, endpoint
-from .test_todo_series import complete, start
-from .test_todos import create, patch, url
 
 pytestmark = pytest.mark.django_db
 
@@ -230,8 +230,7 @@ def test_private_loeschung_nach_rollenverlust_funktioniert_mit_rls(api, board_a,
 
 def test_abteilungen_teilen_im_eigenen_kontext_ohne_elternzugang(api, board_a, orgs):
     from organizations.models import Department
-
-    from .test_m12_events import dept_role, member_with_access
+    from tests.vorrat.m12_events import dept_role, member_with_access
 
     club = orgs["a"]
     club.member_portal_enabled = True

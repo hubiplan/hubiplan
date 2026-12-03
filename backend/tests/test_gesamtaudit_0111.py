@@ -197,8 +197,7 @@ def test_protokollkette_erkennt_geloeschtes_ende(orgs, board_a):
     from audit.models import AuditCheck, AuditEntry
     from audit.tasks import check_chains
     from core.tenancy import rls_bypass, tenant_context
-
-    from .test_protokollkette import ohne_siegelschutz
+    from tests.vorrat.protokollkette import ohne_siegelschutz
 
     club = orgs["a"]
     with tenant_context(club.pk):
@@ -276,8 +275,7 @@ def test_camt_original_laesst_sich_wieder_einlesen():
 
     from datatransfer.tables import check_file
     from finance.models import BankStatement
-
-    from .test_kontoauszug import camt_xml, entry
+    from tests.vorrat.kontoauszug import camt_xml, entry
 
     data = camt_xml([entry("12.50")])
     data = data.encode() if isinstance(data, str) else data

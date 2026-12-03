@@ -1,5 +1,4 @@
 """Fee templates, atomic batch drafts and accounting of partial musician payouts."""
-# ruff: noqa: F811
 
 import uuid
 
@@ -10,11 +9,11 @@ from core.tenancy import tenant_context
 from finance import services
 from finance.models import Booking
 from music.models import Assignment, FeeTemplate, Musician, MusicianClaim
+from tests.vorrat.music import JSON, c, club, music  # noqa: F401
+from tests.vorrat.music_settlement import expense, post, settlement  # noqa: F401
+from tests.vorrat.rls import as_app_role
 
 from .factories import give_role, make_user
-from .test_music import JSON, c, club, music  # noqa: F401
-from .test_music_settlement import expense, post, settlement  # noqa: F401
-from .test_rls import as_app_role
 
 pytestmark = pytest.mark.django_db
 

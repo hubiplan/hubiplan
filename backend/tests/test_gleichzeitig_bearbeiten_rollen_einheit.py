@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures als Parameter)
 """Gleichzeitiges Bearbeiten (core/versioning.py) bei den Rollen der Untereinheiten: in den
 Einstellungen des Vereins und im Bereich der Untereinheit selbst. Wer mit einer veralteten
 Fassung speichert, bekommt 409. Erfundene Daten."""
@@ -6,8 +5,7 @@ Fassung speichert, bekommt 409. Erfundene Daten."""
 import pytest
 
 from organizations.models import DepartmentRole
-
-from .test_m7_access import club, kassierer, zug  # noqa: F401  (Fixtures)
+from tests.vorrat.m7_access import club, kassierer, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

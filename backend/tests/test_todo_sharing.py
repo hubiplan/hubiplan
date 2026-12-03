@@ -7,29 +7,18 @@ from django.utils import timezone
 
 from access.models import RoleAssignment
 from core.tenancy import tenant_context
+from tests.vorrat.todo_sharing import (
+    reader,  # noqa: F401
+    share,
+)
+from tests.vorrat.todos import create, url
+from tests.vorrat.todos import patch as change
 from todos.models import TodoPreference
 from todos.notify import notify_shared
 
 from .factories import give_role, make_user
-from .test_todos import create, url
-from .test_todos import patch as change
 
 pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture
-def reader(orgs):
-    user = make_user("aufgaben-lesen@example.org")
-    give_role(user, orgs["a"], permissions=["todos.view"], name="Aufgaben lesen")
-    return user
-
-
-def share(api, owner, org, todo, reader, level="view"):
-    response = change(
-        api, owner, org, todo, shares=[{"user": reader.pk, "level": level, "responsible": True}]
-    )
-    assert response.status_code == 200, response.content
-    return response.json()
 
 
 def test_personenfreigabe_lesen_bearbeiten_und_entzug(api, board_a, orgs, reader):

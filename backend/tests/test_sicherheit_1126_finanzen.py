@@ -1,6 +1,5 @@
 """Sicherheitsprüfung 26.11.2026, Paket 2: Kasse, Rechnungen, GoBD (erfundene Daten)."""
 
-# ruff: noqa: F811  (Fixtures als Parameter)
 from __future__ import annotations
 
 import datetime
@@ -16,17 +15,17 @@ from billing.models import Invoice, Mandate
 from core.tenancy import tenant_context
 from finance import artist_fees, gobd, quittung
 from finance.models import Booking, Category, Receipt, VatRate, YearClosing
+from tests.vorrat.gesamtaudit_1111_abschluss import (
+    _close,
+    _private,  # noqa: F401
+    club,  # noqa: F401
+    fin,  # noqa: F401
+    kasse,  # noqa: F401
+    setup,  # noqa: F401
+    vorstand,  # noqa: F401
+)
 
 from .factories import make_member
-from .test_gesamtaudit_1111_abschluss import (  # noqa: F401
-    _close,
-    _private,
-    club,
-    fin,
-    kasse,
-    setup,
-    vorstand,
-)
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

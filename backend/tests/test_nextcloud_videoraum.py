@@ -17,9 +17,9 @@ from events.models import Event
 from events.recurrence import Occurrence
 from oidc import nc_talk
 from oidc.models import Client, TalkRoom
+from tests.vorrat.nextcloud_anmeldung import CLOUD, JSON, make_client
 
 from .factories import give_role, make_user
-from .test_nextcloud_anmeldung import CLOUD, JSON, make_client
 
 API = "/ocs/v2.php/apps/spreed/api/v4/room"
 

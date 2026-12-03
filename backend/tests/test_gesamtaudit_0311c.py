@@ -1,5 +1,4 @@
 """Gesamtaudit 03.11.2026: Regressionstests zu GA-F05 und GA-V05 (erfundene Daten)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 from email.message import EmailMessage
 
@@ -8,17 +7,16 @@ import pytest
 from circulars import inbound, services
 from circulars.models import Circular, CircularRecipient, InboundMail
 from outbox.models import OutgoingMail
-
-from .test_mailverteiler import (  # noqa: F401
+from tests.vorrat.mailverteiler import (
     base,
-    cal,
+    cal,  # noqa: F401
     create_list,
     mail_bytes,
-    members,
-    private_root,
-    verteiler_settings,
-    zug,
-    zug2,
+    members,  # noqa: F401
+    private_root,  # noqa: F401
+    verteiler_settings,  # noqa: F401
+    zug,  # noqa: F401
+    zug2,  # noqa: F401
 )
 
 pytestmark = pytest.mark.django_db

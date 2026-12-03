@@ -206,6 +206,15 @@ Bestand, oder wenn der Bestand kleiner geworden ist und die Datei noch nicht nac
 `backend/tests/test_schicht_anmeldungen.py` hält fest, dass jede Anmeldung
 einer höheren Schicht bei einer tieferen vorhanden ist: Fehlte eine, fiele eine Prüfung still weg.
 
+### Gemeinsames der Tests
+
+Eine Testdatei importiert nie aus einer anderen Testdatei. Fixtures und Helfer, die mehrere
+Testdateien brauchen, stehen in `backend/tests/vorrat/` (eine Datei je Thema, benannt nach der
+Testdatei, aus der sie kamen), allgemeine Testdaten in `factories.py` und `conftest.py`. Eine
+Testdatei importiert die Fixtures, die sie braucht, und fordert sie als gleichnamige Parameter an
+(dafür ist F811 in `tests/` ausgeschaltet). `test_architektur.py` schlägt fehl, wenn wieder eine
+Testdatei aus einer anderen importiert.
+
 ## Web-Oberfläche (`frontend/src/`)
 
 React mit TypeScript. Jede Seite hält ihren Zustand selbst; es gibt keine Zustandsbibliothek.

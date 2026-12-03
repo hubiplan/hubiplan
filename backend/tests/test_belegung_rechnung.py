@@ -6,10 +6,10 @@ import pytest
 
 from billing.models import Invoice
 from bookings.models import Booking
+from tests.vorrat.belegung_mitglied import mitglied  # noqa: F401
+from tests.vorrat.buchungen import JSON, at, book, setup  # noqa: F401
 
 from .factories import give_role, make_user
-from .test_belegung_mitglied import mitglied  # noqa: F401  (Fixture)
-from .test_buchungen import JSON, at, book, setup  # noqa: F401  (Fixture)
 
 pytestmark = pytest.mark.django_db
 

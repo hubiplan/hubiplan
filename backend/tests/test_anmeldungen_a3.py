@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_m9_billing und test_anmeldungen)
 """Anmeldung Stufe A3 (konzepte/veranstaltungen-anmeldung-gebuehr.md): Warteliste mit
 Nachrücken, Stornostaffel mit Bearbeitungsgebühr, Teilabmeldung, Ersatzperson, Absage des
 Termins, Verfall unbezahlter Anmeldungen. Alle Daten erfunden."""
@@ -14,9 +13,8 @@ from django.utils import timezone
 from billing.models import Invoice
 from core.tenancy import tenant_context
 from registrations.models import Participant, Registration, RegistrationSetup
-
-from .test_anmeldungen import JSON, einrichten, fest, ok, prices  # noqa: F401
-from .test_m9_billing import base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.anmeldungen import JSON, einrichten, fest, ok, prices  # noqa: F401
+from tests.vorrat.m9_billing import base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

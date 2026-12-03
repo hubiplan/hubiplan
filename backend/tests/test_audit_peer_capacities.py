@@ -1,4 +1,3 @@
-# ruff: noqa: F811
 """Small synthetic quotas; never fill storage or contact a real peer."""
 
 import uuid
@@ -13,9 +12,9 @@ from django.db import close_old_connections, connection, transaction
 from core.tenancy import rls_bypass
 from peering import quotas, services
 from peering.models import Coupling, Message, RemoteInvoice
+from tests.vorrat.verbund_kopplung import VERBAND, _setup, api, couple, net, world  # noqa: F401
 
 from .factories import make_org
-from .test_verbund_kopplung import VERBAND, _setup, api, couple, net, world  # noqa: F401
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

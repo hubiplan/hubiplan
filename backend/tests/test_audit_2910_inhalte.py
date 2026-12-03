@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus anderen Testmodulen)
 """Regressionstests zum Audit vom 29.10.2026: Webseite und Chronik (S29-02 bis S29-05)."""
 
 import uuid
@@ -8,15 +7,13 @@ from django.core import mail
 
 from core import formschutz
 from honors.models import Reign
+from tests.vorrat.webseite_inhalte import editor, png, site  # noqa: F401
+from tests.vorrat.webseite_inhalte import url as wurl
+from tests.vorrat.webseite_schnittstelle import Kontaktformular, setup  # noqa: F401
+from tests.vorrat.wuerden import koenig, people, xlsx  # noqa: F401
+from tests.vorrat.wuerden import url as hurl
 from website import contact
 from website.models import HeldMessage, WebsiteImage, WebsiteRevision
-
-from . import test_webseite_schnittstelle as schnittstelle
-from .test_webseite_inhalte import editor, png, site  # noqa: F401
-from .test_webseite_inhalte import url as wurl
-from .test_webseite_schnittstelle import setup  # noqa: F401
-from .test_wuerden import koenig, people, xlsx  # noqa: F401
-from .test_wuerden import url as hurl
 
 pytestmark = pytest.mark.django_db(transaction=True)
 JSON = "application/json"
@@ -30,8 +27,8 @@ def private_root(settings, tmp_path):
 class TestKontaktVersandfehler:
     """S29-04: Scheitert der Versand, wird nichts bestätigt und nichts gelöscht."""
 
-    form = schnittstelle.TestKontakt.form
-    post = schnittstelle.TestKontakt.post
+    form = Kontaktformular.form
+    post = Kontaktformular.post
 
     def test_versandfehler_ohne_bestaetigung_und_zur_freigabe(self, setup, monkeypatch):
         monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)

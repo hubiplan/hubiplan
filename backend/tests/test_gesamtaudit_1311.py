@@ -2,7 +2,6 @@
 
 S-01 und S-04 (Firmen-Meldung) stehen in test_firmen_mitarbeiter.py.
 """
-# ruff: noqa: F811  (Fixtures aus test_mitgliedsantrag als Parameter)
 
 import datetime
 
@@ -19,15 +18,16 @@ from admission.models import Application
 from competitions import stand_views
 from core.ratelimit import bucket, client_ip, too_many, visitor_ip
 from core.tenancy import rls_bypass
-
-from .test_mitgliedsantrag import (  # noqa: F401  (Fixtures, auch die automatische)
-    club,
-    leichte_aufgabe,
+from tests.vorrat.gesamtaudit_1311 import (
+    JSON,
+    _angenommen,
+)
+from tests.vorrat.mitgliedsantrag import (
+    club,  # noqa: F401
+    leichte_aufgabe,  # noqa: F401
     submit,
     submit_and_confirm,
 )
-
-JSON = "application/json"
 
 
 class TestAdressenZaehlen:
@@ -152,15 +152,6 @@ class TestVolljaehrigkeit:
         res = submit(club["key"], birth_date=None, adult=False, email="kind@example.org")
         assert res.status_code == 400
         assert "guardians" in res.json() or "birth_date" in res.json()
-
-
-def _angenommen(club):
-    app, token = submit_and_confirm(club)
-    base = f"/api/orgs/{club['org'].pk}/admission/{app.pk}/"
-    res = club["client"].post(f"{base}accept/", {"invite": False}, JSON)
-    assert res.status_code == 200, res.content
-    app.refresh_from_db()
-    return app, token, base
 
 
 @pytest.mark.django_db(transaction=True)

@@ -133,3 +133,14 @@ def test_importe_in_funktionen_werden_nicht_mehr():
         f"Nur noch {gezaehlt} Importe in Funktionen: bitte in "
         f"{architektur.RUECKWAERTS_DATEI.name} „Importe in Funktionen: {gezaehlt}“ eintragen"
     )
+
+
+def test_testdateien_importieren_nicht_aus_anderen_testdateien():
+    """Eine Testdatei hängt nicht von einer anderen ab: Gemeinsames steht in tests/vorrat/
+    (oder conftest.py, factories.py), damit sich Tests einzeln verstehen und auswählen
+    lassen."""
+    gefunden = architektur.testdateien_aus_testdateien()
+    assert not gefunden, (
+        "Testdateien importieren aus anderen Testdateien (Fixture oder Helfer nach "
+        f"tests/vorrat/ verschieben): {gefunden}"
+    )

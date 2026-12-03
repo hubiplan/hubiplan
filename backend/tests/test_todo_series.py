@@ -1,41 +1,20 @@
 import datetime
 from concurrent.futures import ThreadPoolExecutor
-from unittest.mock import patch as mock_patch
 
 import pytest
 from django.db import IntegrityError, close_old_connections, transaction
 
 from core.tenancy import rls_bypass, tenant_context
+from tests.vorrat.todo_series import (
+    UTC,
+    complete,
+    start,
+)
+from tests.vorrat.todos import patch, url
 from todos.models import Todo, TodoPreference, TodoSeries
 from todos.series import calendar_date, next_date
 
-from .test_todos import create, patch, url
-
 pytestmark = pytest.mark.django_db
-UTC = datetime.UTC
-
-
-def start(api, owner, org, *, day="2032-01-31", **rule):
-    todo = create(api, owner, org, due_date=day)
-    response = api(owner).patch(
-        url(org, todo["id"]) + "series/",
-        {
-            "version": todo["version"],
-            "repeat": "monthly",
-            **rule,
-        },
-        content_type="application/json",
-    )
-    assert response.status_code == 200, response.content
-    return api(owner).get(url(org, todo["id"])).json()
-
-
-def complete(api, owner, org, todo, day="2032-01-31"):
-    at = datetime.datetime.fromisoformat(day).replace(hour=12, tzinfo=UTC)
-    with mock_patch("todos.views.timezone.now", return_value=at):
-        response = patch(api, owner, org, todo, status="done")
-    assert response.status_code == 200, response.content
-    return response
 
 
 def tasks(org):
@@ -250,8 +229,8 @@ def test_beteiligter_bearbeiter_kann_unter_rls_folge_erzeugen(api, board_a, orgs
 
 
 def test_dokumentverweise_werden_vererbt_dateien_nicht(api, board_a, orgs):
-    from .test_documents import base, folder, upload
-    from .test_todo_attachments import add, endpoint
+    from tests.vorrat.documents import base, folder, upload
+    from tests.vorrat.todo_attachments import add, endpoint
 
     org = orgs["a"]
     first = start(api, board_a, org)

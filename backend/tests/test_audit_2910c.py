@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus anderen Testmodulen)
 """UI-/UX-Audit 29.10.2026 Teil c: Serverseite (NMF-06, NMF-11, NAF-02, NAF-06)."""
 
 import pytest
@@ -6,22 +5,31 @@ import pytest
 from honors.models import Dignity
 from organizations.imprint import ensure, public_data
 from organizations.models import Organization
-
-from .factories import make_user
-from .test_impressum import platform_admin  # noqa: F401
-from .test_m9_billing import _private, base, c, club, members, setup, start_run, zug  # noqa: F401
-from .test_m12_events import (  # noqa: F401
+from tests.vorrat.impressum import platform_admin  # noqa: F401
+from tests.vorrat.m9_billing import (
+    _private,  # noqa: F401
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
+    members,  # noqa: F401
+    setup,  # noqa: F401
+    start_run,
+    zug,  # noqa: F401
+)
+from tests.vorrat.m12_events import (
     JSON,
-    cal,
-    private_root,
+    cal,  # noqa: F401
+    private_root,  # noqa: F401
     zug2,  # noqa: F401
 )
-from .test_m12_events import zug as cal_zug  # noqa: F401
-from .test_rundschreiben import base as cbase
-from .test_rundschreiben import draft, preview
-from .test_rundschreiben import members as cmembers  # noqa: F401
-from .test_wuerden import koenig, people  # noqa: F401
-from .test_wuerden import url as hurl
+from tests.vorrat.m12_events import zug as cal_zug  # noqa: F401
+from tests.vorrat.rundschreiben import base as cbase
+from tests.vorrat.rundschreiben import draft, preview
+from tests.vorrat.rundschreiben import members as cmembers  # noqa: F401
+from tests.vorrat.wuerden import koenig, people  # noqa: F401
+from tests.vorrat.wuerden import url as hurl
+
+from .factories import make_user
 
 pytestmark = pytest.mark.django_db
 

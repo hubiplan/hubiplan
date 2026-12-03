@@ -11,9 +11,9 @@ from core.tenancy import tenant_context
 from obligations.models import Obligation, ObligationDone
 from obligations.notify import send_reminders
 from obligations.services import add_months
+from tests.vorrat.versammlungen import new_meeting, release
 
 from .factories import give_role, make_user
-from .test_versammlungen import new_meeting, release
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

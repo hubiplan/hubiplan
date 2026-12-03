@@ -1,5 +1,4 @@
 """Android-App, Schritt B2: Mitglieder bearbeiten, Freigaben und Ausweis prüfen in der App."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 
@@ -11,11 +10,11 @@ from core.tenancy import tenant_context
 from devices.admin_members import _mask, card_token
 from members.models import MemberType
 from portal.models import ChangeRequest
+from tests.vorrat.app_devices import APP, app
+from tests.vorrat.app_verwaltung import admin_token, board  # noqa: F401
+from tests.vorrat.m12_events import JSON, cal, zug, zug2  # noqa: F401
 
 from .factories import give_role, make_member
-from .test_app_devices import APP, app
-from .test_app_verwaltung import admin_token, board  # noqa: F401
-from .test_m12_events import JSON, cal, zug, zug2  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 ADMIN = f"{APP}admin/u/"

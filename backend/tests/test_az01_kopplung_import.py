@@ -1,4 +1,4 @@
-# ruff: noqa: F401, F811  (Fixtures aus test_datatransfer)
+# ruff: noqa: F401
 """Kopplungen im Import (Gesamtaudit 15.11., AZ-01, Fachfrage FF-19).
 
 Ein Dachverband legte über eine bearbeitete Vereinsdatei eine Gegenstelle mit frei
@@ -19,9 +19,9 @@ from core.tenancy import rls_bypass
 from organizations.models import Organization, PlatformSettings
 from peering import services, transport
 from peering.models import Coupling, Message, Peer
+from tests.vorrat.datatransfer import _eager, _on_commit_now, club_c, export, types, upload
 
 from .factories import give_role, make_user
-from .test_datatransfer import _eager, _on_commit_now, club_c, export, types, upload
 
 pytestmark = pytest.mark.django_db
 FREMD = "https://fremd.example.invalid"

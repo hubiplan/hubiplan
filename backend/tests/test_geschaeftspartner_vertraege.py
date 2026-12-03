@@ -1,16 +1,14 @@
 """Geschäftspartner P5 (Konzept geschaeftspartner.md): Verträge mit Kündigungsfrist,
 Dokumente an der Akte und Serienbrief an Partnergruppen."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 
 from billing.models import PartnerDocument
 from core.tenancy import tenant_context
+from tests.vorrat.geschaeftspartner import JSON, base, c, club, create  # noqa: F401
+from tests.vorrat.geschaeftspartner_sponsoring import with_todos  # noqa: F401
 from todos.models import Todo
-
-from .test_geschaeftspartner import JSON, base, c, club, create  # noqa: F401
-from .test_geschaeftspartner_sponsoring import with_todos  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

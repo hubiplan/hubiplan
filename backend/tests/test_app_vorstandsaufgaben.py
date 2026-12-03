@@ -1,6 +1,5 @@
 """Vorstandsaufgaben in der App: Beitrittsanträge entscheiden, Belegungsanfragen freigeben,
 Versammlung leiten (Anwesenheit, Anmeldung per App, Abstimmungen). Alle Daten erfunden."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 import secrets
@@ -14,11 +13,11 @@ from bookings.models import Booking
 from core.tenancy import tenant_context
 from materials.models import MaterialItem
 from meetings.models import Meeting
+from tests.vorrat.app_devices import APP, app
+from tests.vorrat.app_verwaltung import admin_token, board  # noqa: F401
+from tests.vorrat.m12_events import JSON, cal  # noqa: F401
 
 from .factories import give_role, make_member, make_user
-from .test_app_devices import APP, app
-from .test_app_verwaltung import admin_token, board  # noqa: F401
-from .test_m12_events import JSON, cal  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 ADMIN = f"{APP}admin/u/"

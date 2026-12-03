@@ -2,7 +2,6 @@
 
 Ohne Java: Die echte KoSIT-Prüfung decken test_einvoice_workflow.py ab.
 """
-# ruff: noqa: F811
 
 import datetime
 from pathlib import Path
@@ -17,8 +16,7 @@ from billing.incoming_check import LOCK_KEY, check_all, check_org, purge_rejecte
 from billing.models import IncomingInvoice, IncomingValidation
 from core.tenancy import tenant_context
 from finance.models import YearClosing
-
-from .test_m9_billing import JSON, c, club  # noqa: F401
+from tests.vorrat.m9_billing import JSON, c, club  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

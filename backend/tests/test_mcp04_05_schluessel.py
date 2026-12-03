@@ -5,7 +5,6 @@ der zwei Erneuerungen alt war, scheiterte still, und ein Diebstahl blieb unentde
 MCP-05: Ein zweites Einlösen desselben Codes lieferte nur „invalid_grant“; die mit dem Code
 ausgestellten Schlüssel liefen weiter. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 from __future__ import annotations
 
@@ -18,17 +17,16 @@ from django.utils import timezone
 from audit.models import AuditEntry
 from mcpserver import tasks
 from mcpserver.models import McpGrant, hash_token
-
-from .test_mcp_verein import (  # noqa: F401
-    club,
+from tests.vorrat.mcp_verein import (
+    club,  # noqa: F401
     code_of,
     connect,
     consent,
-    editor,
+    editor,  # noqa: F401
     redeem,
     register,
     rpc,
-    site,
+    site,  # noqa: F401
     with_mfa,
 )
 

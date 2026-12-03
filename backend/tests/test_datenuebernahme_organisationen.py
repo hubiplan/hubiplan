@@ -5,17 +5,16 @@ import pytest
 from core.tenancy import rls_bypass
 from members.models import BillingAddress, ContactPerson, Membership, Person
 from organizations.models import Organization
-
-from .test_datatransfer import (  # noqa: F401
-    _eager,
-    _on_commit_now,
+from tests.vorrat.datatransfer import (
+    _eager,  # noqa: F401
+    _on_commit_now,  # noqa: F401
     as_doc,
     export,
     platform_admin,  # noqa: F401
     upload,
 )
-from .test_m2_members import admit, make_types
-from .test_organisationsmitglieder import admit_org
+from tests.vorrat.m2_members import admit, make_types
+from tests.vorrat.organisationsmitglieder import admit_org
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

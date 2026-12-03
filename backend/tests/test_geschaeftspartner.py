@@ -10,33 +10,18 @@ from openpyxl import Workbook, load_workbook
 from access.catalog import codes_for
 from billing.models import BusinessPartner, Invoice, PartnerContact
 from core.tenancy import tenant_context
+from tests.vorrat.geschaeftspartner import (
+    JSON,
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
+    create,
+)
+from tests.vorrat.rls import as_app_role
 
 from .factories import give_role, make_member, make_user
-from .test_rls import as_app_role
 
 pytestmark = pytest.mark.django_db
-JSON = "application/json"
-
-
-@pytest.fixture
-def club(orgs):
-    return orgs["a"]
-
-
-@pytest.fixture
-def base(club):
-    return f"/api/orgs/{club.pk}/billing/partners/"
-
-
-@pytest.fixture
-def c(api, board_a):
-    return api(board_a)
-
-
-def create(c, base, name="Getränke Beispiel GmbH", **extra):
-    response = c.post(base, {"details": {"name": name}, **extra}, content_type=JSON)
-    assert response.status_code == 201, response.content
-    return response.json()
 
 
 def test_nur_name_pflicht_nummer_und_rollen(c, base):

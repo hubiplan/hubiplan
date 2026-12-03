@@ -13,8 +13,7 @@ from core.tenancy import rls_bypass
 from events.models import Event
 from oidc import nc_calendars
 from oidc.models import CalendarItem, Client
-
-from .test_nextcloud_anmeldung import CLOUD, make_client
+from tests.vorrat.nextcloud_anmeldung import CLOUD, make_client
 
 JSON = "application/json"
 DAV = f"{CLOUD}/remote.php/dav/calendars/hubiplan-dienst/"

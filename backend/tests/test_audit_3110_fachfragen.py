@@ -8,9 +8,17 @@ import pytest
 from billing.models import Invoice
 from billing.services import Period, rate_share
 from core.tenancy import rls_bypass
-
-from .test_audit_finanzen import invoice  # noqa: F401
-from .test_m9_billing import _private, base, c, club, members, setup, start_run, zug  # noqa: F401
+from tests.vorrat.audit_finanzen import invoice  # noqa: F401
+from tests.vorrat.m9_billing import (
+    _private,  # noqa: F401
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
+    members,  # noqa: F401
+    setup,  # noqa: F401
+    start_run,
+    zug,  # noqa: F401
+)
 
 
 def period(index, months, rhythm="monthly"):

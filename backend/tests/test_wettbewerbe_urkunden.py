@@ -9,9 +9,8 @@ from PIL import Image
 from accounts.models import StoredSignature
 from competitions import certificates
 from competitions.models import CertificateTemplate
-
-from .test_wettbewerbe import _punkte, _starter, club, schuetzen, url, zuege  # noqa: F401
-from .test_wettbewerbe_auszeichnungen import _final, _schiessen
+from tests.vorrat.wettbewerbe import _punkte, _starter, club, schuetzen, url, zuege  # noqa: F401
+from tests.vorrat.wettbewerbe_auszeichnungen import _final, _schiessen
 
 
 def _text(resp) -> str:

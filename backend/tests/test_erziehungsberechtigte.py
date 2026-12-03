@@ -1,5 +1,4 @@
 """Erziehungsberechtigte und Elternzugang (Konzept Familien, Haushalte und Firmen, H4)."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events als Parameter)
 
 import datetime
 
@@ -11,10 +10,10 @@ from core.tenancy import tenant_context
 from memberaccess.models import PortalAccess
 from members import guardians
 from members.models import ContactPerson, today
+from tests.vorrat.m12_events import JSON, board_fed, cal, private_root  # noqa: F401
+from tests.vorrat.rundschreiben import base, draft, preview
 
 from .factories import make_member
-from .test_m12_events import JSON, board_fed, cal, private_root  # noqa: F401  (Fixtures)
-from .test_rundschreiben import base, draft, preview
 
 pytestmark = pytest.mark.django_db
 

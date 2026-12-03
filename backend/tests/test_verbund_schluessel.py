@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_verbund_kopplung)
 """Härtung H6: Schlüsselwechsel der Instanz, geplant und im Notfall (erfundene Daten)."""
 
 import datetime
@@ -14,9 +13,17 @@ from django.utils import timezone
 from organizations.models import Organization
 from peering import crypto, identity, keys, services, transport
 from peering.models import Message, Peer
+from tests.vorrat.verbund_kopplung import (
+    VERBAND,
+    VEREIN,
+    _setup,  # noqa: F401
+    api,
+    couple,
+    net,  # noqa: F401
+    world,  # noqa: F401
+)
 
 from .factories import give_role, make_user
-from .test_verbund_kopplung import VERBAND, VEREIN, _setup, api, couple, net, world  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

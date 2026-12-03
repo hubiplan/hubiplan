@@ -19,9 +19,13 @@ from letterhead.models import Letterhead, LetterheadChoice
 from memberaccess.models import PortalAccess
 from members.models import DepartmentRoleHolder, Membership
 from organizations.models import Department, DepartmentRole, SocialLink
+from tests.vorrat.briefvorlage import (
+    club,  # noqa: F401
+    zug,  # noqa: F401
+)
+from tests.vorrat.datatransfer import _eager, _on_commit_now, as_doc, export, upload  # noqa: F401
 
 from .factories import give_role, make_member, make_user
-from .test_datatransfer import _eager, _on_commit_now, as_doc, export, upload  # noqa: F401
 
 JSON = "application/json"
 
@@ -45,16 +49,6 @@ def png_bytes() -> bytes:
 
 
 @pytest.fixture
-def club(orgs):
-    club = orgs["a"]
-    club.contact_email = "info@verein-a.example.org"
-    club.contact_phone = "0123 456"
-    club.short_name = "VA"
-    club.save()
-    return club
-
-
-@pytest.fixture
 def account(club):
     with tenant_context(club.pk):
         return Account.objects.create(
@@ -65,12 +59,6 @@ def account(club):
             bank_name="Musterbank",
             opening_date=datetime.date(2024, 1, 1),
         )
-
-
-@pytest.fixture
-def zug(club):
-    with tenant_context(club.pk):
-        return Department.objects.create(organization=club, name="Jägerzug", founding_year=1950)
 
 
 @pytest.fixture

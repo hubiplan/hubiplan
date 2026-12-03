@@ -11,9 +11,9 @@ from events.services import Viewer
 from organizations.models import Department, Organization
 from peering import packets, services
 from peering.models import Coupling
+from tests.vorrat.verbund_kopplung import _setup, api  # noqa: F401
 
 from .factories import give_role, make_org, make_user, named
-from .test_verbund_kopplung import _setup, api  # noqa: F401
 from .verbund_netz import install
 
 pytestmark = pytest.mark.django_db

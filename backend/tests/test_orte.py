@@ -8,8 +8,11 @@ from django.utils import timezone
 
 from events.models import Event
 from places.models import Place
+from tests.vorrat.orte import (
+    setup,  # noqa: F401
+)
 
-from .factories import give_role, make_member, make_user
+from .factories import make_member, make_user
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"
@@ -18,29 +21,6 @@ JSON = "application/json"
 def ok(resp, code=(200, 201)):
     assert resp.status_code in ((code,) if isinstance(code, int) else code), resp.content
     return resp.json() if resp.content else None
-
-
-@pytest.fixture
-def setup(orgs, api):
-    club = orgs["a"]
-    chef = make_user("terminwart@example.org")
-    give_role(chef, club, permissions=["events.view", "events.edit"], name="Terminwart")
-    reader = make_user("beisitz@example.org")
-    give_role(reader, club, permissions=["events.view"], name="Beisitz")
-    fed = make_user("bund@example.org")
-    give_role(fed, orgs["federation"], permissions=["events.edit"], name="Bundesvorstand")
-    other = make_user("andere@example.org")
-    give_role(other, orgs["b"], permissions=["events.edit"], name="Terminwart")
-    return {
-        "club": club,
-        "chef": api(chef),
-        "reader": api(reader),
-        "fed": api(fed),
-        "other": api(other),
-        "url": f"/api/orgs/{club.pk}/places/",
-        "fed_url": f"/api/orgs/{orgs['federation'].pk}/places/",
-        "other_url": f"/api/orgs/{orgs['b'].pk}/places/",
-    }
 
 
 def test_speichern_aendern_archivieren_loeschen(setup):

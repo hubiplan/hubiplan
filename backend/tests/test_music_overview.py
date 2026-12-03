@@ -1,5 +1,4 @@
 """Live readiness, bounded range, finance privacy and shared score accounting."""
-# ruff: noqa: F811
 
 import datetime
 
@@ -19,10 +18,10 @@ from music.models import (
     ScoreLoan,
     ScorePart,
 )
+from tests.vorrat.m9_billing import c, club  # noqa: F401
+from tests.vorrat.music import KONZERT, music  # noqa: F401
 
 from .factories import give_role, make_user
-from .test_m9_billing import c, club  # noqa: F401
-from .test_music import KONZERT, music  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

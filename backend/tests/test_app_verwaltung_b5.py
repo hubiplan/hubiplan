@@ -1,5 +1,4 @@
 """Android-App, Schritt B5: offene Rechnungen suchen, bar kassieren, Quittung als PDF."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import uuid
 from decimal import Decimal
@@ -10,12 +9,24 @@ from audit.models import AuditEntry
 from billing.models import Invoice, Payment
 from core.tenancy import tenant_context
 from finance.models import Booking
+from tests.vorrat.app_devices import app
+from tests.vorrat.app_verwaltung_b4 import ADMIN, unlocked
+from tests.vorrat.app_verwaltung_b5 import (
+    offen,  # noqa: F401
+)
+from tests.vorrat.m9_billing import (
+    JSON,
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
+    members,  # noqa: F401
+    setup,  # noqa: F401
+    start_run,
+    zug,  # noqa: F401
+)
+from tests.vorrat.m12_events import member_with_access
 
 from .factories import give_role
-from .test_app_devices import app
-from .test_app_verwaltung_b4 import ADMIN, unlocked
-from .test_m9_billing import JSON, base, c, club, members, setup, start_run, zug  # noqa: F401
-from .test_m12_events import member_with_access
 
 pytestmark = pytest.mark.django_db
 
@@ -23,14 +34,6 @@ pytestmark = pytest.mark.django_db
 @pytest.fixture(autouse=True)
 def _private(settings, tmp_path):
     settings.PRIVATE_ROOT = tmp_path / "private"
-
-
-@pytest.fixture
-def offen(c, base, members):
-    """Festgeschriebener Beitragslauf: offene Rechnungen."""
-    run = start_run(c, base).json()
-    assert c.post(f"{base}/runs/{run['id']}/finalize/").status_code == 200
-    return Invoice.objects.get(membership=members["erika"])
 
 
 @pytest.fixture

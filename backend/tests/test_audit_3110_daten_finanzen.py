@@ -1,5 +1,4 @@
 """Audit Datenspeicherung und Berechnungen 31.10.: Zuwendungen, Quittungs-USt, Rückgängig."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 from decimal import Decimal
 
@@ -9,9 +8,8 @@ from audit.models import AuditEntry
 from billing.services import included_vat
 from core.tenancy import tenant_context
 from finance.models import Donation
-
-from .test_m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
-from .test_zuwendungen import _private, donate, ev, ready  # noqa: F401
+from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.zuwendungen import _private, donate, ev, ready  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

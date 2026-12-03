@@ -7,55 +7,16 @@ from django.utils import timezone
 from PIL import Image
 
 from materials.models import MaterialItem, MaterialPhoto
+from tests.vorrat.materials import (
+    JSON,
+    create,
+    material_setup,  # noqa: F401
+    payload,
+)
 
 from .factories import give_role, make_user
 
 pytestmark = pytest.mark.django_db
-JSON = "application/json"
-
-
-@pytest.fixture
-def material_setup(orgs, api, settings, tmp_path):
-    settings.PRIVATE_ROOT = tmp_path / "private"
-    org = orgs["a"]
-    org.enabled_modules = sorted(set(org.enabled_modules) | {"material", "events"})
-    org.save()
-    user = make_user("material@example.org")
-    give_role(
-        user,
-        org,
-        permissions=[
-            "material.edit",
-            "members.view",
-            "events.edit",
-            "docs.edit",
-            "todos.edit",
-            "export.full",
-        ],
-    )
-    return org, user, api(user), f"/api/orgs/{org.pk}/materials/"
-
-
-def payload(**kwargs):
-    return {
-        "title": "Beamer",
-        "description": "Schwarzer Beamer mit Koffer",
-        "purpose": "Präsentationen",
-        "location_kind": "address",
-        "address": {
-            "street": "Musterweg 1",
-            "postal_code": "12345",
-            "city": "Musterstadt",
-            "country": "Deutschland",
-        },
-        **kwargs,
-    }
-
-
-def create(client, base, **kwargs):
-    response = client.post(base, payload(**kwargs), content_type=JSON)
-    assert response.status_code == 201, response.content
-    return response.json()
 
 
 def test_crud_conflicts_trash_undo(material_setup):
@@ -412,8 +373,7 @@ def test_member_location_and_purge(material_setup):
 
 def test_department_isolation(material_setup, api):
     from organizations.models import Department
-
-    from .test_m12_events import dept_role, member_with_access
+    from tests.vorrat.m12_events import dept_role, member_with_access
 
     org, user, client, base = material_setup
     org.department_access_enabled = True
@@ -456,8 +416,7 @@ def test_database_scope_and_cross_org_guard(material_setup, orgs):
 
     from core.tenancy import set_rls
     from materials.models import MaterialEventLink
-
-    from .test_rls import as_app_role
+    from tests.vorrat.rls import as_app_role
 
     org, user, client, base = material_setup
     data = create(client, base)

@@ -1,22 +1,16 @@
 """Anmeldung per E-Mail/Passwort und optionale 2FA per TOTP über die Headless-API."""
 
-import time
-
 import pytest
 from allauth.mfa.models import Authenticator
-from allauth.mfa.totp.internal.auth import TOTP, format_hotp_value, hotp_value
+from allauth.mfa.totp.internal.auth import TOTP
+
+from tests.vorrat.auth import (
+    totp_code,
+)
 
 from .conftest import csrf_headers
 
 AUTH = "/_allauth/browser/v1"
-
-
-def totp_code(secret: str) -> str:
-    # Nicht kurz vor dem Wechsel des 30-Sekunden-Fensters erzeugen, sonst ist der Code beim
-    # Prüfen schon ungültig (so in test_app_verwaltung.fresh_code)
-    if time.time() % 30 > 28:
-        time.sleep(30 - time.time() % 30 + 0.1)
-    return format_hotp_value(hotp_value(secret, int(time.time()) // 30))
 
 
 def login(client, email, password):

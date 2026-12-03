@@ -7,59 +7,23 @@ from openpyxl import load_workbook
 
 from exchange.importer import parse_legal_form
 from members.models import ContactPerson, LegalForm, Person
-
-from .test_m2_members import make_types
-from .test_m5_exchange import upload
-from .test_organisationsmitglieder import admit_org
+from tests.vorrat.import_organisationen import (
+    ADDRESS,
+    HEADER,
+    JSON,
+    run_import,
+    types,  # noqa: F401
+)
+from tests.vorrat.m5_exchange import upload
+from tests.vorrat.organisationsmitglieder import admit_org
 
 pytestmark = pytest.mark.django_db
-JSON = "application/json"
-
-HEADER = [
-    "Typ",
-    "Name",
-    "Namenszusatz",
-    "Rechtsform",
-    "Vorname",
-    "Geburtsdatum",
-    "Straße",
-    "PLZ",
-    "Ort",
-    "Art",
-    "Eintritt",
-    "Mitgliedsnummer",
-    "Ansprechpartner Name",
-    "Ansprechpartner Vorname",
-    "Ansprechpartner Funktion",
-    "Ansprechpartner E-Mail",
-]
-ADDRESS = ["Musterstraße 1", "12345", "Musterstadt", "Akt.", "01.03.2015"]
 
 
 @pytest.fixture(autouse=True)
 def _eager(settings, tmp_path):
     settings.CELERY_TASK_ALWAYS_EAGER = True
     settings.PRIVATE_ROOT = tmp_path / "private"
-
-
-@pytest.fixture
-def types(orgs):
-    return make_types(orgs["a"])
-
-
-def run_import(c, org, types, data):
-    job = upload(c, org, data).json()
-    resp = c.patch(
-        f"/api/orgs/{org.pk}/imports/{job['id']}/",
-        {
-            "mapping": job["mapping"],
-            "value_mapping": {"member_type": {"Akt.": str(types["aktiv"].pk)}},
-        },
-        content_type=JSON,
-    )
-    assert resp.status_code == 200, resp.json()
-    checked = c.post(f"/api/orgs/{org.pk}/imports/{job['id']}/validate/").json()
-    return job, checked
 
 
 def test_spalten_werden_erkannt(api, orgs, types, board_a):

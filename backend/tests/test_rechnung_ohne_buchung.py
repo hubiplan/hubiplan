@@ -1,8 +1,6 @@
 """Gewöhnliche Rechnungen (PDF, Foto) im Rechnungseingang: ohne Buchung ablegen, Angaben von
 Hand eintragen, freigeben, später einer Buchung zuordnen; kein Löschen nach 90 Tagen."""
 
-# ruff: noqa: F811
-
 import datetime
 import io
 
@@ -15,8 +13,7 @@ from billing.incoming_check import purge_rejected
 from billing.models import IncomingInvoice
 from core.tenancy import tenant_context
 from finance.models import Receipt
-
-from .test_m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

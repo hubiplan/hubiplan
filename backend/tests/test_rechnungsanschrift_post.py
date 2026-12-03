@@ -9,9 +9,8 @@ from circulars.models import Circular
 from core.tenancy import tenant_context
 from finance.donations import donor_from_membership
 from members.models import BillingAddress, ContactPerson, Membership
-
-from .test_m2_members import admit, make_types
-from .test_organisationsmitglieder import admit_org
+from tests.vorrat.m2_members import admit, make_types
+from tests.vorrat.organisationsmitglieder import admit_org
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

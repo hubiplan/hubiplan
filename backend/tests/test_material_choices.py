@@ -1,7 +1,8 @@
 import pytest
 
+from tests.vorrat.materials import material_setup as material_setup
+
 from .factories import make_member
-from .test_materials import material_setup as material_setup
 
 pytestmark = pytest.mark.django_db
 

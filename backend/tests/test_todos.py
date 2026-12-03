@@ -9,31 +9,16 @@ from access.models import RoleAssignment
 from audit.models import AuditEntry
 from changes.models import ChangeSet
 from core.tenancy import tenant_context
+from tests.vorrat.todos import (
+    create,
+    patch,
+    url,
+)
 from todos.models import Todo
 
 from .factories import give_role, make_user
 
 pytestmark = pytest.mark.django_db
-
-
-def url(org, pk=None):
-    return f"/api/orgs/{org.pk}/todos/" + (f"{pk}/" if pk else "")
-
-
-def create(api, user, org, **values):
-    response = api(user).post(
-        url(org), {"title": "Sitzung vorbereiten", **values}, content_type="application/json"
-    )
-    assert response.status_code == 201, response.content
-    return response.json()
-
-
-def patch(api, user, org, todo, **values):
-    return api(user).patch(
-        url(org, todo["id"]),
-        {"version": todo["version"], **values},
-        content_type="application/json",
-    )
 
 
 def test_privates_crud_und_papierkorb(api, board_a, orgs):
@@ -198,8 +183,7 @@ def test_rueckgaengig_setzt_versionsnummer_nicht_zurueck(api, board_a, orgs):
 @pytest.mark.skipif(connection.vendor != "postgresql", reason="PostgreSQL-RLS")
 def test_rls_sperrt_fremde_private_aufgaben_auch_innerhalb_der_einheit(api, board_a, orgs):
     from core.tenancy import set_rls
-
-    from .test_rls import as_app_role
+    from tests.vorrat.rls import as_app_role
 
     org = orgs["a"]
     todo = create(api, board_a, org)

@@ -1,13 +1,11 @@
 """Gesamtaudit 03.11.2026, GA-F10: ausgeschaltet angelegter Fremdkalender ruft nichts ab.
 
 Erfundene Daten."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 
 from events.models import Event
-
-from .test_fremde_kalender import add, cal, remote, vp_event  # noqa: F401
+from tests.vorrat.fremde_kalender import add, cal, remote, vp_event  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

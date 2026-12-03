@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures als Parameter)
 """Gleichzeitiges Bearbeiten, weitere Bereiche (core/versioning.py): übrige Teile der
 Mitgliedsakte, Haushalte, Rechnungen sowie Geschäftspartner mit Vereinbarungen. Wer mit einer
 veralteten Fassung speichert, löscht oder festschreibt, bekommt 409. Erfundene Daten."""
@@ -6,10 +5,10 @@ veralteten Fassung speichert, löscht oder festschreibt, bekommt 409. Erfundene 
 import pytest
 
 from members.models import BillingAddress, ContactPerson
+from tests.vorrat.m9_billing import _private, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.organisationsmitglieder import admit_org
 
 from .factories import make_member
-from .test_m9_billing import _private, base, c, club, setup, zug  # noqa: F401
-from .test_organisationsmitglieder import admit_org
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

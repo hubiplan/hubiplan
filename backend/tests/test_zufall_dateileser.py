@@ -35,10 +35,9 @@ from events import external, imip
 from feeproofs import precheck
 from finance import camt, einvoice
 from members import photos
+from tests.vorrat.fremde_kalender import ICS
+from tests.vorrat.kontoauszug import camt_xml
 from website import design_packages
-
-from .test_fremde_kalender import ICS
-from .test_kontoauszug import camt_xml
 
 SUCHE = int(os.environ.get("HUBIPLAN_ZUFALL", "0") or 0)
 BEISPIELE = SUCHE or 60

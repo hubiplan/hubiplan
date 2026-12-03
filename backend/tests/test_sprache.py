@@ -1,5 +1,4 @@
 """Sprache der Oberfläche (konzepte/englisch.md, Schritt Ü0)."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events als Parameter)
 
 import pytest
 from django.test import Client, override_settings
@@ -9,11 +8,11 @@ from django.utils.translation import gettext
 from accounts.models import User
 from core import i18n
 from organizations.models import Organization
+from tests.vorrat.app_devices import APP, app, member, pair, pairing_code, token  # noqa: F401
+from tests.vorrat.m12_events import JSON, cal, org_base  # noqa: F401
 
 from .conftest import csrf_headers
 from .factories import make_user
-from .test_app_devices import APP, app, member, pair, pairing_code, token  # noqa: F401
-from .test_m12_events import JSON, cal, org_base  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 URL = "/api/me/language/"

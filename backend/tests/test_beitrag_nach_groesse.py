@@ -1,4 +1,3 @@
-# ruff: noqa: F811
 """Beitrag nach Größe für Organisationsmitglieder (Konzept J8c)."""
 
 from decimal import Decimal
@@ -9,10 +8,19 @@ from billing.models import Invoice, SizeRate
 from billing.services import yearly_fee
 from core.tenancy import tenant_context
 from members.models import Membership
+from tests.vorrat.m9_billing import (
+    JSON,
+    _private,  # noqa: F401
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
+    setup,  # noqa: F401
+    start_run,
+    zug,  # noqa: F401
+)
+from tests.vorrat.organisationsmitglieder import admit_org
 
 from .factories import make_member
-from .test_m9_billing import JSON, _private, base, c, club, setup, start_run, zug  # noqa: F401
-from .test_organisationsmitglieder import admit_org
 
 pytestmark = pytest.mark.django_db
 

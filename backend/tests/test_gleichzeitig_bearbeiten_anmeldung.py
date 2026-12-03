@@ -1,11 +1,10 @@
-# ruff: noqa: F811  (Fixtures als Parameter)
 """Gleichzeitiges Bearbeiten (core/versioning.py): Einrichtung der Anmeldung an einem Termin.
 Wer mit einer veralteten Fassung speichert, bekommt 409. Erfundene Daten."""
 
 import pytest
 
-from .test_anmeldungen import JSON, einrichten, fest, prices, soon  # noqa: F401  (Fixture)
-from .test_m9_billing import _private, base, c, club, setup, zug  # noqa: F401  (Fixtures)
+from tests.vorrat.anmeldungen import JSON, einrichten, fest, prices, soon  # noqa: F401
+from tests.vorrat.m9_billing import _private, base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

@@ -9,7 +9,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate
 from rest_framework.test import APIClient
 
-from .test_wettbewerbe import club, url  # noqa: F401
+from tests.vorrat.wettbewerbe import club, url  # noqa: F401
 
 BACKEND = pathlib.Path(__file__).resolve().parent.parent
 

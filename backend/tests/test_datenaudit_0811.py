@@ -1,5 +1,4 @@
 """Datenaudit 08.11.2026: Regressionstests zu den Befunden (nur erfundene Daten)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 from decimal import Decimal
@@ -11,13 +10,12 @@ from core.tenancy import tenant_context
 from finance import services as finance_services
 from finance.models import Account, Booking, Donation
 from peering.models import RemoteInvoice
-
-from .test_m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
-from .test_verbund_kopplung import VEREIN, _setup, api, couple, net, world  # noqa: F401
-from .test_verbund_rechnungen import category, coupled, fed_settings, members  # noqa: F401
-from .test_verbund_rechnungen import issue as fed_issue
-from .test_zuwendung_quellbuchung import issue, source  # noqa: F401
-from .test_zuwendungen import _private, ev, ready  # noqa: F401
+from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.verbund_kopplung import VEREIN, _setup, api, couple, net, world  # noqa: F401
+from tests.vorrat.verbund_rechnungen import category, coupled, fed_settings, members  # noqa: F401
+from tests.vorrat.verbund_rechnungen import issue as fed_issue
+from tests.vorrat.zuwendung_quellbuchung import issue, source  # noqa: F401
+from tests.vorrat.zuwendungen import _private, ev, ready  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 
@@ -107,7 +105,7 @@ class TestQuittungMitZuwendung:
         """Abgeschlossene Einnahme-Quittung, deren Buchung als Zuwendung erfasst ist."""
         import uuid
 
-        from .test_quittung import LINE
+        from tests.vorrat.quittung import LINE
 
         settings.PRIVATE_ROOT = tmp_path / "private"
         category = c.post(
@@ -277,7 +275,7 @@ def _member_url(org, member, suffix=""):
 class TestEinAustrittKorrigieren:
     @pytest.fixture
     def ausgetreten(self, api, orgs, board_a):
-        from .test_m2_members import admit, make_types
+        from tests.vorrat.m2_members import admit, make_types
 
         org = orgs["a"]
         with tenant_context(org.pk):
@@ -572,9 +570,9 @@ class TestArtwechselMitSpaetererArt:
     def test_spaetere_art_sperrt(self, orgs):
         from members.models import MemberTypeAssignment
         from members.workflows import change_type
+        from tests.vorrat.m2_members import make_types
 
         from .factories import make_member
-        from .test_m2_members import make_types
 
         org = orgs["a"]
         with tenant_context(org.pk):

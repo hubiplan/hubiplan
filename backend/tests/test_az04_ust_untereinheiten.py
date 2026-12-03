@@ -5,13 +5,11 @@ Untereinheit mit eigener Kasse in der Umsatzsteuer-Voranmeldung des Vereins mitz
 (``finance/vat.py``: ``_bookings`` liest ``organization__in=orgs`` im Kontext des Vereins).
 Schlägt dieser Test fehl, liest ``vat.py`` die Untereinheiten wie ``tax._totals_of`` je in
 ihrem eigenen Bereich."""
-# ruff: noqa: F811
 
 import pytest
 
 from organizations.models import Department
-
-from .test_umsatzsteuer import Kasse, c, club, get, lines  # noqa: F401
+from tests.vorrat.umsatzsteuer import Kasse, c, club, get, lines  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

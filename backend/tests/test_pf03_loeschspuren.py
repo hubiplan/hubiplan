@@ -5,7 +5,6 @@ und Verteiler-Eingänge nie gelöscht), PF-17 (Qualifikationen, Protokoll und R�
 nur im Verein selbst), PF-18 (Bemerkungen, Helferdienste), PF-19 (Absender des
 Kontaktformulars unbefristet). Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 
@@ -23,10 +22,10 @@ from members.workflows import NAME_PURGED, purge_membership
 from outbox.models import EMPTIED, OutgoingMail
 from outbox.purge import SUBJECT_EMPTIED, purge_sent
 from qualifications.models import Qualification, QualificationType
+from tests.vorrat.gesamtaudit_1311 import _angenommen
+from tests.vorrat.mitgliedsantrag import club, leichte_aufgabe  # noqa: F401
 
 from .factories import make_member, make_org
-from .test_gesamtaudit_1311 import _angenommen
-from .test_mitgliedsantrag import club, leichte_aufgabe  # noqa: F401  (Fixtures)
 
 
 @pytest.mark.django_db(transaction=True)

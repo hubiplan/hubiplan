@@ -1,5 +1,4 @@
 """Organisationsmitglieder in Versammlungen (Konzept juristische Personen, J4)."""
-# ruff: noqa: F811  (Fixture setup aus test_versammlungen als Parameter)
 
 import datetime
 
@@ -9,9 +8,9 @@ from core.tenancy import tenant_context
 from meetings.models import Attendance
 from members import services as member_services
 from members.models import ContactPerson, MemberType
+from tests.vorrat.versammlungen import JSON, kind_named, new_meeting, ok, setup  # noqa: F401
 
 from .factories import make_member
-from .test_versammlungen import JSON, kind_named, new_meeting, ok, setup  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

@@ -5,42 +5,11 @@ from decimal import Decimal
 import pytest
 
 from competitions.models import Competition, Hit, Score, Scoring
-
-from .test_wettbewerbe import _starter, url
-
-
-@pytest.fixture
-def shooting_org(orgs):
-    org = orgs["a"]
-    org.enabled_modules = ["members", "competitions", "shooting"]
-    org.save()
-    return org
-
-
-def setup_competition(client, org):
-    response = client.post(
-        url(org),
-        {
-            "title": "Vereinsprobe",
-            "date": "2027-05-01",
-            "template": "schiessen",
-        },
-        "application/json",
-    )
-    assert response.status_code == 201, response.content
-    comp_id = response.json()["id"]
-    data = client.get(url(org, f"{comp_id}/")).json()
-    program = data["programs"][0]
-    response = client.patch(
-        url(org, f"{comp_id}/programs/{program['id']}/"),
-        {
-            "target": "lg10_kyf",
-            "shots": 5,
-        },
-        "application/json",
-    )
-    assert response.status_code == 200, response.content
-    return comp_id, data["scorings"][0]["id"], program["id"]
+from tests.vorrat.schiessdurchgaenge import (
+    setup_competition,
+    shooting_org,  # noqa: F401
+)
+from tests.vorrat.wettbewerbe import _starter, url
 
 
 def add_teiler(client, org, comp_id, program_id):

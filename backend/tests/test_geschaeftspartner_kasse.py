@@ -1,6 +1,5 @@
 """Geschäftspartner in der Kasse (Konzept geschaeftspartner.md, P2): Verweis an Buchungen,
 Vorschläge, Bankzeilen per IBAN, Umsätze, Künstlersozialabgabe, Bestand übernehmen."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 from decimal import Decimal
 
@@ -11,8 +10,7 @@ from core.tenancy import tenant_context
 from finance import artist_fees
 from finance.bank_import import partners_by_iban
 from finance.models import Booking
-
-from .test_m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

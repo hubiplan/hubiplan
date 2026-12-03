@@ -6,7 +6,6 @@ mit dem Konto verbinden. Jetzt schickt die App beim Öffnen von /app/anmelden ei
 (SHA-256 ihres Geheimnisses) mit; einlösen kann den Code nur, wer das Geheimnis kennt. Codes
 ohne Prüfwert (QR-Code, ältere Apps) gelten im Übergang weiter. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import base64
 import hashlib
@@ -15,9 +14,8 @@ import pytest
 from django.test import Client
 
 from devices.models import Device, PairingCode, challenge_of
-
-from .test_app_devices import APP, member, pair  # noqa: F401
-from .test_m12_events import JSON, cal  # noqa: F401
+from tests.vorrat.app_devices import APP, member, pair  # noqa: F401
+from tests.vorrat.m12_events import JSON, cal  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

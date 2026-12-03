@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_m9_billing und test_anmeldungen)
 """Kassen-Link: Kassenpersonal ohne Konto nimmt offene Teilnahmegebühren bar an
 (Anmeldung A6, Konzept 3.11). Alle Daten erfunden."""
 
@@ -11,10 +10,9 @@ from billing.models import Invoice, Payment
 from core.tenancy import tenant_context
 from registrations import tickets
 from registrations.models import Participant
-
-from .test_anmeldungen import JSON, einrichten, fest, ok, soon  # noqa: F401
-from .test_anmeldungen_scanlinks import _anmelden, _token
-from .test_m9_billing import base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.anmeldungen import JSON, einrichten, fest, ok, soon  # noqa: F401
+from tests.vorrat.anmeldungen_scanlinks import _anmelden, _token
+from tests.vorrat.m9_billing import base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

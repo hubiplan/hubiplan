@@ -2,7 +2,6 @@
 
 Alles erfunden; Daten relativ zu heute, damit der Test an jedem Tag gleich läuft.
 """
-# ruff: noqa: F811  (Fixtures aus test_m12_events als Parameter)
 
 import datetime
 
@@ -14,9 +13,9 @@ from circulars.models import Circular
 from greetings import services
 from greetings.models import GreetingBatch, GreetingSettings
 from members.models import ContactDetails
+from tests.vorrat.m12_events import JSON, cal, member_with_access  # noqa: F401
 
 from .factories import make_member
-from .test_m12_events import JSON, cal, member_with_access  # noqa: F401  (Fixtures)
 
 pytestmark = pytest.mark.django_db
 TODAY = datetime.date.today()

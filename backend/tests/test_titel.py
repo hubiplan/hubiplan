@@ -14,10 +14,9 @@ from core.tenancy import tenant_context
 from customfields.models import FieldDefinition, FieldValue
 from members.models import ContactPerson, Membership, Person, with_title
 from members.title import parse_title, take_over_field
-
-from .test_m2_members import admit, make_types
-from .test_m5_exchange import upload
-from .test_organisationsmitglieder import admit_org
+from tests.vorrat.m2_members import admit, make_types
+from tests.vorrat.m5_exchange import upload
+from tests.vorrat.organisationsmitglieder import admit_org
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

@@ -1,59 +1,31 @@
 """Guest bearer access is scoped, revocable and independent of member sessions."""
-# ruff: noqa: F811
 
 import datetime
 import uuid
-from types import SimpleNamespace
 
 import pytest
-from django.core.cache import cache
-from django.test import Client, override_settings
+from django.test import override_settings
 from django.utils import timezone
 
 from core.models import RequestKey
 from core.tenancy import tenant_context
 from music.guest import access_token, token_hash
-from music.models import Assignment, GuestAccess, Musician, MusicianAbsence, Performance, Position
+from music.models import (
+    Assignment,
+    GuestAccess,
+    MusicianAbsence,
+)
 from music.performance_tasks import assignment_notice
 from outbox.backend import redact
+from tests.vorrat.music import JSON, c, club, music  # noqa: F401
+from tests.vorrat.music_guests import (
+    guest,  # noqa: F401
+)
+from tests.vorrat.rls import as_app_role
 
 from .factories import give_role, make_member, make_user
-from .test_music import JSON, c, club, music  # noqa: F401
-from .test_rls import as_app_role
 
 pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture
-def guest(club, music):
-    cache.clear()
-    base, event = music
-    with tenant_context(club.pk):
-        event.starts_at = timezone.now() + datetime.timedelta(days=10)
-        event.ends_at = event.starts_at + datetime.timedelta(hours=2)
-        event.save()
-        musician = Musician.objects.create(
-            organization=club, name="Muster Gast", guest_email="gast@example.org"
-        )
-        performance = Performance.objects.create(
-            organization=club, event=event, uniform="Vereinshemd"
-        )
-        position = Position.objects.create(
-            organization=club, performance=performance, instrument="Tuba"
-        )
-        row = Assignment.objects.create(
-            organization=club, performance=performance, position=position, musician=musician
-        )
-    return SimpleNamespace(
-        org=club,
-        base=base,
-        event=event,
-        musician=musician,
-        performance=performance,
-        row=row,
-        url=f"{base}/assignments/{row.pk}/guest-access/",
-        client=Client(),
-    )
 
 
 def manage(c, g, action="create", key=None):

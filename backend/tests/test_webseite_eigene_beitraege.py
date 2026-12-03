@@ -1,8 +1,6 @@
 """Eigene Beiträge unter „Aktuelles“ (Issue #707): Entwurf, Veröffentlichen, gemischte Liste
 mit Instagram/Facebook, Archiv, Seite eines Beitrags, KI-Schnittstelle. Alles erfunden."""
 
-# ruff: noqa: F811  (Fixtures als Parameter)
-
 from __future__ import annotations
 
 import datetime
@@ -14,11 +12,11 @@ from django.utils import timezone
 
 from core.tenancy import rls_bypass
 from organizations.models import Department
+from tests.vorrat.mcp_verein import call, club, connect, editor  # noqa: F401
+from tests.vorrat.mcp_webseite_w2 import add_image, private_root  # noqa: F401
 from website.models import NewsPost, SocialFeed, SocialPost
 
 from .factories import give_role, make_user, make_website
-from .test_mcp_verein import call, club, connect, editor  # noqa: F401
-from .test_mcp_webseite_w2 import add_image, private_root  # noqa: F401
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
@@ -280,7 +278,7 @@ def test_ki_legt_nur_entwuerfe_an(club, ki_site, editor):
 
 def test_ki_nur_lesen_ohne_entwurfsbereich(club, ki_site, editor):
     token = connect(editor, club, scope="webseite.lesen")["access_token"]
-    from .test_mcp_verein import rpc
+    from tests.vorrat.mcp_verein import rpc
 
     names = {t["name"] for t in rpc(token, "tools/list").json()["result"]["tools"]}
     assert "beitraege_ansehen" in names

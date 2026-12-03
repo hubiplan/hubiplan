@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_m9_billing und test_anmeldungen)
 """Gesamtaudit 19.11.2026, Block 1 (Anmeldung mit Teilnahmegebühr): Sammelanmeldung (S-01),
 Bestätigungsmail (S-03), Scan- und Kassen-Links (S-04, S-05). Alle Daten erfunden."""
 
@@ -13,10 +12,9 @@ from access.models import RoleAssignment
 from core.tenancy import rls_bypass, tenant_context
 from registrations import notify, scanning
 from registrations.models import Participant, ScanLink
-
-from .test_anmeldungen import JSON, einrichten, fest, ok, soon  # noqa: F401
-from .test_anmeldungen_oeffentlich import _public, _send, leichte_aufgabe  # noqa: F401
-from .test_m9_billing import base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.anmeldungen import JSON, einrichten, fest, ok, soon  # noqa: F401
+from tests.vorrat.anmeldungen_oeffentlich import _public, _send, leichte_aufgabe  # noqa: F401
+from tests.vorrat.m9_billing import base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

@@ -141,8 +141,7 @@ class TestArbeitsbereich:
 
 def test_rls_zugkasse(api, club, zug, board_a):
     from core.tenancy import set_rls
-
-    from .test_rls import as_app_role
+    from tests.vorrat.rls import as_app_role
 
     einschalten(api(board_a), club, zug)
     with tenant_context(zug.pk):

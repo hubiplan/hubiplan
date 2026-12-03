@@ -1,5 +1,4 @@
 """Audit Datenspeicherung und Berechnungen 31.10.: Mitglieder, Statistik, Würden."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 
@@ -9,10 +8,15 @@ from django.utils import timezone
 
 from honors.models import Reign
 from members.models import FederationMember
-
-from .test_einheiten_direktmitglieder import board_fed, einschalten, fed, rls, types  # noqa: F401
-from .test_m2_members import admit, make_types
-from .test_wuerden import koenig, people, private_root, site  # noqa: F401
+from tests.vorrat.einheiten_direktmitglieder import (
+    board_fed,  # noqa: F401
+    einschalten,
+    fed,  # noqa: F401
+    rls,  # noqa: F401
+    types,  # noqa: F401
+)
+from tests.vorrat.m2_members import admit, make_types
+from tests.vorrat.wuerden import koenig, people, private_root, site  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

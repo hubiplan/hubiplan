@@ -1,6 +1,5 @@
 """Fachfrage FQ12 (Audit 02.11.): Namen auf Wunsch auch aus Chronik und Ehrungen entfernen
 (erfundene Daten)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 from django.db import connection
@@ -10,8 +9,7 @@ from honors.models import Companion, Dignity, Reign
 from members import loeschliste
 from members.models import Membership
 from members.workflows import NAME_REMOVED
-
-from .test_m3_workflows import JSON, member, types, url  # noqa: F401
+from tests.vorrat.m3_workflows import JSON, member, types, url  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

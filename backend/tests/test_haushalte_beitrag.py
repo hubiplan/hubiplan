@@ -1,6 +1,5 @@
 """Haushalte und Firmen H2/H3: Zahler, eine Rechnung je Haushalt im Beitragslauf,
 Familien- und Firmenbeitrag, Mandat am Haushalt, Mitgliederbereich des Zahlers."""
-# ruff: noqa: F811  (Fixtures aus test_m9_billing als Parameter)
 
 import datetime
 import uuid
@@ -16,9 +15,9 @@ from core.tenancy import tenant_context
 from finance.models import Booking
 from memberaccess.models import PortalAccess
 from members.models import HouseholdMember
+from tests.vorrat.m9_billing import _private, base, c, club, setup, start_run, zug  # noqa: F401
 
 from .factories import make_member
-from .test_m9_billing import _private, base, c, club, setup, start_run, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

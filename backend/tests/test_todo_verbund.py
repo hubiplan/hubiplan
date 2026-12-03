@@ -8,16 +8,16 @@ from django.db import DatabaseError, transaction
 
 from core.tenancy import rls_bypass, tenant_context
 from peering import services
+from tests.vorrat.rls import as_app_role
+from tests.vorrat.todos import create, url
+from tests.vorrat.verbund_kopplung import JSON, VERBAND, VEREIN, api, couple
+from tests.vorrat.verbund_kopplung import _setup as _setup
+from tests.vorrat.verbund_kopplung import net as net
+from tests.vorrat.verbund_kopplung import world as world
 from todos.access import scope_for
 from todos.models import Todo, TodoRemoteShare, TodoRemoteTask
 
 from .factories import give_role, make_user
-from .test_rls import as_app_role
-from .test_todos import create, url
-from .test_verbund_kopplung import JSON, VERBAND, VEREIN, api, couple
-from .test_verbund_kopplung import _setup as _setup
-from .test_verbund_kopplung import net as net
-from .test_verbund_kopplung import world as world
 from .verbund_netz import release
 
 pytestmark = pytest.mark.django_db
@@ -311,9 +311,8 @@ def test_signierte_abfrage_darf_keine_private_oder_fremde_aufgabe_lesen(net, wor
 
 
 def test_keine_quellinhalte_in_portal_oder_dashboard_bei_ausfall(net, world, linked):
+    from tests.vorrat.todo_portal import member, portal_url
     from todos.open_tasks import todo_tasks
-
-    from .test_todo_portal import member, portal_url
 
     source, target = distribute(net, world, linked, "common")
     user, access = member(world["club"])

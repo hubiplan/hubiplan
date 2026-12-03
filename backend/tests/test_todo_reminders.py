@@ -9,6 +9,8 @@ from django.utils import timezone
 
 from access.models import RoleAssignment
 from core.tenancy import tenant_context
+from tests.vorrat.todos import create, url
+from tests.vorrat.todos import patch as change
 from todos.models import Todo, TodoPreference, TodoReminder, TodoReminderConfig
 from todos.reminders import (
     current_recipients,
@@ -22,8 +24,6 @@ from todos.reminders import (
 )
 
 from .factories import give_role, make_user
-from .test_todos import create, url
-from .test_todos import patch as change
 
 pytestmark = pytest.mark.django_db
 ZONE = ZoneInfo("Europe/Berlin")
@@ -236,7 +236,7 @@ def test_rollenansicht_gilt_nur_in_der_gewaehlten_einheit(api, board_a, orgs):
 
 @pytest.mark.skipif(connection.vendor != "postgresql", reason="PostgreSQL-RLS")
 def test_verantwortung_auch_unter_rls_uebertragen(api, board_a, orgs):
-    from .test_rls import as_app_role
+    from tests.vorrat.rls import as_app_role
 
     other = make_user("neue-verantwortung@example.org")
     give_role(other, orgs["a"], ["todos.view"], name="Neue Verantwortung")

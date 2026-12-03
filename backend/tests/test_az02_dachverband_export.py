@@ -5,15 +5,15 @@ Mitgliedsdaten seiner Vereine zurück. Unter der Rolle der Anwendung (wie im Bet
 die Datei leer. Jetzt setzt der Auftrag die Freigabe wie die Ansicht. Erfundene Daten.
 """
 
-# ruff: noqa: F401, F811  (Fixtures aus test_m6_federation_ops)
+# ruff: noqa: F401
 
 import pytest
 
 from core.tenancy import federation_access, get_rls, org_context, rls_bypass
 from exchange.models import ExportJob
 from exchange.tasks import run_export
+from tests.vorrat.m6_federation_ops import _eager, board_fed, members, set_access, types
 
-from .test_m6_federation_ops import _eager, board_fed, members, set_access, types
 from .verbund_netz import app_role
 
 pytestmark = pytest.mark.django_db

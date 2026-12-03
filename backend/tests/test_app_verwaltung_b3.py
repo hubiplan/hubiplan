@@ -1,5 +1,4 @@
 """Android-App, Schritt B3: Termine der Einheit und Rückmeldungen in der App."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 from allauth.mfa.totp.internal.auth import TOTP, generate_totp_secret
@@ -7,12 +6,12 @@ from allauth.mfa.totp.internal.auth import TOTP, generate_totp_secret
 from audit.models import AuditEntry
 from core.tenancy import tenant_context
 from events.models import EventResponse
+from tests.vorrat.app_devices import APP, app, pair, pairing_code
+from tests.vorrat.app_verwaltung import admin_token, board, fresh_code  # noqa: F401
+from tests.vorrat.m12_events import JSON, cal, member_with_access, zug  # noqa: F401
+from tests.vorrat.m13_rsvp import soon
 
 from .factories import PASSWORD, give_role, make_member
-from .test_app_devices import APP, app, pair, pairing_code
-from .test_app_verwaltung import admin_token, board, fresh_code  # noqa: F401
-from .test_m12_events import JSON, cal, member_with_access, zug  # noqa: F401
-from .test_m13_rsvp import soon
 
 pytestmark = pytest.mark.django_db
 ADMIN = f"{APP}admin/u/"

@@ -1,6 +1,5 @@
 """Fachfrage 7 (31.10.b): Auskunft je Mitglied, Löschen auf Verlangen, Löschliste
 (erfundene Daten)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 import io
@@ -12,8 +11,7 @@ import pytest
 from members import loeschliste
 from members.models import ContactDetails, Membership
 from members.workflows import purge_expired
-
-from .test_m3_workflows import JSON, member, types, url  # noqa: F401
+from tests.vorrat.m3_workflows import JSON, member, types, url  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

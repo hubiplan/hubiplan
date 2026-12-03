@@ -20,10 +20,9 @@ from core.tenancy import tenant_context
 from memberaccess.models import PortalAccess
 from members.models import MembershipPeriod
 from organizations.theme import effective_theme
-
-from .test_cards import club as club
-from .test_cards import erika as erika
-from .test_cards import zug as zug
+from tests.vorrat.cards import club as club
+from tests.vorrat.cards import erika as erika
+from tests.vorrat.cards import zug as zug
 
 pytestmark = pytest.mark.django_db
 

@@ -5,6 +5,9 @@ from django.core import mail
 
 from core.tenancy import tenant_context
 from memberaccess.models import PortalAccess
+from tests.vorrat.fachfragen_3110b import (
+    _totp,
+)
 
 from .factories import make_member
 
@@ -44,12 +47,6 @@ def test_neue_adresse_uebertraegt_zugang_nicht_von_selbst(orgs, api, board_a):
 
 
 # --- Frage 1: Pflicht-2FA für heikle Rechte nach 14 Tagen Übergang ---
-
-
-def _totp(user):
-    from allauth.mfa.models import Authenticator
-
-    return Authenticator.objects.create(user=user, type=Authenticator.Type.TOTP, data={})
 
 
 def test_pflicht_2fa_nach_uebergang(orgs, api, board_a, settings):

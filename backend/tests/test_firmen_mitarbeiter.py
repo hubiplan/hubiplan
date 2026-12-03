@@ -1,5 +1,4 @@
 """Firmen zahlen für Mitarbeiter (Konzept Familien, Haushalte und Firmen, H5). Alles erfunden."""
-# ruff: noqa: F811  (Fixtures aus test_mitgliedsantrag als Parameter)
 
 import datetime
 from urllib.parse import unquote
@@ -13,17 +12,17 @@ from billing.company_portal import SALT, invite_token
 from core.tenancy import tenant_context
 from memberaccess.models import PortalAccess
 from members.models import Household, HouseholdMember, Membership, today
-
-from .factories import make_member
-from .test_mitgliedsantrag import (  # noqa: F401  (Fixtures, auch die automatische)
+from tests.vorrat.mitgliedsantrag import (
     app_of,
-    club,
-    leichte_aufgabe,
+    club,  # noqa: F401
+    leichte_aufgabe,  # noqa: F401
     schema,
     submit,
     token_from_mail,
 )
-from .test_organisationsmitglieder import admit_org
+from tests.vorrat.organisationsmitglieder import admit_org
+
+from .factories import make_member
 
 pytestmark = pytest.mark.django_db(transaction=True)
 JSON = "application/json"

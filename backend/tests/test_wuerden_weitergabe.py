@@ -8,10 +8,10 @@ from core.tenancy import tenant_context
 from honors.models import Companion, Dignity, Reign
 from members.models import HonoraryTitle, HonoraryTitleAward
 from organizations.models import Department
+from tests.vorrat.rls import as_app_role
 from website import services
 
 from .factories import make_member, make_website
-from .test_rls import as_app_role
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

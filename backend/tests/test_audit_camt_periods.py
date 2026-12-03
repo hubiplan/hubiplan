@@ -13,10 +13,10 @@ from rest_framework.exceptions import ValidationError as ApiValidationError
 from core.tenancy import tenant_context
 from finance import bank_import, bank_originals, bank_views, camt, retention
 from finance.models import Account, BankLine, BankStatement, YearClosing
+from tests.vorrat.kontoauszug import camt_xml, entry
+from tests.vorrat.rls import as_app_role
 
 from .factories import make_org, make_user
-from .test_kontoauszug import camt_xml, entry
-from .test_rls import as_app_role
 
 pytestmark = pytest.mark.django_db
 

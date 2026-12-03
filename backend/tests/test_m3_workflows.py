@@ -14,26 +14,16 @@ from members.models import (
 )
 from members.workflows import purge_expired
 from organizations.models import Department, PlatformSettings
+from tests.vorrat.m3_workflows import (
+    JSON,
+    member,  # noqa: F401
+    types,  # noqa: F401
+    url,
+)
 
 from .factories import found
-from .test_m2_members import admit, make_types
 
 pytestmark = pytest.mark.django_db
-JSON = "application/json"
-
-
-@pytest.fixture
-def types(orgs):
-    return {key: make_types(orgs[key]) for key in ("a", "b", "c")}
-
-
-@pytest.fixture
-def member(api, orgs, types, board_a):
-    return admit(api(board_a), orgs["a"], types["a"]["aktiv"]).json()
-
-
-def url(orgs, member, suffix):
-    return f"/api/orgs/{orgs['a'].pk}/members/{member['id']}/{suffix}"
 
 
 class TestArtWechseln:

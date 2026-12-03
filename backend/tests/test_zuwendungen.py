@@ -1,5 +1,4 @@
 """Zuwendungsbestätigungen nach amtlichem Muster (steuerbegünstigte Einheiten mit Bescheid)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 
@@ -10,61 +9,18 @@ from core.rls import APP_ROLE
 from core.tenancy import set_rls, tenant_context
 from finance.models import Donation, DonationSettings
 from organizations.imprint import ensure
+from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.zuwendungen import (
+    SETTINGS,
+    _private,  # noqa: F401
+    donate,
+    ev,  # noqa: F401
+    ready,  # noqa: F401
+)
 
 from .factories import make_member
-from .test_m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
-
-SETTINGS = {
-    "enabled": True,
-    "purposes": "des traditionellen Brauchtums einschließlich des Schützenwesens",
-    "notice": "exemption",
-    "tax_office": "Neuss",
-    "tax_number": "122/5701/0000",
-    "assessment_period": "2022 bis 2024",
-    "place": "Neuss",
-}
-
-
-@pytest.fixture(autouse=True)
-def _private(settings, tmp_path):
-    settings.PRIVATE_ROOT = tmp_path / "private"
-
-
-def register(org, value=True):
-    """Schalter „steuerbegünstigt mit eigenem Bescheid“."""
-    with tenant_context(org.pk):
-        DonationSettings.objects.update_or_create(organization=org, defaults={"enabled": value})
-
-
-@pytest.fixture
-def ev(club, setup):
-    register(club)
-    return f"/api/orgs/{club.pk}/finance"
-
-
-@pytest.fixture
-def ready(ev, c):
-    today = datetime.date.today()
-    data = {**SETTINGS, "notice_date": (today - datetime.timedelta(days=400)).isoformat()}
-    resp = c.put(f"{ev}/donation-settings/", data, content_type=JSON)
-    assert resp.status_code == 200, resp.json()
-    assert resp.json()["problems"] == []
-    return ev
-
-
-def donate(c, fin, **extra):
-    data = {
-        "date": f"{datetime.date.today().year}-01-15",
-        "amount": "100.00",
-        "donor_name": "Max Muster",
-        "donor_address": "Musterweg 1\n41468 Neuss",
-        **extra,
-    }
-    resp = c.post(f"{fin}/donations/", data, content_type=JSON)
-    assert resp.status_code == 201, resp.json()
-    return resp.json()
 
 
 def test_nur_mit_schalter_steuerbeguenstigt(club, setup, c):

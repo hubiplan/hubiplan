@@ -1,17 +1,16 @@
 """Einlass vor Ort mit dem Kamera-Scanner der App (Anmeldung A6/A7). Alle Daten erfunden."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 
 from core.tenancy import tenant_context
 from registrations import tickets
 from registrations.models import Participant
+from tests.vorrat.app_devices import APP, app
+from tests.vorrat.app_verwaltung import admin_token, board  # noqa: F401
+from tests.vorrat.m12_events import JSON, cal  # noqa: F401
+from tests.vorrat.m13_rsvp import soon
 
 from .factories import give_role, make_member
-from .test_app_devices import APP, app
-from .test_app_verwaltung import admin_token, board  # noqa: F401
-from .test_m12_events import JSON, cal  # noqa: F401
-from .test_m13_rsvp import soon
 
 pytestmark = pytest.mark.django_db
 ADMIN = f"{APP}admin/u/"

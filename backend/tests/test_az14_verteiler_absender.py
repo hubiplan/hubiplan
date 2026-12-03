@@ -4,7 +4,6 @@ Die Zwischentabelle ``circulars_mailinglist_senders`` zeigt unter der Rolle der 
 Zeilen, deren Verteiler zur aktiven Einheit gehört. Die Verwaltung im eigenen Verein und der
 Mail-Eingang (Systemverarbeitung ohne Einheit, unter Umgehung) arbeiten weiter wie bisher.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 from django.db import DatabaseError, connection, transaction
@@ -12,11 +11,11 @@ from django.db import DatabaseError, connection, transaction
 from circulars import inbound
 from circulars.models import InboundMail, MailingList
 from core.tenancy import reset_rls, rls_bypass, tenant_context
+from tests.vorrat.m12_events import JSON, cal, private_root, zug, zug2  # noqa: F401
+from tests.vorrat.mailverteiler import base, create_list, mail_bytes, members  # noqa: F401
 
 from .app_rolle import unter_app_rolle
 from .factories import give_role, make_user
-from .test_m12_events import JSON, cal, private_root, zug, zug2  # noqa: F401  (Fixtures)
-from .test_mailverteiler import base, create_list, mail_bytes, members  # noqa: F401
 
 pytestmark = [
     pytest.mark.django_db,

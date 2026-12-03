@@ -14,9 +14,9 @@ from core import safehttp
 from core.tenancy import rls_bypass
 from oidc import nc_files
 from oidc.models import Client, FileItem
+from tests.vorrat.nextcloud_anmeldung import make_client
 
 from .factories import give_role, make_user
-from .test_nextcloud_anmeldung import make_client
 
 DAV_ROOT = "/remote.php/dav/files/hubiplan-dienst/"
 

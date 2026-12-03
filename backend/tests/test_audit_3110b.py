@@ -16,10 +16,10 @@ from members.models import DepartmentMembership
 from organizations.models import Department, Organization
 from peering import sso
 from portal.services import has_admin_access
+from tests.vorrat.m7_access import club, kassierer, zug  # noqa: F401
+from tests.vorrat.rls import as_app_role
 
 from .factories import give_role, make_member, make_user
-from .test_m7_access import club, kassierer, zug  # noqa: F401
-from .test_rls import as_app_role
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

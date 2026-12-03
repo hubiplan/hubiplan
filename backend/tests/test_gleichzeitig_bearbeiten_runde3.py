@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures als Parameter)
 """Gleichzeitiges Bearbeiten, dritte Runde (core/versioning.py): Veranstaltungen und Anlagen
 der Kasse, Qualifikationen und frühere Amtsinhaber. Wer mit einer veralteten Fassung speichert
 oder löscht, bekommt 409. Erfundene Daten."""
@@ -7,10 +6,10 @@ import pytest
 
 from access.models import Role, RoleAssignment
 from qualifications.models import Qualification
+from tests.vorrat.qualifikationen import new_type, ok, records, setup  # noqa: F401
+from tests.vorrat.veranstaltungen import _private, c, club, fest, fin  # noqa: F401
 
 from .factories import make_member
-from .test_qualifikationen import new_type, ok, records, setup  # noqa: F401  (Fixture)
-from .test_veranstaltungen import _private, c, club, fest, fin  # noqa: F401  (Fixtures)
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

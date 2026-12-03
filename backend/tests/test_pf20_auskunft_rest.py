@@ -4,7 +4,6 @@ Gesamtaudit 15.11., PF-20: Es fehlten Mandate und Rechnungen eines Haushalts, f√
 Person zahlt, Mails an die Erziehungsberechtigten, Qualifikationen aus Untereinheiten und
 Dateien (wartende Mitgliederfotos). Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 import io
@@ -20,9 +19,9 @@ from members.models import ContactPerson, Household, HouseholdMember, Membership
 from members.photo_models import MemberPhoto
 from outbox.models import OutgoingMail
 from qualifications.models import Qualification, QualificationType
+from tests.vorrat.m3_workflows import member, types, url  # noqa: F401
 
 from .factories import make_member, make_org
-from .test_m3_workflows import member, types, url  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

@@ -9,9 +9,8 @@ from core.tenancy import tenant_context
 from memberaccess.models import PortalAccess
 from members.models import ContactPerson, Membership
 from members.workflows import _purge_membership
-
-from .test_m2_members import admit, make_types
-from .test_organisationsmitglieder import admit_org
+from tests.vorrat.m2_members import admit, make_types
+from tests.vorrat.organisationsmitglieder import admit_org
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

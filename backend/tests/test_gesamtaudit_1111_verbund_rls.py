@@ -1,4 +1,3 @@
-# ruff: noqa: F811
 """Gesamtaudit 11.11., S-07: Verbundtabellen mit Daten von Partnerinstanzen sind per RLS an
 die eigene Einheit der Kopplung gebunden, ihre Inhalte liegen verschlüsselt. Erfundene Daten."""
 
@@ -8,9 +7,9 @@ from django.db import connection
 from core.encfields import EncryptedJSONField
 from core.tenancy import rls_bypass, unit_context
 from peering.models import Coupling, Message, RemoteMember
+from tests.vorrat.verbund_kopplung import VEREIN, _setup, api, couple, net, world  # noqa: F401
 
 from .factories import make_org
-from .test_verbund_kopplung import VEREIN, _setup, api, couple, net, world  # noqa: F401
 from .verbund_netz import app_role
 
 pytestmark = pytest.mark.django_db(transaction=True)

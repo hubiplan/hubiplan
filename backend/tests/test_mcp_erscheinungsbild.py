@@ -10,10 +10,10 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from PIL import Image
 
 from audit.models import AuditEntry
+from tests.vorrat.mcp_verein import call, club, connect, editor, rpc, site  # noqa: F401
 from website import content
 
 from .factories import give_role, make_user
-from .test_mcp_verein import call, club, connect, editor, rpc, site  # noqa: F401
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
@@ -69,7 +69,7 @@ def test_erscheinungsbild_nur_mit_eigenem_haken(club, site, designer):  # noqa: 
     # Nur nach dem Erscheinungsbild gefragt, nicht angehakt: es bleibt beim Lesen
     assert connect(designer, club, scope=THEME)["scope"] == "webseite.lesen"
     # Die Seite bietet den Haken an und zählt den Bereich nicht zu den üblichen
-    from .test_mcp_verein import params, register, with_mfa
+    from tests.vorrat.mcp_verein import params, register, with_mfa
 
     query = params(register()["client_id"], scope=ALL)
     info = with_mfa(designer).get("/api/mcp/oauth/authorize/", query)

@@ -4,7 +4,6 @@ Der Software-Passkey aus ``test_passkeys`` spielt das Telefon: Die Android-App u
 mit der Herkunft ``android:apk-key-hash:…``. Eine Antwort mit ``https://<Adresse>`` (Browser)
 gilt ebenso.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import base64
 import hashlib
@@ -14,10 +13,9 @@ from django.test import Client
 
 from devices import passkey as app_passkey
 from devices.models import Device
-
-from .test_app_devices import APP, app, member  # noqa: F401  (Fixtures)
-from .test_m12_events import JSON, cal, org_base  # noqa: F401  (Fixtures)
-from .test_passkeys import with_passkey
+from tests.vorrat.app_devices import APP, app, member  # noqa: F401
+from tests.vorrat.m12_events import JSON, cal, org_base  # noqa: F401
+from tests.vorrat.passkeys import with_passkey
 
 pytestmark = pytest.mark.django_db
 
@@ -283,8 +281,9 @@ class TestVerwaltungUeberBrowser:
     def _start(self, member, cal):
         from cryptography.hazmat.primitives.asymmetric import ec
 
+        from tests.vorrat.app_devices import _public
+
         from .factories import give_role
-        from .test_app_devices import _public
 
         user, _ = member
         give_role(user, cal["a"])
@@ -344,7 +343,7 @@ class TestVerwaltungUeberBrowser:
         )
         from cryptography.hazmat.primitives.asymmetric import ec
 
-        from .test_app_devices import _public
+        from tests.vorrat.app_devices import _public
 
         other = _public(ec.generate_private_key(ec.SECP256R1()))
         resp = device.post(

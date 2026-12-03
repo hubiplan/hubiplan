@@ -1,6 +1,5 @@
 """Arbeitsstunden mit Ersatzbeitrag: Pflichtstunden je Mitgliedsart, Zählung aus erledigten
 Helferschichten, fehlende Stunden als Posten im ersten Beitragslauf des Folgejahres."""
-# ruff: noqa: F811  (Fixtures aus test_m9_billing als Parameter)
 
 import datetime
 from decimal import Decimal
@@ -13,9 +12,9 @@ from billing.models import Invoice, WorkHourRule
 from core.tenancy import rls_bypass, tenant_context
 from helpers.models import Duty, HelperPlan, Shift, ShiftAssignment
 from members.models import MembershipPeriod
+from tests.vorrat.m9_billing import _private, base, c, club, setup, start_run, zug  # noqa: F401
 
 from .factories import make_member
-from .test_m9_billing import _private, base, c, club, setup, start_run, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

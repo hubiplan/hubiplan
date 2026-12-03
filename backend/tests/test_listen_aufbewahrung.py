@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_m5_exchange)
 """Gesamtaudit 30.10.a (B-S03): Listen-Exporte 7 Tage, Importe 30 Tage aufbewahren."""
 
 import datetime
@@ -11,9 +10,8 @@ from audit.models import AuditEntry
 from exchange import tasks
 from exchange.models import ExportJob, ImportJob, private_storage
 from members.models import Membership
-
-from .test_m2_members import admit
-from .test_m5_exchange import JSON, awards, base_rows, configure, types, upload  # noqa: F401
+from tests.vorrat.m2_members import admit
+from tests.vorrat.m5_exchange import JSON, awards, base_rows, configure, types, upload  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

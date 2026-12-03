@@ -1,10 +1,9 @@
-# ruff: noqa: F811  (Fixtures als Parameter)
 """Gleichzeitiges Bearbeiten in der Musik (core/versioning.py): Uniformen und Auftrittsarten.
 Wer mit einer veralteten Fassung speichert, bekommt 409. Erfundene Daten."""
 
 import pytest
 
-from .test_music import JSON, c, club, music  # noqa: F401  (Fixtures)
+from tests.vorrat.music import JSON, c, club, music  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus anderen Testmodulen)
 """Gesamtaudit 30.10. (B-F01): Quittungen kommen beim vollständigen Umzug mit."""
 
 import hashlib
@@ -12,10 +11,10 @@ from core.tenancy import rls_bypass
 from datatransfer import dump, load
 from datatransfer.tables import IdMap, check_cash_receipts, dump_tables, load_tables
 from finance.models import Booking, CashReceipt
+from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.quittung import _private, bestand, draft, q, sign  # noqa: F401
 
 from .factories import make_org
-from .test_m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
-from .test_quittung import _private, bestand, draft, q, sign  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

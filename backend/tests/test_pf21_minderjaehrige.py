@@ -5,7 +5,6 @@ die Erziehungsberechtigten kam nur am genauen Tag (fiel der Lauf aus oder lag de
 dem 29.02., nie) und bei nur bekanntem Jahrgang endete der Elternzugang bis zu ein Jahr zu früh.
 Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 
@@ -17,10 +16,10 @@ from django.core.cache import cache
 from core.tenancy import rls_bypass, tenant_context
 from members import guardians
 from members.models import ContactPerson, Membership, Person, today
+from tests.vorrat.m12_events import cal, private_root  # noqa: F401
+from tests.vorrat.photos import _private, image_file, member, types, url  # noqa: F401
 
 from .factories import make_member
-from .test_m12_events import cal, private_root  # noqa: F401  (Fixtures)
-from .test_photos import _private, image_file, member, types, url  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

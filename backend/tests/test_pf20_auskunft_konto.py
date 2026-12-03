@@ -4,7 +4,6 @@ Vorher enthielt die Auskunft vom Konto nur Anmelde-Mail, letzte Anmeldung und Ge
 E-Mail-Adressen, Nextcloud- und KI-Freigaben, Anmeldungen über andere Instanzen, gespeicherte
 Unterschrift und eigene Aufgaben fehlten. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 import io
@@ -22,10 +21,10 @@ from devices.models import Device
 from mcpserver.models import McpClient, McpGrant
 from memberaccess.models import PortalAccess
 from members.models import Membership
+from tests.vorrat.m3_workflows import member, types, url  # noqa: F401
 from todos.models import Todo
 
 from .factories import make_user
-from .test_m3_workflows import member, types, url  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

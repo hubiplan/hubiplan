@@ -1,4 +1,3 @@
-# ruff: noqa: F811
 """Beitragsrechnungen als XRechnung an Mitglieder mit Leitweg-ID (Konzept J8a).
 
 Die Prüfung läuft mit dem echten KoSIT-Prüfwerkzeug (wie test_einvoice_workflow)."""
@@ -14,9 +13,8 @@ from billing.models import Invoice, InvoiceArtifact
 from core.tenancy import tenant_context
 from members.models import BillingAddress, Membership
 from organizations.models import Imprint
-
-from .test_m9_billing import _private, base, c, club, setup, zug  # noqa: F401
-from .test_organisationsmitglieder import admit_org
+from tests.vorrat.m9_billing import _private, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.organisationsmitglieder import admit_org
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

@@ -7,9 +7,9 @@ import pytest
 from competitions.models import AwardGrant, Competition, Placing, Prize, Score, Scoring, Starter
 from competitions.statistics import competition_statistics
 from core.tenancy import rls_bypass
+from tests.vorrat.wettbewerbe import club  # noqa: F401
 
 from .factories import give_role, make_member, make_user
-from .test_wettbewerbe import club  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

@@ -7,9 +7,9 @@ import pytest
 from customfields.models import FieldDefinition, FieldValue
 from members.duration import jubilee_date, merge, with_manual_entry
 from members.models import Membership, MemberType
+from tests.vorrat.m2_members import admit, make_types
 
 from .factories import found, give_role, make_user
-from .test_m2_members import admit, make_types
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

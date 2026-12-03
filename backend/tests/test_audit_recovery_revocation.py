@@ -1,5 +1,4 @@
 """Recovery widerruft ältere Browser-/OIDC-/Peer-Authentifizierung kontoweit."""
-# ruff: noqa: F811
 
 import datetime
 import time
@@ -18,16 +17,16 @@ from accounts.models import User
 from accounts.security import secure_account
 from peering import sso
 from peering.models import LoginLink, Peer
-
-from .factories import PASSWORD, give_role, make_user
-from .test_fachfragen_3110b import _totp
-from .test_nextcloud_anmeldung import (
+from tests.vorrat.fachfragen_3110b import _totp
+from tests.vorrat.nextcloud_anmeldung import (
     _key,  # noqa: F401
     code_of,
     make_client,
     redeem,
     start,
 )
+
+from .factories import PASSWORD, give_role, make_user
 
 pytestmark = pytest.mark.django_db
 

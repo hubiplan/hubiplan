@@ -1,5 +1,4 @@
 """Rundschreiben zu einem Termin (konzepte/termin-rundschreiben-rueckmeldung.md, T1)."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events als Parameter)
 
 import pytest
 from django.core import mail as djmail
@@ -7,20 +6,20 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 
 from circulars.models import Circular
 from events.models import Event, EventResponse
-
-from .factories import give_role, make_member, make_user
-from .test_m12_events import (  # noqa: F401  (Fixtures)
+from tests.vorrat.m12_events import (
     JSON,
-    cal,
+    cal,  # noqa: F401
     create,
     dept_role,
     member_with_access,
     org_base,
-    private_root,
-    zug,
-    zug2,
+    private_root,  # noqa: F401
+    zug,  # noqa: F401
+    zug2,  # noqa: F401
 )
-from .test_rundschreiben import preview, send
+from tests.vorrat.rundschreiben import preview, send
+
+from .factories import give_role, make_member, make_user
 
 pytestmark = pytest.mark.django_db
 

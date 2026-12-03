@@ -1,5 +1,4 @@
 """Abwesenheiten, lokale Belegungen, private Konflikthinweise und Ersatzplanung."""
-# ruff: noqa: F811
 
 import datetime
 import uuid
@@ -26,12 +25,12 @@ from music.models import (
     RehearsalResponse,
 )
 from music.views import AssignmentViewSet, MusicAssignmentSerializer
+from tests.vorrat.music import JSON, c, club, music  # noqa: F401
+from tests.vorrat.music_practice import practice  # noqa: F401
+from tests.vorrat.music_staffing import assign, endpoint, staffing  # noqa: F401
+from tests.vorrat.rls import as_app_role
 
 from .factories import give_role, make_user
-from .test_music import JSON, c, club, music  # noqa: F401
-from .test_music_practice import practice  # noqa: F401
-from .test_music_staffing import assign, endpoint, staffing  # noqa: F401
-from .test_rls import as_app_role
 
 pytestmark = pytest.mark.django_db
 

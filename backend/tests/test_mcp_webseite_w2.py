@@ -6,7 +6,6 @@ from __future__ import annotations
 import base64
 import datetime
 import io
-import json
 
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -16,47 +15,20 @@ from PIL import Image
 
 from core import safehttp
 from core.tenancy import rls_bypass
+from tests.vorrat.mcp_verein import call, club, connect, editor, rpc, site  # noqa: F401
+from tests.vorrat.mcp_webseite_w2 import (
+    add_image,
+    data_of,
+    manager,  # noqa: F401
+    picture,
+    private_root,  # noqa: F401
+)
 from website import upload_views
 from website.models import ImageUploadLink, SocialDraft, WebsiteImage, WebsiteText
 
-from .factories import give_role, make_user, make_website
-from .test_mcp_verein import call, club, connect, editor, rpc, site  # noqa: F401
+from .factories import make_website
 
 pytestmark = pytest.mark.django_db(transaction=True)
-
-
-@pytest.fixture(autouse=True)
-def private_root(settings, tmp_path):
-    settings.PRIVATE_ROOT = tmp_path / "private"
-
-
-@pytest.fixture
-def manager(club):  # noqa: F811
-    user = make_user("ki-vorstand@example.org", first_name="Max", last_name="Muster")
-    give_role(user, club, permissions=["website.edit", "mcp.connect"], name="Webseite")
-    return user
-
-
-def picture(fmt="PNG", size=(400, 300)) -> bytes:
-    buf = io.BytesIO()
-    Image.new("RGB", size, "blue").save(buf, fmt)
-    return buf.getvalue()
-
-
-def data_of(text: str):
-    """JSON-Teil einer Werkzeugantwort (nach der ersten Leerzeile)."""
-    return json.loads(text.split("\n\n", 1)[1])
-
-
-def add_image(site, user, **extra) -> WebsiteImage:  # noqa: F811
-    from website import content
-
-    upload = SimpleUploadedFile("baum.png", picture(), content_type="image/png")
-    image = content.store_image(site, upload, extra.get("caption", ""), "", user)
-    for key, value in extra.items():
-        setattr(image, key, value)
-    image.save()
-    return image
 
 
 # --- Werkzeuge und Bereiche ---
@@ -137,7 +109,7 @@ def test_menue_im_entwurf_mit_ueberschrift_und_link(club, site, manager):  # noq
     )
     assert failed
     # Veröffentlichen übernimmt das Menü
-    from .test_mcp_verein import with_mfa
+    from tests.vorrat.mcp_verein import with_mfa
 
     resp = with_mfa(manager).post(f"/api/orgs/{club.pk}/website/design/publish/")
     assert resp.status_code == 200, resp.content
@@ -317,7 +289,7 @@ def test_bild_von_adresse_nur_von_freigegebenen_servern(
     text, failed = call(token, "bild_von_adresse", adresse=url, quelle="Foto: Verein")
     assert failed and "cloud.example.org" in text and not calls
     # Freigeben in Webseite › Domain (Recht „Webseite verwalten“)
-    from .test_mcp_verein import with_mfa
+    from tests.vorrat.mcp_verein import with_mfa
 
     c = with_mfa(manager)
     resp = c.put(
@@ -374,7 +346,7 @@ def test_social_entwurf(club, site, editor):  # noqa: F811
     text, failed = call(token, "social_entwuerfe")
     assert not failed and data_of(text)[0]["nummer"] == draft.pk
     # In HUBIplan: als erledigt markieren und löschen
-    from .test_mcp_verein import with_mfa
+    from tests.vorrat.mcp_verein import with_mfa
 
     c = with_mfa(editor)
     base = f"/api/orgs/{club.pk}/website/social/drafts/"

@@ -1,10 +1,10 @@
 """Gesamtaudit 11.11.2026, Fachfrage 6: Kassenprüfer lesen Partner, nehmen aber keine Liste mit."""
-# ruff: noqa: F811
 
 import pytest
 
+from tests.vorrat.geschaeftspartner import JSON, base, c, club, create  # noqa: F401
+
 from .factories import give_role, make_user
-from .test_geschaeftspartner import JSON, base, c, club, create  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

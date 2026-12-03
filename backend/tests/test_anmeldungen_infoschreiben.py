@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_m9_billing und test_anmeldungen)
 """Infoschreiben an Angemeldete (konzepte/veranstaltungen-anmeldung-gebuehr.md, Stufe A5):
 Rundschreiben zum Termin an die Anmeldungen, auch an Gäste ohne Mitgliedschaft, mit Ablauf,
 Platzhaltern je Anmeldung und Nachzüglern. Alle Daten erfunden."""
@@ -8,9 +7,8 @@ from django.core import mail
 
 from circulars.models import Circular, CircularRecipient
 from core.tenancy import tenant_context
-
-from .test_anmeldungen import JSON, einrichten, fest, ok  # noqa: F401
-from .test_m9_billing import base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.anmeldungen import JSON, einrichten, fest, ok  # noqa: F401
+from tests.vorrat.m9_billing import base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

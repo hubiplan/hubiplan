@@ -1,5 +1,4 @@
 """Vollständiger Prüfer-Export (A4) und Original-Kontoauszug (B3), erfundene Daten."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import hashlib
 import io
@@ -9,9 +8,8 @@ import zipfile
 import pytest
 
 from finance.models import BankStatement
-
-from .test_kontoauszug import camt_xml, entry, fin, upload  # noqa: F401
-from .test_m9_billing import JSON, base, c, club, members, setup, zug  # noqa: F401
+from tests.vorrat.kontoauszug import camt_xml, entry, fin, upload  # noqa: F401
+from tests.vorrat.m9_billing import JSON, base, c, club, members, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

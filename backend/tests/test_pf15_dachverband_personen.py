@@ -5,8 +5,6 @@ Bestätigt: Personen eines Vereins im Dachverband liegen im Bereich des Dachverb
 Verbandsmeldung ohne Mitgliedschaft stehen, und kein Löschlauf fand sie mehr. Erfundene Daten.
 """
 
-# ruff: noqa: F811  (Fixtures als Parameter)
-
 import datetime
 
 import pytest
@@ -14,9 +12,9 @@ import pytest
 from core.tenancy import rls_bypass
 from honors.models import Dignity, Reign
 from members.models import ContactDetails, HonoraryTitle, HonoraryTitleAward, Membership, Person
+from tests.vorrat.platform_erasure import admin, erase, later  # noqa: F401
 
 from .factories import make_member
-from .test_platform_erasure import admin, erase, later  # noqa: F401  (Fixtures, Hilfe)
 
 pytestmark = pytest.mark.django_db
 

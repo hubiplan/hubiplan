@@ -11,9 +11,9 @@ from finance.models import Category
 from finance.serializers import CategorySerializer
 from finance.views import CategoryViewSet
 from members.models import ContactDetails, Person
+from tests.vorrat.m2_members import admit, make_types
 
 from .factories import named
-from .test_m2_members import admit, make_types
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

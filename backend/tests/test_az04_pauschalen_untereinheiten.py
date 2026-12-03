@@ -4,7 +4,6 @@ der Rolle der Anwendung (Zeilenschutz wie im Betrieb, erfundene Daten).
 Der Verein sieht die Kasse einer Untereinheit nur in deren Bereich, die Untereinheit die
 Mitgliedschaften nur im Bereich des Vereins. Zahlungen an dieselbe Person zählen trotzdem
 zusammen, und nichts aus einem fremden Verein fließt ein."""
-# ruff: noqa: F811
 
 from decimal import Decimal
 
@@ -13,30 +12,22 @@ from django.utils import timezone
 
 from core.tenancy import tenant_context
 from finance.models import Donation
-from organizations.models import Department
+from tests.vorrat.az04_pauschalen_untereinheiten import (
+    _untereinheit,
+)
+from tests.vorrat.m9_billing import c, club  # noqa: F401
+from tests.vorrat.pauschalen_reste import _tax, _zahlung, report, untereinheiten_zusammenzaehlen
 
-from . import test_pauschalen_reste as reste
 from .factories import make_member
-from .test_m9_billing import c, club  # noqa: F401
-from .test_pauschalen_reste import _tax, _zahlung, report
 
 pytestmark = pytest.mark.django_db
-
-
-def _untereinheit(club):
-    unit = Department.objects.create(
-        organization=club, name="Spielmannszug", founding_year=1980, own_workspace=True
-    )
-    unit.enabled_modules = sorted({*(unit.enabled_modules or []), "finance", "tax"})
-    unit.save()
-    return unit
 
 
 def test_bisheriger_ablauf_unter_app_rolle(c, club):
     """Der Ablauf aus ``test_pauschalen_reste`` läuft unverändert, nur unter der Rolle der
     Anwendung: Verein zählt Verein und Untereinheit zusammen, die Untereinheit sieht ihre
     eigene Kasse."""
-    reste.test_untereinheiten_werden_je_person_zusammengezaehlt(c, club)
+    untereinheiten_zusammenzaehlen(c, club)
 
 
 def test_untereinheit_zaehlt_mit_und_fremder_verein_nicht(c, club, orgs, api, board_b):

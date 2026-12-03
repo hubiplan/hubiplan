@@ -1,7 +1,5 @@
 """Meilenstein 7: Postausgang, Mitgliederbereich, Abteilungszugang, Anmeldelinks."""
 
-import re
-
 import pytest
 from django.core import mail
 from django.test import Client, override_settings
@@ -11,32 +9,18 @@ from members.models import ContactDetails, DepartmentRoleHolder
 from organizations.models import Department, DepartmentRole
 from outbox.models import OutgoingMail
 from portal.models import ChangeRequest, LoginLink
+from tests.vorrat.m7_access import (
+    JSON,
+    club,  # noqa: F401
+    kassierer,  # noqa: F401
+    link_token,
+    zug,  # noqa: F401
+)
 
 from .factories import give_role, make_member, make_user
 
 pytestmark = pytest.mark.django_db
-JSON = "application/json"
 SESSION = "/_allauth/browser/v1/auth/session"
-
-
-def link_token(body: str) -> str:
-    return re.search(r"/anmelden/link/([\w-]+)", body).group(1)
-
-
-@pytest.fixture
-def club(orgs):
-    club = orgs["a"]
-    club.member_portal_enabled = True
-    club.department_access_enabled = True
-    club.save()
-    return club
-
-
-@pytest.fixture
-def zug(club):
-    return Department.objects.create(
-        self_managed=True, organization=club, name="Jägerzug", founding_year=1950
-    )
 
 
 class TestPostausgang:
@@ -253,26 +237,6 @@ class TestAenderungsmeldung:
         assert m.person.first_name == "Erika"
 
 
-@pytest.fixture
-def kassierer(club, zug, api, board_a):
-    """Mitglied des Zugs mit der Rolle Zugkassierer und eingerichtetem Zugang."""
-    role = DepartmentRole.objects.create(
-        organization=club,
-        department=zug,
-        name="Zugkassierer",
-        permissions=["members.view", "members.edit", "logins.edit"],
-    )
-    m = make_member(club, "Karl", "Kasse", "karl@example.org", departments=[zug])
-    DepartmentRoleHolder.objects.create(
-        organization=club, membership=m, role=role, valid_from="2020-01-01"
-    )
-    api(board_a).post(f"/api/orgs/{club.pk}/members/{m.pk}/access/")
-    user = PortalAccess.objects.get(membership=m).user
-    user.set_password("Sicheres-Passwort-123")
-    user.save()
-    return user
-
-
 class TestAbteilungszugang:
     def test_kassierer_sieht_nur_seinen_zug(self, club, zug, kassierer, api):
         anderer = Department.objects.create(
@@ -425,8 +389,7 @@ def test_zwei_faktor_sperrt_anmeldelink(club, api, board_a):
 def test_rls_zugaenge(club, orgs, api, board_a):
     """Zugänge und Meldungen sieht nur der eigene Verein – und der Benutzer selbst."""
     from core.tenancy import set_rls
-
-    from .test_rls import as_app_role
+    from tests.vorrat.rls import as_app_role
 
     m = make_member(club, "Erika", "Muster")
     api(board_a).post(f"/api/orgs/{club.pk}/members/{m.pk}/access/")

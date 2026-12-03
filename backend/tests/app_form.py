@@ -94,9 +94,9 @@ def zugaenge() -> list[tuple[str, object, Client]]:
     from accounts.models import User
     from demodaten import korps
     from memberaccess.models import PortalAccess
+    from tests.vorrat.app_devices import app, pair, pairing_code
 
     from . import app_pruefmitglied
-    from .test_app_devices import app, pair, pairing_code
 
     call_command("seed_demoverein", password="Test-Passwort-123", stdout=io.StringIO())
     out = []
@@ -242,9 +242,8 @@ def vorstand_app(email: str) -> tuple[Client, Client]:
     from django.core.cache import cache
 
     from accounts.models import User
-
-    from .test_app_devices import APP, app, pair, pairing_code
-    from .test_app_verwaltung import fresh_code
+    from tests.vorrat.app_devices import APP, app, pair, pairing_code
+    from tests.vorrat.app_verwaltung import fresh_code
 
     cache.clear()
     user = User.objects.get(email=email)

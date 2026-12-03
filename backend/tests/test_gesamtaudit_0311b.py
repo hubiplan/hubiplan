@@ -1,5 +1,4 @@
 """Gesamtaudit 03.11.2026: Regressionstests zu GA-S12 und GA-P04 (erfundene Daten)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 
@@ -8,9 +7,8 @@ from django.utils import timezone
 
 from events import external
 from finance.models import BankStatement, YearClosing
-
-from .test_kontoauszug import camt_xml, entry, fin, upload  # noqa: F401
-from .test_m9_billing import base, c, club, members, setup, zug  # noqa: F401
+from tests.vorrat.kontoauszug import camt_xml, entry, fin, upload  # noqa: F401
+from tests.vorrat.m9_billing import base, c, club, members, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

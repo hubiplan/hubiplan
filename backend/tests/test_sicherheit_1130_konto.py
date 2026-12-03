@@ -9,8 +9,7 @@ from django.test import Client
 
 from accounts import known_device
 from accounts.models import User
-
-from .test_anmeldehinweis import _hinweis_an, anmelden, hinweise, konto  # noqa: F401
+from tests.vorrat.anmeldehinweis import _hinweis_an, anmelden, hinweise, konto  # noqa: F401
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

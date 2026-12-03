@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus anderen Testmodulen)
 """Regressionstests zum Gesamtaudit vom 29.10.2026, Teil b (G08, B-V05, W-S01, W-V01,
 H-F01, R-V01). B-V04 steht in test_audit_2910b_versand.py."""
 
@@ -16,16 +15,16 @@ from core import formschutz
 from events.models import CalendarPublication
 from members.name_matching import plain as _plain
 from statutes.models import StatutePublication
+from tests.vorrat.cards import card_url, club, erika, scan, token_of, zug  # noqa: F401
+from tests.vorrat.m12_events import cal, private_root  # noqa: F401
+from tests.vorrat.statutes import upload
+from tests.vorrat.webseite_schnittstelle import Kontaktformular, setup  # noqa: F401
 from website import services as website_services
 from website.models import PreviewLink, Website
 
 from .factories import give_role, make_user, make_website
-from .test_cards import card_url, club, erika, scan, token_of, zug  # noqa: F401
-from .test_m12_events import cal, private_root  # noqa: F401
-from .test_statutes import upload
-from .test_webseite_schnittstelle import TestKontakt, setup  # noqa: F401
 
-KONTAKT = TestKontakt()
+KONTAKT = Kontaktformular()
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

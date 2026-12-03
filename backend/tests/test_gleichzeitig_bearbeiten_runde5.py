@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures als Parameter)
 """Gleichzeitiges Bearbeiten (core/versioning.py): Quittungen im Entwurf, Ehrungen an einem
 Mitglied und der Familien- und Firmenbeitrag. Wer mit einer veralteten Fassung speichert,
 bekommt 409. Erfundene Daten."""
@@ -7,10 +6,10 @@ import pytest
 
 from core.tenancy import tenant_context
 from members.models import HonoraryTitle
+from tests.vorrat.m9_billing import _private, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.quittung import draft, q  # noqa: F401
 
 from .factories import make_member
-from .test_m9_billing import _private, base, c, club, setup, zug  # noqa: F401  (Fixtures)
-from .test_quittung import draft, q  # noqa: F401  (Fixture)
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

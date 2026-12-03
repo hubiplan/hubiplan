@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus anderen Testmodulen)
 """Regressionstests zum Datenaudit vom 25.10.2026: Termine, Statistik, Zusatzfelder,
 Import und Nachverarbeitung (MEM-E01–E08, DS04/05/07/09/10, K03)."""
 
@@ -19,19 +18,26 @@ from exchange.export import format_field
 from exchange.models import ImportJob
 from members.duration import jubilee_date
 from members.models import ContactDetails, MembershipPeriod
-
-from .factories import make_member, named
-from .test_m5_exchange import _eager, awards, base_rows, configure, types, upload  # noqa: F401
-from .test_m12_events import (  # noqa: F401
+from tests.vorrat.m5_exchange import (
+    _eager,  # noqa: F401
+    awards,  # noqa: F401
+    base_rows,
+    configure,
+    types,  # noqa: F401
+    upload,
+)
+from tests.vorrat.m12_events import (
     JSON,
-    cal,
+    cal,  # noqa: F401
     member_with_access,
     org_base,
-    private_root,
-    zug,
-    zug2,
+    private_root,  # noqa: F401
+    zug,  # noqa: F401
+    zug2,  # noqa: F401
 )
-from .test_m13_rsvp import respond, rsvp_event
+from tests.vorrat.m13_rsvp import respond, rsvp_event
+
+from .factories import make_member, named
 
 pytestmark = pytest.mark.django_db
 TZ = timezone.get_current_timezone()
@@ -126,7 +132,7 @@ class TestStatistik:
         assert resp.json()["ages"]["start_on"] == "2023-12-31"
 
     def test_mem_e07_extremes_eintrittsdatum(self, api, orgs, board_a):
-        from .test_m2_members import admit, make_types
+        from tests.vorrat.m2_members import admit, make_types
 
         types = make_types(orgs["a"])
         resp = admit(api(board_a), orgs["a"], types["aktiv"], entry_date="9999-12-30")

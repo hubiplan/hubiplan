@@ -1,5 +1,4 @@
 """Digitale Quittung mit Unterschrift (konzepte/digitale-quittung.md, Q1/Q2/Q5)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 import hashlib
@@ -14,79 +13,24 @@ from core.tenancy import tenant_context
 from finance.models import Booking, CashReceipt, Receipt
 from finance.signature import normalize
 from finance.words import euro_words, number_words
+from tests.vorrat.app_devices import app
+from tests.vorrat.app_verwaltung_b4 import ADMIN, unlocked
+from tests.vorrat.app_verwaltung_b5 import offen  # noqa: F401
+from tests.vorrat.m9_billing import JSON, base, c, club, members, setup, zug  # noqa: F401
+from tests.vorrat.m12_events import member_with_access
+from tests.vorrat.quittung import (
+    LINE,
+    _private,  # noqa: F401
+    bestand,  # noqa: F401
+    draft,
+    finalize,
+    q,  # noqa: F401
+    sign,
+)
 
 from .factories import give_role, make_member, named
-from .test_app_devices import app
-from .test_app_verwaltung_b4 import ADMIN, unlocked
-from .test_app_verwaltung_b5 import offen  # noqa: F401
-from .test_m9_billing import JSON, base, c, club, members, setup, zug  # noqa: F401
-from .test_m12_events import member_with_access
 
 pytestmark = pytest.mark.django_db
-
-LINE = {"width": 600, "height": 200, "strokes": [[[10, 100], [200, 40], [400, 160], [590, 90]]]}
-
-
-@pytest.fixture(autouse=True)
-def _private(settings, tmp_path):
-    settings.PRIVATE_ROOT = tmp_path / "private"
-
-
-@pytest.fixture
-def q(club, setup, c):
-    """Kasse mit einer Ausgabe-Kategorie; URL der Quittungen."""
-    fin = f"/api/orgs/{club.pk}/finance"
-    out = c.post(
-        f"{fin}/categories/", {"name": "Auslagen", "kind": "expense"}, content_type=JSON
-    ).json()["id"]
-    return {"url": f"{fin}/cash-receipts/", "fin": fin, "out": out, **setup}
-
-
-@pytest.fixture
-def bestand(c, q):
-    """500 € in der Barkasse (sonst fiele sie bei Auszahlungen unter null)."""
-    resp = c.post(
-        f"{q['fin']}/bookings/",
-        {
-            "date": "2025-01-02",
-            "kind": "income",
-            "amount": "500.00",
-            "account": q["cash"],
-            "category": q["cat"],
-            "text": "Kassenbestand",
-        },
-        content_type=JSON,
-    )
-    assert resp.status_code == 201, resp.json()
-    return resp.json()["id"]
-
-
-def draft(c, q, **extra):
-    data = {
-        "direction": "out",
-        "counterparty_name": "Max Muster",
-        "amount": "120.50",
-        "purpose": "Auslagen Kranzniederlegung",
-        "account": q["cash"],
-        "category": q["out"],
-        **extra,
-    }
-    resp = c.post(q["url"], data, content_type=JSON)
-    assert resp.status_code == 201, resp.json()
-    return resp.json()
-
-
-def sign(c, q, rid, role, data=None):
-    return c.put(f"{q['url']}{rid}/signatures/{role}/", data or LINE, content_type=JSON)
-
-
-def finalize(c, q, rid, key=None, **data):
-    return c.post(
-        f"{q['url']}{rid}/finalize/",
-        {"confirmed": True, **data},
-        content_type=JSON,
-        HTTP_IDEMPOTENCY_KEY=key or str(uuid.uuid4()),
-    )
 
 
 class TestWorte:

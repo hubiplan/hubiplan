@@ -1,5 +1,4 @@
 """Bestätigte Zuwendungen schützen auch ihre Quellbuchung (FIN03-02)."""
-# ruff: noqa: F811
 
 import datetime
 import uuid
@@ -11,60 +10,17 @@ from django.utils import timezone
 from core.tenancy import tenant_context
 from finance import donations
 from finance.models import Booking, Donation, DonationStatement
+from tests.vorrat.gesamtaudit_nebenlaeufig import hold_then
+from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.zuwendung_quellbuchung import (
+    issue,
+    source,  # noqa: F401
+)
+from tests.vorrat.zuwendungen import _private, ev, ready  # noqa: F401
 
 from .factories import make_member
-from .test_gesamtaudit_nebenlaeufig import hold_then
-from .test_m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
-from .test_zuwendungen import _private, ev, ready  # noqa: F401
 
 pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture
-def source(ready, c, club, setup):
-    category = c.post(
-        f"{ready}/categories/",
-        {"name": "Erfundene Spenden", "kind": "income", "donations": True},
-        content_type=JSON,
-    ).json()["id"]
-    response = c.post(
-        f"{ready}/bookings/",
-        {
-            "date": timezone.localdate().isoformat(),
-            "kind": "income",
-            "amount": "100.00",
-            "account": setup["bank"],
-            "category": category,
-            "text": "Erfundene Spende",
-            "counterparty": "Paula Prüfperson",
-        },
-        content_type=JSON,
-    )
-    assert response.status_code == 201, response.json()
-    booking = response.json()
-    imported = c.post(
-        f"{ready}/donations/import/", {"year": timezone.localdate().year}, content_type=JSON
-    )
-    assert imported.status_code == 200 and imported.json()["created"] == 1
-    with tenant_context(club.pk):
-        donation = Donation.objects.get(booking_id=booking["id"])
-    assert (
-        c.patch(
-            f"{ready}/donations/{donation.pk}/",
-            {"donor_address": "Erfundener Weg 1\n12345 Musterstadt"},
-            content_type=JSON,
-        ).status_code
-        == 200
-    )
-    return {"booking": booking, "donation": donation.pk}
-
-
-def issue(c, ready, source):
-    response = c.post(
-        f"{ready}/donation-statements/", {"donations": [source["donation"]]}, content_type=JSON
-    )
-    assert response.status_code == 201, response.json()
-    return response.json()
 
 
 @pytest.mark.parametrize(

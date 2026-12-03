@@ -1,4 +1,4 @@
-# ruff: noqa: F401, F811  (Fixtures aus test_app_devices)
+# ruff: noqa: F401
 """Mindestversion der App je Plattform (Gesamtaudit 15.11., APP-11). Erfundene Daten."""
 
 import pytest
@@ -6,8 +6,7 @@ from django.test import Client
 
 from devices import views
 from devices.models import PairingCode
-
-from .test_app_devices import APP, cal, member, pairing_code
+from tests.vorrat.app_devices import APP, cal, member, pairing_code
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

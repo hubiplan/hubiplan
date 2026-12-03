@@ -20,9 +20,9 @@ from documents.models import Folder
 from members.models import HonoraryTitle, Membership, MemberType
 from members.photo_models import MemberPhoto
 from organizations.models import Department
+from tests.vorrat.datatransfer import as_doc
 
 from .factories import give_role, make_member, make_user
-from .test_datatransfer import as_doc
 from .verbund_netz import app_role
 
 pytestmark = pytest.mark.django_db

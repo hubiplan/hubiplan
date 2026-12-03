@@ -2,9 +2,6 @@
 
 Alles erfunden; die Grundwerte müssen genau das bisherige Aussehen ergeben."""
 
-import io
-import zipfile
-
 import pytest
 from PIL import Image
 
@@ -12,27 +9,15 @@ from letterhead import data as service
 from letterhead import docx, pdf, preview
 from letterhead.models import Letterhead
 from letterhead.pdf import table_colors
+from tests.vorrat.briefbogen_gestaltung import (
+    letter_pdf,
+    word_parts,
+)
+from tests.vorrat.briefvorlage import club, zug  # noqa: F401
 
 from .factories import give_role, make_user
-from .test_briefvorlage import club, zug  # noqa: F401
 
 JSON = "application/json"
-
-
-def word_parts(data) -> dict[str, str]:
-    with zipfile.ZipFile(io.BytesIO(docx.build(data, "docx"))) as z:
-        return {n: z.read(n).decode("utf-8") for n in z.namelist() if n.endswith(".xml")}
-
-
-def letter_pdf(data) -> bytes:
-    from reportlab.platypus import Paragraph
-
-    buf = io.BytesIO()
-    st = pdf.text_styles(data)
-    story = pdf.LetterDocument.start(data, ["Erika Muster", "Musterweg 2"], [("Datum", "1")], True)
-    story.append(Paragraph("Rechnung <b>fett</b> äöü €", st["title"]))
-    pdf.LetterDocument(buf, [data]).build(story)
-    return buf.getvalue()
 
 
 @pytest.fixture

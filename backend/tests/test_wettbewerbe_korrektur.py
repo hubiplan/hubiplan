@@ -6,8 +6,7 @@ import uuid
 import pytest
 
 from competitions.models import Score, Starter
-
-from .test_wettbewerbe import _starter, club, schuetzen, url, zuege  # noqa: F401
+from tests.vorrat.wettbewerbe import _starter, club, schuetzen, url, zuege  # noqa: F401
 
 
 @pytest.mark.django_db

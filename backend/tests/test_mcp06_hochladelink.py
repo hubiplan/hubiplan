@@ -5,7 +5,6 @@ KI-Verbindung, das Modul „KI-Assistenten“ und das aktuelle Recht „Inhalte 
 Trennen oder einem Rechteentzug konnten bis zu 30 Minuten weiter Bilder im Namen der Person in
 die Bilderverwaltung gelangen. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 from __future__ import annotations
 
@@ -13,10 +12,9 @@ import pytest
 from django.test import Client as HttpClient
 
 from mcpserver.models import McpGrant
+from tests.vorrat.mcp_verein import call, club, connect, editor, site  # noqa: F401
+from tests.vorrat.mcp_webseite_w2 import private_root  # noqa: F401
 from website.models import ImageUploadLink
-
-from .test_mcp_verein import call, club, connect, editor, site  # noqa: F401
-from .test_mcp_webseite_w2 import private_root  # noqa: F401
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

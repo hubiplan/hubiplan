@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_m9_billing)
 """Sammelbestellungen (Lückenliste 20.11.2026, B4): Artikel mit Größen, Frist, Höchstmengen,
 Bestellen im Mitgliederbereich und in der App, Summen, freiwillige Rechnung, Ausgabe."""
 
@@ -12,9 +11,9 @@ from billing.models import Invoice
 from core.tenancy import tenant_context
 from members.models import MembershipPeriod
 from orders.models import MemberOrder, OrderCampaign
+from tests.vorrat.m9_billing import base, c, club, setup, zug  # noqa: F401
 
 from .factories import give_role, make_member, make_user
-from .test_m9_billing import base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

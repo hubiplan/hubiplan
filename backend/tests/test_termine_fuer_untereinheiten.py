@@ -5,9 +5,9 @@ import pytest
 from events import rsvp
 from events.models import Event
 from organizations.models import Department
+from tests.vorrat.m12_events import JSON, create, member_with_access, org_base, titles
 
 from .factories import give_role, make_user
-from .test_m12_events import JSON, create, member_with_access, org_base, titles
 
 pytestmark = pytest.mark.django_db
 

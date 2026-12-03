@@ -4,34 +4,19 @@ import pytest
 
 from events.models import Event
 from organizations.models import Department
-
-from .factories import give_role, make_user
-from .test_m12_events import create, dept_role, member_with_access, org_base, titles
+from tests.vorrat.m12_events import create, dept_role, member_with_access, org_base, titles
+from tests.vorrat.termine_weitergabe import (
+    board_fed,  # noqa: F401
+    cal,  # noqa: F401
+)
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"
 
 
 @pytest.fixture
-def cal(orgs):
-    for org in orgs.values():
-        org.enabled_modules = ["members", "events"]
-        org.member_portal_enabled = True
-        org.department_access_enabled = True
-        org.save()
-    return orgs
-
-
-@pytest.fixture
 def zug(cal):
     return Department.objects.create(self_managed=True, organization=cal["a"], name="Jägerzug")
-
-
-@pytest.fixture
-def board_fed(cal):
-    user = make_user("vorstand-bund@example.org")
-    give_role(user, cal["federation"])
-    return user
 
 
 def dept_base(dept) -> str:
