@@ -13,6 +13,7 @@ import { Alert, Checkbox, EmptyState, Field, LoadError, Loading } from '../../co
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
 import { Why } from '../../learning/Aids.tsx'
+import { PrecheckInfo } from '../feeproofs/parts.tsx'
 
 const FILTERS = [
   { value: 'offen', label: () => t('offen') },
@@ -308,6 +309,33 @@ function Detail({
               iban: app.mandate.iban,
             })}
           </p>
+        )}
+        {app.fee_proof && (
+          <div>
+            <p className="small">{t('Ermäßigung: {x}', { x: app.fee_proof.name })}</p>
+            {app.fee_proof.files.length === 0 ? (
+              <p className="small muted">{t('Noch kein Nachweis hochgeladen.')}</p>
+            ) : (
+              <ul className="small">
+                {app.fee_proof.files.map((f) => (
+                  <li key={f.id}>
+                    {app.may_decide ? (
+                      <a
+                        href={admissionApi.proofUrl(org.id, app.id, f.id)}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {f.name}
+                      </a>
+                    ) : (
+                      f.name
+                    )}{' '}
+                    <PrecheckInfo precheck={f.precheck} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         )}
         {app.consents.length > 0 && (
           <ul className="small">

@@ -491,6 +491,34 @@ class PdfView(ApplicationDetailView):
         return response
 
 
+class ProofFileView(ApplicationDetailView):
+    """Nachweis zur gewählten Ermäßigung ansehen. Wie die Nachweise in der Mitgliederakte nur
+    für Personen, die Mitglieder bearbeiten dürfen (die Dateien sind oft Bescheinigungen)."""
+
+    http_method_names = ["get", "options"]
+    read_permission = MEMBERS_EDIT
+
+    def get(self, request, org_id: int, pk: int, proof_pk: int):
+        from django.http import FileResponse
+        from rest_framework.exceptions import NotFound
+
+        from core.virenscan import ensure_released
+
+        proof = get_object_or_404(self.get_app(pk).fee_proofs, pk=proof_pk)
+        if not proof.file:
+            raise NotFound()
+        ensure_released(proof.file)
+        response = FileResponse(
+            proof.file.open("rb"),
+            content_type=proof.content_type,
+            as_attachment=False,
+            filename=proof.file_name or "nachweis",
+        )
+        response["Cache-Control"] = "private, no-store"
+        response["X-Content-Type-Options"] = "nosniff"
+        return response
+
+
 class QrView(_Mixin, APIView):
     """QR-Code der Formularadresse (B4), auf Wunsch mit vorgewählter Untereinheit."""
 

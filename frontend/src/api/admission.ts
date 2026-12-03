@@ -1,6 +1,7 @@
 // Online-Mitgliedsantrag (konzepte/online-beitrittsformular.md): öffentliches Formular,
 // Stand des eigenen Antrags, Antragsliste und Prüfseite im Verein, Einrichtung.
 import { api } from './client.ts'
+import type { Precheck } from './feeProofs.ts'
 import type { SignatureInput } from './finance.ts'
 
 export type FieldState = 'required' | 'optional' | 'off'
@@ -282,7 +283,7 @@ export interface ApplicationDetail extends ApplicationRow {
   /** gewählte Ermäßigung mit hochgeladenen Nachweisen; null ohne Ermäßigung */
   fee_proof?: {
     name: string
-    files: { id: number; name: string; precheck: Record<string, unknown> }[]
+    files: { id: number; name: string; precheck: Precheck }[]
   } | null
   data: Record<string, string | Record<string, string>>
   summary: string[]
@@ -364,6 +365,7 @@ export const admissionApi = {
       { ids, entry_date: entryDate || null, invite },
     ),
   pdfUrl: (org: number, id: number) => `${base(org)}/${id}/pdf/`,
+  proofUrl: (org: number, id: number, proof: number) => `${base(org)}/${id}/proofs/${proof}/`,
   qrUrl: (org: number, unit?: number) => `${base(org)}/qr/${unit ? `?einheit=${unit}` : ''}`,
   kioskLinks: (org: number) => api.get<KioskLinkRow[]>(`${base(org)}/kiosk/`),
   createKiosk: (org: number, label: string, hours: number) =>

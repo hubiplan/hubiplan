@@ -11370,5 +11370,7 @@
   "Die Schritte von Hand sind auf dem Server erledigt.": "The manual steps are done on the server.",
   "Zur vorigen Version zurück": "Back to the previous version",
   "Läuft die neue Version, macht aber Probleme, kann der Server bis {y} zu {x} zurückwechseln. Daten, die seit dem Update eingegeben wurden, bleiben erhalten.": "If the new version runs but causes problems, the server can switch back to {x} until {y}. Data entered since the update is kept.",
-  "Zurück auf {x}": "Back to {x}"
+  "Zurück auf {x}": "Back to {x}",
+  "Ermäßigung: {x}": "Reduction: {x}",
+  "Noch kein Nachweis hochgeladen.": "No proof uploaded yet."
 }
