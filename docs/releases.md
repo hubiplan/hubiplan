@@ -177,7 +177,12 @@ behoben.
 
 `deploy/deploy.sh` schreibt je Lauf eine Zeile nach `/opt/hubiplan.protokoll` (neben dem
 Programmordner): Zeit (UTC), Commit, Version und Ergebnis (`ausgerollt`,
-`fehlgeschlagen (…)`); `deploy/zurueck.sh` vermerkt `zurueck`.
+`fehlgeschlagen (…)`); `deploy/zurueck.sh` vermerkt `zurueck`. Hinter `ausgerollt` steht der
+Befund der Nachprüfung, die `deploy/server-setup.sh` nach dem Start im laufenden Backend macht
+(nur lesend): `(nachpruefung: ok)` oder z. B. `offene-migrationen` (`migrate --check`),
+`gesundheit` (`/api/health/` ohne Datenbank oder Schlüssel) oder `bestandslauf(N)`
+(`daten_verschluesseln --probe` findet N unverschlüsselte Datensätze; dann den Bestandslauf aus
+[betrieb.md](betrieb.md) ausführen). Ein Befund führt nicht zurück, er steht als Warnung in der Ausgabe.
 
 ```bash
 tail /opt/hubiplan.protokoll

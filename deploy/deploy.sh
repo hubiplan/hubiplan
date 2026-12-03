@@ -163,7 +163,9 @@ protokoll() {
 }
 
 if "$SSH" "${SSH_ARGS[@]}" "$HOST" "cd '$NEU' && ${SUDO}env$SETUP_ENV ZIEL='$DIR' sh deploy/server-setup.sh"; then
-    protokoll "ausgerollt$ZUSATZ"
+    # Befund der Nachprüfung (server-setup.sh) mit ins Protokoll
+    NACH=$("$SSH" "${SSH_ARGS[@]}" "$HOST" "cat '$DIR/.nachpruefung' 2> /dev/null" < /dev/null | tr -cd 'A-Za-z0-9() -' || true)
+    protokoll "ausgerollt$ZUSATZ (nachpruefung: ${NACH:-unbekannt})"
 else
     rc=$?
     protokoll "fehlgeschlagen ($rc)"

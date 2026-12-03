@@ -426,6 +426,43 @@ if ! starten; then
     exit 1
 fi
 
+# 4. Nachprüfung im laufenden Backend (nur lesend). Die neue Fassung läuft schon; ein Befund
+#    führt nicht zurück, sondern steht als Warnung in der Ausgabe und im Rollout-Protokoll
+#    (deploy.sh liest .nachpruefung).
+nachpruefen() {
+    befunde=""
+    # shellcheck disable=SC2016
+    if ! $COMPOSE exec -T backend sh -c \
+        'DATABASE_URL="${MIGRATE_DATABASE_URL:-$DATABASE_URL}" DATABASE_APP_ROLE= python manage.py migrate --check --noinput' \
+        > /dev/null 2>&1 < /dev/null; then
+        befunde="$befunde offene-migrationen"
+        echo "WARNUNG: Nach dem Ausrollen stehen noch Migrationen offen (migrate --check)." >&2
+    fi
+    if ! $COMPOSE exec -T backend python -c "import json, urllib.request
+d = json.load(urllib.request.urlopen('http://localhost:8000/api/health/', timeout=10))
+assert d.get('status') == 'ok' and d.get('database') == 'ok' and d.get('keys') == 'ok', d" \
+        > /dev/null 2>&1 < /dev/null; then
+        befunde="$befunde gesundheit"
+        echo "WARNUNG: /api/health/ im laufenden Backend meldet einen Fehler." >&2
+    fi
+    # Probe zählt nur; über 0 heißt: Bestandslauf daten_verschluesseln steht noch aus
+    probe=$(timeout "${NACHPRUEFUNG_TIMEOUT:-600}" $COMPOSE exec -T backend \
+        python manage.py daten_verschluesseln --probe 2>&1 < /dev/null | tail -n 1) || probe=""
+    case "$probe" in
+        "0 Datensätze zu verschlüsselt.") ;;
+        [0-9]*" Datensätze zu verschlüsselt.")
+            befunde="$befunde bestandslauf(${probe%% *})"
+            echo "WARNUNG: ${probe%% *} Datensätze noch unverschlüsselt; Bestandslauf daten_verschluesseln ausführen (docs/betrieb.md)." >&2 ;;
+        *)
+            befunde="$befunde probe-fehlgeschlagen"
+            echo "WARNUNG: daten_verschluesseln --probe lief nicht durch: $probe" >&2 ;;
+    esac
+    befunde=$(echo $befunde)
+    echo "${befunde:-ok}" > .nachpruefung
+    echo "Nachprüfung: ${befunde:-ok}"
+}
+nachpruefen || echo "WARNUNG: Nachprüfung abgebrochen." >&2
+
 # Nur eigene alte Images löschen, die jetzt keinen Namen mehr haben; die „:vorher“-Fassung
 # bleibt für den Rückweg. Kein „docker image prune“: Der Docker-Dienst kann mit anderen
 # Projekten geteilt sein (Gesamtaudit 01.11., GA-I03).
