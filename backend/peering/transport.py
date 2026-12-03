@@ -18,6 +18,8 @@ from django.conf import settings
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from core import verbund as verbund_fehler
+
 from . import crypto, identity
 
 TIMEOUT = 15
@@ -32,8 +34,8 @@ H_SIGNATURE = "X-Hubiplan-Signature"
 H_SIGNATURE_PREV = "X-Hubiplan-Signature-2"
 
 
-class PeerError(Exception):
-    """Andere Instanz nicht erreichbar oder Antwort ungültig."""
+# In core, damit auch tiefere Bereiche sie abfangen (Aufgaben)
+PeerError = verbund_fehler.PeerError
 
 
 @dataclass(frozen=True)

@@ -8,8 +8,6 @@ from rest_framework.views import APIView
 
 from core.change_context import active
 from core.tenancy import rls_bypass
-from peering import services
-from peering.models import Coupling
 
 from .access import can_delete, visible
 from .attachments import Conflict
@@ -25,6 +23,7 @@ from .remote import (
     set_share,
 )
 from .series import lock_task
+from .verbund import coupling_model, verbund
 from .views import TodoScopeMixin, data_for
 
 
@@ -66,9 +65,9 @@ class RemoteSharesView(RemoteScope, APIView):
                         "name": c.remote_unit.display_name,
                         "enabled": c.level("todos") == "on",
                     }
-                    for c in Coupling.objects.filter(
-                        local_unit=self.org, state=Coupling.State.ACTIVE
-                    ).select_related("remote_unit")
+                    for c in coupling_model()
+                    .objects.filter(local_unit=self.org, state=coupling_model().State.ACTIVE)
+                    .select_related("remote_unit")
                 ],
                 "shares": [
                     {
@@ -93,6 +92,7 @@ class RemoteSharesView(RemoteScope, APIView):
         values = ser.validated_data
         if values.pop("version") != todo.version:
             raise Conflict(gettext("Die Aufgabe wurde inzwischen geändert. Bitte neu laden."))
+        Coupling = coupling_model()
         coupling = get_object_or_404(
             Coupling.objects.select_for_update(),
             pk=values.pop("coupling"),
@@ -121,7 +121,7 @@ class RemoteSharesView(RemoteScope, APIView):
         ctx = active()
         if ctx:
             ctx.block(gettext("Freigaben lassen sich nicht rückgängig machen."))
-        services.sync(coupling)
+        verbund().sync(coupling)
         return self.get(request, pk, **kwargs)
 
 
@@ -136,7 +136,7 @@ class RemoteInboxView(RemoteScope, APIView):
                 organization=self.org,
                 active=True,
                 todo__isnull=True,
-                coupling__state=Coupling.State.ACTIVE,
+                coupling__state=coupling_model().State.ACTIVE,
             ).select_related("coupling__remote_unit", "coupling__peer", "coupling__local_unit")
         )
         # Übernommene Inhalte folgen ausschließlich ihrer lokalen Aufgaben-ACL.

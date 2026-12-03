@@ -60,3 +60,15 @@ class PeeringConfig(AppConfig):
                 transfer_decided=transfers.decided,
             )
         )
+        from todos import verbund as todos_verbund
+
+        from . import transport
+
+        todos_verbund.register(
+            todos_verbund.Verbund(
+                accepted=services.accepted,
+                enqueue=services.enqueue,
+                call=lambda peer, path, data: transport.call(services.keys_of(peer), path, data),
+                sync=services.sync,
+            )
+        )

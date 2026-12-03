@@ -287,3 +287,14 @@ def test_finanzdaten_hoeherer_bereiche_sperren_das_loeschen():
     from finance import services
 
     assert set(services._records) == {"billing", "expenses"}
+
+
+def test_verbund_der_aufgaben_ist_angemeldet():
+    from core import verbund as fehler
+    from peering import services, transport
+    from todos import verbund
+
+    assert verbund.verbund() is not None
+    # Dieselben Klassen: Ablehnungen der Aufgaben beantwortet der Verbund mit ihrem Status
+    assert services.Refused is fehler.Refused
+    assert transport.PeerError is fehler.PeerError
