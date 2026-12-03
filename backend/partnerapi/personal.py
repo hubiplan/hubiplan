@@ -32,6 +32,7 @@ from . import refs
 from . import scopes as sc
 from .auth import Problem
 from .models import ApiAccess, ReadLog
+from .scopes import FIELD_CONTACT, FIELD_MEMBERSHIP, FIELD_UNITS
 from .views import (
     CURSOR,
     ERRORS,
@@ -43,10 +44,6 @@ from .views import (
 )
 
 ADULT = 18
-FIELD_CONTACT = "contact"
-FIELD_MEMBERSHIP = "membership"
-FIELD_UNITS = "units"
-MEMBER_FIELDS = (FIELD_CONTACT, FIELD_MEMBERSHIP, FIELD_UNITS)
 
 UNIT = OpenApiParameter(
     "unit", OpenApiTypes.UUID, description="nur diese Untereinheit und die darunter"

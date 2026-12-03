@@ -342,6 +342,17 @@ class ScoringSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 gettext("Der Wettbewerb ist endgültig abgeschlossen.")
             )
+        self._pruefe_durchgang(attrs, comp)
+        get = lambda name: attrs.get(name, getattr(self.instance, name, None))  # noqa: E731
+        self._pruefe_name_und_art(attrs, comp, get)
+        self._pruefe_schuesse(get)
+        self._pruefe_quelle(attrs, comp, get)
+        self._target_rules(attrs, get)
+        self._pruefe_neuberechnung(attrs)
+        return attrs
+
+    def _pruefe_durchgang(self, attrs, comp) -> None:
+        """Schießdurchgang als Grundlage: übernimmt Scheibe und Schusszahl"""
         program = attrs.get("program", getattr(self.instance, "program", None))
         kind = attrs.get("kind", getattr(self.instance, "kind", Scoring.Kind.INDIVIDUAL))
         if program:
@@ -372,7 +383,8 @@ class ScoringSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 {"program": gettext("Bitte einen Schießdurchgang wählen.")}
             )
-        get = lambda name: attrs.get(name, getattr(self.instance, name, None))  # noqa: E731
+
+    def _pruefe_name_und_art(self, attrs, comp, get) -> None:
         name = (get("name") or "").strip()
         if not name:
             raise serializers.ValidationError({"name": gettext("Bitte eine Bezeichnung angeben.")})
@@ -390,6 +402,9 @@ class ScoringSerializer(serializers.ModelSerializer):
                 {"kind": gettext("Bei fremden Wettbewerben: Einzel- oder Mannschaftswertung.")}
             )
         attrs["name"] = name if "name" in attrs or not self.instance else attrs.get("name", name)
+
+    def _pruefe_schuesse(self, get) -> None:
+        """Gezählte Schüsse höchstens so viele wie geschossene, auch beim Stechen"""
         shots, counted = get("shots"), get("counted_shots")
         if shots and counted and counted > shots:
             raise serializers.ValidationError(
@@ -408,6 +423,9 @@ class ScoringSerializer(serializers.ModelSerializer):
                     )
                 }
             )
+
+    def _pruefe_quelle(self, attrs, comp, get) -> None:
+        """Wertung je Untereinheit rechnet aus einer Einzelwertung"""
         if get("kind") == Scoring.Kind.UNIT:
             source = get("source")
             if source is None:
@@ -431,7 +449,9 @@ class ScoringSerializer(serializers.ModelSerializer):
                 )
         else:
             attrs["source"] = None
-        self._target_rules(attrs, get)
+
+    def _pruefe_neuberechnung(self, attrs) -> None:
+        """Änderungen, die vorhandene Ergebnisse betreffen, brauchen eine Bestätigung"""
         if self.instance and not self.context.get("program_update"):
             changed = any(
                 key in attrs and attrs[key] != getattr(self.instance, key)
@@ -464,7 +484,6 @@ class ScoringSerializer(serializers.ModelSerializer):
                         )
                     }
                 )
-        return attrs
 
     def create(self, validated_data):
         validated_data.pop("confirm_recalculation", None)

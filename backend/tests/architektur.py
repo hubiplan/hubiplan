@@ -324,7 +324,6 @@ LANGE_VIEW_METHODEN = {
     "feeproofs.views.OverviewView.get": "Ausgabe: Übersicht der Nachweise",
     "finance.views.BookingViewSet.get_queryset": "Ausgabe: Filter der Buchungsliste",
     # Eingabe prüfen und auflösen
-    "partnerapi.manage_views._Writer.cleaned": "Eingabe: Angaben eines Partnerzugangs prüfen",
     "billing.views.InvoiceViewSet._recipient": "Eingabe: Empfänger der Rechnung auflösen",
     "billing.sepa_views.MandateViewSet.create": "Eingabe: Zahler auflösen, dann create_mandate",
     # Anmelde- und Signaturprotokoll

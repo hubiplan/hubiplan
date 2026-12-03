@@ -15,6 +15,12 @@ from django.utils.translation import gettext, gettext_noop
 
 from access.modules import module_on
 
+# Gruppen von Personendaten, die ein Zugang lesen darf (in dieser Reihenfolge angezeigt)
+FIELD_CONTACT = "contact"
+FIELD_MEMBERSHIP = "membership"
+FIELD_UNITS = "units"
+MEMBER_FIELDS = (FIELD_CONTACT, FIELD_MEMBERSHIP, FIELD_UNITS)
+
 
 @dataclass(frozen=True)
 class Scope:

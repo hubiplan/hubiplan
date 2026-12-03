@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import datetime
 import re
+from dataclasses import dataclass, field
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils import timezone
@@ -345,184 +346,218 @@ def age_on(birth: datetime.date, on: datetime.date) -> int:
     return on.year - birth.year - ((on.month, on.day) < (birth.month, birth.day))
 
 
-def clean_submission(form: ApplicationForm, v: dict, *, kiosk: bool = False) -> dict:
-    """Prüft einen Antrag gegen die Einstellungen; gibt die Werte für ``services.create``."""
-    from django.core.exceptions import ValidationError as DjValidationError
+@dataclass
+class _Antrag:
+    """Zwischenstand beim Prüfen eines Antrags. Jeder Schritt liest, was frühere festgestellt
+    haben, schreibt seine Werte nach ``data`` und seine Fehler nach ``errors``."""
 
-    org = form.organization
-    errors: dict = {}
-    language = normalize(v.get("language"))
-    types = {t["id"]: t for t in type_entries(form, language)}
-    entry = types.get(v["member_type"])
-    member_type = None
-    if entry is None:
-        errors["member_type"] = gettext("Bitte eine Mitgliedsart wählen.")
-    else:
-        member_type = MemberType.objects.get(pk=entry["id"])
-    kind = v["kind"]
-    if kind == "organization" and entry is not None and not entry["organizations"]:
-        errors["kind"] = gettext("Diese Mitgliedsart können nur Personen beantragen.")
-    fields = {k: (form.fields or {}).get(k, "off") for k in FIELD_KEYS}
-    person = kind == "person"
-    data = {
-        "last_name": v["last_name"].strip(),
-        "first_name": (v.get("first_name") or "").strip() if person else "",
-        "email": v["email"].strip().lower(),
-        "street": v["street"].strip(),
-        "address_extra": (v.get("address_extra") or "").strip(),
-        "postal_code": v["postal_code"].strip(),
-        "city": v["city"].strip(),
-        "country": (v.get("country") or "").strip() or "Deutschland",
-    }
-    if person and not data["first_name"]:
-        errors["first_name"] = gettext("Pflichtfeld.")
-    # Der Name steht in der Bestätigungsmail an eine noch ungeprüfte Adresse: nur, was in
-    # Namen vorkommt, bei Organisationen keine Webadresse (Gesamtaudit 13.11. H-09)
-    for key in ("first_name", "last_name"):
-        if not data[key] or key in errors:
-            continue
-        if person:
-            name = clean_person_name(data[key])
-            if name is None:
-                errors[key] = gettext(
-                    "Bitte nur Buchstaben, Leerzeichen, Bindestrich, Punkt und Apostroph."
-                )
-            else:
-                data[key] = name
-        elif has_link(data[key]):
-            errors[key] = gettext("Ungültige Angabe.")
-    if not re.fullmatch(r"[0-9A-Za-z \-]{3,10}", data["postal_code"]):
-        errors["postal_code"] = gettext("Bitte eine gültige Postleitzahl angeben.")
+    form: ApplicationForm
+    v: dict
+    kiosk: bool
+    language: str
+    types: dict
+    fields: dict
+    kind: str
+    errors: dict = field(default_factory=dict)
+    data: dict = field(default_factory=dict)
+    member_type: MemberType | None = None
+    unit: Department | None = None
+    entry_wish: object = None
+    minor: bool = False
+    guardians: list = field(default_factory=list)
+    mandate: dict = field(default_factory=dict)
+    consents: list = field(default_factory=list)
+    signature: dict = field(default_factory=dict)
 
-    def optional(key: str, value):
-        state = fields.get(key, "off")
+    @property
+    def person(self) -> bool:
+        return self.kind == "person"
+
+    def optional(self, key: str, value):
+        """Wert eines Felds, das im Formular aus, freiwillig oder Pflicht sein kann"""
+        state = self.fields.get(key, "off")
         if state == "off":
             return None
         if state == "required" and value in (None, ""):
-            errors[key] = gettext("Pflichtfeld.")
+            self.errors[key] = gettext("Pflichtfeld.")
         return value
 
-    phone = optional("phone", (v.get("phone") or "").strip())
+
+def _pruefe_mitgliedsart(a: _Antrag) -> None:
+    entry = a.types.get(a.v["member_type"])
+    if entry is None:
+        a.errors["member_type"] = gettext("Bitte eine Mitgliedsart wählen.")
+    else:
+        a.member_type = MemberType.objects.get(pk=entry["id"])
+    if a.kind == "organization" and entry is not None and not entry["organizations"]:
+        a.errors["kind"] = gettext("Diese Mitgliedsart können nur Personen beantragen.")
+
+
+def _pruefe_anschrift(a: _Antrag) -> None:
+    v = a.v
+    a.data.update(
+        {
+            "last_name": v["last_name"].strip(),
+            "first_name": (v.get("first_name") or "").strip() if a.person else "",
+            "email": v["email"].strip().lower(),
+            "street": v["street"].strip(),
+            "address_extra": (v.get("address_extra") or "").strip(),
+            "postal_code": v["postal_code"].strip(),
+            "city": v["city"].strip(),
+            "country": (v.get("country") or "").strip() or "Deutschland",
+        }
+    )
+    if a.person and not a.data["first_name"]:
+        a.errors["first_name"] = gettext("Pflichtfeld.")
+    # Der Name steht in der Bestätigungsmail an eine noch ungeprüfte Adresse: nur, was in
+    # Namen vorkommt, bei Organisationen keine Webadresse (Gesamtaudit 13.11. H-09)
+    for key in ("first_name", "last_name"):
+        if not a.data[key] or key in a.errors:
+            continue
+        if a.person:
+            name = clean_person_name(a.data[key])
+            if name is None:
+                a.errors[key] = gettext(
+                    "Bitte nur Buchstaben, Leerzeichen, Bindestrich, Punkt und Apostroph."
+                )
+            else:
+                a.data[key] = name
+        elif has_link(a.data[key]):
+            a.errors[key] = gettext("Ungültige Angabe.")
+    if not re.fullmatch(r"[0-9A-Za-z \-]{3,10}", a.data["postal_code"]):
+        a.errors["postal_code"] = gettext("Bitte eine gültige Postleitzahl angeben.")
+
+
+def _pruefe_wahlfelder(a: _Antrag) -> None:
+    """Felder, die das Formular aus-, an- oder als Pflicht einschalten kann"""
+    v = a.v
+    phone = a.optional("phone", (v.get("phone") or "").strip())
     if phone:
-        data["phone"] = phone
-    if person:
-        gender = optional("gender", v.get("gender") or "")
+        a.data["phone"] = phone
+    if a.person:
+        gender = a.optional("gender", v.get("gender") or "")
         if gender:
             if gender not in Gender.values:
-                errors["gender"] = gettext("Ungültige Angabe.")
-            data["gender"] = gender
-        birth = optional("birth_date", v.get("birth_date"))
+                a.errors["gender"] = gettext("Ungültige Angabe.")
+            a.data["gender"] = gender
+        birth = a.optional("birth_date", v.get("birth_date"))
         today = timezone.localdate()
         if birth:
             if birth > today or birth.year < today.year - 120:
-                errors["birth_date"] = gettext("Bitte das Geburtsdatum prüfen.")
-            data["birth_date"] = birth.isoformat()
-    note = optional("note", (v.get("note") or "").strip())
+                a.errors["birth_date"] = gettext("Bitte das Geburtsdatum prüfen.")
+            a.data["birth_date"] = birth.isoformat()
+    note = a.optional("note", (v.get("note") or "").strip())
     if note:
-        data["note"] = note
-    unit = None
-    unit_id = optional("unit", v.get("unit"))
+        a.data["note"] = note
+    unit_id = a.optional("unit", v.get("unit"))
     if unit_id:
-        unit = next((u for u in units_of(org) if u.pk == unit_id), None)
-        if unit is None:
-            errors["unit"] = gettext("Bitte neu wählen.")
-    entry_wish = optional("entry_wish", v.get("entry_wish"))
+        a.unit = next((u for u in units_of(a.form.organization) if u.pk == unit_id), None)
+        if a.unit is None:
+            a.errors["unit"] = gettext("Bitte neu wählen.")
+    a.entry_wish = a.optional("entry_wish", v.get("entry_wish"))
 
-    # Minderjährige (B3)
+
+def _pruefe_minderjaehrige(a: _Antrag) -> None:
+    """Alter und Erziehungsberechtigte (B3)"""
+    form, v = a.form, a.v
     guardians = list(v.get("guardians") or [])
-    minor = False
-    if person:
-        if data.get("birth_date"):
-            age = age_on(datetime.date.fromisoformat(data["birth_date"]), timezone.localdate())
-            minor = age < 18
+    if a.person:
+        if a.data.get("birth_date"):
+            age = age_on(datetime.date.fromisoformat(a.data["birth_date"]), timezone.localdate())
+            a.minor = age < 18
             if form.min_age and age < form.min_age:
-                errors["birth_date"] = gettext(
+                a.errors["birth_date"] = gettext(
                     "Eine Mitgliedschaft ist erst ab {age} Jahren möglich."
                 ).format(age=form.min_age)
         elif v.get("adult") is False:
-            minor = True
+            a.minor = True
         elif v.get("adult") is None:
             # Auch bei freiwilligem Geburtsdatum: Ohne Datum gilt niemand stillschweigend
             # als volljährig (Gesamtaudit 13.11. S-06)
-            errors["adult"] = gettext("Bitte angeben, ob du volljährig bist.")
-    if minor:
+            a.errors["adult"] = gettext("Bitte angeben, ob du volljährig bist.")
+    if a.minor:
         if not form.minors:
-            errors["birth_date"] = gettext("Online können nur Volljährige beantragen.")
+            a.errors["birth_date"] = gettext("Online können nur Volljährige beantragen.")
         elif not guardians:
-            errors["guardians"] = gettext("Bitte einen Erziehungsberechtigten angeben.")
+            a.errors["guardians"] = gettext("Bitte einen Erziehungsberechtigten angeben.")
     else:
         guardians = []
-    guardians = [
+    a.guardians = [
         {k: (g.get(k) or "").strip() for k in ("last_name", "first_name", "email", "phone")}
         for g in guardians[:GUARDIAN_LIMIT]
     ]
 
-    # Familienantrag (H6)
-    family = _clean_family(form, v, data, types, fields, person, minor, errors, language)
+
+def _pruefe_familie(a: _Antrag) -> None:
+    """Familienantrag (H6)"""
+    family = _clean_family(
+        a.form, a.v, a.data, a.types, a.fields, a.person, a.minor, a.errors, a.language
+    )
     if family:
-        data["family"] = family
+        a.data["family"] = family
 
-    # Zusatzfelder (B5)
+
+def _pruefe_zusatzfelder(a: _Antrag) -> None:
+    """Zusatzfelder (B5)"""
     custom_values, custom_labels = {}, {}
-    defs = {str(d.pk): d for d in custom_entries(form)}
-    raw = v.get("custom") or {}
-
-    for def_id, value in raw.items():
+    defs = {str(d.pk): d for d in custom_entries(a.form)}
+    for def_id, value in (a.v.get("custom") or {}).items():
         d = defs.get(str(def_id))
         if d is None or value in ("", None):
             continue
         try:
             clean = clean_value(d, value)
         except DjangoValidationError as exc:
-            errors[f"custom_{def_id}"] = " ".join(exc.messages)
+            a.errors[f"custom_{def_id}"] = " ".join(exc.messages)
             continue
         custom_values[str(d.pk)] = clean
         custom_labels[d.label] = str(clean)
     if custom_values:
-        data["custom_values"] = custom_values
-        data["custom"] = custom_labels
+        a.data["custom_values"] = custom_values
+        a.data["custom"] = custom_labels
 
-    # Lastschrift (B2)
-    sepa, mandate_info = sepa_state(form)
+
+def _pruefe_lastschrift(a: _Antrag) -> None:
+    """Firmenlink und Lastschrift (B2)"""
+    form, v = a.form, a.v
+    sepa_mode, mandate_info = sepa_state(form)
     invite = invite_of(form, v.get("company") or "")
     company = invite[0] if invite else None
     if v.get("company") and company is None:
-        errors["company"] = gettext(
+        a.errors["company"] = gettext(
             "Der Link der Firma ist abgelaufen. Bitte bei der Firma einen neuen anfordern."
         )
-    elif invite and invite[1]["email"] and invite[1]["email"] != data["email"]:
+    elif invite and invite[1]["email"] and invite[1]["email"] != a.data["email"]:
         # Der Link gilt nur für die gemeldete Person: Weitergereicht könnte sonst jeder
         # auf Kosten der Firma beantragen (Gesamtaudit 13.11. S-04)
-        errors["email"] = gettext(
+        a.errors["email"] = gettext(
             "Dieser Link gilt nur für die Mailadresse, an die er geschickt wurde. Bitte diese "
             "Adresse angeben oder bei der Firma einen neuen Link anfordern."
         )
     if company is not None:
-        data["company_household"] = company.pk
-        data["company_name"] = company.name
-        if sepa == "required":
-            sepa = "offer"
-    mandate = {}
+        a.data["company_household"] = company.pk
+        a.data["company_name"] = company.name
+        if sepa_mode == "required":
+            sepa_mode = "offer"
     given = v.get("mandate")
-    if sepa == "required" and not given:
-        errors["mandate"] = gettext("Bitte die Bankverbindung für die Lastschrift angeben.")
-    if given and sepa != "off":
-        from billing import sepa as sepa_mod
-
+    if sepa_mode == "required" and not given:
+        a.errors["mandate"] = gettext("Bitte die Bankverbindung für die Lastschrift angeben.")
+    if given and sepa_mode != "off":
         try:
-            clean = sepa_mod.validate_mandate_data(
+            clean = sepa.validate_mandate_data(
                 given.get("holder", ""), given.get("iban", ""), given.get("bic", "")
             )
-            mandate = {**clean, "text": mandate_info.get("text", "")}
-        except DjValidationError as exc:
-            errors["mandate"] = exc.message_dict
+            a.mandate = {**clean, "text": mandate_info.get("text", "")}
+        except DjangoValidationError as exc:
+            a.errors["mandate"] = exc.message_dict
 
-    # Bestätigungen und Einwilligungen
+
+def _pruefe_bestaetigungen(a: _Antrag) -> None:
+    """Pflichtbestätigungen und freiwillige Einwilligungen"""
     now = timezone.now().isoformat()
-    consents = []
-    given_confirms = set(v.get("confirmations") or [])
-    required = confirmations(form)
-    if minor:
+    given_confirms = set(a.v.get("confirmations") or [])
+    required = confirmations(a.form)
+    if a.minor:
         required.append(
             {
                 "key": services.CONFIRM_GUARDIAN,
@@ -532,62 +567,95 @@ def clean_submission(form: ApplicationForm, v: dict, *, kiosk: bool = False) -> 
                 ),
             }
         )
-    if mandate:
+    if a.mandate:
         required.append(
             {"key": services.CONFIRM_MANDATE, "label": gettext("Ich erteile das SEPA-Mandat.")}
         )
     for item in required:
         if item["key"] not in given_confirms:
-            errors.setdefault("confirmations", {})[item["key"]] = gettext("Bitte bestätigen.")
+            a.errors.setdefault("confirmations", {})[item["key"]] = gettext("Bitte bestätigen.")
             continue
-        consents.append(
+        a.consents.append(
             {
                 "key": item["key"],
                 "label": item["label"],
                 "text": item.get("text")
-                or (mandate.get("text") if item["key"] == "mandate" else ""),
+                or (a.mandate.get("text") if item["key"] == "mandate" else ""),
                 "version": item.get("version", ""),
                 "at": now,
                 "given": True,
                 "required": True,
             }
         )
-    offered = {c["key"]: c["label"] for c in consent_choices(form)}
-    for key in v.get("consents") or []:
+    offered = {c["key"]: c["label"] for c in consent_choices(a.form)}
+    for key in a.v.get("consents") or []:
         if key in offered:
-            consents.append(
+            a.consents.append(
                 {"key": key, "label": offered[key], "at": now, "given": True, "required": False}
             )
 
-    # Unterschrift
-    signature = {}
-    if v.get("signature"):
-        try:
-            signature = signature_mod.normalize(v["signature"])
-        except DjValidationError as exc:
-            errors["signature"] = exc.messages
-    elif kiosk and form.signature == ApplicationForm.Signature.REQUIRED:
-        errors["signature"] = gettext("Bitte unterschreiben.")
 
+def _pruefe_unterschrift(a: _Antrag) -> None:
+    if a.v.get("signature"):
+        try:
+            a.signature = signature_mod.normalize(a.v["signature"])
+        except DjangoValidationError as exc:
+            a.errors["signature"] = exc.messages
+    elif a.kiosk and a.form.signature == ApplicationForm.Signature.REQUIRED:
+        a.errors["signature"] = gettext("Bitte unterschreiben.")
+
+
+def _pruefe_ermaessigung(a: _Antrag) -> None:
     discount = proof_admission.clean(
-        form.organization, v.get("discount"), member_type, kind, errors
+        a.form.organization, a.v.get("discount"), a.member_type, a.kind, a.errors
     )
     if discount:
-        data["discount"] = discount
+        a.data["discount"] = discount
 
-    if errors:
-        raise serializers.ValidationError(errors)
+
+# Reihenfolge zählt: spätere Schritte lesen Werte früherer (Name, Alter, Mandat) und dürfen
+# deren Meldung zum selben Feld ersetzen (z. B. Geburtsdatum)
+SCHRITTE = (
+    _pruefe_mitgliedsart,
+    _pruefe_anschrift,
+    _pruefe_wahlfelder,
+    _pruefe_minderjaehrige,
+    _pruefe_familie,
+    _pruefe_zusatzfelder,
+    _pruefe_lastschrift,
+    _pruefe_bestaetigungen,
+    _pruefe_unterschrift,
+    _pruefe_ermaessigung,
+)
+
+
+def clean_submission(form: ApplicationForm, v: dict, *, kiosk: bool = False) -> dict:
+    """Prüft einen Antrag gegen die Einstellungen; gibt die Werte für ``services.create``."""
+    language = normalize(v.get("language"))
+    a = _Antrag(
+        form=form,
+        v=v,
+        kiosk=kiosk,
+        language=language,
+        types={t["id"]: t for t in type_entries(form, language)},
+        fields={k: (form.fields or {}).get(k, "off") for k in FIELD_KEYS},
+        kind=v["kind"],
+    )
+    for schritt in SCHRITTE:
+        schritt(a)
+    if a.errors:
+        raise serializers.ValidationError(a.errors)
     return {
         "language": language,
-        "kind": kind,
-        "data": data,
-        "member_type": member_type,
-        "unit": unit,
-        "entry_wish": entry_wish,
-        "mandate": mandate,
-        "consents": consents,
-        "guardians": guardians,
-        "signature": signature,
+        "kind": a.kind,
+        "data": a.data,
+        "member_type": a.member_type,
+        "unit": a.unit,
+        "entry_wish": a.entry_wish,
+        "mandate": a.mandate,
+        "consents": a.consents,
+        "guardians": a.guardians,
+        "signature": a.signature,
     }
 
 
