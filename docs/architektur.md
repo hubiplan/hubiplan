@@ -219,7 +219,10 @@ React mit TypeScript. Jede Seite hält ihren Zustand selbst; es gibt keine Zusta
 
 Seiten rufen die Schnittstelle nur über `api/` auf, nie mit `fetch` direkt. Rechte prüfen sie
 über die Konstanten `PERM` aus `api/orgs.ts`, nicht über Text wie `'finance.view'`: Ein
-Tippfehler wäre sonst still „kein Zugriff“. Beides hält `src/test/Schichten.test.ts` fest.
+Tippfehler wäre sonst still „kein Zugriff“. `api/` selbst bindet nur `api/` und die Übersetzung
+ein, nie Bausteine, Seiten oder Lernhilfen; Formen, die auch die Oberfläche braucht (Datumsgenauigkeit,
+Menüanordnung, Bildausschnitt …), stehen in `api/typen.ts`. Alles drei hält
+`src/test/Schichten.test.ts` fest.
 
 ### Dateigröße
 

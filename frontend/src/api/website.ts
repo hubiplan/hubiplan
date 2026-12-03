@@ -1,6 +1,6 @@
 // Webseite der Einheit: Einrichtung, Zustand, Domains, Vorschau, Einwilligungen.
 import { api, requestBlob } from './client.ts'
-import type { CropArea } from '../components/ImageCrop.tsx'
+import type { CropArea } from './typen.ts'
 import type { Gradient, PaletteColor } from './orgs.ts'
 
 export type WebsiteState = 'off' | 'maintenance' | 'public'

@@ -4,7 +4,7 @@ import type { Party } from './einvoices.ts'
 import type { Page, PickedMember } from './members.ts'
 
 export type { Page }
-import type { DeptTerms } from '../org/terms.ts'
+import type { DeptTerms } from './typen.ts'
 
 export type Rhythm = 'yearly' | 'halfyearly' | 'quarterly' | 'monthly'
 /** Anteiliger Beitrag bei Eintritt oder Austritt im laufenden Zeitraum */

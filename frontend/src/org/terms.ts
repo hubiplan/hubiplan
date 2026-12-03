@@ -4,7 +4,8 @@
 import { useOptionalOrg } from './OrgContext.tsx'
 import { lang } from '../i18n/index.ts'
 
-export type DeptTerms = Record<string, string>
+import type { DeptTerms } from '../api/typen.ts'
+export type { DeptTerms }
 
 type Gender = 'f' | 'm' | 'n'
 
