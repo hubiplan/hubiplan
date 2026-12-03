@@ -135,10 +135,8 @@ ein Amt hat (`department_contexts`, dazu die Grundlage für Ansichten in einer U
 den Stammdaten: Fast jedes Fachmodul braucht sie, der Mitgliederbereich (`portal`) baut nur
 darauf auf. Die Tabelle heißt weiter `portal_portalaccess`.
 
-Heute gilt das noch nicht überall. Der Bestand an Importen gegen diese Reihenfolge ist in
-`backend/tests/data/fachmodul_rueckwaerts.txt` eingefroren und wird schrittweise abgebaut: erst
-Grundbausteine, die viele Module brauchen, in die Grundlagen; dann Sammler über alle Bereiche
-(Auskunft, Löschung, Kacheln, Aufbewahrung) auf Anmeldungen; zuletzt die übrigen Paare einzeln.
+Seit Stufe 3 des Umbaus importiert kein Fachmodul mehr ein höheres; die Liste der Paare in
+`backend/tests/data/fachmodul_rueckwaerts.txt` ist leer und darf nicht wieder wachsen.
 Ebenso eingefroren ist die Zahl der Importe zwischen Bereichen, die innerhalb einer Funktion
 stehen, weil sie meist nur einen Kreis umgehen und die Abhängigkeit verstecken.
 
@@ -171,6 +169,26 @@ Zusagen und Löschen, Folgen einer Verschiebung oder Absage), melden sie in
 angemeldeter Anbieter (`events/video.py`, heute Nextcloud Talk in `oidc/nc_talk.py`).
 Qualifikationen gehören zu den Stammdaten nach den Mitgliedern und melden sich wie die
 Fachmodule an.
+
+Weitere Anmeldestellen nach demselben Muster: Die Ablage zählt Speicherplatz und hält Dateien
+für Rückgängig zurück (`documents/speicher.py`), Aufgaben hängen an Material und verlinken zur
+Notenausgabe (`todos/bezuege.py`) und teilen über den Verbund (`todos/verbund.py`), Material
+kennt Ausleihen und Belegung (`materials/anschluesse.py`), Wettbewerbe zeigen ihre Herkunft aus
+einer Ausschreibung (`competitions/angaben.py`), Rundschreiben hängen sich an Termine
+(`events/anschluesse.py`, `events/imip.py`), Anmeldungen stoßen Infoschreiben an
+(`registrations/services.py`). Termine aus dem Mailprogramm gehören zum Sammelpostfach der
+Verteiler (`circulars/termin_eingang.py`); den Kalenderteil der Einladungen bauen die Termine
+selbst (`events/kalenderteil.py`). Die Kasse erreicht die Rechnungen über `finance/rechnungen.py`;
+die Quittung als PDF und Beträge liegen bei der Kasse (`finance/quittung_pdf.py`,
+`finance/betraege.py`). Ausnahmen, die auch tiefere Bereiche auslösen, liegen im Kern
+(`core/verbund.py`).
+
+Braucht ein tieferes Modul ein Modell eines höheren, auf das eines seiner eigenen Modelle (oder
+Einheit und Mitgliedschaft) schon verweist, holt es das Modell über diesen Verweis
+(`Model._meta.get_field("feld").related_model` oder den Rückverweis wie
+`membership.portal_accesses`) statt es zu importieren. Der Verweis ist die fachliche
+Abhängigkeit, die schon in den Migrationen steht; ein Import käme nur hinzu. Abläufe des höheren
+Moduls (etwas buchen, versenden, prüfen) kommen dagegen immer über eine Anmeldung.
 
 ### Wächter
 
