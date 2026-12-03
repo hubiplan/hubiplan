@@ -1,5 +1,4 @@
 """GoBD: Storno statt Löschen, Festschreibung, Belege ausblenden (Prüfung 31.10.2026)."""
-# ruff: noqa: F811  (Fixtures aus test_m9_billing als Parameter)
 
 import datetime
 import uuid
@@ -13,22 +12,26 @@ from billing.models import Invoice, Payment
 from finance import services
 from finance.models import Booking, Category, Donation, Receipt
 from organizations.models import Organization
+from tests.vorrat.m9_billing import (
+    _private,  # noqa: F401
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
+    members,  # noqa: F401
+    setup,  # noqa: F401
+    start_run,
+    zug,  # noqa: F401
+)
+from tests.vorrat.storno_festschreibung import (
+    JSON,
+    book,
+    fin,  # noqa: F401
+    heute,
+)
 
 from .factories import audit_with
-from .test_m9_billing import _private, base, c, club, members, setup, start_run, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
-JSON = "application/json"
-
-
-def heute():
-    # Bei jedem Aufruf neu: ein Lauf über Mitternacht darf kein altes Datum vergleichen
-    return timezone.localdate()
-
-
-@pytest.fixture
-def fin(club):
-    return f"/api/orgs/{club.pk}/finance"
 
 
 @pytest.fixture
@@ -39,14 +42,6 @@ def cats(c, fin):
     ).json()["id"]
     Category.objects.filter(pk=spende).update(donations=True)
     return {"fest": fest, "spende": spende}
-
-
-def book(c, fin, **data):
-    payload = {"date": heute().isoformat(), "kind": "income", "amount": "100.00", "text": "Test"}
-    payload.update(data)
-    resp = c.post(f"{fin}/bookings/", payload, content_type=JSON)
-    assert resp.status_code == 201, resp.json()
-    return Booking.objects.get(pk=resp.json()["id"])
 
 
 def age(booking, *, days: int, date_too: bool = False):

@@ -3,52 +3,24 @@
 import io
 
 import pytest
-from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client
-from openpyxl import Workbook
 
 from honors.models import Companion, Dignity, Reign, ReignPhoto
 from organizations.models import Department
+from tests.vorrat.webseite_inhalte import png
+from tests.vorrat.wuerden import (
+    koenig,  # noqa: F401
+    people,  # noqa: F401
+    private_root,  # noqa: F401
+    site,  # noqa: F401
+    url,
+    xlsx,
+)
 from website import services
 
-from .factories import give_role, make_member, make_user, make_website
-from .test_webseite_inhalte import png
+from .factories import give_role, make_member, make_user
 
 pytestmark = pytest.mark.django_db(transaction=True)
-
-
-@pytest.fixture(autouse=True)
-def private_root(settings, tmp_path):
-    settings.PRIVATE_ROOT = tmp_path / "private"
-
-
-def url(org, rest=""):
-    return f"/api/orgs/{org.pk}/honors/{rest}"
-
-
-@pytest.fixture
-def people(orgs):
-    org = orgs["a"]
-    return {
-        "erika": make_member(org, "Erika", "Beispiel"),
-        "otto": make_member(org, "Otto", "Muster"),
-        "jürgen": make_member(org, "Jürgen", "Schütz"),
-    }
-
-
-@pytest.fixture
-def koenig(orgs):
-    return Dignity.objects.create(organization=orgs["a"], name="König", sort_order=1)
-
-
-def xlsx(rows):
-    wb = Workbook()
-    ws = wb.active
-    for row in rows:
-        ws.append(row)
-    buf = io.BytesIO()
-    wb.save(buf)
-    return SimpleUploadedFile("koenige.xlsx", buf.getvalue())
 
 
 class TestVerwaltung:
@@ -376,14 +348,6 @@ class TestExport:
         values = {row[0]: row[1:] for row in ws.iter_rows(min_row=2, values_only=True)}
         assert values["Muster"] == ("2010–2011, 2020", "2015")
         assert values["Beispiel"] == (None, None)
-
-
-@pytest.fixture
-def site(orgs):
-    org = orgs["a"]
-    org.enabled_modules = ["members", "website", "honors"]
-    org.save()
-    return make_website(org, public_key="schluessel-w", state="public")
 
 
 class TestOeffentlich:

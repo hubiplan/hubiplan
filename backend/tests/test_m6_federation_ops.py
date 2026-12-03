@@ -8,45 +8,21 @@ from django.core import mail
 from access.models import Role
 from audit.models import AuditEntry
 from members.models import Membership
+from tests.vorrat.m2_members import admit
+from tests.vorrat.m6_federation_ops import (
+    _eager,  # noqa: F401
+    board_fed,  # noqa: F401
+    members,  # noqa: F401
+    set_access,
+    types,  # noqa: F401
+)
 
 from .conftest import csrf_headers
-from .factories import found, give_role, make_user
-from .test_m2_members import admit, make_types
+from .factories import found
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"
 AUTH = "/_allauth/browser/v1"
-
-
-@pytest.fixture(autouse=True)
-def _eager(settings, tmp_path):
-    settings.CELERY_TASK_ALWAYS_EAGER = True
-    settings.PRIVATE_ROOT = tmp_path / "private"
-
-
-@pytest.fixture
-def types(orgs):
-    return {key: make_types(orgs[key]) for key in ("a", "b", "c")}
-
-
-@pytest.fixture
-def board_fed(orgs):
-    user = make_user("verband@example.org")
-    give_role(user, orgs["federation"])
-    return user
-
-
-@pytest.fixture
-def members(api, orgs, types, board_a, board_b, board_c):
-    a = admit(api(board_a), orgs["a"], types["a"]["aktiv"], last_name="Adler").json()
-    admit(api(board_b), orgs["b"], types["b"]["passiv"], last_name="Berg", birth_date="1970-01-01")
-    admit(api(board_c), orgs["c"], types["c"]["aktiv"], last_name="Christ", birth_date="1960-01-01")
-    return a
-
-
-def set_access(orgs, value):
-    orgs["federation"].federation_member_access = value
-    orgs["federation"].save()
 
 
 class TestDachverbandszugriff:

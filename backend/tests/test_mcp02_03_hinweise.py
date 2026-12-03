@@ -6,7 +6,6 @@ Rückfragen danach steuern, fragten so nicht nach. MCP-03: Texte von Personen un
 Quellen (abonnierte Kalender, Hochladelinks) kamen ungekennzeichnet beim Assistenten an, samt
 unsichtbarer Steuerzeichen. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 from __future__ import annotations
 
@@ -18,9 +17,8 @@ from django.utils import timezone
 from core.tenancy import rls_bypass
 from events.models import Event, ExternalCalendar
 from mcpserver import club_design, club_letterhead, club_theme
-
-from .test_mcp_verein import club, connect, editor, rpc, site  # noqa: F401
-from .test_mcp_webseite_w2 import add_image, data_of, manager, private_root  # noqa: F401
+from tests.vorrat.mcp_verein import club, connect, editor, rpc, site  # noqa: F401
+from tests.vorrat.mcp_webseite_w2 import add_image, data_of, manager, private_root  # noqa: F401
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

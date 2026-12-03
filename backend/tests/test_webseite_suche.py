@@ -1,61 +1,19 @@
 """Suche auf der Webseite findet alles öffentlich Sichtbare (Ralf 14.11.2026: „Fahnenschwenker“
 stand in einer Kachel der Startseite und wurde nicht gefunden). Alles erfunden."""
 
-import datetime
-
 import pytest
-from django.test import Client
 
 from organizations.models import Department
+from tests.vorrat.webseite_suche import (
+    TILES,
+    WHEN,
+    club,  # noqa: F401
+    hits,
+    site,  # noqa: F401
+)
 from website.models import Website, WebsiteText
 
-from .factories import make_website
-
 pytestmark = pytest.mark.django_db(transaction=True)
-KEY = "suche-a"
-WHEN = datetime.datetime(2026, 1, 1, tzinfo=datetime.UTC)
-
-TILES = {
-    "key": "c:k1",
-    "kind": "tiles",
-    "on": True,
-    "data": {
-        "title": "Wo du mitmachen kannst",
-        "tiles": [
-            {"title": "Bei den Fahnenschwenkern", "text": "Du schwenkst die Fahnen des Vereins."},
-            {"title": "Im Spielmannszug", "text": "Trommeln und Flöten."},
-        ],
-    },
-}
-FAQ_OFF = {
-    "key": "c:f1",
-    "kind": "faq",
-    "on": False,
-    "data": {"title": "Fragen", "items": [{"question": "Ausgeschaltet?", "answer": "Geheimwort"}]},
-}
-
-
-@pytest.fixture
-def club(orgs):
-    org = orgs["a"]
-    org.enabled_modules = ["members", "events", "website"]
-    org.save()
-    return org
-
-
-@pytest.fixture
-def site(club):
-    site = make_website(club, public_key=KEY, state="public")
-    site.blocks = {**(site.blocks or {}), "search": True, "units": True}
-    site.home_sections = [{"key": "greeting", "on": True}, TILES, FAQ_OFF]
-    site.save()
-    return site
-
-
-def hits(q):
-    resp = Client().get(f"/api/public/site/v1/{KEY}/search/", {"q": q})
-    assert resp.status_code == 200
-    return resp.json()["results"]
 
 
 def test_kachel_der_startseite_mit_wortteil(site):

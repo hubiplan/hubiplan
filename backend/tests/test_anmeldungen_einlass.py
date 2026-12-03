@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_m9_billing und test_anmeldungen)
 """Eintrittskarten mit QR-Code und Einlass vor Ort (konzepte/veranstaltungen-anmeldung-gebuehr.md,
 Stufe A6). Alle Daten erfunden."""
 
@@ -9,9 +8,8 @@ from django.core import mail
 from django.utils import timezone
 
 from registrations import tickets
-
-from .test_anmeldungen import JSON, einrichten, fest, ok, soon  # noqa: F401
-from .test_m9_billing import base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.anmeldungen import JSON, einrichten, fest, ok, soon  # noqa: F401
+from tests.vorrat.m9_billing import base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

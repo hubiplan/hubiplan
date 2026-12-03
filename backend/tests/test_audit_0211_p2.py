@@ -1,5 +1,4 @@
 """Audit 02.11., P2: Budgets atomar (BP-S02), weniger Abfragen (BP-P01, BP-P02, BP-P03)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 import threading
@@ -16,11 +15,11 @@ from exchange.models import ExportJob
 from finance import bank_import
 from finance.models import BankLine
 from members.models import MemberType, MemberTypeAssignment
+from tests.vorrat.kontoauszug import camt_xml, entry, fin, upload  # noqa: F401
+from tests.vorrat.m9_billing import JSON, base, c, club, members, setup, zug  # noqa: F401
+from tests.vorrat.m10_billing import fbase, fc, fed, fsetup  # noqa: F401
 
 from .factories import make_member, named
-from .test_kontoauszug import camt_xml, entry, fin, upload  # noqa: F401
-from .test_m9_billing import JSON, base, c, club, members, setup, zug  # noqa: F401
-from .test_m10_billing import fbase, fc, fed, fsetup  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

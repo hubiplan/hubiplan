@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_mitgliedsantrag als Parameter)
 """Auskunft nach Art. 15 DSGVO: kein Bestand mit Bezug zur Person fehlt (Gesamtaudit 13.11. K-02).
 
 Jedes Modell mit Verweis auf Person oder Mitgliedschaft steht in ``members/auskunft.py``, kommt
@@ -16,9 +15,8 @@ from django.db import models
 
 from members import auskunft
 from members.models import Membership, Person
-
-from .test_gesamtaudit_1311 import _angenommen
-from .test_mitgliedsantrag import club, leichte_aufgabe  # noqa: F401  (Fixtures)
+from tests.vorrat.gesamtaudit_1311 import _angenommen
+from tests.vorrat.mitgliedsantrag import club, leichte_aufgabe  # noqa: F401
 
 # Über die Akte (members.serializers.member_detail) in akte.json
 IN_DER_AKTE = {

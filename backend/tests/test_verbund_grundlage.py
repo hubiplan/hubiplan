@@ -7,9 +7,9 @@ import pytest
 
 from organizations.models import Organization
 from peering import crypto, identity
+from tests.vorrat.datatransfer import upload
 
 from .factories import give_role, make_org, make_user
-from .test_datatransfer import upload
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

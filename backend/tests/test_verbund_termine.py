@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_verbund_kopplung)
 """Verbund Schritt 2: Termine, Vorstand und Satzung über Instanzen (erfundene Daten)."""
 
 import datetime
@@ -12,9 +11,19 @@ from events.models import Event
 from events.services import Viewer
 from peering import services
 from peering.models import RemoteState
-
-from .test_verbund_kopplung import VERBAND, VEREIN, _setup, api, couple, net, world  # noqa: F401
-from .verbund_netz import release
+from tests.vorrat.verbund_kopplung import (
+    VERBAND,
+    VEREIN,
+    _setup,  # noqa: F401
+    api,
+    couple,
+    net,  # noqa: F401
+    world,  # noqa: F401
+)
+from tests.vorrat.verbund_termine import (
+    enable,
+    sync,
+)
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"
@@ -36,22 +45,6 @@ def event(org, title, **extra):
 def titles(org, **viewer):
     with tenant_context(org.pk):
         return sorted(e.title for e in Viewer(org=org, **viewer).events())
-
-
-def enable(net, world, lower, upper, packets_lower=None, packets_upper=None):
-    if packets_lower is not None:
-        with net.on(VEREIN):
-            release(lower, packets_lower)
-    if packets_upper is not None:
-        with net.on(VERBAND):
-            release(upper, packets_upper)
-
-
-def sync(net, lower, upper):
-    with net.on(VEREIN):
-        services.sync(lower)
-    with net.on(VERBAND):
-        services.sync(upper)
 
 
 class TestTermine:

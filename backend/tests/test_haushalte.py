@@ -1,6 +1,5 @@
 """Haushalte und Firmen (Konzept Familien, Haushalte und Firmen, H1): anlegen, Mitglieder
 zuordnen mit Zeitraum, Vorschläge aus gleicher Anschrift, ein Brief je Haushalt."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events als Parameter)
 
 import datetime
 
@@ -11,10 +10,10 @@ from circulars.models import CircularRecipient
 from members.households import address_key, is_placeholder_address, letter_name
 from members.models import ContactDetails, Household, HouseholdMember, Membership, today
 from members.workflows import _purge_membership, exit_membership
+from tests.vorrat.m12_events import JSON, board_fed, cal, private_root  # noqa: F401
+from tests.vorrat.rundschreiben import base, draft, preview, send, without_email
 
 from .factories import make_member, make_user
-from .test_m12_events import JSON, board_fed, cal, private_root  # noqa: F401  (Fixtures)
-from .test_rundschreiben import base, draft, preview, send, without_email
 
 pytestmark = pytest.mark.django_db
 

@@ -5,8 +5,7 @@ from django.test import override_settings
 
 from audit.models import AuditEntry
 from outbox.models import OutgoingMail
-
-from .test_m2_members import admit, make_types
+from tests.vorrat.m2_members import admit, make_types
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

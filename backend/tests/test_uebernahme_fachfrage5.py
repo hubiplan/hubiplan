@@ -2,7 +2,6 @@
 
 Online-Anträge bleiben ausdrücklich auf der alten Instanz.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 
@@ -18,21 +17,21 @@ from members.models import Membership, MemberType
 from organizations.models import Department
 from places.models import Place
 from portal.models import CancellationRequest, ChangeRequest
+from tests.vorrat.audit_3110_daten_umzug import run_import
+from tests.vorrat.datatransfer import (
+    _eager,  # noqa: F401
+    _on_commit_now,  # noqa: F401
+    as_doc,
+    club_c,  # noqa: F401
+    export,
+    platform_admin,  # noqa: F401
+    types,  # noqa: F401
+)
 from todos.models import TodoCleanupSetting
 from website.models import DesignVersion, Website
 from website.social_models import SocialDraft
 
 from .factories import make_website
-from .test_audit_3110_daten_umzug import run_import
-from .test_datatransfer import (  # noqa: F401
-    _eager,
-    _on_commit_now,
-    as_doc,
-    club_c,
-    export,
-    platform_admin,
-    types,
-)
 
 pytestmark = pytest.mark.django_db
 JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * 20

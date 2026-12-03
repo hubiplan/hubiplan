@@ -1,13 +1,11 @@
 """Audit Datenspeicherung und Berechnungen 31.10.: Kontoauszug (CAMT.053)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 
 from finance import camt
-
-from .test_app_verwaltung_b5 import offen  # noqa: F401
-from .test_kontoauszug import IBAN, camt_xml, entry, fin, lines, upload  # noqa: F401
-from .test_m9_billing import JSON, base, c, club, members, setup, zug  # noqa: F401
+from tests.vorrat.app_verwaltung_b5 import offen  # noqa: F401
+from tests.vorrat.kontoauszug import IBAN, camt_xml, entry, fin, lines, upload  # noqa: F401
+from tests.vorrat.m9_billing import JSON, base, c, club, members, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

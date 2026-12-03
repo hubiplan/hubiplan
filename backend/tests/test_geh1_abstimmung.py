@@ -5,7 +5,6 @@ Transaktion und trugen dieselbe Transaktionsnummer; mit Lesezugriff auf die Date
 Sicherung war die geheime Wahl nicht geheim. Jetzt mischt HUBIplan die Stimmzettel beim Schließen
 der Abstimmung sofort und offene geheime Abstimmungen stündlich. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 from unittest import mock
 
@@ -15,9 +14,8 @@ from django.db import connection, connections
 from core.tenancy import rls_bypass
 from meetings import live
 from meetings.models import Ballot, Poll
-
-from .test_versammlung_live import checkin, start_poll, vote, world  # noqa: F401
-from .test_versammlungen import JSON, ok, setup  # noqa: F401
+from tests.vorrat.versammlung_live import checkin, start_poll, vote, world  # noqa: F401
+from tests.vorrat.versammlungen import JSON, ok, setup  # noqa: F401
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

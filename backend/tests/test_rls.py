@@ -9,8 +9,6 @@ Untereinheiten (``DepartmentRole``). Die Einheiten selbst stehen wie alle
 Organisationen ohne RLS in der Organisationstabelle.
 """
 
-from contextlib import contextmanager
-
 import pytest
 from django.db import DatabaseError, connection, transaction
 
@@ -19,6 +17,9 @@ from audit.models import AuditEntry
 from core.rls import APP_ROLE
 from core.tenancy import rls_bypass, set_rls, tenant_context
 from organizations.models import Department, DepartmentRole
+from tests.vorrat.rls import (
+    as_app_role,
+)
 
 from .factories import found, make_website
 
@@ -28,18 +29,6 @@ pytestmark = [
         connection.vendor != "postgresql", reason="Row-Level Security gibt es nur in PostgreSQL"
     ),
 ]
-
-
-@contextmanager
-def as_app_role():
-    with connection.cursor() as cursor:
-        cursor.execute(f"SET ROLE {APP_ROLE}")
-    try:
-        yield
-    finally:
-        with connection.cursor() as cursor:
-            cursor.execute("RESET ROLE")
-        set_rls(None, None, False)
 
 
 @pytest.fixture

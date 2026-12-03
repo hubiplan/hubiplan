@@ -1,5 +1,4 @@
 """Audit Datenspeicherung und Berechnungen 31.10.: vollständige Übernahme."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 from decimal import Decimal
@@ -9,35 +8,28 @@ import pytest
 from core.tenancy import rls_bypass, tenant_context
 from finance.models import Account, Booking, Category
 from members.models import Membership, MemberType
-from organizations.models import Department, Organization
+from organizations.models import Department
+from tests.vorrat.audit_3110_daten_umzug import (
+    run_import,
+)
+from tests.vorrat.datatransfer import (
+    _eager,  # noqa: F401
+    _on_commit_now,  # noqa: F401
+    as_doc,
+    board_fed,  # noqa: F401
+    club_c,  # noqa: F401
+    export,
+    platform_admin,  # noqa: F401
+    types,  # noqa: F401
+)
+from tests.vorrat.m2_members import admit, make_types
 from website.models import Website
 from website.social_models import SocialFeed, SocialPost
 
 from .factories import make_website
-from .test_datatransfer import (  # noqa: F401
-    _eager,
-    _on_commit_now,
-    as_doc,
-    board_fed,
-    club_c,
-    export,
-    platform_admin,
-    types,
-    upload,
-)
-from .test_m2_members import admit, make_types
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"
-
-
-def run_import(c, content):
-    job = upload(c, "/api/platform", content)
-    assert job["preview"]["error_count"] == 0, job["preview"]["errors"]
-    c.post(f"/api/platform/datatransfer/imports/{job['id']}/run/")
-    job = c.get(f"/api/platform/datatransfer/imports/{job['id']}/").json()
-    assert job["status"] == "done", job
-    return Organization.objects.get(pk=job["result_organization"]["id"])
 
 
 class TestD3101ArbeitsbereichDerUntereinheit:

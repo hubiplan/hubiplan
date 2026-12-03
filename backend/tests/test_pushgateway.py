@@ -1,5 +1,4 @@
 """Android-App, Schritt A6: Push-Gateway für die Play-Fassung (FCM) und Google-Push in HUBIplan."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events als Parameter)
 
 import base64
 import io
@@ -14,20 +13,21 @@ from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
 from devices import webpush
 from devices.models import Device
 from pushgateway import app as gw
-
-from .test_app_devices import APP, app
-from .test_app_push import (  # noqa: F401  (Fixtures)
+from tests.vorrat.app_devices import APP, app
+from tests.vorrat.app_push import (
     Receiver,
-    allow_endpoint,
-    anna,
+    allow_endpoint,  # noqa: F401
+    anna,  # noqa: F401
     b64,
-    push_outbox,
+    push_outbox,  # noqa: F401
 )
-from .test_m12_events import JSON, cal  # noqa: F401
-
-GATEWAY = "https://push.hubiplan.example"
-TOKEN = "fcm-token_" + "x" * 40
-ENDPOINT = f"{GATEWAY}/fcm/{TOKEN}"
+from tests.vorrat.m12_events import JSON, cal  # noqa: F401
+from tests.vorrat.pushgateway import (
+    ENDPOINT,
+    GATEWAY,
+    TOKEN,
+    vapid,  # noqa: F401
+)
 
 
 def rsa_credentials() -> dict:
@@ -80,13 +80,6 @@ def creds():
 def gateway(google, creds):
     data = {k: v for k, v in creds.items() if not k.startswith("_")}
     return gw.Gateway(GATEWAY, gw.Fcm(data), rate=3)
-
-
-@pytest.fixture
-def vapid(settings, tmp_path):
-    settings.PUSH_VAPID_KEY_FILE = str(tmp_path / "vapid.json")
-    webpush.reset_cache()
-    return webpush
 
 
 def push_request(body=None, *, endpoint=ENDPOINT, urgency="high", auth=None):

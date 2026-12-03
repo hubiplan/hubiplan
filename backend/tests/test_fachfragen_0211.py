@@ -1,5 +1,4 @@
 """Fachfragen aus dem Gesamtaudit 02.11. (erfundene Daten)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 import io
@@ -9,10 +8,24 @@ import zipfile
 import pytest
 
 from finance.models import Booking
-
-from .test_aufbewahrungsende import _private, fin, heute, jahr2025, retention_of  # noqa: F401
-from .test_impressum import platform_admin  # noqa: F401
-from .test_m9_billing import JSON, base, c, club, members, setup, start_run, zug  # noqa: F401
+from tests.vorrat.aufbewahrungsende import (
+    _private,  # noqa: F401
+    fin,  # noqa: F401
+    heute,
+    jahr2025,  # noqa: F401
+    retention_of,
+)
+from tests.vorrat.impressum import platform_admin  # noqa: F401
+from tests.vorrat.m9_billing import (
+    JSON,
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
+    members,  # noqa: F401
+    setup,  # noqa: F401
+    start_run,
+    zug,  # noqa: F401
+)
 
 pytestmark = pytest.mark.django_db
 

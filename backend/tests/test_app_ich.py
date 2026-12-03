@@ -1,15 +1,20 @@
 """App-Reiter „Ich“ (konzepte/app-ich.md): Rechnungen, Mandat, Versammlungen und Dokumente
 des Mitgliederbereichs sind mit dem Geräteschlüssel der App erreichbar, ohne Sitzung im Browser."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 
 from meetings.models import Meeting
 from memberaccess.models import PortalAccess
+from tests.vorrat.app_devices import app, pair, pairing_code
+from tests.vorrat.versammlungen import (
+    JSON,
+    new_meeting,
+    ok,
+    release,
+    setup,  # noqa: F401
+)
 
 from .factories import make_member, make_user
-from .test_app_devices import app, pair, pairing_code
-from .test_versammlungen import JSON, new_meeting, ok, release, setup  # noqa: F401  (Fixture)
 
 pytestmark = pytest.mark.django_db
 

@@ -1,19 +1,17 @@
 """Musikmodul: Fachablauf, Modulgrenze, Kalenderfreigaben und Mandanten."""
-# ruff: noqa: F811
-
-import datetime
 
 import pytest
-from django.utils import timezone
 
 from core.tenancy import tenant_context
-from events.models import Event
 from memberaccess.models import PortalAccess
 from music.models import Assignment, Musician, Performance, Position, Skill
+from tests.vorrat.m9_billing import JSON, c, club  # noqa: F401
+from tests.vorrat.music import (
+    music,  # noqa: F401
+)
+from tests.vorrat.rls import as_app_role
 
 from .factories import give_role, make_member, make_user
-from .test_m9_billing import JSON, c, club  # noqa: F401
-from .test_rls import as_app_role
 
 
 def test_personal_response_is_limited_to_own_assignment(api, club, music):
@@ -63,26 +61,6 @@ def test_music_rls(club, orgs, music):
 
 
 pytestmark = pytest.mark.django_db
-
-# Das Musterkonzert liegt immer in der Zukunft: Ein festes Datum ließe die Tests kippen,
-# sobald es vorbei ist (die Übersicht meldet vergangene Auftritte anders).
-KONZERT = (timezone.now() + datetime.timedelta(days=30)).replace(
-    hour=18, minute=0, second=0, microsecond=0
-)
-
-
-@pytest.fixture
-def music(club):
-    club.enabled_modules += ["music", "events", "scores"]
-    club.save()
-    with tenant_context(club.pk):
-        event = Event.objects.create(
-            organization=club,
-            title="Musterkonzert",
-            starts_at=KONZERT,
-            ends_at=KONZERT + datetime.timedelta(hours=2),
-        )
-    return f"/api/orgs/{club.pk}/music", event
 
 
 def test_performance_workflow(c, club, music):

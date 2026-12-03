@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_verbund_kopplung)
 """Gesamtaudit 05.11. GA-02: große Pakete im Verbund, kein Stau durch ein einzelnes Paket."""
 
 import json
@@ -12,9 +11,15 @@ from circulars.models import Circular
 from organizations.models import PlatformSettings
 from peering import services, transport
 from peering.models import Message
-
-from .test_verbund_kopplung import VERBAND, VEREIN, _setup, api, couple, net, world  # noqa: F401
-from .test_verbund_rundschreiben import setup  # noqa: F401
+from tests.vorrat.verbund_kopplung import (
+    VERBAND,
+    VEREIN,
+    _setup,  # noqa: F401
+    api,  # noqa: F401
+    net,  # noqa: F401
+    world,  # noqa: F401
+)
+from tests.vorrat.verbund_rundschreiben import setup  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 MB = 1024 * 1024

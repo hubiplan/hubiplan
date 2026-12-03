@@ -3,10 +3,9 @@ der Suche als Stilregler. Alle Daten erfunden."""
 
 import pytest
 
+from tests.vorrat.webseite_menue_links import client_web, club, nav, put, site  # noqa: F401
 from website import menu, style
 from website.models import Website
-
-from .test_webseite_menue_links import client_web, club, nav, put, site  # noqa: F401
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

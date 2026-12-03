@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_m9_billing und test_anmeldungen)
 """Scanpersonal mit Link: nur der Kartenscanner, für den Einlass oder eine Zusatzleistung
 (konzepte/veranstaltungen-anmeldung-gebuehr.md, Abschnitt 3.11). Alle Daten erfunden."""
 
@@ -11,9 +10,13 @@ from django.utils import timezone
 from core.tenancy import tenant_context
 from registrations import tickets
 from registrations.models import Participant
-
-from .test_anmeldungen import JSON, einrichten, fest, ok, soon  # noqa: F401
-from .test_m9_billing import base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.anmeldungen import JSON, einrichten, fest, ok, soon  # noqa: F401
+from tests.vorrat.anmeldungen_scanlinks import (
+    FREE,
+    _anmelden,
+    _token,
+)
+from tests.vorrat.m9_billing import base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 
@@ -25,26 +28,11 @@ ADDONS = [
         "choices": [{"name": "Schnitzel", "amount": "0"}, {"name": "Gemüse", "amount": "0"}],
     },
 ]
-FREE = [{"name": "Alle", "steps": [{"amount": "0"}]}]
-
-
-def _anmelden(fest, who, meal=True):
-    client, url = fest["portals"][who]
-    offer = ok(client.get(f"{url}registration/"))["offer"]
-    person = {"membership_id": fest[who.lower()].pk, "price_id": offer["prices"][0]["id"]}
-    if meal:
-        addon = offer["addons"][0]
-        person["addons"] = {str(addon["id"]): addon["choices"][0]["id"]}
-    ok(client.post(f"{url}registration/", {"persons": [person]}, content_type=JSON))
 
 
 def _code(club, member):
     with tenant_context(club.pk):
         return tickets.code(Participant.objects.get(membership=member))
-
-
-def _token(url):
-    return url.rsplit("/kartenscan/", 1)[1]
 
 
 def test_scanlinks_einlass_und_essen(c, fest, club):

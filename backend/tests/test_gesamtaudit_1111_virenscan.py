@@ -1,15 +1,13 @@
 """Gesamtaudit 11.11.2026, Fachfrage 4: Virenprüfung nur für Eingänge von außen
 (``VIRUS_SCAN_SCOPE=extern``)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 from django.contrib.auth.models import AnonymousUser
 from django.test import RequestFactory
 
 from core import virenscan
-
-from .test_documents import board_fed, pdf, private_root, setup  # noqa: F401
-from .test_virenscan import EICAR, _upload, clamd  # noqa: F401
+from tests.vorrat.documents import board_fed, pdf, private_root, setup  # noqa: F401
+from tests.vorrat.virenscan import EICAR, _upload, clamd  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

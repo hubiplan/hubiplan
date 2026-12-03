@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_verbund_kopplung)
 """Wettbewerbe Schritt 7: Paket „Wettbewerbsergebnisse“ im Verbund (erfundene Daten)."""
 
 import datetime
@@ -11,10 +10,18 @@ from competitions.models import Competition, Starter
 from core.tenancy import tenant_context
 from peering import packet_results
 from peering.models import RemoteState
+from tests.vorrat.verbund_kopplung import (
+    VERBAND,
+    VEREIN,
+    _setup,  # noqa: F401
+    api,
+    couple,
+    net,  # noqa: F401
+    world,  # noqa: F401
+)
+from tests.vorrat.verbund_termine import enable, sync
 
 from .factories import give_role, make_user, named
-from .test_verbund_kopplung import VERBAND, VEREIN, _setup, api, couple, net, world  # noqa: F401
-from .test_verbund_termine import enable, sync
 
 pytestmark = pytest.mark.django_db
 

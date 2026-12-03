@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus anderen Testmodulen)
 """Gesamtaudit B-V01, B-V02, A-F02: Lastschrift nach Widerruf und gleichzeitige Abläufe.
 
 Die Nebenläufigkeitstests nutzen zwei echte PostgreSQL-Verbindungen (zwei Threads):
@@ -6,12 +5,10 @@ Der erste Ablauf hält seine Transaktion offen, der zweite muss warten und sieht
 danach dessen Ergebnis."""
 
 import datetime
-import threading
-import time
 from decimal import Decimal
 
 import pytest
-from django.db import connection, transaction
+from django.db import transaction
 from django.utils import timezone
 
 from billing import sepa, services
@@ -21,13 +18,15 @@ from core.tenancy import tenant_context
 from finance.models import Account
 from members import workflows
 from members.models import Membership, MemberType
+from tests.vorrat.gesamtaudit_nebenlaeufig import (
+    hold_then,
+)
+from tests.vorrat.m9_billing import _private, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.m11_sepa_abschluss import CREDITOR, next_workday, open_invoice
 
 from .factories import make_member
-from .test_m9_billing import _private, base, c, club, setup, zug  # noqa: F401
-from .test_m11_sepa_abschluss import CREDITOR, next_workday, open_invoice
 
 JSON = "application/json"
-WAIT = 10
 
 
 def sepa_ready(c, base, club):
@@ -104,51 +103,6 @@ class TestLastschriftNachAenderung:
         assert all(i.pk != invoice_id for i, _level in services.dunning_proposals(club))
         with pytest.raises(Exception, match="Lastschriftlauf"):
             services.dun(invoice, level, None)
-
-
-def in_thread(func):
-    """Führt ``func`` in einem eigenen Thread (eigene DB-Verbindung) aus."""
-    result: dict = {}
-
-    def run():
-        try:
-            result["value"] = func()
-        except Exception as exc:  # noqa: BLE001 - Ergebnis wird im Test geprüft
-            result["error"] = exc
-        finally:
-            connection.close()
-
-    thread = threading.Thread(target=run)
-    thread.start()
-    return thread, result
-
-
-def hold_then(first, second):
-    """``first`` läuft in einer offenen Transaktion, bis ``second`` nachweislich wartet."""
-    holding = threading.Event()
-    release = threading.Event()
-
-    def run_first():
-        with transaction.atomic():
-            value = first()
-            holding.set()
-            release.wait(WAIT)
-            return value
-
-    def run_second():
-        holding.wait(WAIT)
-        return second()
-
-    t1, r1 = in_thread(run_first)
-    assert holding.wait(WAIT)
-    t2, r2 = in_thread(run_second)
-    time.sleep(0.5)
-    waited = t2.is_alive()
-    release.set()
-    t1.join(WAIT)
-    t2.join(WAIT)
-    assert "error" not in r1, r1
-    return waited, r2
 
 
 @pytest.mark.django_db(transaction=True)

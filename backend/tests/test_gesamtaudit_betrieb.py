@@ -23,9 +23,9 @@ from memberaccess.models import PortalAccess
 from members.models import MembershipPeriod
 from members.workflows import purge_expired
 from portal.models import ChangeRequest, LoginLink, hash_token
+from tests.vorrat.auth import totp_code
 
 from .factories import make_member, make_user
-from .test_auth import totp_code
 
 pytestmark = pytest.mark.django_db
 SECRET = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"

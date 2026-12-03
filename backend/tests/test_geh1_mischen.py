@@ -5,7 +5,6 @@ Transaktionsnummer; wer die Datenbank oder eine Sicherung lesen kann, ordnete so
 Antwort ihrer Person zu. Jetzt mischt HUBIplan die Antworten offener anonymer Umfragen stündlich
 und beim Schließen; das Ergebnis erscheint erst nach dem Schließen. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 from django.db import connection, connections
@@ -13,8 +12,14 @@ from django.db import connection, connections
 from core.tenancy import rls_bypass
 from surveys import services
 from surveys.models import Survey, SurveyAnswer
-
-from .test_umfragen import JSON, answer, mehr_leute, new_survey, ok, setup, start  # noqa: F401
+from tests.vorrat.umfragen import (
+    answer,
+    mehr_leute,
+    new_survey,
+    ok,
+    setup,  # noqa: F401
+    start,
+)
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

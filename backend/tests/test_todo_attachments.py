@@ -12,21 +12,21 @@ from django.utils import timezone
 from access.models import RoleAssignment
 from core.tenancy import tenant_context
 from documents.services import total_bytes
+from tests.vorrat.documents import base as docs_base
+from tests.vorrat.documents import folder, upload
+from tests.vorrat.todo_attachments import (
+    add,
+    endpoint,
+    private_root,  # noqa: F401
+)
+from tests.vorrat.todo_sharing import share
+from tests.vorrat.todos import create, url
 from todos.models import Todo, TodoAttachment
 from todos.tasks import purge_deleted
 
 from .factories import give_role, make_user
-from .test_documents import base as docs_base
-from .test_documents import folder, upload
-from .test_todo_sharing import share
-from .test_todos import create, url
 
 pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def private_root(settings, tmp_path):
-    settings.PRIVATE_ROOT = tmp_path / "private"
 
 
 @pytest.fixture
@@ -34,20 +34,6 @@ def reader(orgs):
     user = make_user("anhang-lesen@example.org")
     give_role(user, orgs["a"], permissions=["todos.view"], name="Aufgaben lesen")
     return user
-
-
-def pdf():
-    return SimpleUploadedFile("protokoll.pdf", b"%PDF-1.4 erfundener Anhang", "application/pdf")
-
-
-def endpoint(org, todo):
-    return url(org, todo["id"]) + "attachments/"
-
-
-def add(api, owner, org, todo, **extra):
-    return api(owner).post(
-        endpoint(org, todo), {"version": todo["version"], "file": pdf(), **extra}
-    )
 
 
 def test_verschluesselt_budget_und_aktuelle_freigabe(api, board_a, orgs, reader):
@@ -186,7 +172,7 @@ def test_privater_dateiexport_und_kontoloeschung_nach_rollenverlust(
 
 @pytest.mark.skipif(connection.vendor != "postgresql", reason="PostgreSQL-RLS")
 def test_rls_anhaenge_bleiben_privat(api, board_a, orgs, reader):
-    from .test_rls import as_app_role
+    from tests.vorrat.rls import as_app_role
 
     org = orgs["a"]
     todo = create(api, board_a, org)

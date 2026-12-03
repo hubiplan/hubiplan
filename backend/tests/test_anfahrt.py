@@ -1,19 +1,18 @@
 """Anfahrt am Termin mit Kartenlinks (konzepte/termin-rundschreiben-rueckmeldung.md, T5)."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events als Parameter)
 
 import pytest
 from django.core import mail as djmail
 
 from events import maps, notify
-
-from .factories import make_member
-from .test_m12_events import (  # noqa: F401  (Fixtures)
+from tests.vorrat.m12_events import (
     JSON,
-    cal,
+    cal,  # noqa: F401
     create,
     org_base,
-    zug,
+    zug,  # noqa: F401
 )
+
+from .factories import make_member
 
 pytestmark = pytest.mark.django_db
 

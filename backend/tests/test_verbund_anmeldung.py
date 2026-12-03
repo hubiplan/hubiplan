@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_verbund_kopplung)
 """Verbund Schritt 7: Anmelden über eine gekoppelte Instanz (erfundene Daten).
 
 Der Vorstand des Vereins (verein.example) hat auch einen Zugang beim Dachverband
@@ -15,10 +14,18 @@ from django.test import Client
 from organizations.models import Organization, PlatformSettings
 from peering import identity
 from peering.models import LoginLink, RemoteAccount
+from tests.vorrat.auth import totp_code
+from tests.vorrat.verbund_kopplung import (
+    VERBAND,
+    VEREIN,
+    _setup,  # noqa: F401
+    api,
+    couple,
+    net,  # noqa: F401
+    world,  # noqa: F401
+)
 
 from .factories import PASSWORD, give_role, make_user
-from .test_auth import totp_code
-from .test_verbund_kopplung import VERBAND, VEREIN, _setup, api, couple, net, world  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

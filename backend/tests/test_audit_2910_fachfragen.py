@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus anderen Testmodulen)
 """Fachfragen zum Audit vom 29.10.2026, von Ralf „wie empfohlen“ entschieden."""
 
 import datetime
@@ -15,11 +14,20 @@ from events.models import Event, EventException
 from memberaccess.models import PortalAccess
 from members.models import ContactDetails
 from portal.models import ChangeRequest
+from tests.vorrat.audit_finanzen import invoice, pay  # noqa: F401
+from tests.vorrat.m9_billing import (
+    _private,  # noqa: F401
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
+    members,  # noqa: F401
+    setup,  # noqa: F401
+    start_run,
+    zug,  # noqa: F401
+)
+from tests.vorrat.m12_events import JSON, cal, org_base, private_root  # noqa: F401
 
 from .factories import make_member
-from .test_audit_finanzen import invoice, pay  # noqa: F401
-from .test_m9_billing import _private, base, c, club, members, setup, start_run, zug  # noqa: F401
-from .test_m12_events import JSON, cal, org_base, private_root  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 TZ = timezone.get_current_timezone()

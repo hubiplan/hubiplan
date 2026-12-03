@@ -1,4 +1,4 @@
-# ruff: noqa: F401, F811  (Fixtures aus anderen Testdateien)
+# ruff: noqa: F401
 """Festgeschriebene Kasse: keine neuen Buchungen und kein Verschieben in den Zeitraum
 (Gesamtaudit 15.11., PUB-08). Erfundene Daten.
 
@@ -21,8 +21,8 @@ from django.db import IntegrityError, transaction
 from core.tenancy import rls_bypass, tenant_context
 from finance.models import Account, Booking
 from organizations.models import Organization
+from tests.vorrat.datatransfer import _eager, _on_commit_now, club_c, export, types, upload
 
-from .test_datatransfer import _eager, _on_commit_now, club_c, export, types, upload
 from .verbund_netz import app_role
 
 pytestmark = pytest.mark.django_db

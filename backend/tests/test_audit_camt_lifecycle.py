@@ -1,5 +1,4 @@
 """CAMT-Originale: Rollback, Zeitraum und bereinigte historische Daten."""
-# ruff: noqa: F811
 
 import datetime
 from concurrent.futures import ThreadPoolExecutor
@@ -16,10 +15,10 @@ from django.utils import timezone
 from core.tenancy import tenant_context
 from finance import bank_import, bank_views, camt, retention
 from finance.models import Account, BankStatement, YearClosing
+from tests.vorrat.kontoauszug import camt_xml, entry
+from tests.vorrat.m9_billing import base, c, club, members, setup, zug  # noqa: F401
 
 from .factories import make_org, make_user
-from .test_kontoauszug import camt_xml, entry
-from .test_m9_billing import base, c, club, members, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

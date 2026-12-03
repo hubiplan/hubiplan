@@ -1,6 +1,5 @@
 """Sicherheitsprüfung 26.11.2026, Paket 1: Anmeldung, Rechte, Mitgliederbereich, Verbund."""
 
-# ruff: noqa: F811  (Fixtures als Parameter)
 from __future__ import annotations
 
 import datetime
@@ -13,16 +12,17 @@ from django.utils import timezone
 from accounts.mfa import encrypt
 from accounts.models import User
 from core import safehttp
-from core.tenancy import rls_bypass, tenant_context
+from core.tenancy import rls_bypass
 from devices import devicekey
 from memberaccess.models import PortalAccess
 from memberaccess.services import department_contexts
-from members.models import ContactPerson, DepartmentRoleHolder
-from organizations.models import Department, DepartmentRole
+from tests.vorrat.nextcloud_anmeldung import make_client
+from tests.vorrat.partnerapi import chef, club, create  # noqa: F401
+from tests.vorrat.sicherheit_1126_zugang import (
+    ansprechpartner,  # noqa: F401
+)
 
 from .factories import give_portal_access, give_role, make_member, make_user
-from .test_nextcloud_anmeldung import make_client
-from .test_partnerapi import chef, club, create  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"
@@ -98,40 +98,6 @@ def test_nextcloud_adresse_aendern_verwirft_app_passwort(api, orgs, board_a):
 
 
 # --- A-H05: Ansprechpartner erben keine Ämter und sehen Rechnungen nur mit Freigabe ---
-
-
-@pytest.fixture
-def ansprechpartner(orgs):
-    club = orgs["a"]
-    club.department_access_enabled = True
-    club.member_portal_enabled = True
-    club.save()
-    with rls_bypass(), tenant_context(club.pk):
-        dept = Department.objects.create(organization=club, name="Zug 1", self_managed=True)
-        mitglied = make_member(club, "Maria", "Muster", departments=[dept])
-        role = DepartmentRole.objects.create(
-            organization=club, department=dept, name="Leitung", permissions=["roles.edit"]
-        )
-        DepartmentRoleHolder.objects.create(
-            organization=club,
-            membership=mitglied,
-            role=role,
-            valid_from=datetime.date(2020, 1, 1),
-        )
-        kontakt = ContactPerson.objects.create(
-            organization=club,
-            membership=mitglied,
-            last_name="Beispiel",
-            first_name="Bernd",
-            receives_invoices=False,
-            represents=False,
-            member_access=True,
-        )
-        user = make_user("ansprech@example.org")
-        access = PortalAccess.objects.create(
-            organization=club, membership=mitglied, contact_person=kontakt, user=user
-        )
-    return {"user": user, "access": access, "dept": dept, "kontakt": kontakt, "mitglied": mitglied}
 
 
 def test_ansprechpartner_erbt_kein_amt_der_untereinheit(ansprechpartner):

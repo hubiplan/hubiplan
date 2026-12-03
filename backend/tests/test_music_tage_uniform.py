@@ -2,7 +2,6 @@
 
 Alles erfunden (Musterkapelle, Musterstadt).
 """
-# ruff: noqa: F811
 
 import datetime
 import json
@@ -26,9 +25,9 @@ from music.models import (
     Uniform,
 )
 from music.performance_tasks import fingerprint
+from tests.vorrat.music import JSON, KONZERT, c, club, music  # noqa: F401
 
 from .factories import make_member, make_user
-from .test_music import JSON, KONZERT, c, club, music  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

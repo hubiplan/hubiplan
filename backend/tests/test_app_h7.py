@@ -1,6 +1,5 @@
 """Härtung H7: Schlüsselpaare der App, Erneuerung des Geräteschlüssels, unterschriebene
 Vorstandsanfragen, Erkennung von Kopien (erfundene Daten)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import base64
 import datetime
@@ -17,11 +16,11 @@ from django.utils import timezone
 
 from devices import devicekey
 from devices.models import Device
+from tests.vorrat.app_devices import APP, app, pair, pairing_code
+from tests.vorrat.app_verwaltung import fresh_code
+from tests.vorrat.m12_events import JSON, cal, member_with_access  # noqa: F401
 
 from .factories import PASSWORD, give_role
-from .test_app_devices import APP, app, pair, pairing_code
-from .test_app_verwaltung import fresh_code
-from .test_m12_events import JSON, cal, member_with_access  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 ADMIN = f"{APP}admin/"

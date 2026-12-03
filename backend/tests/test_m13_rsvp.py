@@ -1,5 +1,4 @@
 """Meilenstein 13: Zu- und Absagen, Teilnehmerliste, E-Mails, persönliches Kalender-Abo."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events als Parameter)
 
 import datetime
 
@@ -13,52 +12,30 @@ from core.tenancy import rls_bypass
 from events import notify
 from events.models import Event, EventResponse, PersonalCalendar
 from members.models import MembershipPeriod
-
-from .factories import audit_with, make_member, named
-from .test_m12_events import (  # noqa: F401  (Fixtures)
+from tests.vorrat.m12_events import (
     JSON,
     at,
-    board_fed,
-    cal,
+    board_fed,  # noqa: F401
+    cal,  # noqa: F401
     create,
     dept_role,
     member_with_access,
     org_base,
-    private_root,
-    zug,
-    zug2,
+    private_root,  # noqa: F401
+    zug,  # noqa: F401
+    zug2,  # noqa: F401
+)
+from tests.vorrat.m13_rsvp import (
+    SOON,
+    portal,
+    respond,
+    rsvp_event,
+    soon,
 )
 
+from .factories import audit_with, make_member, named
+
 pytestmark = pytest.mark.django_db
-
-SOON = timezone.localdate() + datetime.timedelta(days=20)
-
-
-def soon(hour=19, days=0) -> str:
-    return f"{SOON + datetime.timedelta(days=days)}T{hour:02d}:00:00"
-
-
-def rsvp_event(client, base, **data):
-    payload = {
-        "title": "Königsschießen",
-        "starts_at": soon(14),
-        "ends_at": soon(18),
-        "rsvp_enabled": True,
-        **data,
-    }
-    return create(client, base, **payload)
-
-
-def portal(access) -> str:
-    return f"/api/portal/{access.pk}/"
-
-
-def respond(client, access, event_id, **data):
-    return client.put(
-        f"{portal(access)}events/{event_id}/response/",
-        {"status": "yes", **data},
-        content_type=JSON,
-    )
 
 
 class TestRegeln:

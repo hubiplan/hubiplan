@@ -4,13 +4,17 @@ import io
 import os
 
 import pytest
-from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import connection
 from django.test import Client
 
 from audit.models import AuditEntry
 from organizations.models import Department
 from statutes.models import StatutePublication, StatuteVersion
+from tests.vorrat.statutes import (
+    body,
+    pdf,
+    upload,
+)
 
 from .factories import give_role, make_user
 
@@ -20,21 +24,6 @@ pytestmark = pytest.mark.django_db(transaction=True)
 @pytest.fixture(autouse=True)
 def private_root(settings, tmp_path):
     settings.PRIVATE_ROOT = tmp_path / "private"
-
-
-def pdf(name="satzung.pdf", body=b"%PDF-1.4 erfundene Satzung"):
-    return SimpleUploadedFile(name, body, content_type="application/pdf")
-
-
-def upload(client, org, valid_from="2020-05-01", department=None, file=None, note=""):
-    data = {"file": file or pdf(), "valid_from": valid_from, "note": note}
-    if department:
-        data["department"] = department.pk
-    return client.post(f"/api/orgs/{org.pk}/statutes/", data)
-
-
-def body(resp) -> bytes:
-    return b"".join(resp.streaming_content)
 
 
 class TestFassungen:

@@ -1,82 +1,35 @@
 """Rechnungspostfach: E-Rechnungen aus Mails übernehmen (#374, billing/incoming_mail.py)."""
-# ruff: noqa: F811
 
 import datetime
-from email.message import EmailMessage
-from pathlib import Path
 from unittest import mock
 
 import pytest
 from django.utils import timezone
 
-from billing import einvoice_validator, incoming_mail
+from billing import incoming_mail
 from billing.incoming_mail import Result
 from billing.models import BusinessPartner, IncomingInvoice, IncomingMail, IncomingMailbox
 from core import virenscan
 from core.tenancy import rls_bypass, set_rls, tenant_context
-
-from .test_e_rechnung import simple_pdf, zugferd_pdf
-from .test_m9_billing import JSON, c, club  # noqa: F401
-from .test_rls import as_app_role
+from tests.vorrat.e_rechnung import simple_pdf, zugferd_pdf
+from tests.vorrat.m9_billing import JSON, c, club  # noqa: F401
+from tests.vorrat.rechnungspostfach import (
+    XML,
+    address,
+    checks,  # noqa: F401
+    invoices,
+    mail,
+    mails,
+    postfach,  # noqa: F401
+    xml_part,
+)
+from tests.vorrat.rls import as_app_role
 
 pytestmark = pytest.mark.django_db
-
-XML = (Path(__file__).parent / "data" / "einvoice-en16931.xml").read_bytes()
-
-
-@pytest.fixture(autouse=True)
-def postfach(settings, tmp_path):
-    settings.PRIVATE_ROOT = tmp_path / "private"
-    settings.EINVOICE_IMAP_HOST = "imap.example.org"
-    settings.EINVOICE_IMAP_USER = "rechnung@example.org"
-    settings.EINVOICE_IMAP_ADDRESS = ""
-    settings.EINVOICE_IMAP_DONE_FOLDER = "INBOX.Verarbeitet"
-
-
-@pytest.fixture(autouse=True)
-def checks(monkeypatch):
-    monkeypatch.setattr(
-        einvoice_validator,
-        "validate",
-        lambda xml, timeout=None: ({"status": "valid", "validator": "Test", "messages": []}, b""),
-    )
-
-
-def address(club) -> str:
-    with tenant_context(club.pk):
-        return incoming_mail.address_for(club)
-
-
-def mail(to, attachments=(), sender="buchhaltung@lieferant.example.com", **headers) -> bytes:
-    msg = EmailMessage()
-    msg["From"] = f"Lieferant <{sender}>"
-    msg["To"] = to
-    msg["Subject"] = "Ihre Rechnung"
-    msg["Message-ID"] = headers.pop("message_id", "<r1@lieferant.example.com>")
-    for key, value in headers.items():
-        msg[key.replace("_", "-")] = value
-    msg.set_content("Anbei die Rechnung.")
-    for name, data, maintype, subtype in attachments:
-        msg.add_attachment(data, maintype=maintype, subtype=subtype, filename=name)
-    return msg.as_bytes()
-
-
-def xml_part(data=XML, name="rechnung.xml"):
-    return (name, data, "application", "xml")
 
 
 def pdf_part(data, name="rechnung.pdf"):
     return (name, data, "application", "pdf")
-
-
-def invoices(club):
-    with tenant_context(club.pk):
-        return list(IncomingInvoice.objects.filter(organization=club).select_related("mail"))
-
-
-def mails(club):
-    with tenant_context(club.pk):
-        return list(IncomingMail.objects.filter(organization=club))
 
 
 class TestAdresse:

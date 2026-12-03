@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures als Parameter)
 """Gleichzeitiges Bearbeiten (core/versioning.py): Rundschreiben, Beiträge der Webseite und
 Wertungen eines Wettbewerbs. Wer mit einer veralteten Fassung speichert, versendet,
 veröffentlicht oder löscht, bekommt 409. Erfundene Daten."""
@@ -7,13 +6,13 @@ import pytest
 
 from circulars.models import Circular
 from competitions.models import Scoring
+from tests.vorrat.m12_events import JSON, board_fed, cal, private_root  # noqa: F401
+from tests.vorrat.rundschreiben import base, draft
+from tests.vorrat.schiessdurchgaenge import setup_competition, shooting_org  # noqa: F401
+from tests.vorrat.wettbewerbe import url as comp_url
 from website.models import NewsPost
 
 from .factories import give_role, make_user, make_website
-from .test_m12_events import JSON, board_fed, cal, private_root  # noqa: F401  (Fixtures)
-from .test_rundschreiben import base, draft
-from .test_schiessdurchgaenge import setup_competition, shooting_org  # noqa: F401
-from .test_wettbewerbe import url as comp_url
 
 pytestmark = pytest.mark.django_db
 

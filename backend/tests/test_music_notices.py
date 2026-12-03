@@ -1,5 +1,4 @@
 """Performance notices: tenant boundaries, neutral content, retries and changes."""
-# ruff: noqa: F811
 
 import datetime
 from types import SimpleNamespace
@@ -11,10 +10,10 @@ from core.tenancy import tenant_context
 from memberaccess.models import PortalAccess
 from music.models import Assignment, Musician, Performance, PerformanceNotice, Position
 from music.performance_tasks import assignment_notice, performance_reminders
+from tests.vorrat.music import JSON, c, club, music  # noqa: F401
+from tests.vorrat.rls import as_app_role
 
 from .factories import make_member, make_user
-from .test_music import JSON, c, club, music  # noqa: F401
-from .test_rls import as_app_role
 
 pytestmark = pytest.mark.django_db
 

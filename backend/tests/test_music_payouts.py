@@ -1,6 +1,5 @@
 """Reservation, immutable bank exports and reconciliation through actual bookings."""
 
-# ruff: noqa: F811
 import pytest
 from django.utils import timezone
 from lxml import etree
@@ -9,10 +8,9 @@ from core.tenancy import tenant_context
 from finance.models import Account, Booking
 from music import sepa_transfer
 from music.models import PayoutRun
-
-from .test_m9_billing import JSON, c, club  # noqa: F401
-from .test_music import music  # noqa: F401
-from .test_music_settlement import expense, post, settlement  # noqa: F401
+from tests.vorrat.m9_billing import JSON, c, club  # noqa: F401
+from tests.vorrat.music import music  # noqa: F401
+from tests.vorrat.music_settlement import expense, post, settlement  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

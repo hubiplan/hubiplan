@@ -1,5 +1,4 @@
 """Notendateien: MusicXML/MEI/ABC/MIDI prüfen, eigene Stimme ausliefern, PDF und MIDI setzen."""
-# ruff: noqa: F811
 
 import io
 import zipfile
@@ -14,9 +13,8 @@ from documents import notation
 from documents.models import Document, DocumentVersion, Folder
 from documents.services import check_upload
 from music.models import ScoreDocument, ScorePart
-
-from .test_music import JSON, c, club, music  # noqa: F401
-from .test_music_score_folders import setup  # noqa: F401
+from tests.vorrat.music import JSON, c, club, music  # noqa: F401
+from tests.vorrat.music_score_folders import setup  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

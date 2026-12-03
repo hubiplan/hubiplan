@@ -6,8 +6,7 @@ from django.core import mail
 from django.test import Client
 
 from admission.models import KioskLink
-
-from .test_mitgliedsantrag import club, leichte_aufgabe, submit  # noqa: F401
+from tests.vorrat.mitgliedsantrag import club, leichte_aufgabe, submit  # noqa: F401
 
 # Wie test_mitgliedsantrag: Antrag und Mails erst nach dem Commit
 pytestmark = pytest.mark.django_db(transaction=True)

@@ -1,5 +1,4 @@
 """Anhänge öffentlicher Termine je Anhang für die Webseite freigeben (alles erfunden)."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events)
 
 import datetime
 
@@ -8,8 +7,9 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client
 from django.utils import timezone
 
+from tests.vorrat.m12_events import cal, create, org_base, private_root  # noqa: F401
+
 from .factories import make_website
-from .test_m12_events import cal, create, org_base, private_root  # noqa: F401
 
 JSON = "application/json"
 

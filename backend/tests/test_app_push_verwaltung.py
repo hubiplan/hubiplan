@@ -1,5 +1,4 @@
 """Push für die Verwaltung: Hinweis an Konten mit Recht, wenn etwas unter „Zu erledigen“ wartet."""
-# ruff: noqa: F811  (Fixtures aus anderen Testdateien als Parameter)
 
 import json
 
@@ -10,21 +9,20 @@ from core.tenancy import tenant_context
 from devices import admin_push
 from devices.models import Device
 from portal.models import ChangeRequest
-
-from .factories import give_role, make_user
-from .test_app_devices import APP, app, pair, pairing_code
-from .test_app_push import (  # noqa: F401  (Fixtures)
+from tests.vorrat.app_devices import APP, app, pair, pairing_code
+from tests.vorrat.app_push import (
     Receiver,
-    allow_endpoint,
-    push_outbox,
+    allow_endpoint,  # noqa: F401
+    push_outbox,  # noqa: F401
     register,
 )
-from .test_m12_events import (  # noqa: F401  (Fixtures)
+from tests.vorrat.m12_events import (
     JSON,
-    cal,
+    cal,  # noqa: F401
     member_with_access,
-    org_base,
 )
+
+from .factories import give_role, make_user
 
 pytestmark = pytest.mark.django_db
 

@@ -1,12 +1,12 @@
 """Android-App: Kontaktsuche bei Geschäftspartnern (Konzept geschaeftspartner.md, P5), nur lesen."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 
+from tests.vorrat.app_devices import app
+from tests.vorrat.app_verwaltung_b4 import ADMIN, _private, unlocked  # noqa: F401
+from tests.vorrat.m12_events import JSON, cal, member_with_access  # noqa: F401
+
 from .factories import give_role
-from .test_app_devices import app
-from .test_app_verwaltung_b4 import ADMIN, _private, unlocked  # noqa: F401
-from .test_m12_events import JSON, cal, member_with_access  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

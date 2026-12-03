@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_verbund_kopplung)
 """Verbund Schritt 6: Umzug einer Einheit auf eine andere Instanz (erfundene Daten).
 
 Alle Instanzen teilen sich im Test eine Datenbank. Die feste Kennung der Einheit
@@ -17,9 +16,17 @@ from core.tenancy import rls_bypass
 from organizations.models import Organization
 from peering import identity, moving, services
 from peering.models import Coupling, RemoteMember
+from tests.vorrat.verbund_kopplung import (
+    VERBAND,
+    VEREIN,
+    _setup,  # noqa: F401
+    api,
+    couple,
+    net,  # noqa: F401
+    world,  # noqa: F401
+)
 
 from .factories import give_role, make_member, make_user
-from .test_verbund_kopplung import VERBAND, VEREIN, _setup, api, couple, net, world  # noqa: F401
 from .verbund_netz import release
 
 pytestmark = pytest.mark.django_db

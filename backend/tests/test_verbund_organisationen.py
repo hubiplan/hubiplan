@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_verbund_kopplung)
 """Organisationsmitglieder in der namentlichen Meldung (Verbund, Konzept J6; erfundene Daten)."""
 
 import datetime
@@ -10,10 +9,18 @@ from members import services as member_services
 from members.models import Membership, MemberType, PersonKind
 from peering import services
 from peering.models import RemoteMember
+from tests.vorrat.verbund_kopplung import (
+    VERBAND,
+    VEREIN,
+    _setup,  # noqa: F401
+    api,
+    couple,
+    net,  # noqa: F401
+    world,  # noqa: F401
+)
+from tests.vorrat.verbund_register import named, sync
 
 from .factories import make_member
-from .test_verbund_kopplung import VERBAND, VEREIN, _setup, api, couple, net, world  # noqa: F401
-from .test_verbund_register import named, sync
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

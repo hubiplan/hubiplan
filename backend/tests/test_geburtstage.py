@@ -5,8 +5,7 @@ import datetime
 import pytest
 
 from members.birthdays import _birthday_in
-
-from .test_m2_members import admit, make_types
+from tests.vorrat.m2_members import admit, make_types
 
 pytestmark = pytest.mark.django_db
 D = datetime.date

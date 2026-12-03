@@ -6,7 +6,6 @@ KI-Assistenten, Briefbogen, Erinnerungen) und Qualifikationen aus Untereinheiten
 der Auskunft. Geprüft wird auch, dass nichts einer anderen Person und nichts aus einem fremden
 Verein hineinkommt. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 import io
@@ -25,6 +24,7 @@ from members.models import Membership
 from music.models import MusicReminderPreference
 from oidc.models import Account, Client
 from qualifications.models import Qualification, QualificationType
+from tests.vorrat.m3_workflows import member, types, url  # noqa: F401
 from todos.models import (
     Todo,
     TodoNotice,
@@ -35,7 +35,6 @@ from todos.models import (
 )
 
 from .factories import make_member, make_org, make_user
-from .test_m3_workflows import member, types, url  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

@@ -12,53 +12,21 @@ from core.rls import APP_ROLE
 from core.tenancy import set_rls, tenant_context
 from memberaccess.models import PortalAccess
 from members.models import MemberPhoto, Membership, MembershipPeriod
-from organizations.models import Department, DepartmentRole
+from organizations.models import DepartmentRole
+from tests.vorrat.cards import (
+    JSON,
+    _private,  # noqa: F401
+    card_url,
+    club,  # noqa: F401
+    erika,  # noqa: F401
+    scan,
+    token_of,
+    zug,  # noqa: F401
+)
 
 from .factories import audit_with, give_role, make_member, make_user
 
 pytestmark = pytest.mark.django_db
-JSON = "application/json"
-
-
-@pytest.fixture(autouse=True)
-def _private(settings, tmp_path):
-    settings.PRIVATE_ROOT = tmp_path / "private"
-    settings.FRONTEND_URL = "https://verein.example"
-
-
-@pytest.fixture
-def club(orgs):
-    club = orgs["a"]
-    club.member_portal_enabled = True
-    club.department_access_enabled = True
-    club.enabled_modules = sorted({*club.enabled_modules, "cards"})
-    club.save()
-    return club
-
-
-@pytest.fixture
-def zug(club):
-    return Department.objects.create(
-        self_managed=True, organization=club, name="Jägerzug", founding_year=1950
-    )
-
-
-@pytest.fixture
-def erika(club, zug):
-    return make_member(club, "Erika", "Muster", "erika@example.org", departments=[zug])
-
-
-def card_url(club, m):
-    return f"/api/orgs/{club.pk}/members/{m.pk}/card/"
-
-
-def token_of(m) -> str:
-    with tenant_context(m.organization_id):
-        return MemberCard.objects.get(membership=m).token
-
-
-def scan(token):
-    return Client().get(f"/api/public/card/{token}/")
 
 
 def store_photo(m):

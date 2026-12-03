@@ -1,5 +1,4 @@
 """Rundschreiben: Empfängerauswahl, Versand per Mail und Brief, Abmeldung, Rechte."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events als Parameter)
 
 import datetime
 
@@ -11,73 +10,36 @@ from django.test import Client
 from audit.models import AuditEntry
 from circulars import services, text
 from circulars.models import Circular, CircularRecipient
-from members.models import ContactDetails, Membership, MemberType
+from members.models import Membership, MemberType
 from outbox.models import OutgoingMail
-
-from .factories import give_role, make_member, make_user
-from .test_m12_events import (  # noqa: F401  (Fixtures)
+from tests.vorrat.m12_events import (
     JSON,
-    board_fed,
-    cal,
+    board_fed,  # noqa: F401
+    cal,  # noqa: F401
     dept_role,
     member_with_access,
-    private_root,
-    zug,
-    zug2,
+    private_root,  # noqa: F401
+    zug,  # noqa: F401
+    zug2,  # noqa: F401
 )
+from tests.vorrat.rundschreiben import (
+    base,
+    draft,
+    members,  # noqa: F401
+    preview,
+    send,
+    without_email,
+)
+
+from .factories import give_role, make_member, make_user
 
 pytestmark = pytest.mark.django_db
 
 PDF = b"%PDF-1.4\n%test\n"
 
 
-def base(org) -> str:
-    return f"/api/orgs/{org.pk}/circulars/"
-
-
 def dept_base(dept) -> str:
     return f"/api/depts/{dept.pk}/circulars/"
-
-
-def draft(client, url, **data) -> dict:
-    payload = {"subject": "Einladung", "body": "Hallo {Vorname},\n\nbis bald!", **data}
-    resp = client.post(url, payload, content_type=JSON)
-    assert resp.status_code == 201, resp.json()
-    return resp.json()
-
-
-def preview(client, url, pk) -> dict:
-    resp = client.get(f"{url}{pk}/recipients/")
-    assert resp.status_code == 200, resp.json()
-    return resp.json()
-
-
-def send(client, url, pk, capture, settings):
-    settings.CELERY_TASK_ALWAYS_EAGER = True
-    with capture(execute=True):
-        resp = client.post(f"{url}{pk}/send/", content_type=JSON)
-    assert resp.status_code == 200, resp.json()
-    return resp.json()
-
-
-def without_email(membership):
-    ContactDetails.objects.filter(person=membership.person).update(email="")
-
-
-@pytest.fixture
-def members(cal, zug, zug2):
-    club = cal["a"]
-    return {
-        "anna": make_member(club, "Anna", "Adler", departments=[zug]),
-        "bernd": make_member(club, "Bernd", "Berg", departments=[zug2]),
-        "clara": make_member(
-            club,
-            "Clara",
-            "Christ",
-            departments=[zug],
-            birth_date=datetime.date(2012, 3, 1),
-        ),
-    }
 
 
 class TestText:

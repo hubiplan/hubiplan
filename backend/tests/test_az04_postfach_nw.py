@@ -4,7 +4,6 @@
 Verein, dessen zufällige Kennung mit „nw“ begann, bekam seine E-Rechnungen deshalb nie in den
 Rechnungseingang: Die Mails blieben als „unbekannte Nachweis-Adresse“ im Postfach liegen.
 """
-# ruff: noqa: F811
 
 import datetime
 from email.message import EmailMessage
@@ -19,16 +18,21 @@ from core.tenancy import rls_bypass, tenant_context
 from feeproofs import mail as proof_mail
 from feeproofs import notify
 from feeproofs.models import FeeProof, ProofDiscount
-
-from .test_beitragsnachweise import JAHR, anna_portal, bescheinigung, rabatt, stichtag  # noqa: F401
-from .test_m9_billing import base, c, club, setup, zug  # noqa: F401
-from .test_rechnungspostfach import (  # noqa: F401
+from tests.vorrat.beitragsnachweise import (
+    JAHR,
+    anna_portal,  # noqa: F401
+    bescheinigung,
+    rabatt,  # noqa: F401
+    stichtag,  # noqa: F401
+)
+from tests.vorrat.m9_billing import base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.rechnungspostfach import (
     address,
-    checks,
+    checks,  # noqa: F401
     invoices,
     mail,
     mails,
-    postfach,
+    postfach,  # noqa: F401
     xml_part,
 )
 

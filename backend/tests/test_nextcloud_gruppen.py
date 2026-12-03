@@ -9,23 +9,17 @@ from core.tenancy import tenant_context
 from memberaccess.models import PortalAccess
 from oidc.models import clean_groups
 from organizations.models import Department, DepartmentRole
-
-from .factories import give_role, make_member, make_user
-from .test_nextcloud_anmeldung import (  # noqa: F401
+from tests.vorrat.nextcloud_anmeldung import (
     CLOUD,
     JSON,
-    _key,
-    code_of,
+    _key,  # noqa: F401
     make_client,
-    redeem,
-    start,
-    verify_jwt,
+)
+from tests.vorrat.nextcloud_gruppen import (
+    groups_of,
 )
 
-
-def groups_of(api, client, secret, user) -> list[str]:
-    token = redeem(client, secret, code_of(start(api(user), client))).json()["id_token"]
-    return verify_jwt(token)["groups"]
+from .factories import give_role, make_member, make_user
 
 
 def holder(org, name: str, email: str):

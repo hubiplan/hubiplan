@@ -1,5 +1,4 @@
 """Occurrence isolation and explicit, revocable version-level score grants."""
-# ruff: noqa: F811
 
 import uuid
 
@@ -11,9 +10,8 @@ from django.test import Client
 from core.tenancy import tenant_context
 from documents.models import Document, DocumentVersion, Folder
 from music.models import RehearsalGuestAccess, RehearsalResponse, ScoreDocument
-
-from .test_music import JSON, c, club, music  # noqa: F401
-from .test_music_practice import practice  # noqa: F401
+from tests.vorrat.music import JSON, c, club, music  # noqa: F401
+from tests.vorrat.music_practice import practice  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

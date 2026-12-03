@@ -604,8 +604,7 @@ class TestNummern:
 
 def test_rls_kasse(kasse, base, club, orgs):
     from core.tenancy import set_rls
-
-    from .test_rls import as_app_role
+    from tests.vorrat.rls import as_app_role
 
     book(
         kasse,

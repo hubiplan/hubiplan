@@ -1,4 +1,4 @@
-# ruff: noqa: F401, F811  (Fixtures aus test_m12_events)
+# ruff: noqa: F401
 """Lange Listen seitenweise (Gesamtaudit 15.11., PF-28): Versandprotokoll und Rückmeldungen
 mit ``?seite=`` zu je 200; ohne den Parameter wie bisher alles (ältere Apps). Erfundene Daten."""
 
@@ -6,10 +6,10 @@ import pytest
 
 from core import listing
 from members.models import Membership
+from tests.vorrat.m12_events import cal, org_base, private_root
+from tests.vorrat.m13_rsvp import rsvp_event
 
 from .factories import make_member
-from .test_m12_events import cal, org_base, private_root
-from .test_m13_rsvp import rsvp_event
 
 pytestmark = pytest.mark.django_db
 

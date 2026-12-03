@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_m9_billing und test_anmeldungen)
 """Namensschilder und Aufkleber mit wählbaren Angaben, Material ausgeben und zurücknehmen,
 auch über Scan-Links (Anmeldung A6). Alle Daten erfunden."""
 
@@ -8,10 +7,9 @@ from django.test import Client
 from core.tenancy import tenant_context
 from registrations import tickets
 from registrations.models import Participant
-
-from .test_anmeldungen import JSON, einrichten, fest, ok, soon  # noqa: F401
-from .test_anmeldungen_scanlinks import FREE, _anmelden, _token
-from .test_m9_billing import base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.anmeldungen import JSON, einrichten, fest, ok, soon  # noqa: F401
+from tests.vorrat.anmeldungen_scanlinks import FREE, _anmelden, _token
+from tests.vorrat.m9_billing import base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

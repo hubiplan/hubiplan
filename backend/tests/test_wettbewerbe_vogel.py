@@ -16,9 +16,12 @@ from rest_framework.test import APIClient
 from audit.models import AuditEntry
 from competitions import bird
 from competitions.models import Competition, Prize, Shot, StandAccess, Starter
+from tests.vorrat.wettbewerbe import _starter, club, schuetzen, url, zuege  # noqa: F401
+from tests.vorrat.wettbewerbe_vogel import (
+    _vogel,
+)
 
 from .factories import give_role, make_user
-from .test_wettbewerbe import _starter, club, schuetzen, url, zuege  # noqa: F401
 
 
 class S:
@@ -41,19 +44,6 @@ class TestReihenfolge:
         report = bird.draw_report([S(1, "1"), S(2, "1"), S(3, "4"), S(4, "")])
         assert report["duplicates"] == [{"number": 1, "names": ["S1", "S2"]}]
         assert report["gaps"] == [2, 3] and report["missing"] == ["S4"]
-
-
-def _vogel(c, club):  # noqa: F811
-    resp = c.post(
-        url(club),
-        {"title": "Vogelschießen 2027", "date": "2027-06-13", "template": "vogel"},
-        "application/json",
-    )
-    assert resp.status_code == 201, resp.content
-    comp_id = resp.json()["id"]
-    detail = c.get(url(club, f"{comp_id}/")).json()
-    assert detail["form"] == "vogel"
-    return comp_id, detail
 
 
 def _state(c, club, comp_id):  # noqa: F811
@@ -412,7 +402,7 @@ def test_standzugang_unter_rls(club, schuetzen, board_a, api):  # noqa: F811
     """Wie im Betrieb in der eingeschränkten Rolle: der Standzugang sieht seine Einheit."""
     from django.db import connection
 
-    from .test_rls import as_app_role
+    from tests.vorrat.rls import as_app_role
 
     if connection.vendor != "postgresql":
         pytest.skip("Row-Level Security gibt es nur in PostgreSQL")

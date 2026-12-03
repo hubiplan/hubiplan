@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus anderen Testmodulen)
 """Regressionstests zum Audit vom 29.10.2026: Finanzen, Mitglieder, Termine und Kern
 (F29-01 bis F29-03, R29-01, MEM-E04/N01/N02/N04, N-K01/N-K02, S29-01, U-K03, R05)."""
 
@@ -25,12 +24,20 @@ from members.models import Person
 from organizations.models import Department, Organization
 from organizations.serializers import OrganizationSerializer
 from organizations.views import OrganizationDetailView
-
-from .test_audit_finanzen import invoice, pay  # noqa: F401
-from .test_m2_members import admit, make_types
-from .test_m9_billing import _private, base, c, club, members, setup, start_run, zug  # noqa: F401
-from .test_m12_events import cal, member_with_access, org_base, private_root  # noqa: F401
-from .test_m13_rsvp import respond, rsvp_event
+from tests.vorrat.audit_finanzen import invoice, pay  # noqa: F401
+from tests.vorrat.m2_members import admit, make_types
+from tests.vorrat.m9_billing import (
+    _private,  # noqa: F401
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
+    members,  # noqa: F401
+    setup,  # noqa: F401
+    start_run,
+    zug,  # noqa: F401
+)
+from tests.vorrat.m12_events import cal, member_with_access, org_base, private_root  # noqa: F401
+from tests.vorrat.m13_rsvp import respond, rsvp_event
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

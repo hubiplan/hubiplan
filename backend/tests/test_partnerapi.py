@@ -19,44 +19,20 @@ from core.tenancy import rls_bypass
 from events.models import Event
 from organizations.models import Department
 from partnerapi.models import IDLE_LIFETIME, ApiAccess, hash_key
+from tests.vorrat.partnerapi import (
+    ALL,
+    JSON,
+    chef,  # noqa: F401
+    club,  # noqa: F401
+    create,
+    in_days,
+)
 
 from .factories import give_role, make_member, make_user, make_website
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
-JSON = "application/json"
 BASE = "/api/partner/v1/"
-ALL = [
-    "einheit.lesen",
-    "termine.lesen",
-    "termine.mitglieder",
-    "statistik.lesen",
-    "vorstand.lesen",
-]
-
-
-@pytest.fixture
-def club(orgs):
-    org = orgs["a"]
-    org.enabled_modules = ["members", "events", "api"]
-    org.save()
-    return org
-
-
-@pytest.fixture
-def chef(club):
-    user = make_user("api-vorstand@example.org", first_name="Vera", last_name="Vorstand")
-    give_role(user, club)
-    return user
-
-
-def in_days(days: int) -> str:
-    return (timezone.localdate() + datetime.timedelta(days=days)).isoformat()
-
-
-def create(api, user, org, **fields):
-    body = {"name": "Verbandssoftware", "scopes": ALL, "expires_at": in_days(200), **fields}
-    return api(user).post(f"/api/orgs/{org.pk}/api-accesses/", json.dumps(body), JSON)
 
 
 def call(key: str, path: str = "", **extra):

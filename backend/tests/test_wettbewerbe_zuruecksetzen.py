@@ -5,9 +5,8 @@ import pytest
 
 from audit.models import AuditEntry
 from competitions.models import Competition, Prize, Score, Shot, Starter
-
-from .test_wettbewerbe import _starter, club, schuetzen, url, zuege  # noqa: F401
-from .test_wettbewerbe_vogel import _vogel
+from tests.vorrat.wettbewerbe import _starter, club, schuetzen, url, zuege  # noqa: F401
+from tests.vorrat.wettbewerbe_vogel import _vogel
 
 
 @pytest.mark.django_db(transaction=True)

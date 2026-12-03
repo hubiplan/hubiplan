@@ -1,5 +1,4 @@
 """Android-App, Schritt A5: eigenes Foto im Mitgliederbereich (App) mit Einwilligung."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events als Parameter)
 
 import io
 import json
@@ -9,19 +8,18 @@ from PIL import Image
 
 from audit.models import AuditEntry
 from members.models import MemberPhoto, Membership
-
-from .test_app_devices import app, pair, pairing_code
-from .test_app_push import (  # noqa: F401  (Fixtures)
+from tests.vorrat.app_devices import app, pair, pairing_code
+from tests.vorrat.app_push import (
     Receiver,
-    allow_endpoint,
-    push_outbox,
+    allow_endpoint,  # noqa: F401
+    push_outbox,  # noqa: F401
     register,
 )
-from .test_m12_events import (  # noqa: F401  (Fixtures)
-    cal,
+from tests.vorrat.m12_events import (
+    cal,  # noqa: F401
     member_with_access,
 )
-from .test_photos import image_file
+from tests.vorrat.photos import image_file
 
 pytestmark = pytest.mark.django_db
 

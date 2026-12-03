@@ -3,9 +3,8 @@
 import pytest
 
 from core.tenancy import tenant_context
-
-from .test_m9_billing import JSON, base, c, club, members, setup, zug  # noqa: F401
-from .test_quittung import _private, bestand, draft, finalize, q, sign  # noqa: F401
+from tests.vorrat.m9_billing import JSON, base, c, club, members, setup, zug  # noqa: F401
+from tests.vorrat.quittung import _private, bestand, draft, finalize, q, sign  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

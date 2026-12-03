@@ -11,7 +11,7 @@ nur auf ein Konto verweist (ohne Einheit). Nur mit Begründung erweitern.
 import pytest
 from django.db import connection
 
-from .test_rls_vollstaendig import OHNE_RLS as OHNE_RLS_ORGANISATION
+from tests.vorrat.rls_vollstaendig import OHNE_RLS as OHNE_RLS_ORGANISATION
 
 pytestmark = pytest.mark.django_db
 

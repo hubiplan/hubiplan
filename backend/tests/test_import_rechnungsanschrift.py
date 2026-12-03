@@ -7,10 +7,9 @@ from openpyxl import load_workbook
 
 from exchange.export import billing_columns
 from members.models import BillingAddress
-
-from .test_import_organisationen import ADDRESS, run_import
-from .test_m2_members import make_types
-from .test_organisationsmitglieder import admit_org
+from tests.vorrat.import_organisationen import ADDRESS, run_import
+from tests.vorrat.m2_members import make_types
+from tests.vorrat.organisationsmitglieder import admit_org
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"
@@ -48,7 +47,7 @@ def billing(**values):
 
 
 def test_spalten_wie_im_export_werden_erkannt(api, orgs, types, board_a):
-    from .test_m5_exchange import upload
+    from tests.vorrat.m5_exchange import upload
 
     job = upload(api(board_a), orgs["a"], [HEADER]).json()
     mapped = [job["mapping"].get(str(i)) for i in range(10, len(HEADER))]

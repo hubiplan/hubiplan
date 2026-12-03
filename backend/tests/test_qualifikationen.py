@@ -8,41 +8,21 @@ from django.utils import timezone
 from members.models import today
 from qualifications import services
 from qualifications.models import Qualification
+from tests.vorrat.qualifikationen import (
+    JSON,
+    new_type,
+    ok,
+    records,
+    setup,  # noqa: F401
+)
 
 from .factories import give_role, make_member, make_user
 
 pytestmark = pytest.mark.django_db
-JSON = "application/json"
-
-
-def ok(resp, code=(200, 201)):
-    assert resp.status_code in ((code,) if isinstance(code, int) else code), resp.content
-    return resp.json() if resp.content else None
 
 
 def days(n: int) -> datetime.date:
     return today() + datetime.timedelta(days=n)
-
-
-@pytest.fixture
-def setup(orgs, board_a, api):
-    org = orgs["a"]
-    org.enabled_modules = sorted({*org.enabled_modules, "qualifications", "helpers", "events"})
-    org.save()
-    return {
-        "org": org,
-        "c": api(board_a),
-        "types": f"/api/orgs/{org.pk}/qualification-types/",
-        "overview": f"/api/orgs/{org.pk}/qualifications/",
-    }
-
-
-def records(s, membership):
-    return f"/api/orgs/{s['org'].pk}/members/{membership.pk}/qualifications/"
-
-
-def new_type(s, name, **extra):
-    return ok(s["c"].post(s["types"], {"name": name, **extra}, content_type=JSON))
 
 
 def test_monate_addieren():

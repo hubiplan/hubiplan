@@ -4,7 +4,6 @@ Kalender, iCal-Abos und Webseite luden bei jedem Abruf die ganze Terminhistorie 
 filterten erst in Python. Jetzt filtert ``occurrences`` QuerySets vorab in der Datenbank. Das
 Ergebnis muss genau dasselbe bleiben wie ohne Vorfilter.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 
@@ -17,8 +16,7 @@ from django.utils import timezone
 from core.tenancy import rls_bypass
 from events.models import CalendarPublication, Event, EventException
 from events.recurrence import in_window, occurrences
-
-from .test_m12_events import at, cal  # noqa: F401
+from tests.vorrat.m12_events import at, cal  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

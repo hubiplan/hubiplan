@@ -5,8 +5,7 @@ from django.core.exceptions import ValidationError
 
 from customfields.models import clean_scalar, format_year_range
 from exchange.export import _scalar
-
-from .test_m2_members import admit, make_types
+from tests.vorrat.m2_members import admit, make_types
 
 JSON = "application/json"
 

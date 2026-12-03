@@ -1,7 +1,6 @@
 """Schießen in der Android-App (konzepte/schiessen-android.md): Standzugang aus der
 Verwaltung der App, Schießmeister ohne „Wettbewerbe bearbeiten“, Ranglisten für Mitglieder
 wie auf der Webseite. Alles erfunden."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 from decimal import Decimal
@@ -11,11 +10,11 @@ from allauth.mfa.totp.internal.auth import TOTP, generate_totp_secret
 from django.test import Client
 
 from competitions.models import Competition, Score, Scoring, StandAccess, Starter
+from tests.vorrat.app_devices import APP, app, pair, pairing_code
+from tests.vorrat.app_verwaltung import unlock
+from tests.vorrat.m12_events import JSON, cal, member_with_access  # noqa: F401
 
 from .factories import give_role, make_member, make_website
-from .test_app_devices import APP, app, pair, pairing_code
-from .test_app_verwaltung import unlock
-from .test_m12_events import JSON, cal, member_with_access  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 ADMIN = f"{APP}admin/u/"

@@ -1,4 +1,4 @@
-# ruff: noqa: F401, F811  (Fixtures aus test_datatransfer)
+# ruff: noqa: F401
 """Import absichern (Gesamtaudit 15.11., AZ-05, AZ-10, AZ-11). Erfundene Daten.
 
 - AZ-05: Eine Abteilungsdatei legt nur Daten der neuen Abteilung an. Zeilen ohne Abteilung
@@ -18,9 +18,9 @@ from core.tenancy import rls_bypass, tenant_context
 from documents.models import Folder
 from members.models import DepartmentMembership
 from organizations.models import Department, Organization
+from tests.vorrat.datatransfer import _eager, _on_commit_now, as_doc, club_c, export, types, upload
 
 from .factories import give_role, make_member, make_user
-from .test_datatransfer import _eager, _on_commit_now, as_doc, club_c, export, types, upload
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

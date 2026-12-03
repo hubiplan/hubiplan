@@ -1,5 +1,4 @@
 """App für Konten ohne Mitgliederbereich: verbinden mit Rolle, nur die Verwaltung sichtbar."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events als Parameter)
 
 import datetime
 
@@ -10,14 +9,13 @@ from access.models import RoleAssignment
 from core.tenancy import rls_bypass
 from devices.models import Device
 from memberaccess.models import PortalAccess
+from tests.vorrat.app_devices import APP, app, pair, pairing_code
+from tests.vorrat.m12_events import (
+    cal,  # noqa: F401
+    member_with_access,
+)
 
 from .factories import give_role, make_user
-from .test_app_devices import APP, app, pair, pairing_code
-from .test_m12_events import (  # noqa: F401  (Fixtures)
-    cal,
-    member_with_access,
-    org_base,
-)
 
 pytestmark = pytest.mark.django_db
 ADMIN = f"{APP}admin/"

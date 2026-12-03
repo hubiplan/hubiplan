@@ -1,16 +1,15 @@
 """Gesamtaudit 03.11.2026: GA-F08 (Ausweise mit Leserecht) und GA-S09 (CAMT in UTF-16).
 
 Erfundene Daten."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 
 from cards.models import MemberCard
 from core.tenancy import tenant_context
 from finance import camt
+from tests.vorrat.cards import JSON, _private, card_url, club, erika, zug  # noqa: F401
 
 from .factories import give_role, make_member, make_user
-from .test_cards import JSON, _private, card_url, club, erika, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 
@@ -99,7 +98,7 @@ def test_unlesbare_kodierung_ist_fehlermeldung():
 
 
 def test_utf16_ohne_dtd_wird_gelesen():
-    from .test_kontoauszug import camt_xml, entry
+    from tests.vorrat.kontoauszug import camt_xml, entry
 
     data = camt_xml([entry("3.00")])
     text = data.decode("utf-8").replace('encoding="UTF-8"', 'encoding="UTF-16"')

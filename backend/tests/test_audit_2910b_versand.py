@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus anderen Testmodulen)
 """Gesamtaudit 29.10.2026 Teil b, B-V04: hängende Rundschreiben-Mails."""
 
 import datetime
@@ -8,9 +7,8 @@ from django.utils import timezone
 
 from circulars import services as circular_services
 from circulars.models import Circular, CircularRecipient
-
-from .test_m12_events import JSON, cal, private_root, zug, zug2  # noqa: F401
-from .test_rundschreiben import base, draft, members, send  # noqa: F401
+from tests.vorrat.m12_events import JSON, cal, private_root, zug, zug2  # noqa: F401
+from tests.vorrat.rundschreiben import base, draft, members, send  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

@@ -11,12 +11,12 @@ from django.test import Client
 
 from access.models import Role, RoleAssignment
 from members.models import MemberType
+from tests.vorrat.mcp_verein import call, club, connect, rpc, site  # noqa: F401
 from website import services
 from website.models import PublicationConsent, Website
 from website.public import format_name
 
 from .factories import give_role, make_member, make_user, make_website
-from .test_mcp_verein import call, club, connect, rpc, site  # noqa: F401
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

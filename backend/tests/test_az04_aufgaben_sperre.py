@@ -9,7 +9,6 @@ Lesefreigabe. Bejaht die Prüfung des Aufrufers den Zugriff auf die sichtbare Au
 404, und Erinnerungen öffnen keine Aufgabenfelder. Die Anfragen laufen wie im Betrieb unter der
 Rolle der Anwendung. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 
@@ -17,12 +16,12 @@ import pytest
 
 from access.models import RoleAssignment
 from core.tenancy import tenant_context
+from tests.vorrat.todo_sharing import reader, share  # noqa: F401
+from tests.vorrat.todos import create, url
+from tests.vorrat.todos import patch as change
 from todos.models import Todo, TodoReminderConfig
 
 from .factories import give_role, make_user
-from .test_todo_sharing import reader, share  # noqa: F401
-from .test_todos import create, url
-from .test_todos import patch as change
 
 pytestmark = pytest.mark.django_db
 

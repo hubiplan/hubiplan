@@ -12,9 +12,8 @@ from billing.services import yearly_fee
 from core.tenancy import rls_bypass
 from members import personmarks, services
 from members.models import Person
-
-from .test_m2_members import admit, make_types
-from .test_m5_exchange import upload
+from tests.vorrat.m2_members import admit, make_types
+from tests.vorrat.m5_exchange import upload
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

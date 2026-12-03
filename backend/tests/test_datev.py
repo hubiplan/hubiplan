@@ -1,9 +1,8 @@
 """Finanzamt-Prüfung B6: DATEV-Buchungsstapel für die Steuerberatung (erfundene Daten)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 
-from .test_m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

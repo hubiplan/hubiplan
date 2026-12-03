@@ -10,26 +10,16 @@ from audit.models import AuditEntry
 from letterhead import data as service
 from letterhead.models import Letterhead
 from organizations.models import Department
+from tests.vorrat.mcp_briefbogen import (
+    ALL,
+    LETTERHEAD,
+    secretary,  # noqa: F401
+)
+from tests.vorrat.mcp_verein import call, club, connect, editor, rpc, site  # noqa: F401
 
-from .factories import give_role, make_user
-from .test_mcp_verein import call, club, connect, editor, rpc, site  # noqa: F401
+from .factories import give_role
 
 pytestmark = pytest.mark.django_db(transaction=True)
-
-LETTERHEAD = "verein.briefbogen"
-ALL = f"webseite.lesen webseite.entwurf {LETTERHEAD}"
-
-
-@pytest.fixture
-def secretary(club):  # noqa: F811
-    user = make_user("ki-brief@example.org", first_name="Max", last_name="Muster")
-    give_role(
-        user,
-        club,
-        permissions=["settings.edit", "settings.view", "webcontent.edit", "mcp.connect"],
-        name="Schriftführung",
-    )
-    return user
 
 
 def data_of(text: str):

@@ -10,9 +10,9 @@ from django.db import connection, connections
 from django.db.models.query import QuerySet
 
 from accounts.models import User
+from tests.vorrat.fachfragen_3110b import _totp
 
 from .factories import PASSWORD, give_role
-from .test_fachfragen_3110b import _totp
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

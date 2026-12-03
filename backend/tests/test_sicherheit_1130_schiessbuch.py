@@ -7,10 +7,9 @@ alle). Trägt die Aufsicht selbst ein, ist er wie bisher gleich bestätigt. Erfu
 
 import pytest
 
+from tests.vorrat.training import JSON, ok, setup  # noqa: F401
 from training import services
 from training.models import ShootingEntry
-
-from .test_training import JSON, ok, setup  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

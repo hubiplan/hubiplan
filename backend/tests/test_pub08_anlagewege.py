@@ -1,4 +1,4 @@
-# ruff: noqa: F401, F811  (Fixtures aus anderen Testdateien)
+# ruff: noqa: F401
 """Festgeschriebene Kasse: Jeder Weg, der eine Buchung anlegt, weist ein Datum im
 festgeschriebenen Zeitraum verständlich ab statt mit einem Fehler der Datenbank
 (Gesamtaudit 15.11., PUB-08). Erfundene Daten.
@@ -19,15 +19,14 @@ from expenses.models import ExpenseClaim
 from finance.models import BankLine, Booking, CashCount, CashReceipt
 from organizations.models import Organization
 from peering.models import RemoteInvoice
-
-from .test_app_verwaltung_b5 import offen
-from .test_auslagen import einreichen, key, ok, s
-from .test_kassenzaehlung import kasse, zaehlung
-from .test_kontoauszug import camt_xml, entry, fin, lines, upload
-from .test_m9_billing import JSON, _private, base, c, club, members, setup, zug
-from .test_quittung import bestand, draft, finalize, q, sign
-from .test_verbund_kopplung import VEREIN, _setup, api, net, world
-from .test_verbund_rechnungen import account, category, coupled, fed_settings, issue
+from tests.vorrat.app_verwaltung_b5 import offen
+from tests.vorrat.auslagen import einreichen, key, ok, s
+from tests.vorrat.kassenzaehlung import kasse, zaehlung
+from tests.vorrat.kontoauszug import camt_xml, entry, fin, lines, upload
+from tests.vorrat.m9_billing import JSON, _private, base, c, club, members, setup, zug
+from tests.vorrat.quittung import bestand, draft, finalize, q, sign
+from tests.vorrat.verbund_kopplung import VEREIN, _setup, api, net, world
+from tests.vorrat.verbund_rechnungen import account, category, coupled, fed_settings, issue
 
 pytestmark = pytest.mark.django_db
 

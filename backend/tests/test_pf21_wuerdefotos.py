@@ -4,14 +4,13 @@ Gesamtaudit 15.11., PF-21 (Fachfrage, von Ralf am 16.11. wie empfohlen entschied
 erschien, sobald alle verknüpften Mitglieder eingewilligt hatten; wer nur mit Namen eingetragen
 ist, wurde übergangen. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 from django.test import Client
 
 from honors.models import Companion, Reign, ReignPhoto
-
-from .test_wuerden import koenig, people, png, private_root, site, url  # noqa: F401
+from tests.vorrat.webseite_inhalte import png
+from tests.vorrat.wuerden import koenig, people, private_root, site, url  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

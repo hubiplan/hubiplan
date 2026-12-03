@@ -4,10 +4,10 @@ import pytest
 
 from members.models import Membership
 from members.services import next_club_number
+from tests.vorrat.import_organisationen import ADDRESS, HEADER, run_import
+from tests.vorrat.m2_members import admit, make_types
 
 from .factories import make_member
-from .test_import_organisationen import ADDRESS, HEADER, run_import
-from .test_m2_members import admit, make_types
 
 pytestmark = pytest.mark.django_db
 

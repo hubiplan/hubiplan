@@ -5,15 +5,13 @@ innerhalb einer Sperre der Kopplung. Jetzt wird außerhalb gebaut; ein veraltete
 einen neueren Stand überschreiben, und nach einem Widerruf oder Trennen geht nichts mehr hinaus.
 Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 
 from peering import packets, services
 from peering.models import Coupling, Message
-
-from .test_rls import as_app_role
-from .test_verbund_kopplung import VEREIN, _setup, couple, net, world  # noqa: F401
+from tests.vorrat.rls import as_app_role
+from tests.vorrat.verbund_kopplung import VEREIN, _setup, couple, net, world  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

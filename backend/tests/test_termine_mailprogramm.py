@@ -1,7 +1,6 @@
 """Termine aus dem Mailprogramm: Einladungen an Verteiler werden Termine
 (circulars/termin_eingang.py), Antworten auf HUBIplans Einladungen werden Zu- und Absagen
 (W1b). Alle Daten erfunden."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 from email.message import EmailMessage
@@ -18,16 +17,16 @@ from events import imip, kalenderteil
 from events.models import Event, EventResponse
 from members import services as member_services
 from outbox.models import OutgoingMail
+from tests.vorrat.m12_events import (
+    JSON,
+    cal,  # noqa: F401
+    private_root,  # noqa: F401
+    zug,  # noqa: F401
+    zug2,  # noqa: F401
+)
+from tests.vorrat.mailverteiler import DOMAIN, PDF, base, create_list, members  # noqa: F401
 
 from .factories import make_user
-from .test_m12_events import (  # noqa: F401  (Fixtures)
-    JSON,
-    cal,
-    private_root,
-    zug,
-    zug2,
-)
-from .test_mailverteiler import DOMAIN, PDF, base, create_list, members  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

@@ -1,4 +1,3 @@
-# ruff: noqa: F811
 """Firmenlastschrift (SEPA B2B) für Organisationsmitglieder (Konzept J8b)."""
 
 from xml.etree import ElementTree as ET
@@ -9,22 +8,22 @@ from billing import sepa
 from billing.models import Mandate
 from core.tenancy import tenant_context
 from members.models import Membership
-
-from .factories import make_member
-from .test_m2_members import make_types
-from .test_m11_sepa_abschluss import (  # noqa: F401
+from tests.vorrat.m2_members import make_types
+from tests.vorrat.m11_sepa_abschluss import (
     JSON,
     NS,
-    _private,
-    base,
-    c,
-    club,
-    fin,
+    _private,  # noqa: F401
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
+    fin,  # noqa: F401
     next_workday,
     open_invoice,
-    setup,
+    setup,  # noqa: F401
 )
-from .test_organisationsmitglieder import admit_org
+from tests.vorrat.organisationsmitglieder import admit_org
+
+from .factories import make_member
 
 pytestmark = pytest.mark.django_db
 

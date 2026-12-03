@@ -15,9 +15,8 @@ from competitions import targets
 from competitions.models import Competition, Hit, PhotoSample, StandAccess
 from competitions.target_views import PHOTO_RATE
 from competitions.vision import benchmark, detect, synth
-
-from .test_schiessscheiben import verein  # noqa: F401
-from .test_wettbewerbe import _starter, url
+from tests.vorrat.schiessscheiben import verein  # noqa: F401
+from tests.vorrat.wettbewerbe import _starter, url
 
 pytestmark = pytest.mark.django_db
 

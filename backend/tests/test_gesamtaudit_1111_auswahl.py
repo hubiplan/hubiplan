@@ -1,12 +1,12 @@
 """Gesamtaudit 11.11.2026, P-04: Auswahllisten laden nicht mehr alle Mitglieder."""
-# ruff: noqa: F811
 
 import pytest
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
+from tests.vorrat.music import c, club, music  # noqa: F401
+
 from .factories import make_member
-from .test_music import c, club, music  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

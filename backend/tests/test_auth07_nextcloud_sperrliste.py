@@ -13,9 +13,9 @@ from access.models import Role
 from core.tenancy import rls_bypass
 from oidc import nc_accounts
 from oidc.models import Account, parse_usernames
+from tests.vorrat.nextcloud_anmeldung import _key, make_client  # noqa: F401
 
 from .factories import make_user
-from .test_nextcloud_anmeldung import _key, make_client  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

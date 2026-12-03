@@ -1,13 +1,12 @@
-# ruff: noqa: F811  (Fixtures aus test_verbund_kopplung)
 """Härtung des Verbunds (Konzept haertung-austausch.md, erfundene Daten)."""
 
 import pytest
 
 from core.tenancy import rls_bypass, unit_context
 from members.models import Membership
+from tests.vorrat.verbund_kopplung import VERBAND, VEREIN, _setup, couple, net, world  # noqa: F401
 
 from .factories import make_member, make_org
-from .test_verbund_kopplung import VERBAND, VEREIN, _setup, couple, net, world  # noqa: F401
 from .verbund_netz import app_role
 
 pytestmark = pytest.mark.django_db

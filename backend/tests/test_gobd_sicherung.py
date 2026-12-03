@@ -1,6 +1,5 @@
 """GoBD: Originale, Sperren, Fristbeginn und ausgegebene Fassungen."""
 
-# ruff: noqa: F811
 import base64
 import csv
 import datetime
@@ -20,9 +19,17 @@ from billing import archive, services
 from billing.models import DunningLevel, Invoice
 from finance import retention
 from finance.models import BankStatement, Booking, Category, Receipt, YearClosing
-
-from .test_m9_billing import JSON, base, c, club, members, setup, start_run, zug  # noqa: F401
-from .test_storno_festschreibung import book, fin  # noqa: F401
+from tests.vorrat.m9_billing import (
+    JSON,
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
+    members,  # noqa: F401
+    setup,  # noqa: F401
+    start_run,
+    zug,  # noqa: F401
+)
+from tests.vorrat.storno_festschreibung import book, fin  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

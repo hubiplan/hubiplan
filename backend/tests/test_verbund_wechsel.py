@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_verbund_kopplung)
 """Verbund Schritt 4b: Wechsel über Instanzen und Korrekturvorschläge (erfundene Daten)."""
 
 import datetime
@@ -11,9 +10,17 @@ from members.models import Membership, MemberType, TransferRequest
 from peering import services
 from peering.models import RemoteMember, RemoteTransfer
 from portal.models import ChangeRequest
+from tests.vorrat.verbund_kopplung import (
+    VERBAND,
+    VEREIN,
+    _setup,  # noqa: F401
+    api,
+    couple,
+    net,  # noqa: F401
+    world,  # noqa: F401
+)
 
 from .factories import give_role, make_member, make_org, make_user, named
-from .test_verbund_kopplung import VERBAND, VEREIN, _setup, api, couple, net, world  # noqa: F401
 from .verbund_netz import release
 
 pytestmark = pytest.mark.django_db

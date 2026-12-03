@@ -1,5 +1,4 @@
 """Preview is inert; signed imports are atomic, bounded and preserve existing stock."""
-# ruff: noqa: F811
 
 import csv
 import io
@@ -11,10 +10,10 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 
 from core.tenancy import tenant_context
 from music.models import Arrangement, Piece, ScorePart
+from tests.vorrat.music import JSON, c, club, music  # noqa: F401
+from tests.vorrat.music_scores import add, repertoire  # noqa: F401
 
 from .factories import give_role, make_user
-from .test_music import JSON, c, club, music  # noqa: F401
-from .test_music_scores import add, repertoire  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

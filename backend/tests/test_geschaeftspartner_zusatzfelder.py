@@ -9,9 +9,9 @@ from openpyxl import load_workbook
 
 from billing.models import PartnerField, PartnerFieldValue
 from core.tenancy import tenant_context
+from tests.vorrat.rls import as_app_role
 
 from .factories import give_role, make_user
-from .test_rls import as_app_role
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

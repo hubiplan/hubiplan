@@ -1,5 +1,4 @@
 """Proben, persönliche Noten und rückverfolgbare Bestandsbewegungen."""
-# ruff: noqa: F811
 
 import datetime
 import uuid
@@ -10,24 +9,21 @@ from django.utils import timezone
 from core.tenancy import tenant_context
 from documents.models import Document, Folder
 from events.models import Event, EventException
-from memberaccess.models import PortalAccess
 from music.models import (
-    Arrangement,
     Musician,
-    Piece,
-    Rehearsal,
     RehearsalInvitation,
-    RehearsalItem,
     ScoreDocument,
     ScoreLoan,
     ScorePart,
-    Skill,
 )
 from music.practice_tasks import rehearsal_reminders
+from tests.vorrat.music import JSON, c, club, music  # noqa: F401
+from tests.vorrat.music_practice import (
+    practice,  # noqa: F401
+)
+from tests.vorrat.rls import as_app_role
 
-from .factories import give_role, make_member, make_user
-from .test_music import JSON, c, club, music  # noqa: F401
-from .test_rls import as_app_role
+from .factories import give_role, make_user
 
 pytestmark = pytest.mark.django_db
 
@@ -100,39 +96,6 @@ def test_preparation_counts_only_current_assignments(club, practice):
         )
         row = program_data(performance)["preparation"][0]["voices"][0]
         assert row["held"] == 2 and row["available"] == 0 and row["missing_copies"] == 0
-
-
-@pytest.fixture
-def practice(club, music):
-    user = make_user("probe@example.org")
-    member = make_member(club, "Mika", "Beispiel")
-    start = (timezone.now() + datetime.timedelta(days=1)).replace(microsecond=0)
-    with tenant_context(club.pk):
-        access = PortalAccess.objects.create(organization=club, membership=member, user=user)
-        musician = Musician.objects.create(organization=club, membership=member)
-        Skill.objects.create(organization=club, musician=musician, instrument="Tuba", register="1")
-        event = Event.objects.create(
-            organization=club,
-            title="Musterprobe",
-            starts_at=start,
-            ends_at=start + datetime.timedelta(hours=2),
-            repeat="weekly",
-        )
-        rehearsal = Rehearsal.objects.create(
-            organization=club, event=event, remind_days=2, focus="Rhythmus"
-        )
-        invite = RehearsalInvitation.objects.create(
-            organization=club, rehearsal=rehearsal, musician=musician
-        )
-        piece = Piece.objects.create(organization=club, title="Musterlied")
-        arr = Arrangement.objects.create(organization=club, piece=piece, name="Musterfassung")
-        RehearsalItem.objects.create(
-            organization=club, rehearsal=rehearsal, arrangement=arr, focus="Takte 1 bis 8"
-        )
-        part = ScorePart.objects.create(
-            organization=club, arrangement=arr, instrument="Tuba", register="1", copies=2
-        )
-    return user, access, musician, event, invite, part
 
 
 def post(c, url, data, key=None):

@@ -1,13 +1,12 @@
 """Gesamtaudit 03.11.2026: Regressionstests zu GA-S01 und GA-S02 (erfundene Daten)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 
 from members.models import ContactDetails, Membership
+from tests.vorrat.m3_workflows import JSON, member, types, url  # noqa: F401
+from tests.vorrat.rls import as_app_role
 
 from .factories import found
-from .test_m3_workflows import JSON, member, types, url  # noqa: F401
-from .test_rls import as_app_role
 
 pytestmark = pytest.mark.django_db
 

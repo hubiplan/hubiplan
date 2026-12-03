@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus anderen Testmodulen)
 """Stornorechnung (konzepte/bankanbindung-stornorechnung.md, Teil A): eigener Beleg mit Nummer,
 Datum und Grund; bezahlte Rechnungen mit Guthaben (erstatten oder verrechnen); Kopie als Entwurf."""
 
@@ -12,8 +11,16 @@ from django.core import mail
 from billing.models import Invoice, Payment
 from finance.models import Booking
 from finance.vat import totals
-
-from .test_m9_billing import _private, base, c, club, members, setup, start_run, zug  # noqa: F401
+from tests.vorrat.m9_billing import (
+    _private,  # noqa: F401
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
+    members,  # noqa: F401
+    setup,  # noqa: F401
+    start_run,
+    zug,  # noqa: F401
+)
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

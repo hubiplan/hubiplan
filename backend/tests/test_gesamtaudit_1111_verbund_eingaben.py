@@ -1,4 +1,3 @@
-# ruff: noqa: F811
 """Gesamtaudit 11.11., S-05: Falsche Typen von einer Partnerinstanz führen zu 400 statt zu
 einer Ausnahme, Vorschläge sind je Partner begrenzt. Erfundene Daten, kein echter Partner."""
 
@@ -10,9 +9,9 @@ from core.tenancy import rls_bypass
 from peering import register, services
 from peering.models import Coupling
 from portal.models import ChangeRequest
+from tests.vorrat.verbund_kopplung import VEREIN, _setup, api, couple, net, world  # noqa: F401
 
 from .factories import make_member
-from .test_verbund_kopplung import VEREIN, _setup, api, couple, net, world  # noqa: F401
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

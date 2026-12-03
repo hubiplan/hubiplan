@@ -1,18 +1,16 @@
 """Fachfrage FQ15 (Audit 02.11.): große offene Verteiler moderieren, Gesamtgrenze je Tag."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 
 from circulars import inbound
 from circulars.models import CircularRecipient, InboundMail
 from outbox.models import OutgoingMail
-
-from .test_m12_events import JSON, cal, private_root, zug, zug2  # noqa: F401
-from .test_mailverteiler import (  # noqa: F401
+from tests.vorrat.m12_events import JSON, cal, private_root, zug, zug2  # noqa: F401
+from tests.vorrat.mailverteiler import (
     base,
     create_list,
     mail_bytes,
-    members,
+    members,  # noqa: F401
     verteiler_settings,  # noqa: F401  (autouse)
 )
 

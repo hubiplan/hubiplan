@@ -1,6 +1,5 @@
 """Rückmeldung per Link aus der Mail, „Vielleicht“ und Bemerkung
 (konzepte/termin-rundschreiben-rueckmeldung.md, T2)."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events als Parameter)
 
 import re
 from unittest.mock import patch
@@ -13,19 +12,19 @@ from django.test import Client
 from audit.models import AuditEntry
 from events import notify, rsvp_link
 from events.models import Event, EventResponse
-
-from .factories import make_member
-from .test_m12_events import (  # noqa: F401  (Fixtures)
+from tests.vorrat.m12_events import (
     JSON,
-    cal,
+    cal,  # noqa: F401
     create,
     member_with_access,
     org_base,
-    private_root,
-    zug,
-    zug2,
+    private_root,  # noqa: F401
+    zug,  # noqa: F401
+    zug2,  # noqa: F401
 )
-from .test_rundschreiben import send
+from tests.vorrat.rundschreiben import send
+
+from .factories import make_member
 
 pytestmark = pytest.mark.django_db
 

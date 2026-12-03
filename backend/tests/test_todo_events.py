@@ -5,9 +5,9 @@ from django.utils import timezone
 
 from core.tenancy import tenant_context
 from events.models import Event
+from tests.vorrat.todos import create, patch, url
 
 from .factories import give_role, make_user
-from .test_todos import create, patch, url
 
 pytestmark = pytest.mark.django_db
 

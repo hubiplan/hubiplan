@@ -9,10 +9,10 @@ import pytest
 from access.catalog import FINANCE_EDIT, MEMBERS_VIEW, ROLES_EDIT
 from access.models import Role, RoleAssignment
 from access.permissions import permissions_in
+from tests.vorrat.webseite_schnittstelle import get, setup  # noqa: F401
 from website.public import SiteView
 
 from .factories import give_role, make_user
-from .test_webseite_schnittstelle import get, setup  # noqa: F401  (Fixture)
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

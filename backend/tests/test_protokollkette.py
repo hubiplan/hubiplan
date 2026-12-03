@@ -1,17 +1,16 @@
 """Finanzamt-Prüfung C3: verkettetes Änderungsprotokoll (erfundene Daten)."""
-# ruff: noqa: F811  (Fixtures als Parameter)
-
-from contextlib import contextmanager
 
 import pytest
-from django.db import IntegrityError, connection, transaction
+from django.db import IntegrityError, transaction
 
 from audit.chain import seal, verify
 from audit.models import AuditCheck, AuditEntry
 from audit.tasks import check_chains
 from core.tenancy import rls_bypass
-
-from .test_m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.protokollkette import (
+    ohne_siegelschutz,
+)
 
 pytestmark = pytest.mark.django_db
 
@@ -35,31 +34,6 @@ def buchen(c, fin, setup, text):
         content_type=JSON,
     )
     assert resp.status_code == 201, resp.json()
-
-
-def _siegelschutz(zustand: str) -> None:
-    # Nur der Eigentümer darf den Auslöser schalten: Rolle der Anwendung kurz verlassen.
-    # Offene Fremdschlüsselprüfungen vorher abschließen, sonst lehnt PostgreSQL ALTER TABLE ab.
-    with connection.cursor() as cursor:
-        cursor.execute("SELECT current_user, session_user")
-        current, session = cursor.fetchone()
-        if current != session:
-            cursor.execute("RESET ROLE")
-        cursor.execute("SET CONSTRAINTS ALL IMMEDIATE")
-        cursor.execute(f"ALTER TABLE audit_auditentry {zustand} TRIGGER audit_entry_sealed")
-        cursor.execute("SET CONSTRAINTS ALL DEFERRED")
-        if current != session:
-            cursor.execute(f'SET ROLE "{current}"')
-
-
-@contextmanager
-def ohne_siegelschutz():
-    """Wie jemand mit Eigentümerrechten an der Datenbank: Auslöser aus, ändern, wieder an."""
-    _siegelschutz("DISABLE")
-    try:
-        yield
-    finally:
-        _siegelschutz("ENABLE")
 
 
 def eintraege(club):

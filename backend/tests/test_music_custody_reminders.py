@@ -1,5 +1,4 @@
 """Personal opt-in, retry safety and protection of manually edited tasks."""
-# ruff: noqa: F811
 
 import datetime
 
@@ -15,12 +14,12 @@ from music.models import (
     MusicReminderTask,
     ScoreLoan,
 )
+from tests.vorrat.music import JSON, c, club, music  # noqa: F401
+from tests.vorrat.music_equipment import equipment, issue, register  # noqa: F401
+from tests.vorrat.music_practice import practice  # noqa: F401
 from todos.models import Todo
 
 from .factories import give_role, make_user
-from .test_music import JSON, c, club, music  # noqa: F401
-from .test_music_equipment import equipment, issue, register  # noqa: F401
-from .test_music_practice import practice  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

@@ -1,5 +1,4 @@
 """Live-Vorgabe: Leitung schickt das nächste Stück an alle Geräte derselben Mappe."""
-# ruff: noqa: F811
 
 import pytest
 from django.core.cache import cache
@@ -7,10 +6,10 @@ from django.core.cache import cache
 from core.tenancy import tenant_context
 from memberaccess.models import PortalAccess
 from music.models import Musician, MusicLeader, Skill
+from tests.vorrat.music import JSON, c, club, music  # noqa: F401
+from tests.vorrat.music_score_folders import setup  # noqa: F401
 
 from .factories import give_role, make_member, make_user
-from .test_music import JSON, c, club, music  # noqa: F401
-from .test_music_score_folders import setup  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

@@ -11,9 +11,9 @@ from access.catalog import FINANCE_VIEW
 from access.models import Role
 from accounts import step_up
 from accounts.mfa_policy import status
+from tests.vorrat.auth import totp_code
 
 from .factories import PASSWORD, give_role, make_user
-from .test_auth import totp_code
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

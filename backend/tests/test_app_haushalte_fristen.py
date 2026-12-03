@@ -1,7 +1,6 @@
 """Android-App: Haushalte in der Akte, Qualifikationen und Fristenkalender nur lesen.
 
 Alles erfunden."""
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
 
@@ -11,11 +10,11 @@ from core.tenancy import tenant_context
 from members.models import Household, HouseholdMember, today
 from obligations.models import Obligation
 from qualifications.models import Qualification, QualificationType
+from tests.vorrat.app_devices import APP, app
+from tests.vorrat.app_verwaltung import admin_token, board  # noqa: F401
+from tests.vorrat.m12_events import JSON, cal  # noqa: F401
 
 from .factories import give_role, make_member
-from .test_app_devices import APP, app
-from .test_app_verwaltung import admin_token, board  # noqa: F401
-from .test_m12_events import JSON, cal  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 ADMIN = f"{APP}admin/u/"

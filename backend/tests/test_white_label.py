@@ -1,5 +1,4 @@
 """White Label W1 und W2: Erscheinungsbild der Instanz ohne Anmeldung (konzepte/white-label.md)."""
-# ruff: noqa: F811  (Fixture platform_admin aus test_impressum als Parameter)
 
 import io
 
@@ -9,9 +8,9 @@ from PIL import Image
 
 from core.tenancy import tenant_context
 from organizations.models import Organization, PlatformSettings
+from tests.vorrat.impressum import platform_admin  # noqa: F401
 
 from .factories import give_role, make_org, make_user, make_website
-from .test_impressum import platform_admin  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 URL = "/api/public/platform/"

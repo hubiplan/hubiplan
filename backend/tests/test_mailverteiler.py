@@ -1,5 +1,4 @@
 """Mailverteiler: Rundschreiben aus dem eigenen Mailprogramm (circulars/inbound.py)."""
-# ruff: noqa: F811  (Fixtures aus test_m12_events als Parameter)
 
 import datetime
 from email.message import EmailMessage
@@ -11,75 +10,28 @@ from django.test import Client
 from circulars import inbound, services
 from circulars.models import Circular, CircularRecipient, InboundMail, MailingList
 from outbox.models import OutgoingMail
-
-from .factories import give_role, make_member, make_user
-from .test_m12_events import (  # noqa: F401  (Fixtures)
+from tests.vorrat.m12_events import (
     JSON,
-    cal,
+    cal,  # noqa: F401
     dept_role,
     member_with_access,
-    private_root,
-    zug,
-    zug2,
+    private_root,  # noqa: F401
+    zug,  # noqa: F401
+    zug2,  # noqa: F401
+)
+from tests.vorrat.mailverteiler import (
+    DOMAIN,
+    PDF,
+    base,
+    create_list,
+    mail_bytes,
+    members,  # noqa: F401
+    verteiler_settings,  # noqa: F401
 )
 
+from .factories import give_role, make_user
+
 pytestmark = pytest.mark.django_db
-
-DOMAIN = "verein.example.org"
-PDF = b"%PDF-1.4\n%test\n"
-
-
-@pytest.fixture(autouse=True)
-def verteiler_settings(settings, private_root):
-    settings.INBOUND_DOMAINS = [DOMAIN]
-    settings.INBOUND_SIMULATION = True
-    settings.INBOUND_IMAP_HOST = ""
-    settings.MAIL_RATE_PER_HOUR = 0
-    settings.CELERY_TASK_ALWAYS_EAGER = True
-    settings.EMAIL_BACKEND = "outbox.backend.OutboxBackend"
-
-
-def base(org) -> str:
-    return f"/api/orgs/{org.pk}/circulars/"
-
-
-@pytest.fixture
-def members(cal, zug, zug2):
-    club = cal["a"]
-    return {
-        "anna": make_member(club, "Anna", "Adler", departments=[zug]),
-        "bernd": make_member(club, "Bernd", "Berg", departments=[zug2]),
-    }
-
-
-def create_list(client, url, **data) -> dict:
-    resp = client.post(
-        f"{url}lists/", {"name": "Alle", "local_part": "alle", **data}, content_type=JSON
-    )
-    assert resp.status_code == 201, resp.json()
-    return resp.json()
-
-
-def mail_bytes(
-    sender: str,
-    to: str = f"alle@{DOMAIN}",
-    subject: str = "Einladung",
-    body: str = "Hallo {Vorname},\n\nbis bald!",
-    pdf: bytes | None = None,
-    **headers,
-) -> bytes:
-    msg = EmailMessage()
-    msg["From"] = f"Vorstand <{sender}>"
-    msg["To"] = to
-    msg["Subject"] = subject
-    msg["Message-ID"] = f"<{abs(hash((sender, to, subject, body)))}@example.org>"
-    for name, value in headers.items():
-        msg[name.replace("_", "-")] = value
-    msg.set_content(body)
-    if pdf is not None:
-        msg.add_attachment(pdf, maintype="application", subtype="pdf", filename="Plan.pdf")
-        msg.add_attachment(b"PK..", maintype="application", subtype="zip", filename="x.zip")
-    return msg.as_bytes()
 
 
 def confirmation(entry: InboundMail) -> OutgoingMail:

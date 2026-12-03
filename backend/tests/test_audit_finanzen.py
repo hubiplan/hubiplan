@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus anderen Testmodulen)
 """Regressionstests zum Datenaudit vom 25.10.2026: Finanzen (F01–F08) und Aufnahme (DS08)."""
 
 import datetime
@@ -13,31 +12,27 @@ from billing.models import AgeRate, DebitRun, Invoice, InvoiceLine, Payment
 from core.tenancy import tenant_context
 from finance.models import Account, Booking
 from members.models import Membership, MembershipPeriod, Person
+from tests.vorrat.audit_finanzen import (
+    JSON,
+    invoice,  # noqa: F401
+    pay,
+)
+from tests.vorrat.m9_billing import (
+    _private,  # noqa: F401
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
+    members,  # noqa: F401
+    setup,  # noqa: F401
+    start_run,
+    zug,  # noqa: F401
+)
+from tests.vorrat.m10_billing import fbase, fc, fed, fsetup  # noqa: F401
+from tests.vorrat.m11_sepa_abschluss import CREDITOR, next_workday, open_invoice
 
 from .factories import make_member, named
-from .test_m9_billing import _private, base, c, club, members, setup, start_run, zug  # noqa: F401
-from .test_m10_billing import fbase, fc, fed, fsetup  # noqa: F401
-from .test_m11_sepa_abschluss import CREDITOR, next_workday, open_invoice
 
 pytestmark = pytest.mark.django_db
-JSON = "application/json"
-
-
-@pytest.fixture
-def invoice(c, base, members):
-    run = start_run(c, base).json()
-    c.post(f"{base}/runs/{run['id']}/finalize/")
-    return Invoice.objects.get(membership=members["erika"])
-
-
-def pay(c, base, invoice, setup, key=None, **data):
-    headers = {"HTTP_IDEMPOTENCY_KEY": key or str(uuid.uuid4())}
-    return c.post(
-        f"{base}/invoices/{invoice.pk}/payments/",
-        {"date": "2025-02-10", "method": "transfer", "account": setup["bank"], **data},
-        content_type=JSON,
-        **headers,
-    )
 
 
 class TestZahlungen:
@@ -253,7 +248,7 @@ class TestLastschrift:
 
 class TestAufnahme:
     def test_ds08_wiederholte_aufnahme_legt_keine_zweite_person_an(self, api, orgs, board_a):
-        from .test_m2_members import make_types, person_data
+        from tests.vorrat.m2_members import make_types, person_data
 
         types = make_types(orgs["a"])
         client = api(board_a)

@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_mcp_verein)
 """KI-Schnittstelle: Grenzen für teure Werkzeuge und Antworten, Speichergrenze für
 Webseitenbilder, Warnung auch bei bekannten Assistenten (Gesamtaudit 15.11., MCP-08/09).
 Erfundene Daten."""
@@ -13,11 +12,10 @@ from rest_framework.exceptions import ValidationError
 from core import safehttp
 from mcpserver import club_design, protocol
 from organizations.models import PlatformSettings
+from tests.vorrat.mcp_verein import call, club, connect, editor, site  # noqa: F401
+from tests.vorrat.mcp_webseite_w2 import picture, private_root  # noqa: F401
 from website import content, upload_views
 from website.models import WebsiteImage
-
-from .test_mcp_verein import call, club, connect, editor, site  # noqa: F401
-from .test_mcp_webseite_w2 import picture, private_root  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

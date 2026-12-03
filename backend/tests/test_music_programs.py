@@ -1,5 +1,4 @@
 """Einzelprogramme erben Vorlagen, bleiben verschiebbar und geben nur passende Noten frei."""
-# ruff: noqa: F811
 
 import datetime
 
@@ -18,11 +17,11 @@ from music.models import (
     RehearsalProgramItem,
     ScoreDocument,
 )
+from tests.vorrat.music import JSON, c, club, music  # noqa: F401
+from tests.vorrat.music_practice import practice  # noqa: F401
+from tests.vorrat.rls import as_app_role
 
 from .factories import give_role, make_user
-from .test_music import JSON, c, club, music  # noqa: F401
-from .test_music_practice import practice  # noqa: F401
-from .test_rls import as_app_role
 
 pytestmark = pytest.mark.django_db
 

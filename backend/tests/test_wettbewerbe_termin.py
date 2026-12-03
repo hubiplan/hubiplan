@@ -9,9 +9,9 @@ from django.utils import timezone
 from competitions import report
 from competitions.models import Competition
 from events.models import Event, EventResponse
+from tests.vorrat.wettbewerbe import club, schuetzen, url, zuege  # noqa: F401
 
 from .factories import give_role, make_user
-from .test_wettbewerbe import club, schuetzen, url, zuege  # noqa: F401
 
 
 @pytest.fixture

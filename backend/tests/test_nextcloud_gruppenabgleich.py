@@ -13,18 +13,14 @@ from core import safehttp
 from core.tenancy import rls_bypass
 from oidc import nc_groups
 from oidc.models import Account, Client
+from tests.vorrat.nextcloud_anmeldung import (
+    JSON,
+    _key,  # noqa: F401
+    make_client,
+)
+from tests.vorrat.nextcloud_konten import end_roles, login
 
 from .factories import give_role, make_user
-from .test_nextcloud_anmeldung import (  # noqa: F401
-    JSON,
-    _key,
-    code_of,
-    make_client,
-    redeem,
-    start,
-    verify_jwt,
-)
-from .test_nextcloud_konten import end_roles, login
 
 
 class FakeGroups:

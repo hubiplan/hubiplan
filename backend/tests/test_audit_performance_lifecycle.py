@@ -13,9 +13,9 @@ from core.tenancy import tenant_context
 from members import personsearch, views
 from members.listing import filter_members, member_queryset
 from members.personsearch import name_ids_many
+from tests.vorrat.rls import as_app_role
 
 from .factories import make_member, make_org
-from .test_rls import as_app_role
 
 
 @pytest.mark.django_db

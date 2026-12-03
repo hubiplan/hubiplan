@@ -6,9 +6,9 @@ from access.catalog import MEMBERS_VIEW
 from access.models import Role
 from core.tenancy import rls_bypass, tenant_context
 from organizations.models import Department, DepartmentRole, Organization, SocialLink
+from tests.vorrat.datatransfer import _eager, _on_commit_now, as_doc, export, upload  # noqa: F401
 
 from .factories import give_role, make_user
-from .test_datatransfer import _eager, _on_commit_now, as_doc, export, upload  # noqa: F401
 
 JSON = "application/json"
 

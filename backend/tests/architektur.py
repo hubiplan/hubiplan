@@ -467,3 +467,24 @@ def messen() -> dict:
 
 if __name__ == "__main__":
     print(json.dumps(messen(), indent=2, ensure_ascii=False))
+
+
+def testdateien_aus_testdateien() -> list[str]:
+    """Testdateien (und Hilfsdateien in tests/), die aus einer Testdatei ``test_*.py``
+    importieren. Gemeinsame Fixtures und Helfer gehören nach ``tests/vorrat/``."""
+    tests = BACKEND / "tests"
+    gefunden = []
+    for datei in sorted([*tests.glob("*.py"), *(tests / "vorrat").glob("*.py")]):
+        baum = ast.parse(datei.read_text(encoding="utf-8"))
+        for knoten in ast.walk(baum):
+            namen = []
+            if isinstance(knoten, ast.ImportFrom):
+                modul = knoten.module or ""
+                if knoten.level or modul.startswith("tests"):
+                    namen = [modul.split(".")[-1]] if modul else [a.name for a in knoten.names]
+            elif isinstance(knoten, ast.Import):
+                namen = [a.name.split(".")[-1] for a in knoten.names if a.name.startswith("tests.")]
+            for name in namen:
+                if name.startswith("test_"):
+                    gefunden.append(f"{datei.relative_to(tests)} -> {name}")
+    return gefunden

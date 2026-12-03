@@ -1,5 +1,4 @@
 """Advances without double receipts, immutable hybrid originals, safe gateway retries."""
-# ruff: noqa: F811
 
 import copy
 import datetime
@@ -20,20 +19,20 @@ from billing.models import Invoice, InvoiceAdvance, InvoiceDelivery, InvoiceHybr
 from core.tenancy import tenant_context
 from finance.einvoice import as_json, parse_xml, xml_from_pdf
 from finance.models import Booking
-
-from .factories import give_role, make_user
-from .test_einvoice_workflow import (  # noqa: F401
+from tests.vorrat.einvoice_workflow import (
     JSON,
-    base,
-    c,
-    club,
+    base,  # noqa: F401
+    c,  # noqa: F401
+    club,  # noqa: F401
     draft,
     issued,
-    payload,
-    private,
-    setup,
-    zug,
+    payload,  # noqa: F401
+    private,  # noqa: F401
+    setup,  # noqa: F401
+    zug,  # noqa: F401
 )
+
+from .factories import give_role, make_user
 
 pytestmark = pytest.mark.django_db
 

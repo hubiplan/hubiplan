@@ -1,5 +1,4 @@
 """Gesamtaudit 11.11.2026, Fachfrage 3 und H-07: kurze Anmeldelinks, höchstens einer offen."""
-# ruff: noqa: F811
 
 import datetime
 
@@ -11,9 +10,9 @@ from django.utils import timezone
 from core.tenancy import rls_bypass
 from portal.models import LoginLink
 from portal.tasks import purge_login_links
+from tests.vorrat.m7_access import JSON, club, link_token  # noqa: F401
 
 from .factories import make_member, make_user
-from .test_m7_access import JSON, club, link_token  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 REQUEST = "/api/public/login-link/"

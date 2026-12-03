@@ -1,6 +1,5 @@
 """Sicherheitsprüfung 29.11.2026, Paket 3: Module, Löschen und Kleinkram."""
 
-# ruff: noqa: F811  (Fixtures als Parameter)
 from __future__ import annotations
 
 import datetime
@@ -12,12 +11,12 @@ from bookings.models import Booking
 from core.tenancy import rls_bypass, tenant_context
 from memberaccess.models import PortalAccess
 from pushgateway import app as gw
+from tests.vorrat.belegung_mitglied import mitglied  # noqa: F401
+from tests.vorrat.buchungen import JSON, at, book, setup  # noqa: F401
+from tests.vorrat.cards import _private, club, erika, zug  # noqa: F401
+from tests.vorrat.pushgateway import ENDPOINT, GATEWAY, vapid  # noqa: F401
 
 from .factories import make_member, make_user
-from .test_belegung_mitglied import mitglied  # noqa: F401
-from .test_buchungen import JSON, at, book, setup  # noqa: F401
-from .test_cards import _private, club, erika, zug  # noqa: F401
-from .test_pushgateway import ENDPOINT, GATEWAY, vapid  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_verbund_kopplung)
 """Verbund Schritt 4: namentliche Meldung, Verbandsnummer, Klärfälle, Abfrage (erfundene Daten)."""
 
 import datetime
@@ -12,11 +11,21 @@ from core.tenancy import tenant_context
 from members import workflows
 from members.models import ContactDetails, FederationMember, Membership, MemberType
 from members.serializers import member_detail
-from peering import services
 from peering.models import RemoteMember
+from tests.vorrat.verbund_kopplung import (
+    VERBAND,
+    VEREIN,
+    _setup,  # noqa: F401
+    api,
+    net,  # noqa: F401
+    world,  # noqa: F401
+)
+from tests.vorrat.verbund_register import (
+    named,
+    sync,
+)
 
 from .factories import make_member, make_org
-from .test_verbund_kopplung import VERBAND, VEREIN, _setup, api, couple, net, world  # noqa: F401
 from .verbund_netz import release
 
 pytestmark = pytest.mark.django_db
@@ -38,20 +47,6 @@ def members(net, world):
             "ingo": make_member(club, "Ingo", "Intern", member_type=intern),
         }
     return result
-
-
-def named(net, world, level="b"):
-    lower, upper = couple(net, world)
-    with net.on(VEREIN):
-        release(lower, {"unit": "on", "events": "on", "members": level})
-    lower.refresh_from_db()
-    upper.refresh_from_db()
-    return lower, upper
-
-
-def sync(net, lower):
-    with net.on(VEREIN):
-        services.sync(lower)
 
 
 def register_of(upper):

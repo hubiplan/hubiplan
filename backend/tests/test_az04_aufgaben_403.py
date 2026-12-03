@@ -6,18 +6,16 @@ bekam 404 statt 403. Sichtbar, aber nicht beschreibbar ist jetzt 403; Aufgaben, 
 sichtbar sind, und Dokumente ohne Ablagerecht bleiben 404. Die Anfragen laufen wie im Betrieb
 unter der Rolle der Anwendung. Erfundene Daten.
 """
-# ruff: noqa: F811  (Fixtures als Parameter)
 
 import pytest
 
+from tests.vorrat.documents import base as docs_base
+from tests.vorrat.documents import folder, upload
+from tests.vorrat.todo_attachments import add, endpoint, private_root  # noqa: F401
+from tests.vorrat.todo_sharing import reader, share  # noqa: F401
+from tests.vorrat.todos import create, url
+from tests.vorrat.todos import patch as change
 from todos.models import Todo, TodoAttachment
-
-from .test_documents import base as docs_base
-from .test_documents import folder, upload
-from .test_todo_attachments import add, endpoint, private_root  # noqa: F401
-from .test_todo_sharing import reader, share  # noqa: F401
-from .test_todos import create, url
-from .test_todos import patch as change
 
 pytestmark = pytest.mark.django_db
 

@@ -10,8 +10,7 @@ from core import backup_status
 from core.tabellen import ReadError, _check_zip
 from finance.gobd_export import _csv
 from peering import services
-
-from .test_verbund_kopplung import VEREIN, _setup, couple, net, world  # noqa: F401
+from tests.vorrat.verbund_kopplung import VEREIN, _setup, couple, net, world  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

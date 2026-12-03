@@ -7,10 +7,9 @@ import pytest
 
 from organizations import imprint as imprint_service
 from organizations.imprint_generator import unit_privacy
+from tests.vorrat.webseite_verwaltung import enable, ready, url
 from website import privacy
 from website.models import Website
-
-from .test_webseite_verwaltung import enable, ready, url
 
 pytestmark = pytest.mark.django_db(transaction=True)
 

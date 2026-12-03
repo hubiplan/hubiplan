@@ -1,13 +1,12 @@
-# ruff: noqa: F811  (Fixtures als Parameter)
 """Gleichzeitiges Bearbeiten in den Einstellungen (core/versioning.py): Orte, Rollen,
 Zusatzfelder und Ermäßigungen der Beitragsnachweise. Wer mit einer veralteten Fassung
 speichert, bekommt 409. Erfundene Daten."""
 
 import pytest
 
-from .test_beitragsnachweise import rabatt  # noqa: F401  (Fixture)
-from .test_m9_billing import _private, base, c, club, setup, zug  # noqa: F401  (Fixtures)
-from .test_orte import setup as orte  # noqa: F401  (Fixture)
+from tests.vorrat.beitragsnachweise import rabatt  # noqa: F401
+from tests.vorrat.m9_billing import _private, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.orte import setup as orte  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

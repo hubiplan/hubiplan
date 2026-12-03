@@ -19,15 +19,14 @@ from events.models import Event, EventCategory, EventException, EventResponse
 from exchange.models import ExportTemplate, ImportTemplate
 from members.models import Membership
 from organizations.models import Organization
-
-from .test_datatransfer import (  # noqa: F401
-    _eager,
-    _on_commit_now,
+from tests.vorrat.datatransfer import (
+    _eager,  # noqa: F401
+    _on_commit_now,  # noqa: F401
     as_doc,
-    club_c,
+    club_c,  # noqa: F401
     export,
-    platform_admin,
-    types,
+    platform_admin,  # noqa: F401
+    types,  # noqa: F401
     upload,
 )
 

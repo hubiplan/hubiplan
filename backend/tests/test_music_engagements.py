@@ -1,5 +1,4 @@
 """Immutable offers, acceptance evidence and stable confirmation originals."""
-# ruff: noqa: F811
 
 import datetime
 import hashlib
@@ -11,9 +10,8 @@ from django.utils import timezone
 from billing.models import BusinessPartner
 from core.tenancy import tenant_context
 from music.models import PerformanceAccount
-
-from .test_music import JSON, c, club, music  # noqa: F401
-from .test_music_guests import guest  # noqa: F401
+from tests.vorrat.music import JSON, c, club, music  # noqa: F401
+from tests.vorrat.music_guests import guest  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 

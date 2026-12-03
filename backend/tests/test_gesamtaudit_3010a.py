@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus anderen Testmodulen)
 """Gesamtaudit vom 30.10.2026: Finanzen unter Nebenläufigkeit (B-S01, B-S02, B-V01).
 
 Zwei echte PostgreSQL-Verbindungen (Threads). Ein Ablauf hält seine Transaktion an einer
@@ -15,10 +14,9 @@ from django.db import connection
 from core.tenancy import tenant_context
 from finance import quittung, services
 from finance.models import Booking, CashReceipt, YearClosing
-
-from .test_gesamtaudit_nebenlaeufig import WAIT, hold_then
-from .test_m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
-from .test_quittung import _private, bestand, draft, q, sign  # noqa: F401
+from tests.vorrat.gesamtaudit_nebenlaeufig import WAIT, hold_then
+from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
+from tests.vorrat.quittung import _private, bestand, draft, q, sign  # noqa: F401
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
@@ -182,9 +180,8 @@ class TestDokumentfassungen:
 
     def test_letzte_fassung_bleibt(self, orgs, board_a, api, settings, tmp_path):
         from documents.models import Document, DocumentVersion
-
-        from .test_documents import base as doc_base
-        from .test_documents import folder, pdf, upload
+        from tests.vorrat.documents import base as doc_base
+        from tests.vorrat.documents import folder, pdf, upload
 
         settings.PRIVATE_ROOT = tmp_path / "private"
         org = orgs["a"]

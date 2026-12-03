@@ -11,18 +11,14 @@ from core.tenancy import rls_bypass, tenant_context
 from organizations.imprint import ensure, missing, owner_of
 from organizations.models import Department, Imprint, Organization
 from outbox.mail import send
+from tests.vorrat.datatransfer import _eager, _on_commit_now, as_doc, export, upload  # noqa: F401
+from tests.vorrat.impressum import (
+    platform_admin,  # noqa: F401
+)
 
 from .factories import give_role, make_user, make_website
-from .test_datatransfer import _eager, _on_commit_now, as_doc, export, upload  # noqa: F401
 
 JSON = "application/json"
-
-
-@pytest.fixture
-def platform_admin(db):
-    user = make_user("plattform@example.org")
-    give_role(user, Organization.platform())
-    return user
 
 
 @pytest.fixture

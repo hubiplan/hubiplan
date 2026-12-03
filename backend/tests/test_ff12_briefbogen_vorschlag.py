@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_mcp_briefbogen und test_mcp_verein)
 """Vorschläge eines KI-Assistenten für die Texte des Briefbogens (Gesamtaudit 15.11., MCP-01,
 Fachfrage FF-12 a): übernehmen nur mit frischer Bestätigung, verwerfen, Ablauf nach 30 Tagen,
 Ende mit der Verbindung. Erfundene Daten."""
@@ -12,10 +11,10 @@ from core.tenancy import rls_bypass
 from letterhead import data as service
 from letterhead.models import Letterhead, LetterheadProposal
 from mcpserver.models import McpGrant
+from tests.vorrat.mcp_briefbogen import ALL, LETTERHEAD, secretary  # noqa: F401
+from tests.vorrat.mcp_verein import call, club, connect, editor, site  # noqa: F401
 
 from .factories import give_role
-from .test_mcp_briefbogen import ALL, LETTERHEAD, secretary  # noqa: F401
-from .test_mcp_verein import call, club, connect, editor, site  # noqa: F401
 
 pytestmark = pytest.mark.django_db
 JSON = "application/json"

@@ -1,4 +1,3 @@
-# ruff: noqa: F811  (Fixtures aus test_mitgliedsantrag als Parameter)
 """Ermäßigung mit Nachweis im Online-Mitgliedsantrag (Fachfrage F10)."""
 
 import pytest
@@ -7,9 +6,13 @@ from django.test import Client
 
 from core.tenancy import rls_bypass, tenant_context
 from feeproofs.models import ApplicationProof, DiscountAssignment, FeeProof, ProofDiscount
-
-from .test_beitragsnachweise import bescheinigung
-from .test_mitgliedsantrag import club, leichte_aufgabe, schema, submit_and_confirm  # noqa: F401
+from tests.vorrat.beitragsnachweise import bescheinigung
+from tests.vorrat.mitgliedsantrag import (
+    club,  # noqa: F401
+    leichte_aufgabe,  # noqa: F401
+    schema,
+    submit_and_confirm,
+)
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
@@ -51,7 +54,7 @@ def test_ermaessigung_nur_passend(club):
         rabatt = ProofDiscount.objects.create(
             organization=org, name="Nur Fördernde", amount=10, member_type=club["foerder"]
         )
-    from .test_mitgliedsantrag import submit
+    from tests.vorrat.mitgliedsantrag import submit
 
     res = submit(club["key"], discount=rabatt.pk)
     assert res.status_code == 400 and "discount" in res.json()

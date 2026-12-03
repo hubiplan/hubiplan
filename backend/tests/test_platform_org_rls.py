@@ -9,9 +9,9 @@ from access.modules import with_requirements
 from audit.models import AuditEntry
 from core.tenancy import get_rls
 from organizations.models import Organization
+from tests.vorrat.rls import as_app_role
 
 from .factories import give_role, make_user
-from .test_rls import as_app_role
 
 pytestmark = [
     pytest.mark.django_db,
