@@ -120,7 +120,7 @@ for o in Organization.objects.filter(type='club'):
 from django.contrib.auth import get_user_model
 from access.models import RoleAssignment
 from members.models import Membership
-from portal.models import PortalAccess
+from memberaccess.models import PortalAccess
 club = RoleAssignment.objects.get(user__email='vorstand@hubertus-grimlinghausen.test').organization
 club.member_portal_enabled = True
 club.save(update_fields=['member_portal_enabled'])
@@ -168,7 +168,7 @@ import io
 from django.core.files.base import ContentFile
 from django.utils import timezone
 from reportlab.pdfgen import canvas
-from portal.models import PortalAccess
+from memberaccess.models import PortalAccess
 from circulars.models import Circular, CircularRecipient, CircularAttachment
 access = PortalAccess.objects.filter(user__email='mitglied@hubertus-grimlinghausen.test').select_related('organization').first()
 if access:
