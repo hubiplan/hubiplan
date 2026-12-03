@@ -84,12 +84,51 @@ describe('Oberfläche als mittiger Block', () => {
     const listen = index.split('Große Bildschirme, Listen (Ralf 03.12.)')[1] ?? ''
     expect(listen).toContain('@container inhalt (min-width: 72rem)')
     // freier Platz nur einmal am Zeilenende, nicht zwischen den Spalten
-    expect(listen).toMatch(/\.actions:last-child \{\s*width: 100%;/)
+    // nur Tabellen, deren Zeilen mit Knöpfen enden (auch wenn der Kopf keine Klasse hat)
+    expect(listen).toContain('.table:not(.table-fixed):has(> tbody > tr > td.actions:last-child)')
+    expect(listen).toMatch(/:last-child \{\s*width: 100%;/)
+    // erste Spalte darf umbrechen, aber nicht unter 16rem (kein Überlauf, keine Wortsäulen)
+    expect(listen).toContain('min-width: 16rem')
     expect(listen).toContain('white-space: nowrap')
     // Formular am Ende einer Seite mit Liste steht rechts daneben, Felder untereinander
     expect(listen).toContain('.stack:has(> .card .table):has(> form.card:last-child)')
     expect(listen).toContain('grid-template-columns: minmax(0, 1fr) minmax(24rem, 30rem)')
     // kein verschachteltes :has (ungültig, die Regel griffe nie)
     expect(listen).not.toMatch(/:has\([^)]*:has\(/)
+  })
+
+  it('Hilfe steht bei breitem Block als Spalte neben dem Inhalt', () => {
+    expect(regel(index, '.app-shell')).toContain('container: shell / inline-size')
+    expect(hilfe).toContain('@container shell (min-width: 90rem)')
+    expect(regel(hilfe, '.app-shell:has(#seitenhilfe) > .content')).toContain(
+      'padding-inline-end: calc(26rem + 1.5rem)',
+    )
+  })
+
+  it('Sehr breiter Inhalt: bis zu drei Karten, allein stehende Karten über die ganze Breite', () => {
+    const drei = index.split('@container inhalt (min-width: 104rem)')[1] ?? ''
+    expect(drei).toContain('minmax(max(32rem, calc((100% - 2rem) / 3)), 1fr)')
+    expect(index).toContain('> .card:not(.card + .card):not(:has(+ .card))')
+    expect(index).toContain('grid-auto-flow: dense')
+  })
+
+  it('Anlege-Formular neben der Liste überdeckt keinen Bearbeiten-Bereich', () => {
+    const neben = regel(
+      index,
+      '.stack:has(> .card .table):has(> form.card:last-child) > form.card:last-child',
+    )
+    expect(neben).toContain('grid-row: 1')
+    expect(neben).not.toContain('sticky')
+  })
+
+  it('Stammdaten kompakt: Person, Kontakt und Anschrift je in einer Zeile', () => {
+    const stamm = lies('../pages/members/MasterData.tsx')
+    expect(stamm).toContain('className="grid-4 grid-person"')
+    expect(stamm).toContain('className="grid-4 grid-anschrift"')
+    expect(index).toContain('.grid-4.grid-person')
+  })
+
+  it('Kachel-Links: nur der Titel ist fett', () => {
+    expect(regel(index, '.task-tile')).toContain('font-weight: normal')
   })
 })

@@ -58,6 +58,13 @@
   border-left: 1px solid var(--color-border);
   box-shadow: -4px 0 16px rgba(0, 0, 0, 0.15);
 }
+/* Große Bildschirme: Ist der Block breit genug, steht die Hilfe als Spalte neben dem Inhalt statt
+   darüber; der Inhalt rückt um ihre Breite nach links und bleibt ganz sichtbar. */
+@container shell (min-width: 90rem) {
+  .app-shell:has(#seitenhilfe) > .content {
+    padding-inline-end: calc(26rem + 1.5rem);
+  }
+}
 .help-panel-head {
   display: flex;
   align-items: flex-start;
