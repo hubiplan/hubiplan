@@ -6,13 +6,11 @@ import { useMemo, useRef, useState } from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
 import { newRequestKey } from '../../api/client.ts'
 import {
-  foldName,
   showValue,
   type CompetitionDetail,
   type Scoring,
   type StandApi,
   type Starter,
-  type SyncOp,
 } from '../../api/competitions.ts'
 import { confirmDialog } from '../../components/dialog.ts'
 import { Term, Why } from '../../learning/Aids.tsx'
@@ -23,10 +21,22 @@ import { PhotoButton } from './PhotoButton.tsx'
 import type { PhotoSuggestion } from './photo.ts'
 import { TargetPad, type PadHit } from './TargetPad.tsx'
 import { scoreShot, totalText } from './targetMath.ts'
-import { describe, guestOrigin, useStandStore } from './standStore.ts'
+import { describe, useStandStore } from './standStore.ts'
 import { t } from '../../i18n/index.ts'
 import { SuggestInput } from '../../components/SuggestInput.tsx'
 import { blackShare, hitKey, hitLabel, hitName, type Hit } from './standHits.tsx'
+import {
+  findHits,
+  newStarter,
+  pointsError,
+  pointsValue,
+  refOf,
+  sameHits,
+  storedHits,
+  withoutStarter,
+  withoutValue,
+  withValue,
+} from './standLogik.ts'
 
 export function StandPanel({
   api,
@@ -86,25 +96,10 @@ export function StandPanel({
     local.generation !== undefined && (comp.generation ?? 0) !== local.generation
   const closed = (local.status ?? comp.status) === 'endgueltig'
 
-  const hits: Hit[] = useMemo(() => {
-    const q = foldName(query.trim())
-    if (!q) return []
-    const words = q.split(/\s+/)
-    const match = (name: string, extra = '') => {
-      const hay = foldName(t('{name} {extra}', { name, extra }))
-      return words.every((w) => hay.includes(w))
-    }
-    const startersHit = local.starters
-      .filter((s) => s.number === query.trim() || match(s.name, s.unit_name))
-      .slice(0, 8)
-      .map((s): Hit => ({ kind: 'starter', starter: s }))
-    const taken = new Set(local.starters.map((s) => s.membership).filter(Boolean))
-    const membersHit = local.members
-      .filter((m) => !taken.has(m.membership) && match(m.name, m.unit_name))
-      .slice(0, 8)
-      .map((m): Hit => ({ kind: 'member', member: m }))
-    return [...startersHit, ...membersHit, { kind: 'guest', name: query.trim() }]
-  }, [query, local.starters, local.members])
+  const hits: Hit[] = useMemo(
+    () => findHits(query, local.starters, local.members),
+    [query, local.starters, local.members],
+  )
 
   const target = scoring?.target_info ?? null
   const tapping = !!target && !!scoring && scoring.method !== 'frei' && !sumOnly
@@ -125,22 +120,12 @@ export function StandPanel({
     points.trim() !== '' &&
     Number(points.trim().replace(',', '.')) !== Number(photoSum)
 
-  function storedHits(s: Starter | null): PadHit[] {
-    if (!s || !scoring) return []
-    return (s.hits?.[String(scoring.id)] ?? []).map((h) => ({
-      x: Number(h.x),
-      y: Number(h.y),
-      spot: h.spot,
-      source: h.source,
-    }))
-  }
-
   function choose(hit: Hit) {
     setChosen(hit)
     setPoints('')
     setGuestClub('')
     setGuestAdult(false)
-    setPadHits(storedHits(hit.kind === 'starter' ? hit.starter : null))
+    setPadHits(storedHits(hit.kind === 'starter' ? hit.starter : null, scoring))
     setPhotoNote(null)
     setTimeout(() => pointsRef.current?.focus(), 0)
   }
@@ -165,16 +150,10 @@ export function StandPanel({
       await submitHits(target)
       return
     }
-    const value = points.trim().replace(',', '.')
-    if (value !== '' && !Number.isFinite(Number(value))) {
-      setNotice(t('Bitte eine Zahl eingeben.'))
-      return
-    }
-    const max = scoring.max_per_shot
-      ? Number(scoring.max_per_shot) * (scoring.counted_shots || scoring.shots || 0)
-      : 0
-    if (value !== '' && max && Number(value) > max) {
-      setNotice(t('Höchstens {x}.', { x: showValue(String(max), 0) }))
+    const value = pointsValue(points)
+    const error = pointsError(value, scoring)
+    if (error) {
+      setNotice(error)
       return
     }
     if (value !== '' && photoSum !== '' && Number(value) !== Number(photoSum)) {
@@ -197,7 +176,7 @@ export function StandPanel({
     let name: string
     if (chosen.kind === 'starter') {
       const s = chosen.starter
-      ref = s.key ?? s.id
+      ref = refOf(s)
       name = s.name
       const old = s.values[String(scoring.id)]
       if (old !== undefined && old !== '' && value !== '' && Number(old) !== Number(value)) {
@@ -219,13 +198,9 @@ export function StandPanel({
     }
     if (value !== '') {
       const at = new Date().toISOString()
-      push({ op: 'score', starter: ref, scoring: scoring.id, value, at }, (l) => ({
-        ...l,
-        starters: l.starters.map((s) =>
-          (s.key ?? s.id) === ref ? { ...s, values: { ...s.values, [scoring.id]: value } } : s,
-        ),
-        recent: [{ ref, name, value, at }, ...l.recent].slice(0, 10),
-      }))
+      push({ op: 'score', starter: ref, scoring: scoring.id, value, at }, (l) =>
+        withValue(l, { ref, name, value, at }, scoring.id),
+      )
       setNotice(
         t('{name}: {x} {unit_label}', {
           name,
@@ -246,38 +221,14 @@ export function StandPanel({
 
   /** Neuer Schütze: als Starter vormerken; zurück kommt der Verweis für weitere Eingaben. */
   function addStarter(c: Exclude<Hit, { kind: 'starter' }>): { ref: string; name: string } {
-    const key = newRequestKey()
-    const name = c.kind === 'member' ? c.member.name : c.name
-    const origin = guestOrigin(guestClub, comp.units)
-    const starter: Starter & { key: string } = {
-      id: 0,
-      key,
-      name,
-      club: c.kind === 'guest' ? origin.club : '',
-      guest: c.kind === 'guest',
-      adult: c.kind === 'guest' && guestAdult,
-      membership: c.kind === 'member' ? c.member.membership : null,
-      unit: c.kind === 'member' ? c.member.unit : origin.unit,
-      unit_name: c.kind === 'member' ? c.member.unit_name : origin.unit_name,
-      number: '',
-      out_of_competition: false,
-      presence: '',
-      drawn_how: '',
-      values: {},
-    }
-    const op: SyncOp =
-      c.kind === 'member'
-        ? { op: 'starter', client_key: key, membership: c.member.membership }
-        : {
-            op: 'starter',
-            client_key: key,
-            name,
-            club: origin.club,
-            adult: guestAdult,
-            unit: origin.unit,
-          }
+    const { starter, op } = newStarter(
+      c,
+      newRequestKey(),
+      { club: guestClub, adult: guestAdult },
+      comp.units,
+    )
     setLocal((l) => ({ ...l, ops: [...l.ops, op], starters: [...l.starters, starter] }))
-    return { ref: key, name }
+    return { ref: starter.key, name: starter.name }
   }
 
   async function submitHits(tm: NonNullable<typeof target>) {
@@ -287,14 +238,14 @@ export function StandPanel({
       setNotice(t('Höchstens {max} Treffer.', { max }))
       return
     }
-    const before = chosen.kind === 'starter' ? storedHits(chosen.starter) : []
-    const same =
-      before.length === padHits.length &&
-      before.every((h, i) => h.x === padHits[i].x && h.y === padHits[i].y)
+    const same = sameHits(
+      chosen.kind === 'starter' ? storedHits(chosen.starter, scoring) : [],
+      padHits,
+    )
     let ref: number | string
     let name: string
     if (chosen.kind === 'starter') {
-      ref = chosen.starter.key ?? chosen.starter.id
+      ref = refOf(chosen.starter)
       name = chosen.starter.name
     } else {
       ;({ ref, name } = addStarter(chosen))
@@ -316,19 +267,9 @@ export function StandPanel({
         source: h.source ?? ('tippen' as const),
       }))
       const samples = photoNote?.samples.length ? photoNote.samples : undefined
-      push({ op: 'hits', starter: ref, scoring: scoring.id, hits, at, samples }, (l) => ({
-        ...l,
-        starters: l.starters.map((s) =>
-          (s.key ?? s.id) === ref
-            ? {
-                ...s,
-                values: { ...s.values, [scoring.id]: value },
-                hits: { ...s.hits, [scoring.id]: hits },
-              }
-            : s,
-        ),
-        recent: value ? [{ ref, name, value, at }, ...l.recent].slice(0, 10) : l.recent,
-      }))
+      push({ op: 'hits', starter: ref, scoring: scoring.id, hits, at, samples }, (l) =>
+        withValue(l, { ref, name, value, at }, scoring.id, hits),
+      )
       setNotice(
         value
           ? t('{name}: {x} {unit_label}', {
@@ -363,15 +304,11 @@ export function StandPanel({
       confirmLabel: t('Löschen'),
     })
     if (!ok) return
-    const ref = s.key ?? s.id
+    const ref = refOf(s)
     const at = new Date().toISOString()
-    push({ op: 'score', starter: ref, scoring: scoring.id, value: null, at }, (l) => ({
-      ...l,
-      starters: l.starters.map((x) =>
-        (x.key ?? x.id) === ref ? { ...x, values: { ...x.values, [scoring.id]: '' } } : x,
-      ),
-      recent: l.recent.filter((r) => r.ref !== ref),
-    }))
+    push({ op: 'score', starter: ref, scoring: scoring.id, value: null, at }, (l) =>
+      withoutValue(l, ref, scoring.id),
+    )
     setNotice(t('Wert von {name} gelöscht.', { name: s.name }))
     backToSearch()
   }
@@ -384,12 +321,8 @@ export function StandPanel({
       confirmLabel: t('Entfernen'),
     })
     if (!ok) return
-    const ref = s.key ?? s.id
-    push({ op: 'starter_delete', starter: ref }, (l) => ({
-      ...l,
-      starters: l.starters.filter((x) => (x.key ?? x.id) !== ref),
-      recent: l.recent.filter((r) => r.ref !== ref),
-    }))
+    const ref = refOf(s)
+    push({ op: 'starter_delete', starter: ref }, (l) => withoutStarter(l, ref))
     setNotice(t('{name} entfernt.', { name: s.name }))
     backToSearch()
   }
