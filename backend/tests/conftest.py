@@ -1,4 +1,6 @@
 import os
+import signal
+import threading
 
 import pytest
 from django.conf import settings as django_settings
@@ -33,6 +35,52 @@ def pytest_collection_modifyitems(config, items):
             items[:] = [item for item in items if item not in weg]
 
 
+# Zeitgrenze je Testschritt (Aufbau, Test, Abbau): Ein hängender Test (etwa eine Sperre in
+# PostgreSQL) schlägt so nach wenigen Minuten fehl, statt den Merge-Zug stundenlang zu halten.
+# Migrationstests migrieren hin und zurück und brauchen bis rund 20 Minuten. 0 schaltet ab.
+ZEITGRENZE = int(os.environ.get("TEST_ZEITGRENZE", "600"))
+ZEITGRENZE_MIGRATION = int(os.environ.get("TEST_ZEITGRENZE_MIGRATION", "2400"))
+
+
+def _mit_zeitgrenze(item):
+    grenze = ZEITGRENZE_MIGRATION if item.get_closest_marker("migration") else ZEITGRENZE
+    if grenze <= 0 or not hasattr(signal, "SIGALRM"):
+        return None
+    if threading.current_thread() is not threading.main_thread():
+        return None
+
+    def abbrechen(signum, frame):
+        pytest.fail(f"Zeitgrenze von {grenze} s überschritten (TEST_ZEITGRENZE)", pytrace=True)
+
+    alt = signal.signal(signal.SIGALRM, abbrechen)
+    signal.alarm(grenze)
+    return alt
+
+
+def _zeitgrenze_aus(alt):
+    if alt is not None:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, alt)
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_setup(item):
+    alt = _mit_zeitgrenze(item)
+    try:
+        return (yield)
+    finally:
+        _zeitgrenze_aus(alt)
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_call(item):
+    alt = _mit_zeitgrenze(item)
+    try:
+        return (yield)
+    finally:
+        _zeitgrenze_aus(alt)
+
+
 # Zeilen aus Datenmigrationen (z. B. die Plattform-Organisation). Tests mit
 # transaction=True leeren am Ende alle Tabellen; danach fehlen diese Zeilen den folgenden
 # Tests im selben Worker, und deren Ergebnis hinge von der Reihenfolge ab.
@@ -62,7 +110,11 @@ def _migrationsdaten_merken(django_db_setup, django_db_blocker):
 
 @pytest.hookimpl(wrapper=True)
 def pytest_runtest_teardown(item, nextitem):
-    result = yield
+    alt = _mit_zeitgrenze(item)
+    try:
+        result = yield
+    finally:
+        _zeitgrenze_aus(alt)
     marker = item.get_closest_marker("django_db")
     transactional = (marker and marker.kwargs.get("transaction")) or (
         "transactional_db" in getattr(item, "fixturenames", ())

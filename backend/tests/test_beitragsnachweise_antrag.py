@@ -37,7 +37,14 @@ def test_antrag_mit_ermaessigung_und_nachweis(club):
     c = club["client"]
     base = f"/api/orgs/{org.pk}/admission/{app.pk}/"
     detail = c.get(base).json()
-    assert detail["fee_proof"]["files"][0]["precheck"]["level"] in ("green", "yellow", "red")
+    datei = detail["fee_proof"]["files"][0]
+    assert datei["precheck"]["level"] in ("green", "yellow", "red")
+    res = c.get(f"{base}proofs/{datei['id']}/")
+    assert res.status_code == 200, res.content
+    assert b"".join(res.streaming_content).startswith(b"%PDF")
+    assert res["Cache-Control"] == "private, no-store"
+    assert c.get(f"{base}proofs/{datei['id'] + 999}/").status_code == 404
+    assert Client().get(f"{base}proofs/{datei['id']}/").status_code in (401, 403)
     res = c.post(f"{base}accept/", {"invite": False}, "application/json")
     assert res.status_code == 200, res.content
     app.refresh_from_db()

@@ -7,12 +7,12 @@ Zustimmen dürfen zusätzlich alle, die die Regel des Vereins nennt (admission/r
 from __future__ import annotations
 
 from django.db import transaction
-from django.http import HttpResponse
+from django.http import FileResponse, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers, status
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -21,6 +21,7 @@ from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
 from access.models import Role
 from audit.log import record
 from billing.sepa import masked_iban
+from core.virenscan import ensure_released
 from customfields.definitions import definitions_for
 from feeproofs import admission as proof_admission
 from members import services as member_services
@@ -488,6 +489,29 @@ class PdfView(ApplicationDetailView):
             content = render(app)
         response = HttpResponse(content, content_type="application/pdf")
         response["Content-Disposition"] = f'inline; filename="mitgliedsantrag-{app.number}.pdf"'
+        return response
+
+
+class ProofFileView(ApplicationDetailView):
+    """Nachweis zur gewählten Ermäßigung ansehen. Wie die Nachweise in der Mitgliederakte nur
+    für Personen, die Mitglieder bearbeiten dürfen (die Dateien sind oft Bescheinigungen)."""
+
+    http_method_names = ["get", "options"]
+    read_permission = MEMBERS_EDIT
+
+    def get(self, request, org_id: int, pk: int, proof_pk: int):
+        proof = get_object_or_404(self.get_app(pk).fee_proofs, pk=proof_pk)
+        if not proof.file:
+            raise NotFound()
+        ensure_released(proof.file)
+        response = FileResponse(
+            proof.file.open("rb"),
+            content_type=proof.content_type,
+            as_attachment=False,
+            filename=proof.file_name or "nachweis",
+        )
+        response["Cache-Control"] = "private, no-store"
+        response["X-Content-Type-Options"] = "nosniff"
         return response
 
 

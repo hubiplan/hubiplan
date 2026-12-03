@@ -296,10 +296,9 @@ Protokoll), Mitgliederbereich und Aufnahme und aus `backend/tests/feldabgleich_u
 (gefüllt von `feldabgleich_uebrige_fuelle.py`) die übrigen: Webseite, Anmeldungen, Spenden,
 Geschäftspartner, Bank, E-Rechnungen, Export und Import, Beitragsnachweise, Impressum,
 Briefbogen, Module, Konto, Sitzung, Sprache, Lernen, KI-Verbindungen, Ämter, Konten,
-Befähigungen, Statistik, Fotos, Datenübernahme, Geräte, Verbund, Nextcloud, Meldeergebnisse und
-Anmeldung. Damit hat jede Datei unter `frontend/src/api/` mit Antworten vom Server ihren Abgleich,
-außer `publicRsvp.ts` (Rückmeldung über einen Link aus der Einladung) und `security.ts`
-(Plattformverwaltung). Ein Bereich gehört zu
+Befähigungen, Statistik, Fotos, Datenübernahme, Geräte, Verbund, Nextcloud, Meldeergebnisse,
+Anmeldung, Rückmeldung per Link aus der Einladung und Plattform › Sicherheit. Damit hat jede
+Datei unter `frontend/src/api/` mit Antworten vom Server ihren Abgleich. Ein Bereich gehört zu
 genau einer Datei unter `frontend/src/api/`; der Typ einer Antwort ist dort ein benannter,
 exportierter Typ. Nach einer Änderung an diesen Antworten:
 

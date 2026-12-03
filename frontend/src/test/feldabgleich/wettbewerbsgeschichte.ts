@@ -7,7 +7,7 @@ import type { Award, Grant, MemberHistory, PortalHistory, Series, SeriesArchive,
 export const archiv: (SeriesArchive)[] = [
  {
   "description": "",
-  "id": 142,
+  "id": 471,
   "name": "Korpspokal",
   "on_website": true,
   "records": [
@@ -15,7 +15,7 @@ export const archiv: (SeriesArchive)[] = [
     "counted_shots": 10,
     "name": "Mia Erdachtberg",
     "scoring": "Einzelwertung",
-    "starter": 8165,
+    "starter": 25478,
     "unit_label": "Ringe",
     "value_text": "100",
     "year": 2026
@@ -32,34 +32,58 @@ export const archiv: (SeriesArchive)[] = [
   ],
   "titles": [
    {
-    "competition": 531,
+    "competition": 1757,
     "competition_title": "Korpspokalschießen 2026",
     "dignity": null,
     "dignity_name": "",
     "dignity_state": "",
     "full_title": "Korpspokalsieger 2026",
-    "id": 102,
+    "id": 422,
     "item": "",
     "manual": false,
-    "membership": 43343,
+    "membership": 109672,
     "name": "Mia Erdachtberg",
     "note": "",
     "place": null,
     "reign": null,
     "scoring_name": "",
-    "series": 142,
+    "series": 471,
     "title": "Korpspokalsieger",
-    "trophy": 102,
+    "trophy": 422,
     "trophy_name": "Korpspokal",
     "unit": null,
     "value_text": "",
     "year": 2026
+   },
+   {
+    "competition": null,
+    "competition_title": "",
+    "dignity": null,
+    "dignity_name": "",
+    "dignity_state": "",
+    "full_title": "Vereinsmeister 2023",
+    "id": 423,
+    "item": "",
+    "manual": true,
+    "membership": 109672,
+    "name": "Mia Erdachtberg",
+    "note": "",
+    "place": 2,
+    "reign": null,
+    "scoring_name": "Luftgewehr",
+    "series": 471,
+    "title": "Vereinsmeister",
+    "trophy": null,
+    "trophy_name": "",
+    "unit": null,
+    "value_text": "385 Ringe",
+    "year": 2023
    }
   ],
   "units": [
    {
     "name": "Artilleriekorps",
-    "unit": 4430,
+    "unit": 11661,
     "years": [
      {
       "place": 7,
@@ -75,7 +99,7 @@ export const archiv: (SeriesArchive)[] = [
    },
    {
     "name": "Grenadierkorps",
-    "unit": 4418,
+    "unit": 11649,
     "years": [
      {
       "place": 1,
@@ -91,7 +115,7 @@ export const archiv: (SeriesArchive)[] = [
    },
    {
     "name": "Jägerkorps",
-    "unit": 4422,
+    "unit": 11653,
     "years": [
      {
       "place": 6,
@@ -107,7 +131,7 @@ export const archiv: (SeriesArchive)[] = [
    },
    {
     "name": "Reiterkorps",
-    "unit": 4433,
+    "unit": 11664,
     "years": [
      {
       "place": 2,
@@ -123,7 +147,7 @@ export const archiv: (SeriesArchive)[] = [
    },
    {
     "name": "Scheibenschützen",
-    "unit": 4436,
+    "unit": 11667,
     "years": [
      {
       "place": 3,
@@ -139,7 +163,7 @@ export const archiv: (SeriesArchive)[] = [
    },
    {
     "name": "Schützenlust",
-    "unit": 4427,
+    "unit": 11658,
     "years": [
      {
       "place": 4,
@@ -155,7 +179,7 @@ export const archiv: (SeriesArchive)[] = [
    },
    {
     "name": "Tambourkorps Musterstadt",
-    "unit": 4439,
+    "unit": 11670,
     "years": [
      {
       "place": 5,
@@ -174,7 +198,7 @@ export const archiv: (SeriesArchive)[] = [
   "web_slug_auto": true,
   "years": [
    {
-    "competition": 531,
+    "competition": 1757,
     "date": "2026-05-16",
     "status": "endgueltig",
     "title": "Korpspokalschießen 2026",
@@ -187,7 +211,7 @@ export const archiv: (SeriesArchive)[] = [
         "membership": null,
         "name": "Mia Erdachtberg",
         "place": 1,
-        "starter": 8165,
+        "starter": 25478,
         "unit": null,
         "unit_name": "",
         "value_text": "100"
@@ -196,8 +220,8 @@ export const archiv: (SeriesArchive)[] = [
         "membership": null,
         "name": "Oskar Beispielhoff",
         "place": 2,
-        "starter": 8147,
-        "unit": 4427,
+        "starter": 25460,
+        "unit": 11658,
         "unit_name": "Schützenlust",
         "value_text": "99"
        },
@@ -205,8 +229,8 @@ export const archiv: (SeriesArchive)[] = [
         "membership": null,
         "name": "Gregor Erdachtberg",
         "place": 3,
-        "starter": 8153,
-        "unit": 4433,
+        "starter": 25466,
+        "unit": 11664,
         "unit_name": "Reiterkorps",
         "value_text": "97"
        },
@@ -214,8 +238,8 @@ export const archiv: (SeriesArchive)[] = [
         "membership": null,
         "name": "Rita Fiktiwski",
         "place": 3,
-        "starter": 8161,
-        "unit": 4439,
+        "starter": 25474,
+        "unit": 11670,
         "unit_name": "Tambourkorps Musterstadt",
         "value_text": "97"
        }
@@ -231,7 +255,7 @@ export const archiv: (SeriesArchive)[] = [
         "name": "Grenadierkorps",
         "place": 1,
         "starter": null,
-        "unit": 4418,
+        "unit": 11649,
         "unit_name": "",
         "value_text": "275"
        },
@@ -240,7 +264,7 @@ export const archiv: (SeriesArchive)[] = [
         "name": "Reiterkorps",
         "place": 2,
         "starter": null,
-        "unit": 4433,
+        "unit": 11664,
         "unit_name": "",
         "value_text": "273"
        },
@@ -249,7 +273,7 @@ export const archiv: (SeriesArchive)[] = [
         "name": "Scheibenschützen",
         "place": 3,
         "starter": null,
-        "unit": 4436,
+        "unit": 11667,
         "unit_name": "",
         "value_text": "272"
        }
@@ -260,7 +284,7 @@ export const archiv: (SeriesArchive)[] = [
     "year": 2026
    },
    {
-    "competition": 530,
+    "competition": 1756,
     "date": "2025-05-16",
     "status": "endgueltig",
     "title": "Korpspokalschießen 2025",
@@ -273,8 +297,8 @@ export const archiv: (SeriesArchive)[] = [
         "membership": null,
         "name": "Paul Entwurfner",
         "place": 1,
-        "starter": 8125,
-        "unit": 4433,
+        "starter": 25438,
+        "unit": 11664,
         "unit_name": "Reiterkorps",
         "value_text": "98"
        },
@@ -282,8 +306,8 @@ export const archiv: (SeriesArchive)[] = [
         "membership": null,
         "name": "Eva Musterkötter",
         "place": 2,
-        "starter": 8126,
-        "unit": 4433,
+        "starter": 25439,
+        "unit": 11664,
         "unit_name": "Reiterkorps",
         "value_text": "95"
        },
@@ -291,8 +315,8 @@ export const archiv: (SeriesArchive)[] = [
         "membership": null,
         "name": "Klara Probandt",
         "place": 2,
-        "starter": 8117,
-        "unit": 4427,
+        "starter": 25430,
+        "unit": 11658,
         "unit_name": "Schützenlust",
         "value_text": "95"
        }
@@ -308,7 +332,7 @@ export const archiv: (SeriesArchive)[] = [
         "name": "Reiterkorps",
         "place": 1,
         "starter": null,
-        "unit": 4433,
+        "unit": 11664,
         "unit_name": "",
         "value_text": "269"
        },
@@ -317,7 +341,7 @@ export const archiv: (SeriesArchive)[] = [
         "name": "Schützenlust",
         "place": 2,
         "starter": null,
-        "unit": 4427,
+        "unit": 11658,
         "unit_name": "",
         "value_text": "262"
        },
@@ -326,7 +350,7 @@ export const archiv: (SeriesArchive)[] = [
         "name": "Tambourkorps Musterstadt",
         "place": 3,
         "starter": null,
-        "unit": 4439,
+        "unit": 11670,
         "unit_name": "",
         "value_text": "256"
        }
@@ -348,32 +372,54 @@ export const eigene: (PortalHistory)[] = [
  {
   "grants": [
    {
-    "competition": 531,
+    "competition": 1757,
     "competition_title": "Korpspokalschießen 2026",
     "dignity": null,
     "dignity_name": "",
     "dignity_state": "",
     "full_title": "Korpspokalsieger 2026",
-    "id": 102,
+    "id": 422,
     "item": "",
     "manual": false,
     "name": "Mia Erdachtberg",
     "note": "",
     "place": null,
     "scoring_name": "",
-    "series": 142,
+    "series": 471,
     "title": "Korpspokalsieger",
-    "trophy": 102,
+    "trophy": 422,
     "trophy_name": "Korpspokal",
     "unit": null,
     "value_text": "",
     "year": 2026
+   },
+   {
+    "competition": null,
+    "competition_title": "",
+    "dignity": null,
+    "dignity_name": "",
+    "dignity_state": "",
+    "full_title": "Vereinsmeister 2023",
+    "id": 423,
+    "item": "",
+    "manual": true,
+    "name": "Mia Erdachtberg",
+    "note": "",
+    "place": 2,
+    "scoring_name": "Luftgewehr",
+    "series": 471,
+    "title": "Vereinsmeister",
+    "trophy": null,
+    "trophy_name": "",
+    "unit": null,
+    "value_text": "385 Ringe",
+    "year": 2023
    }
   ],
   "starts": [
    {
-    "competition": 533,
-    "date": "2026-12-02",
+    "competition": 1759,
+    "date": "2026-12-03",
     "own": true,
     "results": [
      {
@@ -390,7 +436,7 @@ export const eigene: (PortalHistory)[] = [
     "unit_name": ""
    },
    {
-    "competition": 531,
+    "competition": 1757,
     "date": "2026-05-16",
     "own": true,
     "results": [
@@ -416,34 +462,58 @@ export const mitglied: (MemberHistory)[] = [
   "can_open": true,
   "grants": [
    {
-    "competition": 531,
+    "competition": 1757,
     "competition_title": "Korpspokalschießen 2026",
     "dignity": null,
     "dignity_name": "",
     "dignity_state": "",
     "full_title": "Korpspokalsieger 2026",
-    "id": 102,
+    "id": 422,
     "item": "",
     "manual": false,
-    "membership": 43343,
+    "membership": 109672,
     "name": "Mia Erdachtberg",
     "note": "",
     "place": null,
     "reign": null,
     "scoring_name": "",
-    "series": 142,
+    "series": 471,
     "title": "Korpspokalsieger",
-    "trophy": 102,
+    "trophy": 422,
     "trophy_name": "Korpspokal",
     "unit": null,
     "value_text": "",
     "year": 2026
+   },
+   {
+    "competition": null,
+    "competition_title": "",
+    "dignity": null,
+    "dignity_name": "",
+    "dignity_state": "",
+    "full_title": "Vereinsmeister 2023",
+    "id": 423,
+    "item": "",
+    "manual": true,
+    "membership": 109672,
+    "name": "Mia Erdachtberg",
+    "note": "",
+    "place": 2,
+    "reign": null,
+    "scoring_name": "Luftgewehr",
+    "series": 471,
+    "title": "Vereinsmeister",
+    "trophy": null,
+    "trophy_name": "",
+    "unit": null,
+    "value_text": "385 Ringe",
+    "year": 2023
    }
   ],
   "starts": [
    {
-    "competition": 533,
-    "date": "2026-12-02",
+    "competition": 1759,
+    "date": "2026-12-03",
     "own": true,
     "results": [
      {
@@ -460,7 +530,7 @@ export const mitglied: (MemberHistory)[] = [
     "unit_name": ""
    },
    {
-    "competition": 531,
+    "competition": 1757,
     "date": "2026-05-16",
     "own": true,
     "results": [
@@ -487,18 +557,18 @@ export const pokale: (Trophy[])[] = [
    "description": "Silber",
    "holders": [
     {
-     "competition": 531,
-     "id": 102,
+     "competition": 1757,
+     "id": 422,
      "kept": false,
      "manual": false,
-     "membership": 43343,
+     "membership": 109672,
      "name": "Mia Erdachtberg",
      "streak": 1,
      "unit": null,
      "year": 2026
     }
    ],
-   "id": 102,
+   "id": 422,
    "is_archived": false,
    "keep_after": null,
    "name": "Korpspokal",
@@ -513,7 +583,7 @@ export const reihen: (Series[])[] = [
   {
    "competition_count": 2,
    "description": "",
-   "id": 142,
+   "id": 471,
    "name": "Korpspokal",
    "on_website": true,
    "web_slug": "korpspokal",
@@ -525,28 +595,52 @@ export const reihen: (Series[])[] = [
 export const titel: (Grant[])[] = [
  [
   {
-   "competition": 531,
+   "competition": 1757,
    "competition_title": "Korpspokalschießen 2026",
    "dignity": null,
    "dignity_name": "",
    "dignity_state": "",
    "full_title": "Korpspokalsieger 2026",
-   "id": 102,
+   "id": 422,
    "item": "",
    "manual": false,
-   "membership": 43343,
+   "membership": 109672,
    "name": "Mia Erdachtberg",
    "note": "",
    "place": null,
    "reign": null,
    "scoring_name": "",
-   "series": 142,
+   "series": 471,
    "title": "Korpspokalsieger",
-   "trophy": 102,
+   "trophy": 422,
    "trophy_name": "Korpspokal",
    "unit": null,
    "value_text": "",
    "year": 2026
+  },
+  {
+   "competition": null,
+   "competition_title": "",
+   "dignity": null,
+   "dignity_name": "",
+   "dignity_state": "",
+   "full_title": "Vereinsmeister 2023",
+   "id": 423,
+   "item": "",
+   "manual": true,
+   "membership": 109672,
+   "name": "Mia Erdachtberg",
+   "note": "",
+   "place": 2,
+   "reign": null,
+   "scoring_name": "Luftgewehr",
+   "series": 471,
+   "title": "Vereinsmeister",
+   "trophy": null,
+   "trophy_name": "",
+   "unit": null,
+   "value_text": "385 Ringe",
+   "year": 2023
   }
  ]
 ]

@@ -12,6 +12,11 @@ org_patterns = [
     path("admission/kiosk/<int:pk>/", views.KioskDetailView.as_view(), name="admission-kiosk-link"),
     path("admission/<int:pk>/", views.ApplicationDetailView.as_view(), name="admission-detail"),
     path("admission/<int:pk>/pdf/", views.PdfView.as_view(), name="admission-pdf"),
+    path(
+        "admission/<int:pk>/proofs/<int:proof_pk>/",
+        views.ProofFileView.as_view(),
+        name="admission-proof",
+    ),
     path("admission/<int:pk>/<str:action>/", views.ActionView.as_view(), name="admission-action"),
 ]
 

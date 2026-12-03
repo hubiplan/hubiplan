@@ -14,6 +14,7 @@ from .feldabgleich_rest import _als, _lesen
 def webseite() -> dict[str, tuple[str, list]]:
     club, client, _mitglied, access, hole = _lesen("website/")
     fuelle.webseite(client, club)
+    fuelle.einwilligungen(client, club, access.membership_id)
     texte = hole("texts/")
     bilder = hole("images/")
     alben = hole("albums/")
@@ -308,6 +309,37 @@ def anmeldung() -> dict[str, tuple[str, list]]:
     }
 
 
+def rueckmeldelink() -> dict[str, tuple[str, list]]:
+    """Rückmeldeseite hinter dem Link aus der Mail (ohne Anmeldung)."""
+    from django.test import Client
+
+    club, client, _mitglied, access, _hole = _lesen()
+    voll, abgesagt = fuelle.rueckmeldelink(client, club, access)
+    gast = Client()
+    return {
+        "rueckmeldung": (
+            "PublicRsvp",
+            [_als(gast, f"/api/public/rsvp/{voll}/"), _als(gast, f"/api/public/rsvp/{abgesagt}/")],
+        ),
+    }
+
+
+def sicherheit() -> dict[str, tuple[str, list]]:
+    """Plattform › Sicherheit: Meldungen über Verstöße gegen die Inhaltsregeln und Köder."""
+    from django.test import override_settings
+
+    club, client, _mitglied, _access, _hole = _lesen()
+    with override_settings(INBOUND_DOMAINS=["verteiler.example"]):
+        plattform = fuelle.sicherheit()
+        koeder = _als(plattform, "/api/platform/decoys/")["decoys"][0]
+        # Abruf der Nummer des Köders in einem Verein löst aus
+        assert client.get(f"/api/orgs/{club.pk}/members/{koeder['id']}/").status_code == 404
+        return {
+            "meldungen": ("CspState", [_als(plattform, "/api/platform/csp-reports/")]),
+            "koeder": ("DecoyState", [_als(plattform, "/api/platform/decoys/")]),
+        }
+
+
 BEREICHE = {
     "webseite": ("../../api/website.ts", webseite),
     "anmeldungen": ("../../api/registrations.ts", anmeldungen),
@@ -336,10 +368,14 @@ BEREICHE = {
     "nextcloud": ("../../api/nextcloud.ts", nextcloud),
     "meldeergebnisse": ("../../api/entryResults.ts", meldeergebnisse),
     "anmeldung": ("../../api/auth.ts", anmeldung),
+    "rueckmeldelink": ("../../api/publicRsvp.ts", rueckmeldelink),
+    "sicherheit": ("../../api/security.ts", sicherheit),
 }
 
 # Felder ohne Beispiel, mit Grund (siehe OHNE_BEISPIEL in tests/feldabgleich.py)
 OHNE_BEISPIEL: dict[str, dict[str, str]] = {
+    "rueckmeldelink": {},
+    "sicherheit": {},
     "webseite": {
         "album[].images[].department": "Bild des Vereins, keiner Untereinheit",
         "album[].images[].department_name": "Bild des Vereins, keiner Untereinheit",
@@ -366,8 +402,6 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "chronik[].text.timeline": "kein Beispiel im Demoverein",
         "designpakete[]": "keine Einträge im Demoverein",
         "dokumente[]": "keine Einträge im Demoverein",
-        "einwilligungen[].categories[].history": "kein Beispiel im Demoverein",
-        "einwilligungen[].categories[].since": "kein Beispiel im Demoverein",
         "social_beitraege[][].comment_count": "kein Kanal für soziale Medien verbunden",
         "social_beitraege[][].comments": "kein Kanal für soziale Medien verbunden",
         "social_beitraege[][].like_count": "kein Kanal für soziale Medien verbunden",
@@ -427,39 +461,21 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
     "anmeldungen": {
         "einchecken[].participants[].bookings": "keine Buchungen der Veranstaltung",
         "einchecken[].participants[].checked_in_at": "erst nach späterem Schritt",
-        "material[].materials": "kein Beispiel im Demoverein",
         "mitglied[].mine[].bookings": "keine Buchungen der Veranstaltung",
-        "mitglied[].mine[].cancelled_at": "nichts storniert oder abgesagt",
         "mitglied[].mine[].fee_invoice": "kein Beispiel im Demoverein",
-        "mitglied[].mine[].free_cancel_until": "kein Beispiel im Demoverein",
-        "mitglied[].mine[].moved_up_at": "erst nach späterem Schritt",
         "mitglied[].mine[].participants[].bookings": "keine Buchungen der Veranstaltung",
         "mitglied[].mine[].participants[].guardians": "kein Minderjähriger",
-        "mitglied[].mine[].waitlist_position": "kein Beispiel im Demoverein",
-        "mitglied[].offer.prices[].current.remaining": "kein Beispiel im Demoverein",
-        "mitglied[].offer.prices[].next.until_date": "kein Beispiel im Demoverein",
         "mitglied[].offer.public_url": "kein Beispiel im Demoverein",
-        "scanlinks[].links[].addon_id": "kein Beispiel im Demoverein",
         "scanlinks[].links[].last_used_at": "erst nach späterem Schritt",
-        "scanlinks[].links[].material_id": "kein Beispiel im Demoverein",
-        "scanlinks[].materials": "kein Beispiel im Demoverein",
-        "vorstand[].offer.prices[].current.remaining": "kein Beispiel im Demoverein",
-        "vorstand[].offer.prices[].next.until_date": "kein Beispiel im Demoverein",
-        "vorstand[].offer.public_url": "kein Beispiel im Demoverein",
-        "vorstand[].qualification_kinds": "kein Beispiel im Demoverein",
         "vorstand[].registrations[].bookings": "keine Buchungen der Veranstaltung",
-        "vorstand[].registrations[].cancelled_at": "nichts storniert oder abgesagt",
         "vorstand[].registrations[].club_id": "Dachverband",
         "vorstand[].registrations[].confirmation_sent_at": "erst nach späterem Schritt",
         "vorstand[].registrations[].fee_invoice": "kein Beispiel im Demoverein",
-        "vorstand[].registrations[].free_cancel_until": "kein Beispiel im Demoverein",
         "vorstand[].registrations[].health_consent_at": "erst nach späterem Schritt",
-        "vorstand[].registrations[].moved_up_at": "erst nach späterem Schritt",
         "vorstand[].registrations[].participants[].bookings": "keine Buchungen der Veranstaltung",
         "vorstand[].registrations[].participants[].checked_in_at": "erst nach späterem Schritt",
         "vorstand[].registrations[].participants[].guardians": "kein Minderjähriger",
         "vorstand[].registrations[].payment_confirmed_at": "kein Beispiel im Demoverein",
-        "vorstand[].registrations[].waitlist_position": "kein Beispiel im Demoverein",
     },
     "spenden": {
         "bescheinigungen[].next": "nur eine Seite",
