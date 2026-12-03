@@ -3,7 +3,7 @@
 // Pfeiltasten), blendet sie aus und ändert an der Ecke Breite und Höhe. Das Raster hat zwölf
 // Spalten und feine Zeilen, so rutschen Blöcke in Lücken nach. Die Anordnung gilt je
 // Arbeitsbereich; ohne eigene gilt der Standard (homeLayout.ts).
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from 'react'
 import { homeActionsApi } from '../../api/homeActions.ts'
 import type { HomeActionsData, HomeActionsUpdate } from '../../api/homeActions.ts'
@@ -44,6 +44,8 @@ const GAP_ROWS = 2
 const KEY_ROWS = 4
 /** Breiten zur Auswahl: ¼, ⅓, ½, ⅔, ¾, ganz */
 const WIDTHS = [3, 4, 6, 8, 9, 12]
+/** Ab dieser Rasterbreite (rem) stehen halbe Blöcke als Drittel (große Bildschirme, Ralf 03.12.2026) */
+export const DRITTEL_AB = 84
 
 function rowPx(): number {
   const size = parseFloat(getComputedStyle(document.documentElement).fontSize)
@@ -99,6 +101,13 @@ export function HomeBoard({
   // Gemessene Höhe (in Rasterzeilen) jedes Blocks samt Leiste; daraus folgt sein Platz im Raster
   const [spans, setSpans] = useState<Record<string, number>>({})
   const grid = useRef<HTMLDivElement | null>(null)
+  const [gridEl, setGridEl] = useState<HTMLDivElement | null>(null)
+  // Sehr breites Raster (ab DRITTEL_AB rem): halbe Blöcke stehen als Drittel nebeneinander
+  const [drittel, setDrittel] = useState(false)
+  const gridRef = useCallback((el: HTMLDivElement | null) => {
+    grid.current = el
+    setGridEl(el)
+  }, [])
   const boxes = useRef(new Map<string, HTMLElement>())
   const inners = useRef(new Map<string, HTMLElement>())
   const contents = useRef(new Map<string, HTMLElement>())
@@ -134,6 +143,14 @@ export function HomeBoard({
       observer.current = null
     }
   }, [])
+
+  useEffect(() => {
+    if (!gridEl || typeof ResizeObserver === 'undefined') return
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+    const ro = new ResizeObserver(() => setDrittel(gridEl.clientWidth >= DRITTEL_AB * rem))
+    ro.observe(gridEl)
+    return () => ro.disconnect()
+  }, [gridEl])
 
   // Pfeiltasten: Fokus bleibt auf dem Griff bzw. der Ecke des Blocks
   useLayoutEffect(() => {
@@ -380,7 +397,17 @@ export function HomeBoard({
       <p className="sr-only" aria-live="polite">
         {announce}
       </p>
-      <div ref={grid} className={editing ? 'tiles home-grid home-grid-editing' : 'tiles home-grid'}>
+      <div
+        ref={gridRef}
+        className={[
+          'tiles home-grid',
+          editing && 'home-grid-editing',
+          // beim Anpassen gelten die eingestellten Breiten, damit Ziehen und Auswahl stimmen
+          drittel && !editing && 'home-grid-drittel',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
         {shown.map((b) => {
           const style = {
             '--home-cols': b.cols,
