@@ -7,9 +7,10 @@ class BookingsConfig(AppConfig):
     verbose_name = "Buchungen"
 
     def ready(self):
-        from . import auskunft, loeschung, open_tasks
+        from . import auskunft, loeschung, material, open_tasks
 
         auskunft.register()
+        material.register()
         loeschung.register()
         open_tasks.register()
         from django.db.models.signals import post_save

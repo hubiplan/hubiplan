@@ -4,7 +4,9 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework import serializers
 
-from . import access
+from organizations import facts
+
+from . import access, anschluesse
 from .models import FACILITY_TYPES, OWNERSHIP
 
 
@@ -13,9 +15,7 @@ class LaneInput(serializers.Serializer):
     count = serializers.IntegerField(min_value=1, max_value=500)
 
     def validate_facility(self, value):
-        from competitions.targets import FACILITIES
-
-        if value not in FACILITIES:
+        if value not in facts.ask("competitions.facilities"):
             raise serializers.ValidationError(_("Bitte gültige Schießmöglichkeiten wählen."))
         return value
 
@@ -57,11 +57,7 @@ class ItemInput(serializers.Serializer):
         item = self.context.get("item")
         scope = self.context["scope"]
         if data.get("booking_rules"):
-            from bookings.rules import RulesInput
-
-            form = RulesInput(data=data["booking_rules"])
-            form.is_valid(raise_exception=True)
-            data["booking_rules"] = dict(form.validated_data)
+            data["booking_rules"] = anschluesse.belegung().validate_rules(data["booking_rules"])
         kind = item.kind if item else self.context.get("kind", getattr(scope, "kind", "material"))
         current = {key: getattr(item, key) for key in ["location_kind", "purpose"]} if item else {}
         location_kind = data.get("location_kind", current.get("location_kind"))

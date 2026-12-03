@@ -251,3 +251,11 @@ def test_bezuege_der_aufgaben_sind_angemeldet():
 
     assert set(bezuege._links) == {"material"}
     assert set(bezuege._fields) == {"music_url"}
+
+
+def test_anschluesse_am_material_sind_angemeldet():
+    # Fehlte die Musik, ließe sich ausgeliehenes Material löschen und endgültig entfernen
+    from materials import anschluesse
+
+    assert set(anschluesse._lent) == {"music"}
+    assert anschluesse.belegung() is not None
