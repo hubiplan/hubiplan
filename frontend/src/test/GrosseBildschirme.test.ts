@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { DRITTEL_AB } from '../components/home/HomeBoard.tsx'
+import { BP_SHELL } from '../theme/breakpoints.ts'
 
 const lies = (datei: string) => readFileSync(resolve(__dirname, datei), 'utf8')
 const index = lies('../index.css')
@@ -21,6 +22,7 @@ describe('Oberfläche als mittiger Block', () => {
   it('Block mit fester Höchstbreite, mittig', () => {
     expect(theme).toMatch(/--shell-max:\s*100rem;/)
     // zweite Stufe nur nach Fensterbreite, nie je Seite
+    expect(BP_SHELL).toBe('140rem')
     expect(theme).toMatch(/@media \(min-width: 140rem\) \{\s*:root \{\s*--shell-max: 130rem;/)
     const shell = regel(index, '.app-shell')
     expect(shell).toContain('max-width: var(--shell-max)')

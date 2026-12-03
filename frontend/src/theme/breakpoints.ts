@@ -1,6 +1,7 @@
-// Drei Umbruchbreiten für die ganze Oberfläche (UX-Audit 08.11., W-20 c). CSS kann keine
-// Variablen in @media verwenden; die CSS-Dateien nehmen deshalb genau diese Werte, und
-// test/Breakpoints.test.ts prüft, dass keine weiteren dazukommen.
+// Feste Umbruchbreiten für die ganze Oberfläche (UX-Audit 08.11., W-20 c): drei für den Inhalt,
+// eine für den mittigen Block auf großen Bildschirmen. CSS kann keine Variablen in @media
+// verwenden; die CSS-Dateien nehmen deshalb genau diese Werte, und
+// test/UxAudit0811Runde3.test.tsx prüft, dass keine weiteren dazukommen.
 /** Telefon: eine Spalte, Kurzformen */
 export const BP_NARROW = '40rem'
 /** Tablet: Seitenleiste wird zum Menü */
@@ -8,7 +9,13 @@ export const BP_MEDIUM = '50rem'
 /** Großer Bildschirm: mehrspaltige Übersichten */
 export const BP_WIDE = '64rem'
 
-export const BREAKPOINTS = [BP_NARROW, BP_MEDIUM, BP_WIDE] as const
+/**
+ * Sehr großer Bildschirm: der mittige Block der Oberfläche wird breiter (zweite Stufe von
+ * --shell-max in theme.css, Ralf 03.12.2026). Nur für den Rahmen, nicht für Seiten.
+ */
+export const BP_SHELL = '140rem'
+
+export const BREAKPOINTS = [BP_NARROW, BP_MEDIUM, BP_WIDE, BP_SHELL] as const
 
 /** Ist das Fenster höchstens so breit wie die Umbruchbreite? */
 export function atMost(bp: (typeof BREAKPOINTS)[number]): boolean {
