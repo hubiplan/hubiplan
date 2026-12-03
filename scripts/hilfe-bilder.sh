@@ -53,12 +53,15 @@ docker run -d --name "$ID-db" --network "$ID" --network-alias db "$CPUS" --tmpfs
 docker run -d --name "$ID-redis" --network "$ID" --network-alias redis "$CPUS" "$REDIS_IMAGE" > /dev/null
 until docker exec "$ID-db" pg_isready -U hubiplan > /dev/null 2>&1; do sleep 1; done
 
-# Nur in diesem Wegwerf-Stand: Die Plattform-Verwaltung ruht ohne zweiten Faktor sofort; der
-# Demozugang meldet sich aber nur mit Passwort an (Bild „modul-einschalten“)
+# Nur in diesem Wegwerf-Stand: Die Demozugänge melden sich nur mit Passwort an. Ohne zweiten
+# Faktor ruhen sonst die Plattform-Verwaltung sofort und Rundschreiben, Exporte und Buchen in
+# der Frist; die Bilder sollen die Seiten so zeigen, wie sie mit zweitem Faktor aussehen
 cat > "$WORK/bilder_settings.py" <<'PY'
 from config.settings import *  # noqa: F403
 
 MFA_PLATFORM_GRACE = True
+MFA_IMMEDIATE = False
+MFA_GRACE_DAYS = 36500
 PY
 chmod 644 "$WORK/bilder_settings.py"
 docker run -d --name "$ID-backend" --network "$ID" --network-alias backend "$CPUS" \
@@ -218,6 +221,114 @@ poll = live.create_poll(meeting, item, question='Entlastung des Vorstands für d
     secret=True, office='', candidates=[])
 live.set_poll_status(poll, 'open')
 " > /dev/null
+# Erfundene Zugnamen und Beispieldaten für Leerzustände, nur in dieser Wegwerf-Datenbank.
+# seed_testdata bleibt unverändert; die Namen aus seed_testdata prüft hilfe-bilder.mjs.
+docker exec -i -e DATABASE_APP_ROLE= "$ID-backend" python manage.py shell > /dev/null <<'PY'
+import datetime
+import hashlib
+from decimal import Decimal
+
+from django.core.files.base import ContentFile
+from django.utils import timezone
+
+from access.models import RoleAssignment
+from billing.models import Invoice
+from billing.models.incoming import IncomingInvoice
+from billing.services import next_invoice_number
+from circulars.models import Circular, CircularRecipient
+from finance.models import Booking
+from helpers.models import Duty, HelperPlan, Shift, ShiftAssignment
+from memberaccess.models import PortalAccess
+from members.models import Membership
+from organizations.models import Department
+
+club = RoleAssignment.objects.get(user__email='vorstand@hubertus-grimlinghausen.test').organization
+NAMEN = [
+    'Zug Eichenlaub', 'Zug Heidekraut', 'Zug Morgenstern', 'Jungschützen', 'Musikzug Beispieldorf',
+    'Zug Birkenhain', 'Zug Lindenblatt', 'Zug Kornblume', 'Zug Mühlbach', 'Zug Steinbruch',
+    'Zug Wiesengrund', 'Zug Ahornweg', 'Zug Brunnenhof', 'Zug Haselnuss',
+]
+umbenannt = {}
+for i, dept in enumerate(Department.objects.filter(organization=club).order_by('sort_order', 'pk')):
+    umbenannt[dept.name] = NAMEN[i] if i < len(NAMEN) else f'Zug {i + 1}'
+    dept.name = umbenannt[dept.name]
+    dept.save(update_fields=['name'])
+# Buchungstexte nennen die Züge auch (Zuschuss Zugabend …)
+for booking in Booking.objects.filter(organization=club):
+    text = booking.text
+    for alt, neu in umbenannt.items():
+        text = text.replace(alt, neu)
+    if text != booking.text:
+        booking.text = text
+        booking.save(update_fields=['text'])
+
+today = timezone.localdate()
+now = timezone.now()
+members = [m for m in Membership.objects.filter(organization=club).select_related('person').order_by('pk')
+           if m.current_period() and not m.person.is_organization]
+
+# Rundschreiben des Vereins (Liste unter Rundschreiben)
+for subject, days, status in [
+    ('Arbeitseinsatz am Vereinsheim', 12, 'sent'),
+    ('Programm zum Schützenfest', 5, 'sent'),
+    ('Einladung zum Ehrenabend', 0, 'draft'),
+]:
+    c = Circular.objects.create(organization=club, subject=subject, kind='info',
+        body='Erfundenes Beispiel für die Hilfe.', status=status,
+        sent_at=now - datetime.timedelta(days=days) if status == 'sent' else None)
+    if status == 'sent':
+        for m in members[:6]:
+            CircularRecipient.objects.create(circular=c, club=club, membership=m, channel='mail',
+                status='sent', sent_at=c.sent_at)
+
+# Veröffentlichter Dienstplan mit eigenen Diensten des Mitgliedszugangs
+access = PortalAccess.objects.get(user__email='mitglied@hubertus-grimlinghausen.test')
+own = (access.membership.person.first_name + ' ' + access.membership.person.last_name).strip()
+plan = HelperPlan.objects.create(organization=club, title='Sommerfest', status='published')
+start = (now + datetime.timedelta(days=10)).replace(hour=14, minute=0, second=0, microsecond=0)
+for pos, (name, place, offsets) in enumerate([
+    ('Getränkestand', 'Festzelt', [0, 3]),
+    ('Kuchenbuffet', 'Vereinsheim', [0]),
+    ('Aufbau', 'Festplatz', [-5]),
+], start=1):
+    duty = Duty.objects.create(organization=club, plan=plan, name=name, location=place, position=pos)
+    for off in offsets:
+        shift = Shift.objects.create(organization=club, duty=duty,
+            starts_at=start + datetime.timedelta(hours=off),
+            ends_at=start + datetime.timedelta(hours=off + 3), needed=3)
+        if name in ('Getränkestand', 'Aufbau') and off in (0, -5):
+            ShiftAssignment.objects.create(organization=club, shift=shift,
+                membership_id=access.membership_id, name=own, origin='self')
+        for m in members[1:3]:
+            if m.pk != access.membership_id:
+                ShiftAssignment.objects.create(organization=club, shift=shift, membership=m,
+                    name=(m.person.first_name + ' ' + m.person.last_name).strip(), origin='self')
+
+# Offene, überfällige Rechnungen für die Mahnungen
+for i, (m, amount, overdue) in enumerate(zip(members[10:13], ['60.00', '45.00', '120.00'], [35, 28, 21])):
+    Invoice.objects.create(organization=club, recipient_kind='member', membership=m,
+        recipient_name=(m.person.first_name + ' ' + m.person.last_name).strip(),
+        date=today - datetime.timedelta(days=overdue + 14), due_date=today - datetime.timedelta(days=overdue),
+        status='open', year=today.year, number=next_invoice_number(club.pk, today.year),
+        total=Decimal(amount))
+
+# Eingangsrechnungen erfundener Lieferanten
+for i, (seller, number, payable, status) in enumerate([
+    ('Zeltverleih Muster GmbH', 'ZV-2026-117', '450.00', 'review'),
+    ('Druckerei Beispiel', 'R-8812', '89.90', 'approved'),
+    ('Getränke Musterhandel', '2026-0042', '312.40', 'review'),
+]):
+    content = f'Erfundene Rechnung {number} von {seller}'.encode()
+    inv = IncomingInvoice(organization=club, name=f'Rechnung-{number}.pdf',
+        sha256=hashlib.sha256(content).hexdigest(), content_type='application/pdf', status=status,
+        data={'seller': seller, 'number': number, 'date': str(today - datetime.timedelta(days=20 - i * 5)),
+              'due_date': str(today + datetime.timedelta(days=10 + i)), 'payable': payable, 'currency': 'EUR'})
+    inv.original.save(f'Rechnung-{number}.pdf', ContentFile(content), save=False)
+    inv.save()
+PY
+# Namen der Züge aus seed_testdata: Sie dürfen in keinem Bild stehen (Prüfung in hilfe-bilder.mjs)
+ECHTE_ZUGNAMEN=$(docker exec "$ID-backend" python -c "import django, json; django.setup(); from demodaten.management.commands.seed_testdata import ZUEGE; print(json.dumps(ZUEGE))")
+[ -n "$ECHTE_ZUGNAMEN" ] || { echo "Zugnamen aus seed_testdata nicht lesbar" >&2; exit 1; }
 echo "Backend mit Demodaten bereit"
 
 docker run -d --name "$ID-web" --network "$ID" --network-alias web "$CPUS" \
@@ -238,7 +349,7 @@ fi
 mkdir -p "$OUT_DIR"
 docker run --rm --name "$ID-pw" --network "$ID" "$CPUS" --ipc=host \
     -v "$WORK/frontend:/app" -v "$OUT_DIR:/out" -v hubiplan-npm-cache:/root/.npm \
-    -e BASE_URL=http://web:5173 -e DEMO_PASSWORD="$PASSWORD" -e OUT=/out -e DUNKEL="${HILFE_DUNKEL:+1}" -w /app/scripts \
+    -e BASE_URL=http://web:5173 -e DEMO_PASSWORD="$PASSWORD" -e OUT=/out -e DUNKEL="${HILFE_DUNKEL:+1}" -e ECHTE_ZUGNAMEN="$ECHTE_ZUGNAMEN" -w /app/scripts \
     --user "$(id -u):$(id -g)" -e HOME=/tmp -e npm_config_cache=/tmp/.npm \
     "$PW_IMAGE" sh -c "npm i --no-save --no-audit --no-fund --loglevel=error --prefix /app/scripts playwright@$PLAYWRIGHT_VERSION > /dev/null && node hilfe-bilder.mjs $*"
 if [ -n "${HILFE_DUNKEL:-}" ]; then

@@ -219,9 +219,9 @@
     },
     {
       "name": "kalender-abonnieren",
-      "zugang": "vorstand@hubertus-grimlinghausen.test",
-      "seite": "/termine",
-      "ausschnitt": ""
+      "zugang": "mitglied@hubertus-grimlinghausen.test",
+      "seite": "/termine/abo",
+      "ausschnitt": ".card-wide"
     },
     {
       "name": "rundschreiben-verschicken",
@@ -353,7 +353,7 @@
     {
       "name": "kassenpruefung-vorbereiten",
       "zugang": "vorstand@hubertus-grimlinghausen.test",
-      "seite": "/finanzen/abschluss",
+      "seite": "/finanzen/abschluss/kassenpruefung",
       "ausschnitt": ""
     },
     {
