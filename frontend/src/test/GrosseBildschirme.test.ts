@@ -51,4 +51,17 @@ describe('Oberfläche als mittiger Block', () => {
   it('Startseite ohne eigene Höchstbreite (der Block regelt die Breite)', () => {
     expect(regel(index, '.home-grid')).not.toContain('max-width')
   })
+
+  it('Schritt F: Seiten richten sich nach der Breite des Inhaltsbereichs', () => {
+    expect(regel(index, '.content')).toContain('container: inhalt / inline-size')
+    const breit = index.split('@container inhalt (min-width: 72rem)').slice(1).join('')
+    expect(breit).not.toBe('')
+    // Karten hören nicht bei 40 bzw. 64 rem auf, einzelne Felder bleiben lesbar schmal
+    expect(breit).toMatch(/\.card:not\(\.card \.card, \.login-card\) \{\s*max-width: none;/)
+    expect(breit).toContain('max-width: 48rem')
+    // Kartenfolgen paarweise im Raster (feste Plätze), höchstens zwei Spalten, nie in Karten
+    expect(breit).toContain('repeat(auto-fit, minmax(max(34rem, calc((100% - 1rem) / 2)), 1fr))')
+    expect(breit).toContain(':not(:is(.card, dialog, .modal, .side-sheet) .stack)')
+    expect(breit).not.toMatch(/[;{\s]columns:/)
+  })
 })
