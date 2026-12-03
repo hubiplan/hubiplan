@@ -107,6 +107,9 @@
      Zwei Stufen nur nach Fensterbreite (unten): 100rem mit zwei Spalten auf der Startseite,
      ab 140rem Fenster 130rem mit drei Spalten */
   --shell-max: 100rem;
+  /* Fläche neben dem Block: deutlich dunkler als die Oberfläche, hell wie dunkel */
+  --color-shell-outside: color-mix(in srgb, var(--color-bg) 84%, #000);
+  --shadow-shell: 0 0 1.5rem rgb(0 0 0 / 0.12);
   /* Rahmen der Web-Oberfläche: Bereichsleiste in Vereinsfarbe, daneben das helle Bereichsmenü */
   --rail-width: 6.75rem;
   --area-menu-width: 13.75rem;

@@ -35,9 +35,8 @@ describe('Oberfläche als mittiger Block', () => {
 
   it('Außenfläche hebt sich klar vom Block ab', () => {
     // nicht fast dieselbe Farbe wie innen (Ralf 03.12.)
-    expect(regel(index, 'html:has(.app-shell)')).toContain(
-      'background: color-mix(in srgb, var(--color-bg) 84%, #000)',
-    )
+    expect(regel(index, 'html:has(.app-shell)')).toContain('background: var(--color-shell-outside)')
+    expect(theme).toContain('--color-shell-outside: color-mix(in srgb, var(--color-bg) 84%, #000)')
     expect(regel(index, 'body:has(.app-shell)')).toContain('background: transparent')
     expect(regel(index, '.app-shell')).toContain('background: var(--color-bg)')
   })
@@ -79,5 +78,18 @@ describe('Oberfläche als mittiger Block', () => {
     // ohne Vorschau ein Stapel, damit Karten auf breiten Schirmen paarweise stehen
     expect(admin).toMatch(/!preview \? \(/)
     expect(admin).toContain('className="stack design-split-solo"')
+  })
+
+  it('Listen: Spalten eng, Anlege-Formular neben der Liste', () => {
+    const listen = index.split('Große Bildschirme, Listen (Ralf 03.12.)')[1] ?? ''
+    expect(listen).toContain('@container inhalt (min-width: 72rem)')
+    // freier Platz nur einmal am Zeilenende, nicht zwischen den Spalten
+    expect(listen).toMatch(/\.actions:last-child \{\s*width: 100%;/)
+    expect(listen).toContain('white-space: nowrap')
+    // Formular am Ende einer Seite mit Liste steht rechts daneben, Felder untereinander
+    expect(listen).toContain('.stack:has(> .card .table):has(> form.card:last-child)')
+    expect(listen).toContain('grid-template-columns: minmax(0, 1fr) minmax(24rem, 30rem)')
+    // kein verschachteltes :has (ungültig, die Regel griffe nie)
+    expect(listen).not.toMatch(/:has\([^)]*:has\(/)
   })
 })
