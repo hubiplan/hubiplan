@@ -713,10 +713,16 @@ button.tab.active {
    Menü steht als Block von höchstens --shell-max mittig; außen ein leicht abgesetzter Rand.
    Unterhalb von --shell-max (Laptops, 1440–1760 px) ändert sich nichts. */
 html:has(.app-shell) {
-  background: color-mix(in srgb, var(--color-bg) 93%, var(--color-text));
+  /* Außenfläche deutlich dunkler als die Oberfläche (hell und dunkel), damit der Block
+     sich klar abhebt (Ralf 03.12.: gleiche Farbe innen und außen sah seltsam aus) */
+  background: color-mix(in srgb, var(--color-bg) 84%, #000);
   /* Platz für die Bildlaufleiste immer freihalten: sonst rückte der mittige Block auf Seiten mit
      und ohne Bildlauf um die halbe Leistenbreite hin und her (Ralf: Menü darf nicht springen) */
   scrollbar-gutter: stable;
+}
+/* body hat sonst die Oberflächenfarbe und deckt die Außenfläche zu */
+body:has(.app-shell) {
+  background: transparent;
 }
 
 .app-shell {
@@ -726,7 +732,8 @@ html:has(.app-shell) {
   background: var(--color-bg);
   box-shadow:
     -1px 0 0 var(--color-border),
-    1px 0 0 var(--color-border);
+    1px 0 0 var(--color-border),
+    0 0 1.5rem rgb(0 0 0 / 0.12);
   display: grid;
   grid-template-columns: var(--sidebar-width) 1fr;
   grid-template-rows: auto 1fr;

@@ -33,6 +33,15 @@ describe('Oberfläche als mittiger Block', () => {
     expect(regel(index, 'html:has(.app-shell)')).toContain('scrollbar-gutter: stable')
   })
 
+  it('Außenfläche hebt sich klar vom Block ab', () => {
+    // nicht fast dieselbe Farbe wie innen (Ralf 03.12.)
+    expect(regel(index, 'html:has(.app-shell)')).toContain(
+      'background: color-mix(in srgb, var(--color-bg) 84%, #000)',
+    )
+    expect(regel(index, 'body:has(.app-shell)')).toContain('background: transparent')
+    expect(regel(index, '.app-shell')).toContain('background: var(--color-bg)')
+  })
+
   it('Hilfe und Seitenblatt stehen am Rand des Blocks', () => {
     const amRand = 'right: max(0px, calc((100% - var(--shell-max)) / 2))'
     expect(regel(hilfe, '.help-panel')).toContain(amRand)
