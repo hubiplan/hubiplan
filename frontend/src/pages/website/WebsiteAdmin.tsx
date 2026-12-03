@@ -104,31 +104,42 @@ export function WebsiteAdmin(props: WebsiteAdminProps) {
     children: React.ReactNode,
     preview = true,
     options: { undo?: boolean; tuning?: boolean } = {},
-  ) => (
-    <div className={`design-split${options.tuning ? ' design-split-tuning' : ''}`}>
-      <div className="design-split-grid">
-        <div className="design-split-settings">
+  ) =>
+    !preview ? (
+      // Ohne Vorschau keine leere rechte Spalte: Karten als Stapel, auf breiten Schirmen
+      // paarweise nebeneinander (Große Bildschirme, Schritt F)
+      <div className="design-split">
+        <div className="stack design-split-solo">
           {draftBar}
           {options.undo && data.can_manage && <UndoBar history={history} />}
           {children}
         </div>
-        {preview && website.draft !== undefined && (
-          <aside className="design-split-preview" aria-label={t('Vorschau')}>
-            <PreviewFrame
-              website={website}
-              focus={focus}
-              pickNames={options.tuning ? tuningAreaNames() : undefined}
-              onPick={
-                options.tuning
-                  ? (area) => void navigate(`/webseite/feinabstimmung/${area}`)
-                  : undefined
-              }
-            />
-          </aside>
-        )}
       </div>
-    </div>
-  )
+    ) : (
+      <div className={`design-split${options.tuning ? ' design-split-tuning' : ''}`}>
+        <div className="design-split-grid">
+          <div className="design-split-settings">
+            {draftBar}
+            {options.undo && data.can_manage && <UndoBar history={history} />}
+            {children}
+          </div>
+          {website.draft !== undefined && (
+            <aside className="design-split-preview" aria-label={t('Vorschau')}>
+              <PreviewFrame
+                website={website}
+                focus={focus}
+                pickNames={options.tuning ? tuningAreaNames() : undefined}
+                onPick={
+                  options.tuning
+                    ? (area) => void navigate(`/webseite/feinabstimmung/${area}`)
+                    : undefined
+                }
+              />
+            </aside>
+          )}
+        </div>
+      </div>
+    )
 
   const designLabel =
     data.designs?.find((d) => d.key === (v.design ?? 'classic'))?.label ?? v.design ?? ''

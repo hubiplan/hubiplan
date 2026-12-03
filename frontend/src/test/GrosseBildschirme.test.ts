@@ -64,4 +64,11 @@ describe('Oberfläche als mittiger Block', () => {
     expect(breit).toContain(':not(:is(.card, dialog, .modal, .side-sheet) .stack)')
     expect(breit).not.toMatch(/[;{\s]columns:/)
   })
+
+  it('Schritt F: Webseite-Seiten ohne Vorschau haben keine leere rechte Spalte', () => {
+    const admin = lies('../pages/website/WebsiteAdmin.tsx')
+    // ohne Vorschau ein Stapel, damit Karten auf breiten Schirmen paarweise stehen
+    expect(admin).toMatch(/!preview \? \(/)
+    expect(admin).toContain('className="stack design-split-solo"')
+  })
 })
