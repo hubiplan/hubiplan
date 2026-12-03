@@ -4,11 +4,9 @@
 # Verschwindet ein Import, wird seine Zeile gestrichen. Die Zahl der Importe in Funktionen
 # zwischen Bereichen darf nicht steigen; sinkt sie, wird sie hier gesenkt.
 
-Importe in Funktionen: 1676
+Importe in Funktionen: 1674
 
 circulars -> greetings
-competitions -> entries
-competitions -> peering
 events -> circulars
 exchange -> competitions
 finance -> billing

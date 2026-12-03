@@ -14,7 +14,10 @@ Untereinheit in ihrer Meldung:
 
 from __future__ import annotations
 
-from .models import Competition, Scoring
+from competitions import services as competition_services
+from competitions.models import Competition, Scoring
+
+from .models import EntryPerson
 
 TEAM_KINDS = (Scoring.Kind.UNIT, Scoring.Kind.TEAM)
 
@@ -27,8 +30,6 @@ def competition_of(entry):
 
 
 def _own(entry) -> tuple[set[int], set[int]]:
-    from entries.models import EntryPerson
-
     starters = set(
         EntryPerson.objects.filter(entry=entry, starter__isnull=False).values_list(
             "starter_id", flat=True
@@ -42,7 +43,6 @@ def _own(entry) -> tuple[set[int], set[int]]:
 
 def entry_results(entry) -> dict | None:
     """Ergebnisse für die Meldung einer Untereinheit; ``None`` ohne Wettbewerb."""
-    from . import services
 
     comp = competition_of(entry)
     if comp is None or entry.department_id is None:
@@ -62,7 +62,7 @@ def entry_results(entry) -> dict | None:
     own_starters, own_teams = _own(entry)
     unit = entry.department_id
     full = comp.share_ranking
-    data = services.standings(comp)
+    data = competition_services.standings(comp)
     for s in data.get("scorings", []):
         kind = s["kind"]
         placed = [r for r in s["rows"] if r.get("place") is not None]

@@ -888,7 +888,7 @@ class EntryResultsView(_Mixin, APIView):
     sobald der Wettbewerb endgültig ist (Wettbewerbe Schritt 3, gleiche Instanz)."""
 
     def get(self, request, org_id: int, call_id: int):
-        from competitions.returns import entry_results
+        from .returns import entry_results
 
         entry = self.entry(call_id)
         data = entry_results(entry) if services.competitions_enabled(self.org) else None

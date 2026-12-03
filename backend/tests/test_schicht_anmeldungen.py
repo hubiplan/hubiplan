@@ -259,3 +259,11 @@ def test_anschluesse_am_material_sind_angemeldet():
 
     assert set(anschluesse._lent) == {"music"}
     assert anschluesse.belegung() is not None
+
+
+def test_angaben_zum_wettbewerb_sind_angemeldet():
+    # Fehlte die Meldung, sähe der Ausrichter nicht, dass der Wettbewerb aus einer
+    # Ausschreibung an Untereinheiten stammt
+    from competitions import angaben
+
+    assert set(angaben._details) == {"from_call"}

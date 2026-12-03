@@ -12,7 +12,6 @@ from access.catalog import COMPETITIONS_EDIT, PEERING_EDIT
 from access.permissions import permissions_in
 from audit.log import record
 from members.personsearch import ordered
-from peering.models import Coupling
 
 from .models import Starter
 from .views import _Mixin
@@ -32,6 +31,8 @@ class ResultOwnershipView(_Mixin, APIView):
             )
 
     def partners(self):
+        # Kopplungen über den Verweis am Starter, ohne den Verbund zu importieren
+        Coupling = Starter._meta.get_field("result_coupling").related_model
         return Coupling.objects.filter(
             local_unit=self.org, direction=Coupling.Direction.CHILD, state=Coupling.State.ACTIVE
         )
