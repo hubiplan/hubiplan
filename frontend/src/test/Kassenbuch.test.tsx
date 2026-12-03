@@ -6,7 +6,7 @@ import type { OrgSummary } from '../api/orgs.ts'
 import { AuthProvider } from '../auth/AuthContext.tsx'
 import { OrgProvider } from '../org/OrgContext.tsx'
 import { inReach } from '../help/content.ts'
-import { financeAccess, financeGroups, financeSections } from '../pages/finanzen/access.ts'
+import { financeAccess, financeGroups, financeSections } from '../pages/finance/access.ts'
 import { fakeApi, testOrg, testUser } from './fakeApi.ts'
 
 const SESSION = 'GET /_allauth/browser/v1/auth/session'

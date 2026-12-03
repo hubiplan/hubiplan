@@ -86,7 +86,7 @@ const PeeringPage = lazyPage(() => import('./pages/settings/PeeringPage.tsx'), '
 const NextcloudPage = lazyPage(() => import('./pages/settings/NextcloudPage.tsx'), 'NextcloudPage')
 const CircularsPage = lazyPage(() => import('./pages/circulars/CircularsPage.tsx'), 'CircularsPage')
 const MembersPage = lazyPage(() => import('./pages/MembersPage.tsx'), 'MembersPage')
-const FinanzenPage = lazyPage(() => import('./pages/finanzen/FinanzenPage.tsx'), 'FinanzenPage')
+const FinanzenPage = lazyPage(() => import('./pages/finance/FinanzenPage.tsx'), 'FinanzenPage')
 const MusicPage = lazyPage(() => import('./pages/music/MusicPage.tsx'), 'MusicPage')
 const GuestMusicPage = lazyPage(() => import('./pages/music/GuestMusicPage.tsx'), 'GuestMusicPage')
 const DocumentsPage = lazyPage(() => import('./pages/documents/DocumentsPage.tsx'), 'DocumentsPage')

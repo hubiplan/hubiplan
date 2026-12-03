@@ -181,9 +181,12 @@ class Command(BaseCommand):
             for old, new in OLD_ZUG_ROLES.items():
                 if not DepartmentRole.objects.filter(department=zug, name=new).exists():
                     DepartmentRole.objects.filter(department=zug, name=old).update(name=new)
-            for position, name in enumerate(ZUG_ROLES, start=1):
+            for position, role_name in enumerate(ZUG_ROLES, start=1):
                 role, _ = DepartmentRole.objects.get_or_create(
-                    organization=club, department=zug, name=name, defaults={"position": position}
+                    organization=club,
+                    department=zug,
+                    name=role_name,
+                    defaults={"position": position},
                 )
                 if role.position != position:
                     role.position = position
