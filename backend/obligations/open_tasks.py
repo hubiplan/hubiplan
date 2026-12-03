@@ -7,6 +7,8 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.translation import gettext
 
+from members import open_tasks
+
 from .access import EDIT, MODULE, VIEW
 from .services import due_soon, holds_role
 
@@ -39,3 +41,7 @@ def obligation_tasks(user, org, perms: set[str]) -> list[dict]:
             }
         )
     return items
+
+
+def register() -> None:
+    open_tasks.register("obligations", 130, "obligations", obligation_tasks, with_user=True)

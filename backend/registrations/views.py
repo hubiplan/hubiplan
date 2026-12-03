@@ -29,9 +29,9 @@ from access.catalog import (
     REGISTRATIONS_VIEW,
 )
 from audit.log import record
+from core.berichte import xlsx_cell
 from core.versioning import lock_and_check
 from events.views import OrgCalendarMixin, PortalCalendarMixin
-from exchange.export import safe_cell
 from members.models import Membership
 from organizations.models import Organization
 
@@ -1260,8 +1260,8 @@ class RegistrationExportView(_OrgRegistrationMixin, APIView):
             gettext("Rechnung"),
             gettext("bezahlt"),
             gettext("Bemerkung"),
-            *[safe_cell(a.name) for a in addons],
-            *[safe_cell(q.text) for q in questions],
+            *[xlsx_cell(a.name) for a in addons],
+            *[xlsx_cell(q.text) for q in questions],
             *([gettext("Erziehungsberechtigte")] if setup.minors else []),
             *([gettext("Allergien und Unverträglichkeiten")] if health else []),
         ]
@@ -1286,16 +1286,16 @@ class RegistrationExportView(_OrgRegistrationMixin, APIView):
                     continue
                 ws.append(
                     [
-                        safe_cell(reg.display_number),
-                        safe_cell(p.name),
-                        safe_cell(p.price_name),
+                        xlsx_cell(reg.display_number),
+                        xlsx_cell(p.name),
+                        xlsx_cell(p.price_name),
                         float(p.amount),
-                        safe_cell(reg.name),
-                        safe_cell(reg.email),
-                        safe_cell(reg.phone),
-                        safe_cell(reg.invoice.display_number if reg.invoice else ""),
+                        xlsx_cell(reg.name),
+                        xlsx_cell(reg.email),
+                        xlsx_cell(reg.phone),
+                        xlsx_cell(reg.invoice.display_number if reg.invoice else ""),
                         labels[services.paid_state(reg)],
-                        safe_cell(reg.note),
+                        xlsx_cell(reg.note),
                         *self._extra_cells(reg, p, addons, questions, setup.minors, health),
                     ]
                 )
@@ -1326,12 +1326,12 @@ class RegistrationExportView(_OrgRegistrationMixin, APIView):
                     wl.append(
                         [
                             place,
-                            safe_cell(reg.display_number),
-                            safe_cell(p.name),
-                            safe_cell(p.price_name),
-                            safe_cell(reg.name),
-                            safe_cell(reg.email),
-                            safe_cell(reg.phone),
+                            xlsx_cell(reg.display_number),
+                            xlsx_cell(p.name),
+                            xlsx_cell(p.price_name),
+                            xlsx_cell(reg.name),
+                            xlsx_cell(reg.email),
+                            xlsx_cell(reg.phone),
                         ]
                     )
         if health:
@@ -1360,16 +1360,16 @@ class RegistrationExportView(_OrgRegistrationMixin, APIView):
         cells = []
         for a in addons:
             b = booked.get(a.pk)
-            cells.append(safe_cell(b.choice.name if b else ""))
+            cells.append(xlsx_cell(b.choice.name if b else ""))
         for q in questions:
             source = p.answers if q.per == ex.Per.PERSON else reg.answers
             value = (source or {}).get(str(q.pk), "")
             if isinstance(value, bool):
                 value = gettext("ja") if value else gettext("nein")
-            cells.append(safe_cell(str(value)))
+            cells.append(xlsx_cell(str(value)))
         if minors:
             cells.append(
-                safe_cell(
+                xlsx_cell(
                     "; ".join(
                         ", ".join(x for x in (g.get("name"), g.get("phone"), g.get("email")) if x)
                         for g in p.guardians or []
@@ -1377,7 +1377,7 @@ class RegistrationExportView(_OrgRegistrationMixin, APIView):
                 )
             )
         if health:
-            cells.append(safe_cell(p.health))
+            cells.append(xlsx_cell(p.health))
         return cells
 
 

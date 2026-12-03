@@ -222,7 +222,7 @@ def aufnahme(vorstand: Client, club) -> None:
 
     from django.core import mail
 
-    from website import contact
+    from core import formschutz
 
     sende = Sender(vorstand, club)
     arten = sende("get", "member-types/") or []
@@ -247,11 +247,14 @@ def aufnahme(vorstand: Client, club) -> None:
     sende.fertig()
     schluessel = formular["public_key"]
     gast = Client()
-    with mock.patch.object(contact, "MIN_SECONDS", 0), mock.patch.object(contact, "DIFFICULTY", 4):
+    with (
+        mock.patch.object(formschutz, "MIN_SECONDS", 0),
+        mock.patch.object(formschutz, "DIFFICULTY", 4),
+    ):
         schema = gast.get(f"/api/public/join/{schluessel}/").json()
         aufgabe = schema["challenge"]
         mail.outbox.clear()
-        antwort = _antrag(gast, schluessel, schema, aufgabe, contact)
+        antwort = _antrag(gast, schluessel, schema, aufgabe, formschutz)
     assert antwort.status_code == 201, antwort.content[:300]
     for wort in mail.outbox[-1].body.split():
         if "/antrag/" in wort:
@@ -261,7 +264,7 @@ def aufnahme(vorstand: Client, club) -> None:
             break
 
 
-def _antrag(gast: Client, schluessel: str, schema: dict, aufgabe: dict, contact):
+def _antrag(gast: Client, schluessel: str, schema: dict, aufgabe: dict, formschutz):
     return gast.post(
         f"/api/public/join/{schluessel}/",
         {
@@ -275,7 +278,7 @@ def _antrag(gast: Client, schluessel: str, schema: dict, aufgabe: dict, contact)
             "birth_date": "1990-05-01",
             "confirmations": ["privacy", "statute"],
             "challenge": aufgabe["token"],
-            "nonce": contact.solve(aufgabe["salt"], aufgabe["difficulty"]),
+            "nonce": formschutz.solve(aufgabe["salt"], aufgabe["difficulty"]),
         },
         "application/json",
     )

@@ -10,8 +10,7 @@ from reportlab.lib import colors
 from reportlab.lib.units import mm
 from reportlab.platypus import KeepTogether, Paragraph, Spacer, Table
 
-from finance.project_report import _build
-from finance.report import _styles
+from core import berichte
 from organizations.theme import effective_theme
 
 from . import services
@@ -43,7 +42,7 @@ def _when(value) -> str:
 
 
 def register_pdf(org, settings) -> bytes:
-    st = _styles()
+    st = berichte.styles()
     primary = colors.HexColor(effective_theme(org.ancestors())["primary"])
     title = _("Verzeichnis von Verarbeitungstätigkeiten")
     c = services.controller(org)
@@ -118,11 +117,11 @@ def register_pdf(org, settings) -> bytes:
         ),
         Paragraph(_text(settings.toms), st["normal"]),
     ]
-    return _build(org, title, story)
+    return berichte.build_pdf(org, title, story)
 
 
 def breach_pdf(org, b) -> bytes:
-    st = _styles()
+    st = berichte.styles()
     primary = colors.HexColor(effective_theme(org.ancestors())["primary"])
     title = _("Datenpanne: {title}").format(title=b.title)
     if b.reported_at:
@@ -158,4 +157,4 @@ def breach_pdf(org, b) -> bytes:
             primary,
         ),
     ]
-    return _build(org, title, story)
+    return berichte.build_pdf(org, title, story)

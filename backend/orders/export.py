@@ -9,15 +9,15 @@ from django.utils.translation import gettext as _
 from openpyxl import Workbook
 from openpyxl.styles import Font
 
+from core.berichte import xlsx_cell
 from core.i18n import language_of_org
-from exchange.export import safe_cell
 
 from . import services
 from .models import MemberOrder, OrderCampaign
 
 
 def _cells(row):
-    return [safe_cell(v) if isinstance(v, str) else v for v in row]
+    return [xlsx_cell(v) if isinstance(v, str) else v for v in row]
 
 
 def xlsx(campaign: OrderCampaign) -> bytes:
@@ -29,7 +29,7 @@ def _xlsx(campaign: OrderCampaign) -> bytes:
     wb = Workbook()
     ws = wb.active
     ws.title = _("Summen")[:31]
-    ws.append([safe_cell(campaign.title)])
+    ws.append([xlsx_cell(campaign.title)])
     ws["A1"].font = Font(bold=True, size=12)
     ws.append([])
     ws.append([_("Artikel"), _("Auswahl"), _("Menge"), _("Preis"), _("Betrag")])

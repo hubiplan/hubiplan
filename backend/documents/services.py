@@ -17,12 +17,13 @@ from django.utils import timezone
 from django.utils.translation import gettext
 
 from access.modules import module_on
-from changes.models import RETENTION_DAYS
 from core.tenancy import rls_bypass
+from organizations import facts
 from organizations.models import Department, Organization
 from organizations.terms import fill
 from organizations.tree import with_ancestors
 
+from . import speicher
 from .models import MAX_DOCUMENT_BYTES, Document, DocumentVersion, Folder
 
 V = Folder.Visibility
@@ -217,29 +218,11 @@ def budget_bytes(org: Organization) -> int:
 
 
 def total_bytes(org: Organization) -> int:
-    """Belegter Platz des ganzen Vereins (alle Ablagen, Fassungen und Papierkorb)."""
-    from billing.models import PartnerDocument
-    from materials.models import MaterialPhoto
-    from pinboard.models import NoticePhoto
-    from todos.models import TodoAttachment
-
+    """Belegter Platz des ganzen Vereins (alle Ablagen, Fassungen und Papierkorb, dazu die
+    Dateien der Bereiche, die sich in ``documents.speicher`` anmelden)."""
     # Nur die Summe in dieser Einheit; private Aufgabendaten bleiben unsichtbar.
     with rls_bypass():
-        documents = (
-            DocumentVersion.objects.filter(organization=org).aggregate(s=Sum("size"))["s"] or 0
-        )
-        tasks = (
-            TodoAttachment.objects.filter(organization=org, kind="file").aggregate(s=Sum("size"))[
-                "s"
-            ]
-            or 0
-        )
-        material = MaterialPhoto.objects.filter(organization=org).aggregate(s=Sum("size"))["s"] or 0
-        partners = (
-            PartnerDocument.objects.filter(organization=org).aggregate(s=Sum("size"))["s"] or 0
-        )
-        pinboard = NoticePhoto.objects.filter(organization=org).aggregate(s=Sum("size"))["s"] or 0
-    return documents + tasks + material + partners + pinboard
+        return speicher.size_sum(DocumentVersion, org) + speicher.usage(org)
 
 
 def check_budget(org: Organization, size: int) -> None:
@@ -283,21 +266,6 @@ def public_folder(key: str) -> tuple[Folder, list[Document]]:
 # --- Aufräumen ---
 
 
-def files_in_changes(since: datetime.datetime) -> set[str]:
-    """Dateien aus Änderungspaketen, die noch nicht abgelaufen sind."""
-    from changes.models import ChangeRecord
-
-    names = set()
-    rows = ChangeRecord.objects.filter(
-        model="documents.documentversion", created_at__gte=since
-    ).values_list("before", "after")
-    for before, after in rows:
-        for values in (before, after):
-            if isinstance(values, dict) and values.get("file"):
-                names.add(values["file"])
-    return names
-
-
 def purge(now: datetime.datetime | None = None) -> int:
     """Papierkorb nach 30 Tagen leeren und nicht mehr verwendete Dateien entfernen.
 
@@ -305,7 +273,7 @@ def purge(now: datetime.datetime | None = None) -> int:
     gelöschte Fassung samt Datei zurückholen).
     """
     now = now or timezone.now()
-    cutoff = now - datetime.timedelta(days=RETENTION_DAYS)
+    cutoff = now - datetime.timedelta(days=facts.ask("changes.retention_days"))
     removed = 0
     with rls_bypass():
         removed += Document.objects.filter(deleted_at__lt=cutoff).delete()[0]
@@ -314,7 +282,7 @@ def purge(now: datetime.datetime | None = None) -> int:
         # Dateien, die ein noch nicht abgelaufenes Änderungspaket kennt: Rückgängig holt
         # sie zurück. Das Alter der Datei allein sagt darüber nichts (alte Datei, eben
         # gelöscht).
-        used |= files_in_changes(since=cutoff)
+        used |= speicher.kept_files(cutoff)
         try:
             orgs, _ = storage.listdir("documents")
         except (FileNotFoundError, NotADirectoryError):

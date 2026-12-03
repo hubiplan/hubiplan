@@ -1,5 +1,6 @@
-"""Termine aus dem Mailprogramm: Einladungen an Verteiler werden Termine (events/mail_intake.py),
-Antworten auf HUBIplans Einladungen werden Zu- und Absagen (W1b). Alle Daten erfunden."""
+"""Termine aus dem Mailprogramm: Einladungen an Verteiler werden Termine
+(circulars/termin_eingang.py), Antworten auf HUBIplans Einladungen werden Zu- und Absagen
+(W1b). Alle Daten erfunden."""
 # ruff: noqa: F811  (Fixtures als Parameter)
 
 import datetime
@@ -11,9 +12,11 @@ from django.test import Client
 from django.utils import timezone
 
 from circulars import inbound, services
+from circulars import termin_eingang as mail_intake
 from circulars.models import Circular, CircularRecipient, InboundMail
-from events import imip, mail_intake, rsvp
+from events import imip, kalenderteil
 from events.models import Event, EventResponse
+from members import services as member_services
 from outbox.models import OutgoingMail
 
 from .factories import make_user
@@ -484,8 +487,8 @@ class TestAnnehmenImMailprogramm:
     def test_kalenderteil_und_antwort(self, cal, members, event, settings):
         settings.INBOUND_IMAP_HOST = "imap.example.org"
         anna = members["anna"]
-        address = rsvp.email_of(anna)
-        part = mail_intake.calendar_for(event, anna.pk, address, "Anna")
+        address = member_services.email_of(anna)
+        part = kalenderteil.calendar_for(event, anna.pk, address, "Anna")
         assert part is not None and part[1] == "REQUEST"
         # iCalendar faltet lange Zeilen (75 Oktette); geprüft wird die entfaltete Fassung
         part = (part[0].replace("\r\n ", ""), part[1])
@@ -510,27 +513,27 @@ class TestAnnehmenImMailprogramm:
     def test_falscher_code_oder_absender(self, cal, members, event, settings):
         settings.INBOUND_IMAP_HOST = "imap.example.org"
         anna, bernd = members["anna"], members["bernd"]
-        address = rsvp.email_of(anna)
+        address = member_services.email_of(anna)
         good = imip.reply_code(event.pk, anna.pk)
         bad = good[:-1] + ("0" if good[-1] != "0" else "1")
         entry = inbound.process_message(self.reply_mail(address, bad))
         assert entry.status == InboundMail.Status.REJECTED
         # Code von Anna, Antwort von Bernd
         code = imip.reply_code(event.pk, anna.pk)
-        entry = inbound.process_message(self.reply_mail(rsvp.email_of(bernd), code))
+        entry = inbound.process_message(self.reply_mail(member_services.email_of(bernd), code))
         assert entry.status == InboundMail.Status.REJECTED
         assert not EventResponse.objects.exists()
 
     def test_ohne_postfach_oder_mit_abo_kein_kalenderteil(self, cal, members, event, settings):
         anna = members["anna"]
-        address = rsvp.email_of(anna)
-        assert mail_intake.calendar_for(event, anna.pk, address, "") is None  # kein Postfach
+        address = member_services.email_of(anna)
+        assert kalenderteil.calendar_for(event, anna.pk, address, "") is None  # kein Postfach
         settings.INBOUND_IMAP_HOST = "imap.example.org"
         event.mail_organizer = address
-        assert mail_intake.calendar_for(event, anna.pk, address, "") is None  # Organisator
+        assert kalenderteil.calendar_for(event, anna.pk, address, "") is None  # Organisator
         event.mail_organizer = ""
         event.rsvp_enabled = False
-        assert mail_intake.calendar_for(event, anna.pk, address, "") is None  # ohne Rückmeldung
+        assert kalenderteil.calendar_for(event, anna.pk, address, "") is None  # ohne Rückmeldung
 
     def test_rundschreiben_zum_termin_traegt_kalenderteil(self, cal, members, event, settings):
         settings.INBOUND_IMAP_HOST = "imap.example.org"
@@ -541,7 +544,7 @@ class TestAnnehmenImMailprogramm:
             organization=cal["a"],
             circular=circular,
             membership=members["anna"],
-            email=rsvp.email_of(members["anna"]),
+            email=member_services.email_of(members["anna"]),
         )
         part = services.calendar_part(recipient, circular)
         assert part is not None and "METHOD:REQUEST" in part[0]

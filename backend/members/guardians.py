@@ -17,6 +17,7 @@ import logging
 from dateutil.relativedelta import relativedelta
 from django.db import transaction
 
+from . import services
 from .models import ContactPerson, Membership, today
 
 logger = logging.getLogger(__name__)
@@ -73,11 +74,10 @@ def end_for(membership: Membership, user=None) -> int:
     """Erziehungsberechtigung einer volljährigen Person beenden: Zugänge der Eltern und
     ihre Einträge löschen."""
     from audit.log import diff, record, snapshot
-    from memberaccess.models import PortalAccess
 
     count = 0
     for contact in guardians_of(membership):
-        PortalAccess.objects.filter(contact_person=contact).delete()
+        contact.portal_accesses.all().delete()
         record(
             membership.organization,
             user,
@@ -163,7 +163,6 @@ def send_notices(on: datetime.date | None = None) -> int:
     from core.i18n import language_of_org
     from core.tenancy import tenant_context
     from outbox import mail
-    from portal.services import contact_email
 
     on = on or today()
     sent = 0
@@ -188,7 +187,7 @@ def send_notices(on: datetime.date | None = None) -> int:
                 if not claimed:
                     continue
                 try:
-                    address = contact_email(org, contact)
+                    address = services.contact_email(org, contact)
                 except ValidationError:
                     logger.info("Erziehungsberechtigter %s ohne E-Mail-Adresse", contact.pk)
                     continue

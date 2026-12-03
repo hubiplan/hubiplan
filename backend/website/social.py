@@ -35,6 +35,7 @@ from django.utils.translation import gettext
 
 from access.modules import module_on
 from accounts.mfa import decrypt, encrypt
+from core import webbild
 
 from .social_models import (
     COMMENT_MAX_TEXT,
@@ -907,13 +908,12 @@ def _facebook_items(feed: SocialFeed, limit: int) -> list[dict]:
 
 
 def _store_images(post: SocialPost, media: list[tuple[str, str, bool]]) -> None:
-    from . import content
 
     for position, (external_id, url, is_video) in enumerate(media[:MAX_IMAGES_PER_POST]):
         try:
             raw = _download(url)
             upload = ContentFile(raw, name="bild")
-            full, ext, width, height, small, ext_small = content.process_image(upload)
+            full, ext, width, height, small, ext_small = webbild.process_image(upload)
         except Exception as exc:  # noqa: BLE001 – ein kaputtes Bild hält den Abruf nicht auf
             log.warning("Bild zu Beitrag %s übersprungen: %s", post.external_id, exc)
             continue

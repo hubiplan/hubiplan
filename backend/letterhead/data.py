@@ -94,14 +94,19 @@ def _iban(iban: str) -> str:
     return " ".join(iban[i : i + 4] for i in range(0, len(iban), 4))
 
 
+def _bank_accounts(owner: Organization):
+    """Aktive Bankkonten mit IBAN, über den Fremdschlüssel am Briefbogen: Der Briefbogen kennt
+    die Kasse nur über diese Verknüpfung und importiert sie nicht."""
+    Account = Letterhead._meta.get_field("account").related_model
+    return Account.objects.filter(
+        organization=owner, kind=Account.Kind.BANK, is_active=True
+    ).exclude(iban="")
+
+
 def bank_account(owner: Organization, letterhead: Letterhead):
     """Konto für die Fußzeile: das gewählte, sonst das erste aktive Bankkonto mit IBAN."""
-    from finance.models import Account
-
     with rls_bypass():
-        accounts = Account.objects.filter(
-            organization=owner, kind=Account.Kind.BANK, is_active=True
-        ).exclude(iban="")
+        accounts = _bank_accounts(owner)
         if letterhead.account_id:
             chosen = accounts.filter(pk=letterhead.account_id).first()
             if chosen is not None:
@@ -111,12 +116,8 @@ def bank_account(owner: Organization, letterhead: Letterhead):
 
 def bank_accounts(owner: Organization) -> list[dict]:
     """Auswahl für die Einstellungen."""
-    from finance.models import Account
-
     with rls_bypass():
-        rows = Account.objects.filter(
-            organization=owner, kind=Account.Kind.BANK, is_active=True
-        ).exclude(iban="")
+        rows = _bank_accounts(owner)
         return [
             {"id": a.pk, "name": a.name, "iban": _iban(a.iban), "bank": a.bank_name}
             for a in rows.order_by("position", "name")

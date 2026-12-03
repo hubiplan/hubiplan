@@ -11,18 +11,19 @@ from rest_framework.exceptions import APIException, ValidationError
 from access.models import RoleAssignment
 from accounts.models import User
 from core.i18n import language_of, user_language
-from core.tenancy import tenant_context, user_view
+from core.tenancy import user_view
 from memberaccess.models import PortalAccess
 
 # Zugänge und Ämter in Untereinheiten führt der Bereich ``memberaccess``
 from memberaccess.services import (  # noqa: F401
     DepartmentContext,
     accesses_of,
+    contact_may,
     department_contexts,
     portal_accesses,
 )
 from members.models import Membership
-from members.services import contact_for
+from members.services import contact_email, contact_for
 from organizations.addresses import base_url
 from organizations.models import Organization
 from organizations.platform_public import instance_name
@@ -98,20 +99,6 @@ TRANSFER_NEEDED = (
     "Das Mitglied hat schon einen Zugang mit {old}. Eine neue E-Mail-Adresse überträgt ihn "
     "nicht von selbst: Bitte „Zugang auf neue Adresse übertragen“ wählen."
 )
-
-
-def contact_email(club: Organization, contact) -> str:
-    """E-Mail-Adresse eines Ansprechpartners (verknüpft: aus seiner Akte)."""
-    if contact.person_id is not None:
-        linked = contact_for(contact.person, club)
-        email = linked.email if linked else ""
-    else:
-        email = contact.email
-    if not email:
-        raise ValidationError(
-            gettext("Für diesen Ansprechpartner ist keine E-Mail-Adresse hinterlegt.")
-        )
-    return email.lower()
 
 
 def contact_names(contact) -> tuple[str, str]:
@@ -325,26 +312,6 @@ def access_info(access: PortalAccess | None) -> dict | None:
         "last_login": access.user.last_login,
         "login": "link" if link_login_allowed(access.user) else "password",
     }
-
-
-def contact_may(access, user, *, invoices: bool = False, represent: bool = False) -> bool:
-    """Darf dieser Zugang für das Mitglied Rechnungen sehen bzw. es vertreten?
-
-    Das Mitglied selbst immer. Ansprechpartner nur mit den Häkchen „erhält Rechnungen“ bzw.
-    „vertritt“; Erziehungsberechtigte immer (Sicherheitsprüfung 26.11.2026, A-H05). Gelesen
-    wird im Bereich des Vereins, sonst blendet RLS den Ansprechpartner aus.
-    """
-    if access.contact_person_id is None:
-        return True
-    from members.models import ContactPerson
-
-    with tenant_context(access.organization_id, user.pk):
-        cp = ContactPerson.objects.filter(pk=access.contact_person_id).first()
-    if cp is None:
-        return False
-    if cp.is_guardian:
-        return True
-    return (not invoices or cp.receives_invoices) and (not represent or cp.represents)
 
 
 def remove_member_access(org, user, membership, contact, access) -> None:

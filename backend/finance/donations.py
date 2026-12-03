@@ -32,7 +32,7 @@ from django.utils.translation import gettext
 
 from core.i18n import date_text
 
-from . import services
+from . import rechnungen, services
 from .models import Booking, Donation, DonationSettings, DonationStatement
 
 EXEMPTION_YEARS = 5
@@ -59,7 +59,7 @@ def settings_for(org) -> DonationSettings:
     if cfg is None:
         cfg = DonationSettings(organization=org)
         # Steuernummer aus den Rechnungseinstellungen vorschlagen
-        from billing.models import BillingSettings
+        BillingSettings = rechnungen.settings_model()
 
         billing = BillingSettings.objects.filter(organization=org).first()
         if billing is not None and billing.tax_number:
@@ -198,16 +198,15 @@ def ensure_editable(donation: Donation) -> None:
 
 
 def donor_from_membership(org, membership) -> tuple[str, str]:
-    from billing.services import member_recipient
 
-    data = member_recipient(org, membership, for_invoice=False)
+    data = rechnungen.rechnungen().member_recipient(org, membership, for_invoice=False)
     return data["recipient_name"], data["recipient_address"]
 
 
 def _donor_from_invoice(booking) -> tuple[str, str]:
     """Zahlung einer Rechnung ohne Mitglied (z. B. Haushalt mit Zahler ohne Mitgliedschaft):
     Name und Anschrift wie auf der Rechnung, sonst nur der Name aus der Buchung."""
-    from billing.models import Payment
+    Payment = rechnungen.payment_model()
 
     payment = Payment.objects.filter(booking=booking).select_related("invoice").first()
     if payment is not None and payment.invoice.recipient_name.strip():

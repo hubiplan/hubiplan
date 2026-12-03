@@ -1141,7 +1141,7 @@ class _Lists(_ListsMixin, APIView):
 
 class _ListDetail(_ListsMixin, APIView):
     def get(self, request, list_id: int, **kwargs):
-        from events.mail_intake import talk_available
+        from .termin_eingang import talk_available
 
         ml = self.get_list(list_id)
         return Response(
@@ -1412,9 +1412,9 @@ class PortalCircularSettingsView(PortalCircularMixin, APIView):
 
 
 def greetings_active(club) -> bool:
-    from greetings.models import GreetingSettings
-
-    s = GreetingSettings.objects.filter(organization=club).first()
+    # Glückwunsch-Einstellungen über den Verweis an der Einheit, ohne sie zu importieren
+    model = type(club)._meta.get_field("greeting_settings").related_model
+    s = model.objects.filter(organization=club).first()
     return bool(s and s.active)
 
 
@@ -1504,7 +1504,7 @@ class PublicOptOutView(APIView):
 
 def confirm_event_data(entry: InboundMail) -> dict:
     """Termin einer Einladung für die Bestätigungsseite."""
-    from events import mail_intake
+    from . import termin_eingang as mail_intake
 
     data = entry.event_data or {}
     out = {
@@ -1590,7 +1590,7 @@ class PublicConfirmView(APIView):
         if action == "discard":
             inbound.discard(entry)
         elif action == "send" and entry.event_data:
-            from events import mail_intake
+            from . import termin_eingang as mail_intake
 
             def choice(name):
                 value = request.data.get(name)

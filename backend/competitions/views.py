@@ -36,7 +36,7 @@ from members.models import Membership
 from members.personsearch import filter_names, ordered, umlaut_variants
 from organizations.models import Department, Organization
 
-from . import awards, report, services, starters, templates
+from . import angaben, awards, report, services, starters, templates
 from .copying import copy_competition
 from .models import (
     Competition,
@@ -99,13 +99,6 @@ class _Mixin(OrgScopedMixin):
 
 
 # --- Wettbewerbe ---
-
-
-def _from_internal_call(comp: Competition) -> bool:
-    """Gehört der Wettbewerb zu einer Ausschreibung an Untereinheiten?"""
-    from entries.models import Call
-
-    return Call.objects.filter(competition=comp, internal=True).exists()
 
 
 class CompetitionSerializer(serializers.ModelSerializer):
@@ -546,7 +539,7 @@ class CompetitionViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
             for g in comp.grants.select_related("competition", "trophy", "dignity")
         ]
         data["series_name"] = comp.series.name if comp.series_id else ""
-        data["from_call"] = _from_internal_call(comp)
+        data.update(angaben.details(comp))
         data["event_info"] = event_views.event_info(comp.event)
         on = event_views.calendar_on(self.org)
         data["calendar"] = {"on": on, "can_create": on and EVENTS_EDIT in self.org_permissions}

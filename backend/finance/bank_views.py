@@ -22,7 +22,7 @@ from audit.log import record
 from members.models import Membership
 from members.personsearch import name_ids
 
-from . import bank_import, camt, services
+from . import bank_import, camt, rechnungen, services
 from .models import (
     Account,
     BankLine,
@@ -266,7 +266,8 @@ class BankLineViewSet(FinanceMixin, mixins.ListModelMixin, viewsets.GenericViewS
 
     @action(detail=True, methods=["post"])
     def assign(self, request, org_id: int, pk: int):
-        from billing.models import DebitRun, Invoice
+        DebitRun = rechnungen.debit_run_model()
+        Invoice = rechnungen.invoice_model()
 
         line = get_object_or_404(self.get_queryset(), pk=pk)
         ser = AssignSerializer(data=request.data)

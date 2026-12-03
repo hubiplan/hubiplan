@@ -30,6 +30,7 @@ from django.utils.translation import gettext
 from core.tenancy import unit_context
 from organizations.models import Organization
 
+from . import rechnungen
 from .models import Booking, DonationSettings, TaxArea
 
 ZERO = Decimal("0.00")
@@ -177,7 +178,7 @@ def _status(value: Decimal, limit: Decimal) -> str:
 
 def _vat_registered(org: Organization) -> bool:
     """Weist die Einheit Umsatzsteuer aus, ist sie kein Kleinunternehmer."""
-    from billing.models import BillingSettings
+    BillingSettings = rechnungen.settings_model()
 
     cfg = BillingSettings.objects.filter(organization=org).only("vat_enabled").first()
     return bool(cfg and cfg.vat_enabled)

@@ -28,6 +28,7 @@ from .models import (
     overlaps,
     today,
 )
+from .verbund import verbund
 
 CONTACT_FIELDS = ("email", "phone", "street", "postal_code", "city", "country")
 # Angaben, die es nur bei Organisationsmitgliedern gibt
@@ -171,9 +172,7 @@ def check_active_rule(
     other = active_elsewhere(person, club, on)
     if not other and federation_of(club) is None:
         # Dachverband auf einer anderen Instanz (Verbund): dort nachfragen
-        from peering.register import ask_active_elsewhere
-
-        other = ask_active_elsewhere(club, person, on, membership)
+        other = verbund().ask_active_elsewhere(club, person, on, membership)
     if other:
         raise ValidationError(
             {
@@ -535,3 +534,23 @@ def one_primary(instance) -> None:
     elif not others.filter(is_primary=True).exists():
         instance.is_primary = True
         instance.save(update_fields=["is_primary"])
+
+
+def contact_email(club, contact) -> str:
+    """E-Mail-Adresse eines Ansprechpartners (verknüpft: aus seiner Akte)."""
+    if contact.person_id is not None:
+        linked = contact_for(contact.person, club)
+        email = linked.email if linked else ""
+    else:
+        email = contact.email
+    if not email:
+        raise ValidationError(
+            gettext("Für diesen Ansprechpartner ist keine E-Mail-Adresse hinterlegt.")
+        )
+    return email.lower()
+
+
+def email_of(membership: Membership) -> str:
+    """Mailadresse für Benachrichtigungen an ein Mitglied (aus dem Kontakt seiner Akte)."""
+    contact = contact_for(membership.person, membership.organization)
+    return contact.email.lower() if contact and contact.email else ""

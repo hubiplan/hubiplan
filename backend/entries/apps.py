@@ -7,8 +7,20 @@ class EntriesConfig(AppConfig):
     verbose_name = "Meldungen"
 
     def ready(self):
-        # Was dieser Bereich zur Person speichert: Auskunft und Löschen
-        from . import auskunft, loeschung
+        # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, offene Aufgaben)
+        from . import auskunft, loeschung, open_tasks
 
         auskunft.register()
         loeschung.register()
+        open_tasks.register()
+        from competitions import angaben
+
+        # Wettbewerb aus einer Ausschreibung an Untereinheiten
+        angaben.register_detail("from_call", _from_internal_call)
+
+
+def _from_internal_call(competition) -> bool:
+    """Gehört der Wettbewerb zu einer Ausschreibung an Untereinheiten?"""
+    from .models import Call
+
+    return Call.objects.filter(competition=competition, internal=True).exists()

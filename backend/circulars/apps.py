@@ -7,15 +7,29 @@ class CircularsConfig(AppConfig):
     verbose_name = "Rundschreiben"
 
     def ready(self):
-        from . import auskunft, loeschung
+        from . import auskunft, loeschung, open_tasks
 
         auskunft.register()
         loeschung.register()
+        open_tasks.register()
         from outbox import rate
 
         from .services import pending_recipients
 
         rate.register_pending(pending_recipients)
+        from registrations import services as registrations
+
+        from .services import send_to_latecomer
+
+        # Spätere Anmeldung: schon verschickte Infoschreiben mitschicken (A5)
+        registrations.register_on_registered("circulars", send_to_latecomer)
+        from events import imip
+
+        from . import inbound, termin
+
+        # Antworten auf Termineinladungen kommen im Sammelpostfach der Verteiler an
+        imip.register_domains(inbound.domains)
+        termin.register()
 
         from organizations import facts
 

@@ -19,6 +19,7 @@ from core.i18n import available, normalize
 from core.names import clean_person_name, has_link
 from feeproofs import admission as proof_admission
 from members.serializers import OptionalDateField
+from organizations import facts
 
 from . import services
 from .models import ApplicationForm
@@ -138,28 +139,22 @@ def confirmations(form: ApplicationForm, request=None) -> list[dict]:
 
 
 def consent_choices(form: ApplicationForm) -> list[dict]:
-    from website.models import PublicationConsent
-
     labels = {
         services.CONSENT_PHOTO: gettext(
             "Der Verein darf Fotos von mir für die Vereinsarbeit verwenden."
         ),
     }
-    for value, label in PublicationConsent.Category.choices:
-        if value in PublicationConsent.OBJECTION_CATEGORIES:
-            continue  # gilt ohnehin bis zum Widerspruch
+    # Was ohnehin bis zum Widerspruch gilt, steht nicht zur Wahl
+    for value, label in facts.ask("website.consent_choices"):
         labels[value] = gettext("Auf der Webseite darf erscheinen: {what}").format(what=str(label))
     return [{"key": k, "label": labels[k]} for k in form.consents or [] if k in labels]
 
 
 def allowed_consents() -> list[dict]:
     """Für die Einrichtung: welche freiwilligen Einwilligungen es gibt."""
-    from website.models import PublicationConsent
-
     items = [{"key": services.CONSENT_PHOTO, "label": gettext("Fotos für die Vereinsarbeit")}]
-    for value, label in PublicationConsent.Category.choices:
-        if value not in PublicationConsent.OBJECTION_CATEGORIES:
-            items.append({"key": value, "label": gettext("Webseite: {what}").format(what=label)})
+    for value, label in facts.ask("website.consent_choices"):
+        items.append({"key": value, "label": gettext("Webseite: {what}").format(what=label)})
     return items
 
 
@@ -220,18 +215,11 @@ def invite_of(form: ApplicationForm, token: str):
 def _club_frame(org, request) -> dict:
     """Logo der Einheit (geerbt wie in der Anmeldung) und Adresse ihrer öffentlichen Webseite."""
     from organizations.theme import effective_theme
-    from website.models import Website
-    from website.options import site_url
 
     logo = effective_theme(org.ancestors())["logo_url"]
     if logo and request is not None and logo.startswith("/"):
         logo = request.build_absolute_uri(logo)
-    site = (
-        Website.objects.filter(organization=org, state=Website.State.PUBLIC)
-        .prefetch_related("domains")
-        .first()
-    )
-    return {"logo_url": logo or None, "website_url": site_url(site) if site else None}
+    return {"logo_url": logo or None, "website_url": facts.ask("website.public_url", org)}
 
 
 def schema(form: ApplicationForm, language: str, request=None, unit_hint: str = "") -> dict:

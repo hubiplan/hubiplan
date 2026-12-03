@@ -90,10 +90,10 @@ FACHMODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
         (
             "statutes",
             "customfields",
-            "places",
-            "qualifications",
             "members",
             "memberaccess",
+            # gehören zu einer Person; Auskunft, Löschen und Aufgaben melden sie bei ``members`` an
+            "qualifications",
             "honors",
             "documents",
             "letterhead",
@@ -128,6 +128,8 @@ FACHMODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
             "bookings",
             "training",
             "surveys",
+            # Orte sammeln, was Termine, Wettbewerbe und Dienste als Ort nennen
+            "places",
         ),
     ),
     # Sichten über viele Bereiche: Startseite, Webseite, Mitgliederbereich, Verbund, App,
@@ -324,7 +326,6 @@ LANGE_VIEW_METHODEN = {
     "circulars.views._Options.get": "Ausgabe: Auswahlmöglichkeiten für Rundschreiben",
     "partnerapi.views.EventsView.get": "Ausgabe: Termine der Partnerschnittstelle",
     "feeproofs.views.OverviewView.get": "Ausgabe: Übersicht der Nachweise",
-    "members.open_task_views.OpenTasksView.get": "Ausgabe: sammelt die offenen Vorgänge",
     "finance.views.BookingViewSet.get_queryset": "Ausgabe: Filter der Buchungsliste",
     # Eingabe prüfen und auflösen
     "partnerapi.manage_views._Writer.cleaned": "Eingabe: Angaben eines Partnerzugangs prüfen",
@@ -336,7 +337,6 @@ LANGE_VIEW_METHODEN = {
     "peering.server._Signed.post": "Protokoll: Unterschrift und Paket einer Partnerinstanz",
     # Verteilt nur an vorhandene Fachfunktionen
     "finance.bank_views.BankLineViewSet.assign": "verteilt an bank_import",
-    "events.views._EventDetail.patch": "verteilt an Folgen der Terminänderung",
 }
 
 

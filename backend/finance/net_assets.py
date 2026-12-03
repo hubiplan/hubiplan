@@ -9,10 +9,9 @@ nach dem Jahresende bezahlt wurde, war am Stichtag noch offen.
 from __future__ import annotations
 
 import datetime
-from decimal import Decimal, InvalidOperation
-
-from django.db.models import Sum
-from django.utils import timezone
+from collections.abc import Callable
+from decimal import Decimal
+from typing import Any
 
 from access.modules import module_on
 
@@ -21,116 +20,34 @@ from .models import Account, Reserve
 
 ZERO = Decimal("0.00")
 
+# Offene Forderungen zum Stichtag: ``source(org, last)`` liefert ``(Summe, Anzahl)``; offene
+# Verbindlichkeiten: ``source(org, last)`` liefert Zeilen mit seller, number, date, due_date und
+# amount. Rechnungen und Auslagen bauen auf der Kasse auf und melden sich in ``apps.py`` an.
+_receivable_sources: dict[str, Callable[[Any, datetime.date], tuple[Decimal, int]]] = {}
+_liability_sources: dict[str, Callable[[Any, datetime.date], list[dict]]] = {}
+
+
+def register_receivables(name: str, source: Callable) -> None:
+    _receivable_sources[name] = source
+
+
+def register_liabilities(name: str, source: Callable) -> None:
+    _liability_sources[name] = source
+
 
 def _receivables(org, last: datetime.date) -> dict:
-    """Offene Rechnungen an Mitglieder und Geschäftspartner zum Stichtag (nur Summen)."""
-    from billing.models import Invoice, Payment
-
-    invoices = list(
-        Invoice.objects.filter(organization=org, date__lte=last).exclude(
-            status__in=[Invoice.Status.DRAFT, Invoice.Status.CANCELLED, Invoice.Status.SETTLED]
-        )
-    )
-    paid = {
-        row["invoice_id"]: row["s"] or ZERO
-        for row in Payment.objects.filter(invoice__in=invoices, date__lte=last)
-        .values("invoice_id")
-        .annotate(s=Sum("amount"))
-        .order_by()
-    }
     total, count = ZERO, 0
-    for inv in invoices:
-        open_amount = inv.total - inv.prepaid - paid.get(inv.pk, ZERO)
-        if open_amount > 0:
-            total += open_amount
-            count += 1
+    for source in _receivable_sources.values():
+        part_total, part_count = source(org, last)
+        total += part_total
+        count += part_count
     return {"total": total, "count": count}
 
 
-def _amount(value) -> Decimal | None:
-    try:
-        return Decimal(str(value)).quantize(Decimal("0.01"))
-    except (InvalidOperation, TypeError, ValueError):
-        return None
-
-
 def _liabilities(org, last: datetime.date) -> dict:
-    """Eingangsrechnungen bis zum Stichtag, die am Stichtag noch nicht bezahlt waren."""
-    from billing.models import IncomingInvoice
-
-    rows = []
-    qs = (
-        IncomingInvoice.objects.filter(organization=org)
-        .exclude(status="rejected")
-        .select_related("booking")
-    )
-    for item in qs:
-        data = item.data or {}
-        if data.get("credit_note") or data.get("currency", "EUR") != "EUR":
-            continue
-        try:
-            issued = datetime.date.fromisoformat(str(data.get("date") or ""))
-        except ValueError:
-            issued = timezone.localdate(item.created_at)
-        if issued > last:
-            continue
-        if item.booking_id and item.booking.date <= last:
-            continue
-        amount = _amount(data.get("payable"))
-        if amount is None or amount <= 0:
-            continue
-        due = None
-        try:
-            due = datetime.date.fromisoformat(str(data.get("due_date") or ""))
-        except ValueError:
-            pass
-        rows.append(
-            {
-                "seller": str(data.get("seller") or ""),
-                "number": str(data.get("number") or ""),
-                "date": issued,
-                "due_date": due,
-                "amount": amount,
-            }
-        )
-    rows += _expense_liabilities(org, last)
+    rows = [row for source in _liability_sources.values() for row in source(org, last)]
     rows.sort(key=lambda r: (r["due_date"] or r["date"], r["seller"].casefold()))
     return {"total": sum((r["amount"] for r in rows), ZERO), "count": len(rows), "items": rows}
-
-
-def _expense_liabilities(org, last: datetime.date) -> list[dict]:
-    """Freigegebene Auslagen, die am Stichtag noch nicht ausgezahlt waren (docs/auslagen.md, A3)."""
-    from expenses.models import ExpenseClaim
-    from expenses.services import enabled, person_name
-
-    if not enabled(org):
-        return []
-    S = ExpenseClaim.Status
-    qs = (
-        ExpenseClaim.objects.filter(organization=org, approved_at__isnull=False)
-        .filter(status__in=(S.APPROVED, S.PAID))
-        .select_related("membership__person", "advance")
-    )
-    rows = []
-    for claim in qs:
-        approved = timezone.localdate(claim.approved_at)
-        if approved > last:
-            continue
-        if claim.paid_at and timezone.localdate(claim.paid_at) <= last:
-            continue
-        amount = claim.amount_due
-        if amount <= 0:
-            continue
-        rows.append(
-            {
-                "seller": person_name(claim),
-                "number": claim.number,
-                "date": approved,
-                "due_date": None,
-                "amount": amount,
-            }
-        )
-    return rows
 
 
 def report(org, year: int) -> dict:

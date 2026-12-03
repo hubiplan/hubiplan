@@ -35,7 +35,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.utils import timezone
 from django.utils.translation import gettext
 
-from accounts.step_up import check_second_factor
+from accounts.step_up import check_second_factor, record
 
 from . import crypto, identity
 from .models import Coupling, LoginLink, Peer, RemoteAccount, UsedAssertion
@@ -177,13 +177,6 @@ def _records(request) -> list[dict]:
         for r in request.session.get(AUTHENTICATION_METHODS_SESSION_KEY, [])
         if isinstance(r, dict)
     ]
-
-
-def record(request, user, method: str, **extra) -> None:
-    """Anmeldeweg in der Sitzung vermerken (wie allauth es für Passwort und 2FA tut)."""
-    from allauth.account.internal.flows.login import record_authentication
-
-    record_authentication(request, user, method, **extra)
 
 
 def session_auth(request) -> dict:

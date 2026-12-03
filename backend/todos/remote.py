@@ -14,11 +14,12 @@ from rest_framework.exceptions import APIException, PermissionDenied
 
 from core.change_context import suppress
 from core.tenancy import rls_bypass, tenant_context
-from peering import services, transport
-from peering.models import Coupling
+from core.verbund import PeerError, Refused
+from documents.services import check_upload, clean_name
 
 from .models import Todo, TodoRemoteShare, TodoRemoteTask, TodoSeries
 from .serializers import TodoInput
+from .verbund import verbund
 
 LIMIT = 100
 CHUNK = 1024 * 1024
@@ -46,15 +47,15 @@ class RemoteUnavailable(APIException):
 
 def usable(coupling, outgoing=False):
     return (
-        coupling.state == Coupling.State.ACTIVE
+        coupling.state == coupling.State.ACTIVE
         and not coupling.peer.pending_keys
-        and bool(coupling.level("todos") if outgoing else services.accepted(coupling).get("todos"))
+        and bool(coupling.level("todos") if outgoing else verbund().accepted(coupling).get("todos"))
     )
 
 
 def selected(coupling, uid, *, complete=False):
     if not usable(coupling, outgoing=True):
-        raise services.Refused(403, gettext("Aufgabenfreigabe nicht aktiv."))
+        raise Refused(403, gettext("Aufgabenfreigabe nicht aktiv."))
     share = (
         TodoRemoteShare.objects.filter(
             coupling=coupling, organization_id=coupling.local_unit_id, todo_id=uid, active=True
@@ -63,9 +64,9 @@ def selected(coupling, uid, *, complete=False):
         .first()
     )
     if share is None or share.todo.deleted_at or share.todo.withdrawn or not share.todo.shared:
-        raise services.Refused(404, gettext("Aufgabe nicht verfügbar."))
+        raise Refused(404, gettext("Aufgabe nicht verfügbar."))
     if complete and (share.mode != "common" or not share.can_complete or share.todo.per_unit):
-        raise services.Refused(403, gettext("Erledigung nicht freigegeben."))
+        raise Refused(403, gettext("Erledigung nicht freigegeben."))
     return share
 
 
@@ -482,7 +483,7 @@ def report_progress(sender, instance, raw=False, **kwargs):
                     .first()
                 )
                 if current and usable(current.coupling):
-                    services.enqueue(
+                    verbund().enqueue(
                         current.coupling,
                         "todo.report",
                         {"uid": current.uid, "progress": _serialize(row)},
@@ -493,11 +494,11 @@ def report_progress(sender, instance, raw=False, **kwargs):
 
 def receive_report(coupling, data):
     if not isinstance(data.get("uid"), str) or not data["uid"].isdigit() or len(data["uid"]) > 19:
-        raise services.Refused(400, gettext("Ungültige Aufgabennummer."))
+        raise Refused(400, gettext("Ungültige Aufgabennummer."))
     with rls_bypass():
         share = selected(coupling, data.get("uid"))
         if share.mode != "copy":
-            raise services.Refused(403, gettext("Keine Einzelkopie."))
+            raise Refused(403, gettext("Keine Einzelkopie."))
         check = ProgressInput(data=data.get("progress"))
         check.is_valid(raise_exception=True)
         row = _serialize(check.validated_data)
@@ -624,8 +625,8 @@ def call(mapping, kind, **values):
     try:
         # Auch im Mehrinstanz-Test stellt der Kontextmanager die aufrufende Sicht wieder her.
         with tenant_context(mapping.organization_id):
-            return transport.call(
-                services.keys_of(coupling.peer),
+            return verbund().call(
+                coupling.peer,
                 "/api/peering/v1/query/",
                 {
                     "from_unit": str(coupling.local_unit.uuid),
@@ -635,7 +636,7 @@ def call(mapping, kind, **values):
                     **values,
                 },
             )
-    except transport.PeerError as exc:
+    except PeerError as exc:
         raise RemoteUnavailable() from exc
 
 
@@ -698,24 +699,24 @@ def answer(coupling, payload):
             or any(not isinstance(uid, str) or not uid.isdigit() or len(uid) > 19 for uid in uids)
             or len(set(uids)) != len(uids)
         ):
-            raise services.Refused(400, gettext("Ungültige Aufgabennummer."))
+            raise Refused(400, gettext("Ungültige Aufgabennummer."))
         with rls_bypass():
             items, missing = [], []
             for uid in uids:
                 try:
                     items.append(snapshot(selected(coupling, uid)))
-                except services.Refused:
+                except Refused:
                     missing.append(uid)
             return {"items": items, "unavailable": missing}
     if payload.get("kind") not in {"todo.read", "todo.complete", "todo.file"}:
-        raise services.Refused(400, gettext("Unbekannte Aufgabenabfrage."))
+        raise Refused(400, gettext("Unbekannte Aufgabenabfrage."))
     uid = payload.get("uid")
     if not str(uid).isdigit() or len(str(uid)) > 19:
-        raise services.Refused(400, gettext("Ungültige Aufgabennummer."))
+        raise Refused(400, gettext("Ungültige Aufgabennummer."))
     with transaction.atomic(), suppress(), rls_bypass():
         try:
             share = selected(coupling, uid, complete=payload["kind"] == "todo.complete")
-        except services.Refused as exc:
+        except Refused as exc:
             if payload["kind"] == "todo.read":
                 return {"available": False}
             raise exc
@@ -727,7 +728,7 @@ def answer(coupling, payload):
                 "open",
                 "done",
             }:
-                raise services.Refused(400, gettext("Ungültige Aufgabenänderung."))
+                raise Refused(400, gettext("Ungültige Aufgabenänderung."))
             if todo.series_id:
                 TodoSeries.objects.only("pk").select_for_update().get(pk=todo.series_id)
             todo = Todo.objects.select_for_update().get(pk=todo.pk)
@@ -752,23 +753,23 @@ def answer(coupling, payload):
 
                     record(todo.organization, None, "update", todo)
                 except ValidationError as exc:
-                    raise services.Refused(409, "; ".join(exc.messages)) from exc
+                    raise Refused(409, "; ".join(exc.messages)) from exc
         return {"available": True, "task": snapshot(share)}
 
 
 def file_chunk(share, payload):
     offset, aid = payload.get("offset"), payload.get("attachment")
     if type(offset) is not int or not 0 <= offset <= MAX_FILE or type(aid) is not int:
-        raise services.Refused(400, gettext("Ungültiger Dateibereich."))
+        raise Refused(400, gettext("Ungültiger Dateibereich."))
     row = next((row for row in source_files(share) if row[0].pk == aid), None)
     if row is None:
-        raise services.Refused(404, gettext("Datei nicht verfügbar."))
+        raise Refused(404, gettext("Datei nicht verfügbar."))
     attachment, file, name, size, _ = row
     if size > MAX_FILE or offset > size:
-        raise services.Refused(413, gettext("Datei zu groß."))
+        raise Refused(413, gettext("Datei zu groß."))
     fingerprint = hashlib.sha256(f"{file.name}:{size}".encode()).hexdigest()
     if payload.get("fingerprint") not in (None, fingerprint):
-        raise services.Refused(409, gettext("Dateistand geändert."))
+        raise Refused(409, gettext("Dateistand geändert."))
     from core.virenscan import release_ok
 
     release_ok(file, name, "Verbundaufgabe", fingerprint)
@@ -789,7 +790,6 @@ def remote_file(todo, aid):
     from django.http import FileResponse
 
     from core.virenscan import release_ok
-    from documents.services import check_upload, clean_name
 
     mapping = todo.remote_origin
     allowed = [
@@ -886,7 +886,7 @@ def file_entries(todo):
     ]
 
 
-def set_share(org, todo: Todo, coupling: Coupling, values: dict) -> TodoRemoteShare:
+def set_share(org, todo: Todo, coupling, values: dict) -> TodoRemoteShare:
     """Freigabe der Aufgabe an die gekoppelte Einheit setzen und an der Aufgabe vermerken."""
     share, _ = TodoRemoteShare.objects.update_or_create(
         todo=todo, coupling=coupling, defaults={"organization": org, **values}

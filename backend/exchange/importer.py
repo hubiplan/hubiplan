@@ -262,7 +262,7 @@ def parse_date(value) -> datetime.date | None:
 
 def distinct_values(job, target: str) -> list[str]:
     """Verschiedene Dateiwerte einer zugeordneten Spalte (für die Wertzuordnung)."""
-    from .reading import read_stored_table
+    from core.tabellen import read_stored_table
 
     columns = [
         int(c)
@@ -1022,7 +1022,7 @@ def check_group(
 
 
 def validate(job) -> list[PersonGroup]:
-    from .reading import read_stored_table
+    from core.tabellen import read_stored_table
 
     _, rows = read_stored_table(job.file, job.file_name)
     lookups = Lookups(job.organization, job.value_mapping)
@@ -1247,7 +1247,7 @@ def run(job, user) -> dict:
 def _error_file(job, groups: list[PersonGroup]):
     from django.core.files.base import ContentFile
 
-    from .reading import read_stored_table
+    from core.tabellen import read_stored_table
 
     headers, rows = read_stored_table(job.file, job.file_name)
     wb = Workbook()

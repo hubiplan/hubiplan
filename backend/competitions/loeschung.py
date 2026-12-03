@@ -29,5 +29,16 @@ def history(membership, org_ids: list[int]) -> dict[str, int]:
     return counts
 
 
+def history_left(rows: list[dict]) -> set[int]:
+    """Auszeichnungen nennen die Mitgliedschaft wieder (nach dem Einspielen eines Backups)."""
+    memberships = {row["pk"] for row in rows}
+    return set(
+        AwardGrant.objects.filter(membership_id__in=memberships).values_list(
+            "membership_id", flat=True
+        )
+    )
+
+
 def register() -> None:
     loeschung.register_history_step("competitions", history)
+    loeschung.register_history_left("competitions", history_left)

@@ -21,13 +21,15 @@ from .serializers import OrgRelatedField
 from .views import FinanceMixin, _file_response
 
 
+def _material_items():
+    """Gegenstände des Materials über den Fremdschlüssel am Anlagegut: Die Kasse kennt das
+    Material nur über diese Verknüpfung und importiert den Bereich nicht."""
+    return FixedAsset._meta.get_field("material_item").related_model.objects
+
+
 class MaterialChoiceField(serializers.PrimaryKeyRelatedField):
     def get_queryset(self):
-        from materials.models import MaterialItem
-
-        return MaterialItem.objects.filter(
-            organization=self.context["org"], deleted_at__isnull=True
-        )
+        return _material_items().filter(organization=self.context["org"], deleted_at__isnull=True)
 
 
 class FixedAssetSerializer(ModelCleanMixin, serializers.ModelSerializer):
@@ -138,9 +140,7 @@ class FixedAssetViewSet(FinanceMixin, AuditMixin, viewsets.ModelViewSet):
         """Gegenstände im Inventar zur Auswahl (nur mit Modul Material)."""
         if not module_on(self.org, "material"):
             return Response([])
-        from materials.models import MaterialItem
-
-        items = MaterialItem.objects.filter(organization=self.org, deleted_at__isnull=True)
+        items = _material_items().filter(organization=self.org, deleted_at__isnull=True)
         rows = sorted(
             ({"id": item.pk, "name": item.title} for item in items),
             key=lambda r: r["name"].casefold(),

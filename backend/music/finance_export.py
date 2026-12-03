@@ -1,11 +1,12 @@
 """Prüfexport und Aufbewahrung der Abrechnungsdaten."""
 
+from finance import gobd_export
+from finance.gobd_export import Table, _columns
+
 from .models import MusicianClaim, PerformanceAccount, PerformanceExpense
 
 
 def export_tables(org, start, end):
-    from finance.gobd_export import Table, _columns
-
     accounts = PerformanceAccount.objects.filter(organization=org, date__range=(start, end))
     table = Table(
         "auftritte.csv",
@@ -75,3 +76,11 @@ def export_tables(org, start, end):
     ).select_related("booking"):
         payments.add(row.pk, row.account_id, row.claim_id, row.booking.display_number)
     return [table, fees, payments]
+
+
+def _tables(org, start, end, add, add_file):
+    return export_tables(org, start, end)
+
+
+def register() -> None:
+    gobd_export.register_tables("music", 30, _tables)

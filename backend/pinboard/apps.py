@@ -7,6 +7,9 @@ class PinboardConfig(AppConfig):
     verbose_name = "Pinnwand"
 
     def ready(self):
+        from documents import speicher
+
+        speicher.register_usage("pinboard", "pinboard.NoticePhoto")
         from . import auskunft, loeschung
 
         auskunft.register()

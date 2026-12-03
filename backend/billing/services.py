@@ -5,6 +5,7 @@ from __future__ import annotations
 import calendar
 import datetime
 import hashlib
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 
@@ -17,6 +18,7 @@ from django.utils.translation import gettext, gettext_lazy
 
 from access.catalog import BILLING_VIEW, effective
 from finance import services as finance_services
+from finance.betraege import included_vat
 from finance.models import Booking, CashReceipt
 from members.honorary import adjusted_fee
 from members.models import (
@@ -28,6 +30,7 @@ from members.models import (
 )
 from members.personsearch import ordered
 from members.services import contact_for, shared_contacts
+from organizations import facts
 from organizations.terms import fill
 
 from .models import (
@@ -46,6 +49,7 @@ from .models import (
     Rhythm,
     SizeRate,
 )
+from .verbund import verbund
 
 CENT = Decimal("0.01")
 MONTHS = [
@@ -361,10 +365,10 @@ def plan_run(org, p: Period, exclude: set[int] | None = None) -> RunPlan:
 
     paying = hh.paying_links(org, ids)
     payers = hh.payers_for(org) if paying else {}
-    from feeproofs.services import BillingContext
+    from . import ermaessigung
 
     # Ermäßigung nur mit Nachweis (docs/beitragsnachweise.md)
-    proofs = BillingContext(org, ids, p.year, timezone.localdate())
+    proofs = ermaessigung.context(org, ids, p.year, timezone.localdate())
     # Arbeitsstunden des Vorjahres im ersten Zeitraum des Geschäftsjahres abrechnen
     from . import workhours
 
@@ -561,8 +565,6 @@ def _in_blocks(ids: list[int]):
 
 def preview_checks(org, plan: RunPlan) -> dict:
     """Zahlen für die Prüfliste vor dem Beitragslauf (blockieren nie)."""
-    from portal.models import ChangeRequest
-
     from .sepa import mandate_usable
 
     memberships = [i.membership for i in plan.member_items]
@@ -582,9 +584,7 @@ def preview_checks(org, plan: RunPlan) -> dict:
     return {
         "unreachable": unreachable,
         "with_mandate": with_mandate,
-        "open_change_requests": ChangeRequest.objects.filter(
-            organization=org, status=ChangeRequest.Status.PENDING
-        ).count(),
+        "open_change_requests": facts.ask("portal.open_change_requests", org),
         "multi_units": plan.multi_units,
         "households": len(plan.household_items),
         "household_without_payer": plan.household_without_payer,
@@ -976,9 +976,7 @@ def finalize(invoice: Invoice) -> None:
 
         archive(invoice)
     if invoice.club_id is not None and invoice.club.is_remote:
-        from peering import packet_invoices
-
-        packet_invoices.on_finalize(invoice)
+        verbund().invoice_finalized(invoice)
 
 
 IN_DEBIT_RUN = (
@@ -1052,9 +1050,7 @@ def cancel(invoice: Invoice, reason: str = "", user=None) -> None:
     )
     release(invoice)
     if invoice.club_id is not None and invoice.club.is_remote:
-        from peering import packet_invoices
-
-        packet_invoices.on_cancel(invoice)
+        verbund().invoice_cancelled(invoice)
 
 
 def credit_of(invoice: Invoice) -> Decimal:
@@ -1244,6 +1240,15 @@ def copy_as_draft(invoice: Invoice, user=None) -> Invoice:
     return copy
 
 
+# Nach dem vollständigen Bezahlen einer Rechnung: ``hook(invoice)``; höhere Bereiche (Anmeldungen)
+# melden sich in ihrer ``apps.py`` an
+_on_paid: dict[str, Callable] = {}
+
+
+def register_on_paid(name: str, hook: Callable) -> None:
+    _on_paid[name] = hook
+
+
 # --- Zahlungen ---
 
 
@@ -1262,14 +1267,11 @@ def _update_paid(invoice: Invoice) -> None:
         invoice.status = Invoice.Status.SETTLED
     invoice.save(update_fields=["paid", "status", "updated_at"])
     if invoice.status == Invoice.Status.PAID:
-        # Anmeldung zu einem Termin: Zahlungseingang bestätigen
-        from registrations.services import on_invoice_paid
-
-        on_invoice_paid(invoice)
+        # z. B. Anmeldung zu einem Termin: Zahlungseingang bestätigen
+        for hook in _on_paid.values():
+            hook(invoice)
     if invoice.club_id is not None and invoice.club.is_remote:
-        from peering import packet_invoices
-
-        packet_invoices.on_paid_changed(invoice)
+        verbund().invoice_paid_changed(invoice)
 
 
 def payment_vat_rate(invoice: Invoice, category) -> str:
@@ -1442,9 +1444,7 @@ def reported_counts(
     stages = list(AgeRate.objects.filter(organization=federation, member_type__isnull=True))
     if club.is_remote:
         # Verein auf einer anderen Instanz: Zahlen aus seiner Meldung (Verbund, Stufe A)
-        from peering.packet_members import counts_for
-
-        remote = counts_for(federation, club, on, stages)
+        remote = verbund().counts_for(federation, club, on, stages)
         if remote is not None:
             return remote
     # Ehrungen des Dachverbands (eigene Zeilen, vor dem Wechsel in den Verein lesen)
@@ -1608,14 +1608,6 @@ def build_federation_run(run: FeeRun, user) -> dict:
 
 
 # --- Umsatzsteuer ---
-
-
-def included_vat(gross: Decimal, rate: Decimal) -> Decimal:
-    """Enthaltene Umsatzsteuer eines Bruttobetrags, kaufmännisch auf Cent gerundet.
-
-    Gemeinsam für Rechnungen und Quittungen (Audit 31.10. FIN31-06: vorher rundete die
-    Quittung einen halben Cent ab, die Rechnung auf)."""
-    return (gross * rate / (Decimal(100) + rate)).quantize(CENT, ROUND_HALF_UP)
 
 
 def vat_breakdown(invoice: Invoice) -> list[dict]:

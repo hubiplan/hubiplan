@@ -17,7 +17,7 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-from exchange.export import safe_cell
+from core.berichte import xlsx_cell
 from members.models import DepartmentMembership, today
 from organizations.models import Department
 from organizations.terms import department_terms
@@ -128,11 +128,11 @@ def xlsx(event: Event, answered: list[Row], open_: list[Row]) -> bytes:
     wb = Workbook()
     ws = wb.active
     ws.title = "Teilnehmer"
-    ws.append([safe_cell(_title(event))])
+    ws.append([xlsx_cell(_title(event))])
     ws["A1"].font = Font(bold=True, size=12)
     ws.append([])
     head = ["Name", "Mitgliedsnummer", _dept(event), "Rückmeldung", "Begleitpersonen", "Bemerkung"]
-    ws.append([safe_cell(h) for h in head])
+    ws.append([xlsx_cell(h) for h in head])
     for cell in ws[3]:
         cell.font = Font(bold=True)
     labels = dict(EventResponse.Status.choices)
@@ -141,7 +141,7 @@ def xlsx(event: Event, answered: list[Row], open_: list[Row]) -> bytes:
         # Texte aus Rückmeldungen schreiben Mitglieder selbst: nie als Formel
         ws.append(
             [
-                safe_cell(v)
+                xlsx_cell(v)
                 for v in (
                     row.name,
                     row.club_number,

@@ -11,6 +11,8 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.translation import gettext, ngettext
 
+from members import open_tasks
+
 from .access import EDIT, MODULE
 from .models import Meeting, Motion
 
@@ -91,3 +93,7 @@ def meeting_tasks(org, perms: set[str]) -> list[dict]:
                 }
             )
     return items
+
+
+def register() -> None:
+    open_tasks.register("meetings", 110, "meetings", meeting_tasks)

@@ -508,7 +508,7 @@ class TestImportExport:
         assert ws["C2"].value == "=1+1" and ws["C2"].data_type == "s"
 
     def test_import_entfernt_apostroph_alter_exporte(self):
-        from exchange.reading import _cell
+        from core.tabellen import _cell
 
         assert _cell("'+49 2131 123456") == "+49 2131 123456"
         assert _cell("'-") == "-"

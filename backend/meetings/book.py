@@ -20,7 +20,7 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 
 from audit.log import record
-from exchange.export import safe_cell
+from core.berichte import xlsx_cell
 
 from . import access, services
 from .models import Meeting, Resolution
@@ -151,7 +151,7 @@ class BookExportView(Base):
         for r in rows:
             ws.append(
                 [
-                    safe_cell(v)
+                    xlsx_cell(v)
                     for v in (
                         r.number,
                         timezone.localtime(r.meeting.event.starts_at).date(),

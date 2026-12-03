@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime
 from collections import defaultdict
+from collections.abc import Callable
 from decimal import Decimal
 
 from django.core.exceptions import ValidationError
@@ -569,6 +570,15 @@ def booking_donation_problem(donation: Donation) -> str:
     return ""
 
 
+# Nach dem Stornieren einer Buchung: ``hook(booking)``; höhere Bereiche (Auslagen) melden sich in
+# ihrer ``apps.py`` an
+_on_cancelled: dict[str, Callable] = {}
+
+
+def register_on_cancelled(name: str, hook: Callable) -> None:
+    _on_cancelled[name] = hook
+
+
 def cancel_booking(booking: Booking, user, reason: str, *, check_links: bool = True) -> Booking:
     """Storno: Gegenbuchung im offenen Geschäftsjahr mit heutigem Datum; die Buchung bleibt.
 
@@ -639,10 +649,9 @@ def cancel_booking(booking: Booking, user, reason: str, *, check_links: bool = T
         counter.account = booking.account
     # Ohne full_clean: Die Kategorie passt evtl. nur zur Richtung der ursprünglichen Buchung
     counter.save()
-    # Ausgezahlte Auslage: wieder freigegeben (docs/auslagen.md)
-    from expenses.services import booking_cancelled
-
-    booking_cancelled(booking)
+    # z. B. ausgezahlte Auslage: wieder freigegeben (docs/auslagen.md)
+    for hook in _on_cancelled.values():
+        hook(booking)
     # Zugeordneter Kontoumsatz: im offenen Jahr wieder offen, damit er richtig gebucht wird
     from .models import BankLine
 
@@ -728,15 +737,22 @@ def renumber(org, year: int) -> int:
     return len(changed)
 
 
+# Aufbewahrungspflichtige Bestände höherer Bereiche (Rechnungen, Auslagen); Anmeldung in
+# deren apps.py: fn(unit) -> [(Abfrage, Bezeichnung), …]
+_records: dict[str, Callable] = {}
+
+
+def register_records(name: str, fn: Callable) -> None:
+    _records[name] = fn
+
+
 def finance_records_of(unit) -> str:
     """Grund, warum eine Einheit wegen ihrer Finanzdaten nicht gelöscht werden darf ("" = keiner).
 
     Buchungen, Belege und Rechnungen sind aufbewahrungspflichtig (§ 147 AO). Beim Löschen
     der Einheit würden ihre eigenen Finanzdaten mitgelöscht und Zuordnungen in den Büchern
     des Vereins verloren gehen."""
-    from billing.models import DebitRun, Dunning, IncomingInvoice, Invoice
     from core.tenancy import rls_bypass
-    from expenses.models import ExpenseClaim
 
     from .models import (
         BankStatement,
@@ -753,25 +769,20 @@ def finance_records_of(unit) -> str:
     checks = [
         (Booking.objects.filter(organization=unit), "Buchungen"),
         (Booking.objects.filter(department=unit), "zugeordnete Buchungen"),
-        (Invoice.objects.filter(organization=unit), "Rechnungen"),
-        (Invoice.objects.filter(department=unit), "zugeordnete Rechnungen"),
-        (DebitRun.objects.filter(organization=unit), "Lastschriftläufe"),
         (CashReceipt.objects.filter(organization=unit), "Quittungen"),
         (Donation.objects.filter(organization=unit), "Zuwendungen"),
         (DonationStatement.objects.filter(organization=unit), "Zuwendungsbestätigungen"),
         (BankStatement.objects.filter(organization=unit), "Kontoauszüge"),
         (YearClosing.objects.filter(organization=unit), "Jahresabschlüsse"),
         # Sicherheitsprüfung 26.11.2026, B-M05: weitere aufbewahrungspflichtige Unterlagen
-        (Dunning.objects.filter(organization=unit), "Mahnungen"),
-        (IncomingInvoice.objects.filter(organization=unit), "Eingangsrechnungen"),
         (CashCount.objects.filter(organization=unit), "Kassenzählungen"),
         (CashAudit.objects.filter(organization=unit), "Kassenprüfungen"),
         (ReserveMovement.objects.filter(organization=unit), "Rücklagen"),
         (Budget.objects.filter(organization=unit), "Haushaltspläne"),
         (BudgetLine.objects.filter(department=unit), "Zeilen im Haushaltsplan"),
-        (ExpenseClaim.objects.filter(organization=unit), "Auslagen"),
-        (ExpenseClaim.objects.filter(department=unit), "zugeordnete Auslagen"),
     ]
+    for fn in _records.values():
+        checks += fn(unit)
     with rls_bypass():
         return next((label for qs, label in checks if qs.exists()), "")
 

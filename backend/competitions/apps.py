@@ -7,13 +7,20 @@ class CompetitionsConfig(AppConfig):
     verbose_name = "Wettbewerbe"
 
     def ready(self):
-        from . import auskunft, loeschung
+        from . import auskunft, loeschung, termin
 
         auskunft.register()
         loeschung.register()
+        termin.register()
         from organizations import facts
 
         facts.register("competitions.facilities", _facilities)
+        from exchange import export
+
+        from .awards import title_summary
+
+        # Spalte „Wettbewerbstitel“ der Mitgliederliste
+        export.register_titles(title_summary)
 
 
 def _facilities() -> set[str]:

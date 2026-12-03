@@ -7,7 +7,6 @@ Sperre, Sichtbarkeit, Eingabeprüfung und der Versionsvergleich bleiben in der V
 from __future__ import annotations
 
 from django.core.exceptions import ValidationError as ModelValidationError
-from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers
@@ -21,31 +20,8 @@ from .models import Todo
 from .sharing import log_change, replace_shares, transfer_owner
 
 
-def locked_material(user, data: dict, org_id, dept_id):
-    """Material oder Anlage, an die die neue Aufgabe gehängt wird, gesperrt und mit Stand davor."""
-    from materials import access as material_access
-    from materials import services as material_services
-
-    material_scope = material_access.scope_for(
-        user,
-        org_id,
-        dept_id,
-        write=True,
-        kind="facility" if data.get("material_kind") == "facility" else "material",
-    )
-    material_id = serializers.IntegerField(min_value=1).run_validation(data["material"])
-    material = get_object_or_404(
-        material_access.items(material_scope).select_for_update(), pk=material_id
-    )
-    if material.condition == "retired":
-        raise serializers.ValidationError(
-            gettext("Ausgesondertes Material kann nicht neu zugeordnet werden.")
-        )
-    return material, material_services.snapshot(material)
-
-
-def create(user, scope, values: dict, material=None, material_before=None) -> Todo:
-    """Neue Aufgabe mit Freigaben und, wenn gewünscht, Verknüpfung zu Material."""
+def create(user, scope, values: dict) -> Todo:
+    """Neue Aufgabe mit Freigaben."""
     shares = values.pop("shares", None)
     requested_mode = values.pop("per_unit", None)
     values.pop("local_note", None)
@@ -78,12 +54,6 @@ def create(user, scope, values: dict, material=None, material_before=None) -> To
 
         schedule_shared(todo, added)
     log_change(todo, user, "create")
-    if material is not None:
-        from materials import services as material_services
-        from materials.models import MaterialTodoLink
-
-        MaterialTodoLink.objects.create(**material_services.scope_values(material), todo=todo)
-        material_services.changed(material, user, material_before, "links")
     return todo
 
 

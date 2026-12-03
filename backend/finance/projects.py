@@ -11,6 +11,7 @@ from decimal import Decimal
 
 from django.db.models import Count, Q, Sum
 
+from . import rechnungen
 from .models import Booking, Project, ProjectSeries, TaxArea
 from .services import _money
 
@@ -169,7 +170,7 @@ def _open_invoices(project: Project):
 
     if not apps.is_installed("billing"):
         return []
-    from billing.models import Invoice
+    Invoice = rechnungen.invoice_model()
 
     return list(Invoice.objects.filter(project=project, status=Invoice.Status.OPEN))
 

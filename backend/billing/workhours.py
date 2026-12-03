@@ -10,11 +10,11 @@ Geschäftsjahres.
 from __future__ import annotations
 
 import datetime
+from collections.abc import Callable
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 
 from django.db.models import Q
-from django.utils import timezone
 from django.utils.translation import gettext
 
 from access.modules import module_on
@@ -88,26 +88,21 @@ def _type_at_end(membership, spans, start, end):
     return max(current or candidates, key=lambda a: a.valid_from).member_type
 
 
-def done_minutes(org, ids, start: datetime.date, end: datetime.date) -> dict[int, int]:
-    """Geleistete Minuten je Mitgliedschaft aus erledigten Helferschichten im Zeitraum."""
-    from helpers.models import ShiftAssignment
+# Geleistete Minuten je Mitgliedschaft: ``source(org, ids, start, end)``; die Helferdienste
+# (``helpers``) bauen auf den Beiträgen auf und melden ihre Schichten in ``apps.py`` an
+_minute_sources: dict[str, Callable[..., dict[int, int]]] = {}
 
-    tz = timezone.get_current_timezone()
-    since = datetime.datetime.combine(start, datetime.time.min, tzinfo=tz)
-    until = datetime.datetime.combine(
-        end + datetime.timedelta(days=1), datetime.time.min, tzinfo=tz
-    )
+
+def register_minutes(name: str, source: Callable[..., dict[int, int]]) -> None:
+    _minute_sources[name] = source
+
+
+def done_minutes(org, ids, start: datetime.date, end: datetime.date) -> dict[int, int]:
+    """Geleistete Minuten je Mitgliedschaft aus den angemeldeten Quellen im Zeitraum."""
     result: dict[int, int] = {}
-    rows = ShiftAssignment.objects.filter(
-        membership_id__in=ids,
-        status=ShiftAssignment.Status.ACTIVE,
-        done=True,
-        shift__starts_at__gte=since,
-        shift__starts_at__lt=until,
-    ).values_list("membership_id", "shift__starts_at", "shift__ends_at")
-    for membership_id, starts, ends in rows:
-        minutes = max(int((ends - starts).total_seconds() // 60), 0)
-        result[membership_id] = result.get(membership_id, 0) + minutes
+    for source in _minute_sources.values():
+        for membership_id, minutes in source(org, ids, start, end).items():
+            result[membership_id] = result.get(membership_id, 0) + minutes
     return result
 
 

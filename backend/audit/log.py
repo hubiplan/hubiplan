@@ -21,6 +21,9 @@ from .models import AuditEntry
 # Herkunft der Änderungen dieser Anfrage (Verwaltung in der App setzt „App (Gerät)“)
 current_via: ContextVar[str] = ContextVar("hubiplan_audit_via", default="")
 
+# Ersatztext für gelöschte Personenangaben in Protokoll und aufbewahrten Beständen
+ANON = "anonymisiert"
+
 IGNORED_FIELDS = {"created_at", "updated_at", "id", "organization", "uuid"}
 
 # Lesbare Namen der protokollierten Objekte

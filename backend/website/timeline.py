@@ -19,7 +19,7 @@ import re
 from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 
-from exchange.reading import ReadError, map_columns, read_table
+from core.tabellen import ReadError, map_columns, read_table
 
 from .content_models import (
     MAX_TIMELINE,

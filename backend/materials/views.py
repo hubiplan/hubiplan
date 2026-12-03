@@ -14,7 +14,7 @@ from rest_framework.views import APIView
 
 from core.csvsafe import safe_csv_cell
 
-from . import access, services
+from . import access, anschluesse, services
 from .serializers import EventInput, ItemInput, effective_links, item_data
 
 
@@ -220,17 +220,15 @@ class DetailView(Base):
         if before.get("booking_rules") != item.booking_rules or (
             before.get("facility_id") != item.facility_id
         ):
-            from bookings.services import rebuild_for_item
-
             # Rüstzeiten oder Bereiche geändert: künftige Belegungen neu ausrechnen
-            rebuild_for_item(item)
+            anschluesse.belegung().rebuild(item)
         return Response(self.data(item))
 
     @transaction.atomic
     def delete(self, request, pk, **kwargs):
         item = self.item(pk, lock=True)
         services.expected(item, request.data.get("version"))
-        services.ensure_no_music_loan(item)
+        anschluesse.ensure_not_lent(item)
         before = services.snapshot(item)
         item.deleted_at = timezone.now()
         services.changed(item, request.user, before, "delete")

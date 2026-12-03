@@ -31,6 +31,7 @@ from core.i18n import date_text, language_of_org
 from core.names import clean_person_name
 from core.tenancy import tenant_context
 from members.models import Household, today
+from organizations import facts
 from outbox import mail
 
 from .models import HouseholdPayer
@@ -133,7 +134,7 @@ def read_invite(org, token: str) -> tuple[Household, dict] | None:
 
 def _access(request, access_id: int, *, represent: bool = False):
     from memberaccess.access import _portal_access
-    from portal.services import contact_may
+    from memberaccess.services import contact_may
 
     access = _portal_access(request.user, access_id)
     # Firmenabrechnung nur mit „erhält Rechnungen“, Melden und Beenden zusätzlich mit
@@ -232,13 +233,12 @@ def report_employee(club, user, household, v: dict) -> None:
     """Mitarbeiter melden: Einladung zum Online-Antrag an dessen Adresse, mit Mengengrenzen."""
     from urllib.parse import quote
 
-    from admission.models import ApplicationForm
     from audit.log import record
     from core.ratelimit import too_many
     from organizations.addresses import base_url
 
-    form = ApplicationForm.objects.filter(organization=club).first()
-    if form is None or not form.enabled:
+    form_key = facts.ask("admission.form_key", club)
+    if form_key is None:
         raise serializers.ValidationError(
             {
                 "detail": gettext(
@@ -270,7 +270,7 @@ def report_employee(club, user, household, v: dict) -> None:
             }
         )
     token = invite_token(household, v["email"], v["first_name"], v["last_name"])
-    url = f"{base_url(club)}/mitglied-werden/{form.public_key}?firma={quote(token)}"
+    url = f"{base_url(club)}/mitglied-werden/{form_key}?firma={quote(token)}"
     with language_of_org(club):
         subject = gettext("Mitgliedsantrag bei {club}").format(club=club.name)
         body = gettext(

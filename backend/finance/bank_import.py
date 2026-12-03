@@ -33,7 +33,7 @@ from django.db import models, transaction
 from django.utils import timezone
 from django.utils.translation import gettext
 
-from . import camt, services
+from . import camt, rechnungen, services
 from .models import Account, BankLine, BankStatement, Booking, Category, YearClosing
 
 DAYS_BOOKED = 3
@@ -276,7 +276,7 @@ class _OtherFormat:
 def partners_by_iban(org) -> dict:
     """Aktive Geschäftspartner nach IBAN (die Bankangaben sind verschlüsselt, daher im
     Speicher; ein Verein hat selten mehr als einige hundert Partner)."""
-    from billing.models import BusinessPartner
+    BusinessPartner = rechnungen.partner_model()
 
     result = {}
     for partner in BusinessPartner.objects.filter(organization=org, is_active=True):
@@ -313,7 +313,7 @@ def _iban_index(org) -> dict[str, set[int]]:
     Die IBANs sind verschlüsselt gespeichert; deshalb einmal je Lauf entschlüsseln statt
     für jeden Umsatz erneut alle Mandate (Audit 02.11., BP-P01). Nur im Speicher.
     """
-    from billing.models import Mandate
+    Mandate = rechnungen.mandate_model()
 
     index: dict[str, set[int]] = {}
     for m in Mandate.objects.filter(organization=org, membership__isnull=False):
@@ -335,7 +335,7 @@ def _membership_by_iban(org, iban: str, index: dict[str, set[int]] | None = None
 
 
 def _open_invoices(org):
-    from billing.models import Invoice
+    Invoice = rechnungen.invoice_model()
 
     return Invoice.objects.filter(organization=org, status=Invoice.Status.OPEN)
 
@@ -355,7 +355,8 @@ def _same_party(line: BankLine, booking: Booking) -> bool:
 
 def suggest(line: BankLine, taken: set[int], ibans: dict[str, set[int]] | None = None) -> None:
     """Vorschlag für einen offenen Umsatz. ``ibans``: schon gebauter Index (``_iban_index``)."""
-    from billing.models import DebitItem, DebitRun
+    DebitItem = rechnungen.debit_item_model()
+    DebitRun = rechnungen.debit_run_model()
 
     org = line.organization
     _clear(line)
@@ -504,7 +505,6 @@ def _lock(line: BankLine) -> BankLine:
 
 @transaction.atomic
 def pay_invoice(line: BankLine, invoice, user) -> BankLine:
-    from billing import services as billing_services
 
     line = _lock(line)
     if not line.credit:
@@ -520,7 +520,7 @@ def pay_invoice(line: BankLine, invoice, user) -> BankLine:
                 "Kategorie buchen."
             )
         )
-    payment = billing_services.add_payment(
+    payment = rechnungen.rechnungen().add_payment(
         invoice,
         date=line.date,
         amount=line.amount,
@@ -533,7 +533,6 @@ def pay_invoice(line: BankLine, invoice, user) -> BankLine:
 
 @transaction.atomic
 def book_debit_run(line: BankLine, run, user) -> BankLine:
-    from billing import sepa
 
     line = _lock(line)
     if run.organization_id != line.organization_id or run.account_id != line.account_id:
@@ -542,7 +541,7 @@ def book_debit_run(line: BankLine, run, user) -> BankLine:
         )
     if run.total != line.amount:
         raise ValidationError({"run": gettext("Der Betrag passt nicht zum Lastschriftlauf.")})
-    sepa.book_run(run, user)
+    rechnungen.rechnungen().book_run(run, user)
     return _done(line, user, None)
 
 

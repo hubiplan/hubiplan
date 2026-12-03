@@ -6,6 +6,7 @@ import uuid
 import pytest
 from django.core import mail
 
+from core import formschutz
 from honors.models import Reign
 from website import contact
 from website.models import HeldMessage, WebsiteImage, WebsiteRevision
@@ -33,7 +34,7 @@ class TestKontaktVersandfehler:
     post = schnittstelle.TestKontakt.post
 
     def test_versandfehler_ohne_bestaetigung_und_zur_freigabe(self, setup, monkeypatch):
-        monkeypatch.setattr(contact, "MIN_SECONDS", 0)
+        monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
         monkeypatch.setattr(contact, "deliver", lambda *a, **k: False)
         resp = self.post(self.form("allgemein", copy=True))
         assert resp.status_code == 200
@@ -43,7 +44,7 @@ class TestKontaktVersandfehler:
         assert held.body == "Wann ist das nächste Schützenfest?"
 
     def test_freigabe_mit_versandfehler_behaelt_nachricht(self, setup, monkeypatch, board_a, api):
-        monkeypatch.setattr(contact, "MIN_SECONDS", 0)
+        monkeypatch.setattr(formschutz, "MIN_SECONDS", 0)
         body = self.form("allgemein", message="Cheap viagra at http://a.example and more")
         assert self.post(body).status_code == 200
         held = HeldMessage.objects.get()

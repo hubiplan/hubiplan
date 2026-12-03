@@ -7,8 +7,14 @@ class RegistrationsConfig(AppConfig):
     verbose_name = "Anmeldungen"
 
     def ready(self):
-        # Was dieser Bereich zur Person speichert: Auskunft und Löschen
-        from . import auskunft, loeschung
+        # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, offene Aufgaben)
+        from . import auskunft, loeschung, termin
 
         auskunft.register()
         loeschung.register()
+        termin.register()
+        from billing import services as billing_services
+
+        from .services import on_invoice_paid
+
+        billing_services.register_on_paid("registrations", on_invoice_paid)

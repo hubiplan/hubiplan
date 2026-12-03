@@ -1,4 +1,4 @@
-"""Excel- und CSV-Dateien einlesen."""
+"""Excel- und CSV-Dateien einlesen (Importe in Mitgliedern, Würden, Ämtern, Chronik, Partnern …)."""
 
 from __future__ import annotations
 

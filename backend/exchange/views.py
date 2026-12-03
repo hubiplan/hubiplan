@@ -17,6 +17,7 @@ from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import EXPORT_LISTS, MEMBERS_EDIT
 from audit.log import record
 from core import jobquota
+from core.tabellen import ReadError, read_stored_table
 from core.tasks import enqueue
 
 from . import export, importer, tasks
@@ -28,7 +29,6 @@ from .models import (
     ImportJob,
     ImportTemplate,
 )
-from .reading import ReadError, read_stored_table
 
 CLUB = ("club",)
 MAX_UPLOAD = 10 * 1024 * 1024

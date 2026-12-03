@@ -29,14 +29,14 @@ def _billing_on(club) -> bool:
 
 
 def _can_see_invoices(access, user) -> bool:
-    from portal.services import contact_may
+    from memberaccess.services import contact_may
 
     return contact_may(access, user, invoices=True)
 
 
 def _can_manage_mandate(access, user) -> bool:
     """Ein Mandat erteilt oder widerruft nur, wer das Mitglied auch vertritt."""
-    from portal.services import contact_may
+    from memberaccess.services import contact_may
 
     return contact_may(access, user, invoices=True, represent=True)
 

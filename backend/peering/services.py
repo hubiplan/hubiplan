@@ -13,6 +13,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext, gettext_noop
 
+from core import verbund as verbund_fehler
 from core.i18n import datetime_text
 
 from . import crypto, identity, packets, transport
@@ -922,10 +923,8 @@ def reconcile_all() -> None:
 # --- Eingang ---
 
 
-class Refused(Exception):
-    def __init__(self, status: int, message: str):
-        super().__init__(message)
-        self.status = status
+# Ablehnung einer Anfrage: in core, damit auch tiefere Bereiche sie auslösen (Aufgaben)
+Refused = verbund_fehler.Refused
 
 
 def find_coupling(peer: Peer, payload: dict) -> Coupling:

@@ -7,8 +7,9 @@ class SurveysConfig(AppConfig):
     verbose_name = "Umfragen"
 
     def ready(self):
-        # Was dieser Bereich zur Person speichert: Auskunft und Löschen
-        from . import auskunft, loeschung
+        # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, offene Aufgaben)
+        from . import auskunft, loeschung, termin
 
         auskunft.register()
         loeschung.register()
+        termin.register()

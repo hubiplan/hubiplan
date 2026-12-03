@@ -6,14 +6,14 @@ from django.db import transaction
 from django.urls import reverse
 from django.utils.translation import gettext
 
-from oidc import nc_talk
-
 from . import (
+    anschluesse,
     attachments,
     maps,
     rsvp,
     services,
 )
+from . import video as video_rooms
 from .models import (
     MAX_GUESTS,
     CalendarPublication,
@@ -123,71 +123,6 @@ def rsvp_data(event: Event, viewer: services.Viewer) -> dict:
     return data
 
 
-def registration_data(event: Event, viewer: services.Viewer) -> dict | None:
-    """Verbindliche Anmeldung am Termin (Modul „Anmeldungen“), nur ein kurzer Stand;
-    Einzelheiten unter ``<termin>/registration/``."""
-    from registrations import services as reg
-
-    if viewer.kind == "org" and event.organization_id != viewer.org.pk:
-        return _club_registration_data(event, viewer)
-    if not reg.module_on(viewer.org):
-        return None
-    setup = reg.setup_of(event)
-    can_setup = (
-        viewer.kind == "org"
-        and viewer.owns(event)
-        and viewer.can_edit(event)
-        and "registrations.edit" in viewer.perms
-    )
-    if setup is None:
-        return {"enabled": False, "can_setup": can_setup} if can_setup else None
-    value = reg.state(setup)
-    return {
-        "enabled": True,
-        "state": value,
-        "state_text": reg.state_text(setup, value),
-        "closes_at": setup.closes_at,
-        "free": reg.free(setup),
-        "can_setup": can_setup,
-        "can_view_list": viewer.kind == "org"
-        and viewer.owns(event)
-        and "registrations.view" in viewer.perms,
-        "can_register": viewer.kind == "member",
-    }
-
-
-def _club_registration_data(event: Event, viewer: services.Viewer) -> dict | None:
-    """Termin des Dachverbands im Vereinskalender: Sammelanmeldung durch den Verein (A8)."""
-    from core.tenancy import tenant_context
-    from registrations import services as reg
-
-    fed = services.federation_of(viewer.org)
-    if (
-        fed is None
-        or event.organization_id != fed.pk
-        or not reg.module_on(fed)
-        or "registrations.edit" not in viewer.perms
-        or "members.view" not in viewer.perms
-    ):
-        return None
-    with tenant_context(fed.pk):
-        setup = reg.setup_of(event)
-        if setup is None or not setup.club_registration:
-            return None
-        value = reg.state(setup)
-        return {
-            "enabled": True,
-            "state": value,
-            "state_text": reg.state_text(setup, value),
-            "closes_at": setup.closes_at,
-            "free": reg.free(setup),
-            "can_setup": False,
-            "can_view_list": False,
-            "can_register": False,
-            "club_register": True,
-        }
-
-
 def response_data(r: EventResponse) -> dict:
     return {
         "status": r.status,
@@ -239,7 +174,6 @@ def event_data(event: Event, viewer: services.Viewer, base: str) -> dict:
         ],
         "exceptions": [exception_data(e) for e in event.exceptions.all()],
         "rsvp": rsvp_data(event, viewer),
-        "registration": registration_data(event, viewer),
         # Videolink aus einer Einladung oder von Hand (Talk-Räume von HUBIplan: T2)
         "video_url": event.video_url,
         "from_mail": bool(event.mail_uid),
@@ -259,11 +193,13 @@ def event_data(event: Event, viewer: services.Viewer, base: str) -> dict:
             and viewer.owns(event)
         ),
         # Videoraum (Nextcloud Talk) mit Link und Passwort, sonst der fremde Videolink
-        "video": nc_talk.video_of(event),
+        "video": video_rooms.raeume().video_of(event),
     }
+    # Verbindliche Anmeldung u. a.: angemeldet in ``anschluesse``
+    data.update(anschluesse.details(event, viewer))
     if can_edit and viewer.kind == "org" and not event.external_source_id:
         # Videoraum anlegen geht, wenn die Einheit Talk eingerichtet hat
-        data["video_available"] = nc_talk.client_for(event.organization) is not None
+        data["video_available"] = video_rooms.raeume().available(event.organization)
     if can_edit:
         # Weitergabe: Angabe am Termin (leer = Voreinstellung) und die Voreinstellung
         owner = event.department if event.department_id else event.organization
@@ -281,7 +217,7 @@ def event_data(event: Event, viewer: services.Viewer, base: str) -> dict:
     if viewer.kind == "org" and viewer.owns(event):
         data.update(related_data(event, viewer))
     if can_edit:
-        data.update(circular_links(event, viewer))
+        data.update(anschluesse.editor_parts(event, viewer))
         data["remind_days"] = event.remind_days
         data["reminded_at"] = event.reminded_at
         data["created_by"] = (
@@ -291,71 +227,11 @@ def event_data(event: Event, viewer: services.Viewer, base: str) -> dict:
     return data
 
 
-def circular_links(event: Event, viewer: services.Viewer) -> dict:
-    """Rundschreiben zu diesem Termin und ob man eines schreiben darf (Bearbeitende)."""
-    from circulars.from_event import can_circulate
-
-    if "circulars" not in (viewer.org.enabled_modules or []):
-        return {}
-    allowed = "circulars.edit" in viewer.perms and viewer.owns(event) and can_circulate(event)
-    rows = event.circulars.filter(organization=viewer.org, department=viewer.department).order_by(
-        "-created_at", "-pk"
-    )
-    return {
-        "can_circular": allowed,
-        "circulars": [
-            {
-                "id": c.pk,
-                "subject": c.subject,
-                "status": c.status,
-                "status_label": c.get_status_display(),
-                "sent_at": c.sent_at,
-            }
-            for c in rows[:20]
-        ],
-    }
-
-
 def related_data(event: Event, viewer: services.Viewer) -> dict:
     """Was am Termin hängt: Versammlung, Dienstpläne, Belegungen (je nach Modul und Recht)."""
     modules = set(viewer.org.enabled_modules or [])
     perms = viewer.perms
     data: dict = {}
-    if "meetings" in modules and "meetings.view" in perms:
-        from meetings.models import Meeting
-
-        meeting = Meeting.objects.filter(event=event).first()
-        data["meeting"] = (
-            {"id": meeting.pk, "status_label": meeting.get_status_display()} if meeting else None
-        )
-    if "helpers" in modules and "helpers.view" in perms:
-        from helpers.models import HelperPlan
-
-        plans = HelperPlan.objects.filter(
-            organization=viewer.org, department__isnull=True, event=event
-        ).order_by("pk")
-        data["helper_plans"] = [
-            {"id": p.pk, "title": p.title, "status_label": p.get_status_display()} for p in plans
-        ]
-        data["can_create_helper_plan"] = "helpers.edit" in perms
-    if (
-        "website" in modules
-        and perms & {"webcontent.edit", "website.edit"}
-        and viewer.kind == "org"
-        and event.visibility == Event.Visibility.PUBLIC
-    ):
-        # Veranstaltungsseite (Anmeldung A4): Textseite der Webseite zu diesem Termin
-        from website import event_page
-        from website.services import website_of
-
-        site = website_of(viewer.org)
-        page = event_page.page_for(event, site) if site is not None else None
-        if site is not None:
-            data["web_page"] = (
-                {"id": page.pk, "title": page.title, "is_published": page.is_published}
-                if page
-                else None
-            )
     if "bookings" in modules and perms & {"bookings.view", "bookings.edit"}:
         rows = (
             event.bookings.filter(status__in=["requested", "confirmed"])
@@ -365,6 +241,8 @@ def related_data(event: Event, viewer: services.Viewer) -> dict:
         data["bookings"] = [
             {"id": b.pk, "item": b.item.title, "status_label": b.get_status_display()} for b in rows
         ]
+    # Versammlung, Dienstpläne, Veranstaltungsseite: angemeldet in ``anschluesse``
+    data.update(anschluesse.related(event, viewer, modules, perms))
     return data
 
 

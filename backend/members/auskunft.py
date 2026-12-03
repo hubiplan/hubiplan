@@ -362,7 +362,6 @@ def build(membership: Membership, org) -> bytes:
     from audit.models import AuditEntry
     from customfields.models import FieldValue
     from outbox.models import OutgoingMail
-    from qualifications.models import Qualification
 
     from .models import PhotoUploadLink
     from .serializers import member_detail
@@ -413,25 +412,6 @@ def build(membership: Membership, org) -> bytes:
     files["mails.json"] = dump(mails)
 
     files["konto.json"] = dump([_account(u, org_ids) for u in _users(membership, org_ids)])
-
-    # Verein und Untereinheiten (Gesamtaudit 15.11., PF-20). Qualifikationen einer Untereinheit
-    # sieht der Vorstand des Vereins unter dem Zeilenschutz nicht; die Abfrage grenzt selbst auf
-    # die Person und die Einheiten ein (AZ-04).
-    with rls_bypass():
-        quals = list(
-            Qualification.objects.filter(
-                organization_id__in=org_ids, person_id=membership.person_id
-            ).select_related("kind")
-        )
-    files["qualifikationen.json"] = dump(
-        [
-            {
-                "qualifikation": q.kind.name,
-                **row(q, {"kind", "person", "organization", "created_by", "reminded_at"}),
-            }
-            for q in quals
-        ]
-    )
 
     files["fotolinks.json"] = dump(rows(PhotoUploadLink.objects.filter(membership=membership)))
 

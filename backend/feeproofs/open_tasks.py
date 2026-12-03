@@ -11,6 +11,7 @@ from django.utils import timezone
 from django.utils.translation import gettext, ngettext
 
 from access.catalog import MEMBERS_EDIT
+from members import open_tasks
 
 from . import services
 from .models import DiscountAssignment, FeeProof
@@ -90,3 +91,7 @@ def stale_assignments(org, on) -> list[DiscountAssignment]:
                 result.append(a)
                 break
     return result
+
+
+def register() -> None:
+    open_tasks.register("feeproofs", 40, "members", proof_tasks)

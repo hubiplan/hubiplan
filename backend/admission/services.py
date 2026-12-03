@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime
 import logging
 import secrets
+from collections.abc import Callable
 
 from dateutil.relativedelta import relativedelta
 from django.db import transaction
@@ -21,6 +22,7 @@ from access.catalog import MEMBERS_EDIT
 from access.models import RoleAssignment
 from audit.log import record
 from core.tenancy import rls_bypass, tenant_context
+from organizations import facts
 from organizations.addresses import base_url
 from outbox.mail import send
 
@@ -741,16 +743,15 @@ def _accept_extras(app: Application, membership, user) -> None:
         membership.photo_consent_at = signed_on
         membership.photo_consent_source = "member"
         membership.save(update_fields=["photo_consent_at", "photo_consent_source", "updated_at"])
-    from website.models import PublicationConsent
-
-    categories = set(PublicationConsent.Category.values)
+    # Einwilligungen zur Veröffentlichung (Webseite), über die Rückrichtung der Mitgliedschaft
+    consents = membership.publication_consents
+    categories = {value for value, _label in facts.ask("website.consent_choices")}
     for key in sorted(keys & categories):
-        PublicationConsent.objects.create(
+        consents.create(
             organization=org,
-            membership=membership,
             category=key,
             since=signed_on,
-            source=PublicationConsent.Source.MEMBER,
+            source=consents.model.Source.MEMBER,
             recorded_by=user,
         )
     from members.models import ContactPerson
@@ -921,19 +922,18 @@ def _join_company(app: Application, membership, household_id, user) -> None:
     )
 
 
-def _invite(org, membership, user) -> None:
-    from access.modules import module_on
-    from portal import services as portal_services
+# Einladung in den Mitgliederbereich nach der Aufnahme; der Mitgliederbereich (``portal``) baut
+# auf dem Antrag auf und meldet sie in seiner ``apps.py`` an
+_inviters: dict[str, Callable] = {}
 
-    if not (getattr(org, "member_portal_enabled", False) and module_on(org, "portal")):
-        return
-    if membership.person.is_organization:
-        return
-    try:
-        access = portal_services.ensure_access(org, membership, user)
-        portal_services.send_access_mail(org, access, user)
-    except Exception:  # noqa: BLE001 - Aufnahme gilt, Einladung kann später erfolgen
-        return
+
+def register_inviter(name: str, invite: Callable) -> None:
+    _inviters[name] = invite
+
+
+def _invite(org, membership, user) -> None:
+    for invite in _inviters.values():
+        invite(org, membership, user)
 
 
 def send_welcome(app: Application, form: ApplicationForm) -> None:

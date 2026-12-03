@@ -28,6 +28,7 @@ from finance import views as finance_views
 from meetings import live_views as meeting_live_views
 from meetings import views as meeting_views
 from members import erasure_views as members_erasure_views
+from members import field_views as member_field_views
 from members import honorary_views as honorary_views_views
 from members import jubilee_views, photo_views, workflow_views
 from members import record_views as members_record_views
@@ -236,7 +237,7 @@ urlpatterns = [
     _p("members/<int:pk>/change-type/", workflow_views.ChangeTypeView, "member-change-type"),
     _p("members/<int:pk>/exit/", workflow_views.ExitView, "member-exit"),
     _p("members/<int:pk>/reentry/", workflow_views.ReentryView, "member-reentry"),
-    _p("members/<int:pk>/fields/", field_views.MemberFieldsView, "member-fields"),
+    _p("members/<int:pk>/fields/", member_field_views.MemberFieldsView, "member-fields"),
     _p("members/<int:pk>/photo/", photo_views.MemberPhotoView, "member-photo"),
     _p("members/<int:pk>/photo/approve/", photo_views.PhotoApproveView, "member-photo-approve"),
     _p("members/<int:pk>/photo/rotate/", photo_views.PhotoRotateView, "member-photo-rotate"),

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from django.db import transaction
 from django.utils.translation import gettext
-from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status
 from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
@@ -24,7 +23,6 @@ from organizations.theme import effective_theme
 from . import cancellation, services
 from .access import _portal_access
 from .changes import dept_member_detail, report_change
-from .department_views import department_summary
 from .models import ChangeRequest
 from .views import (
     change_request_data,
@@ -169,29 +167,6 @@ def portal_summary(access: PortalAccess) -> dict:
             "terms": department_terms(club),
             "imprint_key": ensure_imprint(club).public_key,
         }
-
-
-@extend_schema(responses=dict)
-class MyContextsView(APIView):
-    """Abteilungen mit Rechten und Mitgliedschaften im Mitgliederbereich."""
-
-    def get(self, request):
-        from devices.access import may_connect
-
-        return Response(
-            {
-                "departments": [
-                    department_summary(ctx)
-                    for ctx in sorted(
-                        services.department_contexts(request.user).values(),
-                        key=lambda c: (c.club.display_name, c.department.display_name),
-                    )
-                ],
-                "portal": [portal_summary(a) for a in services.portal_accesses(request.user)],
-                # Darf das Konto die App verbinden (Mitgliederbereich oder etwas zu verwalten)?
-                "app": may_connect(request.user),
-            }
-        )
 
 
 class PortalDetailView(APIView):

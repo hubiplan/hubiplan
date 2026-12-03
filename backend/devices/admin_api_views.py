@@ -16,8 +16,14 @@ from rest_framework.views import APIView
 
 from accounts.mfa_policy import has_mfa
 from accounts.passkeys import usable_here
+from admission.open_tasks import application_tasks
+from billing.open_tasks import incoming_tasks
+from bookings.open_tasks import booking_tasks
 from core.ratelimit import TooMany, too_many
-from members.open_tasks import booking_tasks, event_tasks, incoming_tasks, member_tasks
+from events.open_tasks import event_tasks
+from members.open_tasks import member_tasks
+from portal.open_tasks import request_tasks
+from todos.open_tasks import todo_tasks
 
 from . import browser_unlock
 from .admin_api import (
@@ -180,18 +186,15 @@ class AdminTasksView(AdminScopedMixin, APIView):
         org, perms = self.org, self.org_permissions
         items: list[dict] = []
         if org.keeps_members and "members" in (org.enabled_modules or []):
+            items += request_tasks(org, perms)
             items += member_tasks(org, perms)
         items += event_tasks(org, perms)
         # Beitrittsanträge und Belegungsanfragen (neu; ältere Apps zeigen sie als Text)
         if "members" in (org.enabled_modules or []):
-            from admission.open_tasks import application_tasks
-
             items += application_tasks(request.user, org, perms)
         items += booking_tasks(org, perms)
         # Rechnungseingang: auch in Einheiten, die nur das Kassenbuch nutzen
         items += incoming_tasks(org, perms)
-        from todos.open_tasks import todo_tasks
-
         items += todo_tasks(request.user, org, perms)
         items.sort(key=lambda item: not item.get("highlight", False))
         return Response({"items": items})

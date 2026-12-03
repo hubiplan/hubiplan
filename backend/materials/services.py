@@ -10,7 +10,7 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from core.filecheck import BILD_FEHLER
 
-from . import access
+from . import access, anschluesse
 from .models import (
     MaterialDocumentLink,
     MaterialEventLink,
@@ -106,7 +106,7 @@ def validate_todos(ids, user, scope):
 def restore_snapshot(item, data, user, scope):
     """Rückgängig validiert die heutigen Ziele, einschließlich der zu entfernenden Links."""
     if data["deleted"]:
-        ensure_no_music_loan(item)
+        anschluesse.ensure_not_lent(item)
     ids = ("member_id", "facility_id", "belongs_to_id")
     payload = {key: data[key] for key in fields(item) if key not in ids and key in data}
     payload["member"] = data["member_id"]
@@ -191,13 +191,6 @@ def delete_photo_files(photos):
     for photo in photos:
         storage, name = photo.file.storage, photo.file.name
         transaction.on_commit(lambda s=storage, n=name: s.delete(n))
-
-
-def ensure_no_music_loan(item):
-    from music.models import EquipmentLoan
-
-    if EquipmentLoan.objects.filter(equipment__item=item, returned_at=None).exists():
-        raise ValidationError(_("Bitte die Musikausstattung vor dem Löschen zurücknehmen."))
 
 
 def change_link(item, user, scope, data, remove: bool) -> None:

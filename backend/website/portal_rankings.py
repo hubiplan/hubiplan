@@ -12,9 +12,12 @@ from django.http import Http404
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from competitions.views import MODULE
 from core.tenancy import rls_bypass
+from memberaccess.access import _portal_access
 
-from .views import MODULE
+from . import results
+from .public import SiteView
 
 # Öffentliche Adressen der Webseite braucht die App nicht
 _DROP = ("url", "version_url")
@@ -22,10 +25,6 @@ _DROP = ("url", "version_url")
 
 def _site(request, access_id: int):
     """Webseite des Vereins zum Zugang, wenn sie Ergebnisse zeigt, sonst ``None``."""
-    from memberaccess.access import _portal_access
-    from website import results
-    from website.public import SiteView
-
     access = _portal_access(request.user, access_id)
     club = access.organization
     if MODULE not in (club.enabled_modules or []):
@@ -57,8 +56,6 @@ class PortalRankingsView(_PortalRankings):
     """GET: veröffentlichte Wettbewerbe des Vereins, neueste zuerst."""
 
     def get(self, request, access_id: int):
-        from website import results
-
         site = _site(request, access_id)
         if site is None:
             return self.finish({"competitions": [], "poll_seconds": results.POLL_SECONDS})
@@ -74,8 +71,6 @@ class PortalRankingView(_PortalRankings):
     """GET: Rangliste eines Wettbewerbs (``?version=1``: nur der kleine Stand)."""
 
     def get(self, request, access_id: int, token: str):
-        from website import results
-
         site = _site(request, access_id)
         comp = results.find(site, token) if site is not None else None
         if comp is None:

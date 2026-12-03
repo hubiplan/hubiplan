@@ -5,7 +5,7 @@ from __future__ import annotations
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
-from . import services
+from . import rechnungen, services
 from .models import (
     Booking,
     Receipt,
@@ -29,7 +29,8 @@ def _ensure_open(org, year: int) -> None:
 
 def closing_checks(org, year: int, start, last) -> dict:
     """Zahlen für die Prüfliste vor dem Jahresabschluss (blockieren nie)."""
-    from billing.models import DebitRun, Invoice
+    DebitRun = rechnungen.debit_run_model()
+    Invoice = rechnungen.invoice_model()
 
     bookings = Booking.objects.filter(organization=org, year=year).exclude(
         kind=Booking.Kind.TRANSFER

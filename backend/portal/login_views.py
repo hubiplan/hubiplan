@@ -100,7 +100,7 @@ class LoginLinkUseView(APIView):
         known_device.skip_notice(request)
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
         from accounts.email_verified import mark_email_verified
-        from peering.sso import record
+        from accounts.step_up import record
 
         # Der Link kam an die Anmelde-E-Mail: Sie gilt als bestätigt (#599)
         mark_email_verified(user)

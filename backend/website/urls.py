@@ -8,6 +8,7 @@ from . import (
     document_views,
     gallery_views,
     news_views,
+    portal_rankings,
     public_views,
     social_views,
     upload_views,
@@ -329,4 +330,18 @@ public_patterns = [
         name="site-post-image",
     ),
     path(f"{SITE}contact/", public_views.ContactView.as_view(), name="site-contact"),
+]
+
+# Mitgliederbereich und App: Ranglisten wie auf der Webseite (Schritt SB4)
+portal_patterns = [
+    path(
+        "portal/<int:access_id>/rankings/",
+        portal_rankings.PortalRankingsView.as_view(),
+        name="portal-rankings",
+    ),
+    path(
+        "portal/<int:access_id>/rankings/<str:token>/",
+        portal_rankings.PortalRankingView.as_view(),
+        name="portal-ranking",
+    ),
 ]

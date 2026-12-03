@@ -85,7 +85,7 @@ def _cash(ctx: OrgContext) -> Content:
                 "warn" if open_.filter(due_date__lt=today()).exists() else None,
             )
         )
-        from members.open_tasks import billing_tasks
+        from billing.open_tasks import billing_tasks
 
         for item in billing_tasks(org, ctx.perms):
             if item["kind"] in ("debits_ready", "debit_pending"):

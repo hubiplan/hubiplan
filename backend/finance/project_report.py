@@ -2,20 +2,15 @@
 
 from __future__ import annotations
 
-import io
-from decimal import Decimal
 from xml.sax.saxutils import escape
 
 from django.utils import timezone
-from openpyxl import Workbook
-from openpyxl.styles import Font, PatternFill
-from openpyxl.utils import get_column_letter
 from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import mm
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+from reportlab.platypus import Paragraph, Spacer
 
-from exchange.export import safe_cell
+from core.berichte import build_pdf as _build
+from core.berichte import xlsx as _xlsx
 from organizations.theme import effective_theme
 
 from .projects import _comparison, _evaluation
@@ -28,30 +23,6 @@ def _period(p: dict) -> str:
     if end and end != start:
         return f"{start:%d.%m.%Y} bis {end:%d.%m.%Y}"
     return f"{start:%d.%m.%Y}"
-
-
-def _build(org, title: str, story: list, *, wide: bool = False) -> bytes:
-    buf = io.BytesIO()
-
-    def footer(canvas, doc):
-        canvas.saveState()
-        canvas.setFont("Helvetica", 7)
-        canvas.setFillColor(colors.grey)
-        canvas.drawString(20 * mm, 10 * mm, f"{org.name} · {title}")
-        canvas.drawRightString((277 if wide else 190) * mm, 10 * mm, f"Seite {doc.page}")
-        canvas.restoreState()
-
-    SimpleDocTemplate(
-        buf,
-        pagesize=landscape(A4) if wide else A4,
-        leftMargin=20 * mm,
-        rightMargin=18 * mm,
-        topMargin=18 * mm,
-        bottomMargin=18 * mm,
-        title=title,
-        author=org.name,
-    ).build(story, onFirstPage=footer, onLaterPages=footer)
-    return buf.getvalue()
 
 
 def project_pdf(project) -> bytes:
@@ -178,33 +149,6 @@ def project_pdf(project) -> bytes:
             )
         )
     return _build(org, f"Auswertung {data['name']}", story)
-
-
-def _xlsx(org, sheets: list[tuple[str, list[list]]], money_from: int = 1) -> bytes:
-    wb = Workbook()
-    wb.remove(wb.active)
-    fill = PatternFill("solid", fgColor="DDE7E3")
-    for title, table in sheets:
-        ws = wb.create_sheet(title[:31])
-        for row in table:
-            ws.append([safe_cell(float(v) if isinstance(v, Decimal) else v) for v in row])
-        for cell in ws[1]:
-            cell.font = Font(bold=True)
-            cell.fill = fill
-        for row in ws.iter_rows(min_row=2):
-            for cell in row:
-                if isinstance(cell.value, float):
-                    cell.number_format = "#,##0.00 €"
-                elif hasattr(cell.value, "year"):
-                    cell.number_format = "DD.MM.YYYY"
-        for i in range(1, ws.max_column + 1):
-            width = max(len(str(r[i - 1])) if i <= len(r) else 0 for r in table[:200]) + 2
-            ws.column_dimensions[get_column_letter(i)].width = min(max(width, 10), 50)
-        ws.freeze_panes = "A2"
-    wb.properties.creator = f"HUBIplan – {org.name}"
-    buf = io.BytesIO()
-    wb.save(buf)
-    return buf.getvalue()
 
 
 def project_xlsx(project) -> bytes:

@@ -1,5 +1,7 @@
 """E-Rechnungsdateien in die bestehende Aufbewahrung und Prüfexporte einbeziehen."""
 
+from finance.gobd_export import Table, _columns, _stamp
+
 from .models import (
     IncomingInvoice,
     IncomingValidation,
@@ -82,8 +84,6 @@ def anonymize(org, start, end):
 
 
 def export_table(org, start, end, add_file):
-    from finance.gobd_export import Table, _columns, _stamp
-
     from .incoming_import import extension
 
     table = Table(

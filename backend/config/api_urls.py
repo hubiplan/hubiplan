@@ -37,6 +37,7 @@ from competitions import urls as competition_urls
 from core import views
 from customfields import views as field_views
 from datatransfer import views as transfer_views
+from devices import context_views as device_context_views
 from documents import views as doc_views
 from entries import urls as entry_urls
 from events import attachment_views as events_attachment_views
@@ -85,6 +86,7 @@ from members import (
     statistics_views,
     workflow_views,
 )
+from members import field_views as member_field_views
 from members import honorary_views as honorary_views_views
 from members import record_views as members_record_views
 from members import type_views as members_type_views
@@ -144,6 +146,7 @@ from portal import accounts_view
 from portal import department_views as portal_department_views
 from portal import login_views as portal_login_views
 from portal import member_views as portal_member_views
+from portal import photo_views as portal_photo_views
 from portal import start as portal_start
 from portal import views as portal_views
 from qualifications import views as qualification_views
@@ -534,7 +537,11 @@ org_patterns = [
         name="member-erase-history",
     ),
     path("members/<int:pk>/reentry/", workflow_views.ReentryView.as_view(), name="member-reentry"),
-    path("members/<int:pk>/fields/", field_views.MemberFieldsView.as_view(), name="member-fields"),
+    path(
+        "members/<int:pk>/fields/",
+        member_field_views.MemberFieldsView.as_view(),
+        name="member-fields",
+    ),
     path(
         "jubilees/",
         needs_module("awards", jubilee_views.JubileeView.as_view()),
@@ -936,7 +943,9 @@ org_patterns = [
     path("events/<int:pk>/notify/", event_views.OrgEventNotifyView.as_view(), name="event-notify"),
     path("events/<int:pk>/video/", event_views.OrgEventVideoView.as_view(), name="event-video"),
     path(
-        "events/<int:pk>/project/", event_views.OrgEventProjectView.as_view(), name="event-project"
+        "events/<int:pk>/project/",
+        finance_project_views.OrgEventProjectView.as_view(),
+        name="event-project",
     ),
     path(
         "events/<int:pk>/registration/",
@@ -1118,12 +1127,12 @@ dept_patterns = [
     ),
     path(
         "statistics/",
-        statistics_views.DepartmentStatisticsView.as_view(),
+        portal_department_views.DepartmentStatisticsView.as_view(),
         name="dept-statistics",
     ),
     path(
         "statistics/stichtag/",
-        statistics_views.DepartmentCensusView.as_view(),
+        portal_department_views.DepartmentCensusView.as_view(),
         name="dept-census",
     ),
     path(
@@ -1586,12 +1595,13 @@ urlpatterns = [
     path("permissions/", access_views.permission_catalog, name="permission-catalog"),
     path("modules/templates/", access_views.module_templates, name="module-templates"),
     path("modules/", access_views.module_directory, name="module-directory"),
-    path("me/contexts/", portal_member_views.MyContextsView.as_view(), name="my-contexts"),
+    path("me/contexts/", device_context_views.MyContextsView.as_view(), name="my-contexts"),
     path("orgs/<int:org_id>/", include(org_patterns)),
     path("depts/<int:dept_id>/", include(dept_patterns)),
     path("portal/<int:access_id>/", portal_member_views.PortalDetailView.as_view(), name="portal"),
     *entry_urls.portal_patterns,
     *competition_urls.portal_patterns,
+    *website_urls.portal_patterns,
     path(
         "portal/<int:access_id>/invoices/",
         billing_portal_views.PortalInvoicesView.as_view(),
@@ -1718,11 +1728,13 @@ urlpatterns = [
         name="portal-card-wallet",
     ),
     path(
-        "portal/<int:access_id>/photo/", photo_views.PortalPhotoView.as_view(), name="portal-photo"
+        "portal/<int:access_id>/photo/",
+        portal_photo_views.PortalPhotoView.as_view(),
+        name="portal-photo",
     ),
     path(
         "portal/<int:access_id>/photo/image/",
-        photo_views.PortalPhotoImageView.as_view(),
+        portal_photo_views.PortalPhotoImageView.as_view(),
         name="portal-photo-image",
     ),
     path(

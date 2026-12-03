@@ -222,7 +222,7 @@ class PartnerViewSet(PartnerAccess, AuditMixin, viewsets.ModelViewSet):
         upload = request.FILES.get("file")
         if not upload or upload.size > 5 * 1024 * 1024:
             raise serializers.ValidationError({"file": gettext("Bitte eine Excel-Datei wählen.")})
-        from exchange.reading import ReadError, _check_zip
+        from core.tabellen import ReadError, _check_zip
 
         try:
             # Entpackte Größe vor dem Lesen begrenzen wie beim Mitgliederimport (Gesamtaudit

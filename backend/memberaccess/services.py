@@ -13,7 +13,7 @@ from django.db.models import Q
 
 from access.catalog import effective_for
 from core.tenancy import tenant_context
-from members.models import DepartmentRoleHolder, Membership, today
+from members.models import ContactPerson, DepartmentRoleHolder, Membership, today
 from organizations.models import Department, Organization
 from organizations.tree import UnitTree
 
@@ -107,3 +107,21 @@ def portal_accesses(user) -> list[PortalAccess]:
         for a in accesses_of(user)
         if a.organization.type == Organization.Type.CLUB and a.organization.member_portal_enabled
     ]
+
+
+def contact_may(access, user, *, invoices: bool = False, represent: bool = False) -> bool:
+    """Darf dieser Zugang für das Mitglied Rechnungen sehen bzw. es vertreten?
+
+    Das Mitglied selbst immer. Ansprechpartner nur mit den Häkchen „erhält Rechnungen“ bzw.
+    „vertritt“; Erziehungsberechtigte immer (Sicherheitsprüfung 26.11.2026, A-H05). Gelesen
+    wird im Bereich des Vereins, sonst blendet RLS den Ansprechpartner aus.
+    """
+    if access.contact_person_id is None:
+        return True
+    with tenant_context(access.organization_id, user.pk):
+        cp = ContactPerson.objects.filter(pk=access.contact_person_id).first()
+    if cp is None:
+        return False
+    if cp.is_guardian:
+        return True
+    return (not invoices or cp.receives_invoices) and (not represent or cp.represents)

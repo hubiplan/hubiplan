@@ -21,9 +21,9 @@ from PIL import Image
 
 from billing import services as billing_services
 from billing.models import BillingSettings, Invoice, InvoiceLine, Payment
+from core import tabellen as reading
 from core.filecheck import SafeFileMiddleware, sniff
 from core.tenancy import rls_bypass, tenant_context
-from exchange import reading
 from finance.models import Account, Category
 from organizations.models import Department
 from outbox.backend import OutboxBackend

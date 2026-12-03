@@ -25,6 +25,7 @@ from access.models import RoleAssignment
 from organizations.models import Department, Organization
 from organizations.tree import Node, UnitTree, with_ancestors
 
+from . import anschluesse
 from .models import CalendarPublication, Event, EventCategory
 
 MODULE = "events"
@@ -248,9 +249,7 @@ class Viewer:
             q |= _shared_of(fed) & down("organization")
         # Verbund: übermittelte Termine der fernen Einheit darüber (sie hat schon
         # nur weitergegeben, was nach unten freigegeben ist)
-        from peering.services import remote_parent
-
-        remote = remote_parent(org) if self.kind != "public" else None
+        remote = anschluesse.remote_parent(org) if self.kind != "public" else None
         if remote is not None:
             q |= _shared_of(remote)
         return q

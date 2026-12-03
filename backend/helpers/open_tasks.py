@@ -10,6 +10,8 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.translation import gettext, ngettext
 
+from members import open_tasks
+
 from .access import EDIT, MODULE
 from .models import HelperPlan, Shift
 from .services import free
@@ -61,3 +63,7 @@ def helper_tasks(org, perms: set[str]) -> list[dict]:
         }
         for row in plans.values()
     ]
+
+
+def register() -> None:
+    open_tasks.register("helpers", 120, "helpers", helper_tasks)

@@ -7,15 +7,15 @@ from django.utils import timezone
 from django.utils.translation import gettext, ngettext
 
 from access.catalog import MEMBERS_EDIT
+from members import open_tasks
+from members.listing import member_queryset
+from members.models import today
 
 from . import services
 from .models import Qualification
 
 
 def qualification_tasks(org, perms: set[str]) -> list[dict]:
-    from members.listing import member_queryset
-    from members.models import today
-
     if MEMBERS_EDIT not in perms or not services.module_on(org) or not org.keeps_members:
         return []
     person_ids = list(
@@ -61,3 +61,7 @@ def qualification_tasks(org, perms: set[str]) -> list[dict]:
             }
         )
     return items
+
+
+def register() -> None:
+    open_tasks.register("qualifications", 30, "members", qualification_tasks)

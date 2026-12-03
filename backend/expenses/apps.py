@@ -7,8 +7,19 @@ class ExpensesConfig(AppConfig):
     verbose_name = "Auslagen erstatten"
 
     def ready(self):
-        # Was dieser Bereich zur Person speichert: Auskunft und Löschen
-        from . import auskunft, loeschung
+        # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, offene Aufgaben, Aufbewahrung)
+        from . import auskunft, finanzdaten, loeschung, net_assets, open_tasks, retention
+
+        finanzdaten.register()
 
         auskunft.register()
         loeschung.register()
+        open_tasks.register()
+        retention.register()
+        net_assets.register()
+        from finance import services as finance_services
+
+        from .services import booking_cancelled
+
+        # Storno der Auszahlung: Auslage wieder freigegeben (docs/auslagen.md)
+        finance_services.register_on_cancelled("expenses", booking_cancelled)

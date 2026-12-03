@@ -7,10 +7,18 @@ class FeeproofsConfig(AppConfig):
     verbose_name = "Beitragsnachweise"
 
     def ready(self):
-        from . import auskunft, loeschung
+        from . import auskunft, loeschung, open_tasks
 
         auskunft.register()
         loeschung.register()
+        open_tasks.register()
+        from billing import ermaessigung
+
+        from . import mail, services
+
+        # Ermäßigung im Beitragslauf nur mit Nachweis; Antworten mit Nachweis an +nw…-Adressen
+        ermaessigung.register_context(services.BillingContext)
+        ermaessigung.register_mail_handler("feeproofs", mail.process)
         from django.db.models.signals import post_delete
 
         from .models import ApplicationProof, FeeProof

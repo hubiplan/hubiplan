@@ -14,10 +14,12 @@ from django.conf import settings
 from django.utils import timezone
 
 from core.tenancy import rls_bypass
+from members import services as member_services
 from organizations.addresses import base_url
 from outbox import mail, rate
 
 from . import maps, rsvp, rsvp_link
+from . import video as video_rooms
 from .models import Event, EventResponse
 
 logger = logging.getLogger(__name__)
@@ -68,9 +70,7 @@ def body(
         lines.append(f"Wo: {', '.join(x for x in (event.location, event.address) if x)}")
     if kind != CANCEL:
         lines += maps.mail_lines(event)
-        from oidc import nc_talk
-
-        lines += nc_talk.mail_lines(event)
+        lines += video_rooms.raeume().mail_lines(event)
     if kind == CANCEL and event.cancel_note:
         lines.append(f"Hinweis: {event.cancel_note}")
     if event.description and kind in (INVITE, REMIND):
@@ -157,7 +157,7 @@ def send(event_id: int, kind: str, remaining: list[int] | None = None) -> int:
         with mail.connection():
             while left:
                 membership = members.get(left[0])
-                address = rsvp.email_of(membership) if membership else ""
+                address = member_services.email_of(membership) if membership else ""
                 if not address:
                     left.pop(0)
                     continue
@@ -201,7 +201,7 @@ def _calendar(event: Event, kind: str, membership, address: str):
     """Kalenderteil für „Annehmen/Ablehnen“ im Mailprogramm (W1b), nicht bei Erinnerungen."""
     if kind == REMIND:
         return None
-    from .mail_intake import calendar_for
+    from .kalenderteil import calendar_for
 
     try:
         return calendar_for(event, membership.pk, address, membership.person.first_name)

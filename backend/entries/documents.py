@@ -18,8 +18,8 @@ from reportlab.lib import colors
 from reportlab.lib.units import mm
 from reportlab.platypus import KeepTogether, ListFlowable, ListItem, Paragraph, Spacer, Table
 
+from core.berichte import xlsx_cell
 from core.csvsafe import safe_csv_cell
-from exchange.export import safe_cell
 
 from .models import Call, EntryVersion
 
@@ -247,7 +247,7 @@ def rows_xlsx(rows: list[list]) -> bytes:
     ws = wb.active
     ws.title = "Meldung"
     for row in rows:
-        ws.append([safe_cell(v) for v in row])
+        ws.append([xlsx_cell(v) for v in row])
     for cell in ws[1]:
         cell.font = Font(bold=True)
     for i, col in enumerate(ws.columns, 1):
@@ -271,7 +271,7 @@ def rows_csv(rows: list[list]) -> bytes:
     buf = io.StringIO()
     writer = csv.writer(buf, delimiter=";")
     for row in rows:
-        # Nicht die xlsx-Hilfe ``safe_cell``: Sie ließ „+ - @“ durch und machte aus „=…“ ein
+        # Nicht die xlsx-Hilfe ``xlsx_cell``: Sie ließ „+ - @“ durch und machte aus „=…“ ein
         # Zellobjekt, das im CSV unbrauchbar war (Sicherheitsprüfung 29.11.2026, H-12)
         writer.writerow([safe_csv_cell(_plain(v)) for v in row])
     # BOM, damit Excel die Umlaute erkennt
