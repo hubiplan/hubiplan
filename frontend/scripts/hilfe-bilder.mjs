@@ -106,6 +106,12 @@ for (const language of dark ? ['de'] : ['de', 'en']) {
       try {
         await page.goto(`${base}${b.seite}`)
         await page.waitForLoadState('networkidle')
+        // Die Startseite führt ein Konto mit Frist einmal zur Zwei-Faktor-Einrichtung; dann
+        // die Seite ein zweites Mal öffnen
+        if (b.seite === '/' && new URL(page.url()).pathname !== '/') {
+          await page.goto(`${base}${b.seite}`)
+          await page.waitForLoadState('networkidle')
+        }
         if (b.name === 'mitteilungen-lesen') {
           await page
             .getByRole('button', { name: 'Einladung zur Mitgliederversammlung', exact: true })
@@ -243,7 +249,8 @@ for (const language of dark ? ['de'] : ['de', 'en']) {
         }
         // „Ansicht als Rolle“ steht im Menü „Mein Konto“ oben rechts
         if (b.name === 'ansicht-als-rolle') {
-          await page.locator('header.topbar .account-menu:not(.new-menu) > button').click()
+          // Neben „Mein Konto“ stehen „Neu“ und „Zu erledigen“ als gleich gebaute Menüs
+          await page.locator('header.topbar button[aria-controls="konto-menue"]').click()
           await page.locator('#konto-menue').waitFor()
         }
         if (b.name === 'mitgliedsakte') {
@@ -294,6 +301,9 @@ for (const language of dark ? ['de'] : ['de', 'en']) {
               : []
         // Der Name der Einheit steht seit dem einheitlichen Seitenkopf (S-05) in der Kopfleiste,
         // nicht mehr im Inhalt: deshalb die ganze Seite prüfen
+        // Listen laden nach dem Inhalt nach: erst auf die Namen warten, dann prüfen
+        for (const name of requiredNames)
+          await page.getByText(name).first().waitFor({ timeout: 15000 }).catch(() => {})
         const visibleText = await page.locator('body').innerText()
         for (const name of requiredNames) {
           if (!visibleText.includes(name)) throw new Error('Erfundene Organisationsanzeige fehlt')
