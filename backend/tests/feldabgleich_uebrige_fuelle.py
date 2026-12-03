@@ -74,12 +74,21 @@ def webseite(vorstand: Client, club) -> None:
 
 
 def anmeldungen(vorstand: Client, mitglied: Client, club, access) -> int:
-    """Veranstaltung mit Anmeldung, Preisen und Scanlink; das Prüfmitglied meldet sich an."""
+    """Öffentliche Veranstaltung mit Anmeldung, Preisen, Leihmaterial und Scanlinks. Zwei Plätze mit
+    Warteliste: Ein Gast und das Prüfmitglied belegen sie, danach warten ein Gast des Mitglieds,
+    ein weiterer Gast und noch ein Gast des Mitglieds. Der erste Gast wird abgemeldet (Gebühr),
+    der Gast des Mitglieds rückt nach (kostenfrei abmelden bis …); das Mitglied meldet sich
+    selbst ab (Gebühr), der nächste Gast rückt nach."""
     sende = Sender(vorstand, club)
     termin = sende(
         "post",
         "events/",
-        {"title": "Vereinsausflug", "starts_at": _bald(40), "ends_at": _bald(40.3)},
+        {
+            "title": "Vereinsausflug",
+            "starts_at": _bald(40),
+            "ends_at": _bald(40.3),
+            "visibility": "public",
+        },
     )
     url = f"events/{termin['id']}/registration/"
     einnahme = next(k for k in sende("get", "finance/categories/") if k["kind"] == "income")
@@ -90,7 +99,10 @@ def anmeldungen(vorstand: Client, mitglied: Client, club, access) -> int:
             "category": einnahme["id"],
             "opens_at": _bald(-1),
             "closes_at": _bald(30),
-            "capacity": 50,
+            "capacity": 2,
+            "waitlist": True,
+            "public": True,
+            "guests_allowed": True,
             "expire_unpaid_days": 14,
             "cancel_rules": [{"days": 10, "percent": 50}],
             "cancel_fee_fixed": "5.00",
@@ -107,6 +119,14 @@ def anmeldungen(vorstand: Client, mitglied: Client, club, access) -> int:
                     ],
                 },
                 {"name": "Kinder bis 14", "age_to": 14, "steps": [{"amount": "0"}]},
+                {
+                    "name": "Vereinsjugend",
+                    "steps": [
+                        {"name": "Kontingent", "amount": "10.00", "until_count": 5},
+                        {"name": "Spät", "amount": "12.00", "until_date": _bald(20)[:10]},
+                        {"name": "Normal", "amount": "15.00"},
+                    ],
+                },
                 {
                     "name": "Gäste",
                     "applies": "guests",
@@ -130,15 +150,60 @@ def anmeldungen(vorstand: Client, mitglied: Client, club, access) -> int:
         },
     )
     sende("post", f"{url}scan-links/", {"label": "Eingang Nord"})
+    material = sende("post", f"{url}materials/", {"name": "Warnweste", "returnable": True})
+    if material:
+        sende("post", f"{url}scan-links/", {"label": "Ausgabe", "material": material["id"]})
+    stand = sende("get", url) or {}
+    bus = next(iter((stand.get("offer") or stand).get("addons") or []), None)
+    if bus:
+        sende("post", f"{url}scan-links/", {"label": "Bus", "addon": bus["id"]})
+    sende("post", "qualification-types/", {"name": "Fahrtenbegleitung"})
+    sende.fertig()
     eigene = Sender(mitglied, club)
     portal = f"/api/portal/{access.pk}/events/{termin['id']}/registration/"
     angebot = eigene("get", portal)
+    preise = {p["name"]: p["id"] for p in angebot["offer"]["prices"]} if angebot else {}
+
+    def gast(name: str) -> dict:
+        return {"name": name, "price_id": preise.get("Gäste")}
+
+    def vorstand_meldet(name: str):
+        return sende("post", f"{url}list/", {"name": name, "persons": [gast(name)]})
+
+    def mitglied_meldet(person: dict):
+        return eigene("post", portal, {"persons": [person]})
+
     if angebot:
-        person = {
-            "membership_id": access.membership_id,
-            "price_id": angebot["offer"]["prices"][0]["id"],
-        }
-        eigene("post", portal, {"persons": [person]})
+        vorstand_meldet("Gerd Gast")
+        mitglied_meldet({"membership_id": access.membership_id, "price_id": preise["Erwachsene"]})
+        mitglied_meldet(gast("Greta Gast"))
+        vorstand_meldet("Gustav Gast")
+        mitglied_meldet(gast("Gina Gast"))
+        sende.fertig()
+        eigene.fertig()
+        liste = sende("get", url) or {}
+        anmeldungen = liste.get("registrations") or []
+        erste = next((r for r in anmeldungen if r.get("name") == "Gerd Gast"), None)
+        if erste:
+            sende("post", f"{url}{erste['id']}/cancel/", {"reason": "verhindert"})
+        meine = (eigene("get", portal) or {}).get("mine") or []
+        eigen = [r for r in meine if "Gast" not in r.get("name", "")]
+        selbst = next((r for r in eigen if r.get("status") == "registered"), None)
+        if selbst:
+            eigene("post", f"{portal}{selbst['id']}/cancel/", {})
+        # Material an die erste verbindlich angemeldete Person ausgeben
+        brett = sende("get", f"{url}materials/") or {}
+        if material and brett.get("rows"):
+            for schritt in ("out", "return"):
+                sende(
+                    "post",
+                    f"{url}materials/handout/",
+                    {
+                        "participant": brett["rows"][0]["id"],
+                        "material": material["id"],
+                        "action": schritt,
+                    },
+                )
     sende.fehler += eigene.fehler
     sende.fertig()
     return termin["id"]
@@ -481,3 +546,19 @@ def sicherheit() -> Client:
     )
     assert antwort.status_code in (200, 201), antwort.content[:300]
     return plattform
+
+
+def einwilligungen(vorstand: Client, club, membership_id: int) -> None:
+    """Einwilligung ins Foto auf Papier mit Datum, später widerrufen und erneut erteilt, dazu ein
+    Widerspruch gegen den Namen: so gibt es Verlauf und „seit“."""
+    sende = Sender(vorstand, club)
+    pfad = f"members/{membership_id}/publication/"
+    gestern = (timezone.localdate() - datetime.timedelta(days=30)).isoformat()
+    for daten in (
+        {"category": "photo", "active": True, "source": "paper", "on": gestern},
+        {"category": "photo", "active": False},
+        {"category": "photo", "active": True},
+        {"category": "name", "active": True},
+    ):
+        sende("put", pfad, daten)
+    sende.fertig()

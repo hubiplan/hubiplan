@@ -235,7 +235,8 @@ def aufnahme(vorstand: Client, club) -> None:
         {
             "enabled": True,
             "types": [{"id": a["id"], "organizations": True} for a in arten[:1]],
-            "fields": {"phone": "optional", "birth_date": "optional"},
+            "fields": {"phone": "optional", "birth_date": "optional", "entry_wish": "optional"},
+            "sepa": "offer",
             "custom_fields": [feld["id"]] if feld else [],
             "consents": ["club_photo"],
             "min_age": 6,
@@ -256,12 +257,77 @@ def aufnahme(vorstand: Client, club) -> None:
         mail.outbox.clear()
         antwort = _antrag(gast, schluessel, schema, aufgabe, formschutz)
     assert antwort.status_code == 201, antwort.content[:300]
-    for wort in mail.outbox[-1].body.split():
+    _bestaetigen(gast, mail.outbox[-1].body)
+    _zweiter_antrag(vorstand, club, gast, schluessel, formschutz)
+
+
+def _bestaetigen(gast: Client, text: str) -> str:
+    for wort in text.split():
         if "/antrag/" in wort:
             token = wort.split("/antrag/")[1].split("?")[0]
             bestaetigt = gast.post(f"/api/public/join/application/{token}/confirm/")
             assert bestaetigt.status_code == 200, bestaetigt.content[:300]
-            break
+            return token
+    raise AssertionError("kein Bestätigungslink in der Mail")
+
+
+def _zweiter_antrag(vorstand: Client, club, gast: Client, schluessel: str, formschutz) -> None:
+    """Ein Antrag unter dem Namen eines Mitglieds (Treffer) mit Wunsch-Eintritt, Lastschrift,
+    Ermäßigung mit Nachweis und einer Zustimmung des Vorstands."""
+    from unittest import mock
+
+    from django.core import mail
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    from tests.vorrat.beitragsnachweise import bescheinigung
+
+    sende = Sender(vorstand, club)
+    rabatt = sende(
+        "post", "fee-proofs/discounts/", {"name": "Freiwilligendienst", "discount_percent": 50}
+    )
+    erstes = (sende("get", "members/?page_size=1") or {"results": [{}]})["results"][0]
+    person = sende("get", f"members/{erstes['id']}/") or {}
+    sende.fertig()
+    with (
+        mock.patch.object(formschutz, "MIN_SECONDS", 0),
+        mock.patch.object(formschutz, "DIFFICULTY", 4),
+    ):
+        schema = gast.get(f"/api/public/join/{schluessel}/").json()
+        aufgabe = schema["challenge"]
+        mail.outbox.clear()
+        antwort = gast.post(
+            f"/api/public/join/{schluessel}/",
+            {
+                "member_type": schema["types"][0]["id"],
+                "last_name": person.get("last_name", "Muster"),
+                "first_name": person.get("first_name", "Mia"),
+                "birth_date": person.get("birth_date") or "1980-01-01",
+                "email": "zweiter.antrag@example.org",
+                "street": "Beispielweg 7",
+                "postal_code": "12345",
+                "city": "Musterstadt",
+                "entry_wish": _tag(30),
+                "discount": rabatt["id"],
+                "mandate": {
+                    "holder": "Mia Muster",
+                    "iban": "DE89370400440532013000",
+                    "bic": "COBADEFFXXX",
+                },
+                "confirmations": ["privacy", "statute", "mandate"],
+                "challenge": aufgabe["token"],
+                "nonce": formschutz.solve(aufgabe["salt"], aufgabe["difficulty"]),
+            },
+            "application/json",
+        )
+    assert antwort.status_code == 201, antwort.content[:300]
+    token = _bestaetigen(gast, mail.outbox[-1].body)
+    datei = SimpleUploadedFile("b.pdf", bescheinigung("Mia"), content_type="application/pdf")
+    hoch = gast.post(f"/api/public/join/application/{token}/fee-proof/", {"file": datei})
+    assert hoch.status_code == 201, hoch.content[:300]
+    antraege = sende("get", "admission/?status=offen") or {"results": []}
+    neu = max(a["id"] for a in antraege["results"])
+    sende("post", f"admission/{neu}/approve/", {"decision": "approve", "note": "passt"})
+    sende.fertig()
 
 
 def _antrag(gast: Client, schluessel: str, schema: dict, aufgabe: dict, formschutz):
@@ -398,4 +464,23 @@ def kuendigung(vorstand: Client, mitglied: Client, club, access) -> None:
         {"message": "Ich ziehe um.", "confirm": True},
     )
     sende.fehler += eigene.fehler
+    sende.fertig()
+
+
+def platzierung(vorstand: Client, club, membership_id: int, reihe: int | None) -> None:
+    """Ein früheres Jahr von Hand nachgetragen: zweiter Platz eines Mitglieds in einer Reihe."""
+    sende = Sender(vorstand, club)
+    sende(
+        "post",
+        "competitions/grants/",
+        {
+            "year": timezone.localdate().year - 3,
+            "title": "Vereinsmeister",
+            "scoring_name": "Luftgewehr",
+            "place": 2,
+            "value_text": "385 Ringe",
+            "series": reihe,
+            "membership": membership_id,
+        },
+    )
     sende.fertig()

@@ -184,6 +184,7 @@ def wettbewerbsgeschichte() -> dict[str, tuple[str, list]]:
     club, client, mitglied, access, hole = _lesen("competitions/")
     ids = [w["id"] for w in hole()]
     reihen = hole("series/")
+    fuelle.platzierung(client, club, access.membership_id, reihen[0]["id"] if reihen else None)
     return {
         "auszeichnungen": ("Award[]", fa._auswahl([hole(f"{pk}/awards/") for pk in ids])),
         "reihen": ("Series[]", [reihen]),
@@ -385,22 +386,18 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
     },
     "wettbewerbsgeschichte": {
         "archiv[].titles[].dignity": "keine Würde oder Regentschaft",
-        "archiv[].titles[].place": "kein Beispiel im Demoverein",
         "archiv[].titles[].reign": "keine Würde oder Regentschaft",
         "archiv[].titles[].unit": "Untereinheit",
         "archiv[].years[].winners[].podium[].membership": "kein Beispiel im Demoverein",
         "auszeichnungen[]": "keine Einträge im Demoverein",
         "eigene[].grants[].dignity": "keine Würde oder Regentschaft",
-        "eigene[].grants[].place": "kein Beispiel im Demoverein",
         "eigene[].grants[].unit": "Untereinheit",
         "mitglied[].grants[].dignity": "keine Würde oder Regentschaft",
-        "mitglied[].grants[].place": "kein Beispiel im Demoverein",
         "mitglied[].grants[].reign": "keine Würde oder Regentschaft",
         "mitglied[].grants[].unit": "Untereinheit",
         "pokale[][].holders[].unit": "Untereinheit",
         "pokale[][].keep_after": "keine Würde oder Regentschaft",
         "titel[][].dignity": "keine Würde oder Regentschaft",
-        "titel[][].place": "kein Beispiel im Demoverein",
         "titel[][].reign": "keine Würde oder Regentschaft",
         "titel[][].unit": "Untereinheit",
     },
@@ -456,15 +453,9 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "zugang[].change_requests[].decided_at": "erst nach späterem Schritt",
     },
     "aufnahme": {
-        "antrag[].approvals": "kein Beispiel im Demoverein",
         "antrag[].decided_at": "erst nach späterem Schritt",
-        "antrag[].entry_wish": "kein Beispiel im Demoverein",
-        "antrag[].fee_proof": "kein Beispiel im Demoverein",
         "antrag[].guardians": "kein Minderjähriger",
-        "antrag[].mandate": "kein Beispiel im Demoverein",
-        "antrag[].matches.persons": "kein Beispiel im Demoverein",
         "antrag[].membership_id": "kein Beispiel im Demoverein",
-        "antrag[].own_decision": "kein Beispiel im Demoverein",
         "antrag[].signed_at": "erst nach späterem Schritt",
         "antrag[].unit_id": "Untereinheit",
         "liste[].results[].membership_id": "kein Beispiel im Demoverein",

@@ -285,7 +285,7 @@ export interface ApplicationDetail extends ApplicationRow {
     name: string
     files: { id: number; name: string; precheck: Precheck }[]
   } | null
-  data: Record<string, string | Record<string, string>>
+  data: Record<string, string | number | Record<string, string>>
   summary: string[]
   entry_wish: string | null
   mandate: { holder: string; iban: string; bic: string } | null
