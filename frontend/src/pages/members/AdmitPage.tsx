@@ -2,8 +2,8 @@ import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { newRequestKey } from '../../api/client.ts'
-import { GENDERS, LEGAL_FORMS, memberApi, memberName, todayIso } from '../../api/members.ts'
-import type { Duplicate, Gender, MemberKind } from '../../api/members.ts'
+import { GENDERS, LEGAL_FORMS, memberApi, memberName } from '../../api/members.ts'
+import type { Duplicate, Gender } from '../../api/members.ts'
 import { unitName } from '../../api/orgs.ts'
 import { errorMessage, formatDate, useForm } from '../../components/forms.ts'
 import { useChangesGuard } from '../../components/leaveGuard.ts'
@@ -14,6 +14,13 @@ import { useTerms } from '../../org/terms.ts'
 import { PageHeader, Segmented } from '../../components/PageHeader.tsx'
 import { t } from '../../i18n/index.ts'
 import { useDepartmentChoices, useMemberTypes } from '../../components/masterData.ts'
+import {
+  admissionSummary,
+  admitPayload,
+  emptyAdmission,
+  isActiveConflict,
+  transferPayload,
+} from './aufnahme.ts'
 
 type Step = 'person' | 'details'
 
@@ -44,39 +51,11 @@ export function AdmitPage() {
 
   // Ein Schlüssel je Aufnahme: erneutes Absenden legt die Person nicht doppelt an
   const [requestKey] = useState(newRequestKey)
-  const form = useForm({
-    kind: 'person' as MemberKind,
-    last_name: '',
-    name_suffix: '',
-    legal_form: '',
-    legal_form_other: '',
-    register: '',
-    vat_id: '',
-    website: '',
-    size: '',
-    first_name: '',
-    birth_date: '',
-    gender: '' as Gender,
-    title: '',
-    email: '',
-    phone: '',
-    street: '',
-    postal_code: '',
-    city: '',
-    country: 'Deutschland',
-    club_number: '',
-    member_type: '',
-    entry_date: todayIso(),
-    department_ids: [] as number[],
-  })
+  const form = useForm(emptyAdmission())
   const v = form.values
   const e = form.errors
   const organization = v.kind === 'organization'
-  const summary = organization
-    ? [v.last_name, v.name_suffix].filter(Boolean).join(' – ')
-    : [`${v.last_name}, ${v.first_name}`, v.birth_date && formatDate(v.birth_date)]
-        .filter(Boolean)
-        .join(' · ')
+  const summary = admissionSummary(v)
   // Eingaben vor dem Absenden nicht unbemerkt verlieren (UX-Audit 31.10. W01)
   const [done, setDone] = useState(false)
   useChangesGuard(v, !done && !transferSent)
@@ -101,11 +80,7 @@ export function AdmitPage() {
 
   async function save(ev: FormEvent) {
     ev.preventDefault()
-    const payload: Record<string, unknown> = {
-      ...v,
-      member_type: Number(v.member_type),
-      person: linked?.id ?? null,
-    }
+    const payload = admitPayload(v, linked)
     const created = await form.submit(
       () => memberApi.admit(org.id, payload, requestKey),
       t('Aufgenommen.'),
@@ -119,23 +94,7 @@ export function AdmitPage() {
   async function requestTransfer() {
     if (!linked) return
     const sent = await form.submit(
-      () =>
-        memberApi.createTransfer(org.id, {
-          person: linked.id,
-          last_name: v.last_name,
-          first_name: v.first_name,
-          birth_date: v.birth_date,
-          member_type: Number(v.member_type),
-          entry_date: v.entry_date,
-          club_number: v.club_number,
-          department_ids: v.department_ids,
-          email: v.email,
-          phone: v.phone,
-          street: v.street,
-          postal_code: v.postal_code,
-          city: v.city,
-          country: v.country,
-        }),
+      () => memberApi.createTransfer(org.id, transferPayload(v, linked)),
       t('Wechselanfrage gestellt. Sobald {e_der_andere} zustimmt, wird die Aufnahme gespeichert.', {
         e_der_andere: terms.e_der_andere,
       }),
@@ -143,8 +102,7 @@ export function AdmitPage() {
     if (sent) setTransferSent(true)
   }
 
-  const activeConflict =
-    !!linked && !!e.member_type && e.member_type.includes('bereits aktives Mitglied')
+  const activeConflict = isActiveConflict(linked, e.member_type)
   const activeTypes = types.data?.filter((tm) => !tm.is_archived) ?? []
   const selectedType = activeTypes.find((tm) => String(tm.id) === v.member_type)
 

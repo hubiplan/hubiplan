@@ -16,10 +16,13 @@ from __future__ import annotations
 
 import io
 import json
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
+from django.core.cache import cache
 from django.core.management import call_command
+from django.db import transaction
 from django.test import Client
 
 from accounts.models import User
@@ -41,12 +44,52 @@ class Abruf:
     pfade: tuple[str, ...]  # hinter /api/orgs/<id>/
 
 
+# Vorrat einer Gruppe (``gruppe``): Demoverein und, wenn verlangt, schon für die Apps gefüllt.
+# Leer, wenn jeder Bereich ihn selbst anlegt.
+_VORRAT: dict[str, int] = {}
+
+# Bereiche, die den Demoverein ohne die Füllung für die Apps lesen
+NUR_DEMOVEREIN = {"mitglieder", "termine", "finanzen"}
+
+
 def _demoverein() -> tuple[Organization, Client]:
-    call_command("seed_demoverein", password="Test-Passwort-123", stdout=io.StringIO())
+    if _VORRAT.get("mitglied"):
+        raise RuntimeError("Bereich liest den ungefüllten Demoverein: in NUR_DEMOVEREIN eintragen")
+    if not _VORRAT.get("club"):
+        call_command("seed_demoverein", password="Test-Passwort-123", stdout=io.StringIO())
     club = Organization.objects.get(name=korps.CLUB_NAME)
     client = Client()
     client.force_login(User.objects.get(email=korps.USERS[0][0]))
     return club, client
+
+
+@contextmanager
+def gruppe(bereiche: list[str]):
+    """Legt den Demoverein für mehrere Bereiche einmal an (je Anlage gut zwei Minuten) und
+    liefert je Bereich einen Sicherungspunkt: Was ein Bereich anlegt, nimmt er am Ende zurück,
+    der nächste sieht wieder den frischen Demoverein. Liest kein Bereich den ungefüllten
+    Demoverein, ist er schon für die Apps gefüllt (``_mit_mitglied``)."""
+    nur_gefuellt = not set(bereiche) & NUR_DEMOVEREIN
+    club, _client = _demoverein()
+    _VORRAT["club"] = club.pk
+    if nur_gefuellt:
+        _, _, _, access = _mit_mitglied()
+        _VORRAT["mitglied"] = access.pk
+    try:
+        yield
+    finally:
+        _VORRAT.clear()
+
+
+@contextmanager
+def zuruecknehmen():
+    """Ein Bereich in einer Gruppe: alles, was er anlegt, wird danach zurückgenommen."""
+    with transaction.atomic():
+        try:
+            yield
+        finally:
+            transaction.set_rollback(True)
+            cache.clear()
 
 
 def _hole(client: Client, club: Organization, pfad: str):
@@ -210,7 +253,12 @@ def _mit_mitglied() -> tuple[Organization, Client, Client, object]:
 
     from . import app_pruefmitglied
 
-    club, client = _demoverein()
+    gefuellt = _VORRAT.pop("mitglied", None)
+    try:
+        club, client = _demoverein()
+    finally:
+        if gefuellt:
+            _VORRAT["mitglied"] = gefuellt
     access = (
         PortalAccess.objects.filter(organization=club)
         .select_related("user")
@@ -219,7 +267,8 @@ def _mit_mitglied() -> tuple[Organization, Client, Client, object]:
     )
     mitglied = Client()
     mitglied.force_login(access.user)
-    app_pruefmitglied.fuelle(club, client, mitglied, access)
+    if not gefuellt:
+        app_pruefmitglied.fuelle(club, client, mitglied, access)
     return club, client, mitglied, access
 
 

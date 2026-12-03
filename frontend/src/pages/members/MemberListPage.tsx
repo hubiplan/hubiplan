@@ -12,7 +12,7 @@ import { ExportPanel } from '../../components/ExportPanel.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { useTerms } from '../../org/terms.ts'
 import { PageHeader } from '../../components/PageHeader.tsx'
-import { lang, t } from '../../i18n/index.ts'
+import { t } from '../../i18n/index.ts'
 import { atMost, BP_NARROW, BP_WIDE } from '../../theme/breakpoints.ts'
 import { FilterChips } from '../../components/liste/FilterChips.tsx'
 import type { ActiveFilter } from '../../components/liste/FilterChips.tsx'
@@ -21,6 +21,20 @@ import { ViewPicker } from '../../components/liste/ViewPicker.tsx'
 import { rememberOrder } from '../../components/liste/recordOrder.ts'
 import { PageNav } from '../../components/ListControls.tsx'
 import { useDepartmentChoices, useMemberTypes } from '../../components/masterData.ts'
+import {
+  chipLabels,
+  filterCount,
+  levelTerms,
+  LIST_KEY,
+  loadColumns,
+  loadListState,
+  nextSort,
+  pageSizeOf,
+  saveColumns,
+  STANDARD,
+  sortDirection,
+  toggledColumns,
+} from './mitgliederListe.ts'
 
 interface Column {
   key: string
@@ -86,40 +100,6 @@ const COLUMNS: Column[] = [
   },
 ]
 
-const DEFAULT_COLUMNS = ['member_type', 'birth_date', 'entry_date', 'departments']
-const COLUMN_KEY = 'hubiplan.mitgliederliste.spalten'
-
-function loadColumns(): string[] {
-  try {
-    const raw = localStorage.getItem(COLUMN_KEY)
-    return raw ? (JSON.parse(raw) as string[]) : DEFAULT_COLUMNS
-  } catch {
-    return DEFAULT_COLUMNS
-  }
-}
-
-function saveColumns(cols: string[]) {
-  try {
-    localStorage.setItem(COLUMN_KEY, JSON.stringify(cols))
-  } catch {
-    // ohne Speicher geht es auch
-  }
-}
-
-// Suche, Filter, Sortierung und Seite überstehen den Weg in die Akte und zurück
-// (nur für diese Sitzung im Browser, nicht in der teilbaren Adresse).
-const LIST_KEY = (org: number) => `hubiplan.mitgliederliste.${org}`
-const STANDARD: ListParams = { status: 'aktiv', sortierung: 'name' }
-
-function loadListState(org: number): ListParams | null {
-  try {
-    const raw = sessionStorage.getItem(LIST_KEY(org))
-    return raw ? (JSON.parse(raw) as ListParams) : null
-  } catch {
-    return null
-  }
-}
-
 export function MemberListPage() {
   const org = useActiveOrg()
   // Bezeichnung der Untereinheiten in der Sprache der Oberfläche (z. B. „Zug“ / „Platoon“)
@@ -157,18 +137,8 @@ export function MemberListPage() {
     [org.id, awardsOn],
   )
   const [defaultPageSize] = useState(() => (atMost(BP_NARROW) ? 10 : 50))
-  const pageSize = [10, 20, 50].includes(params.page_size ?? 0)
-    ? params.page_size!
-    : defaultPageSize
-  const filterCount = [
-    params.status !== 'alle',
-    params.art,
-    params.geschlecht,
-    params.typ,
-    params.abteilung,
-    params.ehrentitel,
-    params.haushalt,
-  ].filter(Boolean).length
+  const pageSize = pageSizeOf(params, defaultPageSize)
+  const filters = filterCount(params)
 
   // Seitenblatt: auf breiten Bildschirmen zeigt ein Klick auf die Zeile das Mitglied daneben (W11)
   const [sheet, setSheet] = useState<MemberRow | null>(null)
@@ -176,61 +146,12 @@ export function MemberListPage() {
   const setFilter = (key: keyof ListParams, value: string) =>
     setParams((p) => ({ ...p, [key]: value, page: 1 }))
   // Gesetzte Filter als Chips (W11)
-  const chips: ActiveFilter[] = []
-  if (params.status !== 'aktiv')
-    chips.push({
-      key: 'status',
-      label: params.status === 'ehemalig' ? t('ehemalige Mitglieder') : t('alle Mitglieder'),
-      onRemove: () => setFilter('status', 'aktiv'),
-    })
-  if (params.art)
-    chips.push({
-      key: 'art',
-      label: `${t('Mitgliedsart')}: ${types.data?.find((x) => String(x.id) === String(params.art))?.name ?? '…'}`,
-      onRemove: () => setFilter('art', ''),
-    })
-  if (params.typ)
-    chips.push({
-      key: 'typ',
-      label: params.typ === 'person' ? t('nur Personen') : t('nur Organisationen'),
-      onRemove: () => setFilter('typ', ''),
-    })
-  if (params.geschlecht)
-    chips.push({
-      key: 'geschlecht',
-      label: `${t('Geschlecht')}: ${
-        params.geschlecht === 'ohne'
-          ? t('ohne Angabe')
-          : (GENDERS.find((g) => g.value === params.geschlecht)?.label ?? params.geschlecht)
-      }`,
-      onRemove: () => setFilter('geschlecht', ''),
-    })
-  if (params.abteilung) {
-    const d = departments.data?.find((x) => String(x.id) === String(params.abteilung))
-    chips.push({
-      key: 'abteilung',
-      label: `${unitTerms.Sg}: ${d ? unitName(d) : '…'}`,
-      onRemove: () => setFilter('abteilung', ''),
-    })
-  }
-  if (params.ehrentitel)
-    chips.push({
-      key: 'ehrentitel',
-      label:
-        params.ehrentitel === 'mit'
-          ? t('mit Ehrung')
-          : `${t('Ehrungen')}: ${titles.data?.find((x) => String(x.id) === String(params.ehrentitel))?.name ?? '…'}`,
-      onRemove: () => setFilter('ehrentitel', ''),
-    })
-  if (params.haushalt)
-    chips.push({
-      key: 'haushalt',
-      label:
-        params.haushalt === 'mit'
-          ? t('in einem Haushalt oder einer Firma')
-          : t('ohne Haushalt und Firma'),
-      onRemove: () => setFilter('haushalt', ''),
-    })
+  const chips: ActiveFilter[] = chipLabels(params, {
+    types: types.data,
+    departments: departments.data?.map((d) => ({ id: d.id, name: unitName(d) })),
+    titles: titles.data,
+    unitTerm: unitTerms.Sg,
+  }).map((c) => ({ key: c.key, label: c.label, onRemove: () => setFilter(c.key, c.reset) }))
 
   // Suche erst nach kurzer Tipp-Pause auslösen
   useEffect(() => {
@@ -266,13 +187,13 @@ export function MemberListPage() {
   const stale = !!data && loadedFor !== query
 
   function toggleColumn(key: string, on: boolean) {
-    const next = on ? [...columns, key] : columns.filter((c) => c !== key)
+    const next = toggledColumns(columns, key, on)
     setColumns(next)
     saveColumns(next)
   }
 
   function sortBy(key: string) {
-    setParams((p) => ({ ...p, sortierung: p.sortierung === key ? `-${key}` : key, page: 1 }))
+    setParams((p) => ({ ...p, sortierung: nextSort(p.sortierung, key), page: 1 }))
   }
 
   // Spalte „Ehrungen“ nur mit Modul Ehrungen & Jubiläen
@@ -294,12 +215,7 @@ export function MemberListPage() {
     params.sortierung === key || params.sortierung === `-${key}` ? (
       <span aria-hidden="true">{params.sortierung === key ? ' ▲' : ' ▼'}</span>
     ) : null
-  const ariaSort = (key: string) =>
-    params.sortierung === key
-      ? ('ascending' as const)
-      : params.sortierung === `-${key}`
-        ? ('descending' as const)
-        : undefined
+  const ariaSort = (key: string) => sortDirection(params.sortierung, key)
 
   return (
     <section className="member-list-page">
@@ -346,7 +262,7 @@ export function MemberListPage() {
           aria-controls="member-filter-options"
           onClick={() => setShowFilters((v) => !v)}
         >
-          {t('Filter ({count})', { count: filterCount })}
+          {t('Filter ({count})', { count: filters })}
         </button>
         <span className="member-mobile-toggle muted small">
           {params.status === 'ehemalig'
@@ -678,27 +594,4 @@ function MemberSheet({
       ))}
     </dl>
   )
-}
-
-function levelTerms(
-  rows: {
-    label?: string
-    label_plural?: string
-    label_en?: string
-    label_plural_en?: string
-    depth?: number
-  }[],
-  terms: Record<string, string>,
-): { Sg: string; pl: string } {
-  const en = lang() === 'en'
-  const sg: string[] = []
-  const pl: string[] = []
-  for (const d of [...rows].sort((a, b) => (a.depth ?? 0) - (b.depth ?? 0))) {
-    const one = (en && d.label_en) || d.label
-    if (!one || sg.includes(one)) continue
-    sg.push(one)
-    pl.push((en && d.label_plural_en) || d.label_plural || one)
-  }
-  if (sg.length < 2) return { Sg: terms.Sg, pl: terms.pl }
-  return { Sg: sg.join(' / '), pl: pl.join(' / ') }
 }
