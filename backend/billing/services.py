@@ -335,6 +335,87 @@ def fee_exempt_units(org) -> dict[int, str]:
     return result
 
 
+def _gilt_am(link, ref) -> bool:
+    return link.valid_from <= ref and (link.valid_until is None or link.valid_until >= ref)
+
+
+def _art_am_stichtag(m, p: Period, ref):
+    """Mitgliedsart am Stichtag; sonst eine, die später im Zeitraum beginnt"""
+    assignment = next((a for a in m.type_assignments.all() if _gilt_am(a, ref)), None)
+    if assignment is None:
+        assignment = next(
+            (
+                a
+                for a in m.type_assignments.all()
+                if a.valid_from <= p.end and (a.valid_until is None or a.valid_until >= ref)
+            ),
+            None,
+        )
+    return assignment
+
+
+def _beitragsfreie_einheit(m, exempt_units: dict[int, str], ref) -> str | None:
+    """Mitglied einer beitragsfreien Untereinheit: deren Name (kein Vereinsbeitrag)"""
+    return next(
+        (
+            exempt_units[d.department_id]
+            for d in m.department_memberships.all()
+            if d.department_id in exempt_units and d.department.is_active and _gilt_am(d, ref)
+        ),
+        None,
+    )
+
+
+def _jahresbeitrag(org, m, member_type, p: Period, ref, spans, fee_cache, proofs, awards):
+    """Jahresbeitrag nach Art und Altersstufe, Ermäßigung mit Nachweis und Ehrungen;
+    dazu die Angaben für die Rechnungszeile und der Grund für einen Beitrag von null"""
+    yearly, stage = yearly_fee(
+        org, member_type, m.person.birth_date, p.year, cache=fee_cache, size=m.person.size
+    )
+    details = [member_type.name]
+    if stage:
+        details.append(stage)
+    elif m.person.birth_date is None and not m.person.is_organization:
+        # Ohne Geburtsdatum greift keine Altersstufe
+        details.append(gettext("ohne Geburtsdatum"))
+    reason = member_type.name
+    adjusted = proofs.adjust(m, spans, ref, member_type.pk, yearly)
+    if adjusted is not None:
+        yearly, proof_note = adjusted
+        details.append(proof_note)
+    # Ehrungen des Vereins mit Beitragsanpassung: der günstigste gilt
+    titles = [a.title for a in awards if _gilt_am(a, ref)]
+    honored = adjusted_fee(titles, yearly)
+    if honored is not None:
+        yearly, title_name = honored
+        details = [member_type.name, title_name]
+        reason = title_name
+    return yearly, details, reason
+
+
+def _zahlende_einheit(m, ref, plan: RunPlan):
+    """Untereinheit, über die das Mitglied zahlt. Mehrere: die mit dem frühesten Beginn, bei
+    Gleichstand die in der Sortierung zuerst stehende (Datenaudit 08.11. DR-05, FD-05)"""
+    links = sorted(
+        (
+            d
+            for d in m.department_memberships.all()
+            if d.valid_from <= ref
+            and d.department.is_active
+            and (d.valid_until is None or d.valid_until >= ref)
+        ),
+        key=lambda d: (
+            d.valid_from,
+            d.department.sort_order,
+            d.department.name.lower(),
+            d.department_id,
+        ),
+    )
+    if len({d.department_id for d in links}) > 1:
+        plan.multi_units += 1
+    return links[0].department if links else None
+
+
 def plan_run(org, p: Period, exclude: set[int] | None = None) -> RunPlan:
     """Wer in diesem Zeitraum welchen Beitrag zahlt und über wen."""
     exclude = exclude or set()
@@ -388,36 +469,9 @@ def plan_run(org, p: Period, exclude: set[int] | None = None) -> RunPlan:
         if not spans:
             continue
         ref = max(p.start, min(s.entry_date for s in spans))
-        assignment = next(
-            (
-                a
-                for a in m.type_assignments.all()
-                if a.valid_from <= ref and (a.valid_until is None or a.valid_until >= ref)
-            ),
-            None,
-        )
-        if assignment is None:
-            assignment = next(
-                (
-                    a
-                    for a in m.type_assignments.all()
-                    if a.valid_from <= p.end and (a.valid_until is None or a.valid_until >= ref)
-                ),
-                None,
-            )
+        assignment = _art_am_stichtag(m, p, ref)
         name = f"{m.person.last_name}, {m.person.first_name}"
-        # Mitglied einer beitragsfreien Untereinheit: kein Vereinsbeitrag
-        exempt = next(
-            (
-                exempt_units[d.department_id]
-                for d in m.department_memberships.all()
-                if d.department_id in exempt_units
-                and d.department.is_active
-                and d.valid_from <= ref
-                and (d.valid_until is None or d.valid_until >= ref)
-            ),
-            None,
-        )
+        exempt = _beitragsfreie_einheit(m, exempt_units, ref)
         if exempt is not None:
             plan.skipped.append(
                 {"membership": m.pk, "name": name, "reason": f"beitragsfrei ({exempt})"}
@@ -427,31 +481,9 @@ def plan_run(org, p: Period, exclude: set[int] | None = None) -> RunPlan:
             plan.skipped.append({"membership": m.pk, "name": name, "reason": "keine Mitgliedsart"})
             continue
         member_type = assignment.member_type
-        yearly, stage = yearly_fee(
-            org, member_type, m.person.birth_date, p.year, cache=fee_cache, size=m.person.size
+        yearly, details, reason = _jahresbeitrag(
+            org, m, member_type, p, ref, spans, fee_cache, proofs, awards.get(m.person_id, [])
         )
-        details = [member_type.name]
-        if stage:
-            details.append(stage)
-        elif m.person.birth_date is None and not m.person.is_organization:
-            # Ohne Geburtsdatum greift keine Altersstufe
-            details.append(gettext("ohne Geburtsdatum"))
-        reason = member_type.name
-        adjusted = proofs.adjust(m, spans, ref, member_type.pk, yearly)
-        if adjusted is not None:
-            yearly, proof_note = adjusted
-            details.append(proof_note)
-        # Ehrungen des Vereins mit Beitragsanpassung: der günstigste gilt
-        titles = [
-            a.title
-            for a in awards.get(m.person_id, [])
-            if a.valid_from <= ref and (a.valid_until is None or a.valid_until >= ref)
-        ]
-        honored = adjusted_fee(titles, yearly)
-        if honored is not None:
-            yearly, title_name = honored
-            details = [member_type.name, title_name]
-            reason = title_name
         amount = rate_share(yearly, p)
         step = cfg.pro_rata_months
         if step:
@@ -495,28 +527,7 @@ def plan_run(org, p: Period, exclude: set[int] | None = None) -> RunPlan:
             continue
         if via is not None:
             plan.household_without_payer += 1
-        dept = None
-        if not m.pays_fee_self:
-            # Mehrere Untereinheiten: die mit dem frühesten Beginn, bei Gleichstand die in
-            # der Sortierung zuerst stehende (Datenaudit 08.11. DR-05, FD-05)
-            links = sorted(
-                (
-                    d
-                    for d in m.department_memberships.all()
-                    if d.valid_from <= ref
-                    and d.department.is_active
-                    and (d.valid_until is None or d.valid_until >= ref)
-                ),
-                key=lambda d: (
-                    d.valid_from,
-                    d.department.sort_order,
-                    d.department.name.lower(),
-                    d.department_id,
-                ),
-            )
-            if len({d.department_id for d in links}) > 1:
-                plan.multi_units += 1
-            dept = links[0].department if links else None
+        dept = None if m.pays_fee_self else _zahlende_einheit(m, ref, plan)
         contact = contact_for(m.person, org, shared)
         reachable = bool(contact and contact.email) or bool(
             contact and contact.street and contact.postal_code and contact.city

@@ -63,101 +63,118 @@ class ItemInput(serializers.Serializer):
         current = {key: getattr(item, key) for key in ["location_kind", "purpose"]} if item else {}
         location_kind = data.get("location_kind", current.get("location_kind"))
         if kind == "facility":
-            if location_kind == "member":
-                raise serializers.ValidationError(
-                    {"location_kind": _("Infrastruktur liegt an einer Adresse.")}
-                )
-            if "belongs_to" in data and data["belongs_to"]:
-                raise serializers.ValidationError({"belongs_to": _("Ungültige Auswahl.")})
-            data.pop("belongs_to", None)
-            if not item:
-                data.setdefault("facility_type", "other")
-            facility_type = data.get("facility_type", item.facility_type if item else "other")
-            if facility_type != "range":
-                data["lanes"] = []
-            elif "lanes" in data:
-                keys = [row["facility"] for row in data["lanes"]]
-                if len(keys) != len(set(keys)):
-                    raise serializers.ValidationError(
-                        {"lanes": _("Jede Disziplin bitte nur einmal angeben.")}
-                    )
-                data["lanes"] = [dict(row) for row in data["lanes"]]
+            self._pruefe_infrastruktur(data, item, location_kind)
         else:
-            if any(key in data for key in self.FACILITY_ONLY):
-                raise serializers.ValidationError(_("Diese Angaben gibt es nur bei Infrastruktur."))
-            if not item and not data.get("purpose", "").strip():
-                # Das Anlageformular kann alternativ seine Terminzuordnungen mitsenden.
-                if not self.context.get("has_events"):
-                    raise serializers.ValidationError(
-                        {"purpose": _("Bitte einen Verwendungszweck oder Termin angeben.")}
-                    )
-            if (
-                item
-                and "purpose" in data
-                and not data["purpose"].strip()
-                and not item.event_links.exclude(kind="exclude").exists()
-            ):
-                raise serializers.ValidationError(
-                    {"purpose": _("Bitte einen Verwendungszweck oder Termin angeben.")}
-                )
-            if data.get("belongs_to"):
-                target = access.facilities(scope).filter(pk=data["belongs_to"]).first()
-                if target is None:
-                    raise serializers.ValidationError(
-                        {"belongs_to": _("Bitte eine zugängliche Infrastruktur wählen.")}
-                    )
-                data["belongs_to_id"] = target.pk
-            elif "belongs_to" in data:
-                data["belongs_to_id"] = None
-            data.pop("belongs_to", None)
+            self._pruefe_material(data, item, scope)
         changing = not item or "location_kind" in data
         if location_kind == "member" and (changing or "member" in data):
-            member_id = data.get("member", item.member_id if item else None)
-            if not access.members(scope).filter(pk=member_id).exists():
-                raise serializers.ValidationError(
-                    {"member": _("Bitte ein zugängliches Mitglied wählen.")}
-                )
-            data["member_id"] = member_id
-            data["address"] = {}
-            data["facility_id"] = None
+            self._standort_mitglied(data, item, scope)
         elif location_kind == "address" and (changing or "address" in data):
-            address = data.get("address", item.address if item else {})
-            if set(address) - {"name", "street", "postal_code", "city", "country"}:
-                raise serializers.ValidationError({"address": _("Ungültige Adressfelder.")})
-            if not all(
-                address.get(k, "").strip() for k in ["street", "postal_code", "city", "country"]
-            ):
-                raise serializers.ValidationError(
-                    {"address": _("Bitte eine vollständige Adresse eingeben.")}
-                )
-            data["address"] = address
-            data["member_id"] = None
-            data["facility_id"] = None
+            self._standort_adresse(data, item)
         elif location_kind == "facility" and (changing or "facility" in data):
-            target_id = data.get("facility", item.facility_id if item else None)
-            target = access.facilities(scope).filter(pk=target_id).first()
-            if target is None or (item and target.pk == item.pk):
-                raise serializers.ValidationError(
-                    {"facility": _("Bitte eine zugängliche Infrastruktur wählen.")}
-                )
-            if kind == "facility":
-                # Nur eine Ebene: Gebäude → Bereich
-                if target.location_kind == "facility":
-                    raise serializers.ValidationError(
-                        {"facility": _("Ein Bereich kann keine weiteren Bereiche haben.")}
-                    )
-                if item and item.contents.filter(kind="facility", deleted_at__isnull=True).exists():
-                    raise serializers.ValidationError(
-                        {"facility": _("Diese Infrastruktur hat selbst Bereiche.")}
-                    )
-            data["facility_id"] = target.pk
-            data["member_id"] = None
-            data["address"] = {}
+            self._standort_infrastruktur(data, item, scope, kind)
         elif "member" in data or "address" in data or "facility" in data:
             raise serializers.ValidationError(_("Bitte zuerst die Standortart wählen."))
         data.pop("member", None)
         data.pop("facility", None)
         return data
+
+    def _pruefe_infrastruktur(self, data, item, location_kind) -> None:
+        """Infrastruktur: an einer Adresse, keine Zugehörigkeit, Bahnen nur beim Schießstand"""
+        if location_kind == "member":
+            raise serializers.ValidationError(
+                {"location_kind": _("Infrastruktur liegt an einer Adresse.")}
+            )
+        if "belongs_to" in data and data["belongs_to"]:
+            raise serializers.ValidationError({"belongs_to": _("Ungültige Auswahl.")})
+        data.pop("belongs_to", None)
+        if not item:
+            data.setdefault("facility_type", "other")
+        facility_type = data.get("facility_type", item.facility_type if item else "other")
+        if facility_type != "range":
+            data["lanes"] = []
+        elif "lanes" in data:
+            keys = [row["facility"] for row in data["lanes"]]
+            if len(keys) != len(set(keys)):
+                raise serializers.ValidationError(
+                    {"lanes": _("Jede Disziplin bitte nur einmal angeben.")}
+                )
+            data["lanes"] = [dict(row) for row in data["lanes"]]
+
+    def _pruefe_material(self, data, item, scope) -> None:
+        """Material: Verwendungszweck oder Termin, auf Wunsch Teil einer Infrastruktur"""
+        if any(key in data for key in self.FACILITY_ONLY):
+            raise serializers.ValidationError(_("Diese Angaben gibt es nur bei Infrastruktur."))
+        if not item and not data.get("purpose", "").strip():
+            # Das Anlageformular kann alternativ seine Terminzuordnungen mitsenden.
+            if not self.context.get("has_events"):
+                raise serializers.ValidationError(
+                    {"purpose": _("Bitte einen Verwendungszweck oder Termin angeben.")}
+                )
+        if (
+            item
+            and "purpose" in data
+            and not data["purpose"].strip()
+            and not item.event_links.exclude(kind="exclude").exists()
+        ):
+            raise serializers.ValidationError(
+                {"purpose": _("Bitte einen Verwendungszweck oder Termin angeben.")}
+            )
+        if data.get("belongs_to"):
+            target = access.facilities(scope).filter(pk=data["belongs_to"]).first()
+            if target is None:
+                raise serializers.ValidationError(
+                    {"belongs_to": _("Bitte eine zugängliche Infrastruktur wählen.")}
+                )
+            data["belongs_to_id"] = target.pk
+        elif "belongs_to" in data:
+            data["belongs_to_id"] = None
+        data.pop("belongs_to", None)
+
+    def _standort_mitglied(self, data, item, scope) -> None:
+        member_id = data.get("member", item.member_id if item else None)
+        if not access.members(scope).filter(pk=member_id).exists():
+            raise serializers.ValidationError(
+                {"member": _("Bitte ein zugängliches Mitglied wählen.")}
+            )
+        data["member_id"] = member_id
+        data["address"] = {}
+        data["facility_id"] = None
+
+    def _standort_adresse(self, data, item) -> None:
+        address = data.get("address", item.address if item else {})
+        if set(address) - {"name", "street", "postal_code", "city", "country"}:
+            raise serializers.ValidationError({"address": _("Ungültige Adressfelder.")})
+        if not all(
+            address.get(k, "").strip() for k in ["street", "postal_code", "city", "country"]
+        ):
+            raise serializers.ValidationError(
+                {"address": _("Bitte eine vollständige Adresse eingeben.")}
+            )
+        data["address"] = address
+        data["member_id"] = None
+        data["facility_id"] = None
+
+    def _standort_infrastruktur(self, data, item, scope, kind) -> None:
+        target_id = data.get("facility", item.facility_id if item else None)
+        target = access.facilities(scope).filter(pk=target_id).first()
+        if target is None or (item and target.pk == item.pk):
+            raise serializers.ValidationError(
+                {"facility": _("Bitte eine zugängliche Infrastruktur wählen.")}
+            )
+        if kind == "facility":
+            # Nur eine Ebene: Gebäude → Bereich
+            if target.location_kind == "facility":
+                raise serializers.ValidationError(
+                    {"facility": _("Ein Bereich kann keine weiteren Bereiche haben.")}
+                )
+            if item and item.contents.filter(kind="facility", deleted_at__isnull=True).exists():
+                raise serializers.ValidationError(
+                    {"facility": _("Diese Infrastruktur hat selbst Bereiche.")}
+                )
+        data["facility_id"] = target.pk
+        data["member_id"] = None
+        data["address"] = {}
 
 
 def rule(event):

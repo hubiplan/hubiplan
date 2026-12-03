@@ -11,6 +11,7 @@ import datetime
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
+from typing import NamedTuple
 
 from django.db import connection, transaction
 from django.db.models import Q, Sum
@@ -397,33 +398,8 @@ def _check_person(setup, person: PersonInput, start: datetime.date, board: bool)
 
 
 @transaction.atomic
-def register(
-    setup: RegistrationSetup,
-    persons: list[PersonInput],
-    *,
-    booker: Membership | None,
-    name: str,
-    email: str,
-    phone: str = "",
-    address: str = "",
-    note: str = "",
-    source: str,
-    user=None,
-    terms_accepted: bool = False,
-    extras: ex.Extras | None = None,
-    health_consent: bool = False,
-    check_only: bool = False,
-    access_nonce: str = "",
-    club=None,
-) -> Registration | None:
-    """Verbindlich anmelden. Prüft Plätze unter Sperre, hält die Preise fest, stellt die
-    Rechnung aus und schickt die Anmeldebestätigung (nach dem Speichern).
-
-    ``check_only``: nur prüfen und nichts anlegen (öffentliches Formular vor der Bestätigung
-    der E-Mail-Adresse); gibt dann ``None`` zurück."""
-    _lock_setup(setup)
-    setup.refresh_from_db()
-    board = source == Registration.Source.BOARD
+def _pruefe_rahmen(setup, persons, board, name, terms_accepted, club) -> None:
+    """Anmeldung offen, Zahl der Personen, Bedingungen und Name der Anmeldung"""
     value = state(setup)
     if value == "cancelled":
         raise ValidationError(gettext("Der Termin ist abgesagt."))
@@ -440,7 +416,10 @@ def register(
         raise ValidationError(gettext("Bitte die Teilnahmebedingungen bestätigen."))
     if not name.strip():
         raise ValidationError(gettext("Bitte den Namen angeben."))
-    start = first_day(setup)
+
+
+def _pruefe_personen(setup, persons, board, source, start, club) -> None:
+    """Jede Person höchstens einmal, Gäste nur wo erlaubt, Angaben je Person"""
     already = registered_memberships(setup)
     club_already = registered_club_members(setup, club) if club is not None else set()
     club_seen: set[int] = set()
@@ -463,6 +442,21 @@ def register(
         elif not setup.guests_allowed and not board and source != Registration.Source.PUBLIC:
             raise ValidationError(gettext("Zu diesem Termin können keine Gäste angemeldet werden."))
         _check_person(setup, person, start, board)
+
+
+class _Zusaetze(NamedTuple):
+    """Geprüfte Zusatzleistungen und Antworten; ``planned`` je Person, zuletzt die der
+    Anmeldung selbst (Index ``None``)"""
+
+    planned: list[tuple[int | None, list]]
+    person_answers: list[dict]
+    guardians: list[list[dict]]
+    healths: list[str]
+    reg_answers: dict
+
+
+def _pruefe_zusaetze(setup, persons, board, start, extras, health_consent) -> _Zusaetze:
+    """Zusatzleistungen, Fragen, Gesundheitsangaben und Erziehungsberechtigte"""
     reg_extras = extras or ex.Extras()
     addons = ex.active_addons(setup)
     questions = ex.active_questions(setup)
@@ -503,8 +497,12 @@ def register(
                 "zustimmen oder das Feld leer lassen."
             )
         )
-    ex.check_capacity([c for _i, chosen in planned for c in chosen])
-    # Über der Platzgrenze: auf die Warteliste (wenn eingeschaltet), sonst abweisen
+    return _Zusaetze(planned, person_answers, guardians, healths, reg_answers)
+
+
+def _warteliste_noetig(setup, persons) -> bool:
+    """Über der Platzgrenze (gesamt oder je Tarif): Warteliste, wenn eingeschaltet, sonst
+    abweisen"""
     waiting = False
     if setup.capacity is not None and taken(setup) + len(persons) > setup.capacity:
         left = max(0, setup.capacity - taken(setup))
@@ -532,6 +530,42 @@ def register(
                     price=price.name
                 )
             )
+    return waiting
+
+
+def register(
+    setup: RegistrationSetup,
+    persons: list[PersonInput],
+    *,
+    booker: Membership | None,
+    name: str,
+    email: str,
+    phone: str = "",
+    address: str = "",
+    note: str = "",
+    source: str,
+    user=None,
+    terms_accepted: bool = False,
+    extras: ex.Extras | None = None,
+    health_consent: bool = False,
+    check_only: bool = False,
+    access_nonce: str = "",
+    club=None,
+) -> Registration | None:
+    """Verbindlich anmelden. Prüft Plätze unter Sperre, hält die Preise fest, stellt die
+    Rechnung aus und schickt die Anmeldebestätigung (nach dem Speichern).
+
+    ``check_only``: nur prüfen und nichts anlegen (öffentliches Formular vor der Bestätigung
+    der E-Mail-Adresse); gibt dann ``None`` zurück."""
+    _lock_setup(setup)
+    setup.refresh_from_db()
+    board = source == Registration.Source.BOARD
+    _pruefe_rahmen(setup, persons, board, name, terms_accepted, club)
+    start = first_day(setup)
+    _pruefe_personen(setup, persons, board, source, start, club)
+    z = _pruefe_zusaetze(setup, persons, board, start, extras, health_consent)
+    ex.check_capacity([c for _i, chosen in z.planned for c in chosen])
+    waiting = _warteliste_noetig(setup, persons)
     if check_only:
         return None
     now = timezone.now()
@@ -551,8 +585,8 @@ def register(
         source=source,
         status=Registration.Status.WAITING if waiting else Registration.Status.REGISTERED,
         terms_accepted_at=now if terms_accepted else None,
-        answers=reg_answers,
-        health_consent_at=now if any(healths) else None,
+        answers=z.reg_answers,
+        health_consent_at=now if any(z.healths) else None,
         access_nonce=access_nonce,
         club=club,
         created_by=user,
@@ -580,14 +614,14 @@ def register(
             price_name=label[:170],
             amount=step.amount,
             position=index,
-            answers=person_answers[index],
-            health=healths[index],
-            guardians=guardians[index],
+            answers=z.person_answers[index],
+            health=z.healths[index],
+            guardians=z.guardians[index],
         )
         total += step.amount
-        for choice in planned[index][1]:
+        for choice in z.planned[index][1]:
             total += ex.book(reg, participant, choice).amount
-    for choice in planned[-1][1]:
+    for choice in z.planned[-1][1]:
         total += ex.book(reg, None, choice).amount
     reg.total = total
     reg.save(update_fields=["total", "updated_at"])
