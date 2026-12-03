@@ -3,8 +3,9 @@
 ``rueckwaerts()`` nennt Importe gegen die Schichtrichtung (untere Schicht importiert obere),
 ``aus_view_dateien()`` Importe eines Fachmoduls aus einer Datei mit Views. Es gibt beides nicht
 mehr, und ``test_architektur.py`` hält das fest. ``fachmodul_rueckwaerts()`` nennt Importe
-gegen die Reihenfolge der Fachmodule (``FACHMODULE``); deren heutiger Bestand steht in
-``tests/data/fachmodul_rueckwaerts.txt`` und darf nur schrumpfen. Zum Nachsehen::
+gegen die Reihenfolge der Fachmodule (``FACHMODULE``); auch die gibt es nicht mehr. Die Zahl der
+Importe zwischen Bereichen in Funktionen steht in ``tests/data/importe_in_funktionen.txt`` und
+darf nur schrumpfen. Zum Nachsehen::
 
     python tests/architektur.py
 """
@@ -163,7 +164,7 @@ FACHMODULE_BAUT_AUF = {
     ("peering", "members"): "der Verbund gleicht Mitglieder zwischen Vereinen ab",
 }
 
-RUECKWAERTS_DATEI = BACKEND / "tests" / "data" / "fachmodul_rueckwaerts.txt"
+RUECKWAERTS_DATEI = BACKEND / "tests" / "data" / "importe_in_funktionen.txt"
 
 
 def fachmodul_rang() -> dict[str, int]:
@@ -215,17 +216,12 @@ def importe_in_funktionen() -> int:
     return sum(in_funktion for bereich in alle for _, in_funktion in _import_knoten(bereich, alle))
 
 
-def rueckwaerts_bestand() -> tuple[set[str], int]:
-    """Der eingefrorene Bestand: erlaubte Rückwärtsimporte und Zahl der Importe in Funktionen."""
-    paare: set[str] = set()
-    zahl = -1
+def funktionsimporte_bestand() -> int:
+    """Eingefrorene Zahl der Importe zwischen Bereichen innerhalb von Funktionen."""
     for zeile in RUECKWAERTS_DATEI.read_text(encoding="utf-8").splitlines():
-        zeile = zeile.strip()
-        if zeile.startswith("Importe in Funktionen:"):
-            zahl = int(zeile.split(":")[1])
-        elif zeile and not zeile.startswith("#"):
-            paare.add(zeile)
-    return paare, zahl
+        if zeile.strip().startswith("Importe in Funktionen:"):
+            return int(zeile.split(":")[1])
+    return -1
 
 
 # Wer von einer dieser Klassen erbt, ist eine View (auch über eigene Basisklassen hinweg).

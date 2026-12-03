@@ -1,0 +1,6 @@
+# Eingefrorener Bestand (tests/test_architektur.py): Importe zwischen Bereichen, die innerhalb
+# einer Funktion stehen. Ihre Zahl darf nicht steigen; sinkt sie, wird sie hier gesenkt.
+# Was bleibt, hat einen Grund: Ein Test ersetzt die Funktion am Ursprungsort, ein Kreis innerhalb
+# der Grundlagen, oder der Import steht bewusst spät (Anmeldung in apps.py, Modelle beim Laden).
+
+Importe in Funktionen: 546

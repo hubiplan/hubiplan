@@ -1,8 +1,0 @@
-# Eingefrorener Bestand (tests/test_architektur.py): Importe eines Fachmoduls in ein höheres
-# nach der Reihenfolge architektur.FACHMODULE. Neue Einträge sind nicht erlaubt; braucht ein
-# tieferes Modul etwas von einem höheren, meldet sich das höhere an (docs/architektur.md).
-# Verschwindet ein Import, wird seine Zeile gestrichen. Die Zahl der Importe in Funktionen
-# zwischen Bereichen darf nicht steigen; sinkt sie, wird sie hier gesenkt.
-
-Importe in Funktionen: 1623
-

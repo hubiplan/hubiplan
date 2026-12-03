@@ -108,27 +108,21 @@ def test_feste_paare_halten_die_reihenfolge_ein():
     assert not falsch, f"Reihenfolge in FACHMODULE widerspricht: {falsch}"
 
 
-def test_keine_neuen_importe_gegen_die_reihenfolge_der_fachmodule():
-    """Der heutige Bestand ist eingefroren und darf nur schrumpfen (Ratsche). Braucht ein
-    tieferes Fachmodul etwas von einem höheren, meldet sich das höhere an, statt importiert zu
-    werden (docs/architektur.md, „Reihenfolge der Fachmodule“)."""
-    bestand, _ = architektur.rueckwaerts_bestand()
-    gefunden = set(architektur.fachmodul_rueckwaerts())
-    neu = sorted(gefunden - bestand)
-    assert not neu, (
-        "Neue Importe gegen die Reihenfolge der Fachmodule (architektur.FACHMODULE; das höhere "
-        f"Modul meldet sich beim tieferen an, siehe docs/architektur.md): {neu}"
-    )
-    erledigt = sorted(bestand - gefunden)
-    assert not erledigt, (
-        f"Erledigt, bitte aus {architektur.RUECKWAERTS_DATEI.name} streichen: {erledigt}"
+def test_keine_importe_gegen_die_reihenfolge_der_fachmodule():
+    """Kein Fachmodul importiert ein höheres, auch nicht in einer Funktion. Braucht ein tieferes
+    Fachmodul etwas von einem höheren, meldet sich das höhere an, statt importiert zu werden
+    (docs/architektur.md, „Reihenfolge der Fachmodule“)."""
+    gefunden = sorted(architektur.fachmodul_rueckwaerts())
+    assert not gefunden, (
+        "Importe gegen die Reihenfolge der Fachmodule (architektur.FACHMODULE; das höhere "
+        f"Modul meldet sich beim tieferen an, siehe docs/architektur.md): {gefunden}"
     )
 
 
 def test_importe_in_funktionen_werden_nicht_mehr():
     """Ein Import innerhalb einer Funktion umgeht meist einen Kreis und versteckt die
     Abhängigkeit. Ihre Zahl darf nicht steigen; sinkt sie, wird der Bestand gesenkt."""
-    _, erlaubt = architektur.rueckwaerts_bestand()
+    erlaubt = architektur.funktionsimporte_bestand()
     gezaehlt = architektur.importe_in_funktionen()
     assert gezaehlt <= erlaubt, (
         f"{gezaehlt - erlaubt} Import(e) zwischen Bereichen neu innerhalb einer Funktion "
