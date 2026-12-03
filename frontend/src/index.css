@@ -1106,6 +1106,40 @@ html:has(.app-shell) {
   grid-area: content;
   padding: 1.5rem;
   min-width: 0;
+  /* Große Bildschirme, Schritt F (Ralf 03.12.2026): Seiten richten sich nach der Breite des
+     Inhaltsbereichs, nicht nach dem Fenster (Menü auf oder zu) */
+  container: inhalt / inline-size;
+}
+
+/* Fläche innen füllen (große Bildschirme, Schritt F): Eine Seite aus mehreren Karten stellt
+   sie bei breitem Inhaltsbereich paarweise nebeneinander (1 | 2, 3 | 4 …), statt eine schmale
+   Kartenreihe links mit leerer Fläche daneben zu zeigen. Raster statt Spaltensatz, damit keine
+   Karte die Spalte wechselt, wenn eine andere auf- oder zuklappt. Karten mit Tabellen, Filter
+   und alles, was keine Karte ist (Überschriften, Hinweise), laufen über die ganze Breite. Nur
+   Kartenfolgen auf Seitenebene, nie innerhalb einer Karte. */
+@container inhalt (min-width: 72rem) {
+  /* höchstens zwei Spalten, und nur wenn die Kartenfolge selbst breit genug ist (nicht in
+     schmalen Teilspalten wie der Einstellungsspalte neben einer Vorschau) */
+  .stack:has(> .card + .card):not(:is(.card, dialog, .modal, .side-sheet) .stack) {
+    grid-template-columns: repeat(auto-fit, minmax(max(34rem, calc((100% - 1rem) / 2)), 1fr));
+    align-items: start;
+  }
+  .stack:has(> .card + .card):not(:is(.card, dialog, .modal, .side-sheet) .stack)
+    > :is(:not(.card), .filters, :has(table, .data-table, .table-wrap, .table-scroll)) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Fläche innen füllen (Schritt F): Karten auf Seitenebene nutzen bei breitem Inhaltsbereich die
+   ganze Breite, statt bei 40 bzw. 64 rem aufzuhören; Felder im Raster (grid-2/-3/-4) wachsen mit.
+   Ein einzelnes Feld außerhalb eines Rasters bleibt lesbar schmal. */
+@container inhalt (min-width: 72rem) {
+  .card:not(.card .card, .login-card) {
+    max-width: none;
+  }
+  .card .field:not(:is(.grid-2, .grid-3, .grid-4, .form-grid) > .field) {
+    max-width: 48rem;
+  }
 }
 
 /* Handy/Tablet: Navigation als ausklappbare Leiste */
