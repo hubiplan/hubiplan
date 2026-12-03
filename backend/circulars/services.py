@@ -193,7 +193,7 @@ def calendar_part(recipient: CircularRecipient, circular: Circular):
     im Mailprogramm (Termine aus dem Mailprogramm, W1b)."""
     if not circular.event_id or not recipient.membership_id:
         return None
-    from events.mail_intake import calendar_for
+    from events.kalenderteil import calendar_for
 
     try:
         return calendar_for(circular.event, recipient.membership_id, recipient.email, "")

@@ -225,6 +225,7 @@ def test_anschluesse_am_termin_sind_angemeldet():
     assert set(anschluesse._on_moved) == {"competitions"}
     assert set(anschluesse._on_cancelled) == {"registrations"}
     assert set(anschluesse._on_declined) == {"surveys"}
+    assert set(anschluesse._editor_parts) == {"circulars"}
     assert anschluesse._remote_parent is not None
     assert video.raeume() is not None
 
@@ -298,3 +299,11 @@ def test_verbund_der_aufgaben_ist_angemeldet():
     # Dieselben Klassen: Ablehnungen der Aufgaben beantwortet der Verbund mit ihrem Status
     assert services.Refused is fehler.Refused
     assert transport.PeerError is fehler.PeerError
+
+
+def test_antwortdomain_der_termineinladungen_ist_angemeldet():
+    # Fehlte sie, bekämen Einladungen keinen Kalenderteil und Antworten kämen nicht an
+    from circulars import inbound
+    from events import imip
+
+    assert imip._domains is inbound.domains

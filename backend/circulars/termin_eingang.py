@@ -1,9 +1,11 @@
 """Termine aus dem Mailprogramm: Einladungen an einen Verteiler werden Termine (W1).
 
+Gehört zum Sammelpostfach der Verteiler und baut auf den Terminen auf.
+
 Wer in Outlook, Thunderbird, Nextcloud oder am Handy einen Termin anlegt und als
 Teilnehmer eine Verteileradresse einlädt (z. B. ``vorstand@…``), schickt eine Mail mit
 Kalenderteil (iMIP, ``events.imip``). Der Abruf des Verteiler-Sammelpostfachs
-(``circulars.inbound``) gibt solche Mails hierher statt an das Rundschreiben:
+(``inbound``) gibt solche Mails hierher statt an das Rundschreiben:
 
 1. Absender: ein Konto mit dem Terminrecht der Einheit des Verteilers (und, falls
    eingestellt, unter den Absendern des Verteilers). „Jeder darf schreiben“ gilt für
@@ -42,14 +44,24 @@ from rest_framework import serializers
 from audit.log import record
 from core import virenscan
 from core.tenancy import rls_bypass
+from events import imip, rsvp
+from events import video as video_rooms
+from events.models import (
+    MAX_ATTACHMENT_BYTES,
+    MAX_ATTACHMENTS,
+    Event,
+    EventAttachment,
+    EventResponse,
+)
 from members import services as member_services
 from organizations.addresses import base_url
 from organizations.platform_public import instance_name
 from outbox import mail
 
-from . import imip
-from . import video as video_rooms
-from .models import MAX_ATTACHMENT_BYTES, MAX_ATTACHMENTS, Event, EventAttachment, EventResponse
+from . import inbound, services
+from . import recipients as rcp
+from .from_event import copy_event_attachments, event_text
+from .models import Circular, InboundMail
 
 logger = logging.getLogger(__name__)
 
@@ -239,8 +251,6 @@ def _drop_stash(entry) -> None:
 
 def handle(msg: EmailMessage, text: str | None, ml, base: dict):
     """Mail mit Kalenderteil an einen Verteiler verarbeiten. Gibt den Eingang zurück."""
-    from circulars import inbound
-    from circulars.models import InboundMail
 
     rejected = InboundMail.Status.REJECTED
     reason = is_own_or_bounce(msg)
@@ -417,7 +427,6 @@ def create_room(event: Event, user) -> str:
 
 def apply(entry, rsvp: bool | None = None, video: bool | None = None) -> Event:
     """Termin anlegen, ändern oder absagen; danach einladen und Bescheid geben."""
-    from circulars.models import InboundMail
 
     with rls_bypass(), transaction.atomic():
         entry = (
@@ -543,7 +552,6 @@ def _attach(event: Event, files: list[dict], user) -> None:
 
 
 def discard(entry) -> None:
-    from circulars.models import InboundMail
 
     with rls_bypass(), transaction.atomic():
         entry = InboundMail.objects.select_for_update().get(pk=entry.pk)
@@ -573,10 +581,6 @@ def video_of(event: Event, room: str = "") -> str:
 
 def invite(entry, event: Event, action: str, room: str = "") -> tuple[dict | None, str]:
     """Rundschreiben nach dem Muster des Verteilers. Gibt Zahlen und ggf. Problem zurück."""
-    from circulars import recipients as rcp
-    from circulars import services
-    from circulars.from_event import event_text
-    from circulars.models import Circular
 
     ml = entry.mailing_list
     pattern = ml.pattern
@@ -608,8 +612,6 @@ def invite(entry, event: Event, action: str, room: str = "") -> tuple[dict | Non
                 created_by=entry.user,
             )
             if action == NEW:
-                from circulars.from_event import copy_event_attachments
-
                 copy_event_attachments(event, circular)
             errors = services.problems(circular)
             count = len(rcp.select(circular).chosen) if not errors else 0
@@ -617,9 +619,8 @@ def invite(entry, event: Event, action: str, room: str = "") -> tuple[dict | Non
                 problem = (
                     " ".join(errors.values()) if errors else "Der Verteiler hat keine Empfänger."
                 )
-                from circulars.inbound import delete_circular
 
-                delete_circular(circular)
+                inbound.delete_circular(circular)
                 return None, problem
             counts = services.start_sending(circular, entry.user)
     return counts, ""
@@ -627,7 +628,6 @@ def invite(entry, event: Event, action: str, room: str = "") -> tuple[dict | Non
 
 def send_reply(entry, invitation: imip.Invitation) -> None:
     """„Angenommen“ an den Organisator, damit sein Kalender es zeigt (M3)."""
-    from circulars import inbound
 
     ml = entry.mailing_list
     if not invitation.organizer or ml is None:
@@ -654,7 +654,6 @@ def send_reply(entry, invitation: imip.Invitation) -> None:
 
 
 def confirm_url(entry) -> str:
-    from circulars import inbound
 
     return inbound.confirm_url(entry)
 
@@ -697,7 +696,6 @@ def _skipped(entry) -> str:
 
 
 def notify_confirm(entry) -> None:
-    from circulars import inbound
 
     ml = entry.mailing_list
     action = (entry.event_data or {}).get("action", NEW)
@@ -755,11 +753,7 @@ def notify_rejected(entry, reason: str) -> None:
 
 def handle_reply(msg: EmailMessage, text: str | None, code: tuple[int, int], base: dict):
     """„Annehmen/Ablehnen“ aus dem Mailprogramm als Zu- oder Absage speichern."""
-    from circulars import inbound
-    from circulars.models import InboundMail
     from members.models import Membership
-
-    from . import rsvp
 
     rejected = InboundMail.Status.REJECTED
     event_id, membership_id = code
@@ -833,48 +827,3 @@ def handle_reply(msg: EmailMessage, text: str | None, code: tuple[int, int], bas
             },
         )
         return inbound._log(**base, event=event, status=InboundMail.Status.SENT)
-
-
-# --- Kalenderteil in HUBIplans Einladungen (W1b) ---
-
-
-def calendar_for(event: Event, membership_id: int | None, address: str, name: str):
-    """``(ics, Methode)`` für die Mail an dieses Mitglied oder ``None``.
-
-    Nur bei Terminen mit Zu- und Absage, wenn Antworten ankommen können, nicht für den
-    Organisator einer Einladung aus dem Mailprogramm und nicht für Mitglieder mit eigenem
-    Kalender-Abo (der Termin stünde sonst doppelt in ihrem Kalender)."""
-    from urllib.parse import urlparse
-
-    from . import rsvp_link
-
-    if membership_id is None or not address or event.is_series:
-        return None
-    if not event.rsvp_enabled or event.organization.type != "club":
-        return None
-    if not event.is_cancelled and not rsvp_link.offers_link(event):
-        return None
-    if event.mail_organizer and address.lower() == event.mail_organizer.lower():
-        return None
-    organizer = imip.reply_address(event.pk, membership_id)
-    if not organizer:
-        return None
-    if _has_feed(membership_id):
-        return None
-    host = urlparse(base_url(event.organization)).hostname or "hubiplan"
-    original = event.starts_at.astimezone(datetime.UTC)
-    uid = f"{event.pk}-{original:%Y%m%dT%H%M%SZ}@{host}"
-    ics = imip.invitation(event, uid, address, name, organizer)
-    return ics, ("CANCEL" if event.is_cancelled else "REQUEST")
-
-
-def _has_feed(membership_id: int) -> bool:
-    from memberaccess.models import PortalAccess
-
-    from .models import PersonalCalendar
-
-    with rls_bypass():
-        accesses = PortalAccess.objects.filter(membership_id=membership_id).values("pk")
-        return PersonalCalendar.objects.filter(
-            access_id__in=accesses, key_hash__isnull=False
-        ).exists()

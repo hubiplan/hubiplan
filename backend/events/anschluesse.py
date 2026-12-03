@@ -26,12 +26,18 @@ _on_moved: dict[str, Callable[[Any, Any], None]] = {}
 _on_cancelled: dict[str, Callable[[Any, Any], None]] = {}
 # Nach einer Absage, die eine Zusage zurücknimmt: ``declined(event_id, membership_id)``
 _on_declined: dict[str, Callable[[int, int], None]] = {}
+# Angaben nur für Bearbeitende (Rundschreiben zum Termin): ``part(event, viewer) -> dict``
+_editor_parts: dict[str, Callable[[Any, Any], dict]] = {}
 # Ferne Einheit darüber (Verbund), deren übermittelte Termine mit angezeigt werden
 _remote_parent: Callable[[Any], Any | None] | None = None
 
 
 def register_detail(key: str, detail: Callable[[Any, Any], Any]) -> None:
     _details[key] = detail
+
+
+def register_editor_part(name: str, part: Callable[[Any, Any], dict]) -> None:
+    _editor_parts[name] = part
 
 
 def register_related(name: str, related: Callable[[Any, Any, set[str], set[str]], dict]) -> None:
@@ -65,6 +71,13 @@ def register_remote_parent(lookup: Callable[[Any], Any | None]) -> None:
 
 def details(event, viewer) -> dict:
     return {key: detail(event, viewer) for key, detail in _details.items()}
+
+
+def editor_parts(event, viewer) -> dict:
+    data: dict = {}
+    for part in _editor_parts.values():
+        data.update(part(event, viewer))
+    return data
 
 
 def related(event, viewer, modules: set[str], perms: set[str]) -> dict:

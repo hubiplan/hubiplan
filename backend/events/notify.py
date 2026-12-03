@@ -201,7 +201,7 @@ def _calendar(event: Event, kind: str, membership, address: str):
     """Kalenderteil für „Annehmen/Ablehnen“ im Mailprogramm (W1b), nicht bei Erinnerungen."""
     if kind == REMIND:
         return None
-    from .mail_intake import calendar_for
+    from .kalenderteil import calendar_for
 
     try:
         return calendar_for(event, membership.pk, address, membership.person.first_name)

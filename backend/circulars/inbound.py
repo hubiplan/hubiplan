@@ -594,9 +594,11 @@ def _process(raw: bytes) -> InboundMail | None:
         return _log(**base, status=rejected, reason="Kein Verteiler unter dieser Adresse.")
     if len(raw) > MAX_RAW_BYTES:
         return _log(**base, status=rejected, reason="Mail zu groß.")
-    # Termine aus dem Mailprogramm (events.mail_intake): Antworten auf HUBIplans
+    # Termine aus dem Mailprogramm (termin_eingang.py): Antworten auf HUBIplans
     # Einladungen und Einladungen an einen Verteiler
-    from events import imip, mail_intake
+    from events import imip
+
+    from . import termin_eingang as mail_intake
 
     code = imip.code_in(recipient_addresses(msg))
     if code is not None:
@@ -798,7 +800,7 @@ def confirm(entry: InboundMail) -> dict[str, int]:
 
 def discard(entry: InboundMail) -> None:
     if entry.event_data:
-        from events import mail_intake
+        from . import termin_eingang as mail_intake
 
         mail_intake.discard(entry)
         return

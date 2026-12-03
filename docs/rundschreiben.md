@@ -160,7 +160,7 @@ Einstellungen (`.env`): `INBOUND_DOMAINS`, `INBOUND_IMAP_HOST`, `INBOUND_IMAP_PO
 
 Eine Mail an eine Verteileradresse mit Kalenderteil (iMIP, RFC 6047: `text/calendar` oder
 `.ics`-Anhang mit `METHOD:REQUEST`/`CANCEL`) wird kein Rundschreiben, sondern geht an
-`events/mail_intake.py` (Lesen und Schreiben der Kalenderteile: `events/imip.py`):
+`circulars/termin_eingang.py` (Lesen und Schreiben der Kalenderteile: `events/imip.py`, Kalenderteil der Einladungen: `events/kalenderteil.py`):
 
 1. Absender braucht `events.edit` für die Einheit bzw. Untereinheit des Verteilers und muss, falls eingestellt, unter den Absendern stehen.
    „Jeder darf schreiben“ gilt für Termine nicht. Kommt die Einladung von einem Kalenderserver

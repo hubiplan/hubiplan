@@ -19,6 +19,7 @@ import datetime
 import hashlib
 import hmac
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from email.message import EmailMessage
 from email.utils import parseaddr
@@ -295,13 +296,21 @@ def parse_reply_code(value: str) -> tuple[int, int] | None:
     return event_id, membership_id
 
 
+# Domains, an denen Mails ankommen (Sammelpostfach der Verteiler); Anmeldung in
+# circulars/apps.py, da die Rundschreiben auf den Terminen aufbauen
+_domains: Callable[[], list[str]] = list
+
+
+def register_domains(fn: Callable[[], list[str]]) -> None:
+    global _domains
+    _domains = fn
+
+
 def reply_domain() -> str:
     """Domain der Antwortadresse: die erste Verteiler-Domain, wenn Mails dort ankommen."""
-    from circulars import inbound
-
     if not settings.INBOUND_IMAP_HOST:
         return ""
-    found = inbound.domains()
+    found = _domains()
     return found[0] if found else ""
 
 
@@ -314,9 +323,7 @@ def reply_address(event_id: int, membership_id: int) -> str:
 
 def code_in(addresses: list[str]) -> tuple[int, int] | None:
     """Antwortcode aus den Empfängeradressen (``termin+<code>@…``)."""
-    from circulars import inbound
-
-    accepted = set(inbound.domains())
+    accepted = set(_domains())
     for address in addresses:
         local, _, domain = address.lower().rpartition("@")
         if domain not in accepted or "+" not in local:

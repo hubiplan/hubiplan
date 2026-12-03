@@ -23,6 +23,13 @@ class CircularsConfig(AppConfig):
 
         # Spätere Anmeldung: schon verschickte Infoschreiben mitschicken (A5)
         registrations.register_on_registered("circulars", send_to_latecomer)
+        from events import imip
+
+        from . import inbound, termin
+
+        # Antworten auf Termineinladungen kommen im Sammelpostfach der Verteiler an
+        imip.register_domains(inbound.domains)
+        termin.register()
 
         from organizations import facts
 
