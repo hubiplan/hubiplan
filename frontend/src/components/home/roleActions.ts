@@ -6,7 +6,7 @@ import { PERM } from '../../api/orgs.ts'
 import type { OrgSummary } from '../../api/orgs.ts'
 import type { DeptSummary } from '../../api/portal.ts'
 import { canWriteCirculars } from '../../pages/circulars/access.ts'
-import { financeAccess } from '../../pages/finanzen/access.ts'
+import { financeAccess } from '../../pages/finance/access.ts'
 import { scoresOwnEntry } from '../../pages/music/access.ts'
 import { t } from '../../i18n/index.ts'
 

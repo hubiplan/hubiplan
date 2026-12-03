@@ -4,7 +4,7 @@
 // hier von selbst erscheinen. Den Stand je Punkt liefert der Server (setup-status).
 import { PERM } from '../../api/orgs.ts'
 import type { OrgSummary } from '../../api/orgs.ts'
-import { financeAccess, financeSections } from '../finanzen/access.ts'
+import { financeAccess, financeSections } from '../finance/access.ts'
 import { membersVisible, setupTabs } from '../members/access.ts'
 import { eventSetupTabs } from '../events/setup.ts'
 import { t } from '../../i18n/index.ts'

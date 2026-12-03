@@ -9,8 +9,8 @@ import { areaOf, arrangedAreas } from '../menuLayout.ts'
 import type { MenuLayout } from '../menuLayout.ts'
 import type { OrgSummary } from '../api/orgs.ts'
 import type { HelpEntry } from './content.ts'
-import { financeGroups, financeSections } from '../pages/finanzen/access.ts'
-import type { FinanceAccess } from '../pages/finanzen/access.ts'
+import { financeGroups, financeSections } from '../pages/finance/access.ts'
+import type { FinanceAccess } from '../pages/finance/access.ts'
 
 // Bereiche der Einheit (Menü frei anordnen): Standard oder eigene Kennungen
 export type HelpGroup = AreaId | 'konto' | 'plattform' | (string & {})

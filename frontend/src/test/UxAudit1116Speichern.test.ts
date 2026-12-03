@@ -40,9 +40,9 @@ const WITH_BUTTON: Record<string, string> = {
   'pages/finance/DonationForm.tsx': 'Spenden und Bescheinigungen',
   'pages/finance/DonationSettingsForm.tsx': 'Spenden und Bescheinigungen',
   'pages/finance/ProjectsPage.tsx': 'kleiner Dialog (Name)',
-  'pages/finanzen/AssetsPage.tsx': 'Anlagegut mit Abschreibung',
-  'pages/finanzen/AuditPage.tsx': 'Kassenprüfung',
-  'pages/finanzen/BudgetPage.tsx': 'Planwerte',
+  'pages/finance/AssetsPage.tsx': 'Anlagegut mit Abschreibung',
+  'pages/finance/AuditPage.tsx': 'Kassenprüfung',
+  'pages/finance/BudgetPage.tsx': 'Planwerte',
   'pages/portal/PortalExpenses.tsx': 'Auslage einreichen',
   // Wettbewerbe, Belegung, Ausstattung, Proben (docs/rueckgaengig.md)
   'pages/bookings/BookingForm.tsx': 'Belegungen (Serien, Überschneidungen)',
