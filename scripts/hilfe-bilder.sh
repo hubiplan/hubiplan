@@ -53,7 +53,16 @@ docker run -d --name "$ID-db" --network "$ID" --network-alias db "$CPUS" --tmpfs
 docker run -d --name "$ID-redis" --network "$ID" --network-alias redis "$CPUS" "$REDIS_IMAGE" > /dev/null
 until docker exec "$ID-db" pg_isready -U hubiplan > /dev/null 2>&1; do sleep 1; done
 
+# Nur in diesem Wegwerf-Stand: Die Plattform-Verwaltung ruht ohne zweiten Faktor sofort; der
+# Demozugang meldet sich aber nur mit Passwort an (Bild „modul-einschalten“)
+cat > "$WORK/bilder_settings.py" <<'PY'
+from config.settings import *  # noqa: F403
+
+MFA_PLATFORM_GRACE = True
+PY
+chmod 644 "$WORK/bilder_settings.py"
 docker run -d --name "$ID-backend" --network "$ID" --network-alias backend "$CPUS" \
+    -v "$WORK/bilder_settings.py:/app/config/bilder_settings.py:ro" -e DJANGO_SETTINGS_MODULE=config.bilder_settings \
     -e DJANGO_DEBUG=true -e DJANGO_SECRET_KEY=nur-fuer-bilder \
     -e DJANGO_ALLOWED_HOSTS=localhost,backend,web \
     -e DJANGO_CSRF_TRUSTED_ORIGINS=http://web:5173 -e FRONTEND_URL=http://web:5173 \
