@@ -222,7 +222,7 @@ React mit TypeScript. Jede Seite hält ihren Zustand selbst; es gibt keine Zusta
 | Ordner | Aufgabe |
 | --- | --- |
 | `api/` | je Fachbereich Typen und Aufrufe der Schnittstelle, darunter `client.ts` |
-| `pages/` | Seiten, nach Fachbereich geordnet; Ordnernamen wie die Django-Apps (englisch, z. B. `finance/`), Seitentexte deutsch |
+| `pages/` | Seiten, nach Fachbereich geordnet; ein Ordner je Fachbereich, benannt wie die zugehörige Django-App (z. B. `finance/`) |
 | `components/` | gemeinsame Bausteine und Hooks (`useLoad`, `useForm`, `useUndo` …) |
 | `auth/`, `org/`, `help/`, `learning/` | die vier globalen Zustände (React-Kontexte) |
 
