@@ -1140,6 +1140,11 @@ html:has(.app-shell) {
   .card .field:not(:is(.grid-2, .grid-3, .grid-4, .form-grid) > .field) {
     max-width: 48rem;
   }
+  /* Kennzahlen (Finanzen, Akte „Auf einen Blick“) bündig mit den Karten darunter */
+  /* doppelte Klasse: die Grundregel steht weiter unten in dieser Datei */
+  .tiles.tiles-figures {
+    max-width: none;
+  }
 }
 
 /* Handy/Tablet: Navigation als ausklappbare Leiste */
