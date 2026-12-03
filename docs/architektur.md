@@ -5,6 +5,42 @@ HUBIplan ist ein Server mit Schnittstelle (API) und mehrere eigenständige Oberf
 Android und iOS und die Vereinswebseite. Dieses Dokument beschreibt den Aufbau von Server und
 Web-Oberfläche und die Regeln, die für neuen Code gelten.
 
+```mermaid
+flowchart TB
+    subgraph aussen [Oberflächen und Partner]
+        web["Web-Oberfläche<br/>React, TypeScript"]
+        android["Android-App<br/>Kotlin, Jetpack Compose"]
+        ios["iOS-App<br/>SwiftUI, Paket HubiplanKern"]
+        site["Vereinswebseite<br/>Django, ohne eigene Datenbank"]
+        ki["KI-Assistenten, Fremdprogramme"]
+    end
+    subgraph server [HUBIplan-Server]
+        caddy["Caddy<br/>HTTPS, liefert die Web-Oberfläche aus"]
+        backend["Backend<br/>Django, REST Framework"]
+        redis[("Redis<br/>Warteschlange")]
+        worker["Worker und Zeitplan<br/>Celery"]
+        db[("PostgreSQL<br/>Zeilenschutz je Einheit")]
+    end
+    web -- "/api/…, Sitzung" --> caddy
+    android -- "/api/app/v1/, /api/portal/" --> caddy
+    ios -- "/api/app/v1/, /api/portal/" --> caddy
+    site -- "/api/public/site/v1/, nur lesend" --> caddy
+    ki -- "/api/mcp/, /api/partner/v1/" --> caddy
+    caddy --> backend
+    backend --> db
+    backend -- Aufträge --> redis --> worker --> db
+    worker -- "SMTP, IMAP" --> mail["E-Mail"]
+    worker -- "Umsätze, wahlweise" --> bank["Bank (FinTS)"]
+    worker -- "verschlüsseltes Wecksignal" --> push["Push-Dienste"]
+    nextcloud["Nextcloud"] -- "OpenID Connect" --> backend
+    backend <-- "verschlüsselte Pakete" --> peer["andere Instanz (Verbund)"]
+    db -. "tägliche Sicherung" .-> backup["Sicherung an zweitem Ort"]
+```
+
+Pfeile zeigen, wer die Verbindung aufbaut. Keine Oberfläche greift auf die Datenbank zu; jede hat
+ihren eigenen Teil der Schnittstelle mit eigener Anmeldung. Alle Dienste des Servers laufen als
+Container.
+
 ## Server (`backend/`)
 
 Django mit Django REST Framework. Jeder Fachbereich ist eine eigene Django-App.
@@ -72,7 +108,35 @@ schon geprüft haben.
 Jede Anfrage innerhalb einer Organisation läuft über `access/api_base.py` (`OrgScopedMixin`):
 Organisation laden, Rechte prüfen, erst dann den Zeilenschutz der Datenbank setzen.
 
+Der Weg einer Anfrage durch einen Bereich:
+
+```mermaid
+flowchart LR
+    einstieg["Einstieg<br/>Einheit laden, Rechte prüfen,<br/>Zeilenschutz setzen"] --> view["View<br/>Eingabe lesen, antworten,<br/>Transaktion um den Vorgang"]
+    view --> dienst["Fachmodul<br/>Abläufe und Berechnungen,<br/>ohne HTTP"]
+    dienst --> model["Model<br/>Daten und feste Regeln"]
+    model --> db[("PostgreSQL<br/>nur Zeilen der Einheit")]
+    andere["Hintergrundaufgaben,<br/>App-, MCP- und Partner-Schnittstelle"] --> dienst
+```
+
 ### Schichten
+
+```mermaid
+flowchart TB
+    z["<b>Zusammenführung</b><br/>config · datakeys · datatransfer · demodaten · mcpserver · partnerapi"]
+    subgraph fach [Fachmodule]
+        f3["<b>Zugänge</b><br/>Startseite, Webseite, Mitgliederbereich, Verbund, App, Datenschutz …"]
+        f2["<b>Vorgänge</b><br/>Termine, Kasse, Rechnungen, Versammlungen, Musik, Wettbewerbe, Training …"]
+        f1["<b>Stammdaten</b><br/>Satzungen, Zusatzfelder, Mitglieder, Mitgliederzugang, Ehrungen …"]
+    end
+    g["<b>Grundlagen</b><br/>organizations · accounts · access · audit · outbox"]
+    k["<b>Kern</b><br/>core"]
+    z -- importiert --> f3 -- importiert --> f2 -- importiert --> f1 -- importiert --> g -- importiert --> k
+```
+
+Die Pfeile zeigen die einzige erlaubte Importrichtung; innerhalb einer Stufe gilt die
+Reihenfolge in `FACHMODULE`. In die Gegenrichtung gibt es keine Importe, nur Anmeldungen (siehe
+unten).
 
 Von unten nach oben; eine Schicht importiert nur gleiche und tiefere:
 
@@ -269,6 +333,23 @@ cd backend && python manage.py api_routen config/api_routen.json
 ```
 
 ### Felder der Antworten
+
+Wie Server und Oberflächen beieinander bleiben (Einzelheiten hier und in den folgenden
+Abschnitten):
+
+```mermaid
+flowchart LR
+    tests["Server-Tests<br/>Demoverein, Prüfverein,<br/>Vorstand und Prüfmitglied"]
+    tests -- "FELDABGLEICH_SCHREIBEN" --> fa["config/feldabgleich/&lt;bereich&gt;.json"]
+    tests -- "WEBSEITE_SCHNITTSTELLE_SCHREIBEN" --> ws["config/webseite_schnittstelle.json<br/>config/webseite_antworten.json"]
+    tests -- "APP_SCHNITTSTELLE_SCHREIBEN" --> app["config/app_schnittstelle.json<br/>config/app_antworten.json"]
+    fa -- "scripts/feldabgleich.mjs" --> web["Web-Oberfläche<br/>Typen in api/ geprüft"]
+    ws -- "Kopie, scripts/schnittstelle.sh" --> site["Vereinswebseite<br/>Nachbildung geprüft"]
+    app -- "Kopie, scripts/schnittstelle.sh" --> apps["Android und iOS<br/>jedes gelesene Feld geprüft"]
+```
+
+Ändert sich eine Antwort, schlägt der Server-Test fehl, bis die Aufzeichnung bewusst neu
+geschrieben ist; danach prüft jede Oberfläche ihre eigenen Typen gegen den neuen Stand.
 
 Die Typen der Antworten schreibt die Web-Oberfläche von Hand (`frontend/src/api/*.ts`). Für
 Bereiche mit Feldabgleich ruft `backend/tests/feldabgleich.py` die Adressen für den Demoverein
