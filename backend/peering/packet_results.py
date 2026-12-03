@@ -18,6 +18,10 @@ import datetime
 
 from django.utils import timezone
 
+from competitions import services
+from competitions.models import Competition, Scoring, Starter
+from core.tenancy import tenant_context
+
 from .models import RemoteState
 from .packets import DOWN, Packet, register
 
@@ -38,9 +42,6 @@ def _is_own_starter(row: dict, coupling, approved: set[int]) -> bool:
 
 
 def build(coupling, level):
-    from competitions import services
-    from competitions.models import Competition, Scoring, Starter
-    from core.tenancy import tenant_context
 
     org = coupling.local_unit
     remote = coupling.remote_unit

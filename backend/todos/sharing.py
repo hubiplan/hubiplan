@@ -10,6 +10,7 @@ from accounts.models import User
 from audit.log import record
 from core.change_context import active, suppress
 from core.tenancy import rls_bypass, tenant_context
+from organizations.models import Organization
 
 from .access import can_take_over, local_task, shares_for
 from .models import TodoShare
@@ -152,7 +153,6 @@ def replace_shares(todo, user, scope, values):
 
 
 def all_participants(todo):
-    from organizations.models import Organization
 
     from .access import Scope
 

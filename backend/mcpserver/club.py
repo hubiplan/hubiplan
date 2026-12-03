@@ -22,6 +22,9 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from rest_framework import authentication
 
+from website import content_views, views
+from website.variants import INTRO_AREAS
+
 from .oauth import SCOPE_DRAFT, SCOPE_READ
 from .tools import LANG_SCHEMA, TOOLS, Context, Tool, ToolError
 
@@ -166,7 +169,6 @@ def _str(args: dict, name: str, limit: int, required: bool = False) -> str | Non
 
 
 def _views():
-    from website import content_views, views
 
     return views, content_views
 
@@ -366,7 +368,6 @@ def _intro_text(ctx: ClubContext, area: str) -> dict | None:
 
 def _text_change(args: dict, ctx: ClubContext) -> str:
     _v, content_views = _views()
-    from website.variants import INTRO_AREAS
 
     if ("nummer" in args) == ("bereich" in args):
         raise ToolError(_("Bitte entweder „nummer“ oder „bereich“ angeben."))

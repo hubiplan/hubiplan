@@ -6,6 +6,7 @@ from django.utils.translation import gettext, ngettext
 
 from access.catalog import (
     MEMBERS_EDIT,
+    ROLES_EDIT,
 )
 from core.i18n import date_text
 from members import open_tasks
@@ -54,7 +55,6 @@ def request_tasks(org: Organization, perms: set[str]) -> list[dict]:
 
 def account_tasks(org: Organization, perms: set[str]) -> list[dict]:
     """Konten, deren Einladung abgelaufen ist (Menüprüfung 2, N-03)."""
-    from access.catalog import ROLES_EDIT
     from portal.accounts import account_data, collect
 
     if ROLES_EDIT not in perms:

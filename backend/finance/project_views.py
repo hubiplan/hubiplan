@@ -14,6 +14,7 @@ from rest_framework.views import APIView
 from access.api_base import AuditMixin
 from audit.log import record
 from events.data import event_data
+from events.models import Event
 from events.views import OrgCalendarMixin
 
 from . import projects
@@ -199,8 +200,6 @@ class ProjectViewSet(FinanceMixin, AuditMixin, viewsets.ModelViewSet):
         anderen Veranstaltung gehören."""
         import datetime
 
-        from events.models import Event
-
         project = self.get_object()
         start = project.starts_on - datetime.timedelta(days=60)
         end = (project.ends_on or project.starts_on) + datetime.timedelta(days=60)
@@ -234,7 +233,6 @@ class ProjectViewSet(FinanceMixin, AuditMixin, viewsets.ModelViewSet):
     @transaction.atomic
     def link_events(self, request, org_id: int, pk: int):
         """{events: [ids]} verknüpfen, {unlink: [ids]} lösen."""
-        from events.models import Event
 
         project = self.get_object()
         link = _ids(request.data.get("events", []))

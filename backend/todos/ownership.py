@@ -3,6 +3,7 @@
 from django.db import transaction
 from rest_framework.exceptions import NotFound, PermissionDenied
 
+from changes.models import ChangeSet
 from core.change_context import suppress
 from core.tenancy import rls_bypass
 
@@ -67,7 +68,6 @@ def take_over(user, scope, pk):
 def delete_private(todo, user) -> None:
     """Private Aufgabe des Kontos endgültig löschen, samt ihren Änderungssätzen und einer
     dadurch leeren Serie. Der Aufrufer hat gesperrt und geprüft."""
-    from changes.models import ChangeSet
 
     from .models import TodoSeries
 

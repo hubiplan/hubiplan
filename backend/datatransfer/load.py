@@ -37,11 +37,16 @@ from access.catalog import (
 )
 from access.models import Role, RoleAssignment
 from access.modules import upgrade_modules
+from access.permissions import permissions_in
+from accounts.invitations import send_invitation
 from accounts.models import User
+from core import virenscan
 from core.filecheck import clean_logo
 from core.tenancy import rls_bypass
 from core.zipsicher import ZIP_FEHLER
 from customfields.models import FieldDefinition, FieldValue, clean_value
+from letterhead.data import ensure
+from letterhead.models import Letterhead
 from members.models import (
     TITLE_MAX_LENGTH,
     ContactDetails,
@@ -59,15 +64,20 @@ from members.models import (
 )
 from members.photo_models import MemberPhoto
 from members.photos import FULL_SIZE, THUMB_SIZE, clean_photo
-from members.services import ORGANIZATION_FIELDS
+from members.services import ORGANIZATION_FIELDS, persons_matching
 from organizations.models import (
     SHORT_NAME_MAX,
     Department,
     DepartmentRole,
+    Imprint,
     Organization,
     PlatformSettings,
+    SocialLink,
 )
 from organizations.terms import department_terms, fill
+from peering import packets, services
+from peering.models import Coupling
+from peering.moving import load_couplings
 
 from . import dump
 from .legacy_codes import from_file, from_legacy
@@ -119,8 +129,6 @@ def load_social_links(org: Organization, items: list | None) -> None:
     from django.core.exceptions import ValidationError as DjangoValidationError
     from django.core.validators import URLValidator
 
-    from organizations.models import SocialLink
-
     check = URLValidator(schemes=["http", "https"])
     for pos, item in enumerate(items or []):
         if not isinstance(item, dict) or item.get("kind") not in SocialLink.Kind.values:
@@ -142,8 +150,6 @@ def load_social_links(org: Organization, items: list | None) -> None:
 def load_letterhead(org: Organization, data: dict | None, loader=None) -> None:
     """Briefbogen übernehmen; unbekannte Werte fallen auf den Standard zurück. Das eigene
     Logo des Briefbogens (Issue #488) prüft ``loader`` wie jedes andere Logo."""
-    from letterhead.data import ensure
-    from letterhead.models import Letterhead
 
     if not isinstance(data, dict):
         return
@@ -173,7 +179,6 @@ def load_imprint(org: Organization, data: dict | None) -> None:
     if not isinstance(data, dict):
         return
     from organizations.imprint import ensure
-    from organizations.models import Imprint
 
     imprint = ensure(org)
     for field in dump.IMPRINT_FIELDS:
@@ -262,7 +267,6 @@ class Files:
         self.total += len(content)
         if self.total > MAX_TOTAL_BYTES:
             raise FileProblem("Die Dateien im Archiv sind zusammen zu groß.")
-        from core import virenscan
 
         if virenscan.enabled() or virenscan.required():
             if not virenscan.enabled() or len(content) > virenscan.max_bytes():
@@ -570,7 +574,6 @@ class Checker:
                 self.p.error(f"{where}: Geburtsdatum ist ungültig.")
 
     def check_org(self, data: dict, top: bool = False) -> None:
-        from organizations.models import Imprint
 
         self.summary["organizations"] += 1
         if data.get("type") == "club" and not top:
@@ -658,7 +661,6 @@ class Checker:
                 )
 
     def check_department(self, d: dict, where: str = "") -> None:
-        from organizations.models import Imprint
 
         self.summary["departments"] += 1
         self.known["department"].add(d.get("id"))
@@ -770,7 +772,6 @@ class Checker:
         decisions = (self.job.decisions or {}).get("persons") or {}
         club = self.target if self.target.type == Organization.Type.CLUB else None
         result = []
-        from members.services import persons_matching
 
         with rls_bypass():
             for pid, p in self.persons.items():
@@ -1479,7 +1480,6 @@ class Loader:
 
         Gesamtaudit 15.11., AZ-01, Fachfrage FF-19: Nur die Plattform übernimmt
         Verbundbeziehungen. Ein Dachverband übergeht sie (die Vorschau sagt es vorher)."""
-        from peering.moving import load_couplings
 
         warnings = self.result.setdefault("coupling_warnings", [])
 
@@ -1684,7 +1684,6 @@ def missing_department_permissions(doc: dict, club: Organization, user) -> list[
 
     Zusätzlich zu „Einstellungen“: Mitglieder bearbeiten für Mitgliedschaften, sonst das
     Bearbeitungsrecht jedes Bereichs mit Zeilen in der Datei. Nur Rechtenamen, keine Inhalte."""
-    from access.permissions import permissions_in
 
     needed = set()
     if doc.get("memberships"):
@@ -1735,7 +1734,6 @@ def _run(job, user, doc: dict, files: Files) -> dict:
         invitations = list(loader.invitations)
 
         def send():
-            from accounts.invitations import send_invitation
 
             for invited_user, org, role_name in invitations:
                 send_invitation(invited_user, org, role_name)
@@ -1755,8 +1753,6 @@ def couple_spin_off(org: Organization, doc: dict, user, result: dict) -> None:
     spin = doc.get("spin_off") if isinstance(doc.get("spin_off"), dict) else None
     if not spin or not spin.get("code"):
         return
-    from peering import packets, services
-    from peering.models import Coupling
 
     result["spin_off"] = {"way": spin.get("way"), "cutoff": spin.get("cutoff")}
     try:

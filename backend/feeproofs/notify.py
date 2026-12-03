@@ -23,8 +23,13 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from billing.incoming_mail import mailbox_address
 from core.i18n import date_text, language_of_org
 from core.tenancy import rls_bypass, tenant_context
+from members.models import Membership
+from members.services import email_of
+from organizations.addresses import base_url
+from organizations.models import Organization
 from outbox import mail
 
 from . import services
@@ -43,14 +48,12 @@ def digest(token: str) -> str:
 
 
 def link_url(org, token: str) -> str:
-    from organizations.addresses import base_url
 
     return f"{base_url(org)}/nachweis/{token}"
 
 
 def reply_address(key: str) -> str:
     """Persönliche Antwortadresse (leer ohne Postfach)."""
-    from billing.incoming_mail import mailbox_address
 
     base = mailbox_address()
     if "@" not in base:
@@ -182,7 +185,6 @@ def decision_text(proof: FeeProof):
 
 def decision(proof: FeeProof) -> None:
     """Mitglied über die Entscheidung informieren (nach dem Speichern)."""
-    from members.services import email_of
 
     if proof.status not in (
         FeeProof.Status.ACCEPTED,
@@ -236,7 +238,6 @@ def _due_kind(st: services.YearState, on: datetime.date, org) -> str | None:
 
 
 def _send_one(st: services.YearState, membership, kind: str, now) -> bool:
-    from members.services import email_of
 
     org = membership.organization
     try:
@@ -288,8 +289,6 @@ def _send_one(st: services.YearState, membership, kind: str, now) -> bool:
 
 
 def run(now=None) -> int:
-    from members.models import Membership
-    from organizations.models import Organization
 
     now = now or timezone.now()
     on = timezone.localdate(now)

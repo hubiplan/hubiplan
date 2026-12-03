@@ -3,6 +3,7 @@
 from celery import shared_task
 
 from core.einzeln import einzeln
+from core.tenancy import rls_bypass, tenant_context
 
 from .contact import purge_held
 
@@ -17,7 +18,6 @@ def purge_held_messages() -> int:
 @shared_task(soft_time_limit=600, time_limit=660)
 def sync_social_feed(feed_id: int, token: str) -> int:
     """Manual fetch: tenant is determined from the stored feed, never client input."""
-    from core.tenancy import rls_bypass, tenant_context
 
     from .social import sync_feed
     from .social_models import SocialFeed
@@ -41,7 +41,6 @@ def sync_social_feed(feed_id: int, token: str) -> int:
 @einzeln
 def sync_social_feeds() -> int:
     """Alle 30 Minuten: dieselben deduplizierten Aufträge wie beim manuellen Abruf."""
-    from core.tenancy import rls_bypass
 
     from .social_jobs import request_sync
     from .social_models import SocialFeed
@@ -59,7 +58,6 @@ def sync_social_feeds() -> int:
 @einzeln
 def maintain_social_feeds() -> None:
     """Täglich: Instagram-Zugänge verlängern, Facebook-Zugänge prüfen."""
-    from core.tenancy import rls_bypass
 
     from .social import maintain_all
 

@@ -7,6 +7,8 @@ import datetime
 
 from django.utils.translation import gettext as _
 
+from core.i18n import date_text
+
 from .models import Qualification, QualificationType
 
 MODULE = "qualifications"
@@ -69,7 +71,6 @@ def current_for(org_id: int, person_ids, kind_ids=None) -> dict[tuple[int, int],
 
 
 def _date(day: datetime.date) -> str:
-    from core.i18n import date_text
 
     return date_text(day)
 

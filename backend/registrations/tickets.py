@@ -14,6 +14,9 @@ from django.core import signing
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from billing.pdf import qr_drawing
+from core.i18n import date_text, datetime_text
+
 from .models import Participant, Registration
 
 SALT = "registrations.ticket"
@@ -60,9 +63,6 @@ def pdf(reg: Registration, members: set[int] | None = None) -> bytes:
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
     from reportlab.lib.units import mm
     from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table
-
-    from billing.pdf import qr_drawing
-    from core.i18n import date_text, datetime_text
 
     from . import services
 

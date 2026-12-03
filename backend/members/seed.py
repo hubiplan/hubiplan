@@ -9,6 +9,7 @@ from django.db import models
 
 from access.models import Role, RoleAssignment
 from accounts.models import User
+from customfields.models import FieldDefinition, FieldValue
 from organizations.models import Department, DepartmentRole, Organization
 
 from . import services
@@ -266,7 +267,6 @@ def _link_board_member(orgs) -> None:
 
 def _seed_fields(orgs, rnd) -> None:
     """Zusatzfelder: verbandsweite Ehrennadel, Auszeichnungen, Uniformgröße."""
-    from customfields.models import FieldDefinition, FieldValue
 
     federation, club = orgs["federation"], orgs["club"]
     needle, _ = FieldDefinition.objects.get_or_create(

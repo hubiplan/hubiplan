@@ -13,6 +13,7 @@ from access.catalog import (
     EXPORT_FULL,
     MEMBERS_EDIT,
 )
+from access.views import AuditEntrySerializer, change_set_map
 from accounts import step_up
 from audit.log import record
 from audit.models import AuditEntry
@@ -37,7 +38,6 @@ class MemberHistoryView(_ClubMixin, APIView):
         entries = AuditEntry.objects.filter(organization=self.org, person_id=membership.person_id)[
             :100
         ]
-        from access.views import AuditEntrySerializer, change_set_map
 
         entries = list(entries)
         context = {"org": self.org, "change_sets": change_set_map(entries)}

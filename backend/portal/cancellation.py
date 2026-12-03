@@ -22,6 +22,7 @@ from members import workflows
 from members.models import ExitReason, Membership, today
 from organizations.models import Organization
 from outbox import mail
+from outbox.push import notify_membership
 
 from .models import CancellationRequest
 
@@ -292,7 +293,6 @@ def decide(
     c.decided_by = user
     c.decided_at = timezone.now()
     c.save()
-    from outbox.push import notify_membership
 
     notify_membership(
         membership.pk,

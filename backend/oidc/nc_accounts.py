@@ -23,10 +23,14 @@ from urllib.parse import quote, urlencode
 from django.utils import timezone
 from django.utils.translation import gettext, ngettext
 
+from access.catalog import ROLES_EDIT, effective
+from access.models import RoleAssignment
 from accounts.mfa import decrypt
 from audit.log import record
 from core import safehttp
+from core.i18n import language_of
 from core.tenancy import rls_bypass
+from outbox.mail import send
 
 from . import claims
 from .models import Account, Client
@@ -447,8 +451,6 @@ def _failed_text(lines: list[str], confirm: bool, *, help_first: bool = False) -
 def _tell_person(client: Client, account: Account) -> None:
     """Der Person selbst sagen, warum ihr Nextcloud-Konto gesperrt wurde und wie es wieder
     aufgeht (statt still zu sperren)."""
-    from core.i18n import language_of
-    from outbox.mail import send
 
     user = account.user
     if not user.email:
@@ -516,9 +518,6 @@ def _finish(client: Client, error: str, now) -> None:
 
 def _notify(client: Client, error: str, done: list[str], *, what: str = "accounts") -> None:
     """E-Mail an alle, die Rollen der Einheit festlegen und besetzen."""
-    from access.catalog import ROLES_EDIT, effective
-    from access.models import RoleAssignment
-    from outbox.mail import send
 
     org = client.organization
     with rls_bypass():

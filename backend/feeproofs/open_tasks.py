@@ -12,13 +12,13 @@ from django.utils.translation import gettext, ngettext
 
 from access.catalog import MEMBERS_EDIT
 from members import open_tasks
+from members.models import today
 
 from . import services
 from .models import DiscountAssignment, FeeProof
 
 
 def proof_tasks(org, perms: set[str]) -> list[dict]:
-    from members.models import today
 
     if MEMBERS_EDIT not in perms or not services.module_on(org):
         return []

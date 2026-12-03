@@ -19,6 +19,10 @@ from django.utils.text import slugify
 
 from access.models import Role, RoleAssignment
 from access.modules import module_on
+from events.models import Event
+from events.recurrence import occurrences
+from honors.models import Dignity
+from honors.numbering import ordinals, roman, split_name
 from members.models import (
     DepartmentRoleHolder,
     ExitReason,
@@ -31,7 +35,11 @@ from members.models import (
     Person,
 )
 from members.photo_models import MemberPhoto
-from organizations.models import Department, DepartmentRole, SocialLink
+from members.services import contact_for, shared_contacts
+from music.models import Piece, Skill
+from organizations.models import Department, DepartmentRole, Organization, SocialLink
+from organizations.serializers import effective_contact
+from organizations.tree import UnitTree, subtree_ids
 
 from . import content, services
 from .content_models import GALLERY_INTERVAL, TIMELINE_SLUG, WebsiteImage, WebsiteText
@@ -281,7 +289,6 @@ class SiteView:
             ):
                 return {"name": "N. N.", "photo_url": None}
             return None
-        from honors.numbering import roman, split_name
 
         first, last = split_name(person, fallback_name)
         suffix = f"{roman(ordinal)}." if ordinal else ""
@@ -324,7 +331,6 @@ class SiteView:
     @cached_property
     def instruments(self) -> dict[int, str]:
         """Hauptinstrument je Mitgliedschaft (Musikmodul, Fähigkeit „Hauptinstrument“)."""
-        from music.models import Skill
 
         result: dict[int, str] = {}
         # Ohne Musikmodul kein Instrument, auch wenn der Schalter noch an ist
@@ -371,7 +377,6 @@ class SiteView:
 
     @staticmethod
     def _sort_key(person: Person):
-        from honors.numbering import split_name
 
         first, last = split_name(person, "")
         return (last.casefold(), first.casefold())
@@ -427,7 +432,6 @@ class SiteView:
 
     @cached_property
     def _repertoire(self) -> list[dict]:
-        from music.models import Piece
 
         # Stücke kommen aus dem Notenarchiv (Modul scores, das auch ohne Musik geht)
         if not module_on(self.site.organization, "scores"):
@@ -513,12 +517,10 @@ class SiteView:
 
     @cached_property
     def shared_contacts(self) -> bool:
-        from members.services import shared_contacts
 
         return shared_contacts()
 
     def contact(self, person: Person | None):
-        from members.services import contact_for
 
         return contact_for(person, self.area, self.shared_contacts) if person else None
 
@@ -686,7 +688,6 @@ class SiteView:
             return False
         self.people.load(p.pk for p, _ in holders if p is not None)
         memberships, consents = self.memberships, self.consents
-        from honors.numbering import split_name
 
         for person, fallback in holders:
             membership = memberships.get(person.pk) if person else None
@@ -805,9 +806,6 @@ class SiteView:
         weitergegebenen Würden der Einheiten darüber (nur auf der Hauptseite, nicht auf
         Unterseiten); von ihnen nur die Träger, die aus dieser Einheit (oder einer
         Einheit darunter) kamen (Ralf 2026-10-31)."""
-        from honors.models import Dignity
-        from organizations.models import Organization
-        from organizations.tree import UnitTree, subtree_ids
 
         main = unit is None
         if unit is None and self.is_unit:
@@ -886,7 +884,6 @@ class SiteView:
         """Eine Würde mit ihren Regentschaften; Einwilligungen aus dieser Sicht, Kennungen
         und Foto-Adressen von der Webseite ``site``. ``origins``: nur Träger aus diesen
         Einheiten (weitergegebene Würde); die Ordnungszahl zählt trotzdem über alle."""
-        from honors.numbering import ordinals
 
         reigns = list(
             dignity.reigns.select_related("person", "photo").prefetch_related("companions__person")
@@ -1081,8 +1078,6 @@ class SiteView:
         """Untereinheiten mit anstehenden öffentlichen Terminen (Auswahl „Termine für“)."""
         if not self.site.block_on("events") or not self.units:
             return set()
-        from events.models import Event
-        from events.recurrence import occurrences
 
         now = timezone.now()
         qs = Event.objects.filter(
@@ -1788,7 +1783,6 @@ class SiteView:
         return sorted(set(emails))
 
     def general_email(self) -> str:
-        from organizations.serializers import effective_contact
 
         return effective_contact(self.org).get("email") or ""
 

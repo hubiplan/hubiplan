@@ -25,6 +25,11 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from members import services as member_services
+from members import workflows
+from members.models import ExitReason, FederationMember, Membership, MemberType, TransferRequest
+from members.workflows import active_membership_elsewhere, complete_remote_transfer
+
 from .models import Coupling, RemoteMember, RemoteTransfer
 
 # Während einer bestätigten Aufnahme nicht erneut beim Dachverband nachfragen
@@ -48,7 +53,6 @@ def _coupling_of(placeholder) -> Coupling:
 
 
 def _number_of(person) -> int | None:
-    from members.models import FederationMember
 
     return (
         FederationMember.objects.filter(person=person)
@@ -112,7 +116,6 @@ def cancelled(request) -> None:
 
 def decided(request) -> None:
     """Entscheidung an einen neuen Verein auf einer anderen Instanz melden."""
-    from members.models import TransferRequest
 
     from . import services
 
@@ -143,8 +146,6 @@ def decided(request) -> None:
 
 def _receive_request_above(coupling: Coupling, data: dict) -> None:
     """Ein ferner Verein möchte jemanden aktiv aufnehmen."""
-    from members.models import MemberType, TransferRequest
-    from members.workflows import active_membership_elsewhere
 
     from . import register, services
 
@@ -208,7 +209,6 @@ def _receive_request_above(coupling: Coupling, data: dict) -> None:
 
 def _receive_decision_above(coupling: Coupling, data: dict) -> None:
     """Der bisherige Verein auf einer anderen Instanz hat entschieden."""
-    from members.workflows import complete_remote_transfer
 
     rt = RemoteTransfer.objects.filter(
         coupling=coupling, tid=str(data.get("tid") or ""), role=RemoteTransfer.Role.FROM
@@ -230,7 +230,6 @@ def _receive_decision_above(coupling: Coupling, data: dict) -> None:
 
 def request_transfer(coupling: Coupling, data: dict, user) -> RemoteTransfer:
     """Wechselanfrage über den fernen Dachverband stellen (neuer Verein unten)."""
-    from members.models import MemberType
 
     from . import services
 
@@ -282,7 +281,6 @@ def request_transfer(coupling: Coupling, data: dict, user) -> RemoteTransfer:
 
 def _receive_request_below(coupling: Coupling, data: dict) -> None:
     """Der Dachverband fragt: Darf eine eigene aktive Person wechseln?"""
-    from members.models import Membership
 
     from . import services
 
@@ -316,8 +314,6 @@ def _receive_request_below(coupling: Coupling, data: dict) -> None:
 
 def decide(rt: RemoteTransfer, decision: str, user, new_type=None, response: str = ""):
     """Unten: Wechselanfrage des Dachverbands entscheiden (bisheriger Verein)."""
-    from members import workflows
-    from members.models import ExitReason, TransferRequest
 
     from . import services
 
@@ -365,8 +361,6 @@ def decide(rt: RemoteTransfer, decision: str, user, new_type=None, response: str
 
 def _receive_decision_below(coupling: Coupling, data: dict) -> None:
     """Der Dachverband meldet die Entscheidung zu einer eigenen Wechselanfrage."""
-    from members import services as member_services
-    from members.models import MemberType
 
     rt = RemoteTransfer.objects.filter(
         coupling=coupling, tid=str(data.get("tid") or ""), role=RemoteTransfer.Role.TO

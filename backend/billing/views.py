@@ -26,6 +26,7 @@ from access.catalog import BILLING_EDIT, BILLING_VIEW
 from audit.log import diff, record, snapshot
 from core import idempotency
 from core.versioning import check_request, lock_and_check
+from finance.models import Project
 from members.models import Membership
 from members.personsearch import name_ids
 from organizations.models import Department, Organization
@@ -266,7 +267,6 @@ class InvoiceViewSet(BillingMixin, viewsets.ModelViewSet):
 
     def _set_project(self, invoice: Invoice, project_id) -> None:
         """Veranstaltung setzen; Buchungen bisheriger Zahlungen ziehen mit."""
-        from finance.models import Project
 
         project = None
         if project_id:

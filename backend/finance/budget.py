@@ -22,6 +22,8 @@ from django.db.models import Sum
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from organizations.models import Department
+
 from .models import Booking, Budget, BudgetLine, Category
 
 ZERO = Decimal("0.00")
@@ -108,7 +110,6 @@ def _phase(org, year: int) -> str:
 
 
 def report(org, year: int) -> dict:
-    from organizations.models import Department
 
     start, last = org.fiscal_range(year)
     end = last + datetime.timedelta(days=1)
@@ -257,7 +258,6 @@ def _amount(value) -> Decimal:
 
 
 def _clean_lines(org, raw) -> list[dict]:
-    from organizations.models import Department
 
     if not isinstance(raw, list):
         raise BudgetError({"lines": gettext("Bitte die Zeilen als Liste senden.")})

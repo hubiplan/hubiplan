@@ -19,6 +19,18 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext
 
+from circulars import inbound
+from circulars.models import LOCAL_PART_MAX
+from core.filecheck import sniff
+from documents.models import Folder
+from events.models import CalendarPublication
+from honors.models import ReignPhoto
+from statutes.models import StatutePublication
+from website.home import remap as remap_sections
+from website.models import Website, WebsiteDocument, WebsiteImage, header_ids, header_value
+from website.social_models import SocialPostImage
+from website.timeline import entry_images, with_images
+
 from .validation import validate_url_data, validate_urls
 
 MODULE_MODELS = (
@@ -421,38 +433,32 @@ DROP_IF_MISSING = {
 
 
 def _new_statute_key():
-    from statutes.models import StatutePublication
 
     return StatutePublication.new_key()
 
 
 # Werte, die beim Import neu entstehen müssen (z. B. eindeutige öffentliche Schlüssel)
 def _new_folder_key():
-    from documents.models import Folder
 
     return Folder.new_key()
 
 
 def _new_social_key():
-    from website.social_models import SocialPostImage
 
     return SocialPostImage.new_key()
 
 
 def _new_calendar_key():
-    from events.models import CalendarPublication
 
     return CalendarPublication.new_key()
 
 
 def _new_website_key():
-    from website.models import Website
 
     return Website.new_key()
 
 
 def _new_photo_key():
-    from honors.models import ReignPhoto
 
     return ReignPhoto.new_key()
 
@@ -612,8 +618,6 @@ FILE_HASHES = {
 def check_file(name: str, obj, content: bytes, path: str, field_name: str = "") -> None:
     """Datei aus dem Import prüfen; die Dateiart kommt aus dem Inhalt, nicht aus der Datei."""
     from django.core.exceptions import ValidationError
-
-    from core.filecheck import sniff
 
     if name in {
         "billing.invoiceartifact",
@@ -847,7 +851,6 @@ def _binary(value) -> bytes:
 
 
 def _is_jpeg(content) -> bool:
-    from core.filecheck import sniff
 
     return bool(content) and sniff(bytes(content)) == "image/jpeg"
 
@@ -857,9 +860,6 @@ def fix_mailing_list(obj) -> None:
     vergeben oder ungültig, bekommt der Verteiler eine freie und bleibt aus, bis jemand
     die Adresse geprüft hat."""
     from rest_framework import serializers
-
-    from circulars import inbound
-    from circulars.models import LOCAL_PART_MAX
 
     def free(value) -> str | None:
         try:
@@ -924,13 +924,11 @@ def _remap_menu(menu, remap) -> list:
 
 def remap_design(data, ids: IdMap) -> dict:
     """Frühere Fassung der Gestaltung: Bilder, Abschnitte und Menü auf neue Nummern."""
-    from website.home import remap as remap_sections
 
     if not isinstance(data, dict):
         return {}
     data = dict(data)
     remap = _menu_key(ids)
-    from website.models import header_ids, header_value
 
     for key in ("header_image", "header_image_narrow"):
         if key in data:
@@ -958,8 +956,6 @@ def fix_website_keys(name: str, obj, ids: IdMap) -> None:
     """Bilder der Webseite behalten ihre Kennung (Texte verweisen mit ``bild:<key>``
     darauf). Ist sie hier schon vergeben, bekommt das Bild eine neue, und die Texte
     werden angepasst."""
-    from website.models import WebsiteDocument, WebsiteImage
-    from website.timeline import entry_images, with_images
 
     renamed = ids.maps.setdefault("website.imagekey", {})
     if name == "website.websitedocument":

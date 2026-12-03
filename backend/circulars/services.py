@@ -15,11 +15,19 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers
 
+from core import virenscan
 from core.tenancy import rls_bypass
+from events import rsvp_link
+from events.kalenderteil import calendar_for
+from letterhead.data import letter_data
+from letterhead.pdf import LetterDocument, text_styles
+from memberaccess.models import PortalAccess
 from members.personsearch import ordered
 from organizations.addresses import base_url
 from outbox import mail
 from outbox import rate as mail_rate
+from outbox.push import send_to_user
+from registrations.models import Registration
 
 from . import recipients as rcp
 from . import text
@@ -135,7 +143,6 @@ def mail_footer(circular: Circular, membership_id: int | None) -> tuple[str, str
 
 def rsvp_block(circular: Circular, membership_id: int | None, test: bool) -> tuple[str, str]:
     """Persönlicher Rückmeldelink bei einem Rundschreiben zum Termin (Text und HTML)."""
-    from events import rsvp_link
 
     event = circular.event if circular.event_id else None
     if event is None or not rsvp_link.offers_link(event) or not (membership_id or test):
@@ -193,7 +200,6 @@ def calendar_part(recipient: CircularRecipient, circular: Circular):
     im Mailprogramm (Termine aus dem Mailprogramm, W1b)."""
     if not circular.event_id or not recipient.membership_id:
         return None
-    from events.kalenderteil import calendar_for
 
     try:
         return calendar_for(circular.event, recipient.membership_id, recipient.email, "")
@@ -240,7 +246,6 @@ def start_sending(circular: Circular, user) -> dict[str, int]:
     if not chosen and not remote:
         raise serializers.ValidationError(gettext("Für diese Auswahl gibt es keine Empfänger."))
     # Anhänge vor dem Versand noch einmal auf Viren prüfen (Fachfrage FQ16)
-    from core import virenscan
 
     for att in circular.attachments.all():
         virenscan.release_ok(
@@ -299,7 +304,6 @@ def recipient_rows(circular: Circular, chosen) -> list[CircularRecipient]:
 def send_to_latecomer(registration_id: int) -> int:
     """Schon verschickte Infoschreiben zum Termin an eine spätere Anmeldung (A5, Schalter
     „an Nachzügler mitschicken“, Vorgabe an). Gibt die Zahl der Infoschreiben zurück."""
-    from registrations.models import Registration
 
     done = 0
     with rls_bypass():
@@ -391,7 +395,6 @@ def push_data(recipient: CircularRecipient, circular: Circular, access_id: int) 
 
 def event_push(circular: Circular) -> dict:
     """Rundschreiben zum Termin: Die App öffnet den Termin und bietet Zu- und Absage an."""
-    from events import rsvp_link
 
     event = circular.event if circular.event_id else None
     if event is None:
@@ -405,8 +408,6 @@ def event_push(circular: Circular) -> dict:
 
 
 def deliver_app(recipient: CircularRecipient, circular: Circular) -> bool:
-    from memberaccess.models import PortalAccess
-    from outbox.push import send_to_user
 
     access = (
         PortalAccess.objects.filter(membership_id=recipient.membership_id)
@@ -652,7 +653,6 @@ def send_test(circular: Circular, user) -> str:
     values = first.values if first else {"Vorname": user.first_name, "Nachname": user.last_name}
     content = render_mail(circular, values, first.membership_id if first else None, test=True)
     # Auch die Probe geht per Mail hinaus: Anhänge wie beim Versand prüfen (Fachfrage FQ16)
-    from core import virenscan
 
     for att in circular.attachments.all():
         virenscan.release_ok(
@@ -684,9 +684,6 @@ def render_letters(circular: Circular, items: list[tuple[str, dict]]) -> bytes:
         Paragraph,
         Spacer,
     )
-
-    from letterhead.data import letter_data
-    from letterhead.pdf import LetterDocument, text_styles
 
     data = letter_data(circular.department or letter_org(circular))
     st = text_styles(data)

@@ -13,6 +13,7 @@ from django.db.models import Q, Sum
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from core.tenancy import rls_bypass
 from members.personsearch import name_ids
 
 from .models import Account, Booking, Category, Donation, TaxArea, YearClosing
@@ -752,7 +753,6 @@ def finance_records_of(unit) -> str:
     Buchungen, Belege und Rechnungen sind aufbewahrungspflichtig (§ 147 AO). Beim Löschen
     der Einheit würden ihre eigenen Finanzdaten mitgelöscht und Zuordnungen in den Büchern
     des Vereins verloren gehen."""
-    from core.tenancy import rls_bypass
 
     from .models import (
         BankStatement,

@@ -19,10 +19,12 @@ from access.catalog import (
     effective,
 )
 from access.modules import MODULE_IDS, module_on
+from access.reorder import reorder_response
 from accounts import step_up
 from accounts.models import User
 from audit.log import diff, record, snapshot
 from core.versioning import lock_and_check
+from expenses.services import enabled
 from memberaccess.models import PortalAccess
 from memberaccess.views import DepartmentScopedMixin
 from members import services as member_services
@@ -50,7 +52,6 @@ from .changes import dept_member_detail
 
 
 def _club_expenses(club) -> bool:
-    from expenses.services import enabled
 
     return enabled(club)
 
@@ -229,7 +230,6 @@ class DepartmentRoleOrderView(DepartmentScopedMixin, APIView):
     write_permission = ROLES_EDIT
 
     def post(self, request, dept_id: int):
-        from access.reorder import reorder_response
 
         return reorder_response(
             request,

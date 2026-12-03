@@ -38,8 +38,11 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 
 from core import virenscan
+from core.einzeln import lock
 from core.imap import size_of
 from core.tenancy import rls_bypass, tenant_context
+from finance import einvoice
+from organizations.models import Organization
 
 from . import incoming_import
 from .models import IncomingMail, IncomingMailbox
@@ -208,7 +211,6 @@ def _attachments(msg: EmailMessage) -> tuple[list[tuple[str, bytes]], list[dict]
 
     ``virenscan.ScanUnavailable`` geht weiter: Die Mail bleibt dann ungelesen liegen.
     """
-    from finance import einvoice
 
     found: list[tuple[str, bytes]] = []
     skipped: list[dict] = []
@@ -256,7 +258,6 @@ def process_message(raw: bytes) -> str:
     if not org_ids:
         logger.warning("Rechnungspostfach: Mail ohne bekannte Empfängeradresse bleibt liegen")
         return Result.KEEP
-    from organizations.models import Organization
 
     # An mehrere Einheiten adressiert: jede bekommt die Rechnung. Bleibt die Mail für eine
     # liegen, bleibt sie insgesamt; schon verarbeitete Einheiten erkennen sie beim nächsten
@@ -323,7 +324,6 @@ def reject_oversized(header: bytes) -> str:
     org_id = find_org_id(recipient_addresses(msg))
     if org_id is None:
         return Result.KEEP
-    from organizations.models import Organization
 
     with rls_bypass():
         org = Organization.objects.get(pk=org_id)
@@ -367,7 +367,6 @@ def fetch() -> int:
     """Neue Mails aus dem Rechnungspostfach abholen. Gibt die Anzahl verarbeiteter Mails."""
     if not configured():
         return 0
-    from core.einzeln import lock
 
     # Sitzungssperre der Datenbank statt Cache-Sperre mit 10 Minuten (Gesamtaudit 15.11., PF-13):
     # Sie gilt, solange der Abruf läuft, und niemand löscht eine fremde Sperre.

@@ -23,9 +23,13 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.permissions import permissions_in
 from audit.log import diff, record, snapshot
 from core import idempotency
 from core.tenancy import scope_of, set_rls, user_view
+from memberaccess.access import _portal_access
+from memberaccess.services import department_contexts
+from organizations.models import Department
 
 from . import access, services
 from .models import ShootingEntry, TrainingSession
@@ -33,7 +37,6 @@ from .views import detail_data, membership_in
 
 
 def portal_access(user, access_id):
-    from memberaccess.access import _portal_access
 
     with user_view(user.pk):
         found = _portal_access(user, access_id)
@@ -49,8 +52,6 @@ def portal_access(user, access_id):
 
 def targets(user, org) -> list[dict]:
     """Wo dieses Konto die Anwesenheit erfassen darf: Verein und/oder Untereinheiten."""
-    from access.permissions import permissions_in
-    from memberaccess.services import department_contexts
 
     out = []
     if access.EDIT in permissions_in(user, org):
@@ -238,7 +239,6 @@ class ManageListView(ManageBase):
 
     @transaction.atomic
     def post(self, request, **kwargs):
-        from organizations.models import Department
 
         raw = request.data.get("department") or None
         try:

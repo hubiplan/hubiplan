@@ -27,7 +27,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from accounts import step_up
+from accounts import passkeys, step_up
 from accounts.language import MyLanguageView
 from core.features import app_features
 from core.i18n import available, user_language
@@ -191,7 +191,6 @@ def push_ways() -> list[dict]:
 def passkey_ways() -> list[str]:
     """Anmeldewege mit Passkey: ``android`` (App bestätigt, Credential Manager) und ``browser``
     (eingebetteter Browser unter /app/anmelden, für iOS)."""
-    from accounts import passkeys
 
     from .passkey import android_fingerprints
 

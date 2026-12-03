@@ -19,7 +19,8 @@ from django.utils.translation import gettext
 
 from audit.log import record
 from core import filecheck
-from finance import einvoice
+from finance import einvoice, services
+from finance.models import Receipt
 from finance.services import lock_bank_sources
 
 from . import einvoice_validator, incoming_check
@@ -132,9 +133,6 @@ def link_booking(org, user, item, booking) -> None:
 
     from django.core.exceptions import ValidationError as DjangoValidationError
     from rest_framework import serializers
-
-    from finance import services
-    from finance.models import Receipt
 
     from .sending import _as_drf
 

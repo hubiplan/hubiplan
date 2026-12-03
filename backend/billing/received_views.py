@@ -10,6 +10,7 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from access.catalog import BILLING_VIEW, FINANCE_VIEW
+from core.tenancy import tenant_context
 from organizations.models import Organization
 
 from .models import (
@@ -46,7 +47,6 @@ class ReceivedInvoicesMixin(OrgScopedMixin):
 
 class ReceivedInvoicesView(ReceivedInvoicesMixin, APIView):
     def get(self, request, org_id: int):
-        from core.tenancy import tenant_context
 
         fed, _ = self.federation_qs()
         if fed is None:
@@ -60,7 +60,6 @@ class ReceivedInvoicesView(ReceivedInvoicesMixin, APIView):
 
 class ReceivedInvoicePdfView(ReceivedInvoicesMixin, APIView):
     def get(self, request, org_id: int, pk: int):
-        from core.tenancy import tenant_context
 
         fed, _ = self.federation_qs()
         if fed is None:

@@ -11,7 +11,9 @@ from __future__ import annotations
 from django.core.exceptions import ObjectDoesNotExist
 
 from core.tenancy import tenant_context
+from members.listing import filter_members, member_queryset
 from members.models import Membership
+from members.services import contact_for
 from organizations.models import Organization
 
 
@@ -20,7 +22,6 @@ def is_unit(org) -> bool:
 
 
 def _members(unit, params: dict):
-    from members.listing import filter_members, member_queryset
 
     area = unit.organization
     qs = member_queryset(area)
@@ -29,7 +30,6 @@ def _members(unit, params: dict):
 
 def search_members(unit, term: str, limit: int = 8) -> list[dict]:
     """Aktive Mitglieder der Untereinheit (und der Einheiten darunter) für die Auswahl."""
-    from members.services import contact_for
 
     area = unit.organization
     with tenant_context(area.pk):

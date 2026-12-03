@@ -7,13 +7,13 @@ from django.utils.translation import gettext
 from rest_framework import serializers
 
 from audit.log import diff, record, snapshot
+from finance.models import BankLine, Booking
 
 from .models import BusinessPartner
 from .partners import next_number
 
 
 def _open_bookings(org):
-    from finance.models import Booking
 
     return Booking.objects.filter(organization=org, partner__isnull=True).exclude(counterparty="")
 
@@ -43,7 +43,6 @@ def adopt(org, user, name: str, kind: str, roles: list[str]):
     """Partner anlegen und Buchungen und Bankzeilen mit genau diesem Freitext verknüpfen.
 
     Rückgabe: der Partner und die Zahl der verknüpften Buchungen."""
-    from finance.models import BankLine, Booking
 
     name = " ".join(name.split())
     if name.casefold() in _known(org):

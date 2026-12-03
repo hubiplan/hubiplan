@@ -16,6 +16,7 @@ from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW, SETTINGS_EDIT
 from access.reorder import reorder_response
 from audit.log import diff, record, snapshot
 from core.versioning import lock_and_check
+from members.listing import member_queryset
 from members.models import Membership, today
 from organizations.models import Organization
 
@@ -304,7 +305,6 @@ class OverviewView(_ModuleMixin, OrgScopedMixin, APIView):
     read_permission = MEMBERS_VIEW
 
     def get(self, request, org_id: int):
-        from members.listing import member_queryset
 
         # Von den Nachweisen ausgehen und nur deren Inhaber laden: Früher wurden erst alle
         # aktuellen Mitglieder samt entschlüsselter Personendaten geholt, auch wenn nur

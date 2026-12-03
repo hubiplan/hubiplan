@@ -14,6 +14,9 @@ from access.api_base import OrgScopedMixin
 from audit.log import record
 from core.i18n import language_of
 from core.tenancy import tenant_context
+from documents.services import check_budget
+from materials.services import image_content
+from memberaccess.access import _portal_access
 
 from .models import FORMATIONS, Assignment, PerformanceKind, Uniform
 from .serializers import ScopedSerializer
@@ -162,9 +165,6 @@ class UniformImageView(OrgScopedMixin, APIView):
     def post(self, request, org_id, pk):
         from django.core.exceptions import ValidationError as DjangoValidationError
 
-        from documents.services import check_budget
-        from materials.services import image_content
-
         uniform = self.uniform(pk, lock=True)
         content = image_content(request.FILES.get("file"), request)
         try:
@@ -194,7 +194,6 @@ class OwnUniformImage(APIView):
     """Bild der Uniform für eingeteilte Musiker im Mitgliederbereich."""
 
     def get(self, request, access_id, pk):
-        from memberaccess.access import _portal_access
 
         access = _portal_access(request.user, access_id)
         if "music" not in access.organization.enabled_modules:

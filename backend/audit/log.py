@@ -14,6 +14,7 @@ from django.utils.functional import Promise
 from django.utils.translation import gettext_noop
 
 from core.change_context import current_set_id
+from core.encfields import EncryptedMixin
 from core.tenancy import tenant_context
 
 from .models import AuditEntry
@@ -169,7 +170,6 @@ def personal(model) -> bool:
     """Trägt das Modell personenbezogene Daten (Konto, verschlüsselte Felder oder Bezug auf
     eine Person oder Mitgliedschaft)? Dann steht im Protokoll kein Name. Verweise auf ein
     Konto wie „angelegt von“ zählen nicht."""
-    from core.encfields import EncryptedMixin
 
     if (model._meta.app_label, model._meta.model_name) == ("accounts", "user"):
         return True

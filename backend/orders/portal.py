@@ -14,6 +14,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.tenancy import scope_of, set_rls, user_view
+from memberaccess.access import _portal_access
 
 from . import access as order_access
 from . import services
@@ -21,7 +22,6 @@ from .models import MemberOrder
 
 
 def portal_access(user, access_id):
-    from memberaccess.access import _portal_access
 
     with user_view(user.pk):
         access = _portal_access(user, access_id)

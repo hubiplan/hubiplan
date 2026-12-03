@@ -15,6 +15,10 @@ from __future__ import annotations
 
 import hmac
 
+from competitions import services
+from competitions.awards import trophy_holders
+from competitions.models import AwardGrant, Competition, Series, Starter, Trophy
+
 from .models import PublicationConsent
 
 Category = PublicationConsent.Category
@@ -33,7 +37,6 @@ def enabled(site) -> bool:
 
 
 def _published(site):
-    from competitions.models import Competition
 
     S, W = Competition.Status, Competition.Website
     qs = Competition.objects.filter(organization=site.org).exclude(website=W.OFF)
@@ -100,7 +103,6 @@ class Names:
     """Namen der Starter eines Wettbewerbs, wie sie auf der Webseite erscheinen dürfen."""
 
     def __init__(self, site, comp):
-        from competitions.models import Starter
 
         from .public import format_name
 
@@ -157,7 +159,6 @@ class Names:
 
 
 def _state(comp) -> dict:
-    from competitions.models import Competition
 
     S = Competition.Status
     return {
@@ -221,8 +222,6 @@ def _row(names: Names, r: dict, kind: str, depth: str) -> dict:
 
 def detail(site, comp) -> dict:
     """Rangliste eines Wettbewerbs für die Webseite (nach Umfang und Einwilligungen)."""
-    from competitions import services
-    from competitions.models import AwardGrant, Competition
 
     depth = comp.website_depth
     names = Names(site, comp)
@@ -307,8 +306,6 @@ def detail(site, comp) -> dict:
 
 
 def version(site, comp) -> dict:
-    from competitions import services
-    from competitions.models import Competition
 
     return {
         "version": services.version(comp),
@@ -318,7 +315,6 @@ def version(site, comp) -> dict:
 
 
 def series_list(site) -> list:
-    from competitions.models import Series
 
     if not enabled(site):
         return []
@@ -336,7 +332,6 @@ def series_list(site) -> list:
 
 
 def find_series(site, token: str):
-    from competitions.models import Series
 
     if not enabled(site):
         return None
@@ -353,7 +348,6 @@ def find_series(site, token: str):
 def series_detail(site, series) -> dict:
     """Archiv einer Reihe: Sieger je Jahr (nur endgültige, veröffentlichte Wettbewerbe) und
     Titel über alle Jahre, mit den Namensregeln der Webseite."""
-    from competitions.models import AwardGrant, Competition
 
     S, D = Competition.Status, Competition.WebsiteDepth
     years = []
@@ -444,8 +438,6 @@ class _ManualNames(Names):
 
 
 def trophies(site) -> list:
-    from competitions.awards import trophy_holders
-    from competitions.models import Competition, Trophy
 
     if not enabled(site):
         return []
@@ -492,7 +484,6 @@ def current(comp, days: int | None) -> bool:
     """Gilt der Wettbewerb bei dieser Frist (Tage nach dem Wettbewerb) noch als aktuell?
 
     Ohne Frist immer; laufende und vorläufige Wettbewerbe bleiben immer stehen."""
-    from competitions.models import Competition
 
     from .home import cutoff
 

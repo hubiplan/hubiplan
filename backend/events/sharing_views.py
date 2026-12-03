@@ -10,7 +10,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import diff, snapshot
-from organizations.models import Organization
+from organizations.models import Department, Organization
 from organizations.terms import fill
 
 from . import (
@@ -56,7 +56,6 @@ class _Sharing(APIView):
 
     def managed_units(self) -> list:
         """Untereinheiten direkt darunter, über die diese Sicht entscheidet."""
-        from organizations.models import Department
 
         if not self.viewer.can_manage:
             return []

@@ -20,6 +20,8 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from outbox import mail
+
 from . import betraege, quittung_pdf, rechnungen, services, signature
 from .models import Account, Booking, CashReceipt, Receipt
 
@@ -342,7 +344,6 @@ def document_bytes(receipt: CashReceipt) -> tuple[bytes, str]:
 
 
 def send(receipt: CashReceipt, email: str | None = None) -> bool:
-    from outbox import mail
 
     if receipt.status == CashReceipt.Status.DRAFT:
         raise ValidationError(gettext("Verschicken lässt sich erst die abgeschlossene Quittung."))

@@ -20,6 +20,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core import idempotency
+from finance.models import Account
+from finance.services import lock_bank_sources
 
 from . import services
 from .data import masked
@@ -64,7 +66,6 @@ class TransferRunsView(ExpenseMixin, APIView):
             raise PermissionDenied(gettext("Zum Auszahlen fehlt das Recht, die Kasse zu führen."))
 
     def get(self, request, org_id: int):
-        from finance.models import Account
 
         busy = set(
             TransferItem.objects.filter(organization=self.org, released=False).values_list(
@@ -112,7 +113,6 @@ class TransferRunsView(ExpenseMixin, APIView):
 
     @transaction.atomic
     def post(self, request, org_id: int):
-        from finance.services import lock_bank_sources
 
         self.check_pay()
         lock_bank_sources(self.org)
@@ -130,7 +130,6 @@ class TransferActionView(ExpenseMixin, APIView):
 
     @transaction.atomic
     def post(self, request, org_id: int, pk: int):
-        from finance.services import lock_bank_sources
 
         if not self.can_pay:
             raise PermissionDenied()

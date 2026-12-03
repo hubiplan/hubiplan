@@ -33,6 +33,8 @@ from django.db import models, transaction
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from members.models import Membership
+
 from . import camt, rechnungen, services
 from .models import Account, BankLine, BankStatement, Booking, Category, YearClosing
 
@@ -329,7 +331,6 @@ def _membership_by_iban(org, iban: str, index: dict[str, set[int]] | None = None
     ids = set(index.get(iban, ()))
     if len(ids) != 1:
         return None
-    from members.models import Membership
 
     return Membership.objects.filter(pk=ids.pop(), organization=org).first()
 

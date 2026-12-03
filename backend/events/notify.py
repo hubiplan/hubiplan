@@ -14,9 +14,11 @@ from django.conf import settings
 from django.utils import timezone
 
 from core.tenancy import rls_bypass
+from memberaccess.models import PortalAccess
 from members import services as member_services
 from organizations.addresses import base_url
 from outbox import mail, rate
+from outbox.push import app_accesses, send_to_user
 
 from . import maps, rsvp, rsvp_link
 from . import video as video_rooms
@@ -212,8 +214,6 @@ def _calendar(event: Event, kind: str, membership, address: str):
 
 def push_app(event: Event, kind: str, membership_ids: list[int]) -> int:
     """Einladung oder Erinnerung auch als Push an die App (mit Zu- und Absage)."""
-    from memberaccess.models import PortalAccess
-    from outbox.push import app_accesses, send_to_user
 
     accesses = app_accesses(membership_ids)
     if not accesses:

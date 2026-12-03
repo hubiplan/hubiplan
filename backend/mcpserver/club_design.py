@@ -17,6 +17,12 @@ import string
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from core.ratelimit import too_many
+from core.tenancy import rls_bypass
+from website import social_views, upload_views
+from website.content_models import WebsiteImage
+from website.models import NAME_FORMAT_AREAS, ImageUploadLink
+
 from .club import ClubContext, _dump, _int, _schema, _str, _views
 from .oauth import SCOPE_DRAFT, SCOPE_READ
 from .tools import Tool, ToolError
@@ -212,7 +218,6 @@ NAME_FORMATS = {
 
 def _name_format_options(site: dict) -> dict:
     """Werte und Bereiche für „namensform“ (Issue #709)."""
-    from website.models import NAME_FORMAT_AREAS
 
     types = {}
     for item in site.get("menu_items") or []:
@@ -697,9 +702,6 @@ def _image_search(args: dict, ctx: ClubContext) -> str:
 def _image_view(args: dict, ctx: ClubContext):
     from PIL import Image
 
-    from core.tenancy import rls_bypass
-    from website.content_models import WebsiteImage
-
     _v, content_views = _views()
     pk = _int(args, "nummer")
     # Rechte wie in der Oberfläche prüfen, dann die kleine Fassung lesen
@@ -779,10 +781,6 @@ OPEN_LINKS_PER_PERSON = 5
 def _upload_link(args: dict, ctx: ClubContext) -> str:
     from django.utils import timezone
 
-    from core.tenancy import rls_bypass
-    from website import upload_views
-    from website.models import ImageUploadLink
-
     with rls_bypass():
         open_links = ImageUploadLink.objects.filter(
             created_by_id=ctx.grant.user_id, expires_at__gt=timezone.now(), revoked_at=None
@@ -809,7 +807,6 @@ def _upload_link(args: dict, ctx: ClubContext) -> str:
 
 
 def _image_fetch(args: dict, ctx: ClubContext) -> str:
-    from website import upload_views
 
     body = {
         "url": _str(args, "adresse", 2000, required=True),
@@ -819,8 +816,6 @@ def _image_fetch(args: dict, ctx: ClubContext) -> str:
     }
     from django.core.cache import cache
     from django.utils import timezone
-
-    from core.ratelimit import too_many
 
     day_key = f"mcp:fetchbytes:{ctx.org_id}:{timezone.localdate():%Y%m%d}"
     if too_many(f"mcp:fetch:{ctx.org_id}", FETCH_PER_HOUR, 3600) or (
@@ -842,7 +837,6 @@ def _image_fetch(args: dict, ctx: ClubContext) -> str:
 def _count_bytes(day_key: str, pk) -> None:
     from django.core.cache import cache
 
-    from core.tenancy import rls_bypass
     from website.models import WebsiteImage
 
     with rls_bypass():
@@ -877,7 +871,6 @@ def _time(value) -> str:
 
 
 def _social_draft(args: dict, ctx: ClubContext) -> str:
-    from website import social_views
 
     text = _str(args, "text", MAX_SOCIAL, required=True)
     images = _list(args, "bilder") or []
@@ -898,7 +891,6 @@ def _social_draft(args: dict, ctx: ClubContext) -> str:
 
 
 def _social_list(args: dict, ctx: ClubContext) -> str:
-    from website import social_views
 
     data = ctx.call(social_views.SocialDraftListView, "GET", "website/social/drafts/")
     rows = [

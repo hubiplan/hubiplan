@@ -1,5 +1,6 @@
 """Offene Anmeldelinks entwerten, wenn sich am Konto etwas Sicherheitsrelevantes ändert."""
 
+from accounts.signals import links_revoked
 from memberaccess.models import PortalAccess
 
 
@@ -10,7 +11,6 @@ def _on_links_revoked(sender, user, now, **kwargs):
 
 
 def connect() -> None:
-    from accounts.signals import links_revoked
 
     links_revoked.connect(_on_links_revoked, dispatch_uid="portal-links-revoked")
 

@@ -11,7 +11,8 @@ from decimal import Decimal
 from django.utils import timezone, translation
 from django.utils.translation import gettext
 
-from accounts.home_actions import layout_of
+from accounts.home_actions import _clean_layout, layout_of
+from core.i18n import date_text
 
 logger = logging.getLogger(__name__)
 
@@ -87,7 +88,6 @@ def state_of(user, scope: str, key: str) -> str:
 
 def set_state(user, scope: str, key: str, state: str) -> None:
     """Auswahl einer Kachel speichern, ohne die übrige Anordnung zu berühren."""
-    from accounts.home_actions import _clean_layout
 
     data = dict(user.home_layout) if isinstance(user.home_layout, dict) else {}
     layout = _clean_layout(data.get(scope) or {}) if isinstance(data.get(scope), dict) else None
@@ -157,7 +157,6 @@ def today() -> datetime.date:
 
 
 def day_text(value: datetime.date) -> str:
-    from core.i18n import date_text
 
     return date_text(value)
 

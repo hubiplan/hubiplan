@@ -6,6 +6,8 @@ from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework.permissions import AllowAny
 from rest_framework.views import APIView
 
+from core.ratelimit import from_proxy
+
 from . import addresses
 from .addresses import normalize_host
 
@@ -24,8 +26,6 @@ class TlsAskView(APIView):
     def get(self, request):
         from django.conf import settings
         from django.http import HttpResponse, HttpResponseNotFound
-
-        from core.ratelimit import from_proxy
 
         # Nur Caddy fragt hier (Gesamtaudit 11.11. S-02)
         if not from_proxy(request):

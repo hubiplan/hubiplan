@@ -25,9 +25,20 @@ from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.models import Role
 from audit.log import current_via
 from core.ratelimit import bucket, retry_after, too_many
 from core.tenancy import org_context, rls_bypass
+from core.version import running_version
+from events.models import Event
+from events.recurrence import in_window, occurrences
+from members import census, statistics
+from organizations.models import Department, Organization
+from organizations.serializers import effective_contact
+from organizations.tree import subtree_ids
+from website import documents, results, services
+from website.models import Website
+from website.public import SiteView
 
 from . import scopes as sc
 from .auth import Problem, bearer, caller_ip, find_access, note_use
@@ -191,9 +202,6 @@ class PartnerView(APIView):
     def site(self, request):
         """Die öffentliche Webseite der Einheit, sonst None. „Veröffentlicht“ heißt für diese
         Schnittstelle: steht auf der öffentlichen Webseite."""
-        from website import services
-        from website.models import Website
-        from website.public import SiteView
 
         if self.unit is not None or not services.module_enabled(self.org):
             return None
@@ -306,7 +314,6 @@ class InfoView(PartnerView):
         responses={200: PartnerInfoSerializer, **ERRORS},
     )
     def get(self, request):
-        from core.version import running_version
 
         unit = self.access.scope_unit
         data = {
@@ -364,7 +371,6 @@ class UnitView(PartnerView):
         responses={200: PartnerUnitSerializer, **ERRORS},
     )
     def get(self, request):
-        from organizations.serializers import effective_contact
 
         unit = self.access.scope_unit
         with org_context(self.org):
@@ -429,8 +435,6 @@ class PartnerSubUnitListSerializer(serializers.Serializer):
 
 def _subunits(access):
     """Aktive Untereinheiten unter der Einheit des Zugangs, in Baumreihenfolge."""
-    from organizations.models import Department
-    from organizations.tree import subtree_ids
 
     qs = Department.objects.filter(organization=access.organization, is_active=True)
     if access.unit_id:
@@ -533,10 +537,6 @@ class EventsView(PartnerView):
         responses={200: PartnerEventListSerializer, 400: PartnerProblemSerializer, **ERRORS},
     )
     def get(self, request):
-        from events.models import Event
-        from events.recurrence import in_window, occurrences
-        from organizations.models import Department
-        from organizations.tree import subtree_ids
 
         now = timezone.now()
         start = _moment(request, "from") or now - EVENTS_BACK
@@ -668,8 +668,6 @@ class CensusView(PartnerView):
         responses={200: PartnerCensusSerializer, 400: PartnerProblemSerializer, **ERRORS},
     )
     def get(self, request):
-        from members import census, statistics
-        from organizations.models import Department, Organization
 
         params = {
             "stichtag": request.query_params.get("date") or "",
@@ -734,7 +732,6 @@ class BoardView(PartnerView):
         responses={200: PartnerBoardSerializer, **ERRORS},
     )
     def get(self, request):
-        from access.models import Role
 
         site = self.site(request)
         roles = []
@@ -845,7 +842,6 @@ class ResultsView(PartnerView):
         responses={200: PartnerCompetitionListSerializer, 400: PartnerProblemSerializer, **ERRORS},
     )
     def get(self, request):
-        from website import results
 
         site = self.site(request)
         rows, cursor, on = [], None, False
@@ -877,7 +873,6 @@ class ResultDetailView(PartnerView):
         },
     )
     def get(self, request, competition_id: str):
-        from website import results
 
         site = self.site(request)
         if site is None:
@@ -1028,7 +1023,6 @@ class DocumentsView(PartnerView):
         responses={200: PartnerDocumentListSerializer, **ERRORS},
     )
     def get(self, request):
-        from website import documents
 
         site = self.site(request)
         rows = []

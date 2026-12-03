@@ -18,6 +18,7 @@ from access.modules import module_on
 from access.reorder import reorder_response
 from audit.log import diff, record, snapshot
 from core.versioning import lock_and_check
+from events.models import Event
 
 from . import content, services, timeline
 from .content_models import (
@@ -358,7 +359,6 @@ class EventPageView(_ContentMixin, APIView):
 
     @transaction.atomic
     def post(self, request, org_id: int):
-        from events.models import Event
 
         from . import event_page
 

@@ -12,6 +12,9 @@ import datetime
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from events.ical import _escape, _fold, _utc
+from materials.models import MaterialItem
+
 from .models import BookingSlot
 from .rules import rules_of
 
@@ -21,7 +24,6 @@ DAYS_AHEAD = 180
 
 def items(site):
     """Objekte, deren Belegung die Webseite zeigen darf."""
-    from materials.models import MaterialItem
 
     modules = set(site.area.enabled_modules or [])
     if "bookings" not in modules:
@@ -87,7 +89,6 @@ def window(start_text: str | None, days: int):
 
 def calendar(site, host: str) -> bytes:
     """iCal-Abo der öffentlichen Belegung (nur „belegt“ bzw. öffentliche Zwecke)."""
-    from events.ical import _escape, _fold, _utc
 
     now = timezone.now()
     lines = [

@@ -6,6 +6,7 @@ from django.utils.translation import gettext
 from rest_framework import serializers
 from rest_framework.exceptions import APIException
 
+from core.tenancy import task_source
 from documents.models import Document
 from documents.services import Viewer
 
@@ -61,7 +62,6 @@ class Conflict(APIException):
 
 @contextmanager
 def attachment_rows(todo, scope):
-    from core.tenancy import task_source
 
     from .distribution import current_source
 

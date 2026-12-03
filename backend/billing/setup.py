@@ -6,6 +6,7 @@ Angemeldet in ``apps.py`` bei ``organizations.setup_status``.
 from __future__ import annotations
 
 from access.catalog import BILLING_VIEW
+from organizations import setup_status
 from organizations.setup_status import counted, point
 
 from .models import BillingSettings, DunningLevel, FeeRate
@@ -28,6 +29,5 @@ def points(org, perms: set[str]) -> dict[str, dict]:
 
 
 def register() -> None:
-    from organizations import setup_status
 
     setup_status.register("billing", points)

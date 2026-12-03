@@ -5,6 +5,10 @@ from __future__ import annotations
 from django.utils import timezone
 
 from core.tenancy import rls_bypass
+from events import attachments as event_attachments
+from events import maps
+from events.models import Event
+from events.notify import when
 from organizations.models import Organization
 
 from .models import MAX_ATTACHMENT_BYTES, MAX_ATTACHMENTS, Circular, CircularAttachment
@@ -14,8 +18,6 @@ def event_text(event, reminder: bool = False) -> tuple[str, str]:
     """Betreff und Text für ein Rundschreiben zu einem Termin (Vereinssprache).
 
     ``reminder``: Erinnerung an alle, die noch nicht (sicher) geantwortet haben."""
-    from events import maps
-    from events.notify import when
 
     start = timezone.localtime(event.starts_at)
     subject = f"{event.title} am {start:%d.%m.%Y}"
@@ -54,7 +56,6 @@ def copy_event_attachments(event, circular: Circular) -> list[str]:
     skipped: list[str] = []
     total = 0
     count = 0
-    from events import attachments as event_attachments
 
     for src in event.attachments.all():
         found = event_attachments.file_of(src)
@@ -89,7 +90,6 @@ def copy_event_attachments(event, circular: Circular) -> list[str]:
 
 def can_circulate(event) -> bool:
     """Ein Rundschreiben an die Eingeladenen gibt es bei Terminen eines Vereins."""
-    from events.models import Event
 
     return (
         event.organization.type == Organization.Type.CLUB

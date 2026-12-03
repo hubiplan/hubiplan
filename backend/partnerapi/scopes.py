@@ -13,6 +13,8 @@ from dataclasses import dataclass
 
 from django.utils.translation import gettext, gettext_noop
 
+from access.modules import module_on
+
 
 @dataclass(frozen=True)
 class Scope:
@@ -233,7 +235,6 @@ SCOPE_BY_CODE: dict[str, Scope] = {s.code: s for s in SCOPES}
 
 def available(org, unit=None) -> list[Scope]:
     """Bereiche, die diese Einheit (bzw. ein auf ``unit`` begrenzter Zugang) vergeben kann."""
-    from access.modules import module_on
 
     out = []
     for scope in SCOPES:

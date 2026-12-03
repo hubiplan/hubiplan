@@ -13,6 +13,7 @@ from rest_framework.exceptions import ValidationError
 
 from core import webbild
 from core.filecheck import BILD_FEHLER
+from organizations.models import PlatformSettings
 
 from .content_models import (
     TIMELINE_SLUG,
@@ -144,7 +145,6 @@ def used_bytes(org) -> int:
 
 def check_quota(org, adding: int = 0) -> None:
     """Gesamtaudit 15.11., MCP-09: Speichergrenze für Webseitenbilder je Einheit."""
-    from organizations.models import PlatformSettings
 
     limit_mb = PlatformSettings.load().website_image_quota_mb
     if limit_mb and used_bytes(org) + adding > limit_mb * 1024 * 1024:

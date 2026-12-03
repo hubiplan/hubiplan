@@ -16,7 +16,11 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core import idempotency
+from core.files import delete_on_commit
 from core.tenancy import scope_of, set_rls, user_view
+from finance.models import Category, Project
+from memberaccess.access import _portal_access
+from organizations.models import Department
 
 from . import services
 from .data import claim_data, drf_errors
@@ -42,7 +46,6 @@ def form_data(request) -> dict:
 
 
 def portal_access(user, access_id):
-    from memberaccess.access import _portal_access
 
     with user_view(user.pk):
         access = _portal_access(user, access_id)
@@ -56,8 +59,6 @@ def portal_access(user, access_id):
 
 
 def options(access) -> dict:
-    from finance.models import Category, Project
-    from organizations.models import Department
 
     org = access.organization
     cfg = services.settings_for(org)
@@ -206,7 +207,6 @@ class DetailView(MemberMixin, APIView):
         claim = self.get_claim(pk, lock=True)
         if claim.status != S.DRAFT or claim.number:
             raise serializers.ValidationError(gettext("Nur Entwürfe lassen sich löschen."))
-        from core.files import delete_on_commit
 
         for row in claim.files.all():
             if row.file and not services.file_is_booking_receipt(row):
@@ -271,7 +271,6 @@ class FileView(MemberMixin, APIView):
             raise serializers.ValidationError(
                 gettext("Nach dem Einreichen lassen sich Belege nur noch ergänzen.")
             )
-        from core.files import delete_on_commit
 
         if row.file and not services.file_is_booking_receipt(row):
             delete_on_commit(row.file)

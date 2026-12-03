@@ -32,10 +32,14 @@ from rest_framework.views import APIView
 from access.api_base import OrgScopedMixin
 from access.catalog import BILLING_EDIT, MEMBERS_EDIT, MEMBERS_VIEW
 from audit.log import diff, record, snapshot
+from billing.incoming_mail import mailbox_address
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import rls_bypass, scope_of, set_rls, user_view
 from core.versioning import lock_and_check
+from core.virenscan import ensure_released
+from memberaccess.access import _portal_access as find
 from members.models import Membership, MemberType, today
+from organizations.imprint import ensure as ensure_imprint
 from organizations.models import Organization
 
 from . import services
@@ -202,7 +206,6 @@ class SettingsView(_ModuleMixin, OrgScopedMixin, APIView):
     write_permission = BILLING_EDIT
 
     def data(self) -> dict:
-        from billing.incoming_mail import mailbox_address
 
         cfg = ProofSettings.objects.filter(organization=self.org).first()
         return {
@@ -281,7 +284,6 @@ def state_data(st: services.YearState, org, *, member: bool = False) -> dict:
 
 
 def file_response(proof: FeeProof):
-    from core.virenscan import ensure_released
 
     if not proof.file:
         raise NotFound()
@@ -676,7 +678,6 @@ class MemberProofsView(_MemberMixin, APIView):
 
 
 def _portal_access(user, access_id):
-    from memberaccess.access import _portal_access as find
 
     with user_view(user.pk):
         access = find(user, access_id)
@@ -796,7 +797,6 @@ class PublicLinkView(APIView):
         return link
 
     def data(self, link: ProofLink) -> dict:
-        from organizations.imprint import ensure as ensure_imprint
 
         with rls_bypass():
             m = link.membership

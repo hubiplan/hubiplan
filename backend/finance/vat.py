@@ -23,6 +23,8 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from django.utils.translation import gettext
 
+from core.tenancy import unit_context
+
 from .models import Booking, TaxArea, VatRate
 
 ZERO = Decimal("0.00")
@@ -82,7 +84,6 @@ def _bookings(orgs, start: datetime.date, last: datetime.date) -> list:
     Untereinheiten werden strikt in ihrem eigenen Bereich gelesen, wie im Steuerbericht
     (tax._totals_of): Im Kontext des Vereins blieben ihre Buchungen unter dem Zeilenschutz
     unsichtbar, und die Voranmeldung fiel zu niedrig aus (Gesamtaudit 15.11., AZ-04)."""
-    from core.tenancy import unit_context
 
     first, *units = orgs
     rows = _bookings_of(first, start, last)

@@ -21,8 +21,12 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from access.catalog import API_MANAGE
+from access.modules import module_on
 from accounts import step_up
 from audit.log import diff, record, snapshot
+from billing.models import BusinessPartner
+from organizations.models import Department
+from website.services import in_tree_order
 
 from . import notify, webhooks
 from . import scopes as sc
@@ -55,14 +59,11 @@ class _Base(OrgScopedMixin, APIView):
         if not settings.PARTNER_API_ENABLED:
             raise NotFound()
         super().initial(request, *args, **kwargs)
-        from access.modules import module_on
 
         if not module_on(self.org, MODULE):
             raise NotFound()
 
     def units(self):
-        from organizations.models import Department
-        from website.services import in_tree_order
 
         return in_tree_order(Department.objects.filter(organization=self.org, is_active=True))
 
@@ -81,7 +82,6 @@ class _Base(OrgScopedMixin, APIView):
 
     def partners(self):
         """Aktive Geschäftspartner der Einheit als mögliche Empfänger."""
-        from billing.models import BusinessPartner
 
         rows = BusinessPartner.objects.filter(organization=self.org, is_active=True)
         return sorted(rows, key=lambda p: (p.name or "").lower())
@@ -436,7 +436,6 @@ class _Writer(_Base):
 
     def apply(self, request, access: ApiAccess, data: dict) -> str:
         """Felder der Stufe 2 übernehmen; liefert ein neu entstandenes Geheimnis ``hpw_…``."""
-        from billing.models import BusinessPartner
 
         for field in (
             "partner",
@@ -518,7 +517,6 @@ class ApiAccessListView(_Writer):
 
     @extend_schema(responses=ApiAccessListSerializer)
     def get(self, request, org_id: int):
-        from billing.models import BusinessPartner
 
         base = request.build_absolute_uri(PATH)
         reads = _reads(self.org)

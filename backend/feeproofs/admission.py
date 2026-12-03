@@ -14,6 +14,8 @@ import hashlib
 from django.core.files.base import ContentFile
 from django.utils.translation import gettext
 
+from core.tenancy import rls_bypass
+
 from . import services
 from .models import ApplicationProof, DiscountAssignment, FeeProof, ProofDiscount
 
@@ -61,7 +63,6 @@ def chosen(app) -> ProofDiscount | None:
 
 def status(app) -> dict | None:
     """Für die Seite des Antrags (ohne Anmeldung): gewählte Ermäßigung und Dateien."""
-    from core.tenancy import rls_bypass
 
     with rls_bypass():
         discount = chosen(app)

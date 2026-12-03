@@ -17,9 +17,20 @@ from access.catalog import (
     MEMBERS_VIEW,
     ROLES_VIEW,
     SWITCHABLE_MODULES,
+    normalize,
+    preserve_disabled_permissions,
 )
 from access.models import Role, RoleAssignment
-from access.modules import apply_release, released_of, with_requirements
+from access.modules import (
+    MODULE_IDS,
+    UNIT_OWN_MODULES,
+    apply_release,
+    released_of,
+    service_available,
+    with_requirements,
+)
+from core.filecheck import clean_logo
+from core.tenancy import rls_bypass
 
 from . import facts, theme
 from .models import Department, DepartmentRole, InstanceAddress, Organization, PlatformSettings
@@ -370,7 +381,6 @@ class MemberSettingsSerializer(OrganizationSerializer):
 
     def get_wallet_available(self, obj) -> bool:
         """Hat der Betreiber Apple oder Google Wallet eingerichtet?"""
-        from access.modules import service_available
 
         return service_available("wallet")
 
@@ -472,8 +482,6 @@ class LogoSerializer(serializers.Serializer):
         from django.core.exceptions import ValidationError as DjangoValidationError
         from django.core.files.base import ContentFile
 
-        from core.filecheck import clean_logo
-
         file = attrs["logo"]
         file.seek(0)
         try:
@@ -492,7 +500,6 @@ class LogoSerializer(serializers.Serializer):
 
 
 def clean_department_permissions(value, *, org=None, stored=()) -> list[str]:
-    from access.catalog import normalize, preserve_disabled_permissions
 
     value = normalize(value)
     unknown = sorted(set(value) - DEPARTMENT_CODES)
@@ -768,7 +775,6 @@ class DepartmentSerializer(ModelCleanMixin, serializers.ModelSerializer):
 
     def validate_unit_hidden_modules(self, value):
         """Nur Module, die die Untereinheit vom Verein erbt (nicht Kasse, Rechnungen, Webseite)."""
-        from access.modules import MODULE_IDS, UNIT_OWN_MODULES
 
         if not isinstance(value, list) or not all(isinstance(m, str) for m in value):
             raise serializers.ValidationError(gettext("Bitte eine Liste von Modulen angeben."))
@@ -837,7 +843,6 @@ class DepartmentSerializer(ModelCleanMixin, serializers.ModelSerializer):
 
 
 def _has_memberships(org: Organization) -> bool:
-    from core.tenancy import rls_bypass
 
     with rls_bypass():
         return facts.ask("members.has_any", org)
@@ -1101,7 +1106,6 @@ class InstanceAddressSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 gettext("Das ist schon die Hauptadresse der Instanz.")
             )
-        from core.tenancy import rls_bypass
 
         # Domains der Vereinswebseiten liegen im Datenbereich der Vereine (RLS)
         with rls_bypass():

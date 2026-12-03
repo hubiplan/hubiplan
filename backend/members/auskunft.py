@@ -19,8 +19,14 @@ from django.db import models
 from django.db.models import Q
 from django.utils import timezone
 
+from access.models import RoleAssignment
+from accounts.models import EmailChange, StoredSignature
+from audit.models import AuditEntry
 from core.tenancy import rls_bypass
 from core.versioning import Versioned
+from customfields.models import FieldValue
+from organizations.models import Organization
+from outbox.models import OutgoingMail
 
 from .models import Membership
 
@@ -145,7 +151,6 @@ def dump(value) -> str:
 
 def _org_ids(org) -> list[int]:
     """Verein und alle Einheiten darunter (Mails und Protokoll der Untereinheiten)."""
-    from organizations.models import Organization
 
     ids, level = [org.pk], [org.pk]
     while level:
@@ -241,7 +246,6 @@ def _addresses_of_others(membership: Membership, org_ids: list[int]) -> set[str]
     """E-Mail-Adressen anderer Personen, Zugänge und Ansprechpartner im Verein (samt
     Untereinheiten). Die Adressen sind verschlüsselt und lassen sich nicht abfragen; daher
     werden sie gelesen und verglichen."""
-    from access.models import RoleAssignment
     from members.models import ContactDetails, ContactPerson
 
     others = set()
@@ -277,8 +281,6 @@ def _users(membership: Membership, org_ids: list[int]) -> list:
     """Anmeldekonten der Person: Mitgliederzugang und Ämter in diesem Verein."""
     from django.contrib.auth import get_user_model
 
-    from access.models import RoleAssignment
-
     ids = {user.pk for user in _logins["own"](membership)}
     # Ämter der Person auch in Untereinheiten (unter dem Zeilenschutz für den Vorstand des
     # Vereins unsichtbar; Gesamtaudit 15.11., AZ-04). Fest auf diese Mitgliedschaft bzw. diese
@@ -304,8 +306,6 @@ def _account(user, org_ids: list[int]) -> dict:
     HUBIplan nur die Person selbst."""
     from allauth.account.models import EmailAddress
     from allauth.mfa.models import Authenticator
-
-    from accounts.models import EmailChange, StoredSignature
 
     # Diese Tabellen liegen je Konto unter dem Zeilenschutz: Der anfragende Vorstand sähe dort
     # nur seine eigenen Zeilen, und die Auskunft behauptete „nichts vorhanden“ (Gesamtaudit
@@ -359,9 +359,6 @@ def file_of(name: str, field) -> dict[str, bytes]:
 
 def build(membership: Membership, org) -> bytes:
     """ZIP mit allen Daten der Person in diesem Verein."""
-    from audit.models import AuditEntry
-    from customfields.models import FieldValue
-    from outbox.models import OutgoingMail
 
     from .models import PhotoUploadLink
     from .serializers import member_detail

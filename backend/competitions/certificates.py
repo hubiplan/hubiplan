@@ -22,6 +22,8 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
 from core.logobox import logo_size
+from finance import signature as sig
+from letterhead.data import logo_path
 from organizations.theme import effective_theme
 
 from . import services
@@ -174,7 +176,6 @@ def _image(file_field) -> ImageReader | None:
 
 
 def _logo(org) -> ImageReader | None:
-    from letterhead.data import logo_path
 
     path = logo_path(org)
     if not path:
@@ -199,7 +200,6 @@ def certificates_pdf(
     signature: dict | None = None,
 ) -> bytes:
     """Eine Seite je Urkunde."""
-    from finance import signature as sig
 
     org = comp.organization
     text = template.text if template else DEFAULT_CERTIFICATE_TEXT

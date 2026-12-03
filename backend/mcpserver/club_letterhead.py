@@ -11,6 +11,12 @@ from __future__ import annotations
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from core.tenancy import rls_bypass
+from letterhead import views
+from letterhead.models import LetterheadProposal
+from website import content_views
+from website.content_models import WebsiteImage
+
 from .club import ClubContext, _dump, _schema
 from .oauth import SCOPE_LETTERHEAD, SCOPE_READ
 from .tools import Tool, ToolError
@@ -69,7 +75,6 @@ TEXT_FIELDS = {"name_im_kopf", "zusatzzeile", "anrede", "grussformel"}
 
 
 def _views():
-    from letterhead import views
 
     return views
 
@@ -127,7 +132,6 @@ def _propose(args: dict, ctx: ClubContext, texts: list[str]) -> str:
 
     Über dieselbe Ansicht wie die Oberfläche: Recht „Einheit bearbeiten“ der Person, die die
     Verbindung erlaubt hat, in dieser Einheit; Untereinheit wie beim Ändern."""
-    from letterhead.models import LetterheadProposal
 
     for key in texts:
         if not isinstance(args[key], str):
@@ -187,10 +191,6 @@ def _change(args: dict, ctx: ClubContext) -> str:
 def _logo(args: dict, ctx: ClubContext) -> str:
     """Eigenes Logo des Briefbogens aus der Bilderverwaltung setzen oder entfernen."""
     from django.core.files.uploadedfile import SimpleUploadedFile
-
-    from core.tenancy import rls_bypass
-    from website import content_views
-    from website.content_models import WebsiteImage
 
     path, kwargs = _path(args)
     view = _views().LetterheadLogoView

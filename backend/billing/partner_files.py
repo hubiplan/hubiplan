@@ -18,7 +18,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
+from core.virenscan import ensure_released
 from documents.services import check_budget, check_upload, clean_name, storage_name
+from letterhead.data import letter_data
+from letterhead.pdf import LetterDocument, text_styles
 
 from .agreements import greeting, recipient_lines
 from .models import BusinessPartner, PartnerAgreement, PartnerDocument
@@ -110,7 +113,6 @@ class PartnerDocumentDetailView(_PartnerScope):
         )
 
     def get(self, request, org_id: int, partner_pk: int, pk: int):
-        from core.virenscan import ensure_released
 
         doc = self.doc()
         ensure_released(doc.file)
@@ -228,9 +230,6 @@ def mailing_post(view, request):
 def letters_pdf(org, partners: list[BusinessPartner], subject: str, text: str) -> bytes:
     from reportlab.lib.units import mm
     from reportlab.platypus import Paragraph, Spacer
-
-    from letterhead.data import letter_data
-    from letterhead.pdf import LetterDocument, text_styles
 
     data = letter_data(org)
     st = text_styles(data)

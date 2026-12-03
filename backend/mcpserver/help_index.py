@@ -19,6 +19,7 @@ from pathlib import Path
 from django.utils import translation
 from django.utils.translation import gettext as _
 
+from organizations import menu_layout
 from organizations import terms as org_terms
 
 DATA_FILE = Path(__file__).with_name("hilfe.json")
@@ -86,7 +87,6 @@ def _terms_and_image(lang: str) -> dict[str, str]:
 
 def _area(item: str, terms: dict[str, str]) -> str:
     """Platzhalter ``{bereich:<Menüpunkt>}``: vorgegebener Bereich des Menüpunkts."""
-    from organizations import menu_layout
 
     std = menu_layout.standard()
     area_id = std["items"].get(item)

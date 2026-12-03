@@ -12,7 +12,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
+from competitions.models import Competition
 from core.versioning import lock_and_check
+from events.models import Event
+from helpers.models import Duty
 
 from . import access
 from .models import Place, join_name
@@ -208,9 +211,6 @@ class DetailView(Base):
 
 def used_places(org, since: datetime.datetime) -> Counter:
     """Wie oft Ort und Anschrift zuletzt eingetippt wurden (Termine, Wettbewerbe, Dienste)."""
-    from competitions.models import Competition
-    from events.models import Event
-    from helpers.models import Duty
 
     seen: Counter = Counter()
     events = (

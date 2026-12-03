@@ -25,7 +25,12 @@ from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
 
+from access.models import RoleAssignment
+from core.change_context import suppress
+from core.i18n import date_text, language_of, user_language
 from core.tenancy import rls_bypass
+from organizations.platform_public import instance_name
+from outbox import mail
 
 logger = logging.getLogger(__name__)
 
@@ -34,7 +39,6 @@ ORPHAN_NOTICE_DAYS = 76  # Hinweis zwei Wochen vor der Löschung
 
 
 def _active_roles(on: datetime.date | None = None):
-    from access.models import RoleAssignment
 
     on = on or timezone.localdate()
     # Laufende und künftige Ämter: Wer ab nächstem Monat Kassenwart wird, braucht das Konto
@@ -78,8 +82,6 @@ def blockers(user) -> list[str]:
 @transaction.atomic
 def delete_account(user, *, reason: str) -> None:
     """Konto und alles, was nur an ihm hängt, endgültig löschen."""
-    from access.models import RoleAssignment
-    from core.change_context import suppress
 
     from .signals import account_deleting
 
@@ -141,10 +143,6 @@ def orphan_run(now: datetime.datetime | None = None) -> dict[str, int]:
 
 def _notify(user, when: datetime.datetime) -> None:
     from django.utils.translation import gettext
-
-    from core.i18n import date_text, language_of, user_language
-    from organizations.platform_public import instance_name
-    from outbox import mail
 
     with language_of(user):
         subject = gettext("Ihr Konto bei {instanz} wird gelöscht").format(instanz=instance_name())

@@ -20,7 +20,11 @@ from django.core.mail.backends.base import BaseEmailBackend
 from django.core.mail.backends.smtp import EmailBackend as SmtpBackend
 from django.utils.translation import gettext
 
+from core import crypto
+from core.privatefiles import private_storage
 from core.tenancy import rls_bypass
+from organizations import decoys
+from organizations.models import Organization
 
 from .models import OutgoingMail
 
@@ -38,10 +42,6 @@ def _store_attachments(message, org_id: int | None) -> list[dict]:
     """Anhänge verschlüsselt im privaten Speicher ablegen (Schlüssel des Vereins,
     ohne Verein der Plattform)."""
     from django.core.files.base import ContentFile
-
-    from core import crypto
-    from core.privatefiles import private_storage
-    from organizations.models import Organization
 
     stored = []
     if not message.attachments:
@@ -226,7 +226,6 @@ class OutboxBackend(BaseEmailBackend):
         # abgestimmt haben. Das darf der Postausgang nicht verraten.
         anon_survey = kind == "umfrage_anonym"
         # Köderdaten (organizations.decoys): nie versenden, aber melden
-        from organizations import decoys
 
         if decoys.check_outgoing([*message.to, *message.cc, *message.bcc], message.subject):
             return 1

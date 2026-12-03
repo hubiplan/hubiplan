@@ -18,7 +18,9 @@ from django.conf import settings
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from core import safehttp
 from core import verbund as verbund_fehler
+from organizations.models import PlatformSettings
 
 from . import crypto, identity
 
@@ -83,7 +85,6 @@ def check_host(url: str) -> None:
     if settings.PEERING_ALLOW_INSECURE:
         return
     host = urllib.parse.urlsplit(url).hostname or ""
-    from organizations.models import PlatformSettings
 
     allowed = [h.strip().lower() for h in PlatformSettings.load().peering_allowed_hosts.split()]
     if allowed and host.lower() not in allowed:
@@ -94,7 +95,6 @@ def check_host(url: str) -> None:
 
 def _http(method: str, url: str, headers: dict, body: bytes | None, limit: int):
     """Einmal auflösen, prüfen, genau diese Adresse verbinden (kein DNS-Rebinding)."""
-    from core import safehttp
 
     check_host(url)
     insecure = settings.PEERING_ALLOW_INSECURE

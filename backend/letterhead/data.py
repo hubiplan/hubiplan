@@ -22,7 +22,11 @@ from django.utils import timezone
 
 from access.models import RoleAssignment
 from core.tenancy import rls_bypass
+from memberaccess.services import accesses_of
+from members.models import DepartmentRoleHolder, Membership, Person
+from members.services import contact_for
 from organizations.models import Department, Imprint, Organization
+from organizations.serializers import effective_contact
 from organizations.theme import effective_theme
 
 from .models import Letterhead
@@ -126,7 +130,6 @@ def bank_accounts(owner: Organization) -> list[dict]:
 
 def board(owner: Organization) -> list[dict]:
     """Vorstand für die Fußzeile: Vertretungsberechtigte, dann Rollen „auf dem Briefbogen“."""
-    from members.models import DepartmentRoleHolder
 
     on = timezone.localdate()
     result: list[dict] = []
@@ -369,7 +372,6 @@ def letter_data(
     unit: Organization, with_logo: bool = True, sender: Sender | None = None
 ) -> LetterData:
     """Alle Angaben der Vorlage für ``unit`` (ohne persönlichen Teil, wenn ``sender`` leer)."""
-    from organizations.serializers import effective_contact
 
     owner, lh = owner_of(unit)
     theme = effective_theme(unit.ancestors())
@@ -463,8 +465,6 @@ class SenderContext:
 
 
 def contexts_for(user) -> list[SenderContext]:
-    from memberaccess.services import accesses_of
-    from members.models import DepartmentRoleHolder, Membership
 
     if not user.is_authenticated:
         return []
@@ -559,8 +559,6 @@ def combined_function(functions: list[Function]) -> Function:
 
 def own_contact(user, ctx: SenderContext) -> dict:
     """Eigene Kontaktdaten aus der Mitgliedsakte (sonst E-Mail des Kontos)."""
-    from members.models import Person
-    from members.services import contact_for
 
     data = {"email": user.email, "phone": "", "address": []}
     if ctx.person_id is None:
@@ -579,7 +577,6 @@ def own_contact(user, ctx: SenderContext) -> dict:
 
 
 def user_name(user, ctx: SenderContext) -> str:
-    from members.models import Person
 
     if ctx.person_id is not None:
         with rls_bypass():
@@ -590,7 +587,6 @@ def user_name(user, ctx: SenderContext) -> str:
 
 
 def unit_contact(unit: Organization) -> dict:
-    from organizations.serializers import effective_contact
 
     owner, _ = owner_of(unit)
     with rls_bypass():

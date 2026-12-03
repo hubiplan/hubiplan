@@ -14,7 +14,10 @@ from django.utils.translation import gettext as _
 
 from core.i18n import datetime_text, language_of_org
 from core.tenancy import rls_bypass
+from memberaccess.models import PortalAccess
+from members.services import email_of
 from outbox import mail
+from outbox.push import app_accesses, send_to_user
 
 from . import link, services
 from .models import Survey, SurveyParticipation
@@ -75,9 +78,6 @@ def push_data(survey: Survey, kind: str) -> dict:
 
 def send(survey_id: int, kind: str) -> int:
     """Bescheid an alle Befragten (Erinnerung: nur an die ohne Antwort)."""
-    from memberaccess.models import PortalAccess
-    from members.services import email_of
-    from outbox.push import app_accesses, send_to_user
 
     with rls_bypass():
         survey = (

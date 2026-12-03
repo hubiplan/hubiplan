@@ -19,6 +19,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.tenancy import scope_of, set_rls, user_view
+from events.models import Event
+from memberaccess.access import _portal_access
 
 from . import live, services
 from .models import Attendance, Meeting, MeetingKind, Motion, Poll
@@ -30,7 +32,6 @@ MAX_OWN = 5
 
 
 def portal_access(user, access_id):
-    from memberaccess.access import _portal_access
 
     with user_view(user.pk):
         access = _portal_access(user, access_id)
@@ -266,7 +267,6 @@ class LiveBase(Base):
     @staticmethod
     def open_to_members(meeting: Meeting) -> bool:
         """Dürfen auch Mitglieder ohne Stimmrecht von dieser Versammlung wissen?"""
-        from events.models import Event
 
         return (
             meeting.status != Meeting.Status.DRAFT

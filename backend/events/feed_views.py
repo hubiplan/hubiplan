@@ -14,6 +14,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.tenancy import rls_bypass
+from memberaccess.services import portal_accesses
 from members.models import DepartmentMembership, Membership, today
 
 from . import (
@@ -135,7 +136,6 @@ class PortalBoardFeedView(PortalCalendarMixin, APIView):
 
 def _feed_owner(feed: PersonalCalendar | None):
     """Zugang und Verein eines Abos, solange es gilt (unter ``rls_bypass``), sonst 404."""
-    from memberaccess.services import portal_accesses
 
     if feed is None:
         raise Http404

@@ -18,6 +18,8 @@ from audit.log import diff, record, snapshot
 from events import services as event_services
 from events.models import Event, EventResponse
 from members.personsearch import ordered
+from registrations import onsite
+from registrations import services as reg_services
 
 from .models import Competition
 from .starters import create_starter
@@ -49,7 +51,6 @@ def event_info(event: Event | None) -> dict | None:
 
 
 def _registration_setup(event: Event):
-    from registrations import services as reg_services
 
     setup = reg_services.setup_of(event)
     if setup is None or setup.organization_id != event.organization_id:
@@ -61,7 +62,6 @@ def _registered_count(event: Event) -> int | None:
     setup = _registration_setup(event)
     if setup is None:
         return None
-    from registrations import onsite
 
     return len(onsite.active(setup))
 
@@ -201,8 +201,6 @@ class EventLinkView(_Mixin, APIView):
 def starters_from_registrations(view: _Mixin, comp: Competition, setup) -> dict:
     """Angemeldete (verbindlich, nicht abgemeldet) als Starter übernehmen: eigene Mitglieder
     als Mitglied, alle anderen als Gast mit Verein (Konzept Anmeldung 3.11)."""
-    from registrations import onsite
-    from registrations import services as reg_services
 
     taken = set(
         comp.starters.filter(membership__isnull=False).values_list("membership_id", flat=True)

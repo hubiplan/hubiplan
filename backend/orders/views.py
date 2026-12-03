@@ -12,6 +12,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
+from finance.models import Category
+from organizations.models import Department
 
 from . import access, services
 from .models import MemberOrder, OrderCampaign
@@ -98,7 +100,6 @@ class ListView(Base):
         )
 
     def departments(self) -> list[dict]:
-        from organizations.models import Department
 
         rows = Department.objects.filter(organization=self.org, is_active=True).order_by("name")
         return [{"id": d.pk, "name": d.name} for d in rows]
@@ -107,7 +108,6 @@ class ListView(Base):
         """Kategorien für die Rechnungen (nur mit Recht für Rechnungen)."""
         if not self.scope.can_invoice:
             return []
-        from finance.models import Category
 
         rows = Category.objects.filter(organization=self.org, is_active=True).exclude(
             kind=Category.Kind.EXPENSE

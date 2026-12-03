@@ -17,9 +17,14 @@ from rest_framework.views import APIView
 
 from access.api_base import ModelCleanMixin, OrgScopedMixin
 from access.catalog import DOCS_EDIT, SETTINGS_EDIT, SETTINGS_VIEW
+from accounts import step_up
 from audit.log import diff, record, snapshot
 from core.tenancy import rls_bypass
+from documents import services as doc_services
+from documents.models import Document, Folder
+from documents.views import _save_version
 from organizations.models import Department, Organization
+from organizations.serializers import LogoSerializer
 from organizations.theme import contrast
 
 from . import data as service
@@ -319,7 +324,6 @@ class LetterheadProposalView(_OrgLetterheadMixin, APIView):
         return proposal
 
     def post(self, request, org_id: int, pk: int):
-        from accounts import step_up
 
         # Texte erscheinen sofort auf allen neuen Belegen: frische Bestätigung
         step_up.require(request)
@@ -366,7 +370,6 @@ class LetterheadLogoView(_OrgLetterheadMixin, APIView):
         return org, letterhead
 
     def post(self, request, org_id: int, unit_id: int | None = None):
-        from organizations.serializers import LogoSerializer
 
         org, letterhead = self._letterhead(unit_id)
         serializer = LogoSerializer(data=request.data)
@@ -431,10 +434,6 @@ class OrgLetterheadPublishView(_OrgLetterheadMixin, APIView):
 
     def post(self, request, org_id: int):
         from django.core.files.uploadedfile import SimpleUploadedFile
-
-        from documents import services as doc_services
-        from documents.models import Document, Folder
-        from documents.views import _save_version
 
         if DOCS_EDIT not in self.org_permissions:
             raise PermissionDenied(

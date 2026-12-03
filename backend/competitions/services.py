@@ -6,6 +6,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from members.models import DepartmentMembership, Membership
 from members.personsearch import ordered
+from organizations.models import Department
 
 from . import ranking, targets, tiebreak
 from .models import Competition, Hit, Scoring, ShootOff, Starter
@@ -269,7 +270,6 @@ def standings(competition: Competition) -> dict:
         .select_related("source")
         .prefetch_related("scores")
     )
-    from organizations.models import Department
 
     unit_names = dict(Department.objects.filter(organization=org).values_list("pk", "name"))
     individual: dict[int, dict] = {}

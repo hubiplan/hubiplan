@@ -11,7 +11,9 @@ from rest_framework.exceptions import APIException, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.models import Role
 from audit.log import record
+from organizations.models import Imprint
 
 from . import access, services
 from .catalog import BY_KEY, SUGGESTIONS
@@ -27,7 +29,6 @@ def conflict():
 
 
 def registered(org) -> bool:
-    from organizations.models import Imprint
 
     return Imprint.objects.filter(organization=org, registered=True).exists()
 
@@ -109,7 +110,6 @@ class Base(APIView):
         return Obligation.objects.filter(organization=self.scope.org).select_related("role")
 
     def roles(self):
-        from access.models import Role
 
         return Role.objects.filter(organization=self.scope.org, department__isnull=True).order_by(
             "position", "name"

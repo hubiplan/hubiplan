@@ -32,6 +32,9 @@ from access.catalog import (
     WEBSITE_VIEW,
 )
 from audit.log import record
+from letterhead.data import letter_data
+from letterhead.pdf import LetterDocument, text_styles
+from todos.models import Todo
 
 from .models import BusinessPartner, PartnerAgreement
 from .partners import PartnerAccess
@@ -144,7 +147,6 @@ def sync_reminder(agreement: PartnerAgreement, user) -> None:
 
     Nur offene Aufgaben werden geändert; eine erledigte bleibt, wie sie ist. Ohne Modul
     Aufgaben gibt es keine Erinnerung."""
-    from todos.models import Todo
 
     due = reminder_date(agreement)
     todo = agreement.reminder
@@ -301,9 +303,6 @@ def greeting(partner: BusinessPartner) -> str:
 def thanks_pdf(org, agreement: PartnerAgreement, text: str) -> bytes:
     from reportlab.lib.units import mm
     from reportlab.platypus import Paragraph, Spacer
-
-    from letterhead.data import letter_data
-    from letterhead.pdf import LetterDocument, text_styles
 
     data = letter_data(org)
     st = text_styles(data)

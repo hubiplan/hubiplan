@@ -15,6 +15,7 @@ from urllib.parse import urlparse
 from django.conf import settings
 from django.utils import timezone
 
+from access.modules import EXTRA_BY_ID, extra_on
 from core.tenancy import rls_bypass
 
 from . import facts
@@ -77,7 +78,6 @@ def _platform_name() -> str:
 
 def _facts(org: Organization) -> dict:
     """Was die Einheit eingeschaltet hat (ohne Mitgliederdaten)."""
-    from access.modules import EXTRA_BY_ID, extra_on
 
     modules = set(org.enabled_modules or [])
     with rls_bypass():

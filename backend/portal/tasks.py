@@ -8,7 +8,12 @@ from celery import shared_task
 from django.db.models import Q
 from django.utils import timezone
 
-from core.tenancy import rls_bypass
+from accounts.models import User
+from core.i18n import language_of, user_language
+from core.ratelimit import too_many
+from core.tenancy import rls_bypass, set_rls
+from organizations.platform_public import instance_name
+from outbox import mail
 
 # Benutzte oder abgelaufene Anmeldelinks bleiben so lange zur Nachverfolgung stehen
 KEEP_DAYS = 30
@@ -23,13 +28,6 @@ def send_requested_link(email: str) -> bool:
     Läuft im Hintergrund, damit die Antwort der Anfrage für jede Adresse gleich lange dauert.
     Sendet nur an Konten mit Mitgliederzugang, die sich per Link anmelden dürfen."""
     from django.utils.translation import gettext
-
-    from accounts.models import User
-    from core.i18n import language_of, user_language
-    from core.ratelimit import too_many
-    from core.tenancy import set_rls
-    from organizations.platform_public import instance_name
-    from outbox import mail
 
     from . import services
 

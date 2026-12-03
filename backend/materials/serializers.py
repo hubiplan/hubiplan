@@ -4,6 +4,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework import serializers
 
+from events.recurrence import is_rule_start, occurrences
 from organizations import facts
 
 from . import access, anschluesse
@@ -186,7 +187,6 @@ class EventInput(serializers.Serializer):
     note = serializers.CharField(max_length=300, allow_blank=True, required=False)
 
     def validate(self, data):
-        from events.recurrence import is_rule_start
 
         event = (
             access.events(self.context["user"], self.context["scope"])
@@ -238,7 +238,6 @@ def event_data(link):
 
 
 def effective_links(item, user, scope, *, start=None, end=None):
-    from events.recurrence import occurrences
 
     start = start or timezone.now()
     end = end or start + datetime.timedelta(days=366)

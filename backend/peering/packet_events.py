@@ -14,6 +14,11 @@ from django.db.models import Q
 from django.utils import timezone
 from django.utils.dateparse import parse_date, parse_datetime
 
+from core.tenancy import unit_context
+from events.models import Event, EventCategory, EventException
+from events.services import SHARED, down, up
+from organizations.models import Organization
+
 from .packets import BOTH, DOWN, Packet, direction_of, register
 
 LIMIT = 2000
@@ -34,8 +39,6 @@ FIELDS = (
 
 
 def _events(coupling):
-    from events.models import Event
-    from events.services import SHARED, down, up
 
     flag = down("organization") if direction_of(coupling) == DOWN else up("organization")
     since = timezone.now() - PAST
@@ -95,7 +98,6 @@ def _dt(value):
 
 
 def _category(org, data):
-    from events.models import EventCategory
 
     if not isinstance(data, dict) or not data.get("name"):
         return None
@@ -110,7 +112,6 @@ def _category(org, data):
 
 
 def apply(coupling, data):
-    from core.tenancy import unit_context
 
     # Termine gehören dem Platzhalter der fernen Einheit: nur in dessen Bereich schreiben.
     # Eine ferne Untereinheit eines Vereins (Schritt 8) liegt im Datenbereich des Vereins.
@@ -120,8 +121,6 @@ def apply(coupling, data):
 
 
 def _apply(coupling, data):
-    from events.models import Event, EventException
-    from organizations.models import Organization
 
     placeholder = coupling.remote_unit
     if placeholder.type == Organization.Type.UNIT:

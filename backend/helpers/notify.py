@@ -14,6 +14,7 @@ from django.utils.translation import gettext as _
 
 from core.i18n import date_text, language_of_org
 from core.tenancy import rls_bypass
+from members.services import email_of
 from organizations.addresses import base_url
 from outbox import mail
 
@@ -76,7 +77,6 @@ def text(assignment: ShiftAssignment) -> tuple[str, str]:
 
 
 def send_reminders(now: datetime.datetime | None = None) -> int:
-    from members.services import email_of
 
     now = now or timezone.now()
     sent = 0

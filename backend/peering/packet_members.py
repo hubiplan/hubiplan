@@ -13,6 +13,10 @@ import datetime
 from django.db.models import Q
 from django.utils import timezone
 
+from billing.services import age_on
+from core.tenancy import tenant_context, unit_context
+from members.models import Membership
+
 from .models import RemoteState
 from .packets import UP, Packet, register
 
@@ -21,8 +25,6 @@ LEVEL_B = "b"
 
 
 def _current(club, on):
-    from core.tenancy import tenant_context
-    from members.models import Membership
 
     with tenant_context(club.pk):
         memberships = (
@@ -61,7 +63,6 @@ def build(coupling, level):
 
 
 def apply(coupling, data):
-    from core.tenancy import unit_context
 
     # Gemeldete Mitgliedschaften gehören dem Platzhalter des Vereins (Verbandsbereich oben)
     with unit_context(coupling.remote_unit_id):
@@ -103,7 +104,6 @@ def counts_for(federation, club, on, stages):
     (gleiche Schlüssel wie ``billing.services.reported_counts``, ohne Ehrungen).
 
     None bei namentlicher Meldung: Dann liegen die Mitgliedschaften im Platzhalter."""
-    from billing.services import age_on
 
     from .models import Coupling
 

@@ -18,9 +18,14 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
+from access.models import Role
 from audit.log import record
+from billing.sepa import masked_iban
+from customfields.definitions import definitions_for
 from feeproofs import admission as proof_admission
-from members.models import Gender, MemberType, Person
+from members import services as member_services
+from members.models import Gender, Membership, MemberType, Person
+from members.models import MemberType as MT
 from members.serializers import OptionalDateField
 from organizations.models import Department, Organization
 
@@ -42,11 +47,8 @@ class _Mixin(OrgScopedMixin):
 
 
 def form_data(form: ApplicationForm, request) -> dict:
-    from access.models import Role
-    from customfields.definitions import definitions_for
 
     org = form.organization
-    from members.models import MemberType as MT
 
     return {
         "enabled": form.enabled,
@@ -213,8 +215,6 @@ class ApplicationListView(_Mixin, APIView):
 
 def find_matches(org, app: Application) -> dict:
     """Treffer für die Prüfung: eigene, frühere, verbandsweite, anderswo aktive."""
-    from members import services as member_services
-    from members.models import Membership
 
     d = app.data or {}
     birth = services.parse_date(d.get("birth_date"))
@@ -274,7 +274,6 @@ class ApplicationDetailView(_Mixin, APIView):
 
     def payload(self, app: Application, request) -> dict:
         form = services.form_for(self.org)
-        from billing.sepa import masked_iban
 
         data = row(app, form)
         d = dict(app.data or {})

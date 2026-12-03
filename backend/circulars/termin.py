@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from events import anschluesse
+
 from .from_event import can_circulate
 
 
@@ -29,6 +31,5 @@ def circular_links(event, viewer) -> dict:
 
 
 def register() -> None:
-    from events import anschluesse
 
     anschluesse.register_editor_part("circulars", circular_links)

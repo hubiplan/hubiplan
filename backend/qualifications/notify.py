@@ -15,6 +15,9 @@ from django.utils.translation import gettext as _
 
 from core.i18n import date_text, language_of_org
 from core.tenancy import rls_bypass
+from members.listing import member_queryset
+from members.services import email_of
+from organizations.models import Organization
 from outbox import mail
 
 from . import services
@@ -28,8 +31,6 @@ HORIZON_DAYS = 366
 
 def due(on: datetime.date) -> list[tuple[Qualification, object]]:
     """(Nachweis, Mitgliedschaft) mit fälliger Erinnerung."""
-    from members.listing import member_queryset
-    from organizations.models import Organization
 
     result = []
     with rls_bypass():
@@ -92,7 +93,6 @@ def text(q: Qualification, membership) -> tuple[str, str]:
 
 
 def send_reminders(now: datetime.datetime | None = None) -> int:
-    from members.services import email_of
 
     now = now or timezone.now()
     sent = 0

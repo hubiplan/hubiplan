@@ -13,6 +13,11 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from core.tenancy import rls_bypass
+from organizations import views
+from website import content_views
+from website.content_models import WebsiteImage
+
 from .club import ClubContext, _dump, _int, _schema
 from .oauth import SCOPE_READ, SCOPE_THEME
 from .tools import Tool, ToolError
@@ -23,7 +28,6 @@ ROLES = ("text", "muted", "surface", "background")
 
 
 def _views():
-    from organizations import views
 
     return views
 
@@ -146,9 +150,6 @@ def _change(args: dict, ctx: ClubContext) -> str:
 
 
 def _logo(args: dict, ctx: ClubContext) -> str:
-    from core.tenancy import rls_bypass
-    from website import content_views
-    from website.content_models import WebsiteImage
 
     pk = _int(args, "nummer")
     # Rechte auf das Bild wie in der Oberfläche prüfen, dann die Datei lesen

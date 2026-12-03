@@ -3,6 +3,7 @@
 from celery import shared_task
 
 from core.einzeln import LONG_HARD, LONG_SOFT, einzeln
+from core.tenancy import rls_bypass
 
 from . import notify
 
@@ -25,7 +26,6 @@ def send_event_reminders() -> int:
 @einzeln
 def sync_external_calendars() -> int:
     """Stündlich: Termine der fremden Kalender (Vereinsplaner, iCal) abholen."""
-    from core.tenancy import rls_bypass
 
     from .external import sync_all
 

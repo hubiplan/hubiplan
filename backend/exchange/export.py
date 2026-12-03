@@ -22,8 +22,13 @@ from core.berichte import xlsx_cell
 from core.logobox import logo_size
 from customfields.definitions import definitions_for
 from customfields.models import FieldValue, format_year_range
+from honors.models import Dignity, Reign
+from members import services
 from members.duration import jubilees_between
+from members.households import current_links
 from members.listing import filter_members, member_queryset, member_rows
+from members.models import BillingAddress, ContactPerson, Household, HouseholdMember
+from members.photo_models import MemberPhoto
 from organizations.models import Organization
 from organizations.terms import fill
 from organizations.theme import effective_theme
@@ -39,8 +44,6 @@ def _primary(row: dict, key: str) -> str:
 
 def contact_rows(org: Organization, memberships: list[int]) -> dict[int, list[dict]]:
     """Ansprechpartner je Mitgliedschaft, Hauptansprechpartner zuerst."""
-    from members import services
-    from members.models import ContactPerson
 
     result: dict[int, list[dict]] = {}
     contacts = ContactPerson.objects.filter(membership_id__in=memberships).select_related("person")
@@ -110,7 +113,6 @@ def billing_columns() -> list[tuple[str, str, str]]:
 
 
 def billing_rows(memberships) -> dict[int, dict]:
-    from members.models import BillingAddress
 
     fields = [key for _, _, key in billing_columns()]
     return {
@@ -121,8 +123,6 @@ def billing_rows(memberships) -> dict[int, dict]:
 
 def household_rows(memberships) -> dict[int, dict]:
     """Aktueller Haushalt und Firma je Mitgliedschaft, Spalten wie im Import (H6)."""
-    from members.households import current_links
-    from members.models import Household, HouseholdMember
 
     roles = {HouseholdMember.Role.ADULT: "Erwachsener", HouseholdMember.Role.CHILD: "Kind"}
     result: dict[int, dict] = {}
@@ -214,7 +214,6 @@ def member_columns(org: Organization) -> list[Column]:
 
 def dignities_for(org: Organization):
     """Würden der Einheit und ihrer Untereinheiten, je eine Exportspalte."""
-    from honors.models import Dignity
 
     return (
         Dignity.objects.filter(organization=org, is_archived=False)
@@ -225,7 +224,6 @@ def dignities_for(org: Organization):
 
 def reigns_by_person(org: Organization, person_ids) -> dict[int, dict[int, list[str]]]:
     """Je Person und Würde die Jahre der Regentschaften, älteste zuerst."""
-    from honors.models import Reign
 
     reigns = sorted(
         Reign.objects.filter(organization=org, person_id__in=person_ids),
@@ -363,7 +361,6 @@ def member_data(org: Organization, filters: dict) -> list[dict]:
         row["fields"] = values.get(person_ids[row["id"]], {})
         row["reigns"] = reigns.get(person_ids[row["id"]], {})
         row["titles"] = titles.get(row["id"], "")
-    from members.photo_models import MemberPhoto
 
     photos = {}
     for p in MemberPhoto.objects.filter(membership_id__in=person_ids.keys(), status="approved"):

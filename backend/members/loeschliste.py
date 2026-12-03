@@ -20,6 +20,9 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 
+from core.tenancy import rls_bypass
+from organizations.deletion import reapply
+
 logger = logging.getLogger(__name__)
 
 
@@ -114,8 +117,6 @@ def unit_entries() -> list[dict]:
 
 def apply() -> int:
     """Liste erneut anwenden; Rückgabe: Anzahl erneut gelöschter Mitgliedschaften."""
-    from core.tenancy import rls_bypass
-    from organizations.deletion import reapply
 
     # Zuerst ganze Einheiten (Gesamtaudit 10.11., F02); ihre Mitgliedschaften gehen mit
     units = reapply(unit_entries())

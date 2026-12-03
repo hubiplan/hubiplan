@@ -1,12 +1,12 @@
 from celery import shared_task
 
+from core.tenancy import org_context, rls_bypass
+
 
 @shared_task
 def hourly() -> int:
     """Entwürfe vorbereiten und fällige Glückwünsche versenden (alle Vereine)."""
     from django.utils import timezone
-
-    from core.tenancy import org_context, rls_bypass
 
     from .models import GreetingSettings
     from .services import prepare, send_due

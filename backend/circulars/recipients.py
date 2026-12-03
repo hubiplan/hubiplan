@@ -55,10 +55,18 @@ from dataclasses import dataclass, field
 from django.db.models import Exists, OuterRef, Q
 
 from access.models import RoleAssignment
+from billing.services import _euro
 from core.tenancy import rls_bypass
+from events.models import EventResponse
+from events.rsvp import invited
 from members.duration import Duration, club_ranges, jubilees_between
+from members.federation import federation_queryset, federation_rows
+from members.guardians import is_minor
+from members.honorary import current_awards, visible_orgs
 from members.households import address_key, and_join, family_last_name, letter_name
+from members.listing import member_queryset, member_rows
 from members.models import (
+    ContactPerson,
     DepartmentMembership,
     DepartmentRoleHolder,
     Gender,
@@ -67,8 +75,11 @@ from members.models import (
     with_title,
 )
 from members.personsearch import ordered
+from members.services import contact_for
 from organizations.models import Organization
 from organizations.tree import subtree_ids, with_descendants
+from registrations import services as registrations
+from registrations.models import Participant, Registration
 
 from .models import Circular
 
@@ -196,7 +207,6 @@ def _current(model, **kwargs):
 
 
 def club_base(club: Organization, department=None):
-    from members.listing import member_queryset
 
     qs = member_queryset(club).filter(is_current=True, purged_at__isnull=True)
     if department is not None:
@@ -225,7 +235,6 @@ def nobody_selected(filters: dict) -> bool:
 
 def _holders(org: Organization, title_ids: list[int]):
     """Aktuelle Verleihungen dieser Ehrungen an die Person der Mitgliedschaft."""
-    from members.honorary import current_awards, visible_orgs
 
     return current_awards().filter(
         person_id=OuterRef("person_id"),
@@ -304,8 +313,6 @@ def _organization_candidates(m, row: dict, club) -> list[Candidate]:
     """Organisationsmitglied: eine Mail je Ansprechpartner mit „erhält Rundschreiben“;
     ohne solche Adressen ein Empfänger für die Organisation (Mail an ihre Adresse oder
     Brief mit „z. Hd.“ des Hauptansprechpartners). Konzept juristische Personen, J3."""
-    from members.models import ContactPerson
-    from members.services import contact_for
 
     person = m.person
     name = person.display_name
@@ -377,8 +384,6 @@ def _organization_candidates(m, row: dict, club) -> list[Candidate]:
 
 def _guardians_by_membership(memberships) -> dict[int, list]:
     """Erziehungsberechtigte mit „erhält Rundschreiben“ der minderjährigen Personen (H4)."""
-    from members.guardians import is_minor
-    from members.models import ContactPerson
 
     minors = [m.pk for m in memberships if is_minor(m.person)]
     result: dict[int, list] = {}
@@ -395,7 +400,6 @@ def _guardians_by_membership(memberships) -> dict[int, list]:
 
 def _guardian_candidates(m, row: dict, club, own_email: str, contacts) -> list[Candidate]:
     """Zusätzlich eine Mail an jeden Erziehungsberechtigten mit eigener Adresse."""
-    from members.services import contact_for
 
     result = []
     seen = {own_email.lower()} if own_email else set()
@@ -482,8 +486,6 @@ def _split_name(name: str) -> tuple[str, str]:
 
 def registration_rows(circular: Circular, filters: dict, only: int | None = None):
     """Anmeldungen zum Termin des Rundschreibens nach der Auswahl."""
-    from registrations import services as registrations
-    from registrations.models import Participant, Registration
 
     setup = registrations.setup_of(circular.event) if circular.event_id else None
     if setup is None:
@@ -548,8 +550,6 @@ def registration_candidates(circular: Circular, only: int | None = None) -> list
 
 def event_base(circular: Circular, base, filters: dict):
     """Nur die Eingeladenen des Termins, auf Wunsch nach ihrer Rückmeldung."""
-    from events.models import EventResponse
-    from events.rsvp import invited
 
     event = circular.event
     qs = base.filter(pk__in=invited(event, sort=False).values("pk"))
@@ -567,7 +567,6 @@ def event_base(circular: Circular, base, filters: dict):
 
 
 def club_candidates(circular: Circular) -> tuple[list[Candidate], dict[int, int]]:
-    from members.listing import member_rows
 
     club = circular.organization
     filters = dict(circular.filters or {})
@@ -593,7 +592,6 @@ def club_candidates(circular: Circular) -> tuple[list[Candidate], dict[int, int]
 
 def department_role_candidates(circular: Circular) -> list[Candidate]:
     """Verein an die Abteilungen: aktuelle Inhaber von Abteilungsrollen."""
-    from members.listing import member_rows
 
     club = circular.organization
     filters = circular.filters or {}
@@ -627,7 +625,6 @@ def club_role_candidates(circular: Circular) -> list[Candidate]:
     Inhaber sind Benutzerkonten, oft mit Mitgliedsakte: Mit Akte zählt die Akte
     (Brief, Mitgliederbereich); fehlt dort die Mail, geht sie an die Adresse des Kontos.
     """
-    from members.listing import member_rows
 
     club = circular.organization
     filters = circular.filters or {}
@@ -696,7 +693,6 @@ def club_role_candidates(circular: Circular) -> list[Candidate]:
 
 
 def federation_member_candidates(circular: Circular) -> list[Candidate]:
-    from members.federation import federation_queryset, federation_rows
 
     federation = circular.organization
     filters = circular.filters or {}
@@ -1004,9 +1000,6 @@ REGISTRATION_PLACEHOLDERS = {"Anmeldenummer", "Personen", "Offener Betrag"}
 
 def _registration_values(selection: Selection) -> dict[int, dict[str, str]]:
     from decimal import Decimal
-
-    from billing.services import _euro
-    from registrations.models import Participant, Registration
 
     ids = [c.registration_id for c in selection.candidates if c.registration_id]
     out = {}

@@ -36,6 +36,9 @@ from xml.sax.saxutils import escape
 
 from django.utils import timezone, translation
 
+from audit.chain import seal, verify
+from audit.log import OBJECT_TYPES
+from audit.models import AuditEntry
 from core.i18n import german
 
 from . import services
@@ -737,9 +740,6 @@ def _cash_count_table(org, start, end, add_file) -> Table:
 def _protocol_table(org, start) -> Table:
     from django.apps import apps
 
-    from audit.log import OBJECT_TYPES
-    from audit.models import AuditEntry
-
     types = set()
     types.update({"performanceaccount", "musicianclaim", "performanceexpense"})
     for app in ("finance", "billing"):
@@ -790,7 +790,6 @@ def _protocol_table(org, start) -> Table:
 
 def _chain_report(org) -> bytes:
     """Ergebnis der Kettenprüfung des gesamten Änderungsprotokolls zum Exportzeitpunkt."""
-    from audit.chain import seal, verify
 
     seal(org.pk)
     r = verify(org.pk)

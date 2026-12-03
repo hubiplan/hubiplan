@@ -11,9 +11,15 @@ import logging
 
 from django.utils.translation import gettext as _
 
+from access.catalog import effective, effective_for
+from access.models import RoleAssignment
 from core.i18n import language_of_org
 from core.tenancy import rls_bypass
+from memberaccess.models import PortalAccess
+from members.services import email_of
+from organizations.addresses import base_url
 from outbox import mail
+from outbox.push import app_accesses, send_to_user
 
 from . import services
 from .models import ExpenseClaim
@@ -58,10 +64,6 @@ def _member_text(claim: ExpenseClaim, what: str) -> tuple[str, str]:
 
 
 def _to_member(claim: ExpenseClaim, what: str) -> int:
-    from memberaccess.models import PortalAccess
-    from members.services import email_of
-    from organizations.addresses import base_url
-    from outbox.push import app_accesses, send_to_user
 
     org = claim.organization
     with language_of_org(org):
@@ -114,8 +116,6 @@ def _to_member(claim: ExpenseClaim, what: str) -> int:
 def reviewers(claim: ExpenseClaim) -> list[tuple[str, int | None]]:
     """(Mail, Mitgliedschaft) der Personen, die jetzt handeln: Leitung der Untereinheit oder
     die Kasse."""
-    from access.catalog import effective, effective_for
-    from access.models import RoleAssignment
 
     org = claim.organization
     out: dict[str, int | None] = {}
@@ -156,7 +156,6 @@ def reviewers(claim: ExpenseClaim) -> list[tuple[str, int | None]]:
 
 
 def _to_reviewers(claim: ExpenseClaim, what: str) -> int:
-    from organizations.addresses import base_url
 
     org = claim.organization
     sent = 0

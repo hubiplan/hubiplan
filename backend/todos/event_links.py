@@ -3,6 +3,7 @@
 from django.shortcuts import get_object_or_404
 from rest_framework.exceptions import PermissionDenied
 
+from core.tenancy import rls_bypass
 from events import services
 
 
@@ -47,8 +48,6 @@ def event_data(todo, user, scope):
 
 def detach_deleted_event(sender, instance, **kwargs):
     from django.db.models import F
-
-    from core.tenancy import rls_bypass
 
     from .models import Todo
 

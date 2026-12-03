@@ -38,6 +38,7 @@ from access.models import Role, RoleAssignment
 from access.modules import MODULES_SCHEMA
 from core.tenancy import rls_bypass
 from customfields.models import FieldDefinition, FieldValue
+from letterhead.models import Letterhead
 from members.models import (
     FederationMember,
     Membership,
@@ -54,6 +55,7 @@ from organizations.models import (
     PlatformSettings,
 )
 from organizations.tree import UnitTree
+from todos.exports import for_actor
 
 from .tables import dump_tables
 
@@ -125,7 +127,6 @@ LETTERHEAD_FIELDS = [
 def letterhead_data(org: Organization, packer=None) -> dict | None:
     """Briefbogen ohne Kontowahl (Konten bekommen beim Einlesen neue Nummern), mit eigenem
     Logo des Briefbogens (Issue #488), wenn ``packer`` Dateien mitnimmt."""
-    from letterhead.models import Letterhead
 
     with rls_bypass():  # auch Untereinheiten der exportierten Einheit
         lh = Letterhead.objects.filter(organization=org).first()
@@ -737,8 +738,6 @@ def export_organization(
     def limited_for(o: Organization) -> bool:
         return not by_platform and o.pk != org.pk
 
-    from todos.exports import for_actor
-
     with consistent_snapshot(), rls_bypass(), for_actor(actor):
         dumper = Dumper(
             with_files=with_files,
@@ -780,7 +779,6 @@ def export_department(
 ):
     """Eine Abteilung: Stammdaten, Rollen, Mitglieder (mit ihren Vereinsdaten)."""
     club = dept.organization
-    from todos.exports import for_actor
 
     with consistent_snapshot(), rls_bypass(), for_actor(actor):
         dumper = Dumper(

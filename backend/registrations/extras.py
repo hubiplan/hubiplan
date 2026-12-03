@@ -23,6 +23,8 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 
+from core.tenancy import rls_bypass
+
 from .models import (
     MAX_GUARDIANS,
     AddOn,
@@ -335,7 +337,6 @@ def wipe_health(setup: RegistrationSetup) -> int:
 
 def purge_health_due(now: datetime.datetime | None = None) -> int:
     """Gesundheitsangaben 14 Tage nach dem Ende der Veranstaltung löschen (F11)."""
-    from core.tenancy import rls_bypass
 
     now = now or timezone.now()
     limit = now - datetime.timedelta(days=HEALTH_KEEP_DAYS)

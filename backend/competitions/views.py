@@ -26,6 +26,7 @@ from access.api_base import AuditMixin, OrgScopedMixin, revalidate
 from access.catalog import (
     COMPETITIONS_EDIT,
     COMPETITIONS_VIEW,
+    EVENTS_EDIT,
     RESULTS_EDIT,
     RESULTS_VIEW,
 )
@@ -511,7 +512,6 @@ class CompetitionViewSet(_Mixin, AuditMixin, viewsets.ModelViewSet):
             event_views.create_event(self, comp)
 
     def retrieve(self, request, *args, **kwargs):
-        from access.catalog import EVENTS_EDIT
 
         from . import event_views
 

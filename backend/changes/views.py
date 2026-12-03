@@ -21,7 +21,9 @@ from access.catalog import (
     SETTINGS_EDIT,
     THEME_EDIT,
 )
+from events.models import Event
 from memberaccess.views import DepartmentScopedMixin
+from organizations.tree import subtree_ids
 
 from . import tracking
 from .models import ChangeSet
@@ -158,7 +160,6 @@ class DeptUndoView(DepartmentScopedMixin, _Undo, APIView):
         ) or self.outside_scope(change_set)
 
     def outside_scope(self, change_set) -> str | None:
-        from organizations.tree import subtree_ids
 
         units = set(subtree_ids(self.dept))
         members = self.dept_members()
@@ -181,7 +182,6 @@ class DeptUndoView(DepartmentScopedMixin, _Undo, APIView):
 
     @staticmethod
     def _row_in_scope(row: dict, rec, units: set[int], members) -> bool:
-        from events.models import Event
 
         if row.get("department_id") is not None:
             return row["department_id"] in units

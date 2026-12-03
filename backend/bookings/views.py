@@ -11,6 +11,12 @@ from rest_framework.exceptions import APIException, PermissionDenied, Validation
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.catalog import BILLING_EDIT, BILLING_VIEW
+from events.recurrence import occurrences
+from materials import services as material_services
+from materials.access import members
+from materials.models import MaterialItem
+
 from . import access, services
 from .models import Booking, BookingSlot
 from .rules import rules_of
@@ -108,7 +114,6 @@ def booking_data(booking, scope, user):
 
 def invoice_data(booking, scope, manage) -> dict:
     """Rechnung über die Miete: verknüpfter Entwurf bzw. Rechnung und Preisvorschlag."""
-    from access.catalog import BILLING_EDIT, BILLING_VIEW
 
     if not manage or not {BILLING_VIEW, BILLING_EDIT} & scope.permissions:
         return {"invoice": None, "invoice_number": "", "invoice_status": "", "can_invoice": False}
@@ -274,7 +279,6 @@ class BookingInput(serializers.Serializer):
 
 
 def occurrence_times(event, original):
-    from events.recurrence import occurrences
 
     for occ in occurrences(
         [event], original - datetime.timedelta(days=1), original + datetime.timedelta(days=1)
@@ -523,8 +527,6 @@ class HandoverView(Base):
         return Response(self.data(booking))
 
     def update_item(self, item, data):
-        from materials import services as material_services
-        from materials.models import MaterialItem
 
         if not {"condition", "condition_note"} & set(data):
             return
@@ -561,7 +563,6 @@ class MemberView(Base):
     """Buchungen für ein Mitglied (Mitgliedsakte): kommende und das letzte Jahr."""
 
     def get(self, request, member_id, **kwargs):
-        from materials.access import members
 
         member = get_object_or_404(members(self.scope), pk=member_id)
         since = timezone.now() - datetime.timedelta(days=365)
@@ -598,7 +599,6 @@ class InvoiceView(Base):
 
     @transaction.atomic
     def post(self, request, pk, **kwargs):
-        from access.catalog import BILLING_EDIT
 
         booking = self.booking(pk, lock=True)
         manage = access.can_manage(self.scope, booking.item)

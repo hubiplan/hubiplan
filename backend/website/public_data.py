@@ -9,6 +9,15 @@ from django.db.models import Q
 from django.http import Http404
 from django.utils import timezone
 
+from events import attachments
+from events import services as events
+from events.models import Event
+from events.recurrence import occurrences
+from organizations.models import Organization
+from organizations.tree import UnitTree
+from registrations import public as registrations
+from statutes.models import StatutePublication
+
 from . import event_page
 from .public import SiteView
 
@@ -24,7 +33,6 @@ DOCUMENT_KINDS = ("statute", FEE_RULES, FOUNDING_DEED)
 
 def _statute_publication(site: SiteView, kind: str = "statute"):
     """Öffentliche Satzung der Seite (oder mit ``kind`` Beitragsordnung/Gründungsurkunde)."""
-    from statutes.models import StatutePublication
 
     # Je Antwort einmal je Art (die Grunddaten fragen Adresse und Vorschau getrennt ab)
     found = site.__dict__.setdefault("_statute_publications", {})
@@ -49,10 +57,6 @@ def _parent_events(site: SiteView):
     (wie im Kalender der Mitglieder): bei einer Untereinheit die der Untereinheiten
     darüber und der Einheit selbst, dazu die der Einheiten über dem Datenbereich
     (z. B. Dachverband)."""
-    from events import services as events
-    from events.models import Event
-    from organizations.models import Organization
-    from organizations.tree import UnitTree
 
     public = Event.objects.filter(visibility=Event.Visibility.PUBLIC, source_stale=False)
     q = Q(pk__in=[])
@@ -82,7 +86,6 @@ def _foreign_owner(site: SiteView, event) -> str | None:
 
 
 def _events(site: SiteView, unit_slug: str | None):
-    from events.recurrence import occurrences
 
     qs = _site_events(site, unit_slug)
     now = timezone.now()
@@ -103,7 +106,6 @@ def _events(site: SiteView, unit_slug: str | None):
 
 def _site_events(site: SiteView, unit_slug: str | None):
     """Öffentliche Termine, die diese Webseite zeigt (ohne Zeitraum)."""
-    from events.models import Event
 
     qs = Event.objects.filter(
         organization=site.area, visibility=Event.Visibility.PUBLIC, source_stale=False
@@ -171,8 +173,6 @@ def _event_registration(event, full: bool = False) -> dict | None:
     (Veranstaltungsseite)."""
     from django.core.exceptions import ObjectDoesNotExist
 
-    from registrations import public as registrations
-
     try:
         setup = event.registration_setup
     except ObjectDoesNotExist:  # keine Anmeldung am Termin
@@ -183,7 +183,6 @@ def _event_registration(event, full: bool = False) -> dict | None:
 
 
 def _event_attachments(site: SiteView, event) -> list[dict]:
-    from events import attachments
 
     return [
         {

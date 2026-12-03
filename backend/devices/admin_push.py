@@ -19,7 +19,13 @@ from django.db.models.signals import post_save
 from django.utils.translation import gettext, gettext_noop
 
 from access.catalog import FINANCE_EDIT, MEMBERS_EDIT, PHOTOS_EDIT
+from access.models import RoleAssignment
+from access.permissions import own_permissions_in
+from accounts.mfa_policy import gate
+from accounts.models import User
+from core.i18n import language_of
 from core.tenancy import rls_bypass, user_view
+from organizations.models import Organization
 
 logger = logging.getLogger(__name__)
 
@@ -110,10 +116,6 @@ def _source(kind: str) -> Source | None:
 
 def recipients(org, source: Source) -> list:
     """Konten mit dem Recht in der Einheit, die ein Gerät mit Push für die Verwaltung haben."""
-    from access.models import RoleAssignment
-    from access.permissions import own_permissions_in
-    from accounts.mfa_policy import gate
-    from accounts.models import User
 
     from .push import push_devices
 
@@ -140,8 +142,6 @@ def recipients(org, source: Source) -> list:
 @shared_task
 def notify(org_id: int, kind: str, by_user_id: int | None = None) -> int:
     """Hinweis an die Apps der Zuständigen; gibt die Zahl der erreichten Konten zurück."""
-    from core.i18n import language_of
-    from organizations.models import Organization
 
     from .push import send_to_user
 

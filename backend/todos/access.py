@@ -7,9 +7,10 @@ from django.utils.translation import gettext
 from rest_framework.exceptions import NotFound, PermissionDenied
 
 from access import preview
+from access.models import RoleAssignment
 from access.permissions import own_permissions_in, permissions_in
 from changes import tracking
-from core.tenancy import scope_of, set_rls
+from core.tenancy import scope_of, set_rls, tenant_context
 from organizations.models import Organization
 
 from .models import Todo, TodoShare
@@ -95,7 +96,6 @@ def active_preview(user, scope):
 
 
 def role_ids(user, scope):
-    from access.models import RoleAssignment
 
     selected = active_preview(user, scope)
     if selected is not None:
@@ -147,7 +147,6 @@ def can_delete(todo, user, scope):
 def owner_available(todo):
     if not todo.owner_id:
         return False
-    from core.tenancy import tenant_context
 
     with tenant_context(todo.organization_id, todo.owner_id):
         try:

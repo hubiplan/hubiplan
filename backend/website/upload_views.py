@@ -30,7 +30,7 @@ from rest_framework.views import APIView
 
 from access.modules import module_on
 from audit.log import record
-from core import safehttp, webbild
+from core import safehttp, virenscan, webbild
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import rls_bypass, tenant_context
 from organizations.addresses import base_url
@@ -227,7 +227,6 @@ def fetch(url: str, allowed: list[str]) -> SimpleUploadedFile:
         )
     name = urllib.parse.unquote(parts.path.rsplit("/", 1)[-1])[:100] or "bild"
     # Kommt nicht als Upload: selbst prüfen
-    from core import virenscan
 
     virenscan.scan_bytes(resp.body, name)
     return SimpleUploadedFile(name, resp.body, content_type=ctype)

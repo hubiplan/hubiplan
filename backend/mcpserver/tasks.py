@@ -6,6 +6,8 @@ from celery import shared_task
 from django.db.models import Q
 from django.utils import timezone
 
+from core.tenancy import rls_bypass
+
 from .models import IDLE_LIFETIME, McpGrant
 
 
@@ -14,7 +16,6 @@ def purge_retired_refresh() -> int:
     """Frühere Erneuerungsschlüssel beendeter Verbindungen vergessen (Gesamtaudit 15.11.,
     MCP-04). Laufende Verbindungen gelten höchstens 30 Tage; ihre Liste bleibt, damit jede
     Kopie auffällt."""
-    from core.tenancy import rls_bypass
 
     now = timezone.now()
     with rls_bypass():

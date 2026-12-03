@@ -18,6 +18,9 @@ from django.utils.translation import gettext
 from rest_framework import serializers
 
 from audit.log import diff, record, snapshot
+from core.berichte import xlsx_cell
+from finance.models import Category
+from members.models import Membership
 
 from .models import BusinessPartner, PartnerContact
 
@@ -130,8 +133,6 @@ class _RowError(Exception):
 
 def export_workbook(org, partners, money: bool) -> bytes:
     from openpyxl import Workbook
-
-    from core.berichte import xlsx_cell
 
     roles = dict(BusinessPartner.Role.choices)
     kinds = dict(BusinessPartner.Kind.choices)
@@ -272,7 +273,6 @@ class _Members:
     """Mitgliedschaften des Vereins nach Mitgliedsnummer und Namen (einmal je Import)."""
 
     def __init__(self, org):
-        from members.models import Membership
 
         self.by_number: dict[str, int] = {}
         self.by_name: dict[str, list[int]] = {}
@@ -387,7 +387,6 @@ class PartnerImport:
         return data
 
     def category(self, name) -> int:
-        from finance.models import Category
 
         wanted = str(name).strip().casefold()
         for category in Category.objects.filter(organization=self.org):

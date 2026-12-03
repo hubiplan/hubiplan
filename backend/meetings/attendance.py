@@ -5,6 +5,8 @@ from __future__ import annotations
 from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 
+from members.models import ContactPerson, Membership
+
 
 def unconfirm(meeting) -> None:
     """Geänderter Inhalt: Bestätigungen des Protokolls gelten nicht mehr."""
@@ -26,7 +28,6 @@ def set_delegate(record_, data, org) -> None:
     """Vertreter eines Organisationsmitglieds festhalten: ein Ansprechpartner mit „vertritt
     in Versammlungen“ oder ein frei eingegebener Name. Keine Vollmacht, geht auch, wenn die
     Art keine Vollmachten erlaubt (J4)."""
-    from members.models import ContactPerson, Membership
 
     membership = record_.membership
     if membership is None or not membership.person.is_organization:
@@ -58,8 +59,6 @@ def enter(org, meeting, data: dict) -> None:
 
     Prüft Vertretung und Vollmacht und nimmt die Bestätigung des Protokolls zurück."""
     from django.shortcuts import get_object_or_404
-
-    from members.models import Membership
 
     from . import services
     from .models import Attendance

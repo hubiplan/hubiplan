@@ -21,6 +21,11 @@ from django.db import connection, models
 from django.db.models import signals
 from django.db.models.fields.files import FieldFile
 
+from core.tenancy import get_rls
+from finance import services
+from finance.models import Booking
+from organizations.models import Organization
+
 # Apps, deren Daten sich rückgängig machen lassen
 TRACKED_APPS = {
     "members",
@@ -184,10 +189,6 @@ def _booking_lock(values: dict) -> str:
     """Festgeschriebene Buchungen und Storni bleiben, wie sie sind (GoBD)."""
     import datetime
 
-    from finance import services
-    from finance.models import Booking
-    from organizations.models import Organization
-
     if values.get("cancels_id"):
         return "Betrifft ein Storno."
     if values.get("id") and Booking._base_manager.filter(cancels_id=values["id"]).exists():
@@ -331,7 +332,6 @@ def _write(
     before: dict | None,
     after: dict | None,
 ) -> None:
-    from core.tenancy import get_rls
 
     from .models import ChangeRecord
 

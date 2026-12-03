@@ -9,6 +9,8 @@ from django.utils.translation import gettext as _
 
 from core.i18n import date_text, language_of_org
 from core.tenancy import rls_bypass
+from memberaccess.models import PortalAccess
+from outbox.push import app_accesses, send_to_user
 
 from . import services
 from .models import OrderCampaign
@@ -28,8 +30,6 @@ def push_data(campaign: OrderCampaign) -> dict:
 
 
 def send(campaign_id: int) -> int:
-    from memberaccess.models import PortalAccess
-    from outbox.push import app_accesses, send_to_user
 
     with rls_bypass():
         campaign = (

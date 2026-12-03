@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from django.db.models import Q
 
 from access.catalog import effective_for
+from accounts.mfa_policy import gate
 from core.tenancy import tenant_context
 from members.models import ContactPerson, DepartmentRoleHolder, Membership, today
 from organizations.models import Department, Organization
@@ -93,7 +94,6 @@ def department_contexts(user) -> dict[int, DepartmentContext]:
                         )
                     sub.permissions |= ctx.permissions
     # Pflicht-2FA: Rollenverwaltung ruht nach der Übergangsfrist ohne zweiten Faktor
-    from accounts.mfa_policy import gate
 
     for ctx in result.values():
         ctx.permissions = gate(user, ctx.permissions)

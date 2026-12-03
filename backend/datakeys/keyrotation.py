@@ -35,8 +35,11 @@ from core.encfields import (
 from core.management.commands.daten_verschluesseln import Command as FieldCommand
 from core.management.commands.daten_verschluesseln import _stored, encrypted_fields
 from core.models import DataKey, DataKeyRotation
-from core.privatefiles import PrivateFileField, org_id_of
+from core.privatefiles import PrivateFileField, org_id_of, private_storage
+from members.models import Person
+from members.personmarks import DERIVED_FIELDS, values
 from organizations.models import Organization
+from outbox.models import OutgoingMail
 
 BATCH = 200
 LOCK_ID = 0x48554249524F5441
@@ -159,7 +162,6 @@ class Rotation:
                 "Eine vorhandene Plattform, einen Dachverband oder Verein "
                 "als Schlüsselinhaber angeben."
             )
-        from core.privatefiles import private_storage
 
         self.storage = private_storage()
         self.root = Path(self.storage.location).resolve()
@@ -440,7 +442,6 @@ class Rotation:
                 for field in fields:
                     if data[field.attname]:
                         add(field.storage, data[field.attname], org_id_of(obj))
-        from outbox.models import OutgoingMail
 
         for data in rows(OutgoingMail, {"id", "organization_id", "attachments"}):
             items = data["attachments"]
@@ -615,8 +616,6 @@ class Rotation:
             temporary.unlink(missing_ok=True)
 
     def scan_marks(self, mode):
-        from members.models import Person
-        from members.personmarks import DERIVED_FIELDS, values
 
         scopes = [
             pk

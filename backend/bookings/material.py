@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from materials import anschluesse
+
 
 def validate_rules(data: dict) -> dict:
     from .rules import RulesInput
@@ -12,7 +14,6 @@ def validate_rules(data: dict) -> dict:
 
 
 def register() -> None:
-    from materials import anschluesse
 
     from .services import rebuild_for_item
 

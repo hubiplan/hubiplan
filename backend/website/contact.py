@@ -26,6 +26,7 @@ from core.formschutz import (
     release_challenge,
 )
 from core.ratelimit import too_many
+from core.tenancy import rls_bypass
 from outbox.mail import send
 
 from .contact_models import HELD_DAYS, HeldMessage
@@ -205,7 +206,6 @@ def hold(website, recipient_name: str, data: dict, reason: str) -> None:
 
 
 def purge_held(now: datetime.datetime | None = None) -> int:
-    from core.tenancy import rls_bypass
 
     cutoff = (now or timezone.now()) - datetime.timedelta(days=HELD_DAYS)
     with rls_bypass():

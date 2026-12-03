@@ -22,6 +22,9 @@ from access.catalog import (
     FINANCE_VIEW,
 )
 from access.models import RoleAssignment
+from accounts.mfa_policy import overdue
+from memberaccess.models import PortalAccess
+from members.models import DepartmentRoleHolder, today
 from organizations.models import Department, Organization
 from organizations.tree import Node, UnitTree, with_ancestors
 
@@ -55,7 +58,6 @@ def is_board(user, org: Organization) -> bool:
     """Vorstandsmitglied der Einheit (sieht Termine „nur Vorstand“, auch im Mitgliederbereich
     und im Vorstands-Abo). Ruhen die Rechte, weil die Frist für den zweiten Faktor abgelaufen
     ist, ruht auch das (Gesamtaudit 19.11.2026, S-02)."""
-    from accounts.mfa_policy import overdue
 
     return (
         RoleAssignment.objects.active()
@@ -101,8 +103,6 @@ def has_own_calendar_admin(unit: Department) -> bool:
     Dann entscheidet sie selbst über die Weitergabe ihrer Termine, sonst die
     Einheit darüber.
     """
-    from memberaccess.models import PortalAccess
-    from members.models import DepartmentRoleHolder, today
 
     club = unit.organization
     if club is None or not club.department_access_enabled:

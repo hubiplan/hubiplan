@@ -13,6 +13,9 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.csvsafe import safe_csv_cell
+from documents.responses import file_response
+from documents.services import check_budget
+from todos.access import can_edit
 
 from . import access, anschluesse, services
 from .serializers import EventInput, ItemInput, effective_links, item_data
@@ -248,7 +251,6 @@ class RestoreView(Base):
 
 class ChoicesView(Base):
     def get(self, request, **kwargs):
-        from todos.access import can_edit
 
         query = request.query_params.get("q", "").casefold().strip()
         kind = request.query_params.get("kind", "member")
@@ -357,8 +359,6 @@ class PhotoView(Base):
         content = services.image_content(request.FILES.get("file"), request)
         from django.core.exceptions import ValidationError as DjangoValidationError
 
-        from documents.services import check_budget
-
         try:
             check_budget(self.scope.org, content.size)
         except DjangoValidationError as exc:
@@ -381,7 +381,6 @@ class PhotoView(Base):
 
 class DocumentView(Base):
     def get(self, request, pk, doc_id, **kwargs):
-        from documents.responses import file_response
 
         item = self.item(pk)
         link = get_object_or_404(

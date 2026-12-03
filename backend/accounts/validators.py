@@ -16,6 +16,10 @@ import re
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext
 
+from access.models import RoleAssignment
+from core.tenancy import rls_bypass
+from organizations.models import Organization
+
 FIXED_WORDS = (
     "hubiplan",
     "schuetzen",
@@ -40,9 +44,6 @@ def _plain(text: str) -> str:
 def _org_words(user) -> set[str]:
     if user is None or not getattr(user, "pk", None):
         return set()
-    from access.models import RoleAssignment
-    from core.tenancy import rls_bypass
-    from organizations.models import Organization
 
     from . import member_access
 

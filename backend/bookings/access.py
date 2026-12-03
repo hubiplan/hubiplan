@@ -13,6 +13,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from access.permissions import permissions_in
 from core.tenancy import scope_of, set_rls
 from materials.access import AREAS
+from materials.models import MaterialItem
 from organizations.models import Organization
 from todos.access import Scope
 
@@ -62,7 +63,6 @@ def kinds(scope) -> set[str]:
 
 def items(scope):
     """Objekte mit Buchungskalender in diesem Datenbereich."""
-    from materials.models import MaterialItem
 
     return MaterialItem.objects.filter(
         organization=scope.org,

@@ -31,7 +31,9 @@ from django.core.cache import cache
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from accounts.models import User
 from core.tenancy import rls_bypass
+from peering.sso import session_auth
 
 from . import claims, keys, nc_accounts
 from .models import Client
@@ -167,7 +169,6 @@ def describe(params) -> dict:
 
 def authorize(request, params) -> str:
     """Anmeldung für den angemeldeten Benutzer bestätigen; liefert die Rückleitung mit Code."""
-    from peering.sso import session_auth
 
     client = find_client(_param(params, "client_id"))
     redirect_uri = _param(params, "redirect_uri")
@@ -340,7 +341,6 @@ def _authenticate_client(request) -> Client:
 
 
 def _user(user_id):
-    from accounts.models import User
 
     return User.objects.filter(pk=user_id, is_active=True).first()
 

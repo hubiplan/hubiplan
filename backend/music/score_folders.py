@@ -16,6 +16,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.permissions import permissions_in
 from core.tenancy import tenant_context
 from documents.models import DocumentVersion
 from memberaccess.access import _portal_access
@@ -244,7 +245,6 @@ def _pause(kind, note=""):
 
 
 def folder_data(access, musician, user=None):
-    from access.permissions import permissions_in
 
     from .live import leading
 

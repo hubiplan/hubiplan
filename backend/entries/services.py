@@ -12,14 +12,21 @@ from django.utils import timezone
 from django.utils.translation import gettext, ngettext
 from rest_framework.exceptions import ValidationError
 
+from access.catalog import ENTRIES_EDIT, effective
+from competitions.models import Competition, Placing, Score, Scoring, Starter, Team, TeamMember
 from core import i18n
+from customfields.models import FieldDefinition, FieldValue
+from memberaccess.models import PortalAccess
 from members.models import (
     DepartmentMembership,
+    DepartmentRoleHolder,
     Membership,
     MembershipPeriod,
+    MemberType,
     MemberTypeAssignment,
 )
 from organizations.models import Department
+from organizations.tree import UnitTree
 
 from .models import Call, CallBlock, Entry, EntryPerson, EntryVersion
 
@@ -57,7 +64,6 @@ def field_label(org, key: str) -> str:
 def clean_person_fields(org, value) -> list[str]:
     if not isinstance(value, list):
         raise ValidationError({"person_fields": gettext("Ungültige Angabe.")})
-    from customfields.models import FieldDefinition
 
     custom = set(
         FieldDefinition.objects.filter(
@@ -110,7 +116,6 @@ def clean_conditions(org, value) -> dict:
         return {}
     if not isinstance(value, dict):
         raise ValidationError({"conditions": gettext("Ungültige Angabe.")})
-    from members.models import MemberType
 
     out: dict = {
         "active": bool(value.get("active", False)),
@@ -277,7 +282,6 @@ def _custom_values(org, persons: list[EntryPerson], keys: list[str]) -> dict:
     custom = [k[len(FIELD_PREFIX) :] for k in keys if k.startswith(FIELD_PREFIX)]
     if not custom:
         return {}
-    from customfields.models import FieldValue
 
     person_of = {
         p.membership_id: p.membership.person_id for p in persons if p.membership_id is not None
@@ -752,15 +756,6 @@ def sync_competition(entry: Entry) -> None:
     Starter verweisen über ``EntryPerson.starter`` auf ihren Platz in der Meldung; ein
     Ersatz ändert den Namen des Starters. Ist der Wettbewerb endgültig oder läuft er
     schon, bleibt er unverändert (dann gilt die Starterliste dort)."""
-    from competitions.models import (
-        Competition,
-        Placing,
-        Score,
-        Scoring,
-        Starter,
-        Team,
-        TeamMember,
-    )
 
     call = entry.call
     org = entry.organization
@@ -871,7 +866,6 @@ def sync_competition(entry: Entry) -> None:
 def internal_competition(call: Call):
     """Eigener Wettbewerb einer Ausschreibung an Untereinheiten (beim ersten Bestätigen
     angelegt, mit Einzel-, Einheiten- und, bei Mannschaften, Mannschaftswertung)."""
-    from competitions.models import Competition, Scoring
 
     if call.competition_id:
         return call.competition
@@ -907,7 +901,6 @@ def sync_internal(entry: Entry) -> None:
     """Bestätigte Meldung einer Untereinheit: Personen werden Starter im eigenen Wettbewerb
     (Untereinheit = meldende Einheit), Mannschaften werden Mannschaften. Nur, was diese
     Meldung selbst angelegt hat, wird später geändert oder entfernt (``entry.synced``)."""
-    from competitions.models import Competition, Placing, Score, Starter, Team, TeamMember
 
     if entry.status == Entry.Status.WITHDRAWN and not entry.synced:
         return
@@ -1109,10 +1102,6 @@ def unit_counts(call: Call) -> dict:
 def unit_contacts(org, department) -> list[str]:
     """E-Mail-Adressen der Personen, die für die Untereinheit melden dürfen (Rolle der
     Untereinheit oder einer darüber, mit Zugang zur Anmeldung)."""
-    from access.catalog import ENTRIES_EDIT, effective
-    from memberaccess.models import PortalAccess
-    from members.models import DepartmentRoleHolder
-    from organizations.tree import UnitTree
 
     line = UnitTree.of(org.pk).ancestors(department.pk) or [department.pk]
     today = timezone.localdate()
@@ -1139,8 +1128,6 @@ def unit_contacts(org, department) -> list[str]:
 def unit_member_ids(org, department, on: datetime.date):
     """Mitgliedschaften der Untereinheit samt Teilbaum am Stichtag (für die Auswahl im
     Bereich der Untereinheit)."""
-    from members.models import DepartmentMembership
-    from organizations.tree import UnitTree
 
     ids = UnitTree.of(org.pk).subtree(department.pk)
     return (

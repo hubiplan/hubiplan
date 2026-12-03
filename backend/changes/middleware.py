@@ -8,6 +8,7 @@ from urllib.parse import quote
 from django.apps import apps
 from django.utils.translation import gettext
 
+from audit.log import OBJECT_TYPES
 from audit.models import AuditEntry
 from core.tenancy import rls_bypass
 
@@ -79,7 +80,6 @@ def _live_name(entry) -> str:
     """Name des geänderten Objekts für die Rückmeldung an die Person, die es eben geändert
     hat. Das Protokoll nennt Personen nur mit Nummer (Sicherheitsprüfung 29.11.2026, M-12);
     die Rückmeldung zeigt den Namen aus dem Objekt selbst, solange es noch da ist."""
-    from audit.log import OBJECT_TYPES
 
     for model in apps.get_models():
         name = model._meta.model_name

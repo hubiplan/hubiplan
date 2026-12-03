@@ -17,6 +17,7 @@ from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext, gettext_lazy
 
+from access.reorder import append_if_new
 from core.privatefiles import PrivateFileField, private_storage
 from core.versioning import Versioned
 
@@ -437,7 +438,6 @@ class GalleryAlbum(Versioned):
         return self.title
 
     def save(self, *args, **kwargs):
-        from access.reorder import append_if_new
 
         append_if_new(
             self,

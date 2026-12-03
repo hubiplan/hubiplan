@@ -25,6 +25,9 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table
 from access.modules import module_on
 from core import berichte
 from core.i18n import date_text, language_of_org
+from documents import services as docs
+from documents.models import Document, DocumentVersion, Folder
+from obligations.election import after_release
 from organizations.theme import effective_theme
 
 from .models import Meeting, MinutesVersion, Resolution
@@ -230,8 +233,6 @@ def number_resolutions(meeting: Meeting) -> None:
 
 def file_document(meeting: Meeting, content: bytes, user):
     """Im Ordner „Protokolle“ der Einheit ablegen, wenn die Ablage eingeschaltet ist."""
-    from documents import services as docs
-    from documents.models import Document, DocumentVersion, Folder
 
     org = meeting.organization
     if not module_on(org, "docs"):
@@ -296,7 +297,6 @@ def release(meeting: Meeting, user) -> MinutesVersion:
         version.document = document
         version.save(update_fields=["document"])
     # Fristenkalender: nach einer Vorstandswahl die Anmeldung beim Registergericht
-    from obligations.election import after_release
 
     after_release(meeting, user)
     return version

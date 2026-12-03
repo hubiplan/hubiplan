@@ -1,16 +1,17 @@
 """Nur ausdrücklich freigegebene Aufgaben; standardmäßig in beiden Richtungen aus."""
 
+from todos.remote import apply as apply_tasks
+from todos.remote import build as build_tasks
+
 from .packets import BOTH, Packet, register
 
 
 def build(coupling, level):
-    from todos.remote import build as build_tasks
 
     return build_tasks(coupling, level)
 
 
 def apply(coupling, data):
-    from todos.remote import apply as apply_tasks
 
     return apply_tasks(coupling, data)
 

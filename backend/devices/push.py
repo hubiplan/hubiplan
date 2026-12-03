@@ -9,6 +9,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from core.tenancy import rls_bypass
+from memberaccess.models import PortalAccess
 
 from . import webpush
 from .models import IDLE_DAYS, Device
@@ -28,7 +29,6 @@ def push_devices(user_ids):
 
 def app_accesses(membership_ids) -> dict[int, int]:
     """Mitgliedschaften, deren Zugang ein Gerät mit Push hat: Mitgliedschaft → Zugang."""
-    from memberaccess.models import PortalAccess
 
     ids = [m for m in membership_ids if m]
     if not ids:

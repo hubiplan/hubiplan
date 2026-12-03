@@ -15,6 +15,7 @@ from rest_framework.exceptions import APIException, PermissionDenied
 from core.change_context import suppress
 from core.tenancy import rls_bypass, tenant_context
 from core.verbund import PeerError, Refused
+from core.virenscan import release_ok
 from documents.services import check_upload, clean_name
 
 from .models import Todo, TodoRemoteShare, TodoRemoteTask, TodoSeries
@@ -770,7 +771,6 @@ def file_chunk(share, payload):
     fingerprint = hashlib.sha256(f"{file.name}:{size}".encode()).hexdigest()
     if payload.get("fingerprint") not in (None, fingerprint):
         raise Refused(409, gettext("Dateistand geändert."))
-    from core.virenscan import release_ok
 
     release_ok(file, name, "Verbundaufgabe", fingerprint)
     with file.open("rb") as source:
@@ -788,8 +788,6 @@ def file_chunk(share, payload):
 def remote_file(todo, aid):
     from django.core.files.uploadedfile import UploadedFile
     from django.http import FileResponse
-
-    from core.virenscan import release_ok
 
     mapping = todo.remote_origin
     allowed = [

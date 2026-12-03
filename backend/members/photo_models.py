@@ -15,6 +15,7 @@ from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy
 
+from core.files import delete_on_commit
 from core.privatefiles import PrivateFileField, private_storage
 
 
@@ -64,7 +65,6 @@ class MemberPhoto(models.Model):
 
     def delete_files(self) -> None:
         """Dateien nach dem Commit löschen (bei Rollback bleiben sie)."""
-        from core.files import delete_on_commit
 
         delete_on_commit(self.image, self.thumbnail)
 

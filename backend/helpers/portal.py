@@ -18,14 +18,15 @@ from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from circulars.recipients import club_base
 from core.tenancy import scope_of, set_rls, user_view
+from memberaccess.access import _portal_access
 
 from . import services
 from .models import HelperPlan, Shift, ShiftAssignment
 
 
 def portal_access(user, access_id):
-    from memberaccess.access import _portal_access
 
     with user_view(user.pk):
         access = _portal_access(user, access_id)
@@ -39,7 +40,6 @@ def portal_access(user, access_id):
 
 def visible_plans(access):
     """Veröffentlichte Pläne des Vereins und der eigenen Untereinheiten."""
-    from circulars.recipients import club_base
 
     org = access.organization
     plans = []

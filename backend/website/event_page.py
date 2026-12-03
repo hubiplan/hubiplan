@@ -15,6 +15,7 @@ import datetime
 from django.utils import timezone
 
 from core.webslug import make_slug
+from events.models import Event
 
 from .content_models import RESERVED_SLUGS, WebsiteText
 from .models import Website
@@ -32,7 +33,6 @@ def ended(event, today: datetime.date | None = None) -> bool:
 
 def shown(event, website: Website) -> bool:
     """Darf die Seite Angaben dieses Termins zeigen? Nur öffentliche eigene Termine."""
-    from events.models import Event
 
     from .services import data_area
 

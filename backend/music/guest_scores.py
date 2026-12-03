@@ -5,6 +5,7 @@ from rest_framework import serializers
 from rest_framework.exceptions import PermissionDenied
 
 from access.permissions import permissions_in
+from core import virenscan
 from documents.models import DocumentVersion
 
 from .models import ScoreDocument
@@ -146,7 +147,6 @@ def download(request, access, score_id):
         raise NotFound()
     link, version = rows[score_id]
     # Weitergabe nach außen (Gäste ohne Konto): nur geprüft, wie Rundschreiben-Anhänge
-    from core import virenscan
 
     virenscan.release_ok(
         version.file, version.name, "Noten für Gäste", key=f"gastnoten:{version.pk}"

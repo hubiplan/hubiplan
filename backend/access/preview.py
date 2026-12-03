@@ -17,6 +17,8 @@ from dataclasses import dataclass
 
 from django.http import JsonResponse
 
+from core.tenancy import tenant_context
+
 SESSION_KEY = "hubiplan_ansicht"
 
 READ_ONLY_MESSAGE = (
@@ -71,7 +73,6 @@ def stop(request) -> None:
 
 def role_permissions(org, role_id: int) -> set[str] | None:
     """Rechte der Rolle (None: Rolle gibt es in dieser Einheit nicht mehr)."""
-    from core.tenancy import tenant_context
 
     from .models import Role
 

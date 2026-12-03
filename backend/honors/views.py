@@ -27,8 +27,9 @@ from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
 from access.reorder import reorder_response
 from audit.log import diff, record, snapshot
 from core import idempotency, webbild
+from core.tenancy import scope_of
 from core.webslug import take_from_attrs
-from members.models import Membership
+from members.models import DepartmentMembership, Membership, Person, today
 from members.personsearch import filter_names, name_ids, ordered
 from organizations.models import Department, Organization
 
@@ -47,7 +48,6 @@ class _HonorsMixin(OrgScopedMixin):
 
 def default_origin(org, person):
     """Untereinheit, der das Mitglied heute angehört (bei mehreren keine)."""
-    from members.models import DepartmentMembership, today
 
     on = today()
     ids = set(
@@ -423,7 +423,6 @@ class ReignViewSet(_HonorsMixin, AuditMixin, viewsets.ModelViewSet):
         ]
         if not request.data.get("confirm"):
             return Response({"linked": 0, "found": len(matches)})
-        from members.models import Person
 
         person = Person.objects.get(pk=int(person_id))
         full = f"{person.first_name} {person.last_name}".strip()
@@ -563,7 +562,6 @@ class SharedView(_HonorsMixin, APIView):
     weitergibt, mit allen Regentschaften; nur lesend (Ralf 2026-10-31)."""
 
     def get(self, request, org_id: int):
-        from core.tenancy import scope_of
 
         parent_id = scope_of(self.org.pk)
         if not parent_id or parent_id == self.org.pk:

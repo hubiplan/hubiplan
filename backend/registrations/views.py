@@ -30,10 +30,15 @@ from access.catalog import (
 )
 from audit.log import record
 from core.berichte import xlsx_cell
+from core.tenancy import tenant_context
 from core.versioning import lock_and_check
+from events.services import federation_of
 from events.views import OrgCalendarMixin, PortalCalendarMixin
+from finance.models import Account
 from members.models import Membership
+from members.services import contact_for
 from organizations.models import Organization
+from qualifications.models import QualificationType
 
 from . import extras as ex
 from . import materials, onsite, scanning, services, tickets
@@ -655,7 +660,6 @@ def _person_inputs(setup, persons: list[dict], allowed_members=None) -> list:
 
 
 def _contact(member: Membership) -> dict:
-    from members.services import contact_for
 
     contact = contact_for(member.person, member.organization)
     address = ""
@@ -890,7 +894,6 @@ class ScanLinksView(_OrgRegistrationMixin, APIView):
     Personal offene Teilnahmegebühren bar an (Kassen-Link)."""
 
     def _cash_accounts(self, event) -> list:
-        from finance.models import Account
 
         if (
             BILLING_EDIT not in self.viewer.perms
@@ -1176,7 +1179,6 @@ class QualificationView(_OrgRegistrationMixin, APIView):
             raise serializers.ValidationError(
                 {"acquired_on": gettext("Das Datum liegt in der Zukunft.")}
             )
-        from qualifications.models import QualificationType
 
         kind = QualificationType.objects.get(organization=self.org, pk=v["kind"])
         result = onsite.add_qualification(setup, kind, request.user, acquired)
@@ -1413,8 +1415,6 @@ class _ClubRegistrationMixin(OrgCalendarMixin):
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
 
     def federation_setup(self, pk: int):
-        from core.tenancy import tenant_context
-        from events.services import federation_of
 
         event = self.visible_event(pk)
         fed = federation_of(self.org)
@@ -1427,7 +1427,6 @@ class _ClubRegistrationMixin(OrgCalendarMixin):
         return event, fed, setup
 
     def payload(self, event, fed, setup) -> dict:
-        from core.tenancy import tenant_context
 
         with tenant_context(fed.pk):
             regs = (
@@ -1454,7 +1453,6 @@ class ClubRegistrationView(_ClubRegistrationMixin, APIView):
         return Response(self.payload(*self.federation_setup(pk)))
 
     def post(self, request, pk: int, **kwargs):
-        from core.tenancy import tenant_context
 
         event, fed, setup = self.federation_setup(pk)
         data = ClubRegistrationIn(data=request.data)
@@ -1514,8 +1512,6 @@ class ClubOffersView(_ClubRegistrationMixin, APIView):
     Verein dazu gemeldet hat (unter Meldungen, Anmeldung A8)."""
 
     def get(self, request, **kwargs):
-        from core.tenancy import tenant_context
-        from events.services import federation_of
 
         fed = federation_of(self.org)
         if fed is None or not services.module_on(fed):
@@ -1557,7 +1553,6 @@ class ClubCancelView(_ClubRegistrationMixin, APIView):
     zum Anmeldeschluss wie im Mitgliederbereich."""
 
     def post(self, request, pk: int, reg_id: int, **kwargs):
-        from core.tenancy import tenant_context
 
         event, fed, setup = self.federation_setup(pk)
         data = ClubCancelIn(data=request.data)

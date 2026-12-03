@@ -14,6 +14,9 @@ from django.http import JsonResponse
 from django.urls import URLPattern
 from django.utils.translation import gettext
 
+from core.tenancy import rls_bypass
+from organizations.models import Organization
+
 from .modules import module_on
 
 # Einheit zu einem Zugang des Mitgliederbereichs (``access_id`` im Pfad): Der Mitgliederbereich
@@ -29,8 +32,6 @@ def register_access_unit(resolver) -> None:
 
 
 def _unit_of(kwargs):
-    from core.tenancy import rls_bypass
-    from organizations.models import Organization
 
     with rls_bypass():
         if "access_id" in kwargs:

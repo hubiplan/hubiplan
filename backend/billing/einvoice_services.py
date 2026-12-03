@@ -8,6 +8,8 @@ from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
 from django.utils.translation import gettext
 
+from finance.einvoice import _root, parse_xml, render
+
 from . import einvoice_validator, einvoice_xml
 from .models import InvoiceArtifact, InvoiceLine
 
@@ -120,7 +122,6 @@ def archive(invoice):
     artifact.xml.save("invoice.xml", ContentFile(xml), save=False)
     artifact.report_xml.save("validation.xml", ContentFile(report_xml), save=False)
     artifact.save()
-    from finance.einvoice import parse_xml, render
 
     readable = render(parse_xml(xml), invoice.electronic_data["seller"]["name"])
     invoice.issued_pdf.save("invoice.pdf", ContentFile(readable), save=False)
@@ -150,8 +151,6 @@ def read_artifact(invoice, field="xml"):
 
 def archive_cancellation(invoice):
     import xml.etree.ElementTree as ET
-
-    from finance.einvoice import _root
 
     original = _root(read_artifact(invoice))
     ns = einvoice_xml.NS

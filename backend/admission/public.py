@@ -15,11 +15,22 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers
 
+from billing import sepa
+from billing.company_portal import read_invite
+from billing.models import FeeRate
+from billing.services import settings_for
 from core.i18n import available, normalize
 from core.names import clean_person_name, has_link
+from customfields.definitions import definitions_for
+from customfields.models import clean_value
 from feeproofs import admission as proof_admission
+from finance import signature as signature_mod
+from members.models import Gender, MemberType
 from members.serializers import OptionalDateField
 from organizations import facts
+from organizations.models import Department
+from organizations.theme import effective_theme
+from statutes.models import StatutePublication, StatuteVersion
 
 from . import services
 from .models import ApplicationForm
@@ -49,8 +60,6 @@ def sepa_state(form: ApplicationForm) -> tuple[str, dict]:
     org = form.organization
     if form.sepa == ApplicationForm.Sepa.OFF or "billing" not in (org.enabled_modules or []):
         return "off", {}
-    from billing import sepa
-    from billing.services import settings_for
 
     cfg = settings_for(org)
     if not (cfg.sepa_enabled and sepa.creditor_id_valid(cfg.creditor_id)):
@@ -63,7 +72,6 @@ def sepa_state(form: ApplicationForm) -> tuple[str, dict]:
 
 
 def fee_of(org, member_type) -> str | None:
-    from billing.models import FeeRate
 
     if "billing" not in (org.enabled_modules or []):
         return None
@@ -74,8 +82,6 @@ def fee_of(org, member_type) -> str | None:
 def statute_docs(org, request=None) -> dict:
     """Öffentliche Satzung und Beitragsordnung mit Fassung (Datum) und Link."""
     from django.urls import reverse
-
-    from statutes.models import StatutePublication, StatuteVersion
 
     result = {}
     for kind in ("statute", "fee_rules"):
@@ -159,7 +165,6 @@ def allowed_consents() -> list[dict]:
 
 
 def type_entries(form: ApplicationForm, language: str) -> list[dict]:
-    from members.models import MemberType
 
     org = form.organization
     known = {t.pk: t for t in MemberType.objects.filter(organization=org, is_archived=False)}
@@ -181,7 +186,6 @@ def type_entries(form: ApplicationForm, language: str) -> list[dict]:
 
 
 def units_of(org):
-    from organizations.models import Department
 
     return list(
         Department.objects.filter(organization=org, is_active=True, is_remote=False).order_by(
@@ -191,7 +195,6 @@ def units_of(org):
 
 
 def custom_entries(form: ApplicationForm) -> list:
-    from customfields.definitions import definitions_for
 
     wanted = [int(i) for i in form.custom_fields or [] if isinstance(i, int)]
     defs = {
@@ -207,14 +210,12 @@ def invite_of(form: ApplicationForm, token: str):
     ``(Firma, {email, first_name, last_name})``, sonst None."""
     if not token or "billing" not in (form.organization.enabled_modules or []):
         return None
-    from billing.company_portal import read_invite
 
     return read_invite(form.organization, token)
 
 
 def _club_frame(org, request) -> dict:
     """Logo der Einheit (geerbt wie in der Anmeldung) und Adresse ihrer öffentlichen Webseite."""
-    from organizations.theme import effective_theme
 
     logo = effective_theme(org.ancestors())["logo_url"]
     if logo and request is not None and logo.startswith("/"):
@@ -348,9 +349,6 @@ def clean_submission(form: ApplicationForm, v: dict, *, kiosk: bool = False) -> 
     """Prüft einen Antrag gegen die Einstellungen; gibt die Werte für ``services.create``."""
     from django.core.exceptions import ValidationError as DjValidationError
 
-    from finance import signature as signature_mod
-    from members.models import Gender, MemberType
-
     org = form.organization
     errors: dict = {}
     language = normalize(v.get("language"))
@@ -468,7 +466,6 @@ def clean_submission(form: ApplicationForm, v: dict, *, kiosk: bool = False) -> 
     custom_values, custom_labels = {}, {}
     defs = {str(d.pk): d for d in custom_entries(form)}
     raw = v.get("custom") or {}
-    from customfields.models import clean_value
 
     for def_id, value in raw.items():
         d = defs.get(str(def_id))
@@ -647,7 +644,6 @@ def _clean_family(form, v, data, types, fields, person, minor, errors, language)
 
 def clean_settings(form: ApplicationForm, payload: dict) -> dict:
     """Einstellungen aus der Einrichtung prüfen (nur bekannte Schlüssel)."""
-    from members.models import MemberType
 
     from . import rules
 

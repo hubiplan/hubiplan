@@ -20,6 +20,10 @@ from __future__ import annotations
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext
 
+from access.catalog import NOT_AUTOMATIC, board_codes, codes_for
+from access.models import Role
+from core.tenancy import tenant_context
+
 from . import facts
 from .models import DEFAULT_LABELS, Organization
 
@@ -145,9 +149,6 @@ def _change_type(org: Organization, new_type: str) -> None:
 
 def upgrade_full_roles(org: Organization, old_type: str) -> None:
     """Rollen mit allen Rechten der alten Art bekommen alle Rechte der neuen Art."""
-    from access.catalog import NOT_AUTOMATIC, board_codes, codes_for
-    from access.models import Role
-    from core.tenancy import tenant_context
 
     old_codes = set(board_codes(old_type))
     new_codes = codes_for(org.type)
