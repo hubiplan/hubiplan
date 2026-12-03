@@ -8,6 +8,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 
 from access import preview
 from access.permissions import own_permissions_in, permissions_in
+from changes import tracking
 from core.tenancy import scope_of, set_rls
 from organizations.models import Organization
 
@@ -214,3 +215,8 @@ def undo_problem(change_set, user, task_scope=None):
         if rec.operation == "create" and not can_delete(todo, user, scope):
             return gettext("Nur das verantwortliche Konto darf die Aufgabe löschen.")
     return None
+
+
+def register() -> None:
+    """Rücknahme von Aufgabenänderungen prüft dieser Bereich selbst (siehe ``undo_problem``)."""
+    tracking.register_undo_check("todos", undo_problem)

@@ -236,6 +236,7 @@ def test_keine_direkten_sql_namenssuchen_oder_sortierungen_in_listen():
         "events/rsvp.py",
         "portal/views.py",
         "portal/department_views.py",
+        "memberaccess/views.py",
         "portal/member_views.py",
         "peering/spinoff.py",
     ]

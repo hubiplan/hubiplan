@@ -77,7 +77,7 @@ def test_beendete_mandate_mit_den_buechern_anonymisiert():
 
 
 def test_externer_zahler_geht_mit_dem_letzten_mitglied():
-    from members.workflows import _purge_household_payers
+    from billing.loeschung import _purge_household_payers
 
     club = make_org("Haushaltsverein")
     first = make_member(club, "Erika", "Muster")

@@ -9,6 +9,9 @@ class DevicesConfig(AppConfig):
     verbose_name = "Geräte (App)"
 
     def ready(self) -> None:
+        from . import auskunft
+
+        auskunft.register()
         from . import auth, signals  # noqa: F401  (auth: OpenAPI-Erweiterungen)
 
         signals.connect()

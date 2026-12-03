@@ -21,9 +21,9 @@ from audit.log import record
 from core import virenscan
 from core.tenancy import rls_bypass, scope_of, set_rls
 from memberaccess.access import _portal_access
+from memberaccess.views import DepartmentScopedMixin
 from members.models import DepartmentMembership, today
 from organizations.models import Department, Organization
-from portal.department_views import DepartmentScopedMixin
 
 from . import services
 from .models import Document, DocumentVersion, Folder

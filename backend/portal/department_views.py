@@ -3,20 +3,16 @@
 from __future__ import annotations
 
 from django.db import transaction
-from django.db.models import Exists, OuterRef, Q
+from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.utils.translation import gettext
 from rest_framework import serializers, status
-from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.api_base import has_needed
 from access.catalog import (
     LOGINS_EDIT,
     LOGINS_VIEW,
-    MEMBERS_EDIT,
-    MEMBERS_VIEW,
     ROLES_EDIT,
     ROLES_VIEW,
     catalog_for,
@@ -26,13 +22,12 @@ from access.modules import MODULE_IDS, module_on
 from accounts import step_up
 from accounts.models import User
 from audit.log import diff, record, snapshot
-from core.tenancy import scope_of, set_rls
 from core.versioning import lock_and_check
 from memberaccess.models import PortalAccess
+from memberaccess.views import DepartmentScopedMixin
 from members import services as member_services
-from members.listing import filter_members, member_queryset, member_rows
+from members.listing import filter_members, member_rows
 from members.models import (
-    DepartmentMembership,
     DepartmentRoleHolder,
     Membership,
     today,
@@ -46,48 +41,10 @@ from organizations.models import DepartmentRole
 from organizations.serializers import clean_department_permissions
 from organizations.terms import department_terms
 from organizations.theme import effective_theme
-from organizations.tree import UnitTree, subtree_ids
+from organizations.tree import UnitTree
 
 from . import services
 from .changes import dept_member_detail
-
-
-class DepartmentScopedMixin:
-    """API-Ansicht in einer Abteilung (URL-Parameter ``dept_id``)."""
-
-    read_permission: str | None = MEMBERS_VIEW
-    write_permission: str | None = MEMBERS_EDIT
-
-    def initial(self, request, *args, **kwargs):
-        super().initial(request, *args, **kwargs)
-        ctx = services.department_contexts(request.user).get(int(kwargs["dept_id"]))
-        if ctx is None:
-            raise NotFound()
-        needed = (
-            self.read_permission
-            if request.method in ("GET", "HEAD", "OPTIONS")
-            else self.write_permission
-        )
-        if not has_needed(ctx.permissions, needed):
-            raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
-        self.ctx = ctx
-        self.dept = ctx.department
-        self.org = ctx.club
-        self.dept_permissions = ctx.permissions
-        set_rls(self.org.pk, request.user.pk, scope_id=scope_of(self.org.pk))
-
-    def dept_members(self):
-        on = today()
-        in_dept = DepartmentMembership.objects.filter(
-            membership=OuterRef("pk"), department_id__in=subtree_ids(self.dept), valid_from__lte=on
-        ).filter(Q(valid_until__isnull=True) | Q(valid_until__gte=on))
-        return member_queryset(self.org).filter(Exists(in_dept), is_current=True)
-
-    def get_member(self, pk: int) -> Membership:
-        membership = self.dept_members().filter(pk=pk).select_related("person").first()
-        if membership is None:
-            raise NotFound()
-        return membership
 
 
 def _club_expenses(club) -> bool:

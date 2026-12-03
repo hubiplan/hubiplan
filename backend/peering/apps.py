@@ -7,6 +7,9 @@ class PeeringConfig(AppConfig):
     verbose_name = "Verbund (Kopplung mit anderen Instanzen)"
 
     def ready(self):
+        from . import auskunft
+
+        auskunft.register()
         # Pakete registrieren sich beim Import
         from . import (  # noqa: F401
             packet_circulars,

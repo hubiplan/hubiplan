@@ -21,6 +21,47 @@ def test_auskunft_kennt_die_ki_assistenten():
     assert "ki_assistenten" in auskunft._account_parts
 
 
+def test_jeder_teil_der_auskunft_ist_angemeldet():
+    # Fehlte ein Teil, fehlten der Person still Daten in der Auskunft (Art. 15 DSGVO)
+    assert set(auskunft._parts) == {
+        "admission",
+        "billing",
+        "bookings",
+        "cards",
+        "circulars",
+        "competitions",
+        "devices",
+        "entries",
+        "events",
+        "expenses",
+        "feeproofs",
+        "finance",
+        "helpers",
+        "honors",
+        "materials",
+        "meetings",
+        "music",
+        "orders",
+        "peering",
+        "pinboard",
+        "portal",
+        "registrations",
+        "surveys",
+        "training",
+        "website",
+    }
+    assert set(auskunft._account_parts) == {
+        "aufgaben",
+        "andere_instanzen",
+        "briefbogen",
+        "geräte",
+        "ki_assistenten",
+        "musik_erinnerungen",
+        "nextcloud",
+    }
+    assert set(auskunft._logins) == {"own", "others"}
+
+
 def test_hochladelinks_der_assistenten_werden_geprueft():
     assert upload_grants._grant_checks
 
@@ -92,3 +133,37 @@ def test_sperren_fuer_rueckgaengig_sind_angemeldet():
 
     assert set(tracking._locks) == {"billing.invoice", "billing.invoiceline"}
     assert {f.__module__ for f in tracking._booking_owners} == {"billing.locks", "music.locks"}
+
+
+def test_ruecknahme_von_aufgaben_prueft_der_aufgabenbereich():
+    # sonst dürfte jemand mit Bereichsrechten fremde Aufgabenänderungen zurücknehmen
+    from changes import tracking
+    from todos.access import undo_problem
+
+    assert tracking._undo_checks == {"todos": undo_problem}
+
+
+def test_jeder_loeschschritt_der_fachmodule_ist_angemeldet():
+    # Fehlte ein Schritt, blieben beim Löschen einer Mitgliedschaft still Daten stehen
+    from members import loeschung
+
+    assert set(loeschung._purge_steps) == {
+        "billing",
+        "feeproofs",
+        "orders",
+        "registrations",
+        "surveys",
+        "training",
+    }
+    assert set(loeschung._trace_steps) == {
+        "admission",
+        "bookings",
+        "circulars",
+        "events",
+        "expenses",
+        "helpers",
+        "music",
+        "pinboard",
+        "portal",
+    }
+    assert set(loeschung._history_steps) == {"competitions", "entries", "honors", "website"}

@@ -7,6 +7,10 @@ class PortalConfig(AppConfig):
     verbose_name = "Zugänge für Mitglieder und Abteilungen"
 
     def ready(self) -> None:
+        from . import auskunft, loeschung
+
+        auskunft.register()
+        loeschung.register()
         from . import signals
 
         signals.connect()

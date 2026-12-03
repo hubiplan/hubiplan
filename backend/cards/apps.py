@@ -7,6 +7,9 @@ class CardsConfig(AppConfig):
     verbose_name = "Mitgliedsausweise"
 
     def ready(self):
+        from . import auskunft
+
+        auskunft.register()
         from access import modules
 
         modules.register_service("wallet", _wallet_available)

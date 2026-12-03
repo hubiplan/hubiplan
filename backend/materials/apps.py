@@ -6,6 +6,9 @@ class MaterialsConfig(AppConfig):
     name = "materials"
 
     def ready(self):
+        from . import auskunft
+
+        auskunft.register()
         from django.db.models.signals import post_delete, post_save, pre_delete
 
         from .signals import member_removed, photo_deleted
