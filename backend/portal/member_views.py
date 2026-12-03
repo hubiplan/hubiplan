@@ -9,25 +9,16 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from billing.company_portal import has_company
-from bookings.portal import portal_items
 from core.tenancy import tenant_context
-from expenses.services import enabled
-from feeproofs.services import portal_summary as proofs_summary
 from memberaccess.models import PortalAccess
 from members.models import (
     Gender,
     Membership,
-    today,
 )
 from members.serializers import TitleField
-from music.models import Musician
-from orders.services import open_count
 from organizations.imprint import ensure as ensure_imprint
 from organizations.terms import department_terms
 from organizations.theme import effective_theme
-from pinboard.services import new_count
-from surveys.services import has_open
 
 from . import cancellation, services
 from .access import _portal_access
@@ -40,11 +31,13 @@ from .views import (
 
 def _bookings_enabled(club) -> bool:
     """Gibt es Objekte, die Mitglieder im Mitgliederbereich anfragen dürfen?"""
+    from bookings.portal import portal_items
 
     return portal_items(club).exists()
 
 
 def _has_company(access) -> bool:
+    from billing.company_portal import has_company
 
     return has_company(access)
 
@@ -52,6 +45,7 @@ def _has_company(access) -> bool:
 def _is_musician(club, membership_id) -> bool:
     if "music" not in (club.enabled_modules or []):
         return False
+    from music.models import Musician
 
     return Musician.objects.filter(
         organization=club, membership_id=membership_id, active=True
@@ -73,6 +67,7 @@ def _training(access) -> dict:
 def _open_surveys(club, membership_id) -> int:
     if "surveys" not in (club.enabled_modules or []):
         return 0
+    from surveys.services import has_open
 
     return has_open(membership_id, club)
 
@@ -80,6 +75,7 @@ def _open_surveys(club, membership_id) -> int:
 def _pinboard_new(club, access) -> int:
     if "pinboard" not in (club.enabled_modules or []) or not access.membership_id:
         return 0
+    from pinboard.services import new_count
 
     return new_count(club, access.membership_id)
 
@@ -87,11 +83,13 @@ def _pinboard_new(club, access) -> int:
 def _orders_open(club, access) -> int:
     if "orders" not in (club.enabled_modules or []) or not access.membership_id:
         return 0
+    from orders.services import open_count
 
     return open_count(club, access.membership_id)
 
 
 def _expenses_enabled(access) -> bool:
+    from expenses.services import enabled
 
     return access.contact_person_id is None and enabled(access.organization)
 
@@ -107,6 +105,8 @@ def _expense_questions(access) -> int:
 def _fee_proofs(access) -> dict:
     if access.contact_person_id is not None or access.membership_id is None:
         return {"fee_proofs_enabled": False, "fee_proofs_due": 0}
+    from feeproofs.services import portal_summary as proofs_summary
+    from members.models import today
 
     enabled, due = proofs_summary(access.membership, today())
     return {"fee_proofs_enabled": enabled, "fee_proofs_due": due}
