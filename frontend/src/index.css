@@ -713,10 +713,16 @@ button.tab.active {
    Menü steht als Block von höchstens --shell-max mittig; außen ein leicht abgesetzter Rand.
    Unterhalb von --shell-max (Laptops, 1440–1760 px) ändert sich nichts. */
 html:has(.app-shell) {
-  background: color-mix(in srgb, var(--color-bg) 93%, var(--color-text));
+  /* Außenfläche deutlich dunkler als die Oberfläche (hell und dunkel), damit der Block
+     sich klar abhebt (Ralf 03.12.: gleiche Farbe innen und außen sah seltsam aus) */
+  background: var(--color-shell-outside);
   /* Platz für die Bildlaufleiste immer freihalten: sonst rückte der mittige Block auf Seiten mit
      und ohne Bildlauf um die halbe Leistenbreite hin und her (Ralf: Menü darf nicht springen) */
   scrollbar-gutter: stable;
+}
+/* body hat sonst die Oberflächenfarbe und deckt die Außenfläche zu */
+body:has(.app-shell) {
+  background: transparent;
 }
 
 .app-shell {
@@ -726,7 +732,8 @@ html:has(.app-shell) {
   background: var(--color-bg);
   box-shadow:
     -1px 0 0 var(--color-border),
-    1px 0 0 var(--color-border);
+    1px 0 0 var(--color-border),
+    var(--shadow-shell);
   display: grid;
   grid-template-columns: var(--sidebar-width) 1fr;
   grid-template-rows: auto 1fr;
@@ -8264,5 +8271,53 @@ html {
   /* über der unteren Leiste am Handy */
   .form-actions-sticky {
     bottom: var(--bottom-nav-height, 4rem);
+  }
+}
+
+/* Große Bildschirme, Listen (Ralf 03.12.): Spalten stehen eng beieinander, der freie Platz
+   sammelt sich einmal am Zeilenende (vor den Knöpfen) statt zwischen jeder Spalte. Anlege-
+   Formulare am Ende einer Seite mit Liste rücken rechts daneben. */
+@container inhalt (min-width: 72rem) {
+  /* nur Listen mit Knopfspalte am Ende (DataTable u. a.); andere Tabellen wie das Kassenbuch
+     verteilen weiter selbst */
+  .table:not(.table-fixed) > :is(thead, tbody) > tr > :is(th, td).actions:last-child {
+    width: 100%;
+  }
+  .table:not(.table-fixed):has(> thead .actions:last-child)
+    > :is(thead, tbody)
+    > tr
+    > :is(th, td):not(.actions) {
+    padding-inline-end: var(--space-6);
+    white-space: nowrap;
+  }
+}
+@container inhalt (min-width: 80rem) {
+  .stack:has(> .card .table):has(> form.card:last-child):not(
+      :is(.card, dialog, .modal, .side-sheet) .stack
+    ) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(24rem, 30rem);
+    grid-auto-flow: dense;
+    gap: var(--space-4);
+    align-items: start;
+  }
+  .stack:has(> .card .table):has(> form.card:last-child) > * {
+    grid-column: 1 / -1;
+  }
+  .stack:has(> .card .table):has(> form.card:last-child) > .card:not(form) {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .stack:has(> .card .table):has(> form.card:last-child) > form.card:last-child {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    position: sticky;
+    top: var(--space-4);
+  }
+  /* in der schmalen Spalte Felder untereinander */
+  .stack:has(> .card .table):has(> form.card:last-child)
+    > form.card:last-child
+    :is(.grid-2, .grid-3, .grid-4, .form-grid) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
