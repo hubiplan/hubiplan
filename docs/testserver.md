@@ -276,6 +276,13 @@ installierte `testplatz`). Andere Projekte: Testbefehl mit `testplatz` starten u
   ändern. Eine neue Migration in einer anderen App lässt alte Migrationstests aus; die
   schon grünen Dateien gibt `scripts/test.sh` in `MIG_AUSLASSEN` an pytest weiter. Vor einem
   Release `TEST_ALLES=1`.
+  Steht die Migration nach einem genannten Stand schon im letzten Release-Tag, ist der Weg
+  ausgerollt: Dann zählen von dieser App nur die Migrationen, die auch im Release stehen
+  (ändert jemand eine davon, läuft der Test wieder), und neue Migrationen danach nicht. Sind
+  alle Stände einer Datei ausgerollt, zählen außerdem Release-Tag und `requirements.txt`
+  statt `settings.py`, `requirements-dev.txt` und der eingebundenen Module. So laufen die
+  langen Tests alter Umzüge (Suchmarken, Rollenart, Namensverschlüsselung) nach einem
+  Release meist nur noch einmal, statt in jedem zweiten Zug.
   `tests/test_migrations.py` prüft, dass jeder Test mit `MigrationExecutor` die Markierung trägt.
 - **Langsame Tests zuerst:** Tests mit `@pytest.mark.langsam` (Migrationstest, Demodaten)
   sammelt pytest zuerst; mit `--maxschedchunk=2` verteilt xdist sie auf verschiedene Worker,

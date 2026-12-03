@@ -595,37 +595,64 @@ if [ "$RUN_BACKEND" = 1 ]; then
     # Migrationstests (@pytest.mark.migration) migrieren hin und zurück und brauchen über ein
     # Drittel der Rechenzeit, der längste allein eine Viertelstunde. Jede Testdatei hat einen
     # eigenen Schlüssel und läuft nur, wenn er noch nicht grün war: die Datei, conftest.py,
-    # factories.py, die von ihr eingebundenen Module, Datenbank-Image und Abhängigkeiten und
-    # die Migrationen der Apps, deren Stände sie nennt („("members", "0022_…")“). Nennt sie
-    # keinen Stand, gilt der ganze Vorlagen-Schlüssel. Neue Migrationen anderer Apps lassen
-    # alte Migrationstests so aus; vor einem Release prüft TEST_ALLES=1 alles.
+    # factories.py und das Datenbank-Image, dazu die Migrationen der Apps, deren Stände sie
+    # nennt („("members", "0022_…")“). Nennt sie keinen Stand, gilt der ganze Vorlagen-Schlüssel
+    # und die von ihr eingebundenen Module. Neue Migrationen anderer Apps lassen alte
+    # Migrationstests so aus; vor einem Release prüft TEST_ALLES=1 alles.
+    # Ausgerollte Stände: Ist die Migration nach einem genannten Stand schon im letzten
+    # Release-Tag, prüft der Test einen Weg, den die Betreiber schon gegangen sind. Dann zählen
+    # von dieser App nur die Migrationen, die auch im Release stehen (wer eine ausgerollte
+    # Migration ändert, löst den Test aus), nicht neue danach. Sind alle Stände der Datei
+    # ausgerollt, zählen Release-Tag und requirements.txt statt settings.py,
+    # requirements-dev.txt und der eingebundenen Module (diese prüfen die schnellen Tests).
+    letztes_release=$(git tag --merged "$REF" --sort=-creatordate --list 'v[0-9]*' 2> /dev/null | head -n1 || true)
     mig_schluessel() {
-        local datei="$1" mods apps
-        # „from a.b import c, d“ → a/b.py, a/b/__init__.py, a/b/c.py, a/b/c (Paket) …;
-        # eingeklammerte Importlisten nehmen vorsichtshalber das ganze Paket a/b.
-        mods=$(git show "$REF:$datei" | grep -E '^(from|import) [a-z_]+' | awk '
-            { m = $2; gsub(/\./, "/", m); print m ".py"; print m "/__init__.py" }
-            $1 == "import" { print m }
-            $1 == "from" && $4 ~ /^\(/ { print m }
-            $1 == "from" && $4 !~ /^\(/ {
-                sub(/^from [^ ]+ import /, ""); n = split($0, teile, ",")
-                for (i = 1; i <= n; i++) {
-                    split(teile[i], w, " "); if (w[1] == "") continue
-                    print m "/" w[1] ".py"; print m "/" w[1]
-                }
-            }' | sed 's#^#backend/#' | sort -u || true)
-        apps=$(git show "$REF:$datei" | grep -oE '\("[a-z_]+", *"[0-9]{4}_[A-Za-z0-9_]*"\)' \
-            | sed -E 's/^\("([a-z_]+)".*/backend\/\1\/migrations/' | sort -u || true)
+        local datei="$1" mods staende app nr naechste mig_dateien="" offen=0
+        staende=$(git show "$REF:$datei" | grep -oE '\("[a-z_]+", *"[0-9]{4}_[A-Za-z0-9_]*"\)' \
+            | sed -E 's/^\("([a-z_]+)", *"([0-9]{4})_.*/\1 \2/' | sort -u || true)
+        while read -r app nr; do
+            [ -n "$app" ] || continue
+            # erste Migration der App nach dem Stand (ohne: der Stand ist das Blatt)
+            naechste=$(git ls-tree --name-only "$REF" -- "backend/$app/migrations/" \
+                | grep -E '/[0-9]{4}_[^/]*\.py$' | awk -F/ -v nr="$nr" 'substr($NF, 1, 4) + 0 > nr + 0' | sort | head -n1 || true)
+            if [ -n "$letztes_release" ] && { [ -z "$naechste" ] \
+                || git cat-file -e "$letztes_release:$naechste" 2> /dev/null; }; then
+                # nur die Migrationen der App, die auch im Release stehen (Inhalt aus REF)
+                mig_dateien+=" $(git ls-tree -r --name-only "$letztes_release" -- "backend/$app/migrations/" | tr '\n' ' ')"
+            else
+                offen=1
+                mig_dateien+=" backend/$app/migrations"
+            fi
+        done <<< "$staende"
+        mods=""
+        if [ -z "$staende" ] || [ "$offen" = 1 ]; then
+            # „from a.b import c, d“ → a/b.py, a/b/__init__.py, a/b/c.py, a/b/c (Paket) …;
+            # eingeklammerte Importlisten nehmen vorsichtshalber das ganze Paket a/b.
+            mods=$(git show "$REF:$datei" | grep -E '^(from|import) [a-z_]+' | awk '
+                { m = $2; gsub(/\./, "/", m); print m ".py"; print m "/__init__.py" }
+                $1 == "import" { print m }
+                $1 == "from" && $4 ~ /^\(/ { print m }
+                $1 == "from" && $4 !~ /^\(/ {
+                    sub(/^from [^ ]+ import /, ""); n = split($0, teile, ",")
+                    for (i = 1; i <= n; i++) {
+                        split(teile[i], w, " "); if (w[1] == "") continue
+                        print m "/" w[1] ".py"; print m "/" w[1]
+                    }
+                }' | sed 's#^#backend/#' | sort -u || true)
+        fi
         # shellcheck disable=SC2086
         {
             printf '%s\n' "$PG_IMAGE"
-            if [ -n "$apps" ]; then
+            if [ -z "$staende" ]; then
+                db_key
+            elif [ "$offen" = 1 ]; then
                 git ls-tree "$REF" -- backend/requirements.txt backend/requirements-dev.txt \
                     backend/config/settings.py 2> /dev/null
-                git ls-tree -r "$REF" -- $apps 2> /dev/null
             else
-                db_key
+                printf 'ausgerollt %s\n' "$letztes_release"
+                git ls-tree "$REF" -- backend/requirements.txt 2> /dev/null
             fi
+            [ -z "$mig_dateien" ] || git ls-tree -r "$REF" -- $mig_dateien 2> /dev/null
             printf '%s\n' "$datei" backend/tests/conftest.py backend/tests/factories.py $mods \
                 | sort -u | xargs git ls-tree "$REF" -- 2> /dev/null
         } | sha256sum | cut -c1-16
