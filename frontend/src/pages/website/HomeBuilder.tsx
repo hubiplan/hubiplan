@@ -3,12 +3,7 @@
 // Abschnitte (Text, Banner, Kacheln …) beliebig oft. Jeder Abschnitt hat Hintergrund und
 // Breite, im Design „Zeitung“ auch die Spalte. Alles landet im Entwurf der Gestaltung (G2).
 import { useState } from 'react'
-import type {
-  HomeKind,
-  HomeSection,
-  SectionOptions,
-  SectionSite,
-} from '../../api/website.ts'
+import type { HomeKind, HomeSection, SectionOptions, SectionSite } from '../../api/website.ts'
 import { confirmDialog } from '../../components/dialog.ts'
 import { Modal } from '../../components/Modal.tsx'
 import { SortHint } from '../../components/Sortable.tsx'
