@@ -1,4 +1,5 @@
 // Pinnwand in der Verwaltung (Verein und Untereinheit): kurze Beiträge an die Mitglieder.
+import { Why } from '../../learning/Aids.tsx'
 import { PERM } from '../../api/orgs.ts'
 import { pinboardApi } from '../../api/pinboard.ts'
 import { PageHeader } from '../../components/PageHeader.tsx'
@@ -34,6 +35,7 @@ function Pinboard({ base }: { base: string }) {
           'Kurze Neuigkeiten für die Mitglieder im Mitgliederbereich und in der App, etwa „Der Bus fährt 10 Minuten später“ oder Bilder vom Fest. Kein Chat: Mitglieder lesen nur.',
         )}
       />
+      <Why k="pinboard_or_circular" />
       {error ? (
         <LoadError message={error} onRetry={reload} />
       ) : !data ? (

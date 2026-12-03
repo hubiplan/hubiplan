@@ -1,5 +1,6 @@
 // Plattform › Sicherheit: Köderdaten. Erfundene Mitglieder im Datenbereich der Plattform,
 // die kein Verein zu sehen bekommt; wer sie benutzt, löst eine Sicherheitsmail aus.
+import { Why } from '../../learning/Aids.tsx'
 import { useState } from 'react'
 import { decoyApi } from '../../api/security.ts'
 import type { DecoyHit, DecoyState } from '../../api/security.ts'
@@ -72,6 +73,7 @@ export function PlatformDecoys() {
   return (
     <div className="card card-wide">
       <h2>{t('Köderdaten')}</h2>
+      <Why k="decoy_data" />
       <p className="muted">
         {t(
           'Ein Köder ist ein erfundenes Mitglied, das zu keinem Verein gehört. Keine Mitgliederliste, keine Auswertung, kein Export und keine App zeigt ihn. In der Datenbank und in jeder Sicherung steht er wie ein echtes Mitglied. Wer Daten an HUBIplan vorbei abgreift, nimmt ihn mit.',

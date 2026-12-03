@@ -1,4 +1,5 @@
 // Ein Training: Angaben, Anwesenheitsliste und Einchecken per QR-Code.
+import { Term, Why } from '../../learning/Aids.tsx'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
@@ -228,7 +229,10 @@ export function SessionDialog({
           />
           {options.shooting_enabled && (
             <fieldset className="stack-sm training-shooting">
-              <legend>{t('Schießbuch')}</legend>
+              <legend>
+                <Term k="shooting_log">{t('Schießbuch')}</Term>
+              </legend>
+              <Why k="training_shooting_entry" />
               <Checkbox
                 label={t('Schießtermin: Anwesende bekommen einen Eintrag im Schießbuch')}
                 checked={form.shooting}
@@ -495,6 +499,7 @@ function CheckinCard({
   return (
     <section className="card stack-sm">
       <h3>{t('Einchecken per QR-Code')}</h3>
+      <Why k="training_checkin" />
       <p className="muted small">
         {t(
           'Mitglieder scannen den Code mit der HUBIplan-App oder der Handykamera. Der Code wechselt alle 30 Sekunden.',

@@ -1,3 +1,4 @@
+import { Why } from '../../learning/Aids.tsx'
 import { useState } from 'react'
 import type {
   ApiAccessInput,
@@ -178,6 +179,7 @@ export function AccessForm({
       )}
       <fieldset className="stack-sm">
         <legend>{t('Was der Zugang lesen darf')}</legend>
+        <Why k="api_scopes" />
         {list.scopes.filter((s) => !s.write).map(scopeRow)}
         {errors.scopes && <small className="field-error">{errors.scopes}</small>}
       </fieldset>
@@ -244,6 +246,7 @@ export function AccessForm({
       {personal && (
         <fieldset className="stack-sm">
           <legend>{t('Empfänger und Rechtsgrundlage')}</legend>
+          <Why k="api_legal_basis" />
           <p className="muted small">
             {t(
               'Dieser Zugang gibt Personendaten heraus. Dafür braucht es einen benannten Empfänger und eine Rechtsgrundlage. Jeder Abruf wird protokolliert.',

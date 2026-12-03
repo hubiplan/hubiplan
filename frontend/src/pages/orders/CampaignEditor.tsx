@@ -1,3 +1,4 @@
+import { Why } from '../../learning/Aids.tsx'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { ordersApi } from '../../api/orders.ts'
@@ -171,6 +172,7 @@ export function CampaignEditor({
         checked={clubPays}
         onChange={setClubPays}
       />
+      <Why k="orders_club_pays" />
       {!clubPays && list.categories.length > 0 && (
         <label className="field">
           <span>{t('Kategorie für Rechnungen (optional)')}</span>
