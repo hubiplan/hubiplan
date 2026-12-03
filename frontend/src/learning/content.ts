@@ -165,6 +165,10 @@ const SOURCES_DATA = {
     full: 'Bundesreisekostengesetz (BRKG) vom 26. Mai 2005 (BGBl. I S. 1418), in der jeweils geltenden Fassung.',
     url: 'https://www.gesetze-im-internet.de/brkg_2005/',
   },
+  waffg: {
+    full: 'Waffengesetz (WaffG) vom 11. Oktober 2002 (BGBl. I S. 3970, 4592; 2003 I S. 1957), in der jeweils geltenden Fassung.',
+    url: 'https://www.gesetze-im-internet.de/waffg_2002/',
+  },
 } satisfies Record<string, Source>
 
 export type SourceKey = keyof typeof SOURCES_DATA
@@ -212,6 +216,10 @@ export type Feature =
   | 'music'
   | 'docs'
   | 'expenses'
+  | 'training'
+  | 'orders'
+  | 'pinboard'
+  | 'api'
 
 export interface Decision {
   title: Text
@@ -1636,6 +1644,98 @@ const DECISIONS_DATA = {
     place: d('Meldungen → Ausschreibung → Angaben je Person'),
     phase: 'competitions',
   },
+  orders_club_pays: {
+    title: d('Bezahlt der Verein oder jedes Mitglied?'),
+    text: d(
+      'Zahlt der Verein, sehen Mitglieder keine Preise und es entstehen keine Rechnungen, etwa bei gestellter Vereinskleidung. Zahlt jedes Mitglied selbst, legst du nach der Frist Rechnungen an. Entscheide das vor dem Freigeben, denn Mitglieder bestellen anders, wenn sie den Preis sehen.',
+    ),
+    sources: [],
+    place: d('Bestellungen → Sammelbestellung'),
+    phase: 'organizing',
+    feature: 'orders',
+  },
+  pinboard_or_circular: {
+    title: d('Pinnwand oder Rundschreiben?'),
+    text: d(
+      'Die Pinnwand ist für kurze Hinweise und erreicht nur Mitglieder, die in die App oder den Mitgliederbereich schauen. Ein Rundschreiben geht per E-Mail oder Brief an alle, und der Versand lässt sich belegen. Nimm für Einladungen, Fristen und alles Verbindliche das Rundschreiben.',
+    ),
+    sources: [],
+    place: d('Pinnwand'),
+    phase: 'communication',
+    basic: true,
+    feature: 'pinboard',
+  },
+  training_shooting_entry: {
+    title: d('Wann zählt ein Training fürs Schießbuch?'),
+    text: d(
+      'Für das waffenrechtliche Bedürfnis weist ein Sportschütze regelmäßiges Schießen mit erlaubnispflichtigen Waffen nach (§ 14 Abs. 3 und 4 WaffG). Markiere deshalb nur Trainings als Schießtermin, bei denen wirklich mit solchen Waffen geschossen wird. Wer sich selbst per QR-Code anmeldet, zählt erst, wenn die Aufsicht den Eintrag bestätigt.',
+    ),
+    sources: ['waffg'],
+    place: d('Training → Schießbuch'),
+    phase: 'organizing',
+    basic: true,
+    feature: 'shooting',
+  },
+  training_checkin: {
+    title: d('Liste abhaken oder per QR-Code einchecken?'),
+    text: d(
+      'Beim Einchecken scannen Mitglieder einen Code, der alle 30 Sekunden wechselt; ein weitergeschicktes Foto nützt deshalb niemandem. Das spart dir das Abhaken, setzt aber bei jedem Mitglied ein Handy voraus. Wer keines dabeihat, den hakst du weiter von Hand ab.',
+    ),
+    sources: [],
+    place: d('Training → Anwesenheit'),
+    phase: 'organizing',
+    feature: 'training',
+  },
+  api_scopes: {
+    title: d('Was soll das andere Programm lesen dürfen?'),
+    text: d(
+      'Jeder angekreuzte Bereich verlässt HUBIplan und liegt dann beim Empfänger. Kreuze nur an, was das Programm für seinen Zweck braucht (Art. 5 Abs. 1 lit. c DSGVO). Je weniger ein Zugang darf, desto kleiner ist der Schaden, wenn der Schlüssel in falsche Hände gerät.',
+    ),
+    sources: ['dsgvo'],
+    place: d('Einstellungen → API-Zugänge'),
+    phase: 'privacy',
+    feature: 'api',
+  },
+  api_legal_basis: {
+    title: d('Warum braucht der Zugang eine Rechtsgrundlage?'),
+    text: d(
+      'Gibt der Verein Personendaten an Dritte, braucht er dafür eine Rechtsgrundlage, etwa die Mitgliedschaft, ein berechtigtes Interesse oder eine Einwilligung (Art. 6 Abs. 1 DSGVO). Mit Empfänger und Rechtsgrundlage belegst du später, warum die Daten herausgingen. HUBIplan protokolliert dazu jeden Abruf.',
+    ),
+    sources: ['dsgvo'],
+    place: d('Einstellungen → API-Zugänge → Empfänger und Rechtsgrundlage'),
+    phase: 'privacy',
+    basic: true,
+    feature: 'api',
+  },
+  decoy_data: {
+    title: d('Wozu erfundene Mitglieder als Köder?'),
+    text: d(
+      'Ein Köder steht nur in der Datenbank und in den Sicherungen; keine Liste und kein Export zeigt ihn. Wird seine Adresse benutzt, hat jemand die Daten an HUBIplan vorbei abgegriffen, etwa aus einer gestohlenen Sicherung. So erfährst du von einem Datenabfluss, den sonst niemand bemerkt.',
+    ),
+    sources: [],
+    place: d('Plattform → Sicherheit → Köderdaten'),
+    phase: 'privacy',
+    feature: 'platform',
+  },
+  greetings_approval: {
+    title: d('Glückwünsche von selbst versenden oder erst freigeben?'),
+    text: d(
+      'Von selbst gehen Glückwünsche pünktlich hinaus, auch wenn im Vorstand gerade niemand Zeit hat. Mit Freigabe geht nichts hinaus, bevor jemand hingesehen hat, etwa nach einem Trauerfall in der Familie. Dafür bleibt ein Glückwunsch liegen, wenn an dem Tag niemand freigibt.',
+    ),
+    sources: [],
+    place: d('Rundschreiben → Glückwünsche → Einstellung'),
+    phase: 'communication',
+    feature: 'circulars',
+  },
+  menu_layout: {
+    title: d('Menü umbauen oder beim Standard bleiben?'),
+    text: d(
+      'Die Anordnung gilt für alle in deiner Einheit, nicht nur für dich. Ein eigenes Menü passt besser zum Verein, aber die Anleitungen der Hilfe nennen die Wege des Standards. Ändere deshalb wenig und sag den anderen Bescheid; „Standard wiederherstellen“ macht alles rückgängig.',
+    ),
+    sources: [],
+    place: d('Einstellungen → Menü'),
+    phase: 'setup',
+  },
 } satisfies Record<string, Decision>
 
 export type DecisionKey = keyof typeof DECISIONS_DATA
@@ -3058,6 +3158,18 @@ const TERMS_DATA = {
     ),
     sources: [],
     section: 'members',
+  },
+  shooting_log: {
+    name: d('Schießbuch'),
+    meaning: d(
+      'Liste der Schießtermine eines Mitglieds mit Datum, Disziplin und Waffenart. Aus den bestätigten Einträgen entsteht der Nachweis des regelmäßigen Schießens für das waffenrechtliche Bedürfnis (§ 14 WaffG).',
+    ),
+    example: d(
+      'Beispiel: 18 bestätigte Termine in den letzten 12 Monaten genügen für den Erwerb, auch wenn in einem Monat keiner dabei war.',
+    ),
+    sources: ['waffg'],
+    section: 'competitions',
+    feature: 'shooting',
   },
 } satisfies Record<string, TermEntry>
 

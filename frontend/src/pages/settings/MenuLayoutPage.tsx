@@ -1,6 +1,7 @@
 // Einstellungen › Menü: Hauptmenüpunkte und Menüpunkte frei anordnen
 // (konzepte/menue-frei-anordnen.md). Die Anordnung gilt für alle in der Einheit und bestimmt nur
 // den Ort im Menü; was jemand sieht, entscheiden weiter Module und Rechte.
+import { Why } from '../../learning/Aids.tsx'
 import { useState } from 'react'
 import type { DragEvent } from 'react'
 import { orgApi, PERM } from '../../api/orgs.ts'
@@ -208,6 +209,7 @@ export function MenuLayoutPage() {
           'Legt fest, welche Hauptmenüpunkte es gibt und wo jeder Menüpunkt steht. Ein Menüpunkt kann auch selbst Hauptmenüpunkt sein. Die Anordnung gilt für alle in eurer Einheit; wer was sieht, entscheiden weiter Module und Rollen.',
         )}
       </p>
+      <Why k="menu_layout" />
       {message && <Alert kind={message.kind}>{message.text}</Alert>}
       <div className="menu-layout">
         <ol className="menu-layout-areas">

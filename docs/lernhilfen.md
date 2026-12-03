@@ -18,7 +18,8 @@ angemeldete Bearbeitende, nicht im Mitgliederbereich und nicht auf öffentlichen
 
 Hilfen zu Funktionen, die eine Einheit nicht freigeschaltet hat (Beiträge, Finanzen,
 Steuern & Gemeinnützigkeit, Termine, Versammlungen, Helferdienste, Material, Belegung,
-Webseite, Wettbewerbe, Rundschreiben, Musik, Dokumente), erscheinen weder an der Stelle noch im Glossar.
+Webseite, Wettbewerbe, Rundschreiben, Musik, Dokumente, Training, Bestellungen, Pinnwand,
+API für andere Programme), erscheinen weder an der Stelle noch im Glossar.
 
 ## Schalter und Ausblenden
 

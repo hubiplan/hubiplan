@@ -1,6 +1,7 @@
 // Rundschreiben › Glückwünsche: Geburtstage und Mitgliedsjubiläen automatisch gratulieren.
 // Einige Tage vorher entsteht ein Entwurf (Briefe drucken), am Tag geht er per App oder
 // Mail hinaus, von selbst oder nach Freigabe. Mitglieder können widersprechen.
+import { Why } from '../../learning/Aids.tsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ApiError, changedOnly } from '../../api/client.ts'
@@ -317,6 +318,7 @@ export function GreetingsArea({ orgId }: { orgId: number }) {
             <option value="auto">{t('am Tag von selbst')}</option>
             <option value="approval">{t('erst nach Freigabe durch den Vorstand')}</option>
           </SelectField>
+          <Why k="greetings_approval" />
           <Field
             label={t('Entwurf so viele Tage vorher')}
             hint={t('damit Briefe rechtzeitig gedruckt werden können')}
