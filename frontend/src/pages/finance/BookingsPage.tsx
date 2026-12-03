@@ -27,17 +27,15 @@ import {
 import { BookingForm } from './BookingForm.tsx'
 import { KIND_LABEL } from './bookingsHelpers.ts'
 import { BookingRow } from './BookingRow.tsx'
-
-const KIND_PARAM: Record<BookingKind, string> = {
-  income: 'einnahme',
-  expense: 'ausgabe',
-  transfer: 'umbuchung',
-}
-const NEW_KIND: Record<string, BookingKind> = {
-  einnahme: 'income',
-  ausgabe: 'expense',
-  umbuchung: 'transfer',
-}
+import {
+  detailValue,
+  filterChipLabels,
+  filterFromParams,
+  filterValues,
+  parseDetail,
+  withFilter,
+  withFilters,
+} from './bookingsFilter.ts'
 
 export function BookingsPage() {
   const org = useActiveOrg()
@@ -62,24 +60,12 @@ export function BookingsPage() {
   const detail = useDetailParam('buchung')
   const [loaded, setLoaded] = useState<Booking | null>(null)
   const [missing, setMissing] = useState<string | null>(null)
-  const openedId = detail.value && /^\d+$/.test(detail.value) ? Number(detail.value) : null
-  const newKind = detail.value?.startsWith('neu-') ? NEW_KIND[detail.value.slice(4)] : undefined
+  const { openedId, newKind } = parseDetail(detail.value)
   const [version, setVersion] = useState(0)
   const [notice, setNotice] = useState<string | null>(null)
 
-  const year = params.get('jahr') ?? (settings.data ? String(settings.data.current_year) : '')
-  const filter: BookingFilter = {
-    jahr: year,
-    konto: params.get('konto') ?? '',
-    kategorie: params.get('kategorie') ?? '',
-    art: params.get('art') ?? '',
-    bereich: params.get('bereich') ?? '',
-    suche: params.get('suche') ?? '',
-    partner: params.get('partner') ?? '',
-    ohne_beleg: params.get('ohne_beleg') === '1',
-    veranstaltung: params.get('veranstaltung') ?? '',
-    page: Number(params.get('seite') ?? 1),
-  }
+  const filter: BookingFilter = filterFromParams(params, settings.data?.current_year)
+  const year = filter.jahr ?? ''
   const filterKey = JSON.stringify(filter)
 
   const {
@@ -99,93 +85,27 @@ export function BookingsPage() {
   function setEditing(b: Booking | BookingKind | null, replace = false) {
     if (b === null) return detail.close()
     if (typeof b !== 'string') setLoaded(b)
-    const v = typeof b === 'string' ? `neu-${KIND_PARAM[b]}` : String(b.id)
+    const v = detailValue(b)
     if (replace) detail.replace(v)
     else detail.open(v)
   }
 
-  // Gesetzte Filter als Chips und gemerkte Ansichten (Web-Oberfläche, Listen-Bausteine);
-  // das Geschäftsjahr bleibt außen vor, damit eine Ansicht in jedem Jahr passt
-  const FILTER_KEYS = [
-    'suche',
-    'partner',
-    'konto',
-    'kategorie',
-    'art',
-    'bereich',
-    'veranstaltung',
-    'ohne_beleg',
-  ] as const
-  const filterParams: Record<string, string> = Object.fromEntries(
-    FILTER_KEYS.map((k) => [k, params.get(k) ?? '']),
-  )
+  // Gesetzte Filter als Chips und gemerkte Ansichten (Web-Oberfläche, Listen-Bausteine)
+  const filterParams = filterValues(params)
   function applyFilters(v: Record<string, string>) {
-    const next = new URLSearchParams(params)
-    for (const k of FILTER_KEYS) {
-      if (v[k]) next.set(k, v[k])
-      else next.delete(k)
-    }
-    next.delete('seite')
-    setParams(next, { replace: true })
+    setParams(withFilters(params, v), { replace: true })
     setSearch(v.suche ?? '')
     setPartner(v.partner ?? '')
   }
-  const remove = (key: string) => () => applyFilters({ ...filterParams, [key]: '' })
-  const chips: ActiveFilter[] = []
-  if (filter.suche)
-    chips.push({ key: 'suche', label: `${t('Suche')}: ${filter.suche}`, onRemove: remove('suche') })
-  if (filter.partner)
-    chips.push({
-      key: 'partner',
-      label: `${t('Empfänger/Zahler')}: ${filter.partner}`,
-      onRemove: remove('partner'),
-    })
-  if (filter.konto)
-    chips.push({
-      key: 'konto',
-      label: `${t('Konto')}: ${accounts.data?.find((a) => String(a.id) === filter.konto)?.name ?? '…'}`,
-      onRemove: remove('konto'),
-    })
-  if (filter.kategorie)
-    chips.push({
-      key: 'kategorie',
-      label: `${t('Kategorie')}: ${categories.data?.find((c) => String(c.id) === filter.kategorie)?.name ?? '…'}`,
-      onRemove: remove('kategorie'),
-    })
-  if (filter.art)
-    chips.push({
-      key: 'art',
-      label: `${t('Art')}: ${KIND_LABEL[filter.art as BookingKind] ?? filter.art}`,
-      onRemove: remove('art'),
-    })
-  if (filter.bereich)
-    chips.push({
-      key: 'bereich',
-      label:
-        filter.bereich === '-'
-          ? `${t('steuerlicher Bereich')}: ${t('ohne Zuordnung')}`
-          : `${t('steuerlicher Bereich')}: ${settings.data?.tax_areas.find((a) => a.value === filter.bereich)?.label ?? filter.bereich}`,
-      onRemove: remove('bereich'),
-    })
-  if (filter.veranstaltung)
-    chips.push({
-      key: 'veranstaltung',
-      label:
-        filter.veranstaltung === '-'
-          ? t('ohne Veranstaltung')
-          : `${t('Veranstaltung')}: ${projects.data?.find((p) => String(p.id) === filter.veranstaltung)?.name ?? '…'}`,
-      onRemove: remove('veranstaltung'),
-    })
-  if (filter.ohne_beleg)
-    chips.push({ key: 'ohne_beleg', label: t('ohne Beleg'), onRemove: remove('ohne_beleg') })
+  const chips: ActiveFilter[] = filterChipLabels(filter, {
+    accounts: accounts.data,
+    categories: categories.data,
+    taxAreas: settings.data?.tax_areas,
+    projects: projects.data,
+  }).map((c) => ({ ...c, onRemove: () => applyFilters({ ...filterParams, [c.key]: '' }) }))
 
   function setFilter(key: string, value: string) {
-    const next = new URLSearchParams(params)
-    if (value) next.set(key, value)
-    else next.delete(key)
-    // Neue Filter beginnen auf Seite 1; Blättern selbst behält die Seite
-    if (key !== 'seite') next.delete('seite')
-    setParams(next, { replace: true })
+    setParams(withFilter(params, key, value), { replace: true })
   }
 
   useEffect(() => {
