@@ -709,8 +709,24 @@ button.tab.active {
 
 /* --- App-Rahmen: Kopfzeile, linke Navigation, Inhalt --- */
 
+/* Große Bildschirme (Ralf 03.12.2026, Variante G2): Die ganze Oberfläche samt Kopfleiste und
+   Menü steht als Block von höchstens --shell-max mittig; außen ein leicht abgesetzter Rand.
+   Unterhalb von --shell-max (Laptops, 1440–1760 px) ändert sich nichts. */
+html:has(.app-shell) {
+  background: color-mix(in srgb, var(--color-bg) 93%, var(--color-text));
+  /* Platz für die Bildlaufleiste immer freihalten: sonst rückte der mittige Block auf Seiten mit
+     und ohne Bildlauf um die halbe Leistenbreite hin und her (Ralf: Menü darf nicht springen) */
+  scrollbar-gutter: stable;
+}
+
 .app-shell {
   min-height: 100vh;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  background: var(--color-bg);
+  box-shadow:
+    -1px 0 0 var(--color-border),
+    1px 0 0 var(--color-border);
   display: grid;
   grid-template-columns: var(--sidebar-width) 1fr;
   grid-template-rows: auto 1fr;
@@ -5996,7 +6012,6 @@ label:has(> .file-input:focus-visible) {
    belegt so viele Zeilen, wie sein Inhalt oder seine eingestellte Höhe braucht, und rutscht in
    die nächste freie Lücke; die Reihenfolge bleibt. Auf schmalen Bildschirmen untereinander. */
 .home-grid {
-  max-width: 80rem;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -6013,6 +6028,11 @@ label:has(> .file-input:focus-visible) {
   .home-grid > .home-block {
     grid-column: span var(--home-cols, 6);
     grid-row: span var(--home-span, 1);
+  }
+  /* Breites Raster (HomeBoard, DRITTEL_AB): halbe Blöcke als Drittel, damit auf großen
+     Bildschirmen drei Spalten nebeneinander stehen statt zwei sehr breiter (Ralf 03.12.2026) */
+  .home-grid-drittel > .home-block[data-cols='6'] {
+    grid-column: span 4;
   }
   /* Eingestellte Höhe gilt für den Inhalt (ohne Leiste beim Anpassen); er rollt in der Karte */
   .home-block-fixed .home-block-content {
@@ -6034,7 +6054,6 @@ label:has(> .file-input:focus-visible) {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: 80rem;
 }
 .home-grid + .home-board-extra {
   margin-top: var(--space-4);
@@ -6054,7 +6073,6 @@ label:has(> .file-input:focus-visible) {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-4);
-  max-width: 80rem;
   margin-bottom: var(--space-4);
 }
 .home-board-head > p {
@@ -8119,7 +8137,8 @@ html {
 .side-sheet {
   position: fixed;
   top: var(--topbar-height, 3.5rem);
-  right: 0;
+  /* am rechten Rand der Oberfläche, auch wenn sie auf großen Bildschirmen mittig steht */
+  right: max(0px, calc((100% - var(--shell-max)) / 2));
   bottom: 0;
   z-index: 30;
   display: flex;

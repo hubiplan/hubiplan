@@ -100,7 +100,7 @@ describe('W-20 Bausteine', () => {
     expect(screen.getByText('Seite 1 von 3')).toBeInTheDocument()
   })
 
-  it('CSS nutzt nur die drei Umbruchbreiten', () => {
+  it('CSS nutzt nur die festen Umbruchbreiten', () => {
     const allowed = new Set<string>(BREAKPOINTS)
     const found: string[] = []
     for (const [file, text] of Object.entries(CSS)) {

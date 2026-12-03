@@ -46,7 +46,8 @@
 .help-panel {
   position: fixed;
   top: 0;
-  right: 0;
+  /* am rechten Rand der Oberfläche, auch wenn sie auf großen Bildschirmen mittig steht */
+  right: max(0px, calc((100% - var(--shell-max)) / 2));
   bottom: 0;
   z-index: 60;
   width: min(26rem, 100vw);
