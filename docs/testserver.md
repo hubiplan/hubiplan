@@ -67,7 +67,10 @@ scripts/zug.sh --fertig      # warten, bis der grüne Stand in main ist
    mit `scripts/test.sh` aus genau diesem Stand, nicht aus dem Klon, in dem der Zug gestartet
    wurde (`ZUG_TEST=<Pfad>` wählt ein anderes Skript); Vorlauf der geänderten Testdateien zuerst. Warten weitere PRs, fahren
    bis zu drei zusammen (`ZUG_BUENDEL`); ein PR mit Migrationen fährt allein. Ist ein Bündel rot,
-   fährt der erste PR allein weiter, die anderen danach.
+   fährt der erste PR allein weiter, die anderen danach. Jeder Testschritt (Aufbau, Test, Abbau)
+   hat eine Zeitgrenze: 10 Minuten, Migrationstests 40 Minuten (`TEST_ZEITGRENZE`,
+   `TEST_ZEITGRENZE_MIGRATION`, 0 schaltet ab). Ein hängender Test wird so rot, statt den Zug
+   stundenlang zu halten.
 3. **Grün:** Der Zug nennt die PRs in ihrer Reihenfolge. Der Thread, der den Lauf gestartet hat,
    mergt sie **sofort** auf GitHub, genau in dieser Reihenfolge und je mit „Create a merge commit“.
    Der Zug hält seinen Platz so lange (höchstens 30 Minuten, `ZUG_WARTEN`), damit niemand
