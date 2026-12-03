@@ -8,6 +8,7 @@ und Verfall unbezahlter Anmeldungen.
 from __future__ import annotations
 
 import datetime
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
 
@@ -605,11 +606,20 @@ def register(
     return reg
 
 
+# Wer auf eine neue Anmeldung reagiert (Rundschreiben: Infoschreiben an Nachzügler, A5);
+# Anmeldung in der apps.py des höheren Bereichs
+_on_registered: dict[str, Callable] = {}
+
+
+def register_on_registered(name: str, fn: Callable) -> None:
+    """``fn(registration_id)`` läuft nach dem Commit einer neuen Anmeldung."""
+    _on_registered[name] = fn
+
+
 def _latecomer(pk: int) -> None:
     """Spätere Anmeldung: schon verschickte Infoschreiben mitschicken (A5)."""
-    from circulars.services import send_to_latecomer
-
-    send_to_latecomer(pk)
+    for fn in _on_registered.values():
+        fn(pk)
 
 
 def _language(org) -> str:

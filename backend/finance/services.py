@@ -737,15 +737,22 @@ def renumber(org, year: int) -> int:
     return len(changed)
 
 
+# Aufbewahrungspflichtige Bestände höherer Bereiche (Rechnungen, Auslagen); Anmeldung in
+# deren apps.py: fn(unit) -> [(Abfrage, Bezeichnung), …]
+_records: dict[str, Callable] = {}
+
+
+def register_records(name: str, fn: Callable) -> None:
+    _records[name] = fn
+
+
 def finance_records_of(unit) -> str:
     """Grund, warum eine Einheit wegen ihrer Finanzdaten nicht gelöscht werden darf ("" = keiner).
 
     Buchungen, Belege und Rechnungen sind aufbewahrungspflichtig (§ 147 AO). Beim Löschen
     der Einheit würden ihre eigenen Finanzdaten mitgelöscht und Zuordnungen in den Büchern
     des Vereins verloren gehen."""
-    from billing.models import DebitRun, Dunning, IncomingInvoice, Invoice
     from core.tenancy import rls_bypass
-    from expenses.models import ExpenseClaim
 
     from .models import (
         BankStatement,
@@ -762,25 +769,20 @@ def finance_records_of(unit) -> str:
     checks = [
         (Booking.objects.filter(organization=unit), "Buchungen"),
         (Booking.objects.filter(department=unit), "zugeordnete Buchungen"),
-        (Invoice.objects.filter(organization=unit), "Rechnungen"),
-        (Invoice.objects.filter(department=unit), "zugeordnete Rechnungen"),
-        (DebitRun.objects.filter(organization=unit), "Lastschriftläufe"),
         (CashReceipt.objects.filter(organization=unit), "Quittungen"),
         (Donation.objects.filter(organization=unit), "Zuwendungen"),
         (DonationStatement.objects.filter(organization=unit), "Zuwendungsbestätigungen"),
         (BankStatement.objects.filter(organization=unit), "Kontoauszüge"),
         (YearClosing.objects.filter(organization=unit), "Jahresabschlüsse"),
         # Sicherheitsprüfung 26.11.2026, B-M05: weitere aufbewahrungspflichtige Unterlagen
-        (Dunning.objects.filter(organization=unit), "Mahnungen"),
-        (IncomingInvoice.objects.filter(organization=unit), "Eingangsrechnungen"),
         (CashCount.objects.filter(organization=unit), "Kassenzählungen"),
         (CashAudit.objects.filter(organization=unit), "Kassenprüfungen"),
         (ReserveMovement.objects.filter(organization=unit), "Rücklagen"),
         (Budget.objects.filter(organization=unit), "Haushaltspläne"),
         (BudgetLine.objects.filter(department=unit), "Zeilen im Haushaltsplan"),
-        (ExpenseClaim.objects.filter(organization=unit), "Auslagen"),
-        (ExpenseClaim.objects.filter(department=unit), "zugeordnete Auslagen"),
     ]
+    for fn in _records.values():
+        checks += fn(unit)
     with rls_bypass():
         return next((label for qs, label in checks if qs.exists()), "")
 

@@ -320,6 +320,16 @@ def _scalar(field_type: str, value) -> str:
     return str(value)
 
 
+# Titel aus den Wettbewerben je Mitgliedschaft (Anmeldung in competitions/apps.py)
+_titles: Callable = lambda org, membership_ids: {}  # noqa: E731
+
+
+def register_titles(fn: Callable) -> None:
+    """``fn(org, membership_ids) -> {membership_id: "Vereinsmeister: 2019, 2023"}``"""
+    global _titles
+    _titles = fn
+
+
 def member_data(org: Organization, filters: dict) -> list[dict]:
     qs = filter_members(member_queryset(org), filters, org)
     rows = member_rows(list(qs), org, full_names=True)
@@ -332,9 +342,7 @@ def member_data(org: Organization, filters: dict) -> list[dict]:
     reigns = reigns_by_person(org, person_ids.values())
     titles = {}
     if "competitions" in (org.enabled_modules or []):
-        from competitions.awards import title_summary
-
-        titles = title_summary(org, list(person_ids.keys()))
+        titles = _titles(org, list(person_ids.keys()))
     org_ids = [r["id"] for r in rows if r.get("kind") == "organization"]
     contacts = contact_rows(org, org_ids) if org_ids else {}
     legal = (

@@ -62,9 +62,9 @@ def rule(org) -> Obligation | None:
 
 def after_release(meeting, user):
     """Aufgabe anlegen, wenn das freigegebene Protokoll eine Vorstandswahl enthält."""
-    from meetings.models import Resolution
-
     org = meeting.organization
+    # Beschlüsse über den Verweis am Protokoll, ohne die Protokolle zu importieren
+    Resolution = meeting.resolutions.model
     if meeting.department_id is not None or not module_on(org, MODULE):
         return None
     offices = board_offices(org)

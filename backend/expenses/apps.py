@@ -8,7 +8,9 @@ class ExpensesConfig(AppConfig):
 
     def ready(self):
         # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, offene Aufgaben, Aufbewahrung)
-        from . import auskunft, loeschung, net_assets, open_tasks, retention
+        from . import auskunft, finanzdaten, loeschung, net_assets, open_tasks, retention
+
+        finanzdaten.register()
 
         auskunft.register()
         loeschung.register()

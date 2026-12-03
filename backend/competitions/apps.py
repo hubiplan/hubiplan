@@ -15,6 +15,12 @@ class CompetitionsConfig(AppConfig):
         from organizations import facts
 
         facts.register("competitions.facilities", _facilities)
+        from exchange import export
+
+        from .awards import title_summary
+
+        # Spalte „Wettbewerbstitel“ der Mitgliederliste
+        export.register_titles(title_summary)
 
 
 def _facilities() -> set[str]:

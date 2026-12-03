@@ -10,7 +10,17 @@ class BillingConfig(AppConfig):
         from documents import speicher
 
         speicher.register_usage("billing", "billing.PartnerDocument")
-        from . import auskunft, gobd_export, loeschung, net_assets, open_tasks, retention
+        from . import (
+            auskunft,
+            finanzdaten,
+            gobd_export,
+            loeschung,
+            net_assets,
+            open_tasks,
+            retention,
+        )
+
+        finanzdaten.register()
 
         auskunft.register()
         gobd_export.register()

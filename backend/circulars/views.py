@@ -1412,9 +1412,9 @@ class PortalCircularSettingsView(PortalCircularMixin, APIView):
 
 
 def greetings_active(club) -> bool:
-    from greetings.models import GreetingSettings
-
-    s = GreetingSettings.objects.filter(organization=club).first()
+    # Glückwunsch-Einstellungen über den Verweis an der Einheit, ohne sie zu importieren
+    model = type(club)._meta.get_field("greeting_settings").related_model
+    s = model.objects.filter(organization=club).first()
     return bool(s and s.active)
 
 

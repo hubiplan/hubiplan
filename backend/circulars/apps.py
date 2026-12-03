@@ -17,6 +17,12 @@ class CircularsConfig(AppConfig):
         from .services import pending_recipients
 
         rate.register_pending(pending_recipients)
+        from registrations import services as registrations
+
+        from .services import send_to_latecomer
+
+        # Spätere Anmeldung: schon verschickte Infoschreiben mitschicken (A5)
+        registrations.register_on_registered("circulars", send_to_latecomer)
 
         from organizations import facts
 

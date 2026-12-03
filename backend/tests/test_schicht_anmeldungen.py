@@ -267,3 +267,23 @@ def test_angaben_zum_wettbewerb_sind_angemeldet():
     from competitions import angaben
 
     assert set(angaben._details) == {"from_call"}
+
+
+def test_wettbewerbstitel_der_mitgliederliste_sind_angemeldet():
+    from competitions.awards import title_summary
+    from exchange import export
+
+    assert export._titles is title_summary
+
+
+def test_nachzuegler_bekommen_infoschreiben_ueber_anmeldung():
+    from registrations import services
+
+    assert set(services._on_registered) == {"circulars"}
+
+
+def test_finanzdaten_hoeherer_bereiche_sperren_das_loeschen():
+    # Fehlte einer, ließe sich eine Einheit mit Rechnungen oder Auslagen löschen (§ 147 AO)
+    from finance import services
+
+    assert set(services._records) == {"billing", "expenses"}
