@@ -19,7 +19,9 @@ function regel(css: string, selektor: string): string {
 
 describe('Oberfläche als mittiger Block', () => {
   it('Block mit fester Höchstbreite, mittig', () => {
-    expect(theme).toMatch(/--shell-max:\s*\d+(\.\d+)?rem;/)
+    expect(theme).toMatch(/--shell-max:\s*100rem;/)
+    // zweite Stufe nur nach Fensterbreite, nie je Seite
+    expect(theme).toMatch(/@media \(min-width: 140rem\) \{\s*:root \{\s*--shell-max: 130rem;/)
     const shell = regel(index, '.app-shell')
     expect(shell).toContain('max-width: var(--shell-max)')
     expect(shell).toContain('margin-inline: auto')
@@ -39,8 +41,9 @@ describe('Oberfläche als mittiger Block', () => {
     expect(regel(index, ".home-grid-drittel > .home-block[data-cols='6']")).toContain(
       'grid-column: span 4',
     )
-    // drei Spalten mit je mindestens etwa 26 rem
-    expect(DRITTEL_AB).toBeGreaterThanOrEqual(78)
+    // erste Stufe (100rem) bleibt zweispaltig, erst die zweite (130rem) zeigt Drittel
+    expect(DRITTEL_AB).toBeGreaterThan(100 - 6.75 - 3)
+    expect(DRITTEL_AB).toBeLessThanOrEqual(130 - 6.75 - 13.75 - 3)
   })
 
   it('Startseite ohne eigene Höchstbreite (der Block regelt die Breite)', () => {

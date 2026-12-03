@@ -103,8 +103,10 @@
   --sidebar-active-bg: rgba(255, 255, 255, 0.12);
   --sidebar-width: 15rem;
   /* Große Bildschirme (Ralf 03.12.2026, Variante G2): Kopfleiste, Menü und Inhalt bilden einen
-     Block bis zu dieser Breite, der mittig steht; der Rand liegt außerhalb der Oberfläche */
-  --shell-max: 110rem;
+     Block bis zu dieser Breite, der mittig steht; der Rand liegt außerhalb der Oberfläche.
+     Zwei Stufen nur nach Fensterbreite (unten): 100rem mit zwei Spalten auf der Startseite,
+     ab 140rem Fenster 130rem mit drei Spalten */
+  --shell-max: 100rem;
   /* Rahmen der Web-Oberfläche: Bereichsleiste in Vereinsfarbe, daneben das helle Bereichsmenü */
   --rail-width: 6.75rem;
   --area-menu-width: 13.75rem;
@@ -201,4 +203,11 @@
   padding: 0.25rem;
   border-radius: var(--radius);
   background: repeating-conic-gradient(#111614 0% 25%, #1a201d 0% 50%) 50% / 16px 16px;
+}
+
+/* Zweite Stufe des mittigen Blocks (große Bildschirme, Ralf 03.12.2026): ab 2240 px Fenster */
+@media (min-width: 140rem) {
+  :root {
+    --shell-max: 130rem;
+  }
 }

@@ -45,7 +45,7 @@ const KEY_ROWS = 4
 /** Breiten zur Auswahl: ¼, ⅓, ½, ⅔, ¾, ganz */
 const WIDTHS = [3, 4, 6, 8, 9, 12]
 /** Ab dieser Rasterbreite (rem) stehen halbe Blöcke als Drittel (große Bildschirme, Ralf 03.12.2026) */
-export const DRITTEL_AB = 84
+export const DRITTEL_AB = 100
 
 function rowPx(): number {
   const size = parseFloat(getComputedStyle(document.documentElement).fontSize)
