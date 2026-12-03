@@ -3,6 +3,8 @@
 #
 #   scripts/zug.sh <PR-Nummer>     PR einreihen, testen; bei Grün sagt der Zug, was jetzt zu mergen ist
 #   scripts/zug.sh --status        wer im Zug wartet, was gerade läuft, worauf der Zug wartet
+#                                  (offene Anfragen und die letzten ZUG_STATUS_LETZTE (5) Ergebnisse)
+#   scripts/zug.sh --zurueckziehen <PR>   eigene, noch nicht fahrende Anfrage aus dem Zug nehmen
 #   scripts/zug.sh --fertig        warten, bis der zuletzt grün gemeldete Stand in main ist
 #
 # Ablauf: Der PR wird vorgeprüft (scripts/vorpruefung.sh) und reiht sich für den Zug-Platz ein
@@ -59,14 +61,48 @@ if [ "${1:-}" = "--status" ]; then
         lebt "$(wert "$f" pid)" || continue
         echo "Zug wartet auf den Merge: $(wert "$f" reihenfolge) (Tree $(wert "$f" ziel | cut -c1-12), bis $(wert "$f" bis))"
     done
+    # Offen: Aufrufer lebt, noch kein Ergebnis. Fertig: nur die letzten, neueste zuerst.
     n=0
     for f in "$ANFRAGEN"/*; do
         [ -e "$f" ] || continue
-        lebt "$(wert "$f" pid)" || [ -n "$(wert "$f" ergebnis)" ] || continue
+        if [ -n "$(wert "$f" ergebnis)" ] || ! lebt "$(wert "$f" pid)"; then continue; fi
         n=$((n + 1))
-        echo "Anfrage $n: PR #$(wert "$f" pr) ($(wert "$f" head | cut -c1-8)) $(wert "$f" ergebnis)"
+        if [ -n "$(wert "$f" faehrt)" ]; then zustand="fährt gerade"; else zustand="wartet"; fi
+        echo "Offen $n: PR #$(wert "$f" pr) ($(wert "$f" head | cut -c1-8)) $zustand, eingereiht $(wert "$f" start)"
     done
+    [ "$n" -gt 0 ] || echo "Keine offenen Anfragen."
+    letzte="${ZUG_STATUS_LETZTE:-5}"
+    fertig=$(ls -1t "$ANFRAGEN" 2> /dev/null | while read -r d; do
+        if [ -n "$(wert "$ANFRAGEN/$d" ergebnis)" ]; then echo "$d"; fi
+    done | head -n "$letzte" || true)
+    if [ -n "$fertig" ]; then
+        echo "Zuletzt:"
+        for d in $fertig; do
+            f="$ANFRAGEN/$d"
+            echo "  PR #$(wert "$f" pr) ($(wert "$f" head | cut -c1-8)) $(wert "$f" ergebnis)"
+        done
+    fi
     command -v testplatz > /dev/null && testplatz --liste || "$HIER/testplatz.sh" --liste
+    exit 0
+fi
+
+if [ "${1:-}" = "--zurueckziehen" ]; then
+    PR="${2:-}"
+    [[ "$PR" =~ ^[0-9]+$ ]] || { echo "Aufruf: scripts/zug.sh --zurueckziehen <PR-Nummer>" >&2; exit 2; }
+    n=0
+    for f in "$ANFRAGEN"/*; do
+        [ -e "$f" ] || continue
+        [ "$(wert "$f" pr)" = "$PR" ] && [ -z "$(wert "$f" ergebnis)" ] || continue
+        if [ -n "$(wert "$f" faehrt)" ] && lebt "$(wert "$f" pid)"; then
+            echo "Zug: PR #$PR fährt gerade ($(wert "$f" faehrt)). Abbrechen nur mit scripts/test.sh --abbrechen <Lauf-ID>." >&2
+            exit 1
+        fi
+        # Der Wartende sieht das Ergebnis, sobald er dran ist, und endet ohne Lauf
+        echo "ergebnis=zurueckgezogen $(date -Iseconds)" >> "$f"
+        n=$((n + 1))
+    done
+    [ "$n" -gt 0 ] || { echo "Zug: keine offene Anfrage für PR #$PR." >&2; exit 1; }
+    echo "Zug: PR #$PR zurückgezogen."
     exit 0
 fi
 
@@ -114,8 +150,11 @@ if [ "${1:-}" = "--innen" ]; then
     EIGEN="$2"
     erg=$(wert "$EIGEN" ergebnis)
     if [ -n "$erg" ]; then
-        # Im Bündel eines anderen Laufs schon gefahren
-        echo "Zug: PR #$(wert "$EIGEN" pr) fuhr schon im Bündel mit: $erg"
+        # Im Bündel eines anderen Laufs schon gefahren oder zurückgezogen
+        case "$erg" in
+            zurueckgezogen*) echo "Zug: PR #$(wert "$EIGEN" pr) wurde zurückgezogen, kein Lauf." ;;
+            *) echo "Zug: PR #$(wert "$EIGEN" pr) fuhr schon im Bündel mit: $erg" ;;
+        esac
         rm -f "$EIGEN"
         case "$erg" in gruen*|gemergt*) exit 0 ;; *) exit 1 ;; esac
     fi
@@ -161,6 +200,7 @@ if [ "${1:-}" = "--innen" ]; then
         prs=""
         for f in "${bund[@]}"; do prs+="${prs:+, }#$(wert "$f" pr)"; done
         echo "Zug: teste $prs auf main $(git rev-parse --short "$MAIN") als $(git rev-parse --short "$M")"
+        for f in "${bund[@]}"; do echo "faehrt=$prs als $(git rev-parse --short "$M")" >> "$f"; done
         aufraeumen
         trap - EXIT
         rc=0
@@ -176,7 +216,7 @@ if [ "${1:-}" = "--innen" ]; then
             if [ "${#bund[@]}" -gt 1 ]; then
                 # Bündel rot: der erste fährt allein noch einmal, die anderen kommen danach dran
                 echo "Zug: Bündel $prs rot, der erste PR fährt allein weiter."
-                for f in "${bund[@]:1}"; do echo "zurueck=$(date -Iseconds)" >> "$f"; done
+                for f in "${bund[@]:1}"; do printf '%s\n' "zurueck=$(date -Iseconds)" "faehrt=" >> "$f"; done
                 BUENDEL_ALT=$BUENDEL
                 BUENDEL=1
                 continue

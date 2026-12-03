@@ -57,7 +57,8 @@ eigenen Lauf ausrollbar.
 
 ```bash
 scripts/zug.sh <PR-Nummer>   # vorprüfen, einreihen, auf main mischen, testen
-scripts/zug.sh --status      # Warteschlange und worauf der Zug wartet
+scripts/zug.sh --status      # offene Anfragen, die letzten Ergebnisse, worauf der Zug wartet
+scripts/zug.sh --zurueckziehen 123   # eigene wartende Anfrage zurücknehmen (fahrende nur mit test.sh --abbrechen)
 scripts/zug.sh --fertig      # warten, bis der grüne Stand in main ist
 ```
 
