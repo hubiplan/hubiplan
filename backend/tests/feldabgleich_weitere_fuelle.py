@@ -137,8 +137,10 @@ def belegung(vorstand: Client, mitglied: Client, club, access) -> None:
         {
             "item": raum["id"],
             "title": "Probe",
-            "starts_at": _in_tagen(5, 18),
-            "ends_at": _in_tagen(5, 20),
+            # Morgens: Abends liegen Termine des Demovereins, und die Belegung zum Termin unten
+            # stieße je nach Wochentag des Laufs mit einem Vorkommen der Serie zusammen
+            "starts_at": _in_tagen(5, 6),
+            "ends_at": _in_tagen(5, 8),
             "repeat": "weekly",
             "repeat_until": (heute + datetime.timedelta(days=40)).isoformat(),
         },
