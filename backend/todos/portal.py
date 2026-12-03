@@ -6,16 +6,8 @@ from django.utils.translation import gettext
 from rest_framework import serializers
 from rest_framework.exceptions import NotFound
 
-from core.change_context import active
-from core.i18n import language_of, user_language
 from core.tenancy import rls_bypass, scope_of, set_rls, tenant_context, user_view
-from memberaccess.access import _portal_access
 from memberaccess.models import PortalAccess
-from members.models import DepartmentMembership, today
-from organizations.addresses import base_url
-from organizations.tree import with_ancestors
-from outbox import mail
-from outbox.push import send_to_user
 
 from .access import Scope
 from .attachments import attachment_rows, row_data
@@ -23,6 +15,7 @@ from .models import Todo, TodoPortalGrant, TodoPortalPublication, TodoSeries
 
 
 def current_access(user, access_id):
+    from memberaccess.access import _portal_access
 
     with user_view(user.pk):
         access = _portal_access(user, access_id)
@@ -45,6 +38,8 @@ def portal_scope(user, access_id):
 
 def portal_visible(user, scope):
     access = current_access(user, scope.portal_access_id)
+    from members.models import DepartmentMembership, today
+    from organizations.tree import with_ancestors
 
     departments = (
         DepartmentMembership.objects.filter(
@@ -168,6 +163,7 @@ def choices(scope):
     org = scope.org
     if not org.member_portal_enabled:
         return []
+    from members.models import today
 
     on = today()
     rows = PortalAccess.objects.filter(organization=org, user__is_active=True).select_related(
@@ -211,6 +207,10 @@ def member_notice(todo_id, access_id):
 
 
 def _member_notice(todo_id, access):
+    from core.i18n import language_of, user_language
+    from organizations.addresses import base_url
+    from outbox import mail
+    from outbox.push import send_to_user
 
     from .models import TodoPreference
 
@@ -328,6 +328,8 @@ def publish(todo, user, org, scope, data: dict) -> None:
     from django.db import transaction
     from rest_framework.exceptions import PermissionDenied
 
+    from core.change_context import active
+
     from .sharing import log_change
 
     if todo.per_unit or (data["following"] and not todo.series_id):
@@ -385,6 +387,7 @@ def publish(todo, user, org, scope, data: dict) -> None:
 def set_claim(pub, todo, claimed_by) -> None:
     """Angebotene Aufgabe übernehmen oder zurückgeben (``claimed_by`` leer). Schreibt nur die
     gesperrte und vorher berechtigte Zuordnungszeile und zählt die Fassung der Aufgabe hoch."""
+    from core.tenancy import rls_bypass
 
     from .models import Todo
 

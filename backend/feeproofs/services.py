@@ -30,10 +30,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from django.utils.translation import gettext
 
-from core.files import delete_on_commit
 from core.i18n import date_text
-from members.models import today
-from organizations.models import Organization
 
 from .models import DiscountAssignment, FeeProof, ProofDiscount
 
@@ -52,6 +49,7 @@ S = FeeProof.Status
 
 
 def module_on(org) -> bool:
+    from organizations.models import Organization
 
     return (
         org.type in (Organization.Type.CLUB, Organization.Type.FEDERATION)
@@ -277,6 +275,8 @@ def drop_file(proof: FeeProof) -> None:
     """Datei nach der Entscheidung löschen; der Vermerk bleibt (Fachfrage F5)."""
     from django.utils import timezone
 
+    from core.files import delete_on_commit
+
     if proof.file:
         delete_on_commit(proof.file)
         proof.file = ""
@@ -449,6 +449,8 @@ def submit(
     from django.core.files.base import ContentFile
     from django.utils import timezone
     from rest_framework.exceptions import ValidationError
+
+    from members.models import today
 
     on = on or today()
     org = membership.organization

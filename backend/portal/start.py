@@ -21,14 +21,6 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.tenancy import scope_of, set_rls, user_view
-from events import services
-from events import video as video_rooms
-from events.data import occurrence_data
-from events.models import EventResponse
-from events.recurrence import occurrences
-from hometiles import portal_tiles
-from hometiles.base import run
-from members.models import DepartmentMembership, today
 
 logger = logging.getLogger(__name__)
 
@@ -38,6 +30,12 @@ DAYS_AHEAD = 120
 
 def _events(request, access) -> tuple[dict | None, int]:
     """Nächster Termin und Zahl der Termine, die noch auf eine Rückmeldung warten."""
+    from events import services
+    from events import video as video_rooms
+    from events.data import occurrence_data
+    from events.models import EventResponse
+    from events.recurrence import occurrences
+    from members.models import DepartmentMembership, today
 
     club = access.organization
     if not services.module_on(club):
@@ -171,6 +169,8 @@ class PortalStartView(APIView):
 
     @extend_schema(responses=dict)
     def get(self, request, **kwargs):
+        from hometiles import portal_tiles
+        from hometiles.base import run
 
         next_event, open_rsvps = _events(request, self.access)
         return Response(
