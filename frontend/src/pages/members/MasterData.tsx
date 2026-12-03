@@ -155,7 +155,7 @@ export function MasterData({
             </div>
           </>
         ) : (
-          <div className="grid-4">
+          <div className="grid-4 grid-person">
             <Field
               label={t('Name')}
               required
@@ -205,7 +205,9 @@ export function MasterData({
             />
           </div>
         )}
-        <div className="grid-2">
+        {/* Kontakt und Mitgliedsnummer in einer Zeile, Anschrift in einer Zeile: auf breiten
+            Schirmen kompakt statt einzelner langer Felder (Große Bildschirme) */}
+        <div className="grid-3">
           <Field
             label={t('E-Mail-Adresse (optional)')}
             type="email"
@@ -219,15 +221,21 @@ export function MasterData({
             error={e.phone}
             onChange={(ev) => form.set('phone', ev.target.value)}
           />
+          <Field
+            label={t('Mitgliedsnummer {e_im}', { e_im: tm.e_im })}
+            value={v.club_number}
+            error={e.club_number}
+            onChange={(ev) => form.set('club_number', ev.target.value)}
+          />
         </div>
-        <Field
-          label={t('Straße und Hausnummer')}
-          required
-          value={v.street}
-          error={e.street}
-          onChange={(ev) => form.set('street', ev.target.value)}
-        />
-        <div className="grid-3">
+        <div className="grid-4 grid-anschrift">
+          <Field
+            label={t('Straße und Hausnummer')}
+            required
+            value={v.street}
+            error={e.street}
+            onChange={(ev) => form.set('street', ev.target.value)}
+          />
           <Field
             label={t('PLZ')}
             required
@@ -247,14 +255,6 @@ export function MasterData({
             value={v.country}
             error={e.country}
             onChange={(ev) => form.set('country', ev.target.value)}
-          />
-        </div>
-        <div className="grid-2">
-          <Field
-            label={t('Mitgliedsnummer {e_im}', { e_im: tm.e_im })}
-            value={v.club_number}
-            error={e.club_number}
-            onChange={(ev) => form.set('club_number', ev.target.value)}
           />
         </div>
       </fieldset>

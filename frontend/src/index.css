@@ -729,6 +729,8 @@ body:has(.app-shell) {
   min-height: 100vh;
   max-width: var(--shell-max);
   margin-inline: auto;
+  /* Breite des Blocks für die Hilfe als Spalte daneben (siehe help.css) */
+  container: shell / inline-size;
   background: var(--color-bg);
   box-shadow:
     -1px 0 0 var(--color-border),
@@ -1129,11 +1131,33 @@ body:has(.app-shell) {
      schmalen Teilspalten wie der Einstellungsspalte neben einer Vorschau) */
   .stack:has(> .card + .card):not(:is(.card, dialog, .modal, .side-sheet) .stack) {
     grid-template-columns: repeat(auto-fit, minmax(max(34rem, calc((100% - 1rem) / 2)), 1fr));
+    /* kurze Karten nach einer ganzen Zeile (Tabelle) rücken in frei gebliebene Plätze davor */
+    grid-auto-flow: dense;
     align-items: start;
   }
   .stack:has(> .card + .card):not(:is(.card, dialog, .modal, .side-sheet) .stack)
     > :is(:not(.card), .filters, :has(table, .data-table, .table-wrap, .table-scroll)) {
     grid-column: 1 / -1;
+  }
+  /* eine Karte ohne Kartennachbarn (davor und danach keine Karte) steht allein in ihrer Zeile
+     und nimmt die ganze Breite statt einer halben (Ralf 03.12.: Finanzen › Arbeitsschritte) */
+  .stack:has(> .card + .card):not(:is(.card, dialog, .modal, .side-sheet) .stack)
+    > .card:not(.card + .card):not(:has(+ .card)) {
+    grid-column: 1 / -1;
+  }
+}
+/* Sehr breiter Inhaltsbereich (zweite Blockstufe): bis zu drei Karten nebeneinander, damit Seiten
+   mit vielen kurzen Karten (z. B. Mitgliedsakte › Mitgliedschaft) nicht lang und lückig werden.
+   Weniger Karten in einer Zeile füllen die Breite (auto-fit). */
+@container inhalt (min-width: 104rem) {
+  .stack:has(> .card + .card):not(:is(.card, dialog, .modal, .side-sheet) .stack) {
+    grid-template-columns: repeat(auto-fit, minmax(max(32rem, calc((100% - 2rem) / 3)), 1fr));
+  }
+}
+/* Personenzeile der Stammdaten (Name, Vorname, Geburtsdatum, Geschlecht, Titel) in einer Zeile */
+@container inhalt (min-width: 72rem) {
+  .grid-4.grid-person {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -1308,8 +1332,14 @@ fieldset {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+/* Anschrift in einer Zeile: Straße und Ort breiter als PLZ und Land */
+.grid-4.grid-anschrift {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.5fr);
+}
+
 @media (max-width: 64rem) {
-  .grid-4 {
+  .grid-4,
+  .grid-4.grid-anschrift {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1317,7 +1347,8 @@ fieldset {
 @media (max-width: 40rem) {
   .grid-2,
   .grid-3,
-  .grid-4 {
+  .grid-4,
+  .grid-4.grid-anschrift {
     grid-template-columns: 1fr;
   }
 }
@@ -4061,6 +4092,8 @@ label:has(> .file-input:focus-visible) {
   gap: 0.75rem;
 }
 .task-tile {
+  /* die ganze Kachel ist ein Link; nur der Titel ist fett, die Beschreibung nicht (Ralf 03.12.) */
+  font-weight: normal;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -4093,7 +4126,8 @@ label:has(> .file-input:focus-visible) {
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  /* auto-fit: wenige Schritte teilen sich die ganze Breite statt rechts Platz zu lassen */
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: 0.5rem;
 }
 .step-links li {
@@ -8280,15 +8314,55 @@ html {
 @container inhalt (min-width: 72rem) {
   /* nur Listen mit Knopfspalte am Ende (DataTable u. a.); andere Tabellen wie das Kassenbuch
      verteilen weiter selbst */
-  .table:not(.table-fixed) > :is(thead, tbody) > tr > :is(th, td).actions:last-child {
-    width: 100%;
-  }
-  .table:not(.table-fixed):has(> thead .actions:last-child)
+  .table:not(.table-fixed):has(> tbody > tr > td.actions:last-child)
     > :is(thead, tbody)
     > tr
-    > :is(th, td):not(.actions) {
+    > :is(th, td):last-child {
+    width: 100%;
+  }
+  .table:not(.table-fixed):has(> tbody > tr > td.actions:last-child)
+    > :is(thead, tbody)
+    > tr
+    > :is(th, td):not(:last-child) {
     padding-inline-end: var(--space-6);
     white-space: nowrap;
+  }
+  /* die erste Spalte (meist der Name) darf umbrechen, wenn es eng wird (z. B. Hilfe offen),
+     aber nicht schmaler als 16rem werden; so läuft die Tabelle nicht über */
+  .table:not(.table-fixed):has(> tbody > tr > td.actions:last-child)
+    > :is(thead, tbody)
+    > tr
+    > :is(th, td):first-child:not(:last-child) {
+    white-space: normal;
+    min-width: 16rem;
+  }
+  /* kleine Tabellen ohne Knopfspalte (höchstens fünf Spalten, letzte keine Zahl): ebenso eng,
+     der Platz sammelt sich hinter der letzten Spalte */
+  .table:not(.table-fixed):not(:has(> tbody > tr > td.actions:last-child)):not(
+      :has(> thead > tr > th:nth-child(6), > tbody > tr > td.num:last-child)
+    )
+    > :is(thead, tbody)
+    > tr
+    > :is(th, td):last-child {
+    width: 100%;
+  }
+  .table:not(.table-fixed):not(:has(> tbody > tr > td.actions:last-child)):not(
+      :has(> thead > tr > th:nth-child(6), > tbody > tr > td.num:last-child)
+    )
+    > :is(thead, tbody)
+    > tr
+    > :is(th, td):not(:first-child, :last-child) {
+    padding-inline-end: var(--space-6);
+    white-space: nowrap;
+  }
+  .table:not(.table-fixed):not(:has(> tbody > tr > td.actions:last-child)):not(
+      :has(> thead > tr > th:nth-child(6), > tbody > tr > td.num:last-child)
+    )
+    > :is(thead, tbody)
+    > tr
+    > :is(th, td):first-child:not(:last-child) {
+    padding-inline-end: var(--space-6);
+    min-width: 16rem;
   }
 }
 @container inhalt (min-width: 80rem) {
@@ -8304,15 +8378,16 @@ html {
   .stack:has(> .card .table):has(> form.card:last-child) > * {
     grid-column: 1 / -1;
   }
-  .stack:has(> .card .table):has(> form.card:last-child) > .card:not(form) {
+  .stack:has(> .card .table):has(> form.card:last-child) > .card:not(form):first-child {
     grid-column: 1;
+    grid-row: 1;
     min-width: 0;
   }
   .stack:has(> .card .table):has(> form.card:last-child) > form.card:last-child {
+    /* nur neben der ersten Zeile (der Liste); ein geöffneter Bearbeiten-Bereich darunter läuft
+       über die ganze Breite und wird nicht überdeckt */
     grid-column: 2;
-    grid-row: 1 / span 3;
-    position: sticky;
-    top: var(--space-4);
+    grid-row: 1;
   }
   /* in der schmalen Spalte Felder untereinander */
   .stack:has(> .card .table):has(> form.card:last-child)
