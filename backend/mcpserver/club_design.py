@@ -19,7 +19,7 @@ from django.utils.translation import gettext_lazy
 
 from core.ratelimit import too_many
 from core.tenancy import rls_bypass
-from website import social_views, upload_views
+from website import home, social_views, upload_views
 from website.content_models import WebsiteImage
 from website.models import NAME_FORMAT_AREAS, ImageUploadLink
 
@@ -34,61 +34,6 @@ MAX_ALT = 300
 MAX_CREDIT = 200
 MAX_SOCIAL = 2200
 
-# Felder der eigenen Abschnitte (website/home.py ``_clean_data``), als Hilfe für den Assistenten
-KIND_FIELDS = {
-    "text": "title, text (Markdown)",
-    "text_image": (
-        "title, text (Markdown), image (Bildnummer), side (left|right|top|bottom: Bild links, "
-        "rechts, über oder unter dem Text), "
-        "size (small|half; bei top/bottom: klein oder ganze Breite)"
-    ),
-    "banner": "image (Bildnummer), line, height (low|high)",
-    "buttons": "title, buttons [{label, target}] (höchstens 3), align (left|center|right)",
-    "tiles": (
-        "title, tiles [{title, text, image, target, button}] (2–6), columns (2|3); "
-        "button: Knopftext unten in der Kachel, nur mit target (dann ist der Titel kein Link)"
-    ),
-    "event": "title, event (Terminnummer aus auswahl.events)",
-    "album": "title, album (Albumnummer), count (4–8)",
-    "quote": "text, name",
-    "contacts": "title, roles [Rollennummern] (höchstens 4)",
-    "faq": "title, items [{question, answer}] (höchstens 12)",
-    "partners": "title, items [{name, image, url}] (höchstens 12)",
-    "directions": "title, place (Ortsnummer), text",
-    "event_list": "title, category (Kategorienummer), count (2–10)",
-    "document": "title, document (Dokumentnummer), label",
-    "video": "title, url, image (Bildnummer), text",
-    "chronicle": "title, count (2–6)",
-    "facts": "title, items [{value, label}] (2–6)",
-    "divider": "style (line|space), size (small|large)",
-    "countdown": (
-        "title, mode (event|date), event (Terminnummer aus auswahl.events, bei mode event), "
-        "at (Ortszeit JJJJ-MM-TTTHH:MM, bei mode date), text, after (hide|text), after_text"
-    ),
-    "join": "title, text (Markdown), label (Knopf zum Online-Antrag; Bereich join muss an sein)",
-    "donation": (
-        "title, text (Markdown), holder, iban, bic, purpose, goal (Euro, ganze Zahl), "
-        "raised (Euro), label, url (https://…, z. B. Spendenseite)"
-    ),
-    "hours": "title, items [{day, time, note}] (höchstens 14), text",
-    "columns": "title, items [{title, text (Markdown)}] (genau 2)",
-    "table": "title, head [Spaltenköpfe] (1–6), rows [[Zellen]] (höchstens 40), text",
-    "timeline": "title, items [{when, title, text}] (höchstens 12)",
-    "program": "title, items [{day, time, text}] (höchstens 40, gleiche Tage hintereinander), text",
-    "callout": "title, text (Markdown), style (info|warning|success)",
-    "accordion": "title, items [{title, text (Markdown)}] (höchstens 12)",
-    "images": (
-        "title, items [{image (Bildnummer), caption}] (1–8; ein einzelnes Bild "
-        "steht groß über die ganze Breite), columns (2|3|4)"
-    ),
-    "downloads": "title, documents [Dokumentnummern] (höchstens 10)",
-    "unit_honors": "title, unit (Nummer aus auswahl.units)",
-    "competition": "title, competition (Nummer aus auswahl.competitions), days (Frist)",
-    "albums": "title, count (2–8), days (Frist)",
-    "posts": "title, count (1–6), channel (all|instagram|facebook), days (Frist)",
-    "app": "title, text (Markdown), qr (true|false), store (true|false)",
-    "live_facts": "title, items [{fact (members|years|units), label (optional)}]",
-}
 TARGET_HINT = (
     'target: {"page": "<Menüschlüssel>"}, {"unit": <Nummer aus auswahl.units>}, '
     '{"event": <Terminnummer>} oder {"url": "https://…"}; eine Adresse der eigenen Webseite '
@@ -622,7 +567,7 @@ def _home_options(args: dict, ctx: ClubContext) -> str:
                 "art": k,
                 "name": str(name),
                 "hinweis": str(hints.get(k, "")),
-                "felder": KIND_FIELDS.get(k, ""),
+                "felder": home.ARTEN[k].felder if k in home.ARTEN else "",
             }
             for k, name in kinds.items()
         ],
