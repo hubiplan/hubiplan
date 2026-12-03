@@ -508,6 +508,7 @@
 "^api/orgs/([0-9]+)/admission/([0-9]+)/$",
 "^api/orgs/([0-9]+)/admission/([0-9]+)/([^/]+)/$",
 "^api/orgs/([0-9]+)/admission/([0-9]+)/pdf/$",
+"^api/orgs/([0-9]+)/admission/([0-9]+)/proofs/([0-9]+)/$",
 "^api/orgs/([0-9]+)/admission/bulk\\-accept/$",
 "^api/orgs/([0-9]+)/admission/form/$",
 "^api/orgs/([0-9]+)/admission/kiosk/$",
