@@ -3,7 +3,7 @@ import { OfflineBanner } from './OfflineBanner.tsx'
 import { SubNavContext } from './subnav.ts'
 import { SubNavList } from './SubNavList.tsx'
 import { formatTitle, useTitleOverride } from './pageTitle.ts'
-import { NavTrailContext, navTrail, trailTitle } from './navTrail.ts'
+import { NavTrailContext, navTrail } from './navTrail.ts'
 import type { TrailItem } from './navTrail.ts'
 import { PageSlotProvider } from './PageHeader.tsx'
 import { Link, NavLink, Outlet } from 'react-router-dom'
@@ -19,7 +19,6 @@ import { PageErrorBoundary } from './PageErrorBoundary.tsx'
 import { LearningProvider } from '../learning/LearningContext.tsx'
 import { HelpProvider } from '../help/HelpContext.tsx'
 import { HelpButton, HelpPanel } from '../help/HelpPanel.tsx'
-import { ACCOUNT_PATH, accountSectionLabel } from '../pages/settings/accountNav.ts'
 import { AccountMenu } from './AccountMenu.tsx'
 import { RolePreviewBanner, RolePreviewSelect } from './RolePreview.tsx'
 import { UpdateNotice } from '../news/UpdateNotice.tsx'
@@ -27,23 +26,7 @@ import { NewReleaseNotice } from '../news/NewReleaseNotice.tsx'
 import { PERM } from '../api/orgs.ts'
 import { locale, t } from '../i18n/index.ts'
 import { useLayout } from './useLayout.ts'
-
-// Seiten außerhalb der Bereiche in der Seitenleiste
-const OTHER_PAGES: Record<string, string> = {
-  '/mein-konto': t('Mein Konto'),
-  '/hilfe': t('Hilfe'),
-  '/hilfe/anleitungen': t('{label} · {modLabel}', {
-    label: t('Anleitungen'),
-    modLabel: t('Hilfe'),
-  }),
-  '/hilfe/seiten': t('{label} · {modLabel}', { label: t('Seiten'), modLabel: t('Hilfe') }),
-  '/hilfe/begriffe': t('{label} · {modLabel}', { label: t('Begriffe'), modLabel: t('Hilfe') }),
-  '/hilfe/neuigkeiten': t('{label} · {modLabel}', {
-    label: t('Neuigkeiten'),
-    modLabel: t('Hilfe'),
-  }),
-  '/briefvorlage': t('Briefvorlage'),
-}
+import { pageTitle } from './seitentitel.ts'
 
 export function Layout() {
   const {
@@ -157,15 +140,10 @@ export function Layout() {
     () => ({ trail: JSON.parse(trailKey) as TrailItem[], unit: unitName }),
     [trailKey, unitName],
   )
-  const pageLabel = (() => {
-    if (!currentModule) {
-      const section = accountSectionLabel(pathname)
-      if (section && pathname !== ACCOUNT_PATH) return t('{section} · Mein Konto', { section })
-      if (overviewOf) return currentArea?.label ?? null
-      return OTHER_PAGES[pathname] ?? null
-    }
-    return trailTitle(trail)
-  })()
+  const pageLabel = pageTitle(pathname, currentModule ? trail : null, {
+    overview: !!overviewOf,
+    areaLabel: currentArea?.label ?? null,
+  })
   const titleOverride = useTitleOverride()
   useEffect(() => {
     // formatTitle hängt den Namen der Instanz an und lässt ihn hier dann weg
