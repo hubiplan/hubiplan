@@ -30,7 +30,10 @@ from decimal import Decimal
 from django.db.models import Q
 from django.utils.translation import gettext
 
+from access.models import RoleAssignment
 from core.tenancy import tenant_context, unit_context
+from members.models import Membership
+from organizations.models import Organization
 
 from .models import Booking, Donation
 
@@ -135,8 +138,6 @@ def _per_unit(org, orgs, read) -> list:
 def _memberships(org, ids: set[int]) -> dict:
     """Mitgliedschaften mit Akte, im Kontext der Anfrage gelesen. Im Arbeitsbereich einer
     Untereinheit liegen sie im Datenbereich darüber (wie ``billing.units.member_of``)."""
-    from members.models import Membership
-    from organizations.models import Organization
 
     if not ids:
         return {}
@@ -171,7 +172,6 @@ def _board_people(org, orgs, year: int) -> set[int]:
 
     Die Rollenzuordnungen einer Untereinheit mit eigenem Arbeitsbereich sieht der Verein
     unter dem Zeilenschutz nicht; sie werden wie die Buchungen in deren Bereich gelesen."""
-    from access.models import RoleAssignment
 
     first, last = datetime.date(year, 1, 1), datetime.date(year, 12, 31)
 

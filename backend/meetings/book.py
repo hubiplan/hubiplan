@@ -21,6 +21,7 @@ from rest_framework.response import Response
 
 from audit.log import record
 from core.berichte import xlsx_cell
+from todos import access as todo_access
 
 from . import access, services
 from .models import Meeting, Resolution
@@ -223,7 +224,6 @@ class BookTodoView(Base):
     @transaction.atomic
     def post(self, request, pk, **kwargs):
         """Beschluss als eigene Aufgabe anlegen (Erledigung nachverfolgen)."""
-        from todos import access as todo_access
 
         access.require_edit(self.scope)
         if not todo_allowed(request.user, self.scope):

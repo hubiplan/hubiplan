@@ -20,13 +20,17 @@ import hashlib
 
 from django.conf import settings
 
+from core.i18n import datetime_text, language_of, user_language
+from organizations.addresses import normalize_host, request_unit
+from organizations.models import InstanceAddress, Organization
+from outbox.mail import send as send_mail
+
 
 def enabled() -> bool:
     return "webauthn" in getattr(settings, "MFA_SUPPORTED_TYPES", [])
 
 
 def current_host(request) -> str:
-    from organizations.addresses import normalize_host
 
     try:
         return normalize_host(request.get_host())
@@ -36,8 +40,6 @@ def current_host(request) -> str:
 
 def rp_name(request) -> str:
     """Name für Handy und Passwortmanager: Einheit der Adresse, sonst Plattform."""
-    from organizations.addresses import request_unit
-    from organizations.models import Organization
 
     unit = request_unit(request) if request is not None else None
     if unit is None:
@@ -49,9 +51,6 @@ def rp_name(request) -> str:
 def known_hosts(request=None) -> set[str]:
     """Adressen, unter denen diese Instanz läuft (für die Anzeige je Passkey)."""
     from urllib.parse import urlsplit
-
-    from organizations.addresses import normalize_host
-    from organizations.models import InstanceAddress
 
     hosts = {normalize_host(h) for h in getattr(settings, "FIXED_ALLOWED_HOSTS", [])}
     hosts |= {normalize_host(h) for h in InstanceAddress.objects.values_list("hostname", flat=True)}
@@ -97,15 +96,11 @@ def _mail(user, subject: str, text: str, name: str, host: str) -> None:
     from django.utils import timezone
     from django.utils.translation import gettext as _
 
-    from core.i18n import datetime_text, language_of, user_language
-
     if not getattr(user, "email", ""):
         return
 
     def send() -> None:
         import logging
-
-        from outbox.mail import send as send_mail
 
         when = timezone.localtime()
         with language_of(user):

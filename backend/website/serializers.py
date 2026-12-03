@@ -12,6 +12,7 @@ from django.utils.translation import gettext as _
 from rest_framework import serializers
 
 from access.api_base import ModelCleanMixin
+from core.i18n import available
 from core.tenancy import rls_bypass
 
 from . import designs, home, menu, services, style, variants
@@ -140,7 +141,6 @@ class WebsiteSerializer(ModelCleanMixin, serializers.ModelSerializer):
 
     def validate_language(self, value):
         # Nur freigeschaltete Sprachen (HUBIPLAN_LANGUAGES); die bisherige bleibt erlaubt
-        from core.i18n import available
 
         current = self.instance.language if self.instance else "de"
         if value != current and value not in available():

@@ -25,7 +25,12 @@ from access.catalog import (
 )
 from access.permissions import permissions_in
 from accounts import step_up
+from core.tenancy import unit_context
 from events.models import Event
+from finance.models import Account, Category
+from members.models import MemberType, Person
+from members.serializers import MemberUpdateSerializer
+from organizations.models import Organization
 from organizations.views import IsPlatformAdmin
 
 from . import (
@@ -196,8 +201,6 @@ def register_data(c: Coupling, names: bool = True) -> dict | None:
 
     Ohne ``names`` nur die Anzahlen (Recht „Mitglieder ansehen“ fehlt).
     """
-    from core.tenancy import unit_context
-    from members.models import Person
 
     # Gemeldete Mitgliedschaften gehören dem Platzhalter des Vereins; im Kontext des
     # Dachverbands blieben sie unter dem Zeilenschutz unsichtbar, und die Ansicht der
@@ -519,8 +522,6 @@ class InvoicePaidView(_Invoice):
 
         from django.utils import timezone
 
-        from finance.models import Account, Category
-
         self.require(BILLING_EDIT, _NEEDS_BILLING)
         remote = self.remote_invoice(pk, invoice_id)
         try:
@@ -569,7 +570,6 @@ class RegisterResolveView(_Peering):
             coupling.refresh_from_db()
             return Response(self.data(coupling, with_messages=True))
         person = request.data.get("person")
-        from organizations.models import Organization
 
         from . import packet_unit_members
 
@@ -607,7 +607,6 @@ class TransferDecideView(_Peering):
     """Unten: Wechselanfrage für eine eigene aktive Person entscheiden."""
 
     def post(self, request, org_id, pk, transfer_id):
-        from members.models import MemberType
 
         if MEMBERS_EDIT not in permissions_in(request.user, self.org):
             raise PermissionDenied(gettext("Dafür braucht es das Recht, Mitglieder zu bearbeiten."))
@@ -644,7 +643,6 @@ class RegisterSuggestView(OrgScopedMixin, APIView):
     write_permission = MEMBERS_EDIT
 
     def post(self, request, org_id, membership_id):
-        from members.serializers import MemberUpdateSerializer
 
         rm = get_object_or_404(
             RemoteMember.objects.select_related("coupling", "membership__person"),
@@ -812,7 +810,6 @@ class SpinOffsView(_Peering):
         )
 
     def post(self, request, org_id):
-        from organizations.models import Organization
 
         self.require(EXPORT_FULL, "Ausgliedern braucht das Recht für den vollständigen Export.")
         step_up.require(request)

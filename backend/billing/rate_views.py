@@ -16,6 +16,7 @@ from finance.models import Account, Category
 from members.models import MemberType
 from organizations.models import Department, Organization
 from organizations.terms import department_terms
+from organizations.tree import UnitTree
 
 from . import member_einvoice, services, units
 from .models import (
@@ -107,7 +108,6 @@ class BillingSettingsView(BillingMixin, APIView):
                 parent=self.org, type=Organization.Type.CLUB, is_active=True
             ).order_by("name")
             return [{"id": u.pk, "name": u.display_name} for u in qs]
-        from organizations.tree import UnitTree
 
         tree = UnitTree.of(self.org.pk)
         by_id = {u.pk: u for u in Department.objects.filter(organization=self.org, is_active=True)}

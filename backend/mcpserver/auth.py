@@ -12,6 +12,9 @@ import datetime
 from django.utils import timezone
 
 from access.catalog import MCP_CONNECT
+from access.modules import module_on
+from access.permissions import permissions_in
+from accounts.mfa_policy import has_mfa
 from core import change_context as tracking
 from core.tenancy import rls_bypass, user_view
 
@@ -67,9 +70,6 @@ def still_allowed(grant: McpGrant) -> str:
     """Leer, wenn die Verbindung gerade benutzt werden darf; sonst der Grund. Gilt für jeden
     Aufruf und für das Erneuern der Schlüssel (Sicherheitsprüfung 29.11.2026, M-08): Ruhende
     Rechte halten die Verbindung nicht über die Frist hinaus wach."""
-    from access.modules import module_on
-    from access.permissions import permissions_in
-    from accounts.mfa_policy import has_mfa
 
     from .oauth import MODULE
 

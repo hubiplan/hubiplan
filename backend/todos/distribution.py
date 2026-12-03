@@ -10,7 +10,7 @@ from rest_framework.exceptions import ValidationError
 
 from core.change_context import suppress
 from core.encfields import update_encrypted
-from core.tenancy import rls_bypass, tenant_context
+from core.tenancy import rls_bypass, task_source, tenant_context
 from organizations.models import Organization
 
 from .access import Scope
@@ -255,7 +255,6 @@ def reconcile(source, *, changed=(), attachments=False):
 
 def current_source(copy):
     """Aufrufer hat die Kopie bereits mit visible() geprüft; keine fremden lokalen Daten."""
-    from core.tenancy import task_source
 
     if not copy.distributed or not copy.origin_id:
         return None

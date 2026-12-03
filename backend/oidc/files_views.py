@@ -26,6 +26,7 @@ from access.catalog import (
     WEBCONTENT_EDIT,
     WEBSITE_EDIT,
 )
+from core import virenscan
 from core.tenancy import rls_bypass
 
 from . import nc_files
@@ -112,7 +113,6 @@ class FilesView(OrgScopedMixin, APIView):
             raise ValidationError({"file": gettext("Bitte eine Datei wählen.")})
         if upload.size > nc_files.MAX_FILE:
             raise ValidationError({"file": gettext("Die Datei ist zu groß (höchstens 50 MB).")})
-        from core import virenscan
 
         # Die Datei geht ohne spätere Prüfung an Nextcloud weiter: zu groß für die
         # Virenprüfung heißt hier ungeprüft

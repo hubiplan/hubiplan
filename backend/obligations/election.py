@@ -13,9 +13,13 @@ import datetime
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from access.models import Role
 from access.modules import module_on
+from access.permissions import own_permissions_in
 from core.i18n import date_text, language_of_org
 from core.tenancy import rls_bypass
+from organizations.models import Imprint
+from todos.models import Todo, TodoShare
 
 from .access import MODULE
 from .catalog import BY_KEY, ELECTION_KEY
@@ -32,7 +36,6 @@ def board_offices(org) -> set[str]:
     Hat die Einheit das Kennzeichen an keiner Rolle gesetzt, zählen alle Vorstandsrollen:
     lieber eine Aufgabe zu viel als eine versäumte Anmeldung.
     """
-    from access.models import Role
 
     roles = Role.objects.filter(organization=org, department__isnull=True)
     names = roles.filter(represents=True).values_list("name", flat=True)
@@ -43,7 +46,6 @@ def board_offices(org) -> set[str]:
 
 def rule(org) -> Obligation | None:
     """Aktive Pflicht mit Auslöser „Wahl“; ohne Eintrag die Vorgabe für eingetragene Vereine."""
-    from organizations.models import Imprint
 
     rows = list(Obligation.objects.filter(organization=org, trigger=Obligation.Trigger.ELECTION))
     if rows:
@@ -121,7 +123,6 @@ def _todo_owner(org, meeting, user):
 
     Zuerst das Konto, das gerade freigibt, sonst das andere bestätigende Konto. Hat keines
     das Recht, bleibt es beim Eintrag im Fristenkalender."""
-    from access.permissions import own_permissions_in
 
     candidates = [user, meeting.chair_confirmed_by, meeting.taker_confirmed_by]
     with rls_bypass():
@@ -132,7 +133,6 @@ def _todo_owner(org, meeting, user):
 
 
 def _todo(org, user, duty, due, description, elections):
-    from todos.models import Todo, TodoShare
 
     todo = Todo.objects.create(
         organization=org,

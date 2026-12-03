@@ -35,7 +35,12 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from access.permissions import is_platform_admin
 from accounts.step_up import check_second_factor, record
+from core.i18n import date_text, language_of, user_language
+from organizations.models import PlatformSettings
+from outbox.mail import send
+from portal.services import has_admin_access
 
 from . import crypto, identity
 from .models import Coupling, LoginLink, Peer, RemoteAccount, UsedAssertion
@@ -57,7 +62,6 @@ OPEN = (Coupling.State.ACTIVE,)
 
 
 def login_enabled() -> bool:
-    from organizations.models import PlatformSettings
 
     s = PlatformSettings.load()
     return s.peering_enabled and s.peering_login
@@ -108,7 +112,6 @@ def _uses_mfa(user) -> bool:
 
 
 def _is_platform_admin(user) -> bool:
-    from access.permissions import is_platform_admin
 
     return user.is_superuser or user.is_staff or is_platform_admin(user)
 
@@ -488,7 +491,6 @@ def needs_local_factor(user) -> bool:
     Dieselbe Prüfung wie bei der Passwort-Pflicht: Rollen der Einheit, Plattform und
     auch Rollen nur in einer Untereinheit (Gesamtaudit 30.10.a, BSEC-V01).
     """
-    from portal.services import has_admin_access
 
     return has_admin_access(user)
 
@@ -571,9 +573,6 @@ def _notify_new_browser(user, peer: Peer) -> None:
     from django.conf import settings
     from django.utils import timezone as tz
     from django.utils.translation import gettext
-
-    from core.i18n import date_text, language_of, user_language
-    from outbox.mail import send
 
     if not user.email:
         return

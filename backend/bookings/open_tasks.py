@@ -9,13 +9,13 @@ from django.utils.translation import gettext
 from members import open_tasks
 from members.open_tasks import LIMIT
 from organizations.models import Organization
+from todos.access import Scope
 
 
 def booking_tasks(org: Organization, perms: set[str]) -> list[dict]:
     """Offene Belegungsanfragen, die diese Person freigeben darf (Menüprüfung M-13)."""
     from bookings import access
     from bookings.models import Booking
-    from todos.access import Scope
 
     if org.type not in ("club", "federation") or not access.MODULES & set(
         org.enabled_modules or []

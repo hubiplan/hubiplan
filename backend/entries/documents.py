@@ -20,6 +20,9 @@ from reportlab.platypus import KeepTogether, ListFlowable, ListItem, Paragraph, 
 
 from core.berichte import xlsx_cell
 from core.csvsafe import safe_csv_cell
+from exchange.export import PhotoRef
+from letterhead.data import Sender, letter_data
+from letterhead.pdf import LetterDocument, text_styles
 
 from .models import Call, EntryVersion
 
@@ -144,8 +147,6 @@ def body_flowables(data: dict, st, primary) -> list:
 
 
 def letter_pdf(version: EntryVersion) -> bytes:
-    from letterhead.data import Sender, letter_data
-    from letterhead.pdf import LetterDocument, text_styles
 
     entry = version.entry
     call = entry.call
@@ -261,8 +262,6 @@ def rows_xlsx(rows: list[list]) -> bytes:
 
 def _plain(value):
     from django.utils.functional import Promise
-
-    from exchange.export import PhotoRef
 
     return str(value) if isinstance(value, (PhotoRef, Promise)) else value
 

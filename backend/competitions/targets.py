@@ -22,6 +22,9 @@ import math
 from dataclasses import asdict, dataclass
 from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 
+from core.tenancy import rls_bypass
+from materials.models import MaterialItem
+
 CUSTOM = "eigen"
 
 # Innenzehner: „berühren“ (Lochrand berührt den Innenzehnerring, LP/KK) oder „wegschießen“
@@ -204,8 +207,6 @@ def available_facilities(org) -> list[str] | None:
         return value
     if "infrastructure" not in (org.enabled_modules or []):
         return None
-    from core.tenancy import rls_bypass
-    from materials.models import MaterialItem
 
     with rls_bypass():
         rows = MaterialItem.objects.filter(

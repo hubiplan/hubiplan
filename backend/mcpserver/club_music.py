@@ -11,6 +11,8 @@ from __future__ import annotations
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from music import masterdata, views
+
 from .club import ClubContext, _dump, _schema
 from .oauth import SCOPE_MUSIC
 from .tools import Tool, ToolError
@@ -23,7 +25,6 @@ UPDATE = {"patch": "partial_update"}
 
 
 def _views():
-    from music import masterdata, views
 
     return views, masterdata
 

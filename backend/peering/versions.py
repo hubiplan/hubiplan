@@ -5,6 +5,9 @@
 nicht meldet, bekommt keine Organisationsmitglieder; ihr fehlte sonst das Pflicht-Geburtsdatum.
 """
 
+from core.tenancy import tenant_context
+from members.models import Membership, PersonKind
+
 API_VERSIONS = [1, 2]
 ORGANIZATIONS = 2
 
@@ -15,8 +18,6 @@ def supports_organizations(peer) -> bool:
 
 def withheld_organizations(coupling) -> int:
     """Organisationsmitglieder, die diese Seite der Gegenstelle nicht schickt (zu alt)."""
-    from core.tenancy import tenant_context
-    from members.models import Membership, PersonKind
 
     from .models import Coupling
 

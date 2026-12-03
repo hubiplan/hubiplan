@@ -16,6 +16,8 @@ from dataclasses import dataclass
 
 from django.utils.translation import gettext, gettext_noop
 
+from organizations.terms import fill
+
 from .modules import DEFAULT_IDS, MODULE_IDS, module_on
 
 VIEW = "view"
@@ -612,7 +614,6 @@ def catalog_for(org_type: str | None = None, org=None) -> list[dict]:
     ``organizations.terms``); ohne ``org`` gilt „Abteilung“. ``permissions`` listet die Codes
     wie früher (Lesen, Bearbeiten), damit ältere Oberflächen weiter funktionieren.
     """
-    from organizations.terms import fill
 
     terms = org
     if org is None and org_type == "federation":

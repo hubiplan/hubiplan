@@ -14,6 +14,9 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.tenancy import scope_of, set_rls, user_view
+from events import rsvp
+from events.models import EventResponse
+from memberaccess.access import _portal_access
 
 from . import services
 from .models import Survey, SurveyParticipation
@@ -23,7 +26,6 @@ SHOW_CLOSED = datetime.timedelta(days=90)
 
 
 def portal_access(user, access_id):
-    from memberaccess.access import _portal_access
 
     with user_view(user.pk):
         access = _portal_access(user, access_id)
@@ -40,7 +42,6 @@ def follow_data(survey: Survey, membership_id: int, mine) -> dict | None:
     event = survey.follow_event
     if event is None or event.is_cancelled:
         return None
-    from events.models import EventResponse
 
     said_yes = False
     if mine:
@@ -188,8 +189,6 @@ class FollowView(Base):
 
     @transaction.atomic
     def post(self, request, pk, **kwargs):
-        from events import rsvp
-        from events.models import EventResponse
 
         survey = self.survey(pk)
         event = survey.follow_event

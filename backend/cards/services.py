@@ -21,6 +21,7 @@ from core.logobox import logo_size
 from core.tenancy import rls_bypass
 from members.models import DepartmentMembership, Membership, MembershipPeriod
 from members.photo_models import MemberPhoto
+from organizations.imprint import ensure
 from organizations.theme import effective_theme
 
 from .models import MemberCard, hash_token, new_token
@@ -100,7 +101,6 @@ def find_valid(token: str) -> MemberCard | None:
 
 
 def imprint_key(org) -> str:
-    from organizations.imprint import ensure
 
     return ensure(org).public_key
 

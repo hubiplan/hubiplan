@@ -14,6 +14,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from core.i18n import datetime_text, language_of, user_language
+from outbox.mail import send
 
 logger = logging.getLogger(__name__)
 
@@ -23,7 +24,6 @@ KIND = "sicherheit"
 def _send(user, client_name: str, unit_name: str) -> None:
     if not user.email:
         return
-    from outbox.mail import send
 
     with language_of(user):
         subject = _("KI-Assistent mit deinem Zugang verbunden")

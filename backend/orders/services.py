@@ -12,7 +12,12 @@ from django.utils.dateparse import parse_date
 from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 
+from billing import services as billing
+from billing.models import Invoice, InvoiceLine
+from billing.services import settings_for
+from circulars.recipients import club_base
 from core.tenancy import rls_bypass
+from pinboard.services import member_department_ids as ids
 
 from .models import (
     MAX_ARTICLES,
@@ -249,13 +254,11 @@ def sync_articles(campaign: OrderCampaign, rows) -> None:
 
 def audience(campaign: OrderCampaign):
     """Aktuelle Mitglieder des Vereins oder der Untereinheit (samt Einheiten darunter)."""
-    from circulars.recipients import club_base
 
     return club_base(campaign.organization, campaign.department)
 
 
 def member_department_ids(org, membership_id: int) -> list[int]:
-    from pinboard.services import member_department_ids as ids
 
     return ids(org, membership_id)
 
@@ -592,7 +595,6 @@ def order_data(order: MemberOrder, *, prices: bool = True, admin: bool = False) 
 
 
 def payment_category(campaign: OrderCampaign):
-    from billing.services import settings_for
 
     return campaign.payment_category or settings_for(campaign.organization).category
 
@@ -600,8 +602,6 @@ def payment_category(campaign: OrderCampaign):
 def create_invoice(order: MemberOrder, user=None):
     """Rechnung über die Artikel mit Preis, gleich festgeschrieben. Mitglieder mit gültigem
     Lastschriftmandat erscheinen damit im nächsten Lastschriftlauf, sonst wird überwiesen."""
-    from billing import services as billing
-    from billing.models import Invoice, InvoiceLine
 
     campaign = order.campaign
     org = order.organization

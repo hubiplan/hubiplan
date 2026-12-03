@@ -11,6 +11,22 @@ from django.utils import timezone
 from django.utils.translation import gettext, ngettext
 
 from access.modules import module_on
+from billing import workhours
+from billing.models import Invoice
+from bookings import access
+from bookings.models import Booking
+from bookings.services import occurrences
+from finance.budget import report
+from finance.models import Account, Budget
+from finance.services import balances
+from meetings.models import Meeting, Motion
+from members.models import MembershipPeriod
+from orders.models import OrderCampaign
+from registrations import services
+from registrations.models import Registration, RegistrationSetup
+from registrations.services import module_on as reg_on
+from todos.access import Scope
+from training.models import TrainingSession
 
 from .base import Content, Figure, Row, Tile, count, day_text, euro, today, when_text
 
@@ -55,9 +71,6 @@ def _cash_default(ctx: OrgContext) -> bool:
 
 
 def _cash(ctx: OrgContext) -> Content:
-    from billing.models import Invoice
-    from finance.models import Account
-    from finance.services import balances
 
     org = ctx.org
     c = Content(link="/finanzen", link_label=gettext("Zu den Finanzen"))
@@ -101,15 +114,11 @@ def _cash(ctx: OrgContext) -> Content:
 
 
 def _registrations_available(ctx: OrgContext) -> bool:
-    from registrations.services import module_on as reg_on
 
     return ctx.club_like and reg_on(ctx.org) and ctx.has("registrations.view")
 
 
 def _registrations(ctx: OrgContext) -> Content:
-    from billing.models import Invoice
-    from registrations import services
-    from registrations.models import Registration, RegistrationSetup
 
     now = timezone.now()
     setups = list(
@@ -157,7 +166,6 @@ def _figures_available(ctx: OrgContext) -> bool:
 
 
 def _figures(ctx: OrgContext) -> Content:
-    from members.models import MembershipPeriod
 
     org, day = ctx.org, today()
     year = org.fiscal_year_of(day)
@@ -205,8 +213,6 @@ def _figures(ctx: OrgContext) -> Content:
 
 
 def _bookings_scope(ctx: OrgContext):
-    from bookings import access
-    from todos.access import Scope
 
     if not ctx.club_like or not access.MODULES & set(ctx.org.enabled_modules or []):
         return None
@@ -219,9 +225,6 @@ def _bookings_available(ctx: OrgContext) -> bool:
 
 
 def _bookings(ctx: OrgContext) -> Content:
-    from bookings import access
-    from bookings.models import Booking
-    from bookings.services import occurrences
 
     scope = _bookings_scope(ctx)
     now = timezone.now()
@@ -274,13 +277,11 @@ def _bookings(ctx: OrgContext) -> Content:
 
 
 def _workhours_available(ctx: OrgContext) -> bool:
-    from billing import workhours
 
     return ctx.org.type == "club" and ctx.has("billing.view") and workhours.active(ctx.org)
 
 
 def _workhours(ctx: OrgContext) -> Content:
-    from billing import workhours
 
     org, day = ctx.org, today()
     year = org.fiscal_year_of(day)
@@ -314,7 +315,6 @@ def _workhours(ctx: OrgContext) -> Content:
 
 
 def _budget_available(ctx: OrgContext) -> bool:
-    from finance.models import Budget
 
     if not (ctx.club_like and module_on(ctx.org, "finance") and ctx.has("finance.view")):
         return False
@@ -323,7 +323,6 @@ def _budget_available(ctx: OrgContext) -> bool:
 
 
 def _budget(ctx: OrgContext) -> Content:
-    from finance.budget import report
 
     org = ctx.org
     data = report(org, org.fiscal_year_of(today()))
@@ -437,8 +436,6 @@ def _meeting_available(ctx: OrgContext) -> bool:
 def _meeting(ctx: OrgContext) -> Content:
     from django.db.models import Count
 
-    from meetings.models import Meeting, Motion
-
     day = today()
     m = (
         Meeting.objects.filter(organization=ctx.org, department__isnull=True)
@@ -487,8 +484,6 @@ def _orders_available(ctx: OrgContext) -> bool:
 def _orders(ctx: OrgContext) -> Content:
     from django.db.models import Count
 
-    from orders.models import OrderCampaign
-
     day = today()
     running = list(
         OrderCampaign.objects.filter(
@@ -531,8 +526,6 @@ def _training_available(ctx: OrgContext) -> bool:
 
 def _training(ctx: OrgContext) -> Content:
     from django.db.models import Count
-
-    from training.models import TrainingSession
 
     day = today()
     week = list(

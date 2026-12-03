@@ -1,6 +1,8 @@
 """Wiederherstellung eines Kontos durch die Verwaltung: eingehende Anmeldeverknüpfungen
 anderer Instanzen entfernen."""
 
+from accounts.signals import links_revoked
+
 
 def _on_links_revoked(sender, user, recovery=False, **kwargs):
     if not recovery:
@@ -11,6 +13,5 @@ def _on_links_revoked(sender, user, recovery=False, **kwargs):
 
 
 def connect() -> None:
-    from accounts.signals import links_revoked
 
     links_revoked.connect(_on_links_revoked, dispatch_uid="peering-links-revoked")

@@ -15,6 +15,13 @@ from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
 from core.i18n import date_text
+from events.models import Event
+from events.services import scoped_event
+from members.models import Membership
+from members.personsearch import filter_names, ordered
+from organizations.models import Department
+from qualifications import services as qualifications
+from qualifications.models import QualificationType
 
 from . import access, exports, services
 from .models import Duty, HelperPlan, Shift, ShiftAssignment, ShiftQuota
@@ -59,7 +66,6 @@ class Base(APIView):
         )
 
     def event(self, pk):
-        from events.services import scoped_event
 
         return scoped_event(self.scope.org, self.scope.department_id, pk)
 
@@ -106,7 +112,6 @@ def quota_data(quota: ShiftQuota, rows: list[dict]) -> dict:
 
 def qualification_issues(shift: Shift, scope) -> dict[int, str] | None:
     """Einteilung → Hinweistext, wenn der Person die Voraussetzung des Dienstes fehlt."""
-    from qualifications import services as qualifications
 
     kind = shift.duty.qualification
     if not scope.can_edit or kind is None or not qualifications.module_on(scope.org):
@@ -118,7 +123,6 @@ def qualification_issues(shift: Shift, scope) -> dict[int, str] | None:
     ]
     if not rows:
         return {}
-    from members.models import Membership
 
     persons = dict(
         Membership.objects.filter(pk__in=[a.membership_id for a in rows]).values_list(
@@ -568,7 +572,6 @@ class MembersView(Base):
     """Mitglieder zum Einteilen suchen (nur Namen, nur mit Bearbeitungsrecht)."""
 
     def get(self, request, **kwargs):
-        from members.personsearch import filter_names, ordered
 
         access.require_edit(self.scope)
         term = (request.query_params.get("suche") or "").strip()
@@ -588,8 +591,6 @@ class QualificationsView(Base):
     """Qualifikationsarten des Vereins, die ein Dienst voraussetzen kann (leer: Modul aus)."""
 
     def get(self, request, **kwargs):
-        from qualifications import services as qualifications
-        from qualifications.models import QualificationType
 
         access.require_edit(self.scope)
         if not qualifications.module_on(self.scope.org):
@@ -602,7 +603,6 @@ class EventsView(Base):
     """Anstehende Termine der Einheit, an die ein Dienstplan gehängt werden kann."""
 
     def get(self, request, **kwargs):
-        from events.models import Event
 
         access.require_edit(self.scope)
         since = timezone.now() - datetime.timedelta(days=30)
@@ -648,7 +648,6 @@ def require_unit(scope) -> None:
 
 
 def units(scope):
-    from organizations.models import Department
 
     return Department.objects.filter(organization=scope.org, is_active=True)
 

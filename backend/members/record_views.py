@@ -7,6 +7,7 @@ from django.shortcuts import get_object_or_404
 from django.utils.translation import gettext
 from rest_framework import serializers, viewsets
 
+from access.terms import end_unit_predecessors
 from accounts import step_up
 from audit.log import diff, record, snapshot
 from core.versioning import Versioned, lock_and_check
@@ -135,7 +136,6 @@ class DepartmentRoleHolderViewSet(_MemberChildMixin, viewsets.ModelViewSet):
     http_method_names = ["get", "post", "patch", "delete", "options", "head"]
 
     def perform_create(self, serializer):
-        from access.terms import end_unit_predecessors
 
         if self.get_membership().person.is_organization:
             raise serializers.ValidationError(

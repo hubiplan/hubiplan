@@ -29,7 +29,12 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext, gettext_noop
 
+from access.catalog import EVENTS_EDIT, effective
+from access.models import RoleAssignment
+from accounts.mfa import decrypt
 from core import safehttp
+from core.i18n import user_language
+from core.tenancy import rls_bypass, unit_context
 
 from .models import Event, ExternalCalendar
 
@@ -445,7 +450,6 @@ def fetch_ical(url: str) -> list[Item]:
 
 
 def fetch(cal: ExternalCalendar) -> list[Item]:
-    from accounts.mfa import decrypt
 
     token = decrypt(cal.token, purpose="kalender") if cal.token else ""
     if not token:
@@ -459,7 +463,6 @@ def fetch(cal: ExternalCalendar) -> list[Item]:
 
 def source_of(cal: ExternalCalendar) -> tuple[str, str, str]:
     """Woher die Termine kommen (Art, Zugang, Geheimnis), entschlüsselt zum Vergleichen."""
-    from accounts.mfa import decrypt
 
     return (
         cal.kind,
@@ -546,7 +549,6 @@ def apply(cal: ExternalCalendar, items: list[Item]) -> int:
 
 def sync(cal: ExternalCalendar) -> int:
     """Einen Kalender abholen; Fehler stehen danach am Kalender."""
-    from core.tenancy import unit_context
 
     with unit_context(cal.organization_id):
         if not cal.is_active:
@@ -601,8 +603,6 @@ def hide_if_stale(cal: ExternalCalendar) -> int:
 
 def _managers(org) -> list:
     """Konten mit Terminverwaltung in der Einheit (dürfen fremde Kalender pflegen)."""
-    from access.catalog import EVENTS_EDIT, effective
-    from access.models import RoleAssignment
 
     users = {}
     for a in (
@@ -616,9 +616,6 @@ def _managers(org) -> list:
 def _notify_stale(pk: int) -> None:
     from django.core.mail import send_mail
     from django.utils import translation
-
-    from core.i18n import user_language
-    from core.tenancy import rls_bypass
 
     with rls_bypass():
         cal = ExternalCalendar.objects.select_related("organization").filter(pk=pk).first()

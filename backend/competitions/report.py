@@ -17,6 +17,7 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
 from core import berichte
 from core.berichte import xlsx_cell
+from organizations.models import Department
 from organizations.theme import effective_theme
 
 from . import services
@@ -506,8 +507,6 @@ def shooting_list(comp: Competition, order: str = "name", blank_rows: int = 10, 
             ),
             Spacer(1, 4 * mm),
         ]
-
-    from organizations.models import Department
 
     units = list(Department.objects.filter(organization=org).order_by("sort_order", "name"))
     if order != "einheit" or not units:

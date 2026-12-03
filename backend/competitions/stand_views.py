@@ -23,6 +23,8 @@ from access.modules import module_on
 from audit.log import current_via, record
 from core.ratelimit import client_ip, too_many
 from core.tenancy import rls_bypass, unit_context
+from members.models import Membership
+from organizations.models import Department
 
 from . import services
 from .models import Competition, StandAccess, hash_token
@@ -203,9 +205,6 @@ class StandMembersView(_StandPublic):
 
     def get(self, request, token: str):
         from django.db.models import Q
-
-        from members.models import Membership
-        from organizations.models import Department
 
         access = self.resolve(token)
         with unit_context(access.organization_id):

@@ -25,11 +25,18 @@ from rest_framework.views import APIView
 
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
 from audit.log import diff, record, snapshot
+from billing.models import Invoice, Mandate
+from billing.sepa import masked_iban
 from billing.sepa_views import MandateViewSet
+from billing.services import yearly_fee
+from cards import services
+from cards.models import MemberCard
 from members import services as member_services
 from members.models import DepartmentMembership, ExitReason, Membership, MemberType
 from members.serializers import DepartmentMembershipSerializer, member_detail
+from members.services import federation_of
 from members.views import _ClubMixin
+from organizations.models import Department
 from organizations.terms import fill
 
 from .admin_api import for_app
@@ -90,7 +97,6 @@ class MemberPreviewView(_MemberMixin, APIView):
     def _fee(self, membership, member_type, on):
         """Jahresbeitrag dieser Mitgliedsart (nur mit Beitragsmodul; Personen nur mit
         Geburtsdatum, Organisationen ohne Altersstufe)."""
-        from billing.services import yearly_fee
 
         birth = membership.person.birth_date
         if "billing" not in (self.org.enabled_modules or []) or (
@@ -100,7 +106,6 @@ class MemberPreviewView(_MemberMixin, APIView):
         return yearly_fee(self.org, member_type, birth, on.year, size=membership.person.size)[0]
 
     def _change_type(self, membership, v):
-        from members.services import federation_of
 
         new = MemberType.objects.filter(organization=self.org, pk=v.get("member_type") or 0).first()
         if new is None:
@@ -139,9 +144,6 @@ class MemberPreviewView(_MemberMixin, APIView):
         return "Mitgliedsart wechseln", items
 
     def _exit(self, membership, v):
-        from billing.models import Invoice
-        from cards.models import MemberCard
-        from members.services import federation_of
 
         on = v.get("exit_date") or timezone.localdate()
         reason = v.get("exit_reason") or ""
@@ -173,7 +175,6 @@ class MemberPreviewView(_MemberMixin, APIView):
         return "Austritt", items
 
     def _move(self, membership, v):
-        from organizations.models import Department
 
         target = Department.objects.filter(
             organization=self.org, pk=v.get("department") or 0
@@ -220,8 +221,6 @@ class MemberPreviewView(_MemberMixin, APIView):
         return "Beitrag", items
 
     def _bank(self, membership, v):
-        from billing.models import Mandate
-        from billing.sepa import masked_iban
 
         items = ["Neues SEPA-Mandat (Papier) mit der neuen Bankverbindung."]
         for m in Mandate.objects.filter(membership=membership, status=Mandate.Status.ACTIVE):
@@ -299,7 +298,6 @@ class CardCheckView(_ClubMixin, APIView):
 
     @extend_schema(request=CardCheckSerializer, responses=dict)
     def post(self, request, org_id: int):
-        from cards import services
 
         data = CardCheckSerializer(data=request.data)
         data.is_valid(raise_exception=True)

@@ -22,6 +22,7 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from core.tenancy import scope_of, set_rls, user_view
+from memberaccess.access import _portal_access
 
 from . import org_tiles, portal_tiles
 from .base import STATES, run, set_state
@@ -89,7 +90,6 @@ class PortalHomeTilesView(_Base):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        from memberaccess.access import _portal_access
 
         with user_view(request.user.pk):
             access = _portal_access(request.user, kwargs["access_id"])

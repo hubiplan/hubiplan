@@ -12,6 +12,8 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 
 from audit.log import record
+from circulars.models import Circular
+from core.i18n import date_text
 from organizations.addresses import base_url
 
 from . import access, services
@@ -45,7 +47,6 @@ class CopyView(Base):
 
 def callout_text(plan: HelperPlan) -> tuple[str, str, int]:
     """Betreff, Text mit freien Schichten und Zahl der freien Plätze."""
-    from core.i18n import date_text
 
     now = timezone.now()
     lines = [
@@ -94,7 +95,6 @@ class CalloutView(Base):
     @transaction.atomic
     def post(self, request, pk, **kwargs):
         """Rundschreiben-Entwurf „noch Plätze frei“ an die Mitglieder der Einheit."""
-        from circulars.models import Circular
 
         access.require_edit(self.scope)
         if not can_callout(self.scope):

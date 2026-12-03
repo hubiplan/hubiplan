@@ -10,6 +10,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from accounts.mfa import encrypt
 from audit.log import diff, snapshot
 
 from . import (
@@ -75,7 +76,6 @@ class ExternalCalendarSerializer(serializers.Serializer):
         return attrs
 
     def apply(self, cal: ExternalCalendar) -> ExternalCalendar:
-        from accounts.mfa import encrypt
 
         data = dict(self.validated_data)
         token = data.pop("token", None)

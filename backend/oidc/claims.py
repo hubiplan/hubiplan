@@ -20,6 +20,7 @@ from django.db.models import F, Q
 from django.utils.translation import gettext
 
 from access.models import RoleAssignment
+from accounts.mfa_policy import gate
 from core.tenancy import tenant_context
 from memberaccess.models import PortalAccess
 from members.models import DepartmentMembership, DepartmentRoleHolder, today
@@ -79,7 +80,6 @@ def _counts(user, assignment) -> bool:
     Die Nextcloud-Anmeldung las die Rollen bisher direkt; ein Vorstand ohne 2FA bekam so weiter
     die Gruppe „Vorstand“ (Gesamtaudit 15.11., AUTH-03). Rollen ohne Rechte zählen wie bisher.
     """
-    from accounts.mfa_policy import gate
 
     perms = set(assignment.role.permissions or [])
     return not perms or bool(gate(user, perms))

@@ -30,7 +30,9 @@ from django.db.models import Max
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from access.modules import module_on
 from core.i18n import date_text
+from organizations.models import Organization
 
 from . import rechnungen, services
 from .models import Booking, Donation, DonationSettings, DonationStatement
@@ -41,8 +43,6 @@ STATUTE_YEARS = 3
 
 def available(org) -> bool:
     """Mit dem Modul „Zuwendungsbestätigungen“ für jede Einheit außer der Plattform."""
-    from access.modules import module_on
-    from organizations.models import Organization
 
     return org.type != Organization.Type.PLATFORM and module_on(org, "donations")
 

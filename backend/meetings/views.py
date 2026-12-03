@@ -9,7 +9,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
-from members.models import MemberType
+from members.models import ContactPerson, Membership, MemberType
+from members.personsearch import ordered
 
 from . import access, attendance, services
 from . import changes as meeting_changes
@@ -444,7 +445,6 @@ def require_members(scope) -> None:
 
 def delegates_of(memberships, org) -> dict[int, list[dict]]:
     """Ansprechpartner mit „vertritt in Versammlungen“ je Organisationsmitglied (J4)."""
-    from members.models import ContactPerson, Membership
 
     ids = [m.pk for m in memberships if m.person.is_organization]
     if not ids:
@@ -473,7 +473,6 @@ def delegates_of(memberships, org) -> dict[int, list[dict]]:
 
 
 def attendance_data(meeting, scope):
-    from members.personsearch import ordered
 
     eligible = list(ordered(services.voters(meeting).select_related("person")))
     voter_ids = {m.pk for m in eligible}

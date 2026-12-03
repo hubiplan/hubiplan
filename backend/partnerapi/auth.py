@@ -11,6 +11,7 @@ from django.db.models import F, Q
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from access.modules import module_on
 from core import change_context as tracking
 from core.ratelimit import from_proxy
 from core.tenancy import rls_bypass
@@ -52,7 +53,6 @@ def caller_ip(request) -> str:
 
 
 def enabled_for(org) -> bool:
-    from access.modules import module_on
 
     return bool(settings.PARTNER_API_ENABLED) and module_on(org, MODULE)
 

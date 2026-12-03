@@ -13,6 +13,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.tenancy import rls_bypass
+from organizations.imprint import page_urls
 
 from . import (
     ical,
@@ -99,7 +100,6 @@ class PublicCalendarView(APIView):
 
 
 def _imprint_note(org) -> str:
-    from organizations.imprint import page_urls
 
     return f"Impressum: {page_urls(org)['imprint']}"
 

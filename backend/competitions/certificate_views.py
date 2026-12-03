@@ -21,6 +21,7 @@ from rest_framework.views import APIView
 from access.api_base import AuditMixin
 from audit.log import record
 from core.filecheck import BILD_FEHLER
+from organizations.homepage_preview import FORMATS, MAX_PIXELS
 
 from . import certificates
 from .models import CertificateTemplate, Competition
@@ -98,7 +99,6 @@ def _delete_later(files) -> None:
 
 def clean_background(upload) -> bytes:
     """Prüft das Bild und schreibt es als JPEG ohne Metadaten neu (höchstens 2400 px)."""
-    from organizations.homepage_preview import FORMATS, MAX_PIXELS
 
     if upload.size > BACKGROUND_MAX_BYTES:
         raise ValidationError({"file": gettext("Das Bild darf höchstens 10 MB groß sein.")})

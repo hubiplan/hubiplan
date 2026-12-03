@@ -21,6 +21,12 @@ from cryptography.fernet import Fernet, InvalidToken, MultiFernet
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 
+from access.permissions import organizations_for
+from core.tenancy import user_view
+from organizations.addresses import base_url, request_unit
+from organizations.models import Organization
+from organizations.theme import effective_theme
+
 PREFIX = "enc1:"
 
 
@@ -199,12 +205,6 @@ def totp_image_url(user, request=None) -> str:
     Konto Rollen hat; sonst das der Plattform (White Label). Ohne Logo oder ohne https: leer.
     """
     from urllib.parse import urljoin
-
-    from access.permissions import organizations_for
-    from core.tenancy import user_view
-    from organizations.addresses import base_url, request_unit
-    from organizations.models import Organization
-    from organizations.theme import effective_theme
 
     unit = request_unit(request) if request is not None else None
     if unit is None:

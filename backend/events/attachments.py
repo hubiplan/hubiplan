@@ -14,6 +14,7 @@ from __future__ import annotations
 from django.http import FileResponse, Http404
 from django.utils.translation import gettext
 
+from core import virenscan
 from core.tenancy import rls_bypass
 from documents.models import DocumentVersion, Folder
 
@@ -88,7 +89,6 @@ def shown(event, can_edit: bool) -> list[EventAttachment]:
 
 def response(request, att: EventAttachment, cache: str) -> FileResponse:
     """Anhang ausliefern; gesperrt, solange die Virenprüfung aussteht."""
-    from core import virenscan
 
     found = file_of(att)
     if found is None:

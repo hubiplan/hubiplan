@@ -2,11 +2,16 @@
 
 from django.db.models.signals import post_save, pre_delete, pre_save
 
+from accounts.models import User
+from accounts.signals import account_deleting
+from changes.models import ChangeSet
+from core.change_context import suppress
+from core.files import delete_on_commit
+from core.tenancy import rls_bypass
+from events.models import Event
+
 
 def erase_private(sender, instance, **kwargs):
-    from changes.models import ChangeSet
-    from core.change_context import suppress
-    from core.tenancy import rls_bypass
 
     from .models import Todo, TodoSeries
 
@@ -35,11 +40,8 @@ def delete_personal(sender, user, **kwargs):
 
 
 def connect():
-    from accounts.models import User
-    from accounts.signals import account_deleting
 
     account_deleting.connect(delete_personal, dispatch_uid="todos_delete_personal")
-    from events.models import Event
 
     from .event_links import detach_deleted_event
 
@@ -71,7 +73,6 @@ def connect():
 
 
 def delete_attachment(sender, instance, **kwargs):
-    from core.files import delete_on_commit
 
     delete_on_commit(instance.file)
 
@@ -106,7 +107,6 @@ def stop_distribution(sender, instance, **kwargs):
 
 
 def stop_target_series(sender, instance, **kwargs):
-    from core.tenancy import rls_bypass
 
     from .models import TodoSeries
 

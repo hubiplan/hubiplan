@@ -35,6 +35,7 @@ from access.permissions import organizations_for
 from audit.log import current_via
 from core import change_context as tracking
 from core.ratelimit import TooMany, too_many
+from memberaccess.services import department_contexts
 from organizations import menu_layout
 
 from .auth import AdminTokenAuthentication
@@ -110,7 +111,6 @@ def admin_units(user) -> list[dict]:
 
 def admin_departments(user) -> list[dict]:
     """Untereinheiten, in denen der Benutzer über eine Rolle dort etwas verwalten darf."""
-    from memberaccess.services import department_contexts
 
     rows = []
     for ctx in department_contexts(user).values():

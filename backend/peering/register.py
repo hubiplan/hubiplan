@@ -22,6 +22,25 @@ import logging
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from core.change_context import suppress
+from core.tenancy import rls_bypass, tenant_context, unit_context
+from members import services as member_services
+from members import workflows
+from members.models import (
+    ExitReason,
+    FederationMember,
+    Membership,
+    MembershipPeriod,
+    MemberType,
+    MemberTypeAssignment,
+    Person,
+    PersonKind,
+    TransferRequest,
+)
+from members.personmarks import candidates
+from members.services import persons_matching
+from portal.models import ChangeRequest
+
 from .models import Coupling, RemoteMember, RemoteState
 
 LIMIT = 20000
@@ -46,8 +65,6 @@ def _date(value):
 
 
 def build_rows(coupling: Coupling) -> list[dict]:
-    from core.tenancy import tenant_context
-    from members.models import ExitReason, Membership
 
     club = coupling.local_unit
     numbers = dict(
@@ -126,7 +143,6 @@ def number_for(membership) -> RemoteMember | None:
 
 
 def receive_numbers(coupling: Coupling, data: dict) -> None:
-    from members.models import Membership
 
     if coupling.direction != Coupling.Direction.PARENT:
         return
@@ -226,7 +242,6 @@ def _row_from_json(data: dict) -> dict | None:
 
 def apply_rows(coupling: Coupling, rows: list) -> None:
     """Stand der namentlichen Meldung beim Dachverband übernehmen."""
-    from core.change_context import suppress
 
     placeholder = coupling.remote_unit
     federation = placeholder.parent
@@ -267,7 +282,6 @@ def apply_rows(coupling: Coupling, rows: list) -> None:
 
 def _person_for(federation, row):
     """Vorhandene Person zur Zeile: über die Verbandsnummer, sonst None."""
-    from members.models import FederationMember
 
     if row["number"]:
         fm = (
@@ -286,7 +300,6 @@ def _shared(person, placeholder) -> bool:
     Ohne RLS gelesen (nur ja/nein): Mitgliedschaften anderer Vereine fehlen sonst und die
     Prüfung fiele zugunsten des Partners aus.
     """
-    from core.tenancy import rls_bypass
 
     with rls_bypass():
         return (
@@ -298,8 +311,6 @@ def _shared(person, placeholder) -> bool:
 
 def _transferred(person, placeholder) -> bool:
     """Hat der Dachverband den Wechsel dieser Person zu diesem Verein bestätigt?"""
-    from core.tenancy import rls_bypass
-    from members.models import TransferRequest
 
     with rls_bypass():
         return TransferRequest.objects.filter(
@@ -308,8 +319,6 @@ def _transferred(person, placeholder) -> bool:
 
 
 def _candidates(federation, row):
-
-    from members.services import persons_matching
 
     if row.get("kind") == "organization":
         return _organizations_matching(federation, row)
@@ -321,8 +330,6 @@ def _candidates(federation, row):
 
 def _organizations_matching(scope, row) -> list[int]:
     """Organisationen im Verbandsbereich mit gleichem Namen und Zusatz."""
-    from members.models import Person, PersonKind
-    from members.personmarks import candidates
 
     name = row["last_name"].strip().casefold()
     suffix = (row.get("name_suffix") or "").strip().casefold()
@@ -337,7 +344,6 @@ def _organizations_matching(scope, row) -> list[int]:
 
 
 def _new_person(scope, row):
-    from members.models import Person, PersonKind
 
     organization = row["kind"] == "organization"
     return Person.objects.create(
@@ -384,7 +390,6 @@ def _import(coupling, federation, row, rm=None, person=None):
 
 
 def _membership(placeholder, federation, person):
-    from members.models import Membership
 
     membership, _ = Membership.objects.get_or_create(
         organization=placeholder, person=person, defaults={"scope": federation}
@@ -399,9 +404,6 @@ def _membership(placeholder, federation, person):
 
 
 def _update(rm: RemoteMember, row: dict) -> None:
-    from members import services as member_services
-    from members import workflows
-    from members.models import ExitReason, MembershipPeriod, MemberType, MemberTypeAssignment
 
     membership = rm.membership
     placeholder = membership.organization
@@ -471,8 +473,6 @@ def _update(rm: RemoteMember, row: dict) -> None:
 
 def withdraw(rm: RemoteMember) -> None:
     """Nicht mehr gemeldet: offene Zeiträume enden heute, dann nur das Minimum."""
-    from members import workflows
-    from members.models import ExitReason
 
     membership = rm.membership
     if membership is not None:
@@ -491,7 +491,6 @@ def withdraw(rm: RemoteMember) -> None:
 
 
 def withdraw_all(coupling: Coupling) -> None:
-    from core.change_context import suppress
 
     with suppress():
         for rm in RemoteMember.objects.filter(coupling=coupling).exclude(
@@ -505,7 +504,6 @@ def withdraw_all(coupling: Coupling) -> None:
 
 def send_numbers(coupling: Coupling) -> None:
     """Verbandsnummern der gemeldeten Personen an den Verein schicken (wenn geändert)."""
-    from members.models import FederationMember
 
     from . import packets, services
 
@@ -542,9 +540,6 @@ def decide_correction(rm: RemoteMember, apply: bool) -> RemoteMember:
 
     from django.core.exceptions import ValidationError
 
-    from core.change_context import suppress
-    from core.tenancy import unit_context
-
     proposal = (rm.data or {}).get(CORRECTION)
     if not proposal or rm.membership_id is None:
         raise ValidationError(gettext("Keine offene Berichtigung."))
@@ -571,10 +566,6 @@ def decide_correction(rm: RemoteMember, apply: bool) -> RemoteMember:
 def resolve(rm: RemoteMember, person_id: int | None) -> RemoteMember:
     """Klärfall entscheiden: ``person_id`` = dieselbe Person, None = andere Person."""
     from django.core.exceptions import ValidationError
-
-    from core.change_context import suppress
-    from core.tenancy import unit_context
-    from members.models import Person
 
     if rm.status != RemoteMember.Status.UNCLEAR:
         raise ValidationError(gettext("Kein offener Klärfall."))
@@ -674,7 +665,6 @@ def ask_active_elsewhere(club, person, on, membership=None) -> str | None:
 
 def answer_query(coupling: Coupling, payload: dict) -> dict:
     """Oben: Anfrage eines fernen Vereins beantworten (nur den Namen der anderen Einheit)."""
-    from members import services as member_services
 
     if coupling.direction != Coupling.Direction.CHILD or coupling.state != Coupling.State.ACTIVE:
         return {"active_in": None}
@@ -744,8 +734,6 @@ def suggest(rm: RemoteMember, values: dict, message: str, user) -> None:
 
 def receive_suggestion(coupling: Coupling, data: dict) -> int:
     """Unten: Vorschlag als Datenänderung anlegen; der Verein übernimmt oder lehnt ab."""
-    from members.models import Membership
-    from portal.models import ChangeRequest
 
     if coupling.direction != Coupling.Direction.PARENT:
         return 0

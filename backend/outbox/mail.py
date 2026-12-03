@@ -12,6 +12,11 @@ from django.core.mail import EmailMultiAlternatives
 from django.utils import translation
 from django.utils.translation import gettext as _
 
+from core.i18n import normalize
+from organizations import imprint
+from organizations.models import Organization
+from organizations.platform_public import PRODUCT_NAME, instance_name
+
 from .backend import KIND_HEADER, ORG_HEADER
 
 logger = logging.getLogger(__name__)
@@ -21,16 +26,12 @@ def imprint_footer(organization) -> tuple[str, str] | None:
     """Absenderzeile mit Links zu Impressum und Datenschutz (Text und HTML)."""
     from django.utils.html import escape
 
-    from organizations import imprint
-    from organizations.models import Organization
-
     try:
         org = organization or Organization.platform()
         urls = imprint.page_urls(org)
     except Exception:  # noqa: BLE001
         logger.exception("Impressum-Links für die Mail fehlen")
         return None
-    from organizations.platform_public import instance_name
 
     instance = instance_name()
     if org.type == Organization.Type.PLATFORM:
@@ -74,7 +75,6 @@ def from_address(name: str = "") -> str:
     Ohne Namen: DEFAULT_FROM_EMAIL, bei eigenem Instanznamen (White Label) mit diesem
     Namen davor.
     """
-    from organizations.platform_public import PRODUCT_NAME, instance_name
 
     name = " ".join((name or "").replace('"', "").replace("\\", "").split())[:120]
     if not name:
@@ -142,7 +142,6 @@ def send(
     herausgibt, die Vereinssprache; ohne Angabe Deutsch. Den Text selbst erzeugt der
     Aufrufer in derselben Sprache (``with language_of(user):``).
     """
-    from core.i18n import normalize
 
     language = normalize(language)
     recipients = [to] if isinstance(to, str) else list(to)

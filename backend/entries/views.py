@@ -31,11 +31,16 @@ from access.catalog import (
     MEMBERS_VIEW,
 )
 from audit.log import diff, record, snapshot
+from competitions.event_views import event_info
 from core.tenancy import scope_of, set_rls
-from members.models import Membership
+from customfields.models import FieldDefinition
+from events import services as event_services
+from memberaccess.services import department_contexts
+from members.models import Membership, MemberType
 from members.personsearch import filter_names, ordered, umlaut_variants
 from organizations.models import Department, Organization
 from organizations.platform_public import instance_name
+from outbox import mail
 
 from . import documents, services, submission
 from .models import Call, CallBlock, Entry, EntryAnswer, EntryPerson, EntryTeam, EntryVersion
@@ -100,7 +105,6 @@ class _Mixin(OrgScopedMixin):
             self.department = get_object_or_404(Department, pk=self._unit_id, organization=self.org)
 
     def _init_unit_side(self, request):
-        from memberaccess.services import department_contexts
 
         ctx = department_contexts(request.user).get(int(self._dept_id))
         if ctx is None:
@@ -365,8 +369,6 @@ def _call_detail(view: _Mixin, call: Call) -> dict:
     data["blocks"] = [_block_data(b) for b in call.blocks.all()]
     data["has_versions"] = bool(entry and entry.versions.exists())
     # Termin für die Interessenabfrage (Schritt 2)
-    from competitions.event_views import event_info
-    from events import services as event_services
 
     on = event_services.module_on(view.org)
     data["event"] = event_info(call.event) if call.event_id else None
@@ -992,8 +994,6 @@ class OptionsView(_Mixin, APIView):
     Untereinheiten) und Funktionen der angemeldeten Person für den Brief."""
 
     def get(self, request, org_id: int):
-        from customfields.models import FieldDefinition
-        from members.models import MemberType
 
         fields = [
             {"key": k, "label": services.field_label(self.org, k)} for k in services.PERSON_FIELDS
@@ -1116,7 +1116,6 @@ class ReturnView(_Mixin, APIView):
 
 
 def _notify(org, to: list[str], subject: str, text: str) -> None:
-    from outbox import mail
 
     for address in to:
         mail.send(

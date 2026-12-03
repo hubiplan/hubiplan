@@ -20,7 +20,10 @@ from rest_framework.views import APIView
 from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import COMPETITIONS_EDIT, MEMBERS_EDIT, MEMBERS_VIEW, RESULTS_EDIT
 from audit.log import diff, record, snapshot
+from core.tenancy import tenant_context
 from core.webslug import take_from_attrs
+from honors.models import Dignity
+from memberaccess.access import _portal_access
 from members.models import Membership
 from organizations.models import Organization
 
@@ -61,7 +64,6 @@ def _place(raw, field) -> int:
 
 
 def _apply_award(org, comp: Competition, a: Award, data, *, partial: bool) -> None:
-    from honors.models import Dignity
 
     if "scoring" in data or "prize" in data or not partial:
         scoring_id = data.get("scoring", a.scoring_id if partial else None)
@@ -401,8 +403,6 @@ class PortalResultsView(APIView):
     Titel und Auszeichnungen über alle Jahre (nur eigene, keine fremden Namen)."""
 
     def get(self, request, access_id: int):
-        from core.tenancy import tenant_context
-        from memberaccess.access import _portal_access
 
         access = _portal_access(request.user, access_id)
         club = access.organization

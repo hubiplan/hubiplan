@@ -17,6 +17,8 @@ from django.utils import timezone
 from django.utils.translation import gettext, gettext_noop
 
 from access.catalog import FINANCE_EDIT, FINANCE_VIEW, effective
+from access.models import RoleAssignment
+from access.modules import module_on
 
 from . import services
 from .models import (
@@ -138,7 +140,6 @@ def book_balances(audit: CashAudit) -> dict[int, Decimal]:
 
 def auditors_with_access(org) -> list[dict]:
     """Konten mit Kassenprüfer-Rechten und bis wann ihr Zugang gilt (aus den Rollen)."""
-    from access.models import RoleAssignment
 
     rights: dict[int, set] = {}
     until: dict[int, datetime.date | None] = {}
@@ -221,7 +222,6 @@ def meeting_model():
 
 def meetings(org) -> list[dict]:
     """Versammlungen der Einheit zur Auswahl (nur mit Modul Versammlungen)."""
-    from access.modules import module_on
 
     if not module_on(org, "meetings"):
         return []

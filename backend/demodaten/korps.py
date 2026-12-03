@@ -40,9 +40,59 @@ from access.catalog import (
 )
 from access.models import Role, RoleAssignment
 from accounts.models import User
+from billing.models import FeeRate
+from billing.services import settings_for
+from circulars.models import Circular, CircularTemplate
+from competitions.models import Competition, Score, Scoring, Series, Starter
+from customfields.models import FieldDefinition, FieldValue
+from documents.models import Document, DocumentVersion, Folder
+from entries import services as es
+from entries.models import Call, CallBlock, Entry, EntryAnswer, EntryVersion
+from events.models import Event
+from events.seed import _at, _cat, _event, _next
+from events.services import ensure_categories
+from finance import budget as fb
+from finance import seed as fs
+from finance.models import Account, Budget, BudgetLine, Category
+from finance.seed import seed_projects
+from honors.models import Companion, Dignity, Reign
+from letterhead.seed import ROLE_MAILS
+from materials.models import MaterialEventLink, MaterialItem, MaterialTodoLink
+from meetings import services as ms
+from meetings.access import Scope
+from meetings.models import AgendaItem, Meeting, MeetingKind, Resolution, agenda_numbers
+from memberaccess.models import PortalAccess
 from members import services as member_services
 from members.models import DepartmentRoleHolder, ExitReason, Gender, Membership, MemberType
-from organizations.models import Department, DepartmentRole, Organization, SocialLink
+from music.models import (
+    Arrangement,
+    Assignment,
+    EnsembleTemplate,
+    EnsembleTemplatePosition,
+    Equipment,
+    Musician,
+    Performance,
+    Piece,
+    Position,
+    ProgramEntry,
+    Skill,
+)
+from orders.models import MemberOrder, MemberOrderLine, OrderArticle, OrderCampaign
+from organizations.imprint import ensure
+from organizations.imprint_generator import privacy_for
+from organizations.imprint_seed import _untouched
+from organizations.models import Department, DepartmentRole, Imprint, Organization, SocialLink
+from pinboard.models import Notice
+from pinboard.services import author_name
+from statutes.models import Kind, StatutePublication, StatuteVersion
+from statutes.seed import demo_pdf
+from todos.models import Todo, TodoShare
+from training import services as ts
+from training.models import Attendance, TrainingSession
+from website import privacy
+from website.content_models import WebsiteText
+from website.models import Website, WebsiteDomain
+from website.seed import _social_posts
 
 CLUB_NAME = "Schützenverein Musterstadt 1823 e.V."
 SLUG = "sv-musterstadt"
@@ -199,7 +249,6 @@ def seed(password: str, reset: bool = False) -> dict:
     _fields(club, rnd)
     orgs = {"club": club}
     _finance(club)
-    from finance.seed import seed_projects
 
     seed_projects(orgs)
     _billing(club, types)
@@ -483,7 +532,6 @@ def _unit_roles(club) -> None:
 
 def _portal(club, password: str, reset: bool, created: dict) -> None:
     """Zugang für den Major des Jägerkorps und für ein einfaches Mitglied."""
-    from memberaccess.models import PortalAccess
 
     jaeger = Department.objects.get(organization=club, name="Jägerkorps")
     major = DepartmentRoleHolder.objects.filter(role__department=jaeger, role__name="Major").first()
@@ -514,7 +562,6 @@ def _portal(club, password: str, reset: bool, created: dict) -> None:
 
 
 def _fields(club, rnd) -> None:
-    from customfields.models import FieldDefinition, FieldValue
 
     awards, _ = FieldDefinition.objects.get_or_create(
         organization=club,
@@ -558,7 +605,6 @@ def _fields(club, rnd) -> None:
 
 
 def _finance(club) -> None:
-    from finance import seed as fs
 
     rename = {
         "Musik und Fanfaren-Corps": "Musik und Tambourkorps",
@@ -597,9 +643,6 @@ def _finance(club) -> None:
 
 
 def _billing(club, types) -> None:
-    from billing.models import FeeRate
-    from billing.services import settings_for
-    from finance.models import Account, Category
 
     settings = settings_for(club)
     if not settings.creditor_id:
@@ -621,8 +664,6 @@ def _billing(club, types) -> None:
 
 
 def _statutes(club) -> None:
-    from statutes.models import Kind, StatutePublication, StatuteVersion
-    from statutes.seed import demo_pdf
 
     if StatuteVersion.objects.filter(
         organization=club, department=None, kind=Kind.STATUTE
@@ -652,7 +693,6 @@ def _statutes(club) -> None:
 
 
 def _documents(club) -> None:
-    from documents.models import Document, DocumentVersion, Folder
     from documents.seed import demo_pdf
 
     if Folder.objects.filter(organization=club).exists():
@@ -699,9 +739,6 @@ def _documents(club) -> None:
 
 
 def _events(club) -> None:
-    from events.models import Event
-    from events.seed import _at, _cat, _event, _next
-    from events.services import ensure_categories
 
     ensure_categories(club)
     if Event.objects.filter(organization=club).exists():
@@ -806,7 +843,6 @@ QUEENS = ["Margot", "Irmgard", "Liesel", "Gisela", "Erna", "Ursula", "Hedwig", "
 
 
 def _honors(club) -> None:
-    from honors.models import Companion, Dignity, Reign
 
     if Dignity.objects.filter(organization=club).exists():
         return
@@ -870,7 +906,6 @@ def _honors(club) -> None:
 
 
 def _competitions(club) -> None:
-    from competitions.models import Competition, Score, Scoring, Series, Starter
 
     if Competition.objects.filter(organization=club).exists():
         return
@@ -933,8 +968,6 @@ def _competitions(club) -> None:
 
 
 def _entries(club) -> None:
-    from entries import services as es
-    from entries.models import Call, CallBlock, Entry, EntryAnswer, EntryVersion
 
     if Call.objects.filter(organization=club).exists():
         return
@@ -984,7 +1017,6 @@ def _entries(club) -> None:
 
 
 def _circulars(club) -> None:
-    from circulars.models import Circular, CircularTemplate
 
     if Circular.objects.filter(organization=club).exists():
         return
@@ -1014,10 +1046,6 @@ def _circulars(club) -> None:
 
 
 def _imprint(club) -> None:
-    from organizations.imprint import ensure
-    from organizations.imprint_generator import privacy_for
-    from organizations.imprint_seed import _untouched
-    from organizations.models import Imprint
 
     imprint = ensure(club)
     if not _untouched(imprint):
@@ -1044,7 +1072,6 @@ def _imprint(club) -> None:
 
 def _letterhead(club) -> None:
     from letterhead.data import ensure
-    from letterhead.seed import ROLE_MAILS
 
     letterhead = ensure(club)
     if not letterhead.show_social:
@@ -1093,10 +1120,6 @@ TIMELINE = [
 
 
 def _website(club) -> None:
-    from website import privacy
-    from website.content_models import WebsiteText
-    from website.models import Website, WebsiteDomain
-    from website.seed import _social_posts
 
     website = Website.objects.filter(organization=club).first()
     if website is None:
@@ -1201,20 +1224,6 @@ STUECKE = [
 
 
 def _music(club) -> None:
-    from events.models import Event
-    from events.seed import _at, _cat, _event, _next
-    from music.models import (
-        Arrangement,
-        Assignment,
-        EnsembleTemplate,
-        EnsembleTemplatePosition,
-        Musician,
-        Performance,
-        Piece,
-        Position,
-        ProgramEntry,
-        Skill,
-    )
 
     if Musician.objects.filter(organization=club).exists():
         return
@@ -1313,8 +1322,6 @@ def _music(club) -> None:
 
 def _todos(club) -> dict:
     """Aufgaben des Vorstands; zurück: Titel → Aufgabe (Titel sind verschlüsselt)."""
-    from events.models import Event
-    from todos.models import Todo, TodoShare
 
     if Todo.objects.filter(organization=club).exists():
         return {}
@@ -1362,7 +1369,6 @@ def _todos(club) -> dict:
 
 def _infrastructure(club) -> None:
     """Demo-Infrastruktur: Schützenhaus mit Saal und Luftgewehrstand, Schlüssel dazu."""
-    from materials.models import MaterialItem
 
     if MaterialItem.objects.filter(organization=club, kind="facility").exists():
         return
@@ -1408,9 +1414,6 @@ def _infrastructure(club) -> None:
 
 
 def _material(club, todos: dict) -> None:
-    from events.models import Event
-    from materials.models import MaterialEventLink, MaterialItem, MaterialTodoLink
-    from music.models import Equipment
 
     if MaterialItem.objects.filter(organization=club).exists():
         return
@@ -1470,8 +1473,6 @@ def _board_user():
 
 
 def _pinboard(club) -> None:
-    from pinboard.models import Notice
-    from pinboard.services import author_name
 
     if Notice.objects.filter(organization=club).exists():
         return
@@ -1507,7 +1508,6 @@ def _pinboard(club) -> None:
 
 
 def _orders(club) -> None:
-    from orders.models import MemberOrder, MemberOrderLine, OrderArticle, OrderCampaign
 
     if OrderCampaign.objects.filter(organization=club).exists():
         return
@@ -1565,8 +1565,6 @@ def _orders(club) -> None:
 
 
 def _training(club) -> None:
-    from training import services as ts
-    from training.models import Attendance, TrainingSession
 
     if TrainingSession.objects.filter(organization=club).exists():
         return
@@ -1609,10 +1607,6 @@ def _training(club) -> None:
 
 
 def _meetings(club) -> None:
-    from events.models import Event
-    from meetings import services as ms
-    from meetings.access import Scope
-    from meetings.models import AgendaItem, Meeting, MeetingKind, Resolution, agenda_numbers
 
     if Meeting.objects.filter(organization=club).exists():
         return
@@ -1676,8 +1670,6 @@ def _meetings(club) -> None:
 
 
 def _budget(club) -> None:
-    from finance import budget as fb
-    from finance.models import Budget, BudgetLine
 
     year = timezone.localdate().year
     if Budget.objects.filter(organization=club, year=year).exists():

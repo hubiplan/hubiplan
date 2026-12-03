@@ -6,6 +6,10 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from core.i18n import language_of, user_language
+from organizations.addresses import base_url
+from outbox import mail
+
 SUBJECTS = {
     "confirmed": "Buchung bestätigt: {title}",
     "rejected": "Buchung abgelehnt: {title}",
@@ -22,9 +26,6 @@ def decision(booking, actor) -> None:
     org, status = booking.organization, booking.status
 
     def send():
-        from core.i18n import language_of, user_language
-        from organizations.addresses import base_url
-        from outbox import mail
 
         with language_of(user):
             subject = _(SUBJECTS[status]).format(title=title)

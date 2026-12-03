@@ -135,10 +135,13 @@ ein Amt hat (`department_contexts`, dazu die Grundlage für Ansichten in einer U
 den Stammdaten: Fast jedes Fachmodul braucht sie, der Mitgliederbereich (`portal`) baut nur
 darauf auf. Die Tabelle heißt weiter `portal_portalaccess`.
 
-Seit Stufe 3 des Umbaus importiert kein Fachmodul mehr ein höheres; die Liste der Paare in
-`backend/tests/data/fachmodul_rueckwaerts.txt` ist leer und darf nicht wieder wachsen.
-Ebenso eingefroren ist die Zahl der Importe zwischen Bereichen, die innerhalb einer Funktion
-stehen, weil sie meist nur einen Kreis umgehen und die Abhängigkeit verstecken.
+Seit Stufe 3 des Umbaus importiert kein Fachmodul mehr ein höheres, auch nicht in einer
+Funktion; der Wächter lässt keine Ausnahme zu.
+Eingefroren ist die Zahl der Importe zwischen Bereichen, die innerhalb einer Funktion stehen
+(`backend/tests/data/importe_in_funktionen.txt`), weil sie meist nur einen Kreis umgehen und
+die Abhängigkeit verstecken. Ein Import gehört an den Anfang der Datei. In einer Funktion bleibt
+er nur mit Grund: Ein Test ersetzt die Funktion an ihrem Ursprungsort, ein Kreis innerhalb der
+Grundlagen, oder der Import muss spät stehen (Anmeldungen in `apps.py`, Modelle beim Laden).
 
 Sammelstellen über alle Bereiche nutzen Anmeldungen: Für die Auskunft nach Art. 15 DSGVO
 liefert jedes Fachmodul in `<bereich>/auskunft.py` seinen Teil und meldet ihn in seiner `apps.py`

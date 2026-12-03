@@ -24,15 +24,19 @@ from access.catalog import (
     LOGINS_EDIT,
     LOGINS_VIEW,
 )
+from accounts.models import User
+from accounts.self_service import request_email_change
 from audit.log import record
 from memberaccess.models import PortalAccess
 from members.models import (
+    ContactPerson,
     Membership,
 )
 from members.serializers import MemberUpdateSerializer
 from members.update import update_member
 from members.views import _ClubMixin
 from organizations.terms import fill
+from outbox.push import notify_membership
 
 from . import cancellation, services
 from .changes import current_values
@@ -56,7 +60,6 @@ class MemberAccessView(_ClubMixin, APIView):
     def get_contact(self, membership):
         """Ansprechpartner (``?ansprechpartner=<id>``): Zugang für ihn statt für das Mitglied
         (Organisationsmitglieder, J5)."""
-        from members.models import ContactPerson
 
         raw = self.request.query_params.get("ansprechpartner") or self.request.data.get("contact")
         if not raw:
@@ -208,8 +211,6 @@ def _sync_login_email(cr: ChangeRequest) -> None:
     Die Freigabe des Vereins ändert das Konto nicht selbst: Das Mitglied bekommt
     einen Bestätigungslink an die neue Adresse, wie beim Ändern im eigenen Konto;
     erst danach gilt sie, und alte Anmeldelinks werden ungültig (Audit ID-N01)."""
-    from accounts.models import User
-    from accounts.self_service import request_email_change
 
     new = (cr.data or {}).get("email")
     if not new:
@@ -276,7 +277,6 @@ class ChangeRequestDecisionView(_ClubMixin, APIView):
         cr.decided_by = request.user
         cr.decided_at = timezone.now()
         cr.save()
-        from outbox.push import notify_membership
 
         accepted = cr.status == ChangeRequest.Status.ACCEPTED
         notify_membership(

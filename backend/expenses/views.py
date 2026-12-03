@@ -22,7 +22,13 @@ from access.api_base import OrgScopedMixin
 from access.catalog import FINANCE_EDIT
 from audit.log import record
 from core import idempotency
-from organizations.models import Organization
+from core.tenancy import scope_of, set_rls
+from core.virenscan import ensure_released
+from finance.models import Account, Category
+from memberaccess.services import department_contexts
+from members.models import Membership
+from organizations.models import Department, Organization
+from organizations.tree import UnitTree
 
 from . import services, setup
 from .data import claim_data, drf_errors, settings_data
@@ -55,7 +61,6 @@ def claims_qs(org):
 
 
 def file_response(row: ExpenseFile, download: bool = False):
-    from core.virenscan import ensure_released
 
     if not row.file:
         raise NotFound()
@@ -150,7 +155,6 @@ class ListView(ExpenseMixin, APIView):
 
     @transaction.atomic
     def post(self, request, org_id: int):
-        from members.models import Membership
 
         key = idempotency.claim(request, f"expenses.treasury.{self.org.pk}")
         if key.done:
@@ -332,7 +336,6 @@ class SettingsView(ExpenseMixin, APIView):
     """Einstellungen des Moduls; ändern mit ``expenses.edit`` und ``finance.edit``."""
 
     def get(self, request, org_id: int):
-        from organizations.models import Department
 
         cfg = services.settings_for(self.org)
         return Response(
@@ -366,7 +369,6 @@ class OptionsView(ExpenseMixin, APIView):
     """Auswahllisten: Mitglieder (für „für jemanden erfassen“), Kategorien, Konten."""
 
     def get(self, request, org_id: int):
-        from finance.models import Account, Category
 
         return Response(
             {
@@ -390,7 +392,6 @@ class OptionsView(ExpenseMixin, APIView):
 class DeptMixin:
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        from memberaccess.services import department_contexts
 
         ctx = department_contexts(request.user).get(int(kwargs["dept_id"]))
         if ctx is None:
@@ -402,13 +403,11 @@ class DeptMixin:
             and services.EDIT not in ctx.permissions
         ):
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
-        from core.tenancy import scope_of, set_rls
 
         self.ctx = ctx
         self.org = ctx.club
         self.dept = ctx.department
         set_rls(self.org.pk, request.user.pk, scope_id=scope_of(self.org.pk))
-        from organizations.tree import UnitTree
 
         self.dept_ids = set(UnitTree.of(self.org.pk).subtree(self.dept.pk))
 

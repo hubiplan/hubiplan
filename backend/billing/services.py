@@ -17,11 +17,14 @@ from django.utils import timezone
 from django.utils.translation import gettext, gettext_lazy
 
 from access.catalog import BILLING_VIEW, effective
+from core.tenancy import tenant_context
 from finance import services as finance_services
 from finance.betraege import included_vat
-from finance.models import Booking, CashReceipt
-from members.honorary import adjusted_fee
+from finance.models import Booking, CashReceipt, VatRate
+from members.honorary import adjusted_fee, current_awards
 from members.models import (
+    BillingAddress,
+    ContactPerson,
     DepartmentRoleHolder,
     HonoraryTitle,
     HonoraryTitleAward,
@@ -31,6 +34,8 @@ from members.models import (
 from members.personsearch import ordered
 from members.services import contact_for, shared_contacts
 from organizations import facts
+from organizations.models import Department, Organization
+from organizations.serializers import effective_contact
 from organizations.terms import fill
 
 from .models import (
@@ -310,7 +315,6 @@ def fee_exempt_units(org) -> dict[int, str]:
 
     Der Schalter gilt auch für alle Einheiten darunter; genannt wird dann die Einheit,
     an der er steht."""
-    from organizations.models import Department
 
     units = {
         u["pk"]: u
@@ -612,7 +616,6 @@ def _address(contact) -> str:
 def _invoice_contact(org, membership: Membership):
     """Ansprechpartner einer Organisation für Rechnungen: zuerst einer mit „erhält
     Rechnungen“ (Hauptansprechpartner vorn), sonst der Hauptansprechpartner (J3)."""
-    from members.models import ContactPerson
 
     contacts = list(
         ContactPerson.objects.filter(membership=membership)
@@ -637,7 +640,6 @@ def member_recipient(org, membership: Membership, for_invoice: bool = True) -> d
 
     ``for_invoice=False`` (z. B. Zuwendungsbestätigung): nur Name und Anschrift des
     Mitglieds selbst."""
-    from members.models import BillingAddress
 
     person = membership.person
     contact = contact_for(person, org)
@@ -1278,7 +1280,6 @@ def payment_vat_rate(invoice: Invoice, category) -> str:
     """Steuersatz der Zahlungsbuchung (Umsatzsteuer in der Kasse): aus den Posten der
     Rechnung, wenn alle Posten mit Steuer denselben Satz haben, sonst die Vorgabe der
     Kategorie."""
-    from finance.models import VatRate
 
     rates = {line.vat_rate for line in invoice.lines.all()}
     if rates == {None} or rates == {ZERO} or not rates:
@@ -1420,7 +1421,6 @@ class ClubItem:
 
 
 def club_recipient(club) -> dict:
-    from organizations.serializers import effective_contact
 
     lines = [club.address_extra, club.street, f"{club.postal_code} {club.city}".strip()]
     return {
@@ -1437,9 +1437,6 @@ def reported_counts(
     (ID, 0 = keine), Ehrungen des Dachverbands mit Beitragsanpassung).
 
     Die Altersstufe zählt über ihre ID: Zwei Stufen dürfen gleich heißen."""
-    from core.tenancy import tenant_context
-    from members.honorary import current_awards
-    from members.models import HonoraryTitle
 
     stages = list(AgeRate.objects.filter(organization=federation, member_type__isnull=True))
     if club.is_remote:
@@ -1504,8 +1501,6 @@ def reported_counts(
 
 
 def plan_federation_run(federation, p: Period, exclude: set[int] | None = None) -> list[ClubItem]:
-    from members.models import HonoraryTitle
-    from organizations.models import Organization
 
     exclude = exclude or set()
     cfg = settings_for(federation)

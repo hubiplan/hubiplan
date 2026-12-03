@@ -23,6 +23,8 @@ from access.catalog import (
     PARTNERS_VIEW,
 )
 from audit.log import record
+from core.tenancy import rls_bypass
+from finance.models import BankLine, Booking, CashReceipt, Donation
 
 from .models import BusinessPartner, PartnerContact
 from .sepa import iban_valid
@@ -263,8 +265,6 @@ def resolve_duplicate_numbers() -> int:
     jede Umnummerierung steht im Änderungsprotokoll. Gibt die Zahl der Umnummerierungen zurück."""
     from django.db.models import Count
 
-    from core.tenancy import rls_bypass
-
     changed = 0
     with rls_bypass(), transaction.atomic():
         doubles = (
@@ -331,7 +331,6 @@ def _references():
 
 def extra_references():
     """Verweise aus Kasse (P2), Rechnungseingang (P3), Vereinbarungen (P4) und Dokumenten (P5)."""
-    from finance.models import BankLine, Booking, CashReceipt, Donation
 
     from .models import IncomingInvoice, PartnerAgreement, PartnerDocument
 

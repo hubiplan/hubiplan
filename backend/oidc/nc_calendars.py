@@ -29,7 +29,11 @@ from django.utils.translation import gettext
 
 from accounts.mfa import decrypt
 from core import safehttp
+from core.i18n import language_of_org
 from core.tenancy import rls_bypass
+from events import ical, services
+from events.models import Event
+from events.recurrence import occurrences
 
 from .models import CalendarItem, Client
 
@@ -55,7 +59,6 @@ def calendar_uri(client: Client, kind: str) -> str:
 
 def display_name(client: Client, kind: str) -> str:
     """Name des Kalenders in der Nextcloud, in der Vereinssprache."""
-    from core.i18n import language_of_org
 
     name = client.organization.name
     with language_of_org(client.organization):
@@ -177,9 +180,6 @@ def _host() -> str:
 
 def occurrences_for(client: Client, kind: str) -> list:
     """Die Termine eines Kalenders im Fenster des Abos (unter ``rls_bypass``)."""
-    from events import services
-    from events.models import Event
-    from events.recurrence import occurrences
 
     org = client.organization
     if not org.is_active or not services.module_on(org):
@@ -204,7 +204,6 @@ def resource_name(kind: str, occ_key: str) -> str:
 
 
 def render(occ, host: str, video: dict | None = None) -> bytes:
-    from events import ical
 
     return ical.calendar(occ.event.title, [occ], host, caldav=True, stamp=STAMP, video=video)
 

@@ -16,6 +16,7 @@ from rest_framework.response import Response
 
 from admission.public_views import _Public
 from audit.log import record
+from billing.sending import _as_drf
 from core import formschutz as spam
 from core.ratelimit import too_many, visitor_ip
 from core.tenancy import unit_context
@@ -285,8 +286,6 @@ class ScanCashView(_Public):
 
     def post(self, request, token: str):
         from django.core.exceptions import ValidationError as DjangoValidationError
-
-        from billing.sending import _as_drf
 
         from . import scanning
 

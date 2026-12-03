@@ -23,6 +23,9 @@ from django.core import signing
 from django.core.cache import cache
 from django.utils.crypto import salted_hmac
 
+from core.i18n import language_of, user_language
+from core.tenancy import rls_bypass
+
 COOKIE = "hp_geraet"
 MAX_AGE = 180 * 24 * 60 * 60
 MAX_ACCOUNTS = 8
@@ -196,9 +199,6 @@ class KnownDeviceMiddleware:
 def notify_locked(email: str) -> None:
     """Dem Inhaber sagen, dass sein Konto für fremde Geräte gesperrt wurde (selten)."""
     from django.utils.translation import gettext as _
-
-    from core.i18n import language_of, user_language
-    from core.tenancy import rls_bypass
 
     from .models import User
 

@@ -13,6 +13,9 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from accounts import known_device
+from accounts.email_verified import mark_email_verified
+from accounts.step_up import record
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import set_rls
 
@@ -95,12 +98,9 @@ class LoginLinkUseView(APIView):
         link.used_at = timezone.now()
         link.save(update_fields=["used_at"])
         # Der Link kam per Mail an dieselbe Adresse: kein Hinweis „neues Gerät“ dorthin
-        from accounts import known_device
 
         known_device.skip_notice(request)
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
-        from accounts.email_verified import mark_email_verified
-        from accounts.step_up import record
 
         # Der Link kam an die Anmelde-E-Mail: Sie gilt als bestätigt (#599)
         mark_email_verified(user)

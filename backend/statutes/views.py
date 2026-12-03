@@ -22,6 +22,7 @@ from access.api_base import OrgScopedMixin
 from access.catalog import SETTINGS_EDIT, SETTINGS_VIEW
 from audit.log import record
 from core.tenancy import rls_bypass
+from core.virenscan import ensure_released, release_ok
 from organizations.models import Department, Organization
 
 from . import services
@@ -161,7 +162,6 @@ class StatuteDetailView(_StatuteMixin, APIView):
 
     def get(self, request, org_id: int, pk: int):
         version = self.get_version(pk)
-        from core.virenscan import ensure_released
 
         ensure_released(version.file)
         response = FileResponse(
@@ -242,7 +242,6 @@ def _published(key: str) -> tuple[StatutePublication, list[StatuteVersion]]:
 
 
 def _pdf(version: StatuteVersion) -> FileResponse:
-    from core.virenscan import ensure_released, release_ok
 
     ensure_released(version.file)
     # Geht nach außen: wie öffentliche Dokumente vor der Weitergabe prüfen (wirkt, wenn

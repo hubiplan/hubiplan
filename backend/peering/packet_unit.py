@@ -9,6 +9,8 @@ from django.core.files.base import ContentFile
 
 from core.filecheck import BILD_FEHLER
 from core.files import delete_on_commit
+from organizations.models import Organization
+from organizations.serializers import effective_contact
 
 from .packets import BOTH, Packet, file_b64, register
 
@@ -33,7 +35,6 @@ LOGO_LIMIT = 1024 * 1024
 
 
 def build(coupling, level):
-    from organizations.serializers import effective_contact
 
     org = coupling.local_unit
     data = {f: getattr(org, f) for f in FIELDS}
@@ -50,7 +51,6 @@ def _text(value, limit=200) -> str:
 
 def apply(coupling, data):
     """Übernimmt die Stammdaten in den Platzhalter der fernen Einheit."""
-    from organizations.models import Organization
 
     org = coupling.remote_unit
     if not data.get("level"):

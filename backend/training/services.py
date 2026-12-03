@@ -32,6 +32,11 @@ from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 
 from audit.log import diff, record, snapshot
+from circulars.recipients import club_base
+from core.tenancy import rls_bypass
+from members.models import Membership
+from members.personsearch import ordered
+from pinboard.services import author_name
 
 from . import access
 from .models import MAX_NOTE, Attendance, ShootingEntry, TrainingSession, WeaponClass
@@ -84,7 +89,6 @@ def person_name(membership) -> str:
 
 
 def user_name(user, org) -> str:
-    from pinboard.services import author_name
 
     if user is None:
         return ""
@@ -285,8 +289,6 @@ def update_session(session: TrainingSession, user, data) -> TrainingSession:
 
 def candidates(session: TrainingSession):
     """Wer eingetragen werden kann: aktuelle Mitglieder der Einheit und wer schon da ist."""
-    from circulars.recipients import club_base
-    from members.models import Membership
 
     department = session.department if session.department_id else None
     base = club_base(session.organization, department)
@@ -296,7 +298,6 @@ def candidates(session: TrainingSession):
 
 
 def attendance_rows(session: TrainingSession) -> list[dict]:
-    from members.personsearch import ordered
 
     present = {a.membership_id: a for a in session.attendances.select_related("shooting").all()}
     rows = []
@@ -705,7 +706,6 @@ def entries_for(membership, start: datetime.date, end: datetime.date, wclass: st
 
 def report(org, department_id, start: datetime.date, end: datetime.date) -> dict:
     """Teilnahmen je Mitglied und Termine im Zeitraum (Übungsleiterabrechnung, Zuschüsse)."""
-    from members.models import Membership
 
     sessions = list(
         TrainingSession.objects.filter(
@@ -782,7 +782,6 @@ def forget_membership(membership) -> None:
 
 def purge_due(on: datetime.date | None = None) -> int:
     """Termine mit Anwesenheit und Schießbuch-Einträge nach zehn Jahren löschen."""
-    from core.tenancy import rls_bypass
 
     on = on or today()
     limit = datetime.date(on.year - KEEP_YEARS, 1, 1)

@@ -23,6 +23,9 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 
+from core.tenancy import rls_bypass
+from members.models import Membership
+
 from . import services
 from .models import Attendance, Ballot, Meeting, Poll, PollOption, Resolution, VoteCast
 
@@ -223,7 +226,6 @@ def create_poll(meeting: Meeting, item, *, question: str, secret: bool, office: 
             options[0] = ("yes", _("Ja"), names[0].get("membership"))
             poll.candidate = names[0]["name"].strip()
             poll.save(update_fields=["candidate"])
-    from members.models import Membership
 
     valid = set(
         Membership.objects.filter(
@@ -293,7 +295,6 @@ def mix_ballots(poll: Poll) -> int:
 def mix_open_polls() -> int:
     """Stündlich: offene geheime Abstimmungen mischen. Gerade gesperrte Versammlungen (jemand
     stimmt ab) kommen beim nächsten Lauf dran; beim Schließen wird ohnehin gemischt."""
-    from core.tenancy import rls_bypass
 
     done = 0
     with rls_bypass():

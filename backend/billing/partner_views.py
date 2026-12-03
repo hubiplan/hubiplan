@@ -15,6 +15,8 @@ from rest_framework.response import Response
 from access.api_base import AuditMixin
 from access.catalog import FINANCE_EDIT, FINANCE_VIEW, PARTNERS_EDIT, PARTNERS_VIEW
 from audit.log import record
+from core.tabellen import ReadError, _check_zip
+from finance.models import Booking
 
 from . import partner_adoption, partner_fields
 from .models import BusinessPartner, PartnerContact
@@ -135,8 +137,6 @@ class PartnerViewSet(PartnerAccess, AuditMixin, viewsets.ModelViewSet):
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
         from django.db.models import Count, Sum
 
-        from finance.models import Booking
-
         partner = self.get_object()
         rows = (
             Booking.objects.filter(
@@ -222,7 +222,6 @@ class PartnerViewSet(PartnerAccess, AuditMixin, viewsets.ModelViewSet):
         upload = request.FILES.get("file")
         if not upload or upload.size > 5 * 1024 * 1024:
             raise serializers.ValidationError({"file": gettext("Bitte eine Excel-Datei wählen.")})
-        from core.tabellen import ReadError, _check_zip
 
         try:
             # Entpackte Größe vor dem Lesen begrenzen wie beim Mitgliederimport (Gesamtaudit

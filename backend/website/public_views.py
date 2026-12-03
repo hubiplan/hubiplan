@@ -14,14 +14,26 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from core import formschutz
+from admission import public as join_public
+from admission import services as join_services
+from admission.models import ApplicationForm
+from bookings import public as bookings
+from core import formschutz, virenscan
 from core.features import site_features
+from core.i18n import normalize
 from core.ratelimit import too_many, visitor_ip
 from core.tenancy import rls_bypass
 from core.version import running_version
-from organizations import brand_icon
+from events import attachments, ical
+from events.models import Event, EventAttachment
+from members.photo_models import MemberPhoto
+from organizations import brand_icon, imprint
 from organizations.addresses import unit_origins
 from organizations.platform_public import unit_icon
+from organizations.serializers import effective_contact
+from organizations.theme import effective_theme
+from statutes import services as statutes
+from statutes.preview import first_page_png
 
 from . import contact, designs, gallery, home, menu, results, services, style, variants
 from .models import BLOCKS, Website, WebsiteDomain
@@ -142,8 +154,6 @@ class SiteInfoView(_Public):
     def get(self, request, key: str):
         site = self.load(request, key)
         org = site.org
-        from organizations import imprint
-        from organizations.theme import effective_theme
 
         theme = effective_theme(org.ancestors())
         packages = site.site.packages()
@@ -209,7 +219,6 @@ class SiteInfoView(_Public):
         parent = (
             org.parent if org.parent and (org.parent.type == "federation" or site.is_unit) else None
         )
-        from organizations.serializers import effective_contact
 
         contact_data = effective_contact(org)
         home_keys = [k for k in site.site.home() if k != "results" or results.enabled(site)]
@@ -361,8 +370,6 @@ class StatutePreviewView(_Public):
         site = self.load(request, key)
         if not site.site.block_on("statutes"):
             raise Http404
-        from statutes import services as statutes
-        from statutes.preview import first_page_png
 
         pub = _statute_publication(site, self.kind)
         if pub is None:
@@ -746,7 +753,6 @@ class PhotoView(_Public):
         membership = site.photo_membership(token)
         if membership is None:
             raise Http404
-        from members.photo_models import MemberPhoto
 
         photo = MemberPhoto.objects.filter(
             membership=membership, status=MemberPhoto.Status.APPROVED
@@ -764,7 +770,6 @@ class ImprintView(_Public):
 
     def get(self, request, key: str):
         site = self.load(request, key)
-        from organizations import imprint
 
         from .privacy import public_privacy
 
@@ -784,9 +789,6 @@ class EventAttachmentView(_Public):
         site = self.load(request, key)
         if not site.site.block_on("events"):
             raise Http404
-        from core import virenscan
-        from events import attachments
-        from events.models import Event, EventAttachment
 
         att = EventAttachment.objects.select_related("event").filter(pk=pk, on_website=True).first()
         if att is None or att not in attachments.for_website(att.event):
@@ -837,7 +839,6 @@ class BookingsView(_Public):
         site = self.load(request, key)
         if not site.site.block_on("bookings"):
             raise Http404
-        from bookings import public as bookings
 
         start, end = bookings.window(request.query_params.get("start"), 7)
         shown = bookings.items(site)
@@ -877,7 +878,6 @@ class BookingsIcsView(_Public):
         site = self.load(request, key)
         if not site.site.block_on("bookings"):
             raise Http404
-        from bookings import public as bookings
 
         body = bookings.calendar(site, request.get_host().split(":")[0])
         response = HttpResponse(body, content_type="text/calendar; charset=utf-8")
@@ -890,8 +890,6 @@ class EventsIcsView(_Public):
         site = self.load(request, key)
         if not site.site.block_on("events"):
             raise Http404
-        from events import ical
-        from organizations import imprint
 
         items = _events(site, request.query_params.get("einheit"))
         body = ical.calendar(
@@ -957,11 +955,6 @@ class JoinView(_Public):
 
     def get(self, request, key: str):
         from django.utils.translation import override
-
-        from admission import public as join_public
-        from admission import services as join_services
-        from admission.models import ApplicationForm
-        from core.i18n import normalize
 
         site = self.load(request, key)
         if not site.site.block_on("join"):

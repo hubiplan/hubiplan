@@ -15,6 +15,8 @@ from access.catalog import (
     RESULTS_EDIT,
     RESULTS_VIEW,
 )
+from core.tenancy import tenant_context
+from memberaccess.access import _portal_access
 from members.models import Membership
 from organizations.models import Organization
 
@@ -91,8 +93,6 @@ class MemberStatisticsView(OrgScopedMixin, APIView):
 
 class PortalStatisticsView(APIView):
     def get(self, request, access_id):
-        from core.tenancy import tenant_context
-        from memberaccess.access import _portal_access
 
         access = _portal_access(request.user, access_id)
         org = access.organization

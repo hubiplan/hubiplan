@@ -29,8 +29,20 @@ from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
 
 from audit.log import diff, record, snapshot
+from cards.services import find_valid
+from circulars.models import Circular
+from circulars.views import CircularWriteSerializer
+from competitions.models import Competition, Scoring
 from core import change_context as tracking
 from core.tenancy import org_context
+from events.models import Event
+from events.serializers import EventWriteSerializer
+from members.models import Membership, MembershipPeriod
+from organizations.models import Department
+from organizations.tree import subtree_ids
+from portal.models import ChangeRequest
+from training.models import TrainingSession
+from training.services import candidates, create_session, set_present
 
 from . import refs
 from . import scopes as sc
@@ -127,8 +139,6 @@ class WriteMixin:
 
     def chosen_unit(self, raw):
         """Untereinheit aus der Anfrage; ein Zugang für eine Untereinheit bleibt darin."""
-        from organizations.models import Department
-        from organizations.tree import subtree_ids
 
         if raw in (None, ""):
             return self.unit
@@ -138,7 +148,6 @@ class WriteMixin:
         return unit
 
     def in_reach(self, department_id) -> bool:
-        from organizations.tree import subtree_ids
 
         return self.unit is None or department_id in subtree_ids(self.unit)
 
@@ -276,7 +285,6 @@ class EventsView(WriteMixin, base.EventsView):
         responses={201: PartnerOwnEventSerializer, **WRITE_ERRORS},
     )
     def post(self, request):
-        from events.serializers import EventWriteSerializer
 
         def action():
             ser = PartnerEventInputSerializer(data=request.data)
@@ -302,7 +310,6 @@ class EventView(WriteMixin, PartnerView):
     scope = sc.EVENTS_WRITE
 
     def own(self, event_id: str):
-        from events.models import Event
 
         mark = written(self.access, EVENT, event_id)
         event = (
@@ -344,8 +351,6 @@ class EventView(WriteMixin, PartnerView):
         },
     )
     def patch(self, request, event_id: str):
-        from events.models import Event
-        from events.serializers import EventWriteSerializer
 
         def action():
             event, mark = self.own(event_id)
@@ -456,7 +461,6 @@ class PartnerResultsOutSerializer(serializers.Serializer):
 
 
 def _open_competitions(org):
-    from competitions.models import Competition
 
     return Competition.objects.filter(
         organization=org, own=True, form=Competition.Form.RANKING
@@ -476,7 +480,6 @@ class ResultEntryView(PartnerView):
         responses={200: PartnerEntryListSerializer, **ERRORS},
     )
     def get(self, request):
-        from competitions.models import Scoring
 
         with org_context(self.org):
             rows = []
@@ -510,8 +513,6 @@ def _member_in_reach(org, access, pk: int) -> bool:
     Volljährige)? Die Kennung allein genügt nicht (Sicherheitsprüfung 01.12.2026, BE-M2)."""
     from django.db.models import Q
     from django.utils import timezone
-
-    from members.models import Membership
 
     m = (
         Membership.objects.filter(organization=org, pk=pk, purged_at__isnull=True)
@@ -665,7 +666,6 @@ class TrainingsView(WriteMixin, PersonalView):
         responses={201: PartnerTrainingSerializer, **WRITE_ERRORS},
     )
     def post(self, request):
-        from training.services import create_session
 
         def action():
             ser = PartnerTrainingInputSerializer(data=request.data)
@@ -690,7 +690,6 @@ class _OwnTraining(WriteMixin, PersonalView):
     scope = sc.ATTENDANCE_WRITE
 
     def own(self, training_id: str):
-        from training.models import TrainingSession
 
         mark = written(self.access, TRAINING, training_id)
         session = (
@@ -737,7 +736,6 @@ class AttendanceView(_OwnTraining):
         },
     )
     def post(self, request, training_id: str):
-        from training.services import candidates, set_present
 
         def action():
             ser = PartnerAttendanceInputSerializer(data=request.data)
@@ -868,7 +866,6 @@ class ProposalView(PersonalView):
         responses={200: PartnerProposalSerializer, 404: PartnerProblemSerializer, **ERRORS},
     )
     def get(self, request, proposal_id: str):
-        from portal.models import ChangeRequest
 
         with org_context(self.org):
             mark = written(self.access, PROPOSAL, proposal_id)
@@ -899,7 +896,6 @@ class PartnerCardSerializer(serializers.Serializer):
 
 def _card_state(membership) -> dict:
     """Wie die Prüfseite des Ausweises, nur ohne Namen: gültig, später gültig oder nicht."""
-    from members.models import MembershipPeriod
 
     on = timezone.localdate()
     status, member_type = "inactive", None
@@ -928,7 +924,6 @@ class CardCheckView(PersonalView):
         responses={200: PartnerCardSerializer, 400: PartnerProblemSerializer, **ERRORS},
     )
     def post(self, request):
-        from cards.services import find_valid
 
         ser = PartnerCardInputSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
@@ -977,8 +972,6 @@ class CircularDraftsView(WriteMixin, PartnerView):
         responses={201: PartnerCircularSerializer, **WRITE_ERRORS},
     )
     def post(self, request):
-        from circulars.models import Circular
-        from circulars.views import CircularWriteSerializer
 
         def action():
             ser = PartnerCircularInputSerializer(data=request.data)

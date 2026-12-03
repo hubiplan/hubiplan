@@ -8,7 +8,12 @@ from django.conf import settings
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from access.permissions import is_platform_admin
+from accounts.mfa_policy import has_mfa
+from events.models import Event, EventCategory
+from events.recurrence import occurrences
 from organizations.theme import effective_theme
+from places.models import Place
 
 from . import home, menu, services
 from .models import (
@@ -56,8 +61,6 @@ def set_header_image(website: Website, value, key: str = "header_image") -> None
 
 
 def can_import_designs(user) -> bool:
-    from access.permissions import is_platform_admin
-    from accounts.mfa_policy import has_mfa
 
     # Superuser nur mit Zwei-Faktor-Anmeldung, wie die Plattform-Verwaltung (AUTH-04)
     if not (user and user.is_authenticated):
@@ -94,9 +97,6 @@ def site_url(website: Website) -> str | None:
 def home_choices(website: Website) -> dict:
     """Auswahl für die eigenen Abschnitte der Startseite: Rollen auf der Webseite, Alben
     der Galerie und kommende öffentliche Termine (je einmal, nach Datum)."""
-    from events.models import Event, EventCategory
-    from events.recurrence import occurrences
-    from places.models import Place
 
     from .content_models import GalleryAlbum, WebsiteDocument
     from .public import SiteView

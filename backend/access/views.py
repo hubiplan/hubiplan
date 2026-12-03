@@ -15,14 +15,20 @@ from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import ROLES_VIEW
 from access.reorder import reorder_response
 from accounts import step_up
+from accounts.invitations import send_invitation
+from accounts.mfa_policy import has_mfa
 from accounts.models import User
+from accounts.tokens import is_invitation
+from audit import undo
+from audit.chain import seal, verify
 from audit.log import diff, record, snapshot, type_label
-from audit.models import AuditEntry
+from audit.models import AuditCheck, AuditEntry
 from core.listing import ListPagination, search
-from core.tenancy import tenant_context
+from core.tenancy import rls_bypass, tenant_context, user_view
 from organizations import menu_layout, theme
+from organizations.imprint import ensure
 from organizations.models import Organization
-from organizations.terms import department_terms, rename_word
+from organizations.terms import department_terms, rename_word, ui_word
 
 from . import mfa_reset, preview
 from .catalog import AUDIT_VIEW, ROLES_EDIT, ROLES_PREVIEW, catalog_for, effective
@@ -151,7 +157,6 @@ def _has_rights_elsewhere(target, org) -> bool:
     from django.utils import timezone
 
     from access.permissions import is_platform_admin
-    from core.tenancy import rls_bypass, user_view
 
     from . import elsewhere
 
@@ -231,8 +236,6 @@ class AssignmentViewSet(_OrgContextMixin, OrgScopedMixin, AuditMixin, viewsets.M
         Für Konten, die noch nie ein Passwort festgelegt haben, etwa weil die Frist des
         ersten Links abgelaufen ist. Der Link geht nur an die Adresse des Kontos selbst.
         """
-        from accounts.invitations import send_invitation
-        from accounts.tokens import is_invitation
 
         assignment = self.get_object()
         target = assignment.user
@@ -277,7 +280,6 @@ class AssignmentViewSet(_OrgContextMixin, OrgScopedMixin, AuditMixin, viewsets.M
         hat (Gesamtaudit 31.10.b, Frage 1); nie für sich selbst. Das Konto muss den zweiten
         Faktor sofort neu einrichten, bis dahin ruhen heikle Rechte.
         """
-        from accounts.mfa_policy import has_mfa
 
         assignment = self.get_object()
         target = assignment.user
@@ -327,7 +329,6 @@ class AuditEntrySerializer(serializers.ModelSerializer):
         return self.context.get("org")
 
     def get_object_type(self, obj) -> str:
-        from organizations.terms import ui_word
 
         return ui_word(type_label(obj.object_type), self._org())
 
@@ -371,7 +372,6 @@ class AuditEntrySerializer(serializers.ModelSerializer):
 
 
 def change_set_map(entries) -> dict:
-    from audit import undo
 
     return undo.change_sets(entries)
 
@@ -450,7 +450,6 @@ def permission_catalog(request: Request) -> Response:
 
 
 def ensure_imprint(org: Organization):
-    from organizations.imprint import ensure
 
     return ensure(org)
 
@@ -521,7 +520,6 @@ def organization_summary(org: Organization, perms: set[str]) -> dict:
 
 
 def _fee_proofs_enabled(org: Organization) -> bool:
-    from core.tenancy import tenant_context
 
     from .modules import org_flag
 
@@ -530,7 +528,6 @@ def _fee_proofs_enabled(org: Organization) -> bool:
 
 
 def _donations_enabled(org: Organization) -> bool:
-    from core.tenancy import tenant_context
 
     from .modules import org_flag
 
@@ -548,7 +545,6 @@ def _sepa_enabled(org: Organization) -> bool:
     """SEPA-Lastschrift eingeschaltet (Einstellung unter Finanzen)."""
     if org.type == Organization.Type.PLATFORM or "billing" not in (org.enabled_modules or []):
         return False
-    from core.tenancy import tenant_context
 
     from .modules import EXTRA_BY_ID, extra_on
 
@@ -616,13 +612,11 @@ class AuditChainView(OrgScopedMixin, generics.GenericAPIView):
         }
 
     def get(self, request, org_id):
-        from audit.models import AuditCheck
 
         check = AuditCheck.objects.filter(organization=self.org).values().first()
         return Response({"check": self._data(check)})
 
     def post(self, request, org_id):
-        from audit.chain import seal, verify
 
         seal(self.org.pk)
         return Response({"check": self._data(verify(self.org.pk))})

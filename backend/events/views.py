@@ -28,7 +28,7 @@ from core.versioning import Conflict, check_request
 from memberaccess.access import _portal_access
 from memberaccess.views import DepartmentScopedMixin
 from members.models import DepartmentMembership, today
-from organizations.models import Organization
+from organizations.models import Department, Organization
 from organizations.terms import fill
 from organizations.tree import UnitTree
 
@@ -103,7 +103,6 @@ class _CalendarMixin:
                     )
                 }
             )
-        from organizations.models import Department
 
         return Department.objects.get(pk=unit_id, organization=self.viewer.org)
 

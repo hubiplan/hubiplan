@@ -6,8 +6,14 @@ import base64
 
 from django.core.files.base import ContentFile
 
+from access.models import Role
 from core import virenscan
 from core.files import delete_on_commit
+from core.virenscan import scan_state
+from statutes.models import Kind, StatuteVersion
+from statutes.services import publication
+from website.models import Website
+from website.public import SiteView
 
 from .models import RemoteState
 from .packets import BOTH, Packet, file_b64, register
@@ -18,9 +24,6 @@ STATUTE_LIMIT = 8 * 1024 * 1024
 def build_board(coupling, level):
     """Wie auf der Webseite: nur Rollen mit „auf der Webseite zeigen“, Namen nur mit
     Einwilligung. Ohne eingerichtete Webseite nur Rollen und Funktionsadressen."""
-    from access.models import Role
-    from website.models import Website
-    from website.public import SiteView
 
     org = coupling.local_unit
     website = Website.objects.filter(organization=org).first()
@@ -83,8 +86,6 @@ def persons_board(data):
 
 
 def build_statute(coupling, level):
-    from statutes.models import Kind, StatuteVersion
-    from statutes.services import publication
 
     org = coupling.local_unit
     pub = publication(org)
@@ -95,7 +96,6 @@ def build_statute(coupling, level):
         .order_by("-valid_from", "-pk")
         .first()
     )
-    from core.virenscan import scan_state
 
     if current is None or scan_state(current.file):
         # Noch nicht auf Viren geprüft (Quarantäne): erst nach der Prüfung weitergeben

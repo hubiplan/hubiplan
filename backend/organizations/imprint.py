@@ -17,6 +17,7 @@ import re
 from django.conf import settings
 from django.db import IntegrityError, transaction
 
+from access.models import RoleAssignment
 from core.tenancy import rls_bypass
 
 from . import facts
@@ -63,7 +64,6 @@ def representatives(org: Organization) -> list[dict]:
     Mit „Titel vor dem Namen nennen“ der Webseite steht der Titel aus der Mitgliedsakte
     davor („Dr. Vera Vorsitz“, Ralf 14.11.); das braucht eine mit der Akte verknüpfte Rolle.
     """
-    from access.models import RoleAssignment
 
     with rls_bypass():
         titles = _show_titles(org)

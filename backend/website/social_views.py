@@ -21,6 +21,7 @@ from access.catalog import WEBCONTENT_EDIT, WEBSITE_EDIT
 from access.permissions import permissions_in
 from audit.log import record
 from core.tenancy import rls_bypass
+from organizations.addresses import base_url, normalize_host, unit_for_host
 
 from . import services, social
 from .content_models import WebsiteImage
@@ -253,8 +254,6 @@ class FeedDetailView(_FeedMixin, APIView):
 def _same_address(request, feed: SocialFeed) -> None:
     """Meta leitet auf die Rücksprungadresse zurück; die Anmeldung gilt je Adresse (#723)."""
     from urllib.parse import urlsplit
-
-    from organizations.addresses import normalize_host, unit_for_host
 
     target = urlsplit(social.redirect_uri(feed)).hostname or ""
     try:
@@ -573,7 +572,6 @@ class CallbackView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        from organizations.addresses import base_url
 
         # Zurück auf die Adresse, über die Meta zurückgeleitet hat (Vereinsadresse, #723)
         back = base_url(request=request)

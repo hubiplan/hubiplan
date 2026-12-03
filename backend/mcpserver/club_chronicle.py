@@ -16,6 +16,9 @@ from __future__ import annotations
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from access.modules import module_on
+from website import content_views
+
 from .club import ClubContext, _alt_hint, _dump, _schema, _str
 from .oauth import SCOPE_DRAFT, SCOPE_READ
 from .tools import Tool, ToolError
@@ -32,14 +35,12 @@ POSITION_NAMES = {v: k for k, v in POSITIONS.items()}
 
 
 def _views():
-    from website import content_views
 
     return content_views
 
 
 def _load(ctx: ClubContext, *, write: bool = False) -> dict:
     """Chronik wie unter Verein › Chronik; legt sie wie dort bei Bedarf an."""
-    from access.modules import module_on
 
     if not module_on(ctx.grant.organization, "chronicle"):
         raise ToolError(_("Das Modul „Chronik“ ist für diese Einheit nicht eingeschaltet."))

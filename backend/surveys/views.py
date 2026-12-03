@@ -15,6 +15,13 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
+from circulars.recipients import club_base
+from events.models import Event
+from events.services import scoped_event
+from members.models import Membership, MemberType
+from members.personsearch import filter_names, ordered
+from organizations.models import Department
+from organizations.tree import with_descendants
 
 from . import access, exports, services
 from .models import (
@@ -55,12 +62,10 @@ class Base(APIView):
         return get_object_or_404(qs, pk=pk)
 
     def event(self, pk):
-        from events.services import scoped_event
 
         return scoped_event(self.scope.org, self.scope.department_id, pk)
 
     def department(self):
-        from organizations.models import Department
 
         if self.scope.department_id is None:
             return None
@@ -131,7 +136,6 @@ def survey_data(survey: Survey, scope, *, full=False, count=None) -> dict:
 
 
 def _persons_named(survey: Survey) -> list[dict]:
-    from members.models import Membership
 
     ids = services.as_ints(survey.persons)
     if not ids:
@@ -279,7 +283,6 @@ def save_questions(survey: Survey, rows: list[dict]) -> None:
 
 
 def check_persons(view, ids: list[int]) -> list[int]:
-    from circulars.recipients import club_base
 
     base = club_base(view.scope.org, view.department())
     found = set(base.filter(pk__in=ids).values_list("pk", flat=True))
@@ -514,7 +517,6 @@ class AnswersView(Base):
 
     @transaction.atomic
     def post(self, request, pk, **kwargs):
-        from members.models import Membership
 
         access.require_edit(self.scope)
         survey = self.survey(pk, lock=True)
@@ -574,10 +576,6 @@ class OptionsView(Base):
     """Auswahl für Zielgruppe und Termin beim Anlegen."""
 
     def get(self, request, **kwargs):
-        from events.models import Event
-        from members.models import MemberType
-        from organizations.models import Department
-        from organizations.tree import with_descendants
 
         access.require_edit(self.scope)
         org = self.scope.org
@@ -618,8 +616,6 @@ class MembersView(Base):
     """Personen suchen (Zielgruppe „ausgewählte Personen“, Eintragen für ein Mitglied)."""
 
     def get(self, request, **kwargs):
-        from circulars.recipients import club_base
-        from members.personsearch import filter_names, ordered
 
         access.require_edit(self.scope)
         term = (request.query_params.get("suche") or "").strip()

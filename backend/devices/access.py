@@ -10,6 +10,7 @@ from __future__ import annotations
 from django.utils.translation import gettext_noop
 
 from core.tenancy import user_view
+from memberaccess import services as portal_services
 
 # Übersetzt wird beim Melden (gettext(NOTHING_FOR_APP))
 NOTHING_FOR_APP = gettext_noop(
@@ -31,6 +32,5 @@ def manages_in_app(user) -> bool:
 
 
 def may_connect(user) -> bool:
-    from memberaccess import services as portal_services
 
     return bool(portal_services.portal_accesses(user)) or manages_in_app(user)

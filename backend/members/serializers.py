@@ -8,7 +8,9 @@ from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
+from access.models import RoleAssignment
 from core.i18n import date_text
+from core.tenancy import rls_bypass
 from organizations.models import Department, DepartmentRole
 from organizations.terms import fill
 
@@ -286,7 +288,6 @@ class DuplicateSerializer(serializers.ModelSerializer):
         federation = club.federation
         if federation is None or not federation.federation_show_former_memberships:
             return None
-        from core.tenancy import rls_bypass
 
         with rls_bypass():
             return sorted(
@@ -791,7 +792,6 @@ def household_data(membership: Membership) -> list[dict]:
 
 def member_detail(membership: Membership, org) -> dict:
     """Mitgliedsakte als Daten (Reiter Stammdaten, Mitgliedschaft, Rollen)."""
-    from access.models import RoleAssignment
 
     person = membership.person
     contact = services.contact_for(person, org)
@@ -907,7 +907,6 @@ def _other_memberships(membership: Membership):
     federation = membership.organization.federation
     if federation is None or not federation.federation_show_former_memberships:
         return None
-    from core.tenancy import rls_bypass
 
     result = []
     with rls_bypass():

@@ -18,6 +18,8 @@ from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from django.conf import settings
 from django.db import transaction
 
+from access.modules import module_on
+
 from . import passcontent
 from .models import MemberCard
 
@@ -212,7 +214,6 @@ def inactive_payload() -> dict:
 
 def offered(card) -> bool:
     """Darf dieser Ausweis gerade als Wallet-Pass gelten?"""
-    from access.modules import module_on
 
     # Auch das Modul „Ausweise“: abgeschaltet gelten Pässe nicht mehr (Sicherheitsprüfung
     # 29.11.2026, M-07)

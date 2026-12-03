@@ -5,6 +5,9 @@ from __future__ import annotations
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from billing.models import BusinessPartner, PartnerAgreement
+from organizations.models import Imprint
+
 from .catalog import DEFAULT_TOMS, suggestions
 from .models import DataBreach, PrivacySettings, ProcessingActivity
 
@@ -16,7 +19,6 @@ def settings_for(org) -> PrivacySettings:
 
 def controller(org) -> dict:
     """Verantwortlicher (Art. 30 Abs. 1 lit. a) aus dem Impressum der Einheit."""
-    from organizations.models import Imprint
 
     imp = Imprint.objects.filter(organization=org).first()
     if imp is None:
@@ -65,7 +67,6 @@ def activities(org, settings: PrivacySettings, *, with_hidden: bool) -> list[dic
 
 def processors(org) -> list[dict]:
     """Geschäftspartner mit der Rolle „Auftragsverarbeiter“ und ihre Verträge dazu."""
-    from billing.models import BusinessPartner, PartnerAgreement
 
     today = timezone.localdate()
     out = []

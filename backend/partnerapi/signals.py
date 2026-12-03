@@ -18,6 +18,15 @@ from django.utils import timezone
 
 from core import change_context as tracking
 from core.tenancy import rls_bypass
+from events.models import Event
+from members.models import (
+    ContactDetails,
+    DepartmentMembership,
+    Membership,
+    MembershipPeriod,
+    MemberTypeAssignment,
+    Person,
+)
 
 from . import refs, webhooks
 
@@ -37,7 +46,6 @@ def _safely(func, *args) -> None:
 
 
 def _member(org_id: int, membership_id: int, event: str, touch: bool = False) -> None:
-    from members.models import Membership
 
     if touch:
         # Eintritt, Austritt, Mitgliedsart und Untereinheit zählen für ``changed_since`` mit
@@ -47,7 +55,6 @@ def _member(org_id: int, membership_id: int, event: str, touch: bool = False) ->
 
 
 def _person(person_id: int) -> None:
-    from members.models import Membership
 
     if not webhooks.any_hooks():
         return
@@ -68,15 +75,6 @@ def _event(org_id, event_id, code, visibility, department_id) -> None:
 
 
 def connect() -> None:
-    from events.models import Event
-    from members.models import (
-        ContactDetails,
-        DepartmentMembership,
-        Membership,
-        MembershipPeriod,
-        MemberTypeAssignment,
-        Person,
-    )
 
     @receiver(post_save, sender=Membership, weak=False, dispatch_uid="partnerapi_membership")
     def membership_saved(sender, instance, created, **kwargs):

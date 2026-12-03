@@ -21,6 +21,12 @@ from rest_framework.response import Response
 
 from core import change_context as tracking
 from core.tenancy import org_context
+from members.models import ExitReason, FederationMember, HonoraryTitleAward, Membership
+from members.services import contact_for
+from organizations.models import Department
+from organizations.tree import subtree_ids
+from peering.packet_members import _current as reported
+from qualifications.models import Qualification
 
 from . import refs
 from . import scopes as sc
@@ -96,8 +102,6 @@ class PersonalView(PartnerView):
     # --- Welche Mitgliedschaften darf der Zugang sehen? ---
 
     def wanted_unit(self, request):
-        from organizations.models import Department
-        from organizations.tree import subtree_ids
 
         raw = request.query_params.get("unit")
         if not raw:
@@ -116,8 +120,6 @@ class PersonalView(PartnerView):
     def memberships(self, request, *, status: str = "active", since=None):
         """Mitgliedschaften nach den Grenzen des Zugangs, in fester Reihenfolge. Aufrufer
         steht im Datenbereich der Einheit."""
-        from members.models import Membership
-        from organizations.tree import subtree_ids
 
         on = timezone.localdate()
         if self.access.only_active:
@@ -218,8 +220,6 @@ class FederationReportView(PartnerView):
     )
     def get(self, request):
         from django.utils.dateparse import parse_date
-
-        from peering.packet_members import _current as reported
 
         raw = request.query_params.get("date")
         on = timezone.localdate()
@@ -351,8 +351,6 @@ class PartnerMemberListSerializer(serializers.Serializer):
 
 def _member_rows(view: PersonalView, memberships: list) -> list[dict]:
     """Ausgabe je Mitgliedschaft mit den Feldgruppen des Zugangs."""
-    from members.models import ExitReason, FederationMember, Membership
-    from members.services import contact_for
 
     if not memberships:
         return []
@@ -567,7 +565,6 @@ class HonorsView(PersonalView):
         responses={200: PartnerHonorListSerializer, 400: PartnerProblemSerializer, **ERRORS},
     )
     def get(self, request):
-        from members.models import HonoraryTitleAward
 
         on = timezone.localdate()
         with org_context(self.org):
@@ -647,7 +644,6 @@ class QualificationsView(PersonalView):
         },
     )
     def get(self, request):
-        from qualifications.models import Qualification
 
         on = timezone.localdate()
         with org_context(self.org):

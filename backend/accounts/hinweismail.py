@@ -12,6 +12,9 @@ import logging
 from django.db import transaction
 from django.utils.translation import gettext_noop
 
+from core.i18n import datetime_text, language_of, user_language
+from outbox.mail import send as send_mail
+
 log = logging.getLogger(__name__)
 
 TOTP_ADDED = (
@@ -62,9 +65,6 @@ def notify(user, message: tuple[str, str], recipients: list[str] | None = None, 
     def send() -> None:
         from django.utils import timezone
         from django.utils.translation import gettext as _
-
-        from core.i18n import datetime_text, language_of, user_language
-        from outbox.mail import send as send_mail
 
         with language_of(user):
             subject = _(message[0])

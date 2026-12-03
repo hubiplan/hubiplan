@@ -30,13 +30,18 @@ from core.files import delete_on_commit
 from core.listing import page_of
 from core.tenancy import rls_bypass, scope_of, set_rls
 from core.versioning import lock_and_check
+from core.virenscan import ensure_released
+from events.models import Event
+from events.services import board_units
 from memberaccess.access import _portal_access
 from memberaccess.views import DepartmentScopedMixin
-from members.models import Membership, MemberType
+from members.honorary import visible_orgs
+from members.models import HonoraryTitle, Membership, MemberType
 from members.personsearch import ordered
 from organizations.imprint import ensure as ensure_imprint
 from organizations.models import Department, DepartmentRole, Organization
 from organizations.terms import fill
+from registrations import services as registrations
 
 from . import recipients as rcp
 from . import services, text
@@ -544,8 +549,6 @@ class _Options(APIView):
 
 def _honorary_options(org: Organization) -> list[dict]:
     """Ehrungen zur Auswahl: eigene, im Verein auch die des Dachverbands."""
-    from members.honorary import visible_orgs
-    from members.models import HonoraryTitle
 
     titles = (
         HonoraryTitle.objects.filter(organization_id__in=visible_orgs(org), is_archived=False)
@@ -628,8 +631,6 @@ class _FromEvent(APIView):
 
     @transaction.atomic
     def post(self, request, event_id: int, **kwargs):
-        from events.models import Event
-        from events.services import board_units
 
         event = (
             Event.objects.filter(organization=self.org, pk=event_id)
@@ -653,7 +654,6 @@ class _FromEvent(APIView):
         if reminder:
             filters["event_responses"] = ["open", "maybe"] if event.rsvp_maybe else ["open"]
         audience = Circular.Audience.MEMBERS
-        from registrations import services as registrations
 
         if registrations.module_on(self.org) and registrations.setup_of(event) is not None:
             # Termin mit verbindlicher Anmeldung: Infoschreiben an die Angemeldeten (A5)
@@ -899,7 +899,6 @@ class _Attachment(APIView):
 
 
 def _file_response(att: CircularAttachment, request) -> FileResponse:
-    from core.virenscan import ensure_released
 
     ensure_released(att.file)
     response = FileResponse(

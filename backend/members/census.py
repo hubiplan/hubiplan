@@ -28,6 +28,7 @@ from rest_framework import serializers
 
 from core import berichte
 from core.csvsafe import safe_csv_cell
+from organizations.theme import effective_theme
 
 from .models import ContactDetails, Gender, Membership, PersonKind
 from .services import shared_contacts
@@ -392,8 +393,6 @@ def render_pdf(org, data: dict) -> bytes:
     from reportlab.lib import colors
     from reportlab.lib.units import mm
     from reportlab.platypus import Paragraph, Spacer
-
-    from organizations.theme import effective_theme
 
     st = berichte.styles()
     n, r, rb = st["normal"], st["right"], st["right_bold"]

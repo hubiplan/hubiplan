@@ -18,6 +18,8 @@ from email.message import EmailMessage
 
 from django.utils import timezone
 
+from billing.incoming_import import safe_name
+from billing.incoming_mail import Result, mailbox_address, spam_flagged
 from core import virenscan
 from core.tenancy import rls_bypass, tenant_context
 
@@ -31,7 +33,6 @@ MAX_ATTACHMENTS = 3
 
 
 def link_for(addresses: list[str]) -> ProofLink | None:
-    from billing.incoming_mail import mailbox_address
 
     base = mailbox_address()
     if "@" not in base:
@@ -60,7 +61,6 @@ def link_for(addresses: list[str]) -> ProofLink | None:
 
 
 def _files(msg: EmailMessage) -> list[tuple[str, str, bytes]]:
-    from billing.incoming_import import safe_name
 
     found = []
     for part in msg.iter_attachments():
@@ -81,7 +81,6 @@ def _files(msg: EmailMessage) -> list[tuple[str, str, bytes]]:
 
 def process(msg: EmailMessage, addresses: list[str]) -> str | None:
     """Mail an eine Nachweis-Adresse verarbeiten; None, wenn sie nicht hierher gehört."""
-    from billing.incoming_mail import Result, spam_flagged
 
     link = link_for(addresses)
     if link is None:

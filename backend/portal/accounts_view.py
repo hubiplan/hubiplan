@@ -16,6 +16,7 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin, has_needed
 from access.catalog import LOGINS_EDIT, LOGINS_VIEW, ROLES_EDIT, ROLES_VIEW
+from accounts.invitations import send_invitation
 from accounts.tokens import is_invitation
 from audit.log import record
 
@@ -50,7 +51,6 @@ class AccountsResendView(OrgScopedMixin, APIView):
 
     @transaction.atomic
     def post(self, request, org_id: int):
-        from accounts.invitations import send_invitation
 
         from .services import send_access_mail
 

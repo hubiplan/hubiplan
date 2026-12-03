@@ -32,7 +32,11 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
+from events.models import Event
+from events.recurrence import occurrences
+from events.services import scoped_event
 from members.models import Membership
+from organizations.models import Department
 
 from . import access, report, services
 from .models import ShootingEntry, TrainingSession
@@ -73,8 +77,6 @@ def event_suggestions(org, department_id, existing: set) -> list[dict]:
     """Einzeltermine aus dem Kalender der Einheit (zwei Wochen zurück und voraus)."""
     if "events" not in (org.enabled_modules or []):
         return []
-    from events.models import Event
-    from events.recurrence import occurrences
 
     now = timezone.now()
     events = Event.objects.filter(organization=org, department_id=department_id)
@@ -123,14 +125,12 @@ class Base(APIView):
         return get_object_or_404(qs, pk=pk)
 
     def department(self):
-        from organizations.models import Department
 
         if self.scope.department_id is None:
             return None
         return Department.objects.get(pk=self.scope.department_id)
 
     def event(self, pk):
-        from events.services import scoped_event
 
         return scoped_event(self.scope.org, self.scope.department_id, pk)
 

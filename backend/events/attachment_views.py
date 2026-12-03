@@ -12,6 +12,8 @@ from rest_framework.views import APIView
 
 from access.api_base import has_needed
 from access.catalog import DOCS_VIEW
+from documents.models import Document
+from documents.services import department_viewer, org_viewer
 
 from . import (
     attachments,
@@ -66,7 +68,6 @@ class _AttachmentList(APIView):
         return None
 
     def linkable(self):
-        from documents.models import Document
 
         viewer = self.document_viewer()
         if viewer is None:
@@ -220,7 +221,6 @@ class _Attachment(APIView):
 
 class OrgAttachmentListView(OrgCalendarMixin, _AttachmentList):
     def document_viewer(self):
-        from documents.services import org_viewer
 
         if not has_needed(self.org_permissions, DOCS_VIEW):
             return None
@@ -233,7 +233,6 @@ class OrgAttachmentView(OrgCalendarMixin, _Attachment):
 
 class DeptAttachmentListView(DeptCalendarMixin, _AttachmentList):
     def document_viewer(self):
-        from documents.services import department_viewer
 
         if not has_needed(self.ctx.permissions, DOCS_VIEW):
             return None

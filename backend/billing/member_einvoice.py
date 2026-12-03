@@ -13,6 +13,11 @@ from decimal import ROUND_HALF_UP, Decimal
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext
 
+from members.models import BillingAddress
+from members.services import contact_for
+from organizations.models import Imprint
+from organizations.serializers import effective_contact
+
 CENT = Decimal("0.01")
 # Echte Mitgliedsbeiträge sind kein Entgelt für eine Leistung und damit nicht steuerbar
 NOT_TAXABLE = "Echter Mitgliedsbeitrag, nicht steuerbar"
@@ -68,8 +73,6 @@ def seller_suggestion(org, cfg) -> dict:
 
     Vorbelegung für die Leistungsrechnung und Grundlage für Rechnungen an Mitglieder; prüft
     nichts."""
-    from organizations.models import Imprint
-    from organizations.serializers import effective_contact
 
     imprint = Imprint.objects.filter(organization=org).first()
     contact = effective_contact(org)
@@ -163,8 +166,6 @@ def _payer_source(org, invoice):
 
 
 def _buyer(org, invoice) -> dict:
-    from members.models import BillingAddress
-    from members.services import contact_for
 
     from .models import Invoice
 

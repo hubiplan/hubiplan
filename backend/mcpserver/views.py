@@ -21,7 +21,11 @@ from rest_framework.permissions import AllowAny
 from rest_framework.renderers import JSONRenderer
 from rest_framework.views import APIView
 
+from audit.log import current_via
+from core import change_context as tracking
+from core.i18n import activate_for
 from core.ratelimit import client_ip, too_many
+from core.tenancy import set_rls
 
 from . import protocol
 from .tools import Context
@@ -168,10 +172,6 @@ class McpClubView(APIView):
         ),
     )
     def post(self, request):
-        from audit.log import current_via
-        from core import change_context as tracking
-        from core.i18n import activate_for
-        from core.tenancy import set_rls
 
         from .auth import TokenInvalid, bearer, find_grant
         from .club import ClubContext

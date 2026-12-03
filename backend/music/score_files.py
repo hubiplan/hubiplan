@@ -14,6 +14,8 @@ from django.utils.http import content_disposition_header
 from rest_framework import serializers
 from rest_framework.exceptions import NotFound
 
+from core import virenscan
+from core.ratelimit import client_ip
 from documents import notation
 from documents.responses import file_response
 
@@ -55,7 +57,6 @@ def own_part(link, parts: list[dict]) -> tuple[str | None, bool]:
 
 def _text(link, version, whole: bool) -> tuple[str, str]:
     """Notentext (bei MusicXML nur die eigene Stimme) und Stimmenname."""
-    from core import virenscan
 
     # Gesperrte Dateien (Quarantäne, Fund) werden auch nicht gelesen und neu gesetzt
     virenscan.ensure_released(version.file)
@@ -79,7 +80,6 @@ def _text(link, version, whole: bool) -> tuple[str, str]:
 
 def _caller(request) -> str:
     """Wer fragt: das Konto, sonst (Gastlink) die Adresse."""
-    from core.ratelimit import client_ip
 
     user = getattr(request, "user", None)
     if user is not None and user.is_authenticated:

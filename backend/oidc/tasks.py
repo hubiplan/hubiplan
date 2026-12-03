@@ -1,6 +1,7 @@
 from celery import shared_task
 
 from core.einzeln import einzeln
+from core.tenancy import rls_bypass
 
 from . import nc_accounts, nc_groups
 
@@ -29,7 +30,6 @@ def sync_all() -> None:
 @shared_task(soft_time_limit=600, time_limit=660)
 def sync_client_groups(client_id: int) -> dict:
     """Nach dem Speichern der Einstellungen: Gruppen eines Dienstes abgleichen (mit Obergrenze)."""
-    from core.tenancy import rls_bypass
 
     from .models import Client
 

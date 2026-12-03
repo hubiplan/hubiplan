@@ -14,6 +14,7 @@ from rest_framework.views import APIView
 
 from audit.log import record
 from core.files import delete_on_commit
+from core.virenscan import ensure_released
 
 from .models import (
     Booking,
@@ -105,7 +106,6 @@ class ReceiptView(FinanceMixin, APIView):
             response["Content-Disposition"] = 'inline; filename="e-rechnung-ansicht.pdf"'
             response["Cache-Control"] = "private, no-store"
             return response
-        from core.virenscan import ensure_released
 
         ensure_released(receipt.file)
         response = FileResponse(

@@ -20,6 +20,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.tenancy import scope_of, set_rls, user_view
+from materials.models import MaterialItem
+from memberaccess.access import _portal_access
 
 from . import services
 from .models import Booking, BookingSlot
@@ -29,7 +31,6 @@ AREAS = {"material": "material", "facility": "infrastructure"}
 
 
 def portal_access(user, access_id):
-    from memberaccess.access import _portal_access
 
     with user_view(user.pk):
         access = _portal_access(user, access_id)
@@ -43,7 +44,6 @@ def portal_access(user, access_id):
 
 
 def portal_items(org):
-    from materials.models import MaterialItem
 
     modules = set(org.enabled_modules or [])
     if "bookings" not in modules:

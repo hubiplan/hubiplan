@@ -43,9 +43,18 @@ from django.utils.translation import gettext
 from rest_framework import serializers
 
 from access.catalog import CIRCULARS_EDIT
+from access.models import RoleAssignment
+from access.permissions import permissions_in
+from billing import incoming_mail as invoice_mail
 from core import virenscan
+from core.einzeln import lock
+from core.files import delete_on_commit
 from core.imap import size_of
 from core.tenancy import rls_bypass
+from events import imip
+from memberaccess.models import PortalAccess
+from memberaccess.services import department_contexts
+from organizations import decoys
 from organizations.addresses import base_url
 from organizations.platform_public import instance_name
 from outbox import mail
@@ -200,8 +209,6 @@ def find_list(addresses: list[str]) -> tuple[MailingList | None, str]:
 
 def has_right(user, ml: MailingList) -> bool:
     """Hat das Konto das Recht „Rundschreiben versenden“ für die Einheit des Verteilers?"""
-    from access.permissions import permissions_in
-    from memberaccess.services import department_contexts
 
     if user is None or not user.is_active:
         return False
@@ -226,8 +233,6 @@ def may_send(user, ml: MailingList) -> bool:
 
 def eligible_senders(ml: MailingList) -> list:
     """Konten, die das Recht für die Einheit des Verteilers haben (zur Auswahl)."""
-    from access.models import RoleAssignment
-    from memberaccess.models import PortalAccess
 
     User = get_user_model()
     with rls_bypass():
@@ -588,7 +593,6 @@ def _process(raw: bytes) -> InboundMail | None:
     }
     rejected = InboundMail.Status.REJECTED
     # Köderdaten (organizations.decoys): Mail an eine Adresse, die niemand kennen kann
-    from organizations import decoys
 
     if decoys.check_inbound(recipient_addresses(msg), sender, subject):
         return _log(**base, status=rejected, reason="Kein Verteiler unter dieser Adresse.")
@@ -596,7 +600,6 @@ def _process(raw: bytes) -> InboundMail | None:
         return _log(**base, status=rejected, reason="Mail zu groß.")
     # Termine aus dem Mailprogramm (termin_eingang.py): Antworten auf HUBIplans
     # Einladungen und Einladungen an einen Verteiler
-    from events import imip
 
     from . import termin_eingang as mail_intake
 
@@ -736,7 +739,6 @@ def _safe_name(name: str) -> str:
 
 
 def delete_circular(circular: Circular) -> None:
-    from core.files import delete_on_commit
 
     for att in circular.attachments.all():
         delete_on_commit(att.file)
@@ -987,8 +989,6 @@ def fetch_inbound() -> int:
     if not settings.INBOUND_IMAP_HOST:
         return 0
 
-    from core.einzeln import lock
-
     # Sitzungssperre der Datenbank statt Cache-Sperre mit 10 Minuten (Gesamtaudit 15.11., PF-13):
     # Sie gilt, solange der Abruf läuft, und niemand löscht eine fremde Sperre.
     with lock(LOCK) as locked:
@@ -999,8 +999,6 @@ def fetch_inbound() -> int:
 
 def _fetch_inbound_locked() -> int:
     from celery.exceptions import SoftTimeLimitExceeded
-
-    from billing import incoming_mail as invoice_mail
 
     done = 0
     try:

@@ -21,10 +21,18 @@ from rest_framework.exceptions import ValidationError
 from access.catalog import MEMBERS_EDIT
 from access.models import RoleAssignment
 from audit.log import record
+from core.ratelimit import too_many
 from core.tenancy import rls_bypass, tenant_context
+from feeproofs.admission import on_accept as proof_on_accept
+from finance import signature
+from members import services as member_services
+from members.guardians import is_minor
+from members.households import add_member
+from members.models import ContactPerson, Household, HouseholdMember, MemberType
 from organizations import facts
 from organizations.addresses import base_url
 from outbox.mail import send
+from outbox.push import announce
 
 from . import rules
 from .models import (
@@ -121,8 +129,6 @@ MAILS_PER_RECIPIENT_DAY = 3
 
 def recipient_allowed(address: str) -> bool:
     import hashlib
-
-    from core.ratelimit import too_many
 
     digest = hashlib.sha256((address or "").strip().lower().encode()).hexdigest()[:32]
     return not too_many(f"join:empfaenger:{digest}", MAILS_PER_RECIPIENT_DAY, 24 * 3600)
@@ -373,7 +379,6 @@ def board_recipients(org, form: ApplicationForm) -> list[str]:
 def notify_board(app: Application) -> None:
     org = app.organization
     # App der Zuständigen: Hinweis ohne Namen (devices/admin_push.py über outbox/push.py)
-    from outbox.push import announce
 
     announce(org.pk, "application")
     with tenant_context(org.pk):
@@ -425,8 +430,6 @@ def purge_date(app: Application) -> datetime.date:
 def sign(app: Application, strokes) -> Application:
     """Unterschrift nachreichen (auf dem eigenen Gerät, nach der Bestätigung)."""
     from django.core.exceptions import ValidationError as DjangoValidationError
-
-    from finance import signature
 
     if app.status not in (Application.Status.UNSIGNED, Application.Status.UNCONFIRMED):
         raise ValidationError(gettext("Der Antrag braucht keine Unterschrift mehr."))
@@ -617,7 +620,6 @@ def entry_date_for(app: Application, form: ApplicationForm) -> datetime.date:
 @transaction.atomic
 def accept(app: Application, user, perms: set[str], options: dict, *, auto: bool = False):
     """Nimmt auf: Mitglied, Mandat, Einwilligungen, Begrüßung, auf Wunsch Mitgliederbereich."""
-    from members import services as member_services
 
     org = app.organization
     form = form_for(org)
@@ -677,7 +679,6 @@ def accept(app: Application, user, perms: set[str], options: dict, *, auto: bool
         person=membership.person,
     )
     _accept_extras(app, membership, user)
-    from feeproofs.admission import on_accept as proof_on_accept
 
     # Ermäßigung mit Nachweis ab Eintritt, hochgeladene Nachweise übernehmen
     proof_on_accept(app, membership, entry_date, user)
@@ -754,7 +755,6 @@ def _accept_extras(app: Application, membership, user) -> None:
             source=consents.model.Source.MEMBER,
             recorded_by=user,
         )
-    from members.models import ContactPerson
 
     for i, g in enumerate(app.guardians or []):
         ContactPerson.objects.create(
@@ -794,10 +794,6 @@ def _accept_extras(app: Application, membership, user) -> None:
 def _accept_family(app: Application, main, main_data: dict, user) -> None:
     """Familienantrag (H6): weitere Personen aufnehmen, Haushalt anlegen. Mit dem Modul
     Beiträge zahlt der Antragsteller für alle (ein Mandat, eine Rechnung)."""
-    from members import services as member_services
-    from members.guardians import is_minor
-    from members.households import add_member
-    from members.models import ContactPerson, Household, HouseholdMember, MemberType
 
     org = app.organization
     d = app.data or {}
@@ -895,8 +891,6 @@ def _accept_family(app: Application, main, main_data: dict, user) -> None:
 
 def _join_company(app: Application, membership, household_id, user) -> None:
     """Gemeldeter Mitarbeiter (H5): mit „Beitrag über die Firma“ zur Firma."""
-    from members.households import add_member
-    from members.models import Household
 
     household = Household.objects.filter(
         organization=app.organization, pk=household_id, kind=Household.Kind.COMPANY

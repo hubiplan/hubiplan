@@ -10,6 +10,8 @@ from __future__ import annotations
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from website import news_views
+
 from .club import ClubContext, _dump, _int, _schema, _str
 from .oauth import SCOPE_DRAFT, SCOPE_READ
 from .tools import Tool, ToolError
@@ -28,7 +30,6 @@ VIDEO = {
 
 
 def _views():
-    from website import news_views
 
     return news_views
 

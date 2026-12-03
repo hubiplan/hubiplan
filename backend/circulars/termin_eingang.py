@@ -41,8 +41,11 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers
 
+from access.catalog import EVENTS_EDIT
+from access.permissions import permissions_in
 from audit.log import record
-from core import virenscan
+from core import crypto, virenscan
+from core.privatefiles import private_storage, read_private
 from core.tenancy import rls_bypass
 from events import imip, rsvp
 from events import video as video_rooms
@@ -53,10 +56,13 @@ from events.models import (
     EventAttachment,
     EventResponse,
 )
+from memberaccess.services import department_contexts
 from members import services as member_services
+from members.models import Membership
 from organizations.addresses import base_url
 from organizations.platform_public import instance_name
 from outbox import mail
+from outbox.backend import ORG_HEADER
 
 from . import inbound, services
 from . import recipients as rcp
@@ -85,9 +91,6 @@ EXTERNAL_PER_HOUR = 20
 
 def has_right(user, ml) -> bool:
     """Terminrecht für die Einheit des Verteilers."""
-    from access.catalog import EVENTS_EDIT
-    from access.permissions import permissions_in
-    from memberaccess.services import department_contexts
 
     if user is None or not user.is_active:
         return False
@@ -126,7 +129,6 @@ def sender_of(msg: EmailMessage, invitation: imip.Invitation) -> tuple[str, bool
 
 def is_own_or_bounce(msg: EmailMessage) -> str:
     """Nur das Nötigste (Kalenderserver schicken oft von „noreply“-Adressen)."""
-    from outbox.backend import ORG_HEADER
 
     if msg.get(ORG_HEADER):
         return "Mail von HUBIplan selbst"
@@ -205,8 +207,6 @@ def find_event(ml, uid: str) -> Event | None:
 
 def _stash_pdfs(msg: EmailMessage, org) -> tuple[list[dict], list[str]]:
     """PDF-Anhänge der Einladung geprüft im privaten Speicher ablegen."""
-    from core import crypto
-    from core.privatefiles import private_storage
 
     files, skipped, total = [], [], 0
     for part in msg.iter_attachments():
@@ -237,7 +237,6 @@ def _stash_pdfs(msg: EmailMessage, org) -> tuple[list[dict], list[str]]:
 
 
 def _drop_stash(entry) -> None:
-    from core.privatefiles import private_storage
 
     for item in (entry.event_data or {}).get("files") or []:
         try:
@@ -524,7 +523,6 @@ def _fill(event: Event, invitation: imip.Invitation, data: dict) -> None:
 
 
 def _attach(event: Event, files: list[dict], user) -> None:
-    from core.privatefiles import private_storage, read_private
 
     room = MAX_ATTACHMENTS - event.attachments.count()
     for item in files:
@@ -753,7 +751,6 @@ def notify_rejected(entry, reason: str) -> None:
 
 def handle_reply(msg: EmailMessage, text: str | None, code: tuple[int, int], base: dict):
     """„Annehmen/Ablehnen“ aus dem Mailprogramm als Zu- oder Absage speichern."""
-    from members.models import Membership
 
     rejected = InboundMail.Status.REJECTED
     event_id, membership_id = code

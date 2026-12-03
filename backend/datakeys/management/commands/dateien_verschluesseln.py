@@ -14,8 +14,9 @@ from django.apps import apps
 from django.core.management.base import BaseCommand
 
 from core import crypto
-from core.privatefiles import PrivateFileField, org_id_of
+from core.privatefiles import PrivateFileField, org_id_of, private_storage
 from core.tenancy import rls_bypass
+from outbox.models import OutgoingMail
 
 
 def private_fields():
@@ -71,8 +72,6 @@ class Command(BaseCommand):
 
     def _outbox(self) -> None:
         """Anhänge im Postausgang (nur die eigenen unter outbox/, keine Dokumente)."""
-        from core.privatefiles import private_storage
-        from outbox.models import OutgoingMail
 
         seen: set[str] = set()
         mails = OutgoingMail.objects.exclude(attachments=[]).only(

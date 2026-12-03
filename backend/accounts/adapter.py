@@ -2,6 +2,14 @@ from allauth.account.adapter import DefaultAccountAdapter
 from allauth.headless.adapter import DefaultHeadlessAdapter
 from django.utils.translation import gettext_lazy
 
+from access.models import RoleAssignment
+from core.i18n import user_language
+from core.ratelimit import client_ip
+from core.tenancy import rls_bypass
+from organizations.addresses import base_url, rebase, request_unit
+from organizations.models import Organization
+from outbox.tasks import deliver
+
 
 class AccountAdapter(DefaultAccountAdapter):
     error_messages = {
@@ -24,7 +32,6 @@ class AccountAdapter(DefaultAccountAdapter):
         dieselbe Adresse, und die Grenzen für Anmeldungen würden für alle zugleich
         greifen (Gesamtaudit 05.11. GA-01).
         """
-        from core.ratelimit import client_ip
 
         return client_ip(request) or super().get_client_ip(request)
 
@@ -68,9 +75,6 @@ class AccountAdapter(DefaultAccountAdapter):
         from django.contrib.sites.shortcuts import get_current_site
         from django.utils import translation
 
-        from core.i18n import user_language
-        from outbox.tasks import deliver
-
         user = context.get("user")
         if user is None:
             from .models import User
@@ -88,9 +92,6 @@ class AccountAdapter(DefaultAccountAdapter):
 
 def _gehoert_zu(user, unit) -> bool:
     """Hat das Konto eine Rolle oder einen Mitgliederzugang in ``unit`` oder darunter?"""
-    from access.models import RoleAssignment
-    from core.tenancy import rls_bypass
-    from organizations.models import Organization
 
     from . import member_access
 
@@ -116,8 +117,6 @@ def _links_auf_eigene_adresse(ctx: dict, request, user) -> None:
 
     from django.conf import settings
 
-    from organizations.addresses import request_unit
-
     unit = request_unit(request) if request is not None else None
     if unit is None or _gehoert_zu(user, unit):
         return
@@ -136,7 +135,6 @@ def _links_auf_eigene_adresse(ctx: dict, request, user) -> None:
 class HeadlessAdapter(DefaultHeadlessAdapter):
     def get_frontend_url(self, urlname: str, **kwargs) -> str | None:
         """Links (Passwort vergessen) auf der Adresse, auf der sie angefordert wurden (W7b)."""
-        from organizations.addresses import base_url, rebase
 
         url = super().get_frontend_url(urlname, **kwargs)
         request = getattr(self, "request", None)

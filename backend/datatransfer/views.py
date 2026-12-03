@@ -20,6 +20,7 @@ from rest_framework.views import APIView
 from access.api_base import OrgScopedMixin
 from access.catalog import EXPORT_FULL, EXPORT_LISTS, SETTINGS_EDIT, UNITS_EDIT
 from accounts import step_up
+from accounts.invitations import send_invitation
 from audit.log import diff, record, snapshot
 from core.tasks import enqueue
 from memberaccess.views import DepartmentScopedMixin
@@ -325,7 +326,6 @@ class FederationClubCreateView(OrgScopedMixin, APIView):
             services.add_board(club, board_email, invitations)
 
         def send():
-            from accounts.invitations import send_invitation
 
             for user, org, role in invitations:
                 send_invitation(user, org, role)

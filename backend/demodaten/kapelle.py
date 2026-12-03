@@ -36,6 +36,7 @@ from access.catalog import (
 )
 from access.models import Role, RoleAssignment
 from accounts.models import User
+from events.seed import _at, _event, _next
 from members import services as member_services
 from members.models import (
     ExitReason,
@@ -45,7 +46,13 @@ from members.models import (
     Membership,
     MemberType,
 )
+from music.models import Arrangement, Musician, Piece, Skill
 from organizations.models import Organization
+from website import content, privacy
+from website.content_models import GalleryAlbum, GalleryItem, WebsiteImage, WebsiteText
+from website.menu import HISTORY_SLUG, MEMORIAL_SLUG
+from website.models import DesignPackage, PublicationConsent, Website, WebsiteDomain
+from website.options import set_header_image
 
 from . import korps
 
@@ -326,7 +333,6 @@ def _users(club, password: str, reset: bool) -> int:
 
 def _board(club) -> None:
     """Ämter auf der Webseite; Kassierer und Schriftführer stehen dahinter."""
-    from website.models import PublicationConsent
 
     if Role.objects.filter(organization=club, name=BOARD_POSITIONS[0]).exists():
         return
@@ -391,7 +397,6 @@ def _honorary(club) -> None:
 
 
 def _events(club) -> None:
-    from events.seed import _at, _event, _next
 
     for month, day, hour, hours, title, place in (
         (1, 10, 19, 2, "Jahreshauptversammlung", "Probenraum, Am Probenraum 1"),
@@ -412,7 +417,6 @@ def _events(club) -> None:
 
 
 def _music(club, rnd) -> None:
-    from music.models import Arrangement, Musician, Piece, Skill
 
     if Musician.objects.filter(organization=club).exists():
         return
@@ -463,7 +467,6 @@ def _picture(width: int, height: int, background: str, text: str = "", sub: str 
 
 
 def _image(website, name: str, data: bytes, alt: str, caption: str = ""):
-    from website import content
 
     return content.store_image(
         website, SimpleUploadedFile(name, data, "image/jpeg"), caption, alt, None
@@ -471,11 +474,6 @@ def _image(website, name: str, data: bytes, alt: str, caption: str = ""):
 
 
 def _website(club) -> None:
-    from website import privacy
-    from website.content_models import GalleryAlbum, GalleryItem, WebsiteImage, WebsiteText
-    from website.menu import HISTORY_SLUG, MEMORIAL_SLUG
-    from website.models import DesignPackage, PublicationConsent, Website, WebsiteDomain
-    from website.options import set_header_image
 
     website = Website.objects.filter(organization=club).first()
     if website is None:

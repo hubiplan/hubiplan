@@ -6,11 +6,11 @@ Angemeldet in ``apps.py`` bei ``organizations.setup_status``.
 from __future__ import annotations
 
 from access.catalog import MEMBERS_VIEW
+from customfields.models import FieldDefinition
 from organizations.setup_status import counted
 
 
 def points(org, perms: set[str]) -> dict[str, dict]:
-    from customfields.models import FieldDefinition
     from members.models import HonoraryTitle, MemberType
 
     if MEMBERS_VIEW not in perms or "members" not in (org.enabled_modules or []):

@@ -13,7 +13,11 @@ from django.conf import settings
 from django.db import transaction
 from django.utils.translation import gettext, gettext_noop
 
+from access.catalog import API_MANAGE, effective
+from access.models import RoleAssignment
 from core.i18n import date_text, user_language
+from core.tenancy import rls_bypass
+from outbox.mail import send
 
 logger = logging.getLogger(__name__)
 
@@ -91,9 +95,6 @@ WEBHOOK_PAUSED = (
 
 def managers(org) -> list:
     """Konten, die in der Einheit API-Zugänge verwalten dürfen."""
-    from access.catalog import API_MANAGE, effective
-    from access.models import RoleAssignment
-    from core.tenancy import rls_bypass
 
     users = {}
     with rls_bypass():
@@ -107,8 +108,6 @@ def managers(org) -> list:
 
 def _send(org, message: tuple[str, str], /, **values) -> None:
     from django.utils import translation
-
-    from outbox.mail import send
 
     subject, body = message
     by_language: dict[str, list[str]] = {}

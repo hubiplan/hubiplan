@@ -17,6 +17,9 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from members.models import Membership
+from organizations.models import Organization
+
 
 def _target(model, field: str):
     return model._meta.get_field(field).related_model
@@ -52,13 +55,11 @@ def payment_model():
 
 def settings_model():
     """Rechnungseinstellungen der Einheit (Umsatzsteuer, Steuernummer, Beitragskategorie)."""
-    from organizations.models import Organization
 
     return _target(Organization, "billing_settings")
 
 
 def mandate_model():
-    from members.models import Membership
 
     return _target(Membership, "mandates")
 

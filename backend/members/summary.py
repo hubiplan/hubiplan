@@ -14,6 +14,7 @@ from django.db.models.functions import Greatest
 from django.utils import timezone
 
 from access.catalog import BILLING_VIEW, LOGINS_VIEW
+from accounts.mfa_policy import has_mfa
 
 from .models import Membership
 
@@ -45,7 +46,6 @@ def _account(membership: Membership, permissions: set[str]) -> dict | None:
     # Organisationen haben Zugänge je Ansprechpartner; die stehen im Reiter selbst
     if LOGINS_VIEW not in permissions or membership.person.is_organization:
         return None
-    from accounts.mfa_policy import has_mfa
 
     access = membership.portal_accesses.filter(contact_person=None).select_related("user").first()
     if access is None:

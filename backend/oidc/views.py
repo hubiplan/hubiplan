@@ -26,10 +26,14 @@ from rest_framework.views import APIView
 
 from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import ROLES_EDIT
+from access.models import Role, RoleAssignment
+from access.permissions import permissions_in
 from accounts import step_up
 from accounts.mfa import encrypt
 from audit.log import record
+from core.i18n import language_of, user_language
 from core.ratelimit import TooMany, client_ip, too_many
+from outbox.mail import send as send_mail
 
 from . import nc_accounts, nc_calendars, nc_groups, provider
 from .models import USERNAME_RE, Account, Client, clean_groups, parse_usernames
@@ -379,7 +383,6 @@ class ClientSerializer(serializers.ModelSerializer):
         return "\n".join(f"{email} = {name}" for email, name, _x in lines)
 
     def _roles(self) -> list:
-        from access.models import Role
 
         org = self.context["org"]
         return list(
@@ -822,11 +825,6 @@ def notify_role_managers(org, client, actor, changed: list[str]) -> None:
     """Hinweis an alle mit „Rollen verwalten“, wenn sich Zuordnungen zur Nextcloud ändern."""
     from django.db import transaction
     from django.utils.translation import gettext as _
-
-    from access.models import RoleAssignment
-    from access.permissions import permissions_in
-    from core.i18n import language_of, user_language
-    from outbox.mail import send as send_mail
 
     users = {
         a.user

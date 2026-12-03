@@ -18,6 +18,13 @@ import re
 from django.utils import timezone
 from django.utils.translation import gettext, gettext_noop
 
+from competitions.models import Competition
+from events import maps
+from events.models import Event, EventCategory
+from events.recurrence import occurrences
+from members.models import Membership
+from places.models import Place
+
 # Eigene Abschnitte: Art → Name in der Verwaltung
 KINDS = {
     "text": "Text",
@@ -739,8 +746,6 @@ def _clean_data(kind: str, data: dict, refs: dict) -> dict:
 
 def references(website) -> dict:
     """Was ein Abschnitt verwenden darf: Bilder, Alben, Termine, Rollen und Menüpunkte."""
-    from events.models import Event, EventCategory
-    from places.models import Place
 
     from . import menu
     from .content_models import GalleryAlbum, WebsiteDocument, WebsiteImage
@@ -783,7 +788,6 @@ def references(website) -> dict:
 
 def competition_choices(site):
     """Wettbewerbe, die eine Webseite zeigen darf (ohne „nicht auf der Webseite“)."""
-    from competitions.models import Competition
 
     return Competition.objects.filter(organization=site.org).exclude(
         website=Competition.Website.OFF
@@ -1156,8 +1160,6 @@ def _public_target(site, target, known, event_entry) -> dict | None:
 
 def next_occurrence(site, event_pk: int):
     """Nächster Einzeltermin eines Termins (noch nicht vorbei), sonst None."""
-    from events.models import Event
-    from events.recurrence import occurrences
 
     event = (
         Event.objects.filter(
@@ -1447,8 +1449,6 @@ def _live_values(site, wanted: set) -> dict:
     """Summen für „Zahlen aus HUBIplan“; keine Angaben zu einzelnen Personen."""
     from django.db.models import Q
 
-    from members.models import Membership
-
     result: dict = {}
     if "members" in wanted:
         on = timezone.localdate()
@@ -1552,8 +1552,6 @@ def _countdown(site, title, data) -> dict | None:
 
 
 def _directions(site, title, data) -> dict | None:
-    from events import maps
-    from places.models import Place
 
     if not data.get("place"):
         return None
@@ -1579,7 +1577,6 @@ def _directions(site, title, data) -> dict | None:
 
 
 def _event_list(site, title, data, event_entry) -> dict | None:
-    from events.models import EventCategory
 
     from .public_data import _events
 

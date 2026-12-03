@@ -6,6 +6,8 @@ from django.shortcuts import get_object_or_404
 from django.utils.translation import gettext
 from rest_framework import serializers
 
+from todos import bezuege
+
 from . import access as material_access
 from . import services as material_services
 from .models import MaterialTodoLink
@@ -38,6 +40,5 @@ def link_todo(todo, user, state) -> None:
 
 
 def register() -> None:
-    from todos import bezuege
 
     bezuege.register_link("material", locked_material, link_todo)

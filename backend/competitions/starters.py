@@ -12,7 +12,7 @@ from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 
 from audit.log import diff, record, snapshot
-from members.models import Membership
+from members.models import DepartmentMembership, Membership
 from members.personsearch import ordered
 from organizations.models import Department
 
@@ -299,7 +299,6 @@ def _starters_with_values(comp) -> list[dict]:
 
 def unit_members(org, comp: Competition, raw_unit) -> list:
     """Mitglieder einer Untereinheit am Wettbewerbstag (Schütze im Stechen)."""
-    from members.models import DepartmentMembership
 
     unit = _unit_or_none(org, raw_unit)
     if unit is None:

@@ -5,6 +5,9 @@ from __future__ import annotations
 from celery import shared_task
 from django.utils import timezone
 
+from core import change_context as tracking
+from core.tenancy import rls_bypass
+
 from .models import (
     IDEMPOTENCY_KEEP,
     LOG_KEEP,
@@ -19,8 +22,6 @@ from .models import (
 @shared_task
 def remind_expiring() -> int:
     """30 Tage vor dem Ablauf einmal an alle erinnern, die API-Zugänge verwalten dürfen."""
-    from core import change_context as tracking
-    from core.tenancy import rls_bypass
 
     from . import notify
     from .auth import enabled_for
@@ -60,9 +61,6 @@ def purge_logs() -> int:
     """Abrufprotokoll und erledigte Benachrichtigungen nach 90 Tagen löschen, den
     Wiederholungsschutz des Schreibens nach 24 Stunden."""
     from django.db.models import Q
-
-    from core import change_context as tracking
-    from core.tenancy import rls_bypass
 
     before = timezone.now() - LOG_KEEP
     with tracking.suppress(), rls_bypass():

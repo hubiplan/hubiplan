@@ -247,7 +247,6 @@ def padded_size(length: int, max_payload: int) -> int:
 
 def _post(url: str, headers: dict, body: bytes) -> int:
     """Eigentlicher HTTP-Aufruf (in Tests ersetzt): feste, geprüfte Adresse (kein DNS-Rebinding)."""
-    from core import safehttp
 
     check_endpoint(url)
     try:

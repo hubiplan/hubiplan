@@ -11,6 +11,14 @@ from django.utils import timezone
 from django.utils.translation import gettext, ngettext
 
 from access.modules import module_on
+from billing import workhours
+from registrations.member_filter import models_q_member
+from registrations.models import Registration
+from registrations.services import module_on as reg_on
+from surveys import services
+from surveys.models import Survey
+from training.access import shooting_on
+from training.models import ShootingEntry
 
 from .base import Content, Figure, Row, Tile, count, day_text, euro, hours, today, when_text
 
@@ -50,7 +58,6 @@ def _event_link(event) -> str:
 
 
 def _my_balance(ctx: PortalContext):
-    from billing import workhours
 
     if not workhours.active(ctx.org):
         return None
@@ -97,8 +104,6 @@ def _surveys_available(ctx: PortalContext) -> bool:
 
 
 def _surveys(ctx: PortalContext) -> Content:
-    from surveys import services
-    from surveys.models import Survey
 
     now = timezone.now()
     qs = (
@@ -164,14 +169,11 @@ def _pinboard(ctx: PortalContext) -> Content:
 
 
 def _registrations_available(ctx: PortalContext) -> bool:
-    from registrations.services import module_on as reg_on
 
     return ctx.current and reg_on(ctx.org)
 
 
 def _registrations(ctx: PortalContext) -> Content:
-    from registrations.member_filter import models_q_member
-    from registrations.models import Registration
 
     now = timezone.now()
     regs = list(
@@ -254,7 +256,6 @@ def _orders(ctx: PortalContext) -> Content:
 
 
 def _shooting_available(ctx: PortalContext) -> bool:
-    from training.access import shooting_on
 
     return ctx.current and module_on(ctx.org, "training") and shooting_on(ctx.org)
 
@@ -263,7 +264,6 @@ def _shooting(ctx: PortalContext) -> Content:
     from django.db.models import Max
 
     from training import services
-    from training.models import ShootingEntry
 
     day = today()
     state = services.evaluate(ctx.access.membership, day)

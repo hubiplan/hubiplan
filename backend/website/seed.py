@@ -12,6 +12,7 @@ import datetime
 from django.utils import timezone
 
 from access.models import Role, RoleAssignment
+from honors.models import Companion, Dignity, Reign
 from members.models import Membership
 from organizations.models import Department, DepartmentRole, SocialLink
 
@@ -296,7 +297,6 @@ def _board(club) -> None:
 
 
 def _honors(club) -> None:
-    from honors.models import Companion, Dignity, Reign
 
     if Dignity.objects.filter(organization=club).exists():
         return

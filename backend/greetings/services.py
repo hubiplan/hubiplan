@@ -11,6 +11,7 @@ from django.utils.translation import gettext
 from rest_framework import serializers
 
 from circulars.models import Circular
+from circulars.services import start_sending
 from core.i18n import language_of_org
 from members.birthdays import birthdays_between
 from members.duration import jubilees_between
@@ -234,7 +235,6 @@ def skip(batch: GreetingBatch, user, note: str = "") -> None:
 
 def send(batch: GreetingBatch, user) -> dict[str, int]:
     """Glückwunsch jetzt versenden (Vorstand oder Zeitplan)."""
-    from circulars.services import start_sending
 
     circular = batch.circular
     if circular is None or not circular.is_draft:

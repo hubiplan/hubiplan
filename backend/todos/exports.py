@@ -3,7 +3,9 @@ from contextvars import ContextVar
 
 from rest_framework.exceptions import NotFound, PermissionDenied
 
-from core.tenancy import tenant_context
+from access.permissions import organizations_for
+from core.tenancy import tenant_context, user_view
+from memberaccess.services import department_contexts
 
 from .access import scope_for, visible
 
@@ -25,8 +27,6 @@ def shared_rows(org, department=None):
     user = _actor.get()
     if user is None or not user.is_active:
         return Todo.objects.none()
-    from core.tenancy import user_view
-    from memberaccess.services import department_contexts
 
     units = [department.pk] if department else [None]
     if department is None:
@@ -81,10 +81,6 @@ def personal_export(user, include_files=False):
 
     from django.core.serializers.json import DjangoJSONEncoder
     from django.http import FileResponse, JsonResponse
-
-    from access.permissions import organizations_for
-    from core.tenancy import user_view
-    from memberaccess.services import department_contexts
 
     from .attachments import attachment_rows, document_for, row_data
     from .models import Todo, TodoPreference, TodoReminderConfig

@@ -25,6 +25,7 @@ from PIL import Image
 
 from core import safehttp
 from core.filecheck import BILD_FEHLER
+from core.files import delete_on_commit
 
 log = logging.getLogger(__name__)
 
@@ -182,8 +183,6 @@ def refresh(unit) -> str:
     # Bild hochgeladen oder die Adresse geändert, gilt das Ergebnis nicht mehr
     # (Gesamtaudit 01.11., GA-F10).
     from django.db import transaction
-
-    from core.files import delete_on_commit
 
     with transaction.atomic():
         current = type(unit).objects.select_for_update().filter(pk=unit.pk).first()

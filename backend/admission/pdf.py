@@ -10,6 +10,7 @@ from django.utils.translation import gettext
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, Spacer, Table
 
+from finance import signature as signature_mod
 from letterhead.data import letter_data
 from letterhead.pdf import LetterDocument, text_styles
 
@@ -18,7 +19,6 @@ from .models import Application
 
 
 def render(app: Application) -> bytes:
-    from finance import signature as signature_mod
 
     org = app.organization
     with translation.override(app.language):

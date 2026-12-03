@@ -14,7 +14,13 @@ from django.utils.translation import gettext as _
 from PIL import Image
 from rest_framework.exceptions import ValidationError
 
+from circulars.recipients import club_base
 from core.tenancy import rls_bypass
+from documents.services import check_budget
+from materials.services import image_content as clean
+from memberaccess.models import PortalAccess
+from members.models import DepartmentMembership
+from organizations.tree import with_ancestors
 
 from .models import MAX_PHOTOS, MAX_TEXT, Notice, NoticePhoto, NoticeSeen
 
@@ -70,7 +76,6 @@ def clean_fields(data, *, partial=False) -> dict:
 
 def author_name(user, org) -> str:
     """Name unter dem Beitrag: Person der Mitgliedschaft im Verein, sonst Name des Kontos."""
-    from memberaccess.models import PortalAccess
 
     with rls_bypass():
         access = (
@@ -91,7 +96,6 @@ def author_name(user, org) -> str:
 
 
 def image_content(upload, request=None) -> tuple[ContentFile, int, int]:
-    from materials.services import image_content as clean
 
     content = clean(upload, request)
     with Image.open(io.BytesIO(content.read())) as img:
@@ -102,8 +106,6 @@ def image_content(upload, request=None) -> tuple[ContentFile, int, int]:
 
 def add_photos(notice: Notice, uploads, request=None) -> None:
     from django.core.exceptions import ValidationError as DjangoValidationError
-
-    from documents.services import check_budget
 
     uploads = [u for u in uploads or [] if u]
     if not uploads:
@@ -181,8 +183,6 @@ def active(qs, on: datetime.date | None = None):
 
 def member_department_ids(org, membership_id: int) -> list[int]:
     """Untereinheiten des Mitglieds samt den Einheiten darüber."""
-    from members.models import DepartmentMembership
-    from organizations.tree import with_ancestors
 
     on = today()
     ids = list(
@@ -221,7 +221,6 @@ def mark_seen(org, membership_id: int) -> None:
 
 
 def recipients(notice: Notice) -> list[int]:
-    from circulars.recipients import club_base
 
     return list(
         club_base(notice.organization, notice.department)

@@ -12,6 +12,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
+from organizations.models import Department
 
 from . import access, services
 from .models import Notice
@@ -104,7 +105,6 @@ class Base(APIView):
         return services.notice_data(notice, self.prefix, can_edit=self.scope.can_edit)
 
     def department(self):
-        from organizations.models import Department
 
         if self.scope.department_id is None:
             return None

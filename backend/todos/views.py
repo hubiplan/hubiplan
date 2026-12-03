@@ -11,7 +11,10 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from core.tenancy import user_view
+from access.catalog import effective
+from access.models import Role
+from core.change_context import suppress
+from core.tenancy import rls_bypass, tenant_context, user_view
 
 from . import bezuege, changes, ownership
 from .access import can_delete, can_edit, can_take_over, local_task, scope_for, visible
@@ -164,9 +167,6 @@ class TodoChoicesView(TodoScopeMixin, APIView):
     def get(self, request, **kwargs):
         if "todos.edit" not in self.scope.permissions:
             raise PermissionDenied()
-        from access.catalog import effective
-        from access.models import Role
-        from core.tenancy import tenant_context
 
         from .targets import allowed_scopes, key, label
 
@@ -268,8 +268,6 @@ class PersonalExportView(APIView):
 class PersonalTaskDeleteView(APIView):
     @transaction.atomic
     def delete(self, request, pk):
-        from core.change_context import suppress
-        from core.tenancy import rls_bypass, tenant_context
 
         from .models import TodoSeries
 

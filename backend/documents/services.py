@@ -16,6 +16,7 @@ from django.db.models import Q, Sum
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from access.catalog import DOCS_EDIT
 from access.modules import module_on
 from core.tenancy import rls_bypass
 from organizations import facts
@@ -181,13 +182,11 @@ class Viewer:
 
 
 def org_viewer(org: Organization, perms: set[str]) -> Viewer:
-    from access.catalog import DOCS_EDIT
 
     return Viewer(org=org, kind="org", can_manage=DOCS_EDIT in perms)
 
 
 def department_viewer(ctx) -> Viewer:
-    from access.catalog import DOCS_EDIT
 
     return Viewer(
         org=ctx.club,

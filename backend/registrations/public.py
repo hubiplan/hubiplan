@@ -23,7 +23,11 @@ from django.utils.translation import gettext
 from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
 
+from admission.public import _club_frame
+from core.i18n import date_text, datetime_text
 from core.tenancy import rls_bypass
+from events.models import Event
+from organizations.addresses import base_url
 
 from . import extras as ex
 from . import services
@@ -47,7 +51,6 @@ class ChallengeKey:
 
 def public_allowed(setup: RegistrationSetup) -> bool:
     """Öffentlich nur bei öffentlichen, nicht abgesagten Terminen einer aktiven Einheit."""
-    from events.models import Event
 
     event = setup.event
     return (
@@ -67,7 +70,6 @@ def ensure_key(setup: RegistrationSetup) -> None:
 def form_url(setup: RegistrationSetup) -> str | None:
     if not setup.public or not setup.public_key:
         return None
-    from organizations.addresses import base_url
 
     return f"{base_url(setup.organization)}/anmeldung/{setup.public_key}"
 
@@ -89,7 +91,6 @@ def setup_by_key(key: str) -> RegistrationSetup | None:
 def site_brief(setup: RegistrationSetup, full: bool = False) -> dict:
     """Kurzfassung für die Vereinswebseite: Stand, freie Plätze, Preise, Link (A4); ``full``
     zusätzlich Teilnahmebedingungen und Abmelderegel (Veranstaltungsseite)."""
-    from core.i18n import datetime_text
 
     value = services.state(setup)
     on = timezone.localdate()
@@ -134,7 +135,6 @@ def guest_prices(offer: dict) -> list[dict]:
 
 def schema(setup: RegistrationSetup, request=None) -> dict:
     """Alles, was das öffentliche Formular zeigt: Termin, Tarife, Fragen, Regeln."""
-    from admission.public import _club_frame
 
     event = setup.event
     org = setup.organization
@@ -176,7 +176,6 @@ def privacy_text(org) -> str:
 
 def cancel_text(setup: RegistrationSetup) -> str:
     """Abmelderegel in Klartext: „Bis 1. Mai kostenfrei abmelden, danach …“."""
-    from core.i18n import date_text
 
     rules = services.rules_of(setup)
     start = services.first_day(setup)
@@ -420,7 +419,6 @@ def link_url(reg: Registration) -> str | None:
     token = link_token(reg)
     if token is None:
         return None
-    from organizations.addresses import base_url
 
     return f"{base_url(reg.organization)}/meine-anmeldung/{token}"
 

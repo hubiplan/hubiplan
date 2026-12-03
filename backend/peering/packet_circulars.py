@@ -15,8 +15,18 @@ import base64
 from django.core.files.base import ContentFile
 from django.db import transaction
 
-from circulars.models import MAX_ATTACHMENT_BYTES, MAX_ATTACHMENTS
+from circulars import services as circular_services
+from circulars.models import (
+    MAX_ATTACHMENT_BYTES,
+    MAX_ATTACHMENTS,
+    Circular,
+    CircularAttachment,
+    CircularRecipient,
+)
+from circulars.recipients import as_ints, nobody_selected
 from core import virenscan
+from core.tenancy import rls_bypass
+from members.models import MemberType
 
 from .models import Coupling, RemoteCircular, RemoteState
 from .packets import DOWN, Packet, register
@@ -30,8 +40,6 @@ ATTACHMENTS_LIMIT = 10 * 1024 * 1024
 
 def remote_targets(circular) -> list[Coupling]:
     """Kopplungen zu fernen Vereinen, an die ein Rundschreiben weitergegeben wird."""
-    from circulars.models import Circular
-    from circulars.recipients import as_ints, nobody_selected
 
     if circular.audience != Circular.Audience.MEMBERS or circular.department_id:
         return []
@@ -147,8 +155,6 @@ def _reply_to(coupling: Coupling, value) -> str:
 
 
 def receive_forward(coupling: Coupling, data: dict) -> None:
-    from circulars.models import Circular, CircularAttachment
-    from members.models import MemberType
 
     from . import services
 
@@ -213,8 +219,6 @@ def receive_forward(coupling: Coupling, data: dict) -> None:
 
 
 def _send_automatically(rc_id: int) -> None:
-    from circulars import services as circular_services
-    from core.tenancy import rls_bypass
 
     with rls_bypass(), transaction.atomic():
         rc = RemoteCircular.objects.select_related("coupling", "circular").get(pk=rc_id)
@@ -228,7 +232,6 @@ def _send_automatically(rc_id: int) -> None:
 
 
 def _report(rc: RemoteCircular) -> None:
-    from circulars.models import CircularRecipient
 
     from . import services
 

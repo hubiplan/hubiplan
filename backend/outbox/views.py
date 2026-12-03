@@ -16,6 +16,7 @@ from access.api_base import OrgScopedMixin
 from access.catalog import AUDIT_VIEW, SETTINGS_EDIT
 from audit.log import diff, record, snapshot
 from core.listing import ListPagination, search
+from core.privatefiles import private_storage
 from core.tenancy import rls_bypass
 from organizations.views import IsPlatformAdmin
 
@@ -76,7 +77,6 @@ def _attachment_response(mail: OutgoingMail, index: int) -> FileResponse:
     path = (root / item["path"]).resolve()
     if root not in path.parents or not path.exists():
         raise Http404
-    from core.privatefiles import private_storage
 
     return FileResponse(
         # Über den privaten Speicher: entschlüsselt Anhänge aus Rundschreiben

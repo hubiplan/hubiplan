@@ -2,12 +2,13 @@
 
 from celery import shared_task
 
+from core.tenancy import rls_bypass
+
 
 # Ruft fremde Server ab: Laufzeit begrenzen (Gesamtaudit 05.11. GA-03)
 @shared_task(soft_time_limit=120, time_limit=180)
 def fetch_homepage_preview(unit_id: int) -> bool:
     """Vorschaubild der Homepage einer Untereinheit holen (einmal je Adresse)."""
-    from core.tenancy import rls_bypass
 
     from .homepage_preview import needs_refresh, refresh
     from .models import Department

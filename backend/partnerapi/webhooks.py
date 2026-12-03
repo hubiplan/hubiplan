@@ -25,7 +25,9 @@ from django.utils import timezone
 from django.utils.translation import gettext, gettext_noop
 
 from core import change_context as tracking
+from core import safehttp
 from core.tenancy import rls_bypass
+from organizations.tree import subtree_ids
 
 from . import refs
 from . import scopes as sc
@@ -184,7 +186,6 @@ def _enqueue(org_id, event, kind, object_id, visibility, department_id, occurred
 
 def _object_ref(access, event, kind, object_id, visibility, department_id) -> str:
     """Kennung für die Nachricht; leer, wenn der Zugang den Datensatz nicht sehen darf."""
-    from organizations.tree import subtree_ids
 
     granted = set(sc.clean(access.scopes or [], access.organization, access.unit))
     if EVENT_BY_CODE[event].scope not in granted:
@@ -250,7 +251,6 @@ def sign(secret: str, timestamp: int, body: bytes) -> str:
 
 def send(access: ApiAccess, delivery_id, event: str, body: bytes) -> str:
     """Eine Nachricht senden; leer bei Erfolg, sonst ein kurzer Fehlertext."""
-    from core import safehttp
 
     timestamp = int(timezone.now().timestamp())
     headers = {

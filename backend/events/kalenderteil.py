@@ -9,6 +9,7 @@ from __future__ import annotations
 import datetime
 
 from core.tenancy import rls_bypass
+from memberaccess.models import PortalAccess
 from organizations.addresses import base_url
 
 from . import imip
@@ -46,7 +47,6 @@ def calendar_for(event: Event, membership_id: int | None, address: str, name: st
 
 
 def _has_feed(membership_id: int) -> bool:
-    from memberaccess.models import PortalAccess
 
     from .models import PersonalCalendar
 

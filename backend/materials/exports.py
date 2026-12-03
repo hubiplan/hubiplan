@@ -1,6 +1,7 @@
 from rest_framework.exceptions import NotFound, PermissionDenied
 
 from core.tenancy import tenant_context, user_view
+from memberaccess.services import department_contexts
 from todos.exports import _actor
 
 from . import access
@@ -10,7 +11,6 @@ def rows(model, org, department=None):
     user = _actor.get()
     if user is None or not user.is_active or org.type not in ("club", "federation"):
         return model.objects.none()
-    from memberaccess.services import department_contexts
 
     with user_view(user.pk):
         units = (
