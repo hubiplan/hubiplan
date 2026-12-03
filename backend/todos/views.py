@@ -13,7 +13,7 @@ from rest_framework.views import APIView
 
 from core.tenancy import user_view
 
-from . import changes, ownership
+from . import bezuege, changes, ownership
 from .access import can_delete, can_edit, can_take_over, local_task, scope_for, visible
 from .models import Todo, TodoPreference
 from .serializers import TodoInput
@@ -21,8 +21,6 @@ from .sharing import eligible_users
 
 
 def data_for(todo, user, scope):
-    from music.custody_reminders import task_link
-
     from .event_links import event_data
     from .reminders import highlight
     from .remote import completion_allowed
@@ -30,7 +28,7 @@ def data_for(todo, user, scope):
     from .sharing import participants
 
     return {
-        "music_url": task_link(todo, scope),
+        **bezuege.fields(todo, scope),
         "remote_mode": todo.remote_mode,
         "event": event_data(todo, user, scope),
         "id": todo.pk,
@@ -109,14 +107,11 @@ class TodoListView(TodoScopeMixin, APIView):
     def post(self, request, **kwargs):
         serializer = TodoInput(data=request.data)
         serializer.is_valid(raise_exception=True)
-        material = material_before = None
-        if request.data.get("material") is not None:
-            material, material_before = changes.locked_material(
-                request.user, request.data, kwargs.get("org_id"), kwargs.get("dept_id")
-            )
-        todo = changes.create(
-            request.user, self.scope, serializer.validated_data, material, material_before
+        prepared = bezuege.prepare(
+            request.user, request.data, kwargs.get("org_id"), kwargs.get("dept_id")
         )
+        todo = changes.create(request.user, self.scope, serializer.validated_data)
+        bezuege.attach(todo, request.user, prepared)
         return Response(data_for(todo, request.user, self.scope), status=201)
 
 

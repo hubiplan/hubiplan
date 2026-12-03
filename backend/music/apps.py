@@ -21,3 +21,9 @@ class MusicConfig(AppConfig):
 
         # Auftrittsausgaben bleiben beim Rückgängigmachen (changes/tracking.py)
         locks.register()
+        from todos import bezuege
+
+        from .custody_reminders import task_link
+
+        # Aufgaben aus der Notenausgabe verlinken zurück
+        bezuege.register_field("music_url", task_link)

@@ -243,3 +243,11 @@ def test_speicherplatz_der_ablage_kennt_alle_bereiche_mit_dateien():
 
     assert speicher.usage_names() == {"billing", "materials", "pinboard", "todos"}
     assert set(speicher._kept) == {"changes"}
+
+
+def test_bezuege_der_aufgaben_sind_angemeldet():
+    # Fehlte einer, legte die App Aufgaben ohne Material an oder der Link zur Notenausgabe fehlte
+    from todos import bezuege
+
+    assert set(bezuege._links) == {"material"}
+    assert set(bezuege._fields) == {"music_url"}
