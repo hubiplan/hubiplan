@@ -6,8 +6,6 @@ steht genau einmal in der Antwort auf das Anlegen bzw. auf „Neuen Schlüssel e
 
 from __future__ import annotations
 
-import datetime
-
 from django.conf import settings
 from django.db import transaction
 from django.shortcuts import get_object_or_404
@@ -28,7 +26,7 @@ from billing.models import BusinessPartner
 from organizations.models import Department
 from website.services import in_tree_order
 
-from . import notify, webhooks
+from . import eingabe, notify, webhooks
 from . import scopes as sc
 from .auth import MODULE
 from .docs_page import DOCS_URL
@@ -36,15 +34,13 @@ from .models import (
     DEFAULT_LIFETIME,
     IDLE_LIFETIME,
     LOG_KEEP,
-    MAX_LIFETIME,
     MAX_PER_UNIT,
     ROTATE_OVERLAP,
     ApiAccess,
     ReadLog,
     new_hook_secret,
-    parse_networks,
 )
-from .personal import MEMBER_FIELDS
+from .scopes import MEMBER_FIELDS
 from .views import ACCESS_LIMIT, WRITE_LIMIT
 
 PATH = "/api/partner/v1/"
@@ -311,128 +307,17 @@ def _dump(access: ApiAccess, reads: dict | None = None) -> dict:
     }
 
 
-def _end_of(day: datetime.date) -> datetime.datetime:
-    """Gültig bis zum Ende dieses Tages (Ortszeit)."""
-    return timezone.make_aware(datetime.datetime.combine(day, datetime.time(23, 59, 59)))
-
-
 class _Writer(_Base):
     def cleaned(self, request, instance: ApiAccess | None = None) -> dict:
         ser = ApiAccessInputSerializer(data=request.data, partial=instance is not None)
         ser.is_valid(raise_exception=True)
-        data = dict(ser.validated_data)
-        errors: dict[str, str] = {}
-        unit = instance.unit if instance is not None else None
-        if "unit" in data:
-            unit_id = data.pop("unit")
-            unit = None
-            if unit_id is not None:
-                unit = next((u for u in self.units() if u.pk == unit_id), None)
-                if unit is None:
-                    errors["unit"] = _("Diese Untereinheit gibt es hier nicht.")
-            data["unit"] = unit
-        if "scopes" in data:
-            wanted = data["scopes"]
-            data["scopes"] = sc.clean(wanted, self.org, unit)
-            if not data["scopes"]:
-                errors["scopes"] = _("Bitte mindestens einen Bereich wählen.")
-        elif instance is not None and "unit" in data:
-            data["scopes"] = sc.clean(instance.scopes or [], self.org, unit)
-            if not data["scopes"]:
-                errors["scopes"] = _("Für eine Untereinheit bleibt keiner der Bereiche übrig.")
-        if "expires_at" in data:
-            until = _end_of(data["expires_at"])
-            now = timezone.now()
-            if until <= now:
-                errors["expires_at"] = _("Das Datum muss in der Zukunft liegen.")
-            elif until > now + MAX_LIFETIME:
-                errors["expires_at"] = _("Höchstens ein Jahr; danach lässt sich verlängern.")
-            data["expires_at"] = until
-        if "allowed_networks" in data:
-            try:
-                data["allowed_networks"] = parse_networks(data["allowed_networks"])
-            except ValueError:
-                errors["allowed_networks"] = _(
-                    "Bitte Adressen oder Netze eintragen, zum Beispiel 203.0.113.7 oder "
-                    "203.0.113.0/24, höchstens 20."
-                )
-
-        def now(field: str, default):
-            if field in data:
-                return data[field]
-            return getattr(instance, field) if instance is not None else default
-
-        scopes_now = now("scopes", [])
-        internal = {sc.EVENTS_MEMBERS, sc.STATISTICS_READ, sc.REPORT_READ}
-        personal = sc.personal(scopes_now, now("report_level", "a"))
-        if now("embeddable", False) and (personal or internal & set(scopes_now or [])):
-            errors["embeddable"] = _(
-                "Aus fremden Webseiten aufrufbar geht nur ohne Mitgliedertermine, "
-                "Mitgliederzahlen und Personendaten: Der Schlüssel steht dann im Quelltext der "
-                "Webseite."
-            )
-        if now("embeddable", False) and sc.writes(scopes_now) and "embeddable" not in errors:
-            errors["embeddable"] = _(
-                "Aus fremden Webseiten aufrufbar geht nur ohne Schreiben: Der Schlüssel steht "
-                "dann im Quelltext der Webseite."
-            )
-        before_scopes = set(instance.scopes or []) if instance is not None else set()
-        data["_writes_new"] = bool(
-            {s for s in scopes_now if sc.SCOPE_BY_CODE[s].write} - before_scopes
+        return eingabe.pruefe_zugang(
+            self.org,
+            dict(ser.validated_data),
+            instance,
+            units=self.units,
+            partners=self.partners,
         )
-        partner = instance.partner if instance is not None else None
-        if "partner" in data:
-            partner_id = data.pop("partner")
-            partner = None
-            if partner_id is not None:
-                partner = next((p for p in self.partners() if p.pk == partner_id), None)
-                if partner is None:
-                    errors["partner"] = _("Diesen Geschäftspartner gibt es hier nicht.")
-            data["partner"] = partner
-        basis = now("legal_basis", "")
-        before = (
-            (instance.partner_id, instance.legal_basis, bool(instance.legal_confirmed_at))
-            if instance is not None
-            else (None, "", False)
-        )
-        # Die Bestätigung gilt für genau diesen Empfänger und diese Rechtsgrundlage
-        same = (partner.pk if partner else None, basis) == before[:2]
-        confirmed = bool(data.pop("legal_confirmed", False)) or (same and before[2])
-        if personal:
-            if partner is None and "partner" not in errors:
-                errors["partner"] = _(
-                    "Für Personendaten bitte den Empfänger aus den Geschäftspartnern wählen."
-                )
-            if not basis:
-                errors["legal_basis"] = _("Für Personendaten bitte die Rechtsgrundlage wählen.")
-            elif not confirmed:
-                errors["legal_confirmed"] = _("Bitte die Rechtsgrundlage bestätigen.")
-        data["_confirm"] = bool(partner and basis and confirmed) and not (same and before[2])
-        data["_unconfirm"] = not (partner and basis and confirmed)
-        data["_personal_new"] = personal and (
-            instance is None
-            or not sc.personal(instance.scopes, instance.report_level)
-            or not same
-            or bool(set(now("member_fields", [])) - set(instance.member_fields or []))
-            or bool(
-                {s for s in scopes_now if sc.SCOPE_BY_CODE[s].personal} - set(instance.scopes or [])
-            )
-            or (now("report_level", "a") == "b" and instance.report_level != "b")
-        )
-        if "member_fields" in data:
-            data["member_fields"] = [f for f in MEMBER_FIELDS if f in set(data["member_fields"])]
-        if "webhook_url" in data:
-            try:
-                data["webhook_url"] = webhooks.clean_url(data["webhook_url"])
-            except ValueError:
-                errors["webhook_url"] = _(
-                    "Bitte eine Adresse mit https:// eintragen, ohne Benutzername und Passwort."
-                )
-        if "webhook_events" in data or "scopes" in data:
-            data["webhook_events"] = webhooks.clean_events(now("webhook_events", []), scopes_now)
-        if errors:
-            raise serializers.ValidationError(errors)
-        return data
 
     def apply(self, request, access: ApiAccess, data: dict) -> str:
         """Felder der Stufe 2 übernehmen; liefert ein neu entstandenes Geheimnis ``hpw_…``."""
