@@ -36,7 +36,7 @@ Hat eure Einheit unter Einstellungen › Nextcloud den **Videoraum am Termin** e
 
 ## Rundschreiben zum Termin
 
-Mit **Rundschreiben dazu schreiben** in der Knopfleiste legst du einen Entwurf an die Eingeladenen an. Er enthält Titel, Zeit, Ort, Beschreibung und Anmeldeschluss, die PDF-Anhänge des Termins gehen als Anhang mit. Im Rundschreiben wählst du auf Wunsch nur die Eingeladenen mit **noch keine Rückmeldung**, **zugesagt** oder **abgesagt**, etwa für eine Erinnerung. Alle Rundschreiben zum Termin stehen danach in der Zeile **Rundschreiben**. **Erinnerung an alle ohne Rückmeldung** legt gleich einen solchen Entwurf an alle an, die noch nicht geantwortet haben (bei erlaubtem „Vielleicht“ auch an diese). Den Rücklauf siehst du in der Teilnehmerliste des Termins.
+Mit **Rundschreiben dazu schreiben** in der Knopfleiste legst du einen Entwurf an die Eingeladenen an. Er enthält Titel, Zeit, Ort, Beschreibung und Anmeldeschluss, die PDF-Anhänge des Termins gehen als Anhang mit. Im Rundschreiben wählst du auf Wunsch nur die Eingeladenen mit **noch keine Rückmeldung**, **zugesagt** oder **nicht dabei**, etwa für eine Erinnerung. Alle Rundschreiben zum Termin stehen danach in der Zeile **Rundschreiben**. **Erinnerung an alle ohne Rückmeldung** legt gleich einen solchen Entwurf an alle an, die noch nicht geantwortet haben (bei erlaubtem „Vielleicht“ auch an diese). Den Rücklauf siehst du in der Teilnehmerliste des Termins.
 
 ## Termin anlegen und bearbeiten
 
