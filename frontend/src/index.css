@@ -7226,7 +7226,7 @@ label:has(> .file-input:focus-visible) {
 }
 .look-mini-color {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 .look-mini-card {
   margin: 0.2rem;
@@ -7243,8 +7243,8 @@ label:has(> .file-input:focus-visible) {
 .look-mini-photo {
   background:
     linear-gradient(rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.6)),
-    linear-gradient(135deg, #7a9a6a, #c8a86a 55%, #5b7a9a);
-  color: #fff;
+    linear-gradient(135deg, var(--color-primary), var(--color-accent) 55%, var(--color-primary));
+  color: var(--color-on-primary);
 }
 .look-more > summary {
   cursor: pointer;
