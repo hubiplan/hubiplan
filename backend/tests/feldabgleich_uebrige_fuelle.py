@@ -57,10 +57,22 @@ def webseite(vorstand: Client, club) -> None:
     if beitrag:
         sende("post", f"website/news/{beitrag['id']}/publish/", {"version": beitrag.get("version")})
     heute = timezone.localdate()
+    # Hausstil (webseite-individueller W5): legt nur die Plattformverwaltung an
+    from core.tenancy import rls_bypass
+    from website.models import OwnDesign
+
+    with rls_bypass():
+        hausstil = OwnDesign.objects.create(
+            name="Hausstil Musterbund",
+            values={"design": "classic", "color_roles": {}, "style": {"font": "clear"}},
+            fixed=["font"],
+        )
     sende(
         "put",
         "website/",
         {
+            "house_style": hausstil.pk,
+            "tagline": "Seit 1920 in Musterstadt",
             "notice_text": "Schützenfest am Wochenende",
             "notice_from": heute.isoformat(),
             "notice_until": (heute + datetime.timedelta(days=7)).isoformat(),
@@ -68,6 +80,19 @@ def webseite(vorstand: Client, club) -> None:
             "header_image": nummern[0] if nummern else None,
             "header_image_narrow": nummern[-1:] or None,
             "image_hosts": ["bilder.example.org"],
+            # Festzeit (webseite-individueller W8)
+            "seasons": [
+                {
+                    "name": "Schützenfest",
+                    "start": (heute + datetime.timedelta(days=30)).isoformat(),
+                    "end": (heute + datetime.timedelta(days=33)).isoformat(),
+                    "design": "festive",
+                    "style": {"font": "festive"},
+                    "header_image": nummern[:1],
+                    "notice": "Wir feiern Schützenfest!",
+                    "preview": True,
+                }
+            ],
         },
     )
     sende.fertig()

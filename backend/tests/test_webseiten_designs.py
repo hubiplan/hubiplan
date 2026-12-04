@@ -78,8 +78,23 @@ class TestDesigns:
         {"color": "#c9a227", "on_color": "#1d2421", "name": ""},
     ]
 
-    def test_fuenf_designs_klassisch_vorgabe(self):
-        assert list(designs.DESIGNS) == ["classic", "festive", "sidebar", "stage", "newspaper"]
+    def test_acht_designs_klassisch_vorgabe(self):
+        # webseite-individueller W14: drei weitere, nur aus Stufen vorhandener Regler
+        assert list(designs.DESIGNS) == [
+            "classic",
+            "festive",
+            "sidebar",
+            "stage",
+            "newspaper",
+            "simple",
+            "bold",
+            "club",
+        ]
+        from website.style import DESIGN_STYLE, OPTIONS
+
+        for design, values in DESIGN_STYLE.items():
+            assert design in designs.DESIGNS
+            assert all(values[k] in OPTIONS[k] for k in values), design
         assert Website._meta.get_field("design").default == "classic"
 
     def test_fehlende_dritte_farbe_faellt_zurueck(self):

@@ -45,6 +45,13 @@ OPTIONS: dict[str, tuple[str, ...] | type] = {
     # Seitenverhältnis der Bilder in Kacheln: 3:2, 4:3, quadratisch
     "tile_ratio": ("wide", "classic", "square"),
     "image_frame": bool,
+    # webseite-individueller W10: Fotos im Vereinston (Titelbild, Kacheln, Text mit Bild,
+    # Galerie-Vorschau; nie Großfenster, Wappen, Logos), nur per CSS, Bild bleibt unverändert
+    "photos": ("original", "bw", "warm", "duo"),
+    # W13: Muster auf farbigen Flächen (Kopf, Band, Abschnitte mit Farbe, Fuß): Wappen klein
+    # wiederholt oder groß angeschnitten, oder ein festes Muster; Stärke kaum sichtbar/dezent
+    "pattern": ("none", "crest", "crest_large", "diamond", "lines", "dots"),
+    "pattern_strength": ("faint", "subtle"),
     "buttons": ("filled", "outline", "label"),
     # Webseite #124: „Karten“ zeigt die nächsten Termine als Karten nebeneinander mit großem Datum
     "date": ("tile", "strip", "card"),
@@ -229,6 +236,9 @@ _BASE_DEFAULTS: dict[str, str | bool] = {
     "images": "cards",
     "tile_ratio": "wide",
     "image_frame": False,
+    "photos": "original",
+    "pattern": "none",
+    "pattern_strength": "faint",
     "buttons": "filled",
     "date": "tile",
     "header_bg": "color",
@@ -277,6 +287,46 @@ _BASE_DEFAULTS: dict[str, str | bool] = {
     "long_tables": "rows",
     "contact_details": True,
 }
+# Weitere Standarddesigns (webseite-individueller W14): Aufbau aus wenig eigenem CSS, dazu Stufen
+# vorhandener Regler als Vorgabe; die Webseite legt sie unter die verstellten Regler. Gleiche
+# Liste in hubiplan-website (seite/stil.py, DESIGN_STYLE).
+DESIGN_STYLE: dict[str, dict[str, str]] = {
+    "simple": {
+        "font": "modern",
+        "heading_font": "modern",
+        "heading_size": "large",
+        "spacing": "generous",
+        "corners": "slight",
+        "cards": "flat",
+        "header_bg": "white",
+        "line": "none",
+        "nav": "text",
+        "nav_active": "underline",
+        "hero": "high",
+        "footer": "light",
+    },
+    "bold": {
+        "heading_font": "strong",
+        "headings": "plain",
+        "nav_case": "upper",
+        "corners": "square",
+        "cards": "shadow",
+        "sections": "alternate",
+        "page_title": "band",
+        "hero_shade": "light",
+        "hero_text": "band",
+    },
+    "club": {
+        "heading_font": "elegant",
+        "headings": "line",
+        "header_bg": "white",
+        "logo_pos": "left",
+        "line": "thin",
+        "nav": "bar",
+        "nav_active": "filled",
+        "footer_layout": "full",
+    },
+}
 _DESIGN_DEFAULTS: dict[str, dict[str, str | bool | None]] = {
     "classic": {
         "header_bg": "white",
@@ -309,6 +359,10 @@ _DESIGN_DEFAULTS: dict[str, dict[str, str | bool | None]] = {
         "hero_stage_width": None,
     },
     "sidebar": {"logo_pos": "center", "nav": None, "header_height": None},
+    # Fuß in der Farbe der Rolle, nicht als Stufe des Reglers „Fuß“
+    "bold": {**DESIGN_STYLE["bold"], "footer": None},
+    "club": {**DESIGN_STYLE["club"], "footer": None},
+    "simple": DESIGN_STYLE["simple"],
     "stage": {
         "sticky": True,
         "hero_name": True,

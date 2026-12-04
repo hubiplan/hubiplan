@@ -28,7 +28,12 @@ export function AREAS(): Area[] {
         {
           id: 'bilder',
           title: t('Bilder'),
-          slots: [s('images', true), s('image_frame', true), s('tile_ratio', true)],
+          slots: [s('photos'), s('images', true), s('image_frame', true), s('tile_ratio', true)],
+        },
+        {
+          id: 'muster',
+          title: t('Muster'),
+          slots: [s('pattern'), s('pattern_strength', true)],
         },
       ],
     },
@@ -83,10 +88,11 @@ export function AREAS(): Area[] {
           id: 'kopf',
           title: t('Kopf'),
           slots: [
-            s('header_bg'),
-            s('logo'),
-            s('logo_pos'),
-            s('header_height'),
+            // Grundansicht: Kopf-Galerie (W6 b); die Einzelregler stehen unter „Weitere“
+            s('header_bg', true),
+            s('logo', true),
+            s('logo_pos', true),
+            s('header_height', true),
             s('name', true),
             s('line', true),
             s('sticky', true),
@@ -194,8 +200,8 @@ export function AREAS(): Area[] {
           slots: [
             s('footer'),
             s('footer_layout'),
-            s('footer_name'),
-            s('footer_founded'),
+            s('footer_name', true),
+            s('footer_founded', true),
             s('footer_align', true),
             s('footer_line', true),
           ],

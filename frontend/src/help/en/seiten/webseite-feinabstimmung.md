@@ -60,6 +60,8 @@ Whatever does not apply right now stays greyed out and says why, for example “
 
 Under **Quick start**, **Presets** set several controls at once: **Calm** (plain, lots of white space), **Festive** (serifs, script font, title image in club colour), **Modern** (round corners, shadows, menu as buttons) and **Easy to read** (Atkinson Hyperlegible font, large text, high contrast, striped tables). Afterwards every control can still be changed one by one.
 
+**Show variants** creates six variations of your current design, each changing two things together (font pair, header, cards and corners, home page rhythm, title image); the preview shows them, with a list of what changes below. Use “‹” and “›” to browse, **Apply** keeps the one shown, **Other variants** shows new ones, **Cancel** restores the starting point.
+
 The search field searches all areas, including the further settings, for example by “crest” or “phone”; each hit names its area and section. **Changed only** lists all changed controls: a click jumps to the control, “×” resets it. “↺” next to a control resets it, “↺ … changed” the section, **Reset area** the whole area and **Reset all** under Quick start all controls. A second click on the chosen field also resets the control.
 
 **Undo** and **Redo** above the controls take back the last steps or bring them back, also after a preset or a reset (up to 50 steps, together with design and colours). Outside text fields this also works with Ctrl+Z and Ctrl+Shift+Z. The history starts again when you reload the page, publish or discard.
@@ -92,9 +94,15 @@ On phones and under Linux the fallback usually appears. The free fonts above are
 
 Page, cards and buttons, images: width, background, spacing, corners (“square” also applies to photos and initials of people, the social media icons, the chronicle with its photos, cards and jump links, and the fields of the contact form), **Colour of light sections** (under title image and home page: home page sections with a light background “tinted” in the club colour, “warm” or “grey”), cards (border, shadow, flat or **white with stripe**: white cards with a fine edge, events with a club-colour stripe on the left, subunit tiles on top), images, **Image format in tiles** (3:2, 4:3 or square for home page tiles, gallery albums and posts), frames around images and buttons (“filled”, “outlined” or **Label**: capitals, slightly spaced).
 
+**Photos** tints the title image, tiles, text with image and gallery previews “black and white”, “warm” or “two-tone” in the club colour; the images themselves stay unchanged, as do the large gallery view, coats of arms and logos. Individual sections keep their colours with **Photos in original colours** under **More: width, alignment, spacing**.
+
+**Pattern on coloured areas** places a faint pattern on the header, the band of subpages, coloured sections and the footer: the coat of arms small and repeated (“Small coat of arms”) or large and cropped (“Large coat of arms”), “Diamonds”, “Lines” or “Dots”. Under More, **Pattern strength** sets “barely visible” or “subtle”. If the text on an area would become harder to read, the website leaves the pattern out.
+
 On coloured sections, buttons and decorative lines always use the text colour of the section so they stand out.
 
 ## Header and menu
+
+At the top, a gallery shows six ready-made header layouts as sketches, such as **Crest left, name beside it**, **Large crest in the centre** or **Header image with name**. One click sets the matching controls at once; background, crest, position and height are available individually under “More settings”. An extra line below the name, such as a motto or place, goes under Website › Overview at **Name in the header**.
 
 With **Background** › **Header image** you choose an image from the image library that appears at the top of the website instead of the coat of arms and club name, for example a banner with lettering. It should contain the club name and be wide, about 1200 × 300 pixels. Without a header image, or with the background “white” or “coloured”, the coat of arms and name stay. **Height** sets how tall the header image can get: “low”, “medium”, “normal” or “high”.
 

@@ -426,9 +426,16 @@ LOOK = {
     "kante": "edge",
     "hintergrundbild": "photo",
     "bildausschnitt": "focus",
+    "fotos": "tone",
     # Webseite #122: Text auf dem randlosen Titelfoto (nur fester Bereich „carousel“)
     "titelzeilen": "title",
     "oberzeile": "kicker",
+    # Konzept webseite-individueller W11, W6 c/f, W12
+    "neben_vorigem": "beside",
+    "aufteilung": "split",
+    "sprungmarke": "anchor",
+    "seitenaufbau": "page_layout",
+    "seitenstil": "page_style",
 }
 # Frist „wie lange aktuell“: Tage nach Wettbewerb, Album oder Beitrag; null = immer
 DAYS_HINT = "3, 7, 14, 30, 60, 90, 180, 365 oder null (immer); danach verschwindet es"
@@ -582,7 +589,7 @@ def _home_options(args: dict, ctx: ClubContext) -> str:
         "aussehen": {
             "hintergrund": "none, light, p0–p9 (Palette), g0, g1 (Verlauf)",
             "breite": "content, text, full",
-            "spalte": "main, side (nur Design „Zeitung“)",
+            "spalte": "main, side (Design „Zeitung“ oder Textseite mit seitenaufbau=aside)",
             "tage": "nur fester Bereich „results“: " + DAYS_HINT,
             "wasserzeichen": 'null, "logo" (Wappen) oder Bildnummer; nur bei Hintergrund, '
             "groß und zart rechts angeschnitten",
@@ -593,9 +600,20 @@ def _home_options(args: dict, ctx: ClubContext) -> str:
             "kante": "straight, slant, wave; nur bei Hintergrundfarbe, Verlauf oder Bild",
             "hintergrundbild": "Bildnummer, nur bei aussehen=photo",
             "bildausschnitt": "center, top, bottom (nur bei aussehen=photo)",
+            "fotos": "styled oder original (Originalfarben trotz eingefärbter Fotos)",
             "titelzeilen": "nur fester Bereich „carousel“ und Stilregler hero_width=stage|full: "
             "bis zu 6 Zeilen (getrennt mit \\n), wechseln mit den Bildern",
             "oberzeile": "nur fester Bereich „carousel“: kleine Zeile über der Titelzeile",
+            "neben_vorigem": "true: neben den Abschnitt davor (höchstens drei in einer Reihe, "
+            "nicht bei Banner, Bilderkarussell, Titelbild, Bildern, Alben, Tabellen, Spalten)",
+            "aufteilung": "equal, wide_first, wide_last (am ersten einer Zweierreihe)",
+            "sprungmarke": "Kurzadresse des Abschnitts, a–z, 0–9 und -, z. B. anfahrt; Ziel "
+            '{"page": …, "anchor": …} oder {"anchor": …} (Startseite) führt dorthin',
+            "seitenaufbau": "nur Abschnitt body einer Textseite: single, aside (Randspalte aus "
+            "Abschnitten mit spalte=side), toc (Inhaltsverzeichnis)",
+            "seitenstil": "nur Abschnitt body einer Textseite: Stilregler nur für diese Seite "
+            "(font, heading_font, headings, heading_align, page_title, cards, corners, spacing, "
+            "sections, photos)",
         },
         "frist": "days bei competition, albums, posts: " + DAYS_HINT,
         "auswahl": choices,

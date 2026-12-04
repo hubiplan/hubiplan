@@ -43,6 +43,7 @@ from .models import (
     HOME_NEEDS_BLOCK,
     HOME_SECTIONS,
     DesignVersion,
+    OwnDesign,
     PreviewLink,
     PublicationConsent,
     Website,
@@ -221,6 +222,11 @@ class WebsiteView(_WebsiteMixin, APIView):
                     for key, item in menu.items(website).items()
                 ],
                 "domains": [domain_data(d) for d in website.domains.all()],
+                # Hausstile mit festgelegten Reglern (W5): die Feinabstimmung sperrt sie
+                "house_styles": {
+                    str(x.pk): {"name": x.name, "fixed": x.fixed}
+                    for x in OwnDesign.objects.filter(organization__isnull=True)
+                },
                 "design_versions": [
                     version_data(v)
                     for v in website.design_versions.select_related("published_by")[

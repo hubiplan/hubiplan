@@ -368,6 +368,64 @@ export function Sketch({ design, colors }: { design: string; colors?: RoleColors
         </>
       )
       break
+    case 'simple':
+      body = (
+        <>
+          <rect width="160" height="14" fill="#ffffff" stroke={grey} strokeWidth={0.6} />
+          {shield(8, 2, 10)}
+          <rect x="22" y="6" width="34" height="3" rx="1" fill={head} />
+          <rect x="96" y="6" width="56" height="2" rx="1" fill={grey} />
+          <rect x="96" y="10" width="10" height="1" fill={nav} />
+          {hero(0, 18, 160, 36)}
+          <rect x="12" y="60" width="40" height="3" rx="1" fill={head} />
+          <rect x="12" y="68" width="40" height="18" fill="#fbfaf7" />
+          <rect x="15" y="71" width="7" height="8" fill={date} />
+          <rect x="60" y="68" width="40" height="18" fill="#fbfaf7" />
+          <rect x="108" y="68" width="40" height="18" fill="#fbfaf7" />
+          <rect y="92" width="160" height="8" fill={foot} stroke={grey} strokeWidth={0.6} />
+        </>
+      )
+      break
+    case 'bold':
+      body = (
+        <>
+          <rect width="160" height="18" fill={head} />
+          {shield(6, 3, 12)}
+          <rect x="22" y="7" width="42" height="4" rx="0" fill="#ffffff" />
+          <rect x="96" y="8" width="56" height="2.5" fill="#ffffff" opacity={0.8} />
+          <rect x="96" y="12" width="10" height="1.2" fill={nav} />
+          {hero(0, 18, 160, 26)}
+          <rect y="36" width="160" height="8" fill={c('band', head)} opacity={0.9} />
+          <rect x="8" y="38" width="60" height="4" fill="#ffffff" />
+          {box(8, 48, 70, 14)}
+          <rect x="11" y="51" width="8" height="8" fill={date} />
+          {box(82, 48, 70, 14)}
+          <rect y="66" width="160" height="22" fill={c('band', head)} />
+          <rect x="30" y="72" width="100" height="4" fill="#ffffff" opacity={0.85} />
+          <rect y="92" width="160" height="8" fill={foot} />
+        </>
+      )
+      break
+    case 'club':
+      body = (
+        <>
+          <rect width="160" height="22" fill="#ffffff" stroke={grey} strokeWidth={0.6} />
+          {shield(6, 3, 16)}
+          <rect x="26" y="7" width="56" height="4" rx="1" fill={head} />
+          <rect x="26" y="13" width="36" height="2" rx="1" fill={grey} />
+          <rect y="22" width="160" height="7" fill={nav} />
+          <rect x="8" y="24.5" width="14" height="2" rx="1" fill="#ffffff" />
+          {hero(8, 33, 144, 24)}
+          <rect x="8" y="61" width="40" height="3" rx="1" fill={head} />
+          <rect x="8" y="65" width="40" height="0.8" fill={line} />
+          {box(8, 69, 70, 16)}
+          <rect x="11" y="72" width="8" height="10" fill={date} />
+          {box(82, 69, 70, 16)}
+          <rect y="88" width="160" height="12" fill={foot} />
+          {shield(8, 90, 8)}
+        </>
+      )
+      break
     case 'classic-1':
       // Klassisch bis 2026-11 (z. B. als Designpaket gesichert): Menü rechts im Kopf
       body = (

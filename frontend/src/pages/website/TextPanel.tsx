@@ -194,6 +194,9 @@ function TextForm({
           blocks={sectionOptions.blocks}
           design=""
           page
+          templates={
+            text.kind === 'page' && org.permissions.includes(PERM.websiteEdit) ? 'page' : null
+          }
           onChange={(next) => set('sections', next)}
         />
       </section>

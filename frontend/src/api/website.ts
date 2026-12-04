@@ -21,7 +21,7 @@ export interface WebsiteSettings {
   menu_places?: Record<string, MenuPlace>
   /** Bausteine der Startseite in ihrer Reihenfolge */
   home_sections: HomeSection[]
-  /** Standarddesign der Webseite (classic, festive, sidebar, stage, newspaper) */
+  /** Standarddesign der Webseite (classic, festive, sidebar, stage, newspaper, simple, bold, club) */
   design: string
   /** Eigene Farbzuordnung je Design: Rolle → Palettenplatz oder „light“/„dark“ */
   color_roles: ColorRoles
@@ -33,6 +33,12 @@ export interface WebsiteSettings {
   style?: StyleValues
   /** Darstellung der festen Bereiche (G5): nur abweichende Varianten; fehlt = Standard */
   layouts?: Record<string, string>
+  /** Festzeiten (webseite-individueller W8): andere Gestaltung im Zeitraum; gehört zum Entwurf */
+  seasons?: Season[]
+  /** Gewählter Hausstil (webseite-individueller W5): legt einzelne Regler fest; gehört zum Entwurf */
+  house_style?: number | null
+  /** Zusatzzeile unter dem Namen im Kopf (webseite-individueller W6 a), höchstens 80 Zeichen */
+  tagline?: string
   name_format: NameFormat
   /** Namensform je Bereich (Issue #709), gehört zum Entwurf; fehlt ein Bereich, gilt name_format */
   name_formats?: Record<string, NameFormat>
@@ -263,12 +269,20 @@ export type HomeKind =
 /** Kopfbild: null, eine Bildnummer oder ab zwei Bildern eine Liste (#480) */
 export type HeaderImageValue = number | number[] | null
 
+/** Ziel; ``anchor`` (W6 c) springt zu einem Abschnitt der Seite, ohne Seite der Startseite */
 export type HomeTarget =
-  { page: string } | { unit: number } | { event: number } | { url: string } | null
+  | { page: string; anchor?: string }
+  | { anchor: string }
+  | { unit: number }
+  | { event: number }
+  | { url: string }
+  | null
 
 export interface HomeButton {
   label: string
   target: HomeTarget
+  /** Symbol (W6 d), leer = keins */
+  icon?: string
 }
 
 export interface HomeTile {
@@ -278,6 +292,7 @@ export interface HomeTile {
   target: HomeTarget
   /** Webseite #115: Knopf unten in der Kachel (nur mit Ziel); fehlt bei älteren Ständen */
   button?: string
+  icon?: string
 }
 
 /** Inhalt eines eigenen Abschnitts; welche Felder zählen, hängt von der Art ab */
@@ -362,6 +377,7 @@ export interface HomeItem {
   url?: string
   value?: string
   label?: string
+  icon?: string
 }
 
 export interface HomeSection {
@@ -386,6 +402,18 @@ export interface HomeSection {
   /** Bild dahinter (Bildnummer) und Bildausschnitt, nur bei look „photo“ */
   photo?: number | null
   focus?: 'center' | 'top' | 'bottom'
+  /** Fotos in Originalfarben trotz Regler „Fotos“ (webseite-individueller W10) */
+  tone?: 'styled' | 'original'
+  /** Neben den vorigen Abschnitt stellen (W11, Reihe aus zwei oder drei) */
+  beside?: boolean
+  /** Sprungmarke (W6 c): Kurzadresse wie „anfahrt“, eindeutig je Seite */
+  anchor?: string
+  /** Aufbau einer Textseite (W6 f), nur am Abschnitt „body“ */
+  page_layout?: 'aside' | 'toc'
+  /** Gestaltung je Seite (W12): abweichende Regler für den Inhalt, nur am Abschnitt „body“ */
+  page_style?: StyleValues
+  /** Aufteilung einer Zweierreihe, am ersten der Reihe */
+  split?: 'equal' | 'wide_first' | 'wide_last'
   /** Nur „Bilderkarussell“ (Webseite #122): Titelzeilen (eine je Zeile) und Oberzeile */
   title?: string
   kicker?: string
@@ -452,6 +480,8 @@ export interface Website extends WebsiteSettings, WebsitePrivacy {
   menu_items?: MenuItem[]
   /** Farben je Rolle für jedes Design (Skizzen) */
   design_colors?: Record<string, RoleColors>
+  /** Hausstile mit festgelegten Reglern (webseite-individueller W5), nach Nummer */
+  house_styles?: Record<string, { name: string; fixed: string[] }>
   domains: WebsiteDomain[]
   preview_links: PreviewLink[]
   /** Entwurf der Gestaltung: nur Abweichungen vom veröffentlichten Stand (fehlt bei älteren Ständen) */
@@ -462,6 +492,25 @@ export interface Website extends WebsiteSettings, WebsitePrivacy {
   text_versions?: TextVersion[]
   /** F7: Entwurf ändert nur Inhalte der Abschnitte (dann auch mit „Inhalte bearbeiten“) */
   draft_content_only?: boolean
+}
+
+/** Festzeit: im Zeitraum (beide Tage eingeschlossen) eine andere Gestaltung (W8) */
+export interface Season {
+  id: string
+  name: string
+  /** JJJJ-MM-TT */
+  start: string
+  end: string
+  /** leer = wie die Webseite */
+  design: string
+  /** nur abweichende Regler, über die normalen gelegt */
+  style: StyleValues
+  /** Kopfbilder, leer = wie die Webseite */
+  header_image: number[]
+  /** kurzer Hinweis oben auf der Webseite */
+  notice: string
+  /** in der Vorschau zeigen, auch außerhalb des Zeitraums */
+  preview: boolean
 }
 
 /** Was der Entwurf umfasst (Konzept webseite-baukasten G2) */
@@ -481,6 +530,10 @@ export const DRAFT_FIELDS = [
   'menu_links',
   'menu_button',
   'menu_places',
+  // Festzeiten (webseite-individueller W8)
+  'seasons',
+  // Hausstil (webseite-individueller W5)
+  'house_style',
 ] as const
 export type DraftField = (typeof DRAFT_FIELDS)[number]
 export type DesignDraft = Partial<Pick<WebsiteSettings, DraftField>>
@@ -584,6 +637,56 @@ export interface ConsentCategory {
   history: { since: string; source: string; ended_at: string | null; ended_source: string }[]
 }
 
+/** Vorlage: ein Abschnitt, die Startseite oder die Abschnitte einer Textseite (W9) */
+export type TemplateKind = 'section' | 'home' | 'page'
+export interface SectionTemplate {
+  id: number
+  name: string
+  kind: TemplateKind
+  sections: HomeSection[]
+  /** ohne Einheit: für alle Einheiten freigegeben (Plattformverwaltung) */
+  for_all: boolean
+  can_delete: boolean
+  created_at: string
+}
+/** Startvorlage je Vereinsart */
+export interface StarterTemplate {
+  key: string
+  label: string
+  hint: string
+  sections: HomeSection[]
+}
+/** Eigenes Design oder Hausstil (webseite-individueller W5): nur Werte, kein CSS */
+export interface OwnDesignValues {
+  design: string
+  color_roles: ColorRoles
+  style: StyleValues
+  layouts: Record<string, string>
+}
+export interface OwnDesign {
+  id: number
+  name: string
+  hint: string
+  values: OwnDesignValues
+  /** Regler, die ein Hausstil festlegt */
+  fixed: string[]
+  house_style: boolean
+  /** Von einer Einheit darüber */
+  inherited: boolean
+  can_delete: boolean
+}
+export interface OwnDesigns {
+  designs: OwnDesign[]
+  can_share: boolean
+}
+
+export interface SectionTemplates {
+  templates: SectionTemplate[]
+  starters: StarterTemplate[]
+  suggested: string
+  can_share: boolean
+}
+
 const base = (org: number) => `/api/orgs/${org}/website/`
 
 export const websiteApi = {
@@ -620,6 +723,26 @@ export const websiteApi = {
     api.post<PreviewLink>(`${base(org)}preview-links/`, { label, days }),
   revokePreviewLink: (org: number, id: number) => api.del(`${base(org)}preview-links/${id}/`),
   designPackages: (org: number) => api.get<DesignPackage[]>(`${base(org)}design-packages/`),
+  // Abschnitts- und Seitenvorlagen (webseite-individueller W9)
+  templates: (org: number) => api.get<SectionTemplates>(`${base(org)}templates/`),
+  addTemplate: (
+    org: number,
+    template: { name: string; kind: TemplateKind; sections: HomeSection[]; for_all?: boolean },
+  ) => api.post<SectionTemplate>(`${base(org)}templates/`, template),
+  removeTemplate: (org: number, id: number) => api.del(`${base(org)}templates/${id}/`),
+  // Eigene Designs und Hausstil (webseite-individueller W5)
+  ownDesigns: (org: number) => api.get<OwnDesigns>(`${base(org)}own-designs/`),
+  addOwnDesign: (
+    org: number,
+    item: {
+      name: string
+      hint: string
+      values: OwnDesignValues
+      house_style?: boolean
+      fixed?: string[]
+    },
+  ) => api.post<OwnDesign>(`${base(org)}own-designs/`, item),
+  removeOwnDesign: (org: number, id: number) => api.del(`${base(org)}own-designs/${id}/`),
   importDesign: (org: number, file: File, options: DesignImportOptions) => {
     const form = new FormData()
     form.append('file', file)

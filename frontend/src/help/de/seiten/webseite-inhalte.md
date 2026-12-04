@@ -12,9 +12,13 @@ Hier schreibst du die Texte der Webseite und stellst die Bausteine der Startseit
 
 ## Textseiten aus Abschnitten
 
-Unter **Abschnitte der Seite** baust du eine Textseite wie die Startseite aus Abschnitten. Der bisherige Text mit dem Bild oben ist der feste Abschnitt „Text der Seite“; ohne weitere Abschnitte bleibt die Seite wie bisher. Mit **Abschnitt hinzufügen** kommen darüber oder darunter etwa ein **Banner**, eine **Knopfleiste**, **Kacheln**, ein **Zitat**, **Häufige Fragen**, eine **Anfahrt** oder ein **Dokument zum Herunterladen** dazu, am Griff ziehst du sie in die Reihenfolge. **Bearbeiten** öffnet Inhalt, Hintergrund und Breite, **Übernehmen** speichert den Abschnitt in den Entwurf.
+Unter **Abschnitte der Seite** baust du eine Textseite wie die Startseite aus Abschnitten. Der bisherige Text mit dem Bild oben ist der feste Abschnitt „Text der Seite“; ohne weitere Abschnitte bleibt die Seite wie bisher. Mit **Abschnitt hinzufügen** kommen darüber oder darunter etwa ein **Banner**, eine **Knopfleiste**, **Kacheln**, ein **Zitat**, **Häufige Fragen**, eine **Anfahrt** oder ein **Dokument zum Herunterladen** dazu, am Griff ziehst du sie in die Reihenfolge. **Bearbeiten** öffnet Inhalt, Hintergrund und Breite, **Übernehmen** speichert den Abschnitt in den Entwurf. Wie auf der Startseite gibt es **Als Vorlage speichern**, **Seite als Vorlage speichern** und **Seite aus Vorlage**.
 
 Beim „Text der Seite“ steht der Text mit **Inhaltsbreite** in Lesebreite an der Inhaltskante, mit **Textbreite** als mittige Spalte und mit **Volle Breite** ohne Begrenzung; der Seitentitel steht immer an der Inhaltskante. Die Vorschau der Webseite (Webseite › Design und Farben oder ein Vorschau-Link) zeigt auch den Entwurf der Texte und ihrer Abschnitte. Sichtbar wird alles mit **Veröffentlichen**; frühere Fassungen bringen auch ihre Abschnitte zurück. Ein **Titelbild** ist ein schmales Bild ganz oben über der Überschrift; jede Seite hat höchstens eins, und es steht immer oben, egal an welcher Stelle der Liste.
+
+Über der Liste wählst du den **Aufbau der Seite**: **einspaltig** wie bisher, **mit Randspalte** oder **mit Inhaltsverzeichnis**. Mit Randspalte stehen Abschnitte, bei denen unter „Mehr“ die Spalte **Randspalte** gewählt ist, neben dem Text, etwa Ansprechpartner, nächste Termine oder Downloads; auf dem Handy rutschen sie unter den Text. Mit Inhaltsverzeichnis steht oben eine Liste, die zu allen Abschnitten mit Überschrift springt.
+
+Unter **Aussehen der Seite** gibst du einer einzelnen Seite eine andere Schrift für Überschriften, einen anderen Seitentitel oder andere Abstände, zum Beispiel für eine Festschrift. Mit **Aus eigenem Design übernehmen** holst du diese Werte aus einem gespeicherten Design. Kopf, Menü und Fuß bleiben wie auf der ganzen Webseite.
 
 ## Veranstaltungsseiten
 

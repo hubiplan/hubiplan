@@ -174,6 +174,41 @@ export function ROWS(): Row[] {
       options: { wide: '3:2', classic: '4:3', square: t('quadratisch') },
     },
     { key: 'image_frame', label: t('Rahmen um Bilder') },
+    // webseite-individueller W10: Fotos im Vereinston (nur Darstellung, Bild bleibt unverändert)
+    {
+      key: 'photos',
+      label: t('Fotos'),
+      options: {
+        original: t('unverändert'),
+        bw: t('schwarzweiß'),
+        warm: t('warm'),
+        duo: t('zweifarbig'),
+      },
+      hint: t(
+        'Gilt für Titelbild, Kacheln, Text mit Bild und Galerie-Vorschau, nicht für das Großfenster der Galerie, Wappen und Logos. „Zweifarbig“ färbt in der Vereinsfarbe. Einzelne Abschnitte können Originalfarben behalten.',
+      ),
+    },
+    // W13: Muster auf farbigen Flächen
+    {
+      key: 'pattern',
+      label: t('Muster auf farbigen Flächen'),
+      options: {
+        none: t('kein Muster'),
+        crest: t('Wappen klein'),
+        crest_large: t('Wappen groß'),
+        diamond: t('Raute'),
+        lines: t('Linien'),
+        dots: t('Punkte'),
+      },
+      hint: t(
+        'Auf Kopf, Band der Unterseiten, Abschnitten mit Farbe und Fuß. Das Muster bleibt so blass, dass der Text gut lesbar bleibt; reicht der Kontrast nicht, lässt die Webseite es weg.',
+      ),
+    },
+    {
+      key: 'pattern_strength',
+      label: t('Stärke des Musters'),
+      options: { faint: t('kaum sichtbar'), subtle: t('dezent') },
+    },
     {
       key: 'buttons',
       label: t('Knöpfe'),
@@ -534,6 +569,7 @@ export const INHALT = new Set([
   'images',
   'tile_ratio',
   'image_frame',
+  'photos',
   'buttons',
   'headings',
   'heading_align',

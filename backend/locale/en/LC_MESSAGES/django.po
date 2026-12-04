@@ -18553,3 +18553,204 @@ msgstr ""
 
 msgid "Diese Zahlung gehört zu einer anderen Karte."
 msgstr "This payment belongs to a different card."
+
+msgid "Bitte für „{x}“ ein Datum angeben."
+msgstr "Please enter a date for “{x}”."
+
+msgid "Festzeiten bitte als Liste angeben."
+msgstr "Please give the festive periods as a list."
+
+msgid "Höchstens {n} Festzeiten."
+msgstr "At most {n} festive periods."
+
+msgid "Bitte jeder Festzeit einen Namen geben."
+msgstr "Please give each festive period a name."
+
+msgid "„{x}“ endet vor dem Anfang."
+msgstr "“{x}” ends before it starts."
+
+msgid "„{x}“ dauert länger als {n} Tage."
+msgstr "“{x}” lasts longer than {n} days."
+
+msgid "Unbekanntes Design: {x}"
+msgstr "Unknown design: {x}"
+
+msgid "„{a}“ und „{b}“ überschneiden sich."
+msgstr "“{a}” and “{b}” overlap."
+
+msgid "Unbekannte Art der Vorlage."
+msgstr "Unknown kind of template."
+
+msgid "Die Vorlage hat keine Abschnitte."
+msgstr "The template has no sections."
+
+msgid "Eine Abschnittsvorlage hat genau einen Abschnitt."
+msgstr "A section template has exactly one section."
+
+msgid "Mitmachen"
+msgstr "Join in"
+
+msgid "Mitglied werden"
+msgstr "Become a member"
+
+msgid "Häufige Fragen"
+msgstr "Frequently asked questions"
+
+msgid "Seit vielen Jahren"
+msgstr "For many years"
+
+msgid "Begrüßung, Schützenfest, Termine, Würdenträger und Mitmachen"
+msgstr "Welcome, festival, events, dignitaries and joining"
+
+msgid "Bei uns"
+msgstr "With us"
+
+msgid "Schützenfest"
+msgstr "Fair"
+
+msgid "Unser Fest im Sommer mit Umzug und Festball."
+msgstr "Our summer festival with parade and ball."
+
+msgid "Training für Jung und Alt, jede Woche."
+msgstr "Training for young and old, every week."
+
+msgid "Gemeinschaft"
+msgstr "Community"
+
+msgid "Geselliges Vereinsleben das ganze Jahr."
+msgstr "Sociable club life all year round."
+
+msgid "Neue Mitglieder sind herzlich willkommen."
+msgstr "New members are very welcome."
+
+msgid "Begrüßung, Auftritte, Ensembles, Termine und Mitspielen"
+msgstr "Welcome, performances, ensembles, events and playing along"
+
+msgid "Nächster Auftritt"
+msgstr "Next performance"
+
+msgid "Hier steht, wann und wo wir als Nächstes spielen."
+msgstr "Here you say when and where we play next."
+
+msgid "Unsere Ensembles"
+msgstr "Our ensembles"
+
+msgid "Orchester"
+msgstr "Orchestra"
+
+msgid "Probe jeden Freitag."
+msgstr "Rehearsal every Friday."
+
+msgid "Jugend"
+msgstr "Youth"
+
+msgid "Ausbildung ab acht Jahren."
+msgstr "Lessons from the age of eight."
+
+msgid "Kleine Besetzung"
+msgstr "Small ensemble"
+
+msgid "Für Feiern und Ständchen."
+msgstr "For parties and serenades."
+
+msgid "Du spielst ein Instrument? Komm zur Probe vorbei."
+msgstr "You play an instrument? Come along to a rehearsal."
+
+msgid "Begrüßung, Angebote, Trainingszeiten, Termine und Mitmachen"
+msgstr "Welcome, activities, training times, events and joining"
+
+msgid "Unsere Angebote"
+msgstr "What we offer"
+
+msgid "Für alle Altersgruppen."
+msgstr "For all age groups."
+
+msgid "Wettkämpfe"
+msgstr "Competitions"
+
+msgid "Mannschaften in mehreren Ligen."
+msgstr "Teams in several leagues."
+
+msgid "Kurse"
+msgstr "Courses"
+
+msgid "Auch für Nichtmitglieder."
+msgstr "Also for non-members."
+
+msgid "Trainingszeiten"
+msgstr "Training times"
+
+msgid "Hier stehen die Zeiten und Orte des Trainings."
+msgstr "Here you list the times and places of training."
+
+msgid "Ein Probetraining ist jederzeit möglich."
+msgstr "A trial session is possible at any time."
+
+msgid "Begrüßung, Über uns, Termine, häufige Fragen und Mitmachen"
+msgstr "Welcome, about us, events, frequently asked questions and joining"
+
+msgid "Über uns"
+msgstr "About us"
+
+msgid "Hier stellt sich der Verein in ein paar Sätzen vor."
+msgstr "Here the club introduces itself in a few sentences."
+
+msgid "Wer kann mitmachen?"
+msgstr "Who can join?"
+
+msgid "Alle, die Freude an unserem Verein haben."
+msgstr "Everyone who enjoys our club."
+
+msgid "Was kostet die Mitgliedschaft?"
+msgstr "How much is the membership?"
+
+msgid "Hier steht der Beitrag."
+msgstr "Here you state the fee."
+
+msgid "Wir freuen uns auf dich."
+msgstr "We look forward to meeting you."
+
+msgid "Vorlagen legt an, wer die Webseite verwaltet."
+msgstr "Templates are created by whoever manages the website."
+
+msgid "Vorlagen für alle geben nur Plattformverwalter frei."
+msgstr "Only platform administrators share templates with everyone."
+
+msgid "Höchstens {n} Vorlagen."
+msgstr "At most {n} templates."
+
+msgid "Diese Vorlage gibt es nicht."
+msgstr "This template does not exist."
+
+msgid "Vorlagen für alle löschen nur Plattformverwalter."
+msgstr "Only platform administrators delete templates shared with everyone."
+
+msgid "Überschriften"
+msgstr "Headings"
+
+msgid "Knöpfe"
+msgstr "Buttons"
+
+msgid "Bitte die Gestaltung als Zuordnung angeben."
+msgstr "Please give the design as a mapping."
+
+msgid "Dieses Design gibt es nicht oder es ist hier nicht freigegeben."
+msgstr "This design does not exist or is not enabled here."
+
+msgid "Diesen Hausstil gibt es nicht mehr."
+msgstr "This house style no longer exists."
+
+msgid "Eigene Designs legt an, wer die Webseite verwaltet."
+msgstr "Own designs are created by whoever manages the website."
+
+msgid "Einen Hausstil legen nur Plattformverwalter an."
+msgstr "Only platform administrators create a house style."
+
+msgid "Höchstens {n} eigene Designs."
+msgstr "At most {n} own designs."
+
+msgid "Dieses Design gibt es nicht."
+msgstr "This design does not exist."
+
+msgid "Dieses Design löscht nur, wer es angelegt hat."
+msgstr "Only whoever created this design can delete it."

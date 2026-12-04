@@ -94,10 +94,11 @@ def test_katalog_fuer_die_oberflaeche(club, site, client_web):
             "carousel",
             "footer_line",
             "unit_title",  # Webseite #148
+            "photos",  # webseite-individueller W10
         )
         most = 4 if key in vier else 3
         # Schriften stehen als Ausklappliste, nicht als Leiste (Ralf 14.11.2026)
-        if key in ("font", "heading_font"):
+        if key in ("font", "heading_font", "pattern"):
             assert 6 <= len(options) <= 8
             continue
         # #526: eigene Schriftfolge als Textfeld

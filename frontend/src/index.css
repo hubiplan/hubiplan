@@ -8486,3 +8486,20 @@ html {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Abschnitte nebeneinander (webseite-individueller W11): in der Liste eingerückt mit Kante */
+.home-sections .home-row-beside {
+  margin-left: 1.5rem;
+  border-left: 3px solid var(--color-primary);
+}
+.home-row-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+.home-row-split select {
+  font-size: inherit;
+}

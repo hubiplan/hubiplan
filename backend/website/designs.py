@@ -30,6 +30,10 @@ COMMON_ROLES = {
     "muted": gettext_noop("Sekundärtext"),
     "surface": gettext_noop("Flächen (Karten, Tabellenzeilen)"),
     "background": gettext_noop("Seitenhintergrund"),
+    # webseite-individueller W6 e: Überschriften und Knöpfe unabhängig vom Überschriftenstil;
+    # die Webseite dunkelt Überschriften ab, bis sie lesbar sind
+    "headings": gettext_noop("Überschriften"),
+    "buttons": gettext_noop("Knöpfe"),
 }
 
 # Rollen, die statt einer Farbe auch einen Verlauf nehmen können (flächig oder Linien)
@@ -101,6 +105,46 @@ DESIGNS: dict[str, dict] = {
             "nav": [1],
             "line": [2, 0],
             "footer": "dark",
+            "date": [0],
+        },
+    },
+    # webseite-individueller W14: drei weitere Designs ohne neue Regler (Vorgaben in style.py)
+    "simple": {
+        "label": "Schlicht modern",
+        "hint": "Weißer Kopf, Menü als Text, viel Weißraum, flache Karten, große Fotos.",
+        "roles": {
+            "header": [0],
+            "nav": [0],
+            "line": [1],
+            "footer": "light",
+            "date": [0],
+        },
+    },
+    "bold": {
+        "label": "Kräftig dunkel",
+        "hint": (
+            "Dunkler Kopf und Fuß, Startseite in Bändern der Vereinsfarbe, kräftige Überschriften."
+        ),
+        "roles": {
+            "header": "dark",
+            "nav": [1, 0],
+            "line": [1, 0],
+            "footer": "dark",
+            "band": [0],
+            "band2": [1, 0],
+            "date": [0],
+        },
+    },
+    "club": {
+        "label": "Verein klassisch",
+        "hint": (
+            "Wappen links mit Name und Zusatzzeile, Menüleiste in Vereinsfarbe, Fuß mit Wappen."
+        ),
+        "roles": {
+            "header": [0],
+            "nav": [0],
+            "line": [1],
+            "footer": [0],
             "date": [0],
         },
     },
