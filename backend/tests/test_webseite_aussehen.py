@@ -104,7 +104,13 @@ def test_speichern_und_oeffentlich(orgs, api):
     club = orgs["a"]
     club.enabled_modules = ["members", "events", "website"]
     club.save()
-    site = make_website(club, public_key=KEY, state="public")
+    site = make_website(
+        club,
+        public_key=KEY,
+        state="public",
+        privacy_mode="link",
+        privacy_url="https://example.org/datenschutz",
+    )
     user = make_user("aussehen@example.org")
     give_role(user, club, permissions=["website.edit"], name="Webseite")
     manager = api(user)
