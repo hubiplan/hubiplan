@@ -129,7 +129,7 @@ def test_zu_grosse_mail_an_zwei_einheiten_meldet_beide(club, orgs):
     assert incoming_mail.reject_oversized(kopf) == Result.KEEP
     with rls_bypass():
         assert set(
-            IncomingMail.objects.filter(skipped__0__reason="mail_too_big").values_list(
+            IncomingMail.objects.filter(status=IncomingMail.Status.ERROR).values_list(
                 "organization_id", flat=True
             )
         ) == {club.pk, zweite.pk}

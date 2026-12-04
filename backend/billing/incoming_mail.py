@@ -41,6 +41,7 @@ from django.utils import timezone
 from core import virenscan
 from core.einzeln import lock
 from core.imap import size_of
+from core.mailherkunft import dmarc_passed
 from core.tenancy import rls_bypass, tenant_context
 from finance import einvoice
 from organizations.models import Organization
@@ -196,8 +197,6 @@ def _known_sender(org, sender: str, msg: EmailMessage) -> bool:
     """Absender gehört zu einem Geschäftspartner, und der eigene Mailserver hat die Herkunft
     bestätigt (``dmarc=pass``, wie beim Verteiler). Die Zeile „Von“ allein kann jeder
     fälschen (Sicherheitsprüfung 04.12.2026, BE-H1)."""
-    from circulars.inbound import dmarc_passed
-
     from .incoming_partner import known_sender
 
     return dmarc_passed(msg) and known_sender(org, sender)

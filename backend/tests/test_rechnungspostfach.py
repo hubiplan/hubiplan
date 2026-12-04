@@ -121,7 +121,7 @@ class TestEineMail:
         for nummer, kopf in enumerate(kopfzeilen):
             raw = mail(address(club), [xml_part()], message_id=f"<f{nummer}@x.example>", **kopf)
             incoming_mail.process_message(raw)
-        assert [i.mail.sender_known for i in invoices(club)] == [False, False, False]
+        assert [m.sender_known for m in mails(club)] == [False, False, False]
 
     def test_ohne_e_rechnung_bleibt_als_hinweis(self, c, club):
         raw = mail(address(club), [pdf_part(simple_pdf())])
