@@ -103,9 +103,25 @@ For the “Image carousel” block you enter **Title lines on the cover photo (o
 
 Buttons and tiles lead to a page of the website, the contact form, the page of a **Sub-unit** (such as a platoon), an event or, as an **External link**, to a new window. A link to an address on your own website opens in the same window. With **Button text (optional)** a tile with a target gets a button at the bottom, such as “Get in touch”; the title is then no longer a link. The buttons in a row line up at the same height and stay easy to read on a coloured background.
 
+## Sections side by side
+
+With **next to the previous one** you place a section next to the one before it; this way two or three stand side by side, for example a quote next to the contacts. For two, **Split** on the first one sets whether both are equally wide (1 : 1) or one is twice as wide (2 : 1 or 1 : 2). On phones and narrow tablets they stand one below the other. Banners, the image carousel, the title image, images, albums, tables and columns always stay full width; there the tick box is missing. In the “Newspaper” design only sections in the same column stand side by side.
+
+## Templates
+
+You save a successful section with **Save as template** in the section. Under **Add section** your templates then appear under **Your templates** above the section types. Images, events and contacts remain references; nothing is copied.
+
+**Save page as template** keeps the whole home page with order, content and look. **Rebuild home page** replaces the sections in the draft with one of your templates or one of the **Starter templates** for a shooting, music, sports or general club, with placeholder texts to replace. The one that matches your modules comes first. Visitors only see this after **Publish**; until then **Undo** or **Discard draft** brings back the previous state.
+
+Platform administrators can make a template available to everyone with **Share with all units**; images, events and contacts are then left out.
+
 ## Buttons and tiles
 
 Buttons and tiles lead to a page of the website, the contact form, the page of a **Sub-unit** (such as a platoon), an event or, as an **External link**, to a new window. A link to an address on your own website opens in the same window. With **Button text (optional)** a tile with a target gets a button at the bottom, such as “Get in touch”; the title is then no longer a link. The buttons in a row line up at the same height and stay easy to read on a coloured background.
+
+## Jump marks and symbols
+
+Under “More”, a section gets a **Jump mark**, a short address of lower-case letters, digits and hyphens, such as “directions”. As the target of a button or tile, **Section of the home page** with this jump mark leads straight there; for a page of the website, **Jump mark (optional)** jumps to the section on that page. Buttons, tiles and numbers can also get an **Icon** from an own set of 40 signs, such as event, place, trophy or music.
 
 ## Permissions, draft and publishing
 

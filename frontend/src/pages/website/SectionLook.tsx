@@ -7,6 +7,7 @@ import { gradientCss } from '../../api/orgs.ts'
 import type { HomeSection, SectionOptions } from '../../api/website.ts'
 import { t } from '../../i18n/index.ts'
 import { Segments } from './Segments.tsx'
+import { Checkbox, Field } from '../../components/ui.tsx'
 import { NO_PHOTO, type Tile, tileOf, withTile } from './sectionLookHelpers.ts'
 
 /** Hintergrund aus der Palette: p0 … p9, Verlauf g0/g1 */
@@ -27,6 +28,7 @@ export function SectionLook({
   data,
   section: s,
   design,
+  sideColumn = false,
   setS,
   imageField,
   markFields,
@@ -34,6 +36,7 @@ export function SectionLook({
   data: SectionOptions
   section: HomeSection
   design: string
+  sideColumn?: boolean
   setS: (next: HomeSection) => void
   imageField: (
     label: string,
@@ -193,13 +196,29 @@ export function SectionLook({
             onChange={(edge) => setS({ ...s, edge })}
           />
         )}
-        {design === 'newspaper' && (
+        <Field
+          label={t('Sprungmarke')}
+          value={s.anchor ?? ''}
+          maxLength={30}
+          hint={t('z. B. anfahrt; Knöpfe, Kacheln und Links springen dann mit #anfahrt hierher')}
+          onChange={(e) => {
+            const anchor = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '')
+            setS({ ...s, anchor: anchor || undefined })
+          }}
+        />
+        <Checkbox
+          label={t('Fotos in Originalfarben')}
+          hint={t('auch wenn die Feinabstimmung Fotos einfärbt')}
+          checked={s.tone === 'original'}
+          onChange={(on) => setS({ ...s, tone: on ? 'original' : undefined })}
+        />
+        {(design === 'newspaper' || sideColumn) && (
           <Segments
             label={t('Spalte')}
             value={s.column ?? 'main'}
             options={[
               ['main', t('Hauptspalte')],
-              ['side', t('Seitenspalte')],
+              ['side', sideColumn ? t('Randspalte') : t('Seitenspalte')],
             ]}
             onChange={(column) => setS({ ...s, column })}
           />

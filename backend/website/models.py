@@ -229,6 +229,10 @@ DRAFT_FIELDS = (
     "header_image_narrow",
     "home_sections",
     "layouts",
+    # Festzeiten (webseite-individueller W8)
+    "seasons",
+    # Hausstil mit festgelegten Reglern (webseite-individueller W5)
+    "house_style",
     # Namensform je Bereich (Issue #709); die Namensform der Webseite bleibt eine Einstellung
     "name_formats",
     *MENU_DRAFT_FIELDS,
@@ -340,6 +344,16 @@ class Website(models.Model):
     style = models.JSONField("Stilregler", default=dict, db_default={}, blank=True)
     # Darstellung der festen Bereiche (G5, website/variants.py): nur abweichende Varianten
     layouts = models.JSONField("Darstellung der Bereiche", default=dict, db_default={}, blank=True)
+    # Festzeiten (webseite-individueller W8, website/seasons.py): Gestaltung mit Zeitraum
+    seasons = models.JSONField("Festzeiten", default=list, db_default=[], blank=True)
+    # Gewählter Hausstil (OwnDesign ohne Einheit, webseite-individueller W5): seine
+    # festgelegten Regler gelten, solange er gewählt ist. Nur die Nummer, damit ein gelöschter
+    # Hausstil einfach nicht mehr wirkt.
+    house_style = models.PositiveBigIntegerField("Hausstil", null=True, blank=True)
+    # Zusatzzeile unter dem Namen im Kopf (webseite-individueller W6 a): Motto, Ort, „seit 1920“
+    tagline = models.CharField(
+        "Zusatzzeile unter dem Namen", max_length=80, blank=True, default="", db_default=""
+    )
     home_sections = models.JSONField(
         "Bausteine der Startseite", default=default_home_sections, blank=True
     )
@@ -827,6 +841,74 @@ class DesignVersion(models.Model):
 
     def __str__(self) -> str:
         return f"Gestaltung vom {timezone.localtime(self.published_at):%d.%m.%Y %H:%M}"
+
+
+class SectionTemplate(models.Model):
+    """Eigene Vorlage für einen Abschnitt oder eine ganze Seite (webseite-individueller W9).
+
+    Ohne Einheit gilt sie für alle Einheiten (nur Plattformverwalter, ohne Verweise)."""
+
+    class Kind(models.TextChoices):
+        SECTION = "section", gettext_lazy("Abschnitt")
+        HOME = "home", gettext_lazy("Startseite")
+        PAGE = "page", gettext_lazy("Textseite")
+
+    organization = models.ForeignKey(
+        "organizations.Organization",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name="nur für Einheit",
+    )
+    name = models.CharField("Name", max_length=60)
+    kind = models.CharField("Art", max_length=10, choices=Kind.choices)
+    sections = models.JSONField("Abschnitte", default=list)
+    created_at = models.DateTimeField(auto_now_add=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+
+    class Meta:
+        verbose_name = "Abschnittsvorlage"
+        verbose_name_plural = "Abschnittsvorlagen"
+        ordering = ["name", "pk"]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class OwnDesign(models.Model):
+    """Eigenes Design (webseite-individueller W5): Grunddesign, Farbzuordnung, Stilregler und
+    Darstellung der Bereiche unter einem Namen, ohne CSS.
+
+    Mit Einheit sehen es die Einheit und ihre Untereinheiten; ohne Einheit ist es ein
+    Hausstil für alle Einheiten (nur Plattformverwalter), der einzelne Regler festlegen kann."""
+
+    organization = models.ForeignKey(
+        "organizations.Organization",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name="von Einheit",
+    )
+    name = models.CharField("Name", max_length=60)
+    hint = models.CharField("Beschreibung", max_length=200, blank=True)
+    values = models.JSONField("Gestaltung", default=dict)
+    fixed = models.JSONField("festgelegte Regler", default=list, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+
+    class Meta:
+        verbose_name = "eigenes Design"
+        verbose_name_plural = "eigene Designs"
+        ordering = ["name", "pk"]
+
+    def __str__(self) -> str:
+        return self.name
 
 
 class PublicationConsent(models.Model):

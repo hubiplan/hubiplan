@@ -22,13 +22,15 @@ export function TargetField({
   const current =
     value && 'page' in value
       ? `page:${value.page}`
-      : value && 'unit' in value
-        ? `unit:${value.unit}`
-        : value && 'event' in value
-          ? `event:${value.event}`
-          : value && 'url' in value
-            ? 'url'
-            : ''
+      : value && 'anchor' in value
+        ? 'anchor'
+        : value && 'unit' in value
+          ? `unit:${value.unit}`
+          : value && 'event' in value
+            ? `event:${value.event}`
+            : value && 'url' in value
+              ? 'url'
+              : ''
   return (
     <>
       <SelectField
@@ -38,6 +40,7 @@ export function TargetField({
           const v = e.target.value
           if (!v) onChange(null)
           else if (v === 'url') onChange({ url: 'https://' })
+          else if (v === 'anchor') onChange({ anchor: '' })
           else if (v.startsWith('event:')) onChange({ event: Number(v.slice(6)) })
           else if (v.startsWith('unit:')) onChange({ unit: Number(v.slice(5)) })
           else onChange({ page: v.slice(5) })
@@ -69,8 +72,23 @@ export function TargetField({
             ))}
           </optgroup>
         )}
+        <option value="anchor">{t('Abschnitt der Startseite')}</option>
         <option value="url">{t('Link nach außen')}</option>
       </SelectField>
+      {value && ('anchor' in value || 'page' in value) && (
+        <Field
+          label={'page' in value ? t('Sprungmarke (optional)') : t('Sprungmarke')}
+          value={value.anchor ?? ''}
+          maxLength={30}
+          hint={t('Kurzadresse des Abschnitts, wie sie bei ihm unter „Mehr“ steht')}
+          onChange={(e) => {
+            const anchor = e.target.value.toLowerCase()
+            onChange(
+              'page' in value ? { page: value.page, ...(anchor ? { anchor } : {}) } : { anchor },
+            )
+          }}
+        />
+      )}
       {value && 'url' in value && (
         <Field
           label={t('Adresse')}

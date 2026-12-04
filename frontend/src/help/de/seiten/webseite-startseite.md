@@ -104,9 +104,25 @@ Beim Baustein „Bilderkarussell“ trägst du **Titelzeilen auf dem Titelfoto (
 
 Zeigt ein Link auf eine Adresse eurer eigenen Webseite, öffnet er im selben Fenster. Mit **Knopftext (optional)** bekommt eine Kachel mit Ziel unten einen Knopf, etwa „Kontakt aufnehmen“; der Titel ist dann kein Link mehr. Die Knöpfe stehen in einer Reihe auf gleicher Höhe und bleiben auch auf farbigem Hintergrund gut lesbar.
 
+## Abschnitte nebeneinander
+
+Mit **neben den vorigen** stellst du einen Abschnitt neben den Abschnitt davor; so stehen zwei oder drei nebeneinander, etwa ein Zitat neben den Ansprechpartnern. Bei zweien legt **Aufteilung** am ersten fest, ob beide gleich breit sind (1 : 1) oder einer doppelt so breit ist (2 : 1 oder 1 : 2). Auf dem Handy und schmalen Tablets stehen sie untereinander. Banner, Bilderkarussell, Titelbild, Bilder, Alben, Tabellen und Spalten bleiben immer voll breit; dort fehlt der Haken. Im Design „Zeitung“ stehen nur Abschnitte derselben Spalte nebeneinander.
+
+## Vorlagen
+
+Einen gelungenen Abschnitt speicherst du im Abschnitt mit **Als Vorlage speichern**. Unter **Abschnitt hinzufügen** stehen deine Vorlagen dann unter **Eigene Vorlagen** über den Abschnittsarten. Bilder, Termine und Ansprechpartner bleiben Verweise, es wird nichts kopiert.
+
+**Seite als Vorlage speichern** merkt sich die ganze Startseite mit Reihenfolge, Inhalt und Aussehen. **Startseite neu aufbauen** ersetzt die Abschnitte im Entwurf durch eine eigene Vorlage oder eine der **Startvorlagen** für Schützen-, Musik-, Sport- oder einen allgemeinen Verein, mit Platzhaltertexten zum Ersetzen. Die zu deinen Modulen passende steht oben. Besucher sehen das erst nach **Veröffentlichen**; bis dahin holt **Rückgängig** oder **Entwurf verwerfen** den bisherigen Stand zurück.
+
+Plattformverwalter können eine Vorlage mit **Für alle Einheiten freigeben** allen zur Verfügung stellen; Bilder, Termine und Ansprechpartner fallen dann weg.
+
 ## Knöpfe und Kacheln
 
 Knöpfe und Kacheln führen zu einer Seite der Webseite, zum Kontakt, zur Seite einer **Untereinheit** (etwa eines Zugs), zu einem Termin oder als **Link nach außen** in ein neues Fenster. Zeigt ein Link auf eine Adresse eurer eigenen Webseite, öffnet er im selben Fenster. Mit **Knopftext (optional)** bekommt eine Kachel mit Ziel unten einen Knopf, etwa „Kontakt aufnehmen“; der Titel ist dann kein Link mehr. Die Knöpfe stehen in einer Reihe auf gleicher Höhe und bleiben auch auf farbigem Hintergrund gut lesbar.
+
+## Sprungmarken und Symbole
+
+Unter „Mehr“ bekommt ein Abschnitt eine **Sprungmarke**, eine Kurzadresse aus Kleinbuchstaben, Ziffern und Bindestrich, etwa „anfahrt“. Als Ziel eines Knopfs oder einer Kachel führt **Abschnitt der Startseite** mit dieser Sprungmarke direkt dorthin; bei einer Seite der Webseite springt **Sprungmarke (optional)** zum Abschnitt auf jener Seite. Knöpfe, Kacheln und Zahlen können außerdem ein **Symbol** aus einem eigenen Satz von 40 Zeichen bekommen, etwa Termin, Ort, Pokal oder Musik.
 
 ## Rechte, Entwurf und Veröffentlichen
 

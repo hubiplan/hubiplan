@@ -282,6 +282,9 @@ MODULE_MODELS = (
     # Dokumenten (Verweise darauf werden umgestellt)
     "website.DesignVersion",
     "website.SocialDraft",
+    # Eigene Designs (webseite-individueller W5): nur Werte ohne Verweise; Hausstile ohne Einheit
+    # gehören der Plattform und bleiben
+    "website.OwnDesign",
     # Eigene Beiträge unter „Aktuelles“ (#707): nach Bildern und Untereinheiten
     "website.NewsPost",
     # Änderungs- und Kündigungswünsche aus dem Mitgliederbereich (nach den Mitgliedschaften)

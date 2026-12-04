@@ -10,6 +10,7 @@ import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { ContentPage } from './ContentPage.tsx'
 import { ImagesPage } from './ImagesPage.tsx'
 import { DesignChooser } from './DesignChooser.tsx'
+import { OwnDesigns } from './OwnDesigns.tsx'
 import { HeaderImage } from './HeaderImage.tsx'
 import { StyleTuning } from './StyleTuning.tsx'
 import { tuningAreaNames } from './styleTuningHelpers.ts'
@@ -17,6 +18,7 @@ import { DesignVersions, DraftBar, PreviewFrame, TextVersions } from './DesignPr
 import { UndoBar } from './designHistory.tsx'
 import { DesignFile } from './DesignFile.tsx'
 import { HomeBuilder } from './HomeBuilder.tsx'
+import { Seasons } from './Seasons.tsx'
 import { t, tc } from '../../i18n/index.ts'
 import { GalleryPage } from './GalleryPage.tsx'
 import { DocumentsPage } from './DocumentsPage.tsx'
@@ -162,28 +164,70 @@ export function WebsiteAdmin(props: WebsiteAdminProps) {
 
   const design = shell(
     data.designs ? (
-      settings(
-        t('Design und Farben'),
-        <DesignChooser
-          data={data}
-          design={v.design ?? 'classic'}
-          colorRoles={v.color_roles ?? {}}
-          onDesign={(key) => {
-            setFocus({})
-            history.track('design', key)
-          }}
-          onColorRoles={(next) => {
-            setFocus({})
-            history.track('color_roles', next)
-          }}
-          onPackagesChanged={reload}
-        />,
-      )
+      <>
+        {settings(
+          t('Design und Farben'),
+          <DesignChooser
+            data={data}
+            design={v.design ?? 'classic'}
+            colorRoles={v.color_roles ?? {}}
+            onDesign={(key) => {
+              setFocus({})
+              history.track('design', key)
+            }}
+            onColorRoles={(next) => {
+              setFocus({})
+              history.track('color_roles', next)
+            }}
+            onPackagesChanged={reload}
+          />,
+        )}
+        {data.can_manage &&
+          settings(
+            t('Eigene Designs'),
+            <OwnDesigns
+              values={{
+                design: v.design ?? 'classic',
+                color_roles: v.color_roles ?? {},
+                style: v.style ?? {},
+                layouts: v.layouts ?? {},
+              }}
+              houseStyle={v.house_style ?? null}
+              colors={website.design_colors ?? {}}
+              onApply={(item) => {
+                setFocus({})
+                const known = (data.designs ?? []).some((d) => d.key === item.values.design)
+                if (known) set('design', item.values.design)
+                set('color_roles', { ...(v.color_roles ?? {}), ...item.values.color_roles })
+                set('style', item.values.style)
+                set('layouts', item.values.layouts)
+                set('house_style', item.house_style && item.fixed.length > 0 ? item.id : null)
+              }}
+              onLeave={() => set('house_style', null)}
+            />,
+          )}
+      </>
     ) : (
       <Alert kind="info">{t('Auf diesem Server gibt es keine Designs zur Auswahl.')}</Alert>
     ),
     true,
     { undo: true },
+  )
+
+  // Festzeiten (webseite-individueller W8): eigene Seite der Gestaltung, mit Vorschau
+  const seasons = shell(
+    settings(
+      t('Festzeiten'),
+      <Seasons
+        value={v.seasons ?? []}
+        designs={data.designs ?? []}
+        units={data.units}
+        onChange={(next) => {
+          setFocus({})
+          set('seasons', next)
+        }}
+      />,
+    ),
   )
 
   // Feinabstimmung mit Bereich aus der Adresse; die Darstellung der Bereiche steht mit darin (F2)
@@ -207,6 +251,7 @@ export function WebsiteAdmin(props: WebsiteAdminProps) {
               layouts={v.layouts ?? {}}
               onLayouts={(next) => history.track('layouts', next)}
               onUndo={data.can_manage ? history.undo : undefined}
+              houseStyle={v.house_style ? website.house_styles?.[String(v.house_style)] : undefined}
             />,
           )
         : settings(t('Kopfbild'), headerImage),
@@ -275,6 +320,7 @@ export function WebsiteAdmin(props: WebsiteAdminProps) {
               blocks={v.blocks}
               design={v.design ?? 'classic'}
               open={openSection}
+              templates="home"
               onChange={(next) => {
                 setFocus({ target: 'inhalt' })
                 set('home_sections', next)
@@ -421,6 +467,7 @@ export function WebsiteAdmin(props: WebsiteAdminProps) {
           path="bereiche"
           element={<Navigate to="/webseite/feinabstimmung/bereiche" replace />}
         />
+        <Route path="festzeiten" element={seasons} />
         <Route path="fassungen" element={versions} />
         <Route path="aufbau" element={structure} />
         <Route path="domain" element={domain} />

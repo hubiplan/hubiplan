@@ -9,6 +9,9 @@
 // die Darstellungen der Bereiche aus website/variants.py; die Namen stehen hier.
 import { useState, type ReactNode } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { StyleVariants } from './StyleVariants.tsx'
+import { HeaderGallery } from './HeaderGallery.tsx'
+import { previewFocus } from './styleTuningCatalog.ts'
 import { t } from '../../i18n/index.ts'
 import { Sketch } from './AreaLayouts.tsx'
 import { styleIcon } from './StyleIcons.tsx'
@@ -214,7 +217,7 @@ export function StyleTuning(props: StyleTuningProps) {
                 .join(' ')}
               title={
                 off
-                  ? lockedHint
+                  ? lockedHint(key)
                   : isDefault
                     ? t('So zeigt es das Design „{design}“.', { design: designLabel })
                     : undefined
@@ -274,7 +277,7 @@ export function StyleTuning(props: StyleTuningProps) {
         <div className="style-control">
           {isLocked ? (
             <span className="muted small">
-              {lockedHint} <Link to="/webseite/gestaltung">{t('Design wechseln')}</Link>
+              {lockedHint(key)} <Link to="/webseite/gestaltung">{t('Design wechseln')}</Link>
             </span>
           ) : reason ? (
             <span className="muted small">
@@ -345,6 +348,17 @@ export function StyleTuning(props: StyleTuningProps) {
             </button>
           )}
         </div>
+        {inArea.id === 'kopf' && part.id === 'kopf' && (
+          <HeaderGallery
+            value={value}
+            effective={effective}
+            locked={locked}
+            onChange={(next) => {
+              props.onChange(next)
+              props.onFocus?.(previewFocus('header_bg', true))
+            }}
+          />
+        )}
         {basic.map((x) => renderRow(x.key))}
         {more.length > 0 && (
           <>
@@ -476,6 +490,21 @@ export function StyleTuning(props: StyleTuningProps) {
             </div>
           </section>
         )}
+        <section className="style-part" aria-labelledby="style-variants-label">
+          <div className="style-part-head">
+            <h3 id="style-variants-label">{t('Varianten')}</h3>
+          </div>
+          <StyleVariants
+            value={value}
+            effective={effective}
+            locked={locked}
+            describe={(key, v) => `${labelOf(key)}: ${optionLabel(key, v)}`}
+            onChange={(next) => {
+              props.onChange(next)
+              props.onFocus?.({})
+            }}
+          />
+        </section>
         <div className="button-row">
           <button
             type="button"

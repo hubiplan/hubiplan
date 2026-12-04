@@ -3,7 +3,14 @@
 // Abschnitte (Text, Banner, Kacheln …) beliebig oft. Jeder Abschnitt hat Hintergrund und
 // Breite, im Design „Zeitung“ auch die Spalte. Alles landet im Entwurf der Gestaltung (G2).
 import { useEffect, useState } from 'react'
-import type { HomeKind, HomeSection, SectionOptions, SectionSite } from '../../api/website.ts'
+import { websiteApi } from '../../api/website.ts'
+import type {
+  HomeKind,
+  HomeSection,
+  SectionOptions,
+  SectionSite,
+  SectionTemplates,
+} from '../../api/website.ts'
 import { confirmDialog } from '../../components/dialog.ts'
 import { Modal } from '../../components/Modal.tsx'
 import { SortHint } from '../../components/Sortable.tsx'
@@ -12,7 +19,13 @@ import { useSortable } from '../../components/useSortable.tsx'
 import { t } from '../../i18n/index.ts'
 import { defaults, KINDS, kindHint, kindLabel } from './abschnittsarten.ts'
 import { SectionDialog } from './SectionDialog.tsx'
+import { Segments } from './Segments.tsx'
+import { PageStyle } from './PageStyle.tsx'
 import { Sketch } from './Sketch.tsx'
+import { useActiveOrg } from '../../org/OrgContext.tsx'
+import { ApplyTemplateDialog, SaveTemplateDialog } from './TemplateDialogs.tsx'
+import { freshKeys, pageFrom } from './templateHelpers.ts'
+import { canBeside, rowSize } from './sectionLookHelpers.ts'
 
 function newKey(value: HomeSection[]): string {
   const used = new Set(value.map((s) => s.key))
@@ -48,6 +61,7 @@ export function HomeBuilder({
   page = false,
   contentOnly = false,
   open = null,
+  templates = null,
   onChange,
 }: {
   data: SectionOptions
@@ -62,8 +76,25 @@ export function HomeBuilder({
   /** Klick in die Vorschau (webseite-individueller W3): diesen Abschnitt öffnen; ``n`` zählt
    * hoch, damit auch ein zweiter Klick auf denselben Abschnitt ihn wieder öffnet */
   open?: { key: string; n: number } | null
+  /** Vorlagen anbieten (webseite-individueller W9): für die Startseite oder eine Textseite */
+  templates?: 'home' | 'page' | null
   onChange: (next: HomeSection[]) => void
 }) {
+  const org = useActiveOrg()
+  // Vorlagen erst laden, wenn sie gebraucht werden; ohne Recht bleibt alles wie bisher
+  const [saved, setSaved] = useState<SectionTemplates | null>(null)
+  const loadTemplates = () => {
+    if (!templates) return
+    websiteApi.templates(org.id).then(setSaved, () => setSaved(null))
+  }
+  const [saving, setSaving] = useState<{
+    kind: 'section' | 'home' | 'page'
+    sections: HomeSection[]
+    name: string
+  } | null>(null)
+  const [applying, setApplying] = useState(false)
+  // Vorher-Stand nach „Vorlage anwenden“, für „Rückgängig“
+  const [before, setBefore] = useState<HomeSection[] | null>(null)
   const labels = data.home_labels ?? {}
   // Ein Titelbild gibt es je Seite höchstens einmal (G6)
   const kinds = data.home_kinds
@@ -151,6 +182,58 @@ export function HomeBuilder({
 
   const current = pending ?? value.find((s) => s.key === editing) ?? null
 
+  /** Abschnitte nebeneinander (W11): neben den vorigen stellen, Aufteilung einer Zweierreihe */
+  function rowControls(s: HomeSection) {
+    const i = value.findIndex((x) => x.key === s.key)
+    const besideOk = canBeside(value, i)
+    const pairFirst = !s.beside && value[i + 1]?.beside === true && value[i + 2]?.beside !== true
+    if (!besideOk && !pairFirst) return null
+    return (
+      <span className="home-row-controls">
+        {besideOk && (
+          <Checkbox
+            label={t('neben den vorigen')}
+            checked={Boolean(s.beside)}
+            onChange={(on) => {
+              const next = value.map((x) =>
+                x.key === s.key ? { ...x, beside: on || undefined } : x,
+              )
+              // eine Aufteilung gilt nur für Zweierreihen
+              onChange(
+                next.map((x, n) => (rowSize(next, n) === 2 ? x : { ...x, split: undefined })),
+              )
+            }}
+          />
+        )}
+        {pairFirst && (
+          <label className="home-row-split">
+            <span>{t('Aufteilung')}</span>{' '}
+            <select
+              value={s.split ?? 'equal'}
+              onChange={(e) =>
+                update(s.key, {
+                  ...s,
+                  split:
+                    e.target.value === 'equal'
+                      ? undefined
+                      : (e.target.value as HomeSection['split']),
+                })
+              }
+            >
+              <option value="equal">1 : 1</option>
+              <option value="wide_first">2 : 1</option>
+              <option value="wide_last">1 : 2</option>
+            </select>
+          </label>
+        )}
+      </span>
+    )
+  }
+  // Abschnittsvorlagen, deren Art es hier gibt (z. B. kein zweites Titelbild)
+  const sectionTemplates = (saved?.templates ?? []).filter(
+    (x) => x.kind === 'section' && x.sections[0]?.kind && kinds.includes(x.sections[0].kind),
+  )
+
   if (contentOnly) {
     const custom = value.filter((s) => s.kind)
     return (
@@ -203,8 +286,53 @@ export function HomeBuilder({
     )
   }
 
+  // Aufbau einer Textseite (W6 f): am festen Abschnitt „body“
+  const body = page ? value.find((x) => x.key === 'body') : undefined
+  const pageLayout = body?.page_layout ?? 'single'
+
   return (
     <>
+      {body && templates === 'page' && (
+        <>
+          <Segments
+            label={t('Aufbau der Seite')}
+            value={pageLayout}
+            options={[
+              ['single', t('einspaltig')],
+              ['aside', t('mit Randspalte')],
+              ['toc', t('mit Inhaltsverzeichnis')],
+            ]}
+            onChange={(layout) =>
+              onChange(
+                value.map((x) =>
+                  x.key === 'body'
+                    ? { ...x, page_layout: layout === 'single' ? undefined : layout }
+                    : x,
+                ),
+              )
+            }
+          />
+          <PageStyle
+            value={body.page_style ?? {}}
+            onChange={(next) =>
+              onChange(
+                value.map((x) =>
+                  x.key === 'body'
+                    ? { ...x, page_style: Object.keys(next).length ? next : undefined }
+                    : x,
+                ),
+              )
+            }
+          />
+          {pageLayout !== 'single' && (
+            <p className="muted small">
+              {pageLayout === 'aside'
+                ? t('In die Randspalte kommen Abschnitte mit Spalte „Randspalte“ (unter „Mehr“).')
+                : t('Das Verzeichnis führt zu allen Abschnitten mit Überschrift.')}
+            </p>
+          )}
+        </>
+      )}
       <SortHint website />
       <ul
         className="sortable-list home-sections"
@@ -224,7 +352,11 @@ export function HomeBuilder({
               : data.home_hints?.[s.key]
           const { ref, className } = sortable.rowProps(s)
           return (
-            <li key={s.key} ref={ref} className={className}>
+            <li
+              key={s.key}
+              ref={ref}
+              className={s.beside ? `${className} home-row-beside` : className}
+            >
               {sortable.handle(s)}
               <div className="sortable-label">
                 <Checkbox
@@ -233,6 +365,7 @@ export function HomeBuilder({
                   checked={s.on}
                   onChange={(on) => update(s.key, { ...s, on })}
                 />
+                {rowControls(s)}
               </div>
               <span className="button-row home-section-actions">
                 <button
@@ -261,13 +394,106 @@ export function HomeBuilder({
       {sortable.status}
       {kinds.length > 0 && (
         <div className="button-row">
-          <button type="button" className="button" onClick={() => setAdding(true)}>
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              loadTemplates()
+              setAdding(true)
+            }}
+          >
             {t('Abschnitt hinzufügen')}
           </button>
+          {templates && (
+            <>
+              <button
+                type="button"
+                className="button button-ghost"
+                onClick={() => {
+                  loadTemplates()
+                  setApplying(true)
+                }}
+              >
+                {templates === 'home' ? t('Startseite neu aufbauen') : t('Seite aus Vorlage')}
+              </button>
+              <button
+                type="button"
+                className="button button-ghost"
+                onClick={() => {
+                  loadTemplates()
+                  setSaving({ kind: templates, sections: value, name: '' })
+                }}
+              >
+                {t('Seite als Vorlage speichern')}
+              </button>
+            </>
+          )}
+          {before && (
+            <button
+              type="button"
+              className="button button-ghost"
+              onClick={() => {
+                onChange(before)
+                setBefore(null)
+              }}
+            >
+              {t('Rückgängig')}
+            </button>
+          )}
         </div>
+      )}
+      {applying && templates && saved && (
+        <ApplyTemplateDialog
+          kind={templates}
+          templates={saved}
+          onApply={(sections) => {
+            setBefore(value)
+            onChange(pageFrom(sections, value))
+            setApplying(false)
+          }}
+          onRemoved={loadTemplates}
+          onClose={() => setApplying(false)}
+        />
+      )}
+      {saving && (
+        <SaveTemplateDialog
+          kind={saving.kind}
+          sections={saving.sections}
+          canShare={saved?.can_share ?? false}
+          suggestion={saving.name}
+          onSaved={() => {
+            setSaving(null)
+            loadTemplates()
+          }}
+          onClose={() => setSaving(null)}
+        />
       )}
       {adding && (
         <Modal title={t('Abschnitt hinzufügen')} onClose={() => setAdding(false)}>
+          {sectionTemplates.length > 0 && (
+            <>
+              <h3>{t('Eigene Vorlagen')}</h3>
+              <ul className="home-kinds">
+                {sectionTemplates.map((x) => (
+                  <li key={x.id}>
+                    <button
+                      type="button"
+                      className="home-kind"
+                      onClick={() => {
+                        setAdding(false)
+                        setPending(freshKeys(x.sections, value)[0])
+                      }}
+                    >
+                      <Sketch kind={x.sections[0].kind!} />
+                      <strong>{x.name}</strong>
+                      <span className="muted small">{kindLabel(x.sections[0].kind!)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <h3>{t('Abschnittsarten')}</h3>
+            </>
+          )}
           <ul className="home-kinds">
             {kinds.map((kind) => (
               <li key={kind}>
@@ -288,6 +514,7 @@ export function HomeBuilder({
           section={current}
           title={current.kind ? kindLabel(current.kind) : (labels[current.key] ?? current.key)}
           design={design}
+          sideColumn={pageLayout === 'aside'}
           fresh={pending !== null}
           onSave={(next) => {
             if (pending) onChange([...value, next])
@@ -295,6 +522,18 @@ export function HomeBuilder({
             setPending(null)
             setEditing(null)
           }}
+          onTemplate={
+            templates
+              ? (next) => {
+                  if (pending) onChange([...value, next])
+                  else update(current.key, next)
+                  setPending(null)
+                  setEditing(null)
+                  loadTemplates()
+                  setSaving({ kind: 'section', sections: [next], name: summary(next) })
+                }
+              : undefined
+          }
           onClose={() => {
             setPending(null)
             setEditing(null)

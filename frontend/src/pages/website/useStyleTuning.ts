@@ -65,6 +65,8 @@ export type StyleTuningProps = {
   onLayouts?: (next: Record<string, string>) => void
   /** Rückgängig (Gestaltung), für den Hinweis nach Voreinstellung und Zurücksetzen */
   onUndo?: () => void
+  /** Gewählter Hausstil mit festgelegten Reglern (webseite-individueller W5) */
+  houseStyle?: { name: string; fixed: string[] }
 }
 
 export function useStyleTuning({
@@ -80,13 +82,18 @@ export function useStyleTuning({
   layoutCatalog,
   layouts,
   onLayouts,
+  houseStyle,
 }: StyleTuningProps) {
   const areas = useMemo(() => AREAS(), [])
   const rows = useMemo(() => ROWS(), [])
   const moved = MOVED()
   const presets = PRESET_LABELS()
   const layoutLabels = LAYOUT_LABELS()
-  const locks = catalog.locks[design] ?? {}
+  const fixed = houseStyle?.fixed ?? []
+  const locks: Record<string, string[] | null> = {
+    ...(catalog.locks[design] ?? {}),
+    ...Object.fromEntries(fixed.map((k) => [k, null])),
+  }
   const layoutValue = layouts ?? {}
   const layoutByArea = Object.fromEntries((layoutCatalog ?? []).map((a) => [a.area, a]))
   // Knöpfe am Karussell ohne Regler: auf der Bühne immer sichtbar, sonst bei Mauszeiger
@@ -168,7 +175,10 @@ export function useStyleTuning({
   }
   const wholeLocked = (key: string) =>
     !key.startsWith('layout:') && key in locks && locks[key] === null
-  const lockedHint = t('Legt das Design „{design}“ selbst fest.', { design: designLabel })
+  const lockedHint = (key: string) =>
+    houseStyle && fixed.includes(key)
+      ? t('Legt der Hausstil „{x}“ fest.', { x: houseStyle.name })
+      : t('Legt das Design „{design}“ selbst fest.', { design: designLabel })
 
   const hasHero =
     design === 'stage' ||

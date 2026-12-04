@@ -8,9 +8,11 @@ from . import (
     document_views,
     gallery_views,
     news_views,
+    own_design_views,
     portal_rankings,
     public_views,
     social_views,
+    template_views,
     upload_views,
     views,
 )
@@ -27,6 +29,26 @@ org_patterns = [
         "website/privacy/publish/",
         views.PrivacyPublishView.as_view(),
         name="website-privacy-publish",
+    ),
+    path(
+        "website/templates/",
+        template_views.SectionTemplateListView.as_view(),
+        name="website-templates",
+    ),
+    path(
+        "website/templates/<int:pk>/",
+        template_views.SectionTemplateDetailView.as_view(),
+        name="website-template",
+    ),
+    path(
+        "website/own-designs/",
+        own_design_views.OwnDesignListView.as_view(),
+        name="website-own-designs",
+    ),
+    path(
+        "website/own-designs/<int:pk>/",
+        own_design_views.OwnDesignDetailView.as_view(),
+        name="website-own-design",
     ),
     path(
         "website/design-packages/",

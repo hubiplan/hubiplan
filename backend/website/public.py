@@ -1627,9 +1627,12 @@ class SiteView:
         }
 
     def notice(self) -> dict | None:
-        """Hinweisleiste (G6) mit Ziel, nur im Zeitraum; sonst None."""
+        """Hinweisleiste (G6) mit Ziel, nur im Zeitraum; sonst None. Hat die gerade gezeigte
+        Festzeit einen Hinweis (W8), steht er, solange die Hinweisleiste selbst nichts zeigt."""
         if not self.site.notice_active():
-            return None
+            from .seasons import notice as season_notice
+
+            return season_notice(self.site)
         from . import menu
         from .home import _public_target
 

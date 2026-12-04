@@ -24,9 +24,11 @@ export function SectionDialog({
   section,
   title,
   design,
+  sideColumn = false,
   contentOnly = false,
   fresh = false,
   onSave,
+  onTemplate,
   onClose,
 }: {
   data: SectionOptions
@@ -34,10 +36,14 @@ export function SectionDialog({
   section: HomeSection
   title: string
   design: string
+  /** Textseite mit Randspalte (W6 f): Spalte wählbar wie im Design „Zeitung“ */
+  sideColumn?: boolean
   contentOnly?: boolean
   /** Gerade gewählter, neuer Abschnitt: Fokus ins erste Feld (UX-Audit WS-17) */
   fresh?: boolean
   onSave: (next: HomeSection) => void
+  /** Übernehmen und als Vorlage speichern (webseite-individueller W9) */
+  onTemplate?: (next: HomeSection) => void
   onClose: () => void
 }) {
   const org = useActiveOrg()
@@ -124,6 +130,7 @@ export function SectionDialog({
             data={data}
             section={s}
             design={design}
+            sideColumn={sideColumn}
             setS={setS}
             imageField={imageField}
             markFields={
@@ -171,6 +178,11 @@ export function SectionDialog({
           <button type="button" className="button button-ghost" onClick={onClose}>
             {t('Abbrechen')}
           </button>
+          {onTemplate && s.kind && (
+            <button type="button" className="button button-ghost" onClick={() => onTemplate(s)}>
+              {t('Als Vorlage speichern')}
+            </button>
+          )}
         </div>
       </div>
     </Modal>

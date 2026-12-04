@@ -59,7 +59,11 @@ Was gerade nicht greift, bleibt ausgegraut stehen und sagt warum, etwa „Erst �
 
 ## Schnellstart, Suche und Zurücksetzen
 
-Unter **Schnellstart** setzen **Voreinstellungen** mehrere Regler auf einmal: **Ruhig** (schlicht, viel Weißraum), **Festlich** (Serifen, Schmuckschrift, Titelbild in Vereinsfarbe), **Modern** (runde Ecken, Schatten, Menü als Knöpfe) und **Gut lesbar** (Schrift Atkinson Hyperlegible, große Schrift, hoher Kontrast, gestreifte Tabellen). Danach bleibt jeder Regler einzeln änderbar. Das Suchfeld durchsucht alle Bereiche, auch die weiteren Einstellungen, zum Beispiel nach „Wappen“ oder „Handy“; jeder Treffer nennt Bereich und Abschnitt. **Nur Verstelltes** listet alle verstellten Regler: Ein Klick springt zum Regler, „×“ stellt ihn zurück. „↺“ neben einem Regler stellt ihn zurück, „↺ … verstellt“ den Abschnitt, **Bereich zurücksetzen** den ganzen Bereich und **Alles zurücksetzen** unter Schnellstart alle Regler. Ein zweiter Klick auf das gewählte Feld stellt den Regler ebenfalls zurück.
+Unter **Schnellstart** setzen **Voreinstellungen** mehrere Regler auf einmal: **Ruhig** (schlicht, viel Weißraum), **Festlich** (Serifen, Schmuckschrift, Titelbild in Vereinsfarbe), **Modern** (runde Ecken, Schatten, Menü als Knöpfe) und **Gut lesbar** (Schrift Atkinson Hyperlegible, große Schrift, hoher Kontrast, gestreifte Tabellen). Danach bleibt jeder Regler einzeln änderbar.
+
+**Varianten zeigen** erzeugt sechs Abwandlungen deines Stands, die jeweils zwei Dinge gemeinsam ändern (Schriftpaar, Kopf, Karten und Ecken, Rhythmus der Startseite, Titelbild); die Vorschau zeigt sie, darunter steht, was sich ändert. Mit „‹“ und „›“ blätterst du, **Übernehmen** behält die gezeigte, **Andere Varianten** zeigt neue, **Abbrechen** stellt den Ausgangsstand wieder her.
+
+Das Suchfeld durchsucht alle Bereiche, auch die weiteren Einstellungen, zum Beispiel nach „Wappen“ oder „Handy“; jeder Treffer nennt Bereich und Abschnitt. **Nur Verstelltes** listet alle verstellten Regler: Ein Klick springt zum Regler, „×“ stellt ihn zurück. „↺“ neben einem Regler stellt ihn zurück, „↺ … verstellt“ den Abschnitt, **Bereich zurücksetzen** den ganzen Bereich und **Alles zurücksetzen** unter Schnellstart alle Regler. Ein zweiter Klick auf das gewählte Feld stellt den Regler ebenfalls zurück.
 
 **Rückgängig** und **Wiederholen** oben über den Reglern nehmen die letzten Schritte zurück oder holen sie wieder, auch nach einer Voreinstellung oder einem Zurücksetzen (bis zu 50 Schritte, zusammen mit Design und Farben). Außerhalb von Textfeldern geht das auch mit Strg+Z und Strg+Umschalt+Z. Der Verlauf beginnt neu, wenn du die Seite neu lädst, veröffentlichst oder verwirfst.
 
@@ -91,9 +95,15 @@ Auf Handys und unter Linux erscheint meist die Ersatzschrift. Die freien Schrift
 
 Seite, Karten und Knöpfe, Bilder: Breite, Hintergrund, Abstände, Ecken („eckig“ gilt auch für Fotos und Initialen der Personen, die Symbole der sozialen Medien, die Chronik mit Fotos, Karten und Sprungmarken und die Felder des Kontaktformulars), **Farbe heller Abschnitte** (unter Titelbild und Startseite: Abschnitte der Startseite mit hellem Hintergrund „getönt“ in der Vereinsfarbe, „warm“ oder „grau“), Karten (Rahmen, Schatten, flach oder **weiß mit Streifen**: weiße Karten mit feiner Kante, Termine mit einem Streifen in der Vereinsfarbe links, Kacheln der Untereinheiten oben), Bilder, **Bildformat in Kacheln** (3:2, 4:3 oder quadratisch für Kacheln der Startseite, Alben der Galerie und Beiträge), Rahmen um Bilder und Knöpfe („gefüllt“, „umrandet“ oder **Etikett**: Großbuchstaben, leicht gesperrt).
 
+**Fotos** färbt Titelbild, Kacheln, Text mit Bild und Galerie-Vorschau „schwarzweiß“, „warm“ oder „zweifarbig“ in der Vereinsfarbe; die Bilder selbst bleiben unverändert, das Großfenster der Galerie, Wappen und Logos auch. Einzelne Abschnitte behalten unter **Mehr: Breite, Ausrichtung, Abstand** mit **Fotos in Originalfarben** ihre Farben.
+
+**Muster auf farbigen Flächen** legt auf Kopf, Band der Unterseiten, Abschnitte mit Farbe und Fuß ein zartes Muster: das Wappen klein wiederholt („Wappen klein“) oder groß angeschnitten („Wappen groß“), eine „Raute“, „Linien“ oder „Punkte“. Unter Weitere stellt **Stärke des Musters** „kaum sichtbar“ oder „dezent“ ein. Würde der Text auf einer Fläche dadurch schlechter lesbar, lässt die Webseite das Muster weg.
+
 Auf farbigen Abschnitten stehen Knöpfe und Zierlinien immer in der Schriftfarbe des Abschnitts, damit sie sich abheben.
 
 ## Kopf und Menü
+
+Oben zeigt eine Galerie sechs fertige Aufbauten des Kopfs als Skizzen, etwa **Wappen links, Name daneben**, **Wappen groß in der Mitte** oder **Kopfbild mit Name**. Ein Klick setzt die passenden Regler auf einmal; Hintergrund, Wappen, Lage und Höhe stehen einzeln unter „Weitere Einstellungen“. Eine Zusatzzeile unter dem Namen, etwa Motto oder Ort, trägst du unter Webseite › Übersicht bei **Name im Kopf** ein.
 
 Bei **Hintergrund** › **Kopfbild** wählst du ein Bild aus der Bilderverwaltung, das oben auf der Webseite statt Wappen und Vereinsnamen steht, zum Beispiel ein Banner mit Schriftzug. Es sollte den Vereinsnamen enthalten und breit sein, etwa 1200 × 300 Pixel. Ohne Kopfbild, oder mit Hintergrund „weiß“ oder „farbig“, bleibt es bei Wappen und Namen. Wie hoch das Kopfbild höchstens wird, stellt **Höhe** ein: „niedrig“, „mittel“, „normal“ oder „hoch“.
 

@@ -62,6 +62,7 @@ def grunddaten(website: Website) -> None:
     website.block_names = {**(website.block_names or {}), "events": "Kalender"}
     heute = timezone.localdate()
     website.notice_text = "Schützenfest am Wochenende"
+    website.tagline = "Gegründet 1920 · Musterstadt"
     website.notice_target = {"page": "events"}
     website.notice_button = "Zum Programm"
     website.notice_date = heute + datetime.timedelta(days=5)
@@ -661,7 +662,11 @@ def _daten_je_art(website: Website) -> dict[str, dict]:
         "cover": {"image": bild_id},
         "buttons": {
             "title": "Knöpfe",
-            "buttons": [{"label": f"Knopf {i}", "target": z} for i, z in enumerate(ziele[1:])],
+            # Symbol (W6 d) und Sprungmarken (W6 c): zum Abschnitt einer Seite und der Startseite
+            "buttons": [
+                *({"label": f"Knopf {i}", "target": z} for i, z in enumerate(ziele[1:])),
+                {"label": "Anfahrt", "target": {"anchor": "anfahrt"}, "icon": "auto"},
+            ][-3:],
             "align": "center",
         },
         "tiles": {
@@ -673,8 +678,9 @@ def _daten_je_art(website: Website) -> dict[str, dict]:
                     "image": bild_id,
                     "target": z,
                     "button": "Mehr",
+                    "icon": "termin",
                 }
-                for i, z in enumerate(ziele)
+                for i, z in enumerate([{"page": "events", "anchor": "naechste"}, *ziele[1:]])
             ],
             "columns": 2,
         },
@@ -697,7 +703,10 @@ def _daten_je_art(website: Website) -> dict[str, dict]:
             "text": "Ein Film.",
         },
         "chronicle": {"title": "Aus der Chronik", "count": 3},
-        "facts": {"title": "Zahlen", "items": [{"value": "100", "label": "Jahre"}]},
+        "facts": {
+            "title": "Zahlen",
+            "items": [{"value": "100", "label": "Jahre", "icon": "pokal"}],
+        },
         "divider": {"style": "line", "size": "large"},
         "countdown": {
             "title": "Bald",
@@ -795,9 +804,12 @@ def abschnitte(website: Website) -> None:
     eigene[1]["mark"] = bild_id
     # Aussehen aus der Galerie (webseite-individueller W1/W2): jede Stufe einmal
     eigene[3].update({"look": "photo", "photo": bild_id, "focus": "top", "edge": "wave"})
-    eigene[4].update({"look": "card", "align": "center", "space": "compact"})
+    eigene[4].update({"look": "card", "align": "center", "space": "compact", "tone": "original"})
     eigene[5].update({"look": "highlight", "space": "generous"})
-    eigene[6].update({"edge": "slant"})
+    eigene[6].update({"edge": "slant", "anchor": "anfahrt"})
+    # Abschnitte nebeneinander (W11): Zitat und Ansprechpartner als Reihe 2:1
+    eigene[7].update({"column": "main", "split": "wide_first"})
+    eigene[8].update({"column": "main", "beside": True})
     feste = [{"key": key, "on": True} for key in HOME_SECTIONS]
     for eintrag in feste:
         if eintrag["key"] == home.HERO_KEY:
@@ -818,7 +830,13 @@ def abschnitte(website: Website) -> None:
     seite = WebsiteText.objects.get(website=website, slug="prueffest")
     seite.published_sections = home.validate_page(
         [
-            {"key": "body", "on": True},
+            # Textseite mit Inhaltsverzeichnis (W6 f)
+            {
+                "key": "body",
+                "on": True,
+                "page_layout": "toc",
+                "page_style": {"heading_font": "fraktur", "page_title": "band"},
+            },
             {"key": "c:titel", "kind": "cover", "on": True, "data": daten["cover"]},
             eigene[0],
             {

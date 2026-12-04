@@ -27,6 +27,8 @@ from events.recurrence import occurrences
 from members.models import Membership
 from places.models import Place
 
+from . import symbols
+
 
 @dataclass(frozen=True)
 class Art:
@@ -60,14 +62,18 @@ ARTEN: dict[str, Art] = {
     "buttons": Art(
         "Knopfleiste",
         hinweis="ein bis drei Knöpfe zu Seiten, zum Kontakt oder nach außen",
-        felder="title, buttons [{label, target}] (höchstens 3), align (left|center|right)",
+        felder=(
+            "title, buttons [{label, target, icon}] (höchstens 3), align (left|center|right); "
+            "icon: Symbol aus website/symbols.py oder leer"
+        ),
     ),
     "tiles": Art(
         "Kacheln",
         hinweis="zwei bis sechs Kacheln mit Bild, Titel, Ziel und auf Wunsch einem Knopf",
         felder=(
-            "title, tiles [{title, text, image, target, button}] (2–6), columns (2|3); button: "
-            "Knopftext unten in der Kachel, nur mit target (dann ist der Titel kein Link)"
+            "title, tiles [{title, text, image, target, button, icon}] (2–6), columns (2|3); "
+            "button: Knopftext unten in der Kachel, nur mit target (dann ist der Titel kein "
+            "Link); icon: Symbol oder leer"
         ),
     ),
     "event": Art(
@@ -131,7 +137,7 @@ ARTEN: dict[str, Art] = {
     "facts": Art(
         "Zahlen auf einen Blick",
         hinweis="zwei bis sechs Zahlen mit kurzem Text",
-        felder="title, items [{value, label}] (2–6)",
+        felder="title, items [{value, label, icon}] (2–6); icon: Symbol oder leer",
     ),
     "divider": Art(
         "Trenner",
@@ -293,7 +299,65 @@ EDGES = ("straight", "slant", "wave")
 PHOTO_FOCUS = ("center", "top", "bottom")
 # Arten, die selbst ein großes Bild sind oder immer oben stehen: kein Bild dahinter
 NO_PHOTO = {"carousel", "banner", "cover", "images", "album", "albums"}
-LOOK_FIELDS = ("look", "align", "space", "edge", "photo", "focus")
+# W11: Abschnitte nebeneinander. ``beside`` stellt einen Abschnitt neben den vorigen (Reihe aus
+# zwei oder drei); ``split`` am ersten der Reihe teilt zwei Abschnitte 1:1, 2:1 oder 1:2. Diese
+# Arten bleiben immer voll breit. Auf schmalen Bildschirmen stehen sie untereinander.
+NO_ROW = {"carousel", "banner", "cover", "album", "albums", "table", "columns", "images"}
+SPLITS = ("equal", "wide_first", "wide_last")
+ROW_MAX = 3
+# W10: Fotos dieses Abschnitts in Originalfarben, auch wenn „Fotos“ sie sonst einfärbt
+TONES = ("styled", "original")
+# Sprungmarke (W6 c): Kurzadresse eines Abschnitts (``#anfahrt``), eindeutig je Seite; nicht
+# die festen Marken der Webseite
+ANCHOR = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,28}[a-z0-9])?$")
+RESERVED_ANCHORS = {"kopf", "inhalt", "fuss", "menue", "suche", "seite", "start"}
+# Aufbau einer Textseite (W6 f), am festen Abschnitt „body“: einspaltig, mit Randspalte
+# (Abschnitte mit Spalte „side“) oder mit Inhaltsverzeichnis aus den Überschriften
+PAGE_LAYOUTS = ("single", "aside", "toc")
+# Gestaltung je Seite (W12, IW-13): nur Regler für den Inhalt; Kopf, Menü und Fuß bleiben wie
+# auf der ganzen Webseite, damit Besucher sich nicht verlieren
+PAGE_STYLE_KEYS = (
+    "font",
+    "heading_font",
+    "headings",
+    "heading_align",
+    "page_title",
+    "cards",
+    "corners",
+    "spacing",
+    "sections",
+    "photos",
+)
+
+
+def page_style(value) -> dict:
+    """Abweichende Regler einer Textseite; Unbekanntes fällt weg."""
+    from . import style
+
+    if not isinstance(value, dict):
+        return {}
+    result = {}
+    for key in PAGE_STYLE_KEYS:
+        if key in value:
+            try:
+                result.update(style.validate({key: value[key]}))
+            except ValueError:
+                continue
+    return result
+
+
+LOOK_FIELDS = (
+    "look",
+    "align",
+    "space",
+    "edge",
+    "photo",
+    "focus",
+    "tone",
+    "beside",
+    "split",
+    "anchor",
+)
 COLUMNS = ("main", "side")
 # Zeitung: diese Bausteine standen bisher fest in der rechten Spalte
 SIDE_DEFAULT = {
@@ -389,9 +453,11 @@ def _look_fields(item: dict, key_or_kind: str, bg: str) -> dict:
     look = item.get("look")
     if look in LOOKS[1:] and not (look == "photo" and key_or_kind in NO_PHOTO):
         result["look"] = look
-    for field, choices in (("align", ALIGNS), ("space", SPACES)):
+    for field, choices in (("align", ALIGNS), ("space", SPACES), ("tone", TONES)):
         if item.get(field) in choices[1:]:
             result[field] = item[field]
+    if is_anchor(item.get("anchor")):
+        result["anchor"] = item["anchor"]
     if result.get("look") == "photo":
         photo = item.get("photo")
         if isinstance(photo, int) and not isinstance(photo, bool) and photo > 0:
@@ -405,6 +471,21 @@ def _look_fields(item: dict, key_or_kind: str, bg: str) -> dict:
     if colored and item.get("edge") in EDGES[1:]:
         result["edge"] = item["edge"]
     return result
+
+
+def is_anchor(value) -> bool:
+    return isinstance(value, str) and bool(ANCHOR.match(value)) and value not in RESERVED_ANCHORS
+
+
+def _anchors(result: list[dict]) -> None:
+    """Jede Sprungmarke nur einmal je Seite: die erste behält sie."""
+    seen = set()
+    for entry in result:
+        anchor = entry.get("anchor")
+        if anchor in seen:
+            del entry["anchor"]
+        elif anchor:
+            seen.add(anchor)
 
 
 def clean_days(value) -> int | None:
@@ -438,6 +519,10 @@ def normalize(value, builtin_keys, default_off, kinds=KINDS) -> list[dict]:
             entry = {"key": key, "on": bool(item.get("on", True)), **_layout(item, key)}
             if key in DAYS_BUILTINS:
                 entry["days"] = clean_days(item.get("days"))
+            if key == "body" and item.get("page_layout") in PAGE_LAYOUTS[1:]:
+                entry["page_layout"] = item["page_layout"]
+            if key == "body" and (chosen := page_style(item.get("page_style"))):
+                entry["page_style"] = chosen
             if key == HERO_KEY:
                 for field, limit, lines in (
                     ("title", HERO_TITLE_MAX, HERO_TITLE_LINES),
@@ -464,7 +549,47 @@ def normalize(value, builtin_keys, default_off, kinds=KINDS) -> list[dict]:
             if key in DAYS_BUILTINS:
                 entry["days"] = None
             result.append(entry)
+    _rows(result, value or [])
+    _anchors(result)
     return result
+
+
+def _rows(result: list[dict], given: list) -> None:
+    """Reihen (W11): ``beside`` nur, wenn beide Arten in eine Reihe dürfen, in derselben Spalte
+    und höchstens drei nebeneinander; ``split`` nur am ersten einer Zweierreihe."""
+    wanted = {
+        item.get("key"): item
+        for item in given
+        if isinstance(item, dict) and isinstance(item.get("key"), str)
+    }
+    size = 1
+    for i, entry in enumerate(result):
+        item = wanted.get(entry["key"], {})
+        prev = result[i - 1] if i else None
+        ok = (
+            item.get("beside") is True
+            and prev is not None
+            and entry.get("kind", entry["key"]) not in NO_ROW
+            and prev.get("kind", prev["key"]) not in NO_ROW
+            and prev["column"] == entry["column"]
+            and size < ROW_MAX
+        )
+        if ok:
+            entry["beside"] = True
+            size += 1
+        else:
+            size = 1
+    for i, entry in enumerate(result):
+        item = wanted.get(entry["key"], {})
+        nxt = result[i + 1] if i + 1 < len(result) else None
+        two = (
+            nxt is not None
+            and nxt.get("beside")
+            and not entry.get("beside")
+            and not (i + 2 < len(result) and result[i + 2].get("beside"))
+        )
+        if two and item.get("split") in SPLITS[1:]:
+            entry["split"] = item["split"]
 
 
 # --- Prüfen beim Speichern ---
@@ -497,9 +622,13 @@ def _target(value, refs: dict) -> dict | None:
     #111), Termin oder Link."""
     if not isinstance(value, dict):
         return None
+    # Sprungmarke (W6 c): Abschnitt einer Seite; ohne Seite die Startseite
+    anchor = {"anchor": value["anchor"]} if is_anchor(value.get("anchor")) else {}
     page = value.get("page")
     if isinstance(page, str) and page:
-        return {"page": page} if page in refs["pages"] else None
+        return {"page": page, **anchor} if page in refs["pages"] else None
+    if anchor:
+        return anchor
     if "unit" in value:
         unit = _ref(value.get("unit"), refs["units"])
         return {"unit": unit} if unit is not None else None
@@ -607,6 +736,8 @@ def _pruefe_buttons(data: dict, refs: dict, title: str) -> dict:
             {
                 "label": _text(b.get("label"), LABEL_MAX, gettext("Beschriftung")),
                 "target": _target(b.get("target"), refs),
+                # Symbol (W6 d): Schlüssel aus symbols.SYMBOLS, leer = keins
+                "icon": symbols.clean(b.get("icon")),
             }
         )
     return {
@@ -631,6 +762,7 @@ def _pruefe_tiles(data: dict, refs: dict, title: str) -> dict:
                 "target": _target(k.get("target"), refs),
                 # Webseite #115: Knopf unten in der Kachel (nur mit Ziel sichtbar)
                 "button": _text(k.get("button"), LABEL_MAX, gettext("Knopftext")),
+                "icon": symbols.clean(k.get("icon")),
             }
         )
     columns = data.get("columns")
@@ -733,6 +865,7 @@ def _pruefe_facts(data: dict, refs: dict, title: str) -> dict:
             {
                 "value": _text(i.get("value"), 20, gettext("Zahl")),
                 "label": _text(i.get("label"), LABEL_MAX, gettext("Text")),
+                "icon": symbols.clean(i.get("icon")),
             }
             for i in items
         ],
@@ -1172,8 +1305,8 @@ def resolve(
     result = []
     for s in sections:
         layout = {"key": s["key"], "bg": s["bg"], "width": s["width"], "column": s["column"]}
-        for field in ("look", "align", "space", "edge", "focus"):
-            if field in s:
+        for field in LOOK_FIELDS + ("page_layout", "page_style"):
+            if field in s and field != "photo":
                 layout[field] = s[field]
         if s.get("look") == "photo" and isinstance(s.get("photo"), int) and s["photo"] in images:
             layout["photo"] = images[s["photo"]]
@@ -1219,6 +1352,8 @@ def skeleton(sections) -> list[tuple]:
             s.get("width"),
             s.get("column"),
             s.get("mark"),
+            s.get("page_layout"),
+            str(s.get("page_style")),
             *(s.get(f) for f in LOOK_FIELDS),
         )
         for s in sections
@@ -1406,8 +1541,13 @@ def _public_target(site, target, known, event_entry) -> dict | None:
         return None
     if "url" in target:
         return {"key": "link", "url": target["url"]}
+    anchor = {"anchor": target["anchor"]} if is_anchor(target.get("anchor")) else {}
     if "page" in target:
-        return menu.public_target(site, target["page"], known)
+        found = menu.public_target(site, target["page"], known)
+        return {**found, **anchor} if found else None
+    if anchor:
+        # Abschnitt der Startseite (W6 c); ältere Webseiten übergehen die Marke
+        return {"key": "home", **anchor}
     if "unit" in target:
         # Seite einer Untereinheit (Webseite #111), nur wenn sie auf der Webseite steht
         slug = site.unit_slugs.get(target["unit"])
@@ -1484,7 +1624,9 @@ def _zeige_buttons(site, data: dict, title: str, images, known, event_entry) -> 
     for b in data.get("buttons") or []:
         target = _public_target(site, b.get("target"), known, event_entry)
         if b.get("label") and target:
-            buttons.append({"label": b["label"], "target": target})
+            buttons.append(
+                {"label": b["label"], "target": target, "icon": symbols.clean(b.get("icon"))}
+            )
     if not buttons:
         return None
     return {"title": title, "buttons": buttons, "align": data.get("align", "left")}
@@ -1498,6 +1640,7 @@ def _zeige_tiles(site, data: dict, title: str, images, known, event_entry) -> di
             "image": images.get(k.get("image")),
             "target": _public_target(site, k.get("target"), known, event_entry),
             "button": k.get("button") or "",
+            "icon": symbols.clean(k.get("icon")),
         }
         for k in data.get("tiles") or []
         if k.get("title")
@@ -1578,7 +1721,7 @@ def _zeige_chronicle(site, data: dict, title: str, images, known, event_entry) -
 
 def _zeige_facts(site, data: dict, title: str, images, known, event_entry) -> dict | None:
     items = [
-        {"value": i["value"], "label": i.get("label") or ""}
+        {"value": i["value"], "label": i.get("label") or "", "icon": symbols.clean(i.get("icon"))}
         for i in data.get("items") or []
         if isinstance(i, dict) and i.get("value")
     ]

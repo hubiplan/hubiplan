@@ -35,7 +35,18 @@ from organizations.theme import effective_theme
 from statutes import services as statutes
 from statutes.preview import first_page_png
 
-from . import contact, designs, gallery, home, menu, results, services, style, variants
+from . import (
+    contact,
+    designs,
+    gallery,
+    home,
+    menu,
+    own_designs,
+    results,
+    seasons,
+    services,
+    variants,
+)
 from .models import BLOCKS, Website, WebsiteDomain
 from .public import SiteView
 from .public_data import (
@@ -94,6 +105,9 @@ class _Public(APIView):
         if self.preview:
             # Vorschau zeigt den Entwurf der Gestaltung (G2); Besucher sehen ihn nie
             website.apply_draft()
+        # Festzeit (webseite-individueller W8): im Zeitraum eine andere Gestaltung; die
+        # Vorschau zeigt auf Wunsch eine Festzeit auch vorher
+        seasons.apply(website, preview=self.preview)
         if not self.visible and not self.maintenance_ok:
             raise Http404
         return SiteView(website, request.build_absolute_uri("/"))
@@ -165,6 +179,8 @@ class SiteInfoView(_Public):
             "preview": self.preview,
             "name": org.name,
             "short_name": org.short_name,
+            # Zusatzzeile unter dem Namen (W6 a); ältere Webseiten übergehen sie
+            "tagline": site.site.tagline or None,
             "logo_url": site.abs(theme["logo_url"]) if theme["logo_url"] else None,
             # Favicon und Handy-Symbol: eigenes Symbol oder Wappen unter icon-<Größe>.png
             "icon": unit_icon(org) is not None,
@@ -192,7 +208,8 @@ class SiteInfoView(_Public):
             # /design-paket/<schlüssel>.zip); Farbrollen als Vorgaben
             "design_catalog": designs.export_catalog(),
             # Stilregler (Feinabstimmung): nur verstellte; ältere Webseiten übergehen sie
-            "style": style.public(site.site.style),
+            # mit den festgelegten Reglern des Hausstils darüber (W5)
+            "style": own_designs.effective_style(site.site),
             # Darstellung der festen Bereiche (G5) und ihre Einleitungstexte
             "layouts": variants.public(site.site.layouts),
             "intros": site.intros(),

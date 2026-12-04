@@ -15,7 +15,7 @@ from access.api_base import ModelCleanMixin
 from core.i18n import available
 from core.tenancy import rls_bypass
 
-from . import designs, home, menu, services, style, variants
+from . import designs, home, menu, seasons, services, style, variants
 from .models import (
     BLOCK_NAME_MAX,
     BLOCKS,
@@ -64,6 +64,9 @@ SETTINGS_FIELDS = [
     "color_roles",
     "style",
     "layouts",
+    "seasons",
+    "house_style",
+    "tagline",
     "name_format",
     "name_formats",
     "show_vacant",
@@ -339,6 +342,16 @@ class WebsiteSerializer(ModelCleanMixin, serializers.ModelSerializer):
         except ValueError as exc:
             raise serializers.ValidationError(str(exc)) from exc
 
+    def validate_house_style(self, value):
+        """Hausstil (W5): nur ein vorhandener Hausstil; ``None`` = keiner."""
+        if value is None:
+            return None
+        from .models import OwnDesign
+
+        if not OwnDesign.objects.filter(pk=value, organization__isnull=True).exists():
+            raise serializers.ValidationError(_("Diesen Hausstil gibt es nicht mehr."))
+        return value
+
     def validate_name_formats(self, value):
         """Bereich → Namensform (Issue #709); leer oder null = Namensform der Webseite."""
         if not isinstance(value, dict):
@@ -360,6 +373,21 @@ class WebsiteSerializer(ModelCleanMixin, serializers.ModelSerializer):
                 )
             result[key] = fmt
         return dict(sorted(result.items()))
+
+    def validate_seasons(self, value):
+        from .content_models import WebsiteImage
+
+        website = self.instance
+        images = (
+            set(WebsiteImage.objects.filter(website=website).values_list("pk", flat=True))
+            if website is not None
+            else set()
+        )
+        choices = website.design_choices() if website is not None else set(designs.DESIGNS)
+        try:
+            return seasons.validate(value, choices, images)
+        except ValueError as exc:
+            raise serializers.ValidationError(str(exc)) from exc
 
     def validate_layouts(self, value):
         try:
@@ -402,6 +430,8 @@ def live_design(website: Website) -> dict:
         "header_image_narrow": header_image_id(website, "header_image_narrow"),
         "home_sections": normalize_home_sections(website.home_sections),
         "layouts": variants.normalize(website.layouts),
+        "seasons": seasons.normalize(website.seasons),
+        "house_style": website.house_style,
         "name_formats": website.name_formats if isinstance(website.name_formats, dict) else {},
         "menu": menu.normalize(website.menu, menu.items(website)),
         "block_names": website.block_names if isinstance(website.block_names, dict) else {},

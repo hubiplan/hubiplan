@@ -11,9 +11,13 @@ Here you write the website texts and put together the blocks of the home page. C
 
 ## Text pages from sections
 
-Under **Page sections** you build a text page from sections, like the home page. The existing text with the image at the top is the fixed section “Page text”; without further sections the page stays as before. **Add section** adds, for example, a **Banner**, a **Button bar**, **Tiles**, a **Quote**, **Frequently asked questions**, **Directions** or a **Document to download** above or below it; drag them by the handle into order. **Edit** opens content, background and width, **Apply** saves the section to the draft.
+Under **Page sections** you build a text page from sections, like the home page. The existing text with the image at the top is the fixed section “Page text”; without further sections the page stays as before. **Add section** adds, for example, a **Banner**, a **Button bar**, **Tiles**, a **Quote**, **Frequently asked questions**, **Directions** or a **Document to download** above or below it; drag them by the handle into order. **Edit** opens content, background and width, **Apply** saves the section to the draft. As on the home page, there are **Save as template**, **Save page as template** and **Page from template**.
 
 For the “Page text”, **Content width** sets the text at reading width along the content edge, **Text width** as a centred column and **Full width** without a limit; the page title always sits at the content edge. The website preview (Website › Design and colours, or a preview link) also shows the draft of texts and their sections. Everything becomes visible with **Publish**; earlier versions bring back their sections too. A **Cover image** is a narrow image at the very top above the heading; each page has at most one, and it always appears at the top, wherever it is in the list.
+
+Above the list you choose the **Page layout**: **single column** as before, **with side column** or **with table of contents**. With a side column, sections whose column under “More” is **Side column** stand next to the text, such as contacts, upcoming events or downloads; on a phone they move below the text. With a table of contents, a list at the top jumps to all sections with a heading.
+
+Under **Look of the page** you give a single page a different heading font, a different page title or different spacing, for example for an anniversary brochure. With **Take from own design** you copy these values from a saved design. Header, menu and footer stay as on the whole website.
 
 ## Event pages
 

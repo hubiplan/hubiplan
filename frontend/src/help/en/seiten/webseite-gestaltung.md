@@ -9,11 +9,15 @@ stichworte: [design, colours, gradient, logo, draft, preview, publish, design pa
 
 Under **Design and colours** you choose the look, colours and logo of the website. The colours usually come from the unit's appearance and can be adjusted here. Design has its own items in the menu: **Design and colours**, **Fine-tuning**, **Areas** and **Versions**; you put together the home page under Website › Home.
 
+There are eight designs: Classic, Festive, Sidebar, Stage, Newspaper, Simple modern (white header, lots of white space, flat cards), Bold dark (dark header and footer, home page in bands of the club colour) and Club classic (crest on the left with name and extra line, menu bar in the club colour, footer with crest). Each design only sets fine-tuning controls differently; you can change everything further there.
+
 ## Assign colours
 
 When assigning colours you choose a palette colour, white or dark for each place of the design (header, menu, decorative lines, footer, colour bands, date box). The header, footer, colour bands and decorative lines can also get a gradient from the appearance settings instead of a colour; the menu, buttons and date box stay single-coloured, and rounded edges show the first colour of the gradient.
 
 Below, under **Text, surfaces and background**, you set the colour of body text, secondary text, surfaces (cards, table rows) and the page background. “Default” takes the colour ticked under **Used for** in Settings › Appearance, otherwise the design stays as it is; table rows then alternate with the surface colour; a chosen page background takes precedence over the “Background” control of the fine-tuning. If text on surfaces or background becomes hard to read (below 4.5 : 1), a notice appears.
+
+There you also pick own colours for **Headings** and **Buttons**. They apply regardless of the heading style in the fine-tuning. A heading colour that would be hard to read on a light background is darkened by the website until it is readable; on coloured sections the text stays as it is.
 
 ## Draft and publishing
 
@@ -22,6 +26,12 @@ Changes to design, colours, fine-tuning, header image, areas and home page are a
 ## Browser icon
 
 In the browser tab and on the phone home screen the website shows the unit's own icon, otherwise its coat of arms (square, with a transparent border). You set both under Settings › Appearance. Without an icon or coat of arms the website shows no icon of its own. Browsers often keep an old icon for a while; reloading the page helps.
+
+## Own designs and house style
+
+Under **Own designs**, **Save as own design** keeps the current state under a name: design, colour mapping, fine-tuning and area layouts, without texts, images and sections. The design appears as a tile next to the others; **Apply** puts it into the draft. Sub-units and the clubs of a federation see the designs of the unit above and can adopt them as well.
+
+Platform administrators offer a design to all units with **Offer to all units as house style** and can fix individual controls in it. As long as a website has chosen this house style, these controls are locked in the fine-tuning; **Leave house style** lifts that again.
 
 ## Share a design
 

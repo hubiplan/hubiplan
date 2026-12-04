@@ -140,6 +140,18 @@ export function WebsiteOverview({ m }: { m: WebsiteAdminModel }) {
         render={(field) => settings(t('Sprache der Webseite'), field)}
         onChange={(lang) => set('language', lang)}
       />
+      {/* Zusatzzeile unter dem Namen im Kopf (webseite-individueller W6 a) */}
+      {settings(
+        t('Name im Kopf'),
+        <Field
+          label={t('Zusatzzeile unter dem Namen')}
+          value={v.tagline ?? ''}
+          maxLength={80}
+          error={errors.tagline}
+          hint={t('z. B. Motto, Ort oder „gegründet 1920“; leer = keine')}
+          onChange={(e) => set('tagline', e.target.value)}
+        />,
+      )}
       {/* F3 (Ralf 16.11.2026): Anrede ist Ton der Texte, keine Gestaltung; bleibt im Stil (Entwurf) */}
       {Array.isArray(data.style_catalog?.options.address) &&
         settings(

@@ -59,6 +59,8 @@ NICHT = {
     "meetings.Ballot": "Stimmzettel, geheime ohne Person; das Ergebnis steht im Beschluss",
     "website.ImageUploadLink": "Hochladelink, wird am Ziel neu vergeben",
     "website.HeldMessage": "angehaltene Nachrichten des Kontaktformulars",
+    "website.SectionTemplate": "Abschnittsvorlage mit Verweisen auf Bilder und Alben der alten "
+    "Instanz, am Ziel aus den übernommenen Seiten neu speichern",
     "competitions.StandAccess": "Standzugang (Link), am Ziel neu vergeben",
     "peering.SpinOff": "Ausgründung, gehört zur Kopplung der alten Instanz",
     "oidc.Client": "Anmeldung für Nextcloud, am Ziel neu einrichten",

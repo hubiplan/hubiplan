@@ -2,6 +2,7 @@
 import { formatDateTime } from '../../components/forms.ts'
 import { TextEditor } from '../../components/texteditor/TextEditor.tsx'
 import { Checkbox, Field, SelectField } from '../../components/ui.tsx'
+import { SymbolField } from './SymbolField.tsx'
 import { t } from '../../i18n/index.ts'
 import {
   emptyFact,
@@ -144,6 +145,7 @@ export function SectionContentLists({ data, section, setData, imageField }: Sect
                   hint={t('z. B. 1920 oder 350+')}
                   onChange={(e) => set({ value: e.target.value })}
                 />
+                <SymbolField value={item.icon} onChange={(icon) => set({ icon })} />
                 <Field
                   label={t('Text')}
                   value={item.label ?? ''}

@@ -7,6 +7,7 @@ import { Why } from '../../learning/Aids.tsx'
 import { emptyPicture, emptyTile } from './homeBuilderHelpers.ts'
 import { Segments } from './Segments.tsx'
 import { TargetField } from './TargetField.tsx'
+import { SymbolField } from './SymbolField.tsx'
 import { TableField } from './TableField.tsx'
 
 import { ItemList, type SectionContentProps } from './sectionContentShared.tsx'
@@ -140,6 +141,7 @@ export function SectionContentText({
                 value={b.target}
                 onChange={(target) => setButton(i, { target })}
               />
+              <SymbolField value={b.icon} onChange={(icon) => setButton(i, { icon })} />
               {buttons.length > 1 && (
                 <button
                   type="button"
@@ -213,6 +215,7 @@ export function SectionContentText({
                 maxLength={60}
                 onChange={(e) => setTile(i, { button: e.target.value })}
               />
+              <SymbolField value={k.icon} onChange={(icon) => setTile(i, { icon })} />
               {tiles.length > 2 && (
                 <button
                   type="button"

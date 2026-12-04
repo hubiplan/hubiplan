@@ -29,6 +29,8 @@ const ALL: NavItem[] = [
   // seit 16.11.2026 in der Feinabstimmung (/webseite/bereiche leitet dorthin)
   { to: '/webseite/gestaltung', label: t('Design und Farben'), section: design },
   { to: '/webseite/feinabstimmung', label: t('Feinabstimmung'), section: design },
+  // Festzeiten (webseite-individueller W8)
+  { to: '/webseite/festzeiten', label: t('Festzeiten'), section: design },
   { to: '/webseite/fassungen', label: t('Fassungen'), section: design },
   { to: '/webseite/aufbau', label: t('Menü und Seiten'), section: structure },
   { to: '/webseite/kontakt', label: t('Kontaktformular'), section: operation },

@@ -668,9 +668,9 @@ describe('Webseite', () => {
     ).toBeVisible()
     expect(screen.getAllByRole('link', { name: 'Design wechseln' }).length).toBeGreaterThan(0)
     expect(screen.queryByRole('button', { name: 'mittig' })).toBeNull()
-    // Vereinsname steht unter „Weitere Einstellungen“ und wird dort beim Namen genannt
+    // Wappen und Vereinsname stehen seit der Kopf-Galerie (W6 b) unter „Weitere Einstellungen“
     expect(screen.queryByRole('switch', { name: 'Vereinsname' })).toBeNull()
-    await user.click(screen.getByRole('button', { name: /Weitere Einstellungen \(1\)/ }))
+    await user.click(screen.getByRole('button', { name: /Weitere Einstellungen \(2\)/ }))
     // Wappen aus, dann Name aus: das Wappen geht wieder an (nie beide aus)
     await user.click(screen.getByRole('switch', { name: 'Wappen' }))
     await user.click(screen.getByRole('switch', { name: 'Vereinsname' }))
