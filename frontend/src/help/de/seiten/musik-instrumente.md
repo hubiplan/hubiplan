@@ -22,7 +22,7 @@ Hat inzwischen jemand anderes dasselbe Instrument geändert, meldet HUBIplan „
 
 ## Vorbelegung
 
-HUBIplan bringt eine umfassende Auswahl für Blaskapellen mit, geordnet nach Holz, Blech, Schlagwerk, Spielleute (Spielmannszug, Tambourkorps, Fanfaren) und Weitere. Was ihr nicht braucht, blendest du mit **Ausblenden** aus; es erscheint dann nicht mehr in der Auswahl, bleibt aber bei bestehenden Einträgen stehen. **Einblenden** holt es zurück.
+HUBIplan bringt eine umfassende Auswahl für Blaskapellen mit, geordnet nach Holz, Blech, Schlagwerk, Spielleute (Spielmannszug, Tambourkorps, Fanfaren) und Weitere. Was du nicht brauchst, blendest du mit **Ausblenden** aus; es erscheint dann nicht mehr in der Auswahl, bleibt aber bei bestehenden Einträgen stehen. **Einblenden** holt es zurück.
 
 ## Eigene Instrumente und Reihenfolge
 

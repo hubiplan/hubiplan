@@ -144,7 +144,7 @@ export function HonoraryTitlesPage() {
       </div>
       <p className="muted small">
         {t(
-          'Ehrungen wie Ehrenmitglied oder Ehrenmajor vergebt ihr in der Mitgliederakte, mit Beginn und optional Ende. Eine Ehrung kann den',
+          'Ehrungen wie Ehrenmitglied oder Ehrenmajor vergibst du in der Mitgliederakte, mit Beginn und optional Ende. Eine Ehrung kann den',
         )}{' '}
         {federation
           ? t('Verbandsbeitrag, den {nom} für das Mitglied zahlt', { nom: tm.nom })
@@ -152,10 +152,10 @@ export function HonoraryTitlesPage() {
         {t('ändern. Hat ein Mitglied mehrere solcher Ehrungen, gilt die günstigste.')}
         {(!federation || ownMembers(org)) &&
           t(
-            ' Würden, die jedes Jahr wechseln (König, Prinz), pflegt ihr dagegen unter Mitglieder › Würdenträger.',
+            ' Würden, die jedes Jahr wechseln (König, Prinz), pflegst du dagegen unter Mitglieder › Würdenträger.',
           )}
         {federation &&
-          t(' Die {pl} sehen die Ehrungen, die ihr ihren Mitgliedern verliehen habt.', {
+          t(' Die {pl} sehen die Ehrungen, die du ihren Mitgliedern verliehen hast.', {
             pl: tm.pl,
           })}
       </p>
@@ -209,7 +209,7 @@ export function HonoraryTitlesPage() {
                 action={{ label: t('Neue Ehrung'), onClick: () => setEditing('new') }}
               >
                 {t(
-                  'Ehrungen wie Ehrenmitglied oder Vereinsnadel verleiht ihr danach in der Mitgliedsakte.',
+                  'Ehrungen wie Ehrenmitglied oder Vereinsnadel verleihst du danach in der Mitgliedsakte.',
                 )}
               </EmptyList>
             ) : undefined

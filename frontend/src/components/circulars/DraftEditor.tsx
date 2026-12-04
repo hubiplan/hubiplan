@@ -118,7 +118,7 @@ export function DraftEditor({
       await alertDialog(
         t(
           'Bei „nur ausgewählte“ fehlt noch eine Auswahl. Bitte mindestens einen Eintrag anhaken ',
-        ) + t('oder „alle“ wählen, bevor ihr versendet.'),
+        ) + t('oder „alle“ wählen, bevor du versendest.'),
       )
       return
     }

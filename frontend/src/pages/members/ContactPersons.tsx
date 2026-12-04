@@ -406,7 +406,7 @@ function ContactForm({
         ))}
         <p className="muted small">
           {t(
-            'Den Mitgliederzugang richtet ihr je Ansprechpartner im Reiter „Rollen und Konto“ ein.',
+            'Den Mitgliederzugang richtest du je Ansprechpartner im Reiter „Rollen und Konto“ ein.',
           )}
         </p>
         {contact ? (

@@ -47,7 +47,7 @@ export function OrganizationPage() {
         (org.modules.includes('website') &&
         [PERM.websiteEdit, PERM.webcontentEdit].some((p) => org.permissions.includes(p)) ? (
           <p className="muted">
-            {t('Die Social-Media-Kanäle pflegt ihr unter')}{' '}
+            {t('Die Social-Media-Kanäle pflegst du unter')}{' '}
             <Link to="/webseite/beitraege">{t('Webseite › Social Media')}</Link>
           </p>
         ) : (

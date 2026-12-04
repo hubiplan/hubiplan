@@ -14,6 +14,6 @@ stichworte: [Zug, Abteilung, Kompanie, Mannschaft, Gruppe, Wappen]
 5. Öffne die neue Einheit mit **Bearbeiten** und lade unter **Wappen / Logo** ein Bild hoch.
 6. Schalte **Eigener Arbeitsbereich** ein, wenn die Einheit eine eigene Kasse, eigene Termine oder eine eigene Webseite führt.
 
-Hat euer Verein keine Untereinheiten, blendet ihr den Menüpunkt unter Einstellungen › Bezeichnungen aus.
+Hat euer Verein keine Untereinheiten, blendest du den Menüpunkt unter Einstellungen › Bezeichnungen aus.
 
 ![Ausgangspunkt: Untereinheit anlegen](bild:untereinheit-anlegen)

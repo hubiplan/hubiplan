@@ -57,7 +57,7 @@ export function SeriesPage() {
       {data.years.length === 0 && (
         <p className="muted">
           {t(
-            'Noch keine Wettbewerbe in dieser Reihe. Die Reihe wählt ihr beim Wettbewerb unter „Einrichten“.',
+            'Noch keine Wettbewerbe in dieser Reihe. Die Reihe wählst du beim Wettbewerb unter „Einrichten“.',
           )}
         </p>
       )}

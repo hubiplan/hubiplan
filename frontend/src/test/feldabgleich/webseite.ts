@@ -3780,6 +3780,7 @@ export const webseite: (WebsiteData)[] = [
      "nav": "buttons",
      "nav_active": "filled",
      "nav_case": "normal",
+     "nav_group": false,
      "nav_mobile": "toggle",
      "nav_size": "normal",
      "nav_start": true,
@@ -3847,6 +3848,7 @@ export const webseite: (WebsiteData)[] = [
      "nav": "text",
      "nav_active": "underline",
      "nav_case": "normal",
+     "nav_group": false,
      "nav_mobile": "toggle",
      "nav_size": "normal",
      "nav_start": true,
@@ -3910,6 +3912,7 @@ export const webseite: (WebsiteData)[] = [
      "nav": "bar",
      "nav_active": "filled",
      "nav_case": "normal",
+     "nav_group": false,
      "nav_mobile": "toggle",
      "nav_size": "normal",
      "nav_start": true,
@@ -3975,6 +3978,7 @@ export const webseite: (WebsiteData)[] = [
      "name": true,
      "nav_active": "underline",
      "nav_case": "normal",
+     "nav_group": false,
      "nav_mobile": "toggle",
      "nav_size": "normal",
      "nav_start": true,
@@ -4037,6 +4041,7 @@ export const webseite: (WebsiteData)[] = [
      "nav": "text",
      "nav_active": "underline",
      "nav_case": "normal",
+     "nav_group": false,
      "nav_mobile": "toggle",
      "nav_size": "normal",
      "nav_start": true,
@@ -4298,6 +4303,7 @@ export const webseite: (WebsiteData)[] = [
      "normal",
      "upper"
     ],
+    "nav_group": "switch",
     "nav_mobile": [
      "toggle",
      "scroll"

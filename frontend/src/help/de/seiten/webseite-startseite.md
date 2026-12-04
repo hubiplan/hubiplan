@@ -27,11 +27,11 @@ stichworte:
 
 Die Startseite bearbeiten alle an einer Stelle: Wer die Webseite verwaltet, stellt sie hier zusammen und ändert die Inhalte; wer nur „Inhalte bearbeiten“ darf, ändert den Inhalt der vorhandenen Abschnitte. Rechts zeigt die **Vorschau** die Webseite mit dem Entwurf.
 
-Unter **Startseite** stellt ihr die Startseite aus Abschnitten zusammen und seht jede Änderung gleich in der Vorschau. Die festen Abschnitte (etwa Willkommenstext, Nächste Termine, Würdenträger) gibt es je einmal; ihr schaltet sie ein und aus.
+Unter **Startseite** stellst du die Startseite aus Abschnitten zusammen und siehst jede Änderung gleich in der Vorschau. Die festen Abschnitte (etwa Willkommenstext, Nächste Termine, Würdenträger) gibt es je einmal; du schaltest sie ein und aus.
 
 ## Abschnitte, die es gibt
 
-Mit **Abschnitt hinzufügen** kommen eigene Abschnitte dazu, die ihr beliebig oft verwenden könnt:
+Mit **Abschnitt hinzufügen** kommen eigene Abschnitte dazu, die du beliebig oft verwenden kannst:
 
 - **Text**
 - **Text mit Bild** (das Bild steht links, rechts, über oder unter dem Text)
@@ -54,7 +54,7 @@ Mit **Abschnitt hinzufügen** kommen eigene Abschnitte dazu, die ihr beliebig of
 
 ## Weitere Abschnitte
 
-- **Countdown** (zählt Tage, Stunden, Minuten und Sekunden bis zum Beginn eines öffentlichen Termins oder bis zu einem frei gewählten Datum mit Uhrzeit herunter; unter **Nach Ablauf** wählt ihr, ob der Abschnitt danach verschwindet oder einen eigenen Text zeigt, etwa „Das Sommerfest hat begonnen!“)
+- **Countdown** (zählt Tage, Stunden, Minuten und Sekunden bis zum Beginn eines öffentlichen Termins oder bis zu einem frei gewählten Datum mit Uhrzeit herunter; unter **Nach Ablauf** wählst du, ob der Abschnitt danach verschwindet oder einen eigenen Text zeigt, etwa „Das Sommerfest hat begonnen!“)
 - **Mitglied werden** (Werbetext mit Knopf zur Seite „Mitglied werden“; erscheint nur mit eingeschaltetem Online-Antrag)
 - **Spendenaufruf** (Text, Bankverbindung, Verwendungszweck, auf Wunsch ein Spendenziel mit Fortschrittsbalken und ein Link zu einer Spendenseite)
 - **Öffnungs- und Trainingszeiten** (Tage mit Uhrzeit und Hinweis)
@@ -75,7 +75,7 @@ Mit **Abschnitt hinzufügen** kommen eigene Abschnitte dazu, die ihr beliebig of
 
 ## Reihenfolge und Bearbeiten
 
-Termine und Chronik erscheinen nur, wenn ihr Bereich eingeschaltet ist. Am Griff zieht ihr die Abschnitte in die gewünschte Reihenfolge. **Bearbeiten** öffnet Inhalt und Aussehen eines Abschnitts, **Übernehmen** speichert ihn in den Entwurf, **Löschen** entfernt einen eigenen Abschnitt.
+Termine und Chronik erscheinen nur, wenn ihr Bereich eingeschaltet ist. Am Griff ziehst du die Abschnitte in die gewünschte Reihenfolge. **Bearbeiten** öffnet Inhalt und Aussehen eines Abschnitts, **Übernehmen** speichert ihn in den Entwurf, **Löschen** entfernt einen eigenen Abschnitt.
 
 ## Wie lange etwas gezeigt wird
 
@@ -83,11 +83,11 @@ Bei „Aktuelle Ergebnisse“, **Ergebnisse eines Wettbewerbs**, **Galerie-Über
 
 ## Aussehen eines Abschnitts
 
-Unter **Aussehen des Abschnitts** wählt ihr per Klick auf ein kleines Bild, wie ein Abschnitt aussieht:
+Unter **Aussehen des Abschnitts** wählst du per Klick auf ein kleines Bild, wie ein Abschnitt aussieht:
 
 - **Schlicht**: ohne Hintergrund.
 - **Fläche**: eine helle Fläche.
-- **Farbe**: eine Farbe der Palette oder ein Verlauf, jeweils mit passender Schriftfarbe. Darunter wählt ihr unter **Farbe** die gewünschte.
+- **Farbe**: eine Farbe der Palette oder ein Verlauf, jeweils mit passender Schriftfarbe. Darunter wählst du unter **Farbe** die gewünschte.
 - **Karte**: der Abschnitt steht als Kasten abgesetzt vom Rest, mit Rahmen oder Schatten wie die Karten der Webseite.
 - **Hervorgehoben**: eine Karte mit einer Kante in Vereinsfarbe und etwas größerer Überschrift, etwa für das nächste Fest.
 - **Bild dahinter**: ein Bild aus der Bilderverwaltung hinter dem Text, mit **Bildausschnitt** oben, in der Mitte oder unten. Das Bild wird immer abgedunkelt, damit der Text darauf gut lesbar bleibt; bei „Kontrast erhöht“ noch etwas stärker. Banner, Bilder, Alben und das Titelbild bieten das nicht an, sie sind selbst Bilder.
@@ -98,9 +98,9 @@ Unter **Mehr: Breite, Ausrichtung, Abstand** stehen die selteneren Einstellungen
 
 ## In der Vorschau auf einen Abschnitt zeigen
 
-Mit **Zeigen** über der Vorschau rahmt die Webseite beim Überfahren jeden Abschnitt ein. Ein Klick öffnet diesen Abschnitt hier zum Bearbeiten, so müsst ihr ihn nicht erst in der Liste suchen.
+Mit **Zeigen** über der Vorschau rahmt die Webseite beim Überfahren jeden Abschnitt ein. Ein Klick öffnet diesen Abschnitt hier zum Bearbeiten, so musst du ihn nicht erst in der Liste suchen.
 
-Beim Baustein „Bilderkarussell“ tragt ihr **Titelzeilen auf dem Titelfoto (optional)** (eine je Zeile, höchstens sechs) und eine **Oberzeile (optional)** ein. Sie erscheinen, wenn unter Feinabstimmung › Titelbild und Startseite **Breite** auf „in Inhaltsbreite“ oder „randlos“ steht; mehrere Titelzeilen wechseln mit den Bildern des Karussells. Im Design „Zeitung“ legt **Spalte** fest, ob ein Abschnitt in der **Hauptspalte** oder der **Seitenspalte** steht. Knöpfe und Kacheln führen zu einer Seite der Webseite, zum Kontakt, zur Seite einer **Untereinheit** (etwa eines Zugs), zu einem Termin oder als **Link nach außen** in ein neues Fenster.
+Beim Baustein „Bilderkarussell“ trägst du **Titelzeilen auf dem Titelfoto (optional)** (eine je Zeile, höchstens sechs) und eine **Oberzeile (optional)** ein. Sie erscheinen, wenn unter Feinabstimmung › Titelbild und Startseite **Breite** auf „in Inhaltsbreite“ oder „randlos“ steht; mehrere Titelzeilen wechseln mit den Bildern des Karussells. Im Design „Zeitung“ legt **Spalte** fest, ob ein Abschnitt in der **Hauptspalte** oder der **Seitenspalte** steht. Knöpfe und Kacheln führen zu einer Seite der Webseite, zum Kontakt, zur Seite einer **Untereinheit** (etwa eines Zugs), zu einem Termin oder als **Link nach außen** in ein neues Fenster.
 
 Zeigt ein Link auf eine Adresse eurer eigenen Webseite, öffnet er im selben Fenster. Mit **Knopftext (optional)** bekommt eine Kachel mit Ziel unten einen Knopf, etwa „Kontakt aufnehmen“; der Titel ist dann kein Link mehr. Die Knöpfe stehen in einer Reihe auf gleicher Höhe und bleiben auch auf farbigem Hintergrund gut lesbar.
 
@@ -110,10 +110,10 @@ Knöpfe und Kacheln führen zu einer Seite der Webseite, zum Kontakt, zur Seite 
 
 ## Rechte, Entwurf und Veröffentlichen
 
-Mit dem Recht „Inhalte bearbeiten“ ändert ihr den Inhalt der eigenen Abschnitte, zum Beispiel Überschrift und Text, das Bild oder die Knöpfe. Welche Abschnitte es gibt, in welcher Reihenfolge sie stehen und wie sie aussehen (Aussehen, Breite, Spalte), legt fest, wer die Webseite verwaltet.
+Mit dem Recht „Inhalte bearbeiten“ änderst du den Inhalt der eigenen Abschnitte, zum Beispiel Überschrift und Text, das Bild oder die Knöpfe. Welche Abschnitte es gibt, in welcher Reihenfolge sie stehen und wie sie aussehen (Aussehen, Breite, Spalte), legt fest, wer die Webseite verwaltet.
 
-**Bearbeiten** öffnet einen Abschnitt, **Übernehmen** speichert die Änderung in den Entwurf. Besucher sehen weiter den bisherigen Stand, bis ihr **Veröffentlichen** wählt.
+**Bearbeiten** öffnet einen Abschnitt, **Übernehmen** speichert die Änderung in den Entwurf. Besucher sehen weiter den bisherigen Stand, bis du **Veröffentlichen** wählst.
 
 Enthält der Entwurf auch Änderungen an der Gestaltung, etwa ein anderes Design, kann ihn nur die Webseitenverwaltung veröffentlichen. Eure Änderungen am Inhalt bleiben im Entwurf und gehen dann mit online.
 
-Arbeiten zwei Personen gleichzeitig an der Startseite, bleiben beide Änderungen erhalten, solange sie verschiedene Abschnitte betreffen. Haben beide denselben Abschnitt geändert, speichert HUBIplan die spätere Eingabe nicht und meldet, dass der Abschnitt inzwischen geändert wurde. Ladet dann die Seite neu und tragt die Änderung noch einmal ein.
+Arbeiten zwei Personen gleichzeitig an der Startseite, bleiben beide Änderungen erhalten, solange sie verschiedene Abschnitte betreffen. Haben beide denselben Abschnitt geändert, speichert HUBIplan die spätere Eingabe nicht und meldet, dass der Abschnitt inzwischen geändert wurde. Lade dann die Seite neu und trag die Änderung noch einmal ein.

@@ -165,11 +165,11 @@ function HoldersPanel() {
         )}
         <p className="muted small">
           {t(
-            'Wer wann welches Amt hatte, auf das Jahr genau. Mit „Besetzen“ gebt ihr ein Amt an eine neue Person und beendet dabei die Amtszeit des Vorgängers. Frühere Inhaber, die keine Mitglieder mehr sind, tragt ihr hier mit Namen ein oder importiert eine Liste. Auf der Webseite erscheinen die Ämter, bei denen in der Rolle „unter Ämter zeigen“ eingeschaltet ist.',
+            'Wer wann welches Amt hatte, auf das Jahr genau. Mit „Besetzen“ gibst du ein Amt an eine neue Person und beendest dabei die Amtszeit des Vorgängers. Frühere Inhaber, die keine Mitglieder mehr sind, trägst du hier mit Namen ein oder importierst eine Liste. Auf der Webseite erscheinen die Ämter, bei denen in der Rolle „unter Ämter zeigen“ eingeschaltet ist.',
           )}
         </p>
         {own.length === 0 && unit === null && (
-          <Alert kind="info">{t('Legt zuerst unter Einstellungen › Rollen die Ämter an.')}</Alert>
+          <Alert kind="info">{t('Lege zuerst unter Einstellungen › Rollen die Ämter an.')}</Alert>
         )}
         {own.length > 0 && groups.length === 0 && (
           <p className="muted">{t('Noch keine Amtsinhaber erfasst.')}</p>
@@ -717,7 +717,7 @@ function ImportPanel() {
             <Alert kind="info">
               {t('Neue Ämter werden angelegt:')} {newRoles.join(', ')}
               {t(
-                '. Sie erscheinen nicht auf der Webseite, bis ihr in der Rolle „unter Ämter zeigen“ einschaltet.',
+                '. Sie erscheinen nicht auf der Webseite, bis du in der Rolle „unter Ämter zeigen“ einschaltest.',
               )}
             </Alert>
           )}

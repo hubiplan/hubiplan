@@ -489,7 +489,7 @@ export function AdmitPage() {
           {activeConflict && !transferSent && (
             <div className="card card-wide">
               <p>
-                {t('Ihr könnt {e_beim_anderen} eine', { e_beim_anderen: terms.e_beim_anderen })}{' '}
+                {t('Du kannst {e_beim_anderen} eine', { e_beim_anderen: terms.e_beim_anderen })}{' '}
                 <strong>{t('Wechselanfrage')}</strong>{' '}
                 {t(
                   'stellen. Dort bestätigt man dann den Austritt oder den Wechsel zu einer nicht aktiven Art.',

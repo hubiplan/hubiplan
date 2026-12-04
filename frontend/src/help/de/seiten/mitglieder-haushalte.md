@@ -35,6 +35,6 @@ Ein Beitrag läuft höchstens über einen Haushalt oder eine Firma. Ohne Zahler 
 
 ## Firmen im Mitgliederbereich
 
-Firmen im Mitgliederbereich: Zahlt ein Organisationsmitglied für eine Firma, sehen seine Ansprechpartner mit Zugang unter Mein Bereich › Mitarbeiter die Personen der Firma (nur Name, seit wann und ob der Beitrag über die Firma läuft). Sie können neue Mitarbeiter melden, die dann den Online-Antrag bekommen und nach der Aufnahme automatisch mit „Beitrag über den Haushalt“ zur Firma gehören, und die Zahlung für jemanden ab einem Datum beenden. Dann endet nur die Zugehörigkeit zur Firma, und ihr bekommt eine Mail an die Kontaktadresse des Vereins.
+Firmen im Mitgliederbereich: Zahlt ein Organisationsmitglied für eine Firma, sehen seine Ansprechpartner mit Zugang unter Mein Bereich › Mitarbeiter die Personen der Firma (nur Name, seit wann und ob der Beitrag über die Firma läuft). Sie können neue Mitarbeiter melden, die dann den Online-Antrag bekommen und nach der Aufnahme automatisch mit „Beitrag über den Haushalt“ zur Firma gehören, und die Zahlung für jemanden ab einem Datum beenden. Dann endet nur die Zugehörigkeit zur Firma, und der Verein bekommt eine Mail an seine Kontaktadresse.
 
 In der Mitgliederliste filterst du mit **Haushalt** nach Mitgliedern mit oder ohne Haushalt. In der Akte steht der Haushalt im Reiter Stammdaten mit den übrigen Mitgliedern.

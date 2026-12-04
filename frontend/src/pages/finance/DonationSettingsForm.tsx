@@ -38,7 +38,7 @@ function SimplifiedProof() {
       <h2>{t('Spenden bis 300 €')}</h2>
       <p className="muted small">
         {t(
-          'Bei Zuwendungen bis 300 € genügt dem Finanzamt der Kontoauszug zusammen mit einem Beleg des Vereins über die Steuerbegünstigung. Den Beleg könnt ihr auf der Webseite veröffentlichen, auslegen oder mitschicken; eine Zuwendungsbestätigung ist dafür nicht nötig.',
+          'Bei Zuwendungen bis 300 € genügt dem Finanzamt der Kontoauszug zusammen mit einem Beleg des Vereins über die Steuerbegünstigung. Den Beleg kannst du auf der Webseite veröffentlichen, auslegen oder mitschicken; eine Zuwendungsbestätigung ist dafür nicht nötig.',
         )}
       </p>
       <div className="button-row">

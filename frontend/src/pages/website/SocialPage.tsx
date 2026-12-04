@@ -47,7 +47,7 @@ export function SocialPage() {
         <h2>{t('Instagram und Facebook')}</h2>
         <p className="muted small">
           {t(
-            'HUBIplan holt die Beiträge eurer eigenen Kanäle alle 30 Minuten ab und speichert Text und Fotos selbst. Die Webseite zeigt sie unter „Aktuelles“ und, wenn ihr wollt, auf der Startseite. Besucher haben dabei keinen Kontakt zu Instagram oder Facebook, es gibt keine Cookies und kein Tracking. Was ihr dort löscht, verschwindet auch hier.',
+            'HUBIplan holt die Beiträge eurer eigenen Kanäle alle 30 Minuten ab und speichert Text und Fotos selbst. Die Webseite zeigt sie unter „Aktuelles“ und, wenn du willst, auf der Startseite. Besucher haben dabei keinen Kontakt zu Instagram oder Facebook, es gibt keine Cookies und kein Tracking. Was du dort löschst, verschwindet auch hier.',
           )}
         </p>
         <Why k="web_social" />
@@ -169,7 +169,7 @@ function SetupGuide({ redirectUri }: { redirectUri: string }) {
       </summary>
       <p className="muted small">
         {t(
-          'Meta gibt Beiträge nur an eine registrierte „App“ heraus. Das ist keine Handy-App, sondern ein Eintrag bei Meta, der erlaubt, die Beiträge eurer eigenen Kanäle zu lesen. Weil ihr die App selbst anlegt, bleiben Zugang und Daten bei euch, und Meta muss nichts prüfen.',
+          'Meta gibt Beiträge nur an eine registrierte „App“ heraus. Das ist keine Handy-App, sondern ein Eintrag bei Meta, der erlaubt, die Beiträge eurer eigenen Kanäle zu lesen. Weil du die App selbst anlegst, bleiben Zugang und Daten bei euch, und Meta muss nichts prüfen.',
         )}
       </p>
       <ol>
@@ -226,7 +226,7 @@ function SetupGuide({ redirectUri }: { redirectUri: string }) {
       </ol>
       <p className="muted small">
         {t(
-          'Rechte: Zeigt nur Fotos, die ihr auch auf der Webseite zeigen dürft. Hat ein Fotograf ein Bild nur für Instagram freigegeben oder sind Personen zu sehen, die nur „Social Media“ zugestimmt haben, wählt „erst nach Freigabe“ oder blendet den Beitrag aus. Videos zeigt die Webseite nur als Vorschaubild mit Link, weil Musik aus Instagram nur dort lizenziert ist. HUBIplan speichert Texte und Bilder der Beiträge und zeigt sie auf eurer Webseite; die Bilder werden dabei neu gespeichert, eingebettete Angaben wie der Name des Fotografen gehen verloren. Muss ein Fotograf genannt werden, gehört sein Name in den Beitragstext. Die Verbindung zu Instagram oder Facebook gibt euch keine Rechte an fremden Bildern.',
+          'Rechte: Zeige nur Fotos, die du auch auf der Webseite zeigen darfst. Hat ein Fotograf ein Bild nur für Instagram freigegeben oder sind Personen zu sehen, die nur „Social Media“ zugestimmt haben, wählt „erst nach Freigabe“ oder blendet den Beitrag aus. Videos zeigt die Webseite nur als Vorschaubild mit Link, weil Musik aus Instagram nur dort lizenziert ist. HUBIplan speichert Texte und Bilder der Beiträge und zeigt sie auf eurer Webseite; die Bilder werden dabei neu gespeichert, eingebettete Angaben wie der Name des Fotografen gehen verloren. Muss ein Fotograf genannt werden, gehört sein Name in den Beitragstext. Die Verbindung zu Instagram oder Facebook gibt euch keine Rechte an fremden Bildern.',
         )}
       </p>
     </details>

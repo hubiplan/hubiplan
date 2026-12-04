@@ -137,16 +137,16 @@ const WORDS = {
     (p) => t('Je Zug eine Tabelle mit Feldern für die Zugwertung', p),
     (p) => t('Je Untereinheit eine Tabelle mit Feldern für die Gruppenwertung', p),
   ],
-  ['Eigene Schießen mit Einzel- und Zugwertung und Stechen, Vogelschießen mit Pfändern, und fremde Wettbewerbe, bei denen ihr eure Plätze eintragt.']:
+  ['Eigene Schießen mit Einzel- und Zugwertung und Stechen, Vogelschießen mit Pfändern, und fremde Wettbewerbe, bei denen du eure Plätze einträgst.']:
     [
       (p) =>
         t(
-          'Eigene Schießen mit Einzel- und Zugwertung und Stechen, Vogelschießen mit Pfändern, und fremde Wettbewerbe, bei denen ihr eure Plätze eintragt.',
+          'Eigene Schießen mit Einzel- und Zugwertung und Stechen, Vogelschießen mit Pfändern, und fremde Wettbewerbe, bei denen du eure Plätze einträgst.',
           p,
         ),
       (p) =>
         t(
-          'Eigene Wettbewerbe mit Einzel- und Gruppenwertung und Entscheidungsrunde, und fremde Wettbewerbe, bei denen ihr eure Plätze eintragt.',
+          'Eigene Wettbewerbe mit Einzel- und Gruppenwertung und Entscheidungsrunde, und fremde Wettbewerbe, bei denen du eure Plätze einträgst.',
           p,
         ),
     ],

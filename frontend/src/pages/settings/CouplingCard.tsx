@@ -372,7 +372,7 @@ function MoveConfirm({ coupling, onChange }: { coupling: Coupling; onChange: () 
               '. Lass ihn dir von der anderen Seite auf anderem Weg (Telefon, Mail) nennen und gib ihn hier ein. Kennt die andere Seite diese Kopplung nicht: ablehnen.',
             )
           : t(
-              '. Lass ihn dir von der anderen Seite auf anderem Weg (Telefon, Mail) nennen und gib ihn hier ein. Wenn ihr nichts von einem Umzug wisst: ablehnen.',
+              '. Lass ihn dir von der anderen Seite auf anderem Weg (Telefon, Mail) nennen und gib ihn hier ein. Wenn du nichts von einem Umzug weißt: ablehnen.',
             )}
       </p>
       <label className="field">
@@ -431,7 +431,7 @@ function MoreWanted({ coupling, onChange }: { coupling: Coupling; onChange: () =
       <Alert kind="info">
         {coupling.remote.name}{' '}
         {t(
-          'möchte mehr senden, als ihr beim Koppeln angenommen habt. Bis ihr zustimmt, nimmt HUBIplan nur die bisherige Stufe an.',
+          'möchte mehr senden, als du beim Koppeln angenommen hast. Bis du zustimmst, nimmt HUBIplan nur die bisherige Stufe an.',
         )}
       </Alert>
       <ul className="plain-list">
@@ -482,7 +482,7 @@ function KeysPending({ coupling }: { coupling: Coupling }) {
       <p>
         {t('Neuer Fingerabdruck:')} <code>{keys.fingerprint}</code>
         {t(
-          '. Den Wechsel prüft und bestätigt die Plattformverwaltung dieser HUBIplan-Instanz, weil er für alle Kopplungen mit dieser Instanz gilt. Ihr bekommt danach eine Mitteilung. Wisst ihr von keinem Notfall bei der anderen Seite, sagt bitte der Plattformverwaltung Bescheid.',
+          '. Den Wechsel prüft und bestätigt die Plattformverwaltung dieser HUBIplan-Instanz, weil er für alle Kopplungen mit dieser Instanz gilt. Du bekommst danach eine Mitteilung. Weißt du von keinem Notfall bei der anderen Seite, sag bitte der Plattformverwaltung Bescheid.',
         )}
       </p>
     </div>

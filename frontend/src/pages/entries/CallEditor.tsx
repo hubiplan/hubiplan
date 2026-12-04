@@ -256,7 +256,7 @@ export function CallEditor({
         {call.internal && (
           <Checkbox
             label={t('Verstöße sperren das Abgeben')}
-            hint={t('sonst nur Hinweise; ihr entscheidet beim Bestätigen')}
+            hint={t('sonst nur Hinweise; du entscheidest beim Bestätigen')}
             checked={v.strict}
             onChange={(on) => set('strict', on)}
           />
@@ -336,7 +336,7 @@ export function CallEditor({
                 ? t(
                     'der Wettbewerb entsteht beim ersten Bestätigen, mit Wertung der Untereinheiten',
                   )
-                : t('dort tragt ihr später eure Plätze ein')
+                : t('dort trägst du später eure Plätze ein')
             }
             checked={v.create_competition}
             onChange={(on) => set('create_competition', on)}

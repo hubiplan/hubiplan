@@ -15,4 +15,4 @@ stichworte: [Qualifikation, Nachweis, Erste Hilfe, Führungszeugnis, verlängern
 5. Zum Verlängern klicke beim Nachweis auf **verlängern**, prüfe die Daten und klicke auf **Verlängerung speichern**; der alte Nachweis bleibt unter „Frühere Nachweise“.
 
 Vor dem Ablauf bekommt das Mitglied eine E-Mail, und der Nachweis erscheint unter „Zu erledigen“.
-Welche Arten es gibt, legt ihr unter Mitglieder › Einrichtung › Qualifikationen fest.
+Welche Arten es gibt, legst du unter Mitglieder › Einrichtung › Qualifikationen fest.

@@ -52,7 +52,7 @@ export function NewsPage() {
       <h2>{t('Eigene Beiträge')}</h2>
       <p className="muted small">
         {t(
-          'Hier schreibt ihr selbst Beiträge für „Aktuelles“: mit Titel, Datum, Text, Bildern und Videos. Das Datum darf auch weit zurückliegen, etwa für Beiträge einer früheren Webseite. Die Webseite zeigt sie nach Datum zusammen mit den Beiträgen aus Instagram und Facebook; ältere stehen im Archiv. Besucher sehen erst, was ihr veröffentlicht. Bilder lädst du unter',
+          'Hier schreibst du selbst Beiträge für „Aktuelles“: mit Titel, Datum, Text, Bildern und Videos. Das Datum darf auch weit zurückliegen, etwa für Beiträge einer früheren Webseite. Die Webseite zeigt sie nach Datum zusammen mit den Beiträgen aus Instagram und Facebook; ältere stehen im Archiv. Besucher sehen erst, was du veröffentlichst. Bilder lädst du unter',
         )}{' '}
         <Link to="/webseite/bilder">{t('Webseite › Bilder')}</Link>.
       </p>

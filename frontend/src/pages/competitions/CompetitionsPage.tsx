@@ -69,7 +69,7 @@ function CompetitionList() {
       <PageHeader name={t('Wettbewerbe')} />
       <p className="muted">
         {sw(
-          'Eigene Schießen mit Einzel- und Zugwertung und Stechen, Vogelschießen mit Pfändern, und fremde Wettbewerbe, bei denen ihr eure Plätze eintragt.',
+          'Eigene Schießen mit Einzel- und Zugwertung und Stechen, Vogelschießen mit Pfändern, und fremde Wettbewerbe, bei denen du eure Plätze einträgst.',
         )}
       </p>
       {error && <LoadError message={error} onRetry={reload} />}

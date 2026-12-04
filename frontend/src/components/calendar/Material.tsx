@@ -76,7 +76,7 @@ export function PrintPanel({
       </fieldset>
       {options.questions.length === 0 && (
         <p className="muted small">
-          {t('Firmenname oder Funktion druckt ihr über eine Zusatzfrage je Person, z. B. „Firma“.')}
+          {t('Firmenname oder Funktion druckst du über eine Zusatzfrage je Person, z. B. „Firma“.')}
         </p>
       )}
       <div className="button-row">

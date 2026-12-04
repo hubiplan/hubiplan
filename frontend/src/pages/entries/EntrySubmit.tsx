@@ -230,8 +230,8 @@ export function SubmitCard({
             {options.signer}
             {t('. Im Brief bleibt Platz für die eigenhändige Unterschrift.')}
             {channel === 'brief' &&
-              t(' Nach dem Abgeben findet ihr den Brief unter „Fassungen“ zum Drucken.')}
-            {channel === 'email' && t(' Ihr bekommt eine Kopie an eure eigene Adresse.')}
+              t(' Nach dem Abgeben findest du den Brief unter „Fassungen“ zum Drucken.')}
+            {channel === 'email' && t(' Du bekommst eine Kopie an eure eigene Adresse.')}
           </p>
           <div className="button-row">
             <button type="button" className="button" disabled={busy} onClick={submit}>
