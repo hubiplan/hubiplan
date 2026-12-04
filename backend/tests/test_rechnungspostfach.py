@@ -87,7 +87,8 @@ class TestEineMail:
         assert item.content_type == "application/pdf" and item.data
         assert item.mail.skipped == [{"name": "anschreiben.pdf", "reason": "plain_pdf"}]
 
-    def test_bekannter_absender(self, club):
+    def test_bekannter_absender(self, club, settings):
+        settings.MAIL_AUTHSERV_ID = "mx.example.org"
         with tenant_context(club.pk):
             BusinessPartner.objects.create(
                 organization=club,
@@ -95,8 +96,32 @@ class TestEineMail:
                 is_supplier=True,
                 details={"email": "Buchhaltung@Lieferant.example.com"},
             )
-        incoming_mail.process_message(mail(address(club), [xml_part()]))
+        bestaetigt = "mx.example.org; dmarc=pass header.from=lieferant.example.com"
+        incoming_mail.process_message(
+            mail(address(club), [xml_part()], Authentication_Results=bestaetigt)
+        )
         assert invoices(club)[0].mail.sender_known
+
+    def test_gefaelschter_absender_gilt_nicht_als_bekannt(self, club, settings):
+        """Sicherheitsprüfung 04.12.2026, BE-H1: „Von“ allein reicht nicht."""
+        settings.MAIL_AUTHSERV_ID = "mx.example.org"
+        with tenant_context(club.pk):
+            BusinessPartner.objects.create(
+                organization=club,
+                name="Lieferant",
+                is_supplier=True,
+                details={"email": "Buchhaltung@Lieferant.example.com"},
+            )
+        # Ohne Ergebnis des eigenen Servers, mit fremdem oder mit fehlgeschlagenem Ergebnis
+        kopfzeilen = [
+            {},
+            {"Authentication_Results": "mx.angreifer.example; dmarc=pass"},
+            {"Authentication_Results": "mx.example.org; dmarc=fail"},
+        ]
+        for nummer, kopf in enumerate(kopfzeilen):
+            raw = mail(address(club), [xml_part()], message_id=f"<f{nummer}@x.example>", **kopf)
+            incoming_mail.process_message(raw)
+        assert [m.sender_known for m in mails(club)] == [False, False, False]
 
     def test_ohne_e_rechnung_bleibt_als_hinweis(self, c, club):
         raw = mail(address(club), [pdf_part(simple_pdf())])

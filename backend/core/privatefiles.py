@@ -60,9 +60,10 @@ class _StoredFile(File):
     """Datei aus dem privaten Speicher, im Klartext gelesen. ``open()`` nach dem
     Schließen öffnet sie wieder über den Speicher (nie die verschlüsselte Datei direkt)."""
 
-    def __init__(self, storage, name):
+    def __init__(self, storage, name, org_id: int | None = None):
         self._storage = storage
-        super().__init__(storage._open_plain(name), name)
+        self._org_id = org_id
+        super().__init__(storage._open_plain(name, org_id), name)
 
     def open(self, mode=None, *args, **kwargs):
         if mode and any(c in mode for c in "wa+"):
@@ -70,7 +71,7 @@ class _StoredFile(File):
         if not self.closed:
             self.seek(0)
         else:
-            self.file = self._storage._open_plain(self.name)
+            self.file = self._storage._open_plain(self.name, self._org_id)
         return self
 
 
@@ -84,10 +85,14 @@ class EncryptedStorage(FileSystemStorage):
             raise ValueError(gettext("Private Dateien nur über save() schreiben."))
         return _StoredFile(self, name)
 
-    def _open_plain(self, name):
+    def open_for(self, name, org_id: int | None):
+        """Wie ``open()``, prüft aber, dass der Schlüssel dem Verein ``org_id`` gehört."""
+        return _StoredFile(self, name, org_id)
+
+    def _open_plain(self, name, org_id: int | None = None):
         raw = open(self.path(name), "rb")
         try:
-            return crypto.open_plain(raw)
+            return crypto.open_plain(raw, org_id)
         except Exception:
             raw.close()
             raise
@@ -136,6 +141,34 @@ def org_id_of(instance) -> int | None:
 
 
 class PrivateFieldFile(FieldFile):
+    """Gelesen wird nur mit einem Schlüssel des Vereins, dem der Datensatz gehört: Ein
+    untergeschobener Dateiname eines anderen Vereins wird nicht entschlüsselt
+    (Sicherheitsprüfung 04.12.2026, BE-H2, wie H-08 für Felder)."""
+
+    def _open_stored(self):
+        storage = self.storage
+        if isinstance(storage, EncryptedStorage):
+            return storage.open_for(self.name, org_id_of(self.instance))
+        return storage.open(self.name, "rb")
+
+    def _get_file(self):
+        self._require_file()
+        if getattr(self, "_file", None) is None:
+            self._file = self._open_stored()
+        return self._file
+
+    file = property(_get_file, FieldFile._set_file, FieldFile._del_file)
+
+    def open(self, mode="rb"):
+        self._require_file()
+        if getattr(self, "_file", None) is None:
+            if mode and any(c in mode for c in "wa+"):
+                raise ValueError(gettext("Private Dateien nur über save() schreiben."))
+            self.file = self._open_stored()
+        else:
+            self.file.open(mode)
+        return self
+
     def save(self, name, content, save=True):
         org_id = org_id_of(self.instance)
         with crypto.owner(org_id):

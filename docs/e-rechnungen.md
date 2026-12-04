@@ -59,8 +59,11 @@ Ablauf (`billing/incoming_mail.py`, Celery-Job `erechnungen-postfach` jede Minut
   oder `Cc` mit der Domain des Postfachs. Mails an keine bekannte Kennung bleiben gelesen im
   Postfach und erscheinen nirgends.
 - Angenommen wird jeder Absender. Passt er zu keiner E-Mail-Adresse eines aktiven
-  Geschäftspartners, zeigt der Eingang **Absender unbekannt**; geprüft wird bei der fachlichen
-  Freigabe, die nichts auszahlt.
+  Geschäftspartners oder fehlt ein `dmarc=pass` des eigenen Mailservers (`MAIL_AUTHSERV_ID`, wie
+  beim Verteiler), zeigt der Eingang **Absender nicht bestätigt**; geprüft wird bei der
+  fachlichen Freigabe, die nichts auszahlt. Ohne `MAIL_AUTHSERV_ID` (etwa HestiaCP, dessen Exim
+  keinen eigenen `Authentication-Results`-Kopf schreibt) gilt kein Absender als bestätigt
+  (Sicherheitsprüfung 04.12.2026, BE-H1).
 - XML-Anhänge und PDFs mit eingebettetem XML (ZUGFeRD/Factur-X) gehen nach der Virenprüfung
   denselben Weg wie das Hochladen: Original, Prüfung im Hintergrund, Dublettenschutz über den
   SHA-256 der Datei. Höchstens 10 Rechnungen und 15 MB je Datei, 25 MB je Mail. Dieselbe Mail

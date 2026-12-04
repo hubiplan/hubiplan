@@ -100,19 +100,22 @@ def check_owner(instance) -> None:
     seen = _seen.get()
     if not seen:
         return
-    org_id = holder = None
+    # Erst alle Werte dieser Zeile einsammeln: Das Nachladen des Inhabers unten baut selbst
+    # ein Objekt und darf ihre Einträge nicht vorher verbrauchen
+    found = []
     for field in instance._meta.concrete_fields:
         if not isinstance(field, EncryptedMixin):
             continue
         entry = seen.pop(field, None)
-        if entry is None or instance.__dict__.get(field.attname) is not entry[0]:
-            continue
-        if org_id is None:
-            if {"organization_id", "scope_id"} & instance.get_deferred_fields():
-                return
-            org_id = owner_org_id(instance)
-            if org_id is None:
-                return
+        if entry is not None and instance.__dict__.get(field.attname) is entry[0]:
+            found.append((field, entry))
+    if not found:
+        return
+    org_id = _owner_of_loaded(instance)
+    if org_id is None:
+        return
+    holder = None
+    for field, entry in found:
         key_holder = crypto.key_holder(entry[1])
         # Meist gehört der Schlüssel der Organisation selbst; nur sonst (Untereinheit) den
         # Inhaber nachschlagen
@@ -126,6 +129,28 @@ def check_owner(instance) -> None:
             raise crypto.DecryptionError(gettext("Verschlüsselter Wert ist verändert."))
         logger.warning("Wert in %s mit fremdem Schlüssel", field.model._meta.label)
         instance.__dict__[field.attname] = field._broken()
+
+
+def _owner_of_loaded(instance) -> int | None:
+    """Inhaber einer gerade geladenen Zeile, auch wenn ``only()``/``defer()`` ihn weggelassen
+    hat: dann eigens nachlesen statt die Prüfung auszulassen (Sicherheitsprüfung 04.12.2026,
+    BE-H2)."""
+    deferred = {"organization_id", "scope_id"} & instance.get_deferred_fields()
+    if not deferred or callable(getattr(instance, "encryption_org_id", None)):
+        return owner_org_id(instance)
+    names = [n for n in ("organization_id", "scope_id") if n in deferred]
+    row = type(instance)._base_manager.filter(pk=instance.pk).values_list(*names).first()
+    if row is None:
+        return None
+    for name, value in zip(names, row, strict=True):
+        instance.__dict__[name] = value
+    return owner_org_id(instance)
+
+
+def reset_seen() -> None:
+    """Gemerkte Schlüssel am Ende einer Anfrage verwerfen (Werte aus ``values()`` bleiben
+    sonst bis zur nächsten Anfrage desselben Threads liegen)."""
+    _seen.set(None)
 
 
 def install_owner_check() -> None:

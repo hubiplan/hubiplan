@@ -274,5 +274,20 @@ pruefe "  im Protokoll" "$(tail -n1 "$ZIEL.protokoll" | cut -d ' ' -f 3-)" "2027
 bash "$QUELLE_SKRIPT" "$ZIEL" > /dev/null 2>&1 || true
 pruefe "  nur einmal gemeldet" "$(grep -c abgebrochen "$ZIEL.protokoll")" 1
 
+# INFRA-M1 (Sicherheitsprüfung 04.12.2026): Ordner statt Datei im Auftragsordner blockieren
+# das Selbstupdate nicht dauerhaft
+rm -rf "$T/auftrag/ergebnis" "$T/auftrag.root/auftrag.laeuft" "$T/auftrag/auftrag.laeuft"
+mkdir -p "$T/auftrag/ergebnis/tief" "$T/auftrag/rueckweg"
+ln -s "$T/opfer" "$T/auftrag/ergebnis/tief/verweis"
+echo "version=2027.1.2" > "$T/auftrag/auftrag"
+bash "$QUELLE_SKRIPT" "$ZIEL" > /dev/null 2>&1 || true
+pruefe "Ordner „ergebnis“: Ergebnis trotzdem abgelegt" "$([ -f "$T/auftrag/ergebnis" ] && echo ja || echo nein)" ja
+pruefe "  fremde Datei unverändert" "$(cat "$T/opfer")" geheim
+pruefe "  Auftrag erledigt" "$([ -e "$T/auftrag.root/auftrag.laeuft" ] && echo offen || echo erledigt)" erledigt
+pruefe "  keine Reste im root-Ordner" "$(find "$T/auftrag.root" -maxdepth 1 -name 'weg.*' -o -maxdepth 1 -name 'ergebnis.*' | wc -l)" 0
+ZAHL="$(grep -c abgebrochen "$ZIEL.protokoll")"
+bash "$QUELLE_SKRIPT" "$ZIEL" > /dev/null 2>&1 || true
+pruefe "  nächster Lauf meldet keinen Abbruch" "$(grep -c abgebrochen "$ZIEL.protokoll")" "$ZAHL"
+
 [ "$FEHLER" = 0 ] || { echo "Aktualisierer: Fehler" >&2; exit 1; }
 echo "Aktualisierer: ok"

@@ -323,7 +323,9 @@ class EmailConfirmView(APIView):
             .filter(used_at__isnull=True, expires_at__gt=timezone.now())
             .first()
         )
-        if change is None:
+        # Ein inzwischen gesperrtes Konto ändert seine Adresse nicht mehr (Sicherheitsprüfung
+        # 04.12.2026, BE-L1)
+        if change is None or not change.user.is_active:
             return Response(
                 {"detail": gettext("Der Link ist ungültig, abgelaufen oder schon benutzt.")},
                 status=404,

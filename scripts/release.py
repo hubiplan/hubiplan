@@ -166,6 +166,16 @@ def entwurf(args: argparse.Namespace) -> None:
                 else "> **No way back via deploy/zurueck.sh – make a backup first.**",
                 "",
             ]
+        # Marke für das Selbstupdate (docs/releases.md, „Schritte von Hand“); fehlte bisher,
+        # sodass die Sperre im Aktualisierer nie griff (Sicherheitsprüfung 04.12.2026, INFRA-L1)
+        for nr, schritt in von_hand:
+            zeilen.append(
+                f"> **Von Hand nötig:** {schritt} (#{nr})"
+                if sprache == "de"
+                else f"> **Manual step needed:** {schritt} (#{nr})"
+            )
+        if von_hand:
+            zeilen.append("")
         for art, (titel_de, titel_en) in ARTEN.items():
             punkte = gruppen[sprache].get(art)
             if punkte:

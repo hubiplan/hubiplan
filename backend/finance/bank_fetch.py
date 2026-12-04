@@ -205,6 +205,9 @@ def proceed(org, task: BankTask, user, pin: str, tan: str) -> dict:
                 "expired",
                 gettext("Der Vorgang ist abgelaufen oder beendet. Bitte neu beginnen."),
             )
+        # Ruht der Zugang inzwischen (Fehlversuche in einem anderen Vorgang), geht auch die
+        # Fortsetzung nicht mehr an die Bank (Sicherheitsprüfung 04.12.2026, BE-L1)
+        _check_lock(access, confirm_retry=True)
         way = bankweg.get(access.way)
         try:
             step = way.resume(access, pin, task.dialog, tan)

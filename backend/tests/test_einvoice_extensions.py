@@ -240,6 +240,32 @@ def test_hybrid_never_publishes_failed_conversion(c, base, payload, monkeypatch,
         assert not InvoiceHybridArtifact.objects.exists()
 
 
+def test_hybrid_ersetzt_unvollstaendige_zeile(c, base, payload, monkeypatch, club):
+    """Sicherheitsprüfung 04.12.2026, BE-M5: Eine Zeile ohne Dateien (abgebrochene
+    Erzeugung) wird nicht ausgeliefert, sondern beim nächsten Aufruf ersetzt."""
+    item = issued(c, base, payload)
+    monkeypatch.setattr(
+        hybrid, "convert", Mock(return_value=(b"%PDF-1.7 erfunden", b"<x/>", b"<r/>", b"<p/>"))
+    )
+    with tenant_context(club.pk):
+        invoice = Invoice.objects.get(pk=item["id"])
+        InvoiceHybridArtifact.objects.create(
+            organization=club,
+            invoice=invoice,
+            document="invoice",
+            sha256="0" * 64,
+            xml_sha256="0" * 64,
+            source_sha256="0" * 64,
+        )
+        row = hybrid.create(invoice, "invoice")
+        assert row.pdf and InvoiceHybridArtifact.objects.count() == 1
+        with row.pdf.open("rb") as stream:
+            assert stream.read() == b"%PDF-1.7 erfunden"
+        # Vollständig: bleibt, wie er ist
+        assert hybrid.create(invoice, "invoice").pk == row.pk
+        assert hybrid.convert.call_count == 1
+
+
 def test_extension_actions_require_write_rights_and_scope(api, c, base, payload, club, orgs):
     item = issued(c, base, payload)
     reader = make_user("invoice-reader@example.org")

@@ -15,8 +15,9 @@ Celery-Job holt das Postfach jede Minute ab:
   nächsten Abruf wieder dran.
 
 Angenommen wird jeder Absender (Ralf 10.11.2026). Passt er zu keiner E-Mail-Adresse
-eines Geschäftspartners, zeigt der Rechnungseingang das deutlich an; geprüft wird bei der
-fachlichen Freigabe.
+eines Geschäftspartners oder hat der eigene Mailserver die Herkunft nicht bestätigt
+(``MAIL_AUTHSERV_ID``, ``dmarc=pass``), zeigt der Rechnungseingang das deutlich an; geprüft
+wird bei der fachlichen Freigabe.
 """
 
 from __future__ import annotations
@@ -40,6 +41,7 @@ from django.utils import timezone
 from core import virenscan
 from core.einzeln import lock
 from core.imap import size_of
+from core.mailherkunft import dmarc_passed
 from core.tenancy import rls_bypass, tenant_context
 from finance import einvoice
 from organizations.models import Organization
@@ -191,10 +193,13 @@ def spam_flagged(msg: EmailMessage) -> bool:
     return flag == "yes" or status.startswith("yes")
 
 
-def _known_sender(org, sender: str) -> bool:
+def _known_sender(org, sender: str, msg: EmailMessage) -> bool:
+    """Absender gehört zu einem Geschäftspartner, und der eigene Mailserver hat die Herkunft
+    bestätigt (``dmarc=pass``, wie beim Verteiler). Die Zeile „Von“ allein kann jeder
+    fälschen (Sicherheitsprüfung 04.12.2026, BE-H1)."""
     from .incoming_partner import known_sender
 
-    return known_sender(org, sender)
+    return dmarc_passed(msg) and known_sender(org, sender)
 
 
 def _is_xml(name: str, content_type: str, data: bytes) -> bool:
@@ -251,10 +256,11 @@ def process_message(raw: bytes) -> str:
     from . import ermaessigung
 
     # Antwort mit Beitragsnachweis (persönliche Adresse +nw…, feeproofs/mail.py)
-    handled = ermaessigung.handle_mail(msg, recipient_addresses(msg))
-    if handled is not None:
+    addresses = recipient_addresses(msg)
+    handled = ermaessigung.handle_mail(msg, addresses)
+    org_ids = find_org_ids(addresses)
+    if handled is not None and not org_ids:
         return handled
-    org_ids = find_org_ids(recipient_addresses(msg))
     if not org_ids:
         logger.warning("Rechnungspostfach: Mail ohne bekannte Empfängeradresse bleibt liegen")
         return Result.KEEP
@@ -268,6 +274,10 @@ def process_message(raw: bytes) -> str:
             org = Organization.objects.get(pk=org_id)
         with tenant_context(org_id):
             results.append(_process_for(org, msg))
+    # Steht zusätzlich eine Nachweis-Adresse (+nw…) in der Mail, geht die Rechnung trotzdem
+    # in den Rechnungseingang (Sicherheitsprüfung 04.12.2026, BE-H1)
+    if handled is not None:
+        results.append(handled)
     return Result.KEEP if Result.KEEP in results else results[0]
 
 
@@ -286,7 +296,7 @@ def _process_for(org, msg: EmailMessage) -> str:
         "message_hash": message_hash,
         "sender": sender,
         "subject": subject,
-        "sender_known": _known_sender(org, sender),
+        "sender_known": _known_sender(org, sender, msg),
     }
     if spam_flagged(msg):
         IncomingMail.objects.create(**entry, status=IncomingMail.Status.SPAM)
@@ -321,22 +331,20 @@ def _process_for(org, msg: EmailMessage) -> str:
 def reject_oversized(header: bytes) -> str:
     """Zu große Mail nur anhand ihres Kopfs als Hinweis eintragen; sie bleibt liegen."""
     msg = BytesParser(policy=policy.default).parsebytes(header, headersonly=True)
-    org_id = find_org_id(recipient_addresses(msg))
-    if org_id is None:
-        return Result.KEEP
-
-    with rls_bypass():
-        org = Organization.objects.get(pk=org_id)
-    with tenant_context(org_id):
-        sender = parseaddr(str(msg.get("From", "") or ""))[1].strip().lower()[:254]
-        IncomingMail.objects.create(
-            organization=org,
-            sender=sender,
-            subject=re.sub(r"\s+", " ", str(msg.get("Subject", "") or "")).strip()[:300],
-            sender_known=_known_sender(org, sender),
-            status=IncomingMail.Status.ERROR,
-            skipped=[{"name": "", "reason": "mail_too_big"}],
-        )
+    # Jede adressierte Einheit bekommt den Hinweis, nicht nur die erste (BE-H1)
+    for org_id in find_org_ids(recipient_addresses(msg)):
+        with rls_bypass():
+            org = Organization.objects.get(pk=org_id)
+        with tenant_context(org_id):
+            sender = parseaddr(str(msg.get("From", "") or ""))[1].strip().lower()[:254]
+            IncomingMail.objects.create(
+                organization=org,
+                sender=sender,
+                subject=re.sub(r"\s+", " ", str(msg.get("Subject", "") or "")).strip()[:300],
+                sender_known=_known_sender(org, sender, msg),
+                status=IncomingMail.Status.ERROR,
+                skipped=[{"name": "", "reason": "mail_too_big"}],
+            )
     return Result.KEEP
 
 

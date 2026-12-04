@@ -159,8 +159,11 @@ export function DraftEditor({
     const win = window.open('', '_blank')
     if (await auto.flush()) {
       const url = circularApi.lettersUrl(base, initial.id, true)
-      if (win) win.location.href = url
-      else window.location.assign(url)
+      if (win) {
+        // Neues Fenster ohne Rückgriff auf diese Seite (Sicherheitsprüfung 04.12.2026, FE-L1)
+        win.opener = null
+        win.location.href = url
+      } else window.location.assign(url)
     } else {
       win?.close()
       setNotice({

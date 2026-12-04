@@ -16,6 +16,7 @@ import hashlib
 import hmac
 import json
 import logging
+import time
 import urllib.parse
 from dataclasses import dataclass
 
@@ -26,6 +27,7 @@ from django.utils.translation import gettext, gettext_noop
 
 from core import change_context as tracking
 from core import safehttp
+from core.einzeln import lock
 from core.tenancy import rls_bypass
 from organizations.tree import subtree_ids
 
@@ -78,6 +80,10 @@ BATCH = 200
 FLAG_TTL = 300
 ANY_KEY = "partnerapi:hooks:any"
 RUN_KEY = "partnerapi:hooks:run"
+# Je Lauf (jede Minute) höchstens so lange zustellen und je Zugang höchstens so viele
+# Nachrichten: Ein langsames Ziel hält die anderen Vereine nicht auf (BE-M6)
+RUN_BUDGET_SECONDS = 45
+PER_ACCESS = 20
 MAX_URL = 500
 
 
@@ -288,70 +294,87 @@ def deliver_due() -> int:
     """Fällige Nachrichten zustellen (jede Minute). Liefert die Zahl der Erfolge."""
     from .auth import enabled_for
 
-    if not settings.PARTNER_API_ENABLED or not cache.add(RUN_KEY, 1, 55):
+    if not settings.PARTNER_API_ENABLED:
         return 0
-    sent = 0
-    try:
-        now = timezone.now()
-        with rls_bypass():
-            due = list(
-                WebhookDelivery.objects.filter(
-                    delivered_at__isnull=True, dropped_at__isnull=True, next_try_at__lte=now
-                )
-                .select_related("access", "access__organization", "access__unit")
-                .order_by("pk")[:BATCH]
-            )
-        failed: set[int] = set()
-        for delivery in due:
-            access = delivery.access
-            if access.pk in failed:
-                continue
-            gone = (
-                not access.webhook_url
-                or access.webhook_paused_at is not None
-                or not access.is_active
-                or not enabled_for(access.organization)
-                or delivery.event not in (access.webhook_events or [])
-            )
-            if gone or delivery.occurred_at < now - HOOK_KEEP:
-                _update(delivery, dropped_at=now)
-                continue
-            body = payload(
-                access,
-                delivery.delivery_id,
-                delivery.event,
-                delivery.object_ref,
-                delivery.occurred_at,
-            )
-            error = send(access, delivery.delivery_id, delivery.event, body)
-            now = timezone.now()
-            if not error:
-                sent += 1
-                _update(delivery, delivered_at=now, attempts=delivery.attempts + 1, last_error="")
-                _state(
-                    access,
-                    webhook_failing_since=None,
-                    webhook_last_ok_at=now,
-                    webhook_last_error="",
-                )
-                continue
-            failed.add(access.pk)
-            attempts = delivery.attempts + 1
-            _update(
-                delivery, attempts=attempts, last_error=error, next_try_at=_next_try(attempts, now)
-            )
-            since = access.webhook_failing_since or now
-            changes = {"webhook_failing_since": since, "webhook_last_error": error}
-            if since <= now - HOOK_PAUSE_AFTER:
-                changes["webhook_paused_at"] = now
-            _state(access, **changes)
-            if "webhook_paused_at" in changes:
-                from . import notify
+    # Sitzungssperre der Datenbank statt Cache-Sperre mit 55 Sekunden: gilt, solange der Lauf
+    # dauert, und niemand löscht eine fremde (Sicherheitsprüfung 04.12.2026, BE-M6)
+    with lock(RUN_KEY) as locked:
+        if not locked:
+            return 0
+        return _deliver_due_locked(enabled_for)
 
-                forget_flags(access.organization_id)
-                notify.webhook_paused(access)
-    finally:
-        cache.delete(RUN_KEY)
+
+def _deliver_due_locked(enabled_for) -> int:
+    sent = 0
+    stop_at = time.monotonic() + RUN_BUDGET_SECONDS
+    now = timezone.now()
+    with rls_bypass():
+        due = list(
+            WebhookDelivery.objects.filter(
+                delivered_at__isnull=True, dropped_at__isnull=True, next_try_at__lte=now
+            )
+            .select_related("access", "access__organization", "access__unit")
+            .order_by("pk")[:BATCH]
+        )
+    failed: set[int] = set()
+    per_access: dict[int, int] = {}
+    # Reihum je Zugang statt der Reihe nach: erst die erste fällige Nachricht jedes Zugangs,
+    # dann die zweite usw.
+    rank: dict[int, int] = {}
+    for delivery in due:
+        rank[delivery.pk] = per_access.get(delivery.access_id, 0)
+        per_access[delivery.access_id] = rank[delivery.pk] + 1
+    due.sort(key=lambda d: (rank[d.pk], d.pk))
+    per_access.clear()
+    for delivery in due:
+        access = delivery.access
+        if access.pk in failed or per_access.get(access.pk, 0) >= PER_ACCESS:
+            continue
+        if time.monotonic() >= stop_at:
+            break  # Rest im nächsten Lauf
+        per_access[access.pk] = per_access.get(access.pk, 0) + 1
+        gone = (
+            not access.webhook_url
+            or access.webhook_paused_at is not None
+            or not access.is_active
+            or not enabled_for(access.organization)
+            or delivery.event not in (access.webhook_events or [])
+        )
+        if gone or delivery.occurred_at < now - HOOK_KEEP:
+            _update(delivery, dropped_at=now)
+            continue
+        body = payload(
+            access,
+            delivery.delivery_id,
+            delivery.event,
+            delivery.object_ref,
+            delivery.occurred_at,
+        )
+        error = send(access, delivery.delivery_id, delivery.event, body)
+        now = timezone.now()
+        if not error:
+            sent += 1
+            _update(delivery, delivered_at=now, attempts=delivery.attempts + 1, last_error="")
+            _state(
+                access,
+                webhook_failing_since=None,
+                webhook_last_ok_at=now,
+                webhook_last_error="",
+            )
+            continue
+        failed.add(access.pk)
+        attempts = delivery.attempts + 1
+        _update(delivery, attempts=attempts, last_error=error, next_try_at=_next_try(attempts, now))
+        since = access.webhook_failing_since or now
+        changes = {"webhook_failing_since": since, "webhook_last_error": error}
+        if since <= now - HOOK_PAUSE_AFTER:
+            changes["webhook_paused_at"] = now
+        _state(access, **changes)
+        if "webhook_paused_at" in changes:
+            from . import notify
+
+            forget_flags(access.organization_id)
+            notify.webhook_paused(access)
     return sent
 
 

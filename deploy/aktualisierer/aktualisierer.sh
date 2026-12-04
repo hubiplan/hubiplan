@@ -52,6 +52,10 @@ PRIVAT="$DIR.root"
 AUFTRAG="$PRIVAT/auftrag.laeuft"
 SPERRE="$ZIEL.sperre"
 privat_pruefen() {
+    if [ -L "$DIR" ] || [ ! -d "$DIR" ]; then
+        echo "Abbruch: $DIR ist kein Ordner." >&2
+        exit 1
+    fi
     if [ -L "$PRIVAT" ] || { [ -e "$PRIVAT" ] && [ ! -d "$PRIVAT" ]; }; then
         echo "Abbruch: $PRIVAT ist kein Ordner." >&2
         exit 1
@@ -65,10 +69,32 @@ privat_pruefen() {
     fi
 }
 
-# Datei aus PRIVAT in den Auftragsordner legen: rename ersetzt einen Symlink, folgt ihm nicht
+# Eintrag im Auftragsordner entfernen, ohne einem Symlink zu folgen. Ein Ordner, den das
+# Backend dort an die Stelle einer Datei gelegt hat, wandert erst in den Ordner nur für root
+# und wird dort gelöscht (Sicherheitsprüfung 04.12.2026, INFRA-M1).
+wegraeumen() {
+    local ziel="$DIR/$1" weg
+    [ -e "$ziel" ] || [ -L "$ziel" ] || return 0
+    if [ -d "$ziel" ] && [ ! -L "$ziel" ]; then
+        weg="$(mktemp -d "$PRIVAT/weg.XXXXXX")"
+        mv -T "$ziel" "$weg/eintrag" || true
+        rm -rf "$weg"
+    else
+        rm -f "$ziel"
+    fi
+}
+
+# Datei aus PRIVAT in den Auftragsordner legen: rename ersetzt einen Symlink, folgt ihm nicht;
+# ein Ordner gleichen Namens blockiert es nicht
 ablegen() {
     chmod 644 "$1"
-    mv -fT "$1" "$DIR/$2"
+    if [ -d "$DIR/$2" ] && [ ! -L "$DIR/$2" ]; then
+        wegraeumen "$2"
+    fi
+    mv -fT "$1" "$DIR/$2" || {
+        rm -f "$1"
+        return 1
+    }
 }
 
 ergebnis() {
@@ -80,10 +106,17 @@ ergebnis() {
         echo "zeit=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
         echo "text=${text//$'\n'/ }"
     } > "$neu"
-    ablegen "$neu" ergebnis
+    # Auch wenn das Ergebnis nicht abgelegt werden kann: Der Auftrag gilt als erledigt, sonst
+    # meldete jeder folgende Lauf einen abgebrochenen (INFRA-M1)
+    local abgelegt=0
+    ablegen "$neu" ergebnis || abgelegt=1
     # „laeuft“ ist ein Zwischenstand; der Auftrag bleibt dabei übernommen
-    [ "$status" = laeuft ] || rm -rf "$AUFTRAG" "$DIR/auftrag.laeuft" || true
+    if [ "$status" != laeuft ]; then
+        rm -rf "$AUFTRAG" || true
+        wegraeumen auftrag.laeuft || true
+    fi
     echo "$status: $text"
+    return "$abgelegt"
 }
 fehler() {
     ergebnis fehler "$1"
@@ -156,7 +189,8 @@ version_von() {
 }
 # Rückweg für HUBIplan sichtbar machen (Datei „rueckweg“) oder zurücknehmen
 rueckweg_weg() {
-    rm -f "$PRIVAT/rueckweg" "$DIR/rueckweg"
+    rm -f "$PRIVAT/rueckweg"
+    wegraeumen rueckweg
 }
 
 # --- Zurück zur Fassung vor dem letzten Selbstupdate (§7) ---------------------------------

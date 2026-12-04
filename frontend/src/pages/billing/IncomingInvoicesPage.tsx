@@ -110,7 +110,7 @@ export function IncomingInvoicesPage({ canEdit }: { canEdit: boolean }) {
                     {item.mail && !item.mail.sender_known && (
                       <>
                         {' '}
-                        <span className="badge">{t('Absender unbekannt')}</span>
+                        <span className="badge">{t('Absender nicht bestätigt')}</span>
                       </>
                     )}
                     {item.iban_changed && !item.booking && (
@@ -213,7 +213,7 @@ function IncomingDetail({
       {value.mail && !value.mail.sender_known && (
         <Alert kind="info">
           {t(
-            'Der Absender der Mail passt zu keinem Geschäftspartner. Prüfe vor der Freigabe besonders Rechnungssteller und Bankverbindung.',
+            'Der Absender der Mail ist nicht bestätigt: Er passt zu keinem Geschäftspartner, oder der Mailserver konnte die Herkunft nicht prüfen (Absenderadressen lassen sich fälschen). Prüfe vor der Freigabe besonders Rechnungssteller und Bankverbindung.',
           )}
         </Alert>
       )}

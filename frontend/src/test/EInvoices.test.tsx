@@ -213,7 +213,7 @@ describe('E-Rechnungseingang', () => {
     expect(await screen.findByText('rechnung+abc234defg@example.org')).toBeInTheDocument()
     expect(await screen.findByText('Keine E-Rechnung im Anhang')).toBeInTheDocument()
     expect(screen.getByText('brief.pdf (PDF ohne E-Rechnung)')).toBeInTheDocument()
-    expect(screen.getByText('Absender unbekannt')).toBeInTheDocument()
+    expect(screen.getByText('Absender nicht bestätigt')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Erledigt' }))
     expect(calls.some((call) => call.key.endsWith('/mails/6/dismiss/'))).toBe(true)
     expect(await screen.findByRole('button', { name: 'RE-1' })).toBeInTheDocument()
@@ -221,7 +221,7 @@ describe('E-Rechnungseingang', () => {
     await user.click(screen.getByRole('button', { name: 'RE-1' }))
     expect(
       screen.getByText(
-        'Der Absender der Mail passt zu keinem Geschäftspartner. Prüfe vor der Freigabe besonders Rechnungssteller und Bankverbindung.',
+        'Der Absender der Mail ist nicht bestätigt: Er passt zu keinem Geschäftspartner, oder der Mailserver konnte die Herkunft nicht prüfen (Absenderadressen lassen sich fälschen). Prüfe vor der Freigabe besonders Rechnungssteller und Bankverbindung.',
       ),
     ).toBeInTheDocument()
   })
