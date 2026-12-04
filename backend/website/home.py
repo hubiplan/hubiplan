@@ -280,6 +280,20 @@ PALETTE_BG = re.compile(r"^p[0-9]$")
 # Verlauf aus Einstellungen › Erscheinungsbild als Hintergrund (Ralf 10.11.2026)
 GRADIENT_BG = re.compile(r"^g[01]$")
 WIDTHS = ("content", "text", "full")
+# Aussehen eines Abschnitts (Konzept webseite-individueller W1/W2, Ralf 04.12.2026): Galerie
+# „Aussehen“ im Abschnittsdialog. ``flat`` ist der bisherige Stand (Hintergrund aus ``bg``);
+# ``card`` und ``highlight`` heben den Abschnitt als Karte hervor, ``photo`` legt ein Bild aus
+# der Bilderverwaltung hinter den Text (immer abgedunkelt, Kontrast nicht abschaltbar).
+# Gespeichert werden nur Abweichungen vom Standard (erste Stufe).
+LOOKS = ("flat", "card", "highlight", "photo")
+ALIGNS = ("left", "center")
+SPACES = ("normal", "compact", "generous")
+# Kante zum nächsten Abschnitt: nur bei Farbe, Verlauf oder Bild
+EDGES = ("straight", "slant", "wave")
+PHOTO_FOCUS = ("center", "top", "bottom")
+# Arten, die selbst ein großes Bild sind oder immer oben stehen: kein Bild dahinter
+NO_PHOTO = {"carousel", "banner", "cover", "images", "album", "albums"}
+LOOK_FIELDS = ("look", "align", "space", "edge", "photo", "focus")
 COLUMNS = ("main", "side")
 # Zeitung: diese Bausteine standen bisher fest in der rechten Spalte
 SIDE_DEFAULT = {
@@ -352,17 +366,45 @@ def _layout(item: dict, key_or_kind: str) -> dict:
     width = item.get("width")
     column = item.get("column")
     extra = {"mark": mark} if (mark := _mark(item.get("mark"))) is not None else {}
-    return {
-        **extra,
-        "bg": bg
+    bg = (
+        bg
         if bg in BACKGROUNDS
         or (isinstance(bg, str) and (PALETTE_BG.match(bg) or GRADIENT_BG.match(bg)))
-        else "none",
+        else "none"
+    )
+    extra.update(_look_fields(item, key_or_kind, bg))
+    return {
+        **extra,
+        "bg": bg,
         "width": width if width in WIDTHS else "content",
         "column": column
         if column in COLUMNS
         else ("side" if key_or_kind in SIDE_DEFAULT else "main"),
     }
+
+
+def _look_fields(item: dict, key_or_kind: str, bg: str) -> dict:
+    """Aussehen aus der Galerie (W1/W2): nur bekannte, vom Standard abweichende Stufen."""
+    result = {}
+    look = item.get("look")
+    if look in LOOKS[1:] and not (look == "photo" and key_or_kind in NO_PHOTO):
+        result["look"] = look
+    for field, choices in (("align", ALIGNS), ("space", SPACES)):
+        if item.get(field) in choices[1:]:
+            result[field] = item[field]
+    if result.get("look") == "photo":
+        photo = item.get("photo")
+        if isinstance(photo, int) and not isinstance(photo, bool) and photo > 0:
+            result["photo"] = photo
+        if item.get("focus") in PHOTO_FOCUS[1:]:
+            result["focus"] = item["focus"]
+    # Eine Kante gibt es nur an einer Fläche in Farbe, Verlauf oder mit Bild
+    colored = result.get("look") == "photo" or (
+        result.get("look") is None and bg not in BACKGROUNDS
+    )
+    if colored and item.get("edge") in EDGES[1:]:
+        result["edge"] = item["edge"]
+    return result
 
 
 def clean_days(value) -> int | None:
@@ -1039,6 +1081,7 @@ def validate(value, website, builtin_keys, default_off, kinds=KINDS) -> list[dic
                     ).format(x0=limit)
                 )
     marks = {m for v in value if isinstance(m := _mark(v.get("mark")), int)}
+    marks |= {v["photo"] for v in value if isinstance(v.get("photo"), int)}
     refs = references(website) if (custom or marks) and website is not None else None
     result = normalize(value, builtin_keys, default_off, kinds)
     for item in result:
@@ -1047,6 +1090,10 @@ def validate(value, website, builtin_keys, default_off, kinds=KINDS) -> list[dic
             refs is None or item["mark"] not in refs["images"]
         ):
             del item["mark"]
+        if isinstance(item.get("photo"), int) and (
+            refs is None or item["photo"] not in refs["images"]
+        ):
+            del item["photo"]
     for item in result:
         if "kind" in item:
             if refs is None:
@@ -1064,6 +1111,8 @@ def image_ids(sections: list[dict]) -> set[int]:
     for s in sections:
         if s.get("on") and isinstance(s.get("mark"), int):
             ids.add(s["mark"])
+        if s.get("on") and isinstance(s.get("photo"), int):
+            ids.add(s["photo"])
         if not s.get("on") or "kind" not in s:
             continue
         data = s["data"]
@@ -1123,6 +1172,11 @@ def resolve(
     result = []
     for s in sections:
         layout = {"key": s["key"], "bg": s["bg"], "width": s["width"], "column": s["column"]}
+        for field in ("look", "align", "space", "edge", "focus"):
+            if field in s:
+                layout[field] = s[field]
+        if s.get("look") == "photo" and isinstance(s.get("photo"), int) and s["photo"] in images:
+            layout["photo"] = images[s["photo"]]
         mark = s.get("mark")
         if mark == MARK_LOGO:
             layout["mark"] = MARK_LOGO
@@ -1165,6 +1219,7 @@ def skeleton(sections) -> list[tuple]:
             s.get("width"),
             s.get("column"),
             s.get("mark"),
+            *(s.get(f) for f in LOOK_FIELDS),
         )
         for s in sections
         if isinstance(s, dict)
@@ -1297,6 +1352,8 @@ def remap(value, get) -> list:
     for item in value:
         if isinstance(item, dict) and isinstance(item.get("mark"), int):
             item = {**item, "mark": one("website.websiteimage", item["mark"])}
+        if isinstance(item, dict) and isinstance(item.get("photo"), int):
+            item = {**item, "photo": one("website.websiteimage", item["photo"])}
         if not isinstance(item, dict) or not isinstance(item.get("data"), dict):
             result.append(item)
             continue

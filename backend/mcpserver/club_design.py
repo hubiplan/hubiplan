@@ -419,6 +419,13 @@ LOOK = {
     "tage": "days",
     # Webseite #123: Wasserzeichen hinter Abschnitten mit Hintergrund
     "wasserzeichen": "mark",
+    # Aussehen aus der Galerie (Konzept webseite-individueller W1/W2)
+    "aussehen": "look",
+    "ausrichtung": "align",
+    "abstand": "space",
+    "kante": "edge",
+    "hintergrundbild": "photo",
+    "bildausschnitt": "focus",
     # Webseite #122: Text auf dem randlosen Titelfoto (nur fester Bereich „carousel“)
     "titelzeilen": "title",
     "oberzeile": "kicker",
@@ -579,6 +586,13 @@ def _home_options(args: dict, ctx: ClubContext) -> str:
             "tage": "nur fester Bereich „results“: " + DAYS_HINT,
             "wasserzeichen": 'null, "logo" (Wappen) oder Bildnummer; nur bei Hintergrund, '
             "groß und zart rechts angeschnitten",
+            "aussehen": "flat (Hintergrund wie gewählt), card (Karte), highlight (hervorgehoben), "
+            "photo (Bild dahinter, immer abgedunkelt; nicht bei Banner, Bildern, Alben, Titelbild)",
+            "ausrichtung": "left, center",
+            "abstand": "normal, compact, generous",
+            "kante": "straight, slant, wave; nur bei Hintergrundfarbe, Verlauf oder Bild",
+            "hintergrundbild": "Bildnummer, nur bei aussehen=photo",
+            "bildausschnitt": "center, top, bottom (nur bei aussehen=photo)",
             "titelzeilen": "nur fester Bereich „carousel“ und Stilregler hero_width=stage|full: "
             "bis zu 6 Zeilen (getrennt mit \\n), wechseln mit den Bildern",
             "oberzeile": "nur fester Bereich „carousel“: kleine Zeile über der Titelzeile",

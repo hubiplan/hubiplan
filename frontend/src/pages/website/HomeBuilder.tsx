@@ -2,7 +2,7 @@
 // Startseite aus Abschnitten zusammenstellen. Die festen Bausteine gibt es je einmal, eigene
 // Abschnitte (Text, Banner, Kacheln …) beliebig oft. Jeder Abschnitt hat Hintergrund und
 // Breite, im Design „Zeitung“ auch die Spalte. Alles landet im Entwurf der Gestaltung (G2).
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { HomeKind, HomeSection, SectionOptions, SectionSite } from '../../api/website.ts'
 import { confirmDialog } from '../../components/dialog.ts'
 import { Modal } from '../../components/Modal.tsx'
@@ -47,6 +47,7 @@ export function HomeBuilder({
   design,
   page = false,
   contentOnly = false,
+  open = null,
   onChange,
 }: {
   data: SectionOptions
@@ -58,6 +59,9 @@ export function HomeBuilder({
   page?: boolean
   /** F7: nur Inhalte vorhandener Abschnitte bearbeiten (Recht „Inhalte bearbeiten“) */
   contentOnly?: boolean
+  /** Klick in die Vorschau (webseite-individueller W3): diesen Abschnitt öffnen; ``n`` zählt
+   * hoch, damit auch ein zweiter Klick auf denselben Abschnitt ihn wieder öffnet */
+  open?: { key: string; n: number } | null
   onChange: (next: HomeSection[]) => void
 }) {
   const labels = data.home_labels ?? {}
@@ -68,6 +72,11 @@ export function HomeBuilder({
       )
     : []
   const [editing, setEditing] = useState<string | null>(null)
+  useEffect(() => {
+    // Nur Abschnitte, die es hier gibt (die Vorschau kann einen älteren Stand zeigen)
+    if (open && value.some((s) => s.key === open.key)) setEditing(open.key)
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [open?.n])
   // Neu gewählter Abschnitt: erst mit „Übernehmen“ Teil der Seite; Abbrechen verwirft ihn
   // (UX-Audit WS-17: kein leerer Abschnitt, kein Speichern vor der ersten Eingabe)
   const [pending, setPending] = useState<HomeSection | null>(null)

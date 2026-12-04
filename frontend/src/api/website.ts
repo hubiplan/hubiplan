@@ -376,6 +376,16 @@ export interface HomeSection {
   days?: number | null
   /** Wasserzeichen hinter einem Abschnitt mit Hintergrund (Webseite #123): Wappen oder Bildnummer */
   mark?: 'logo' | number | null
+  /** Aussehen aus der Galerie (Konzept webseite-individueller W1/W2): fehlt = „flat“, dann
+   * gilt der Hintergrund aus ``bg`` */
+  look?: 'flat' | 'card' | 'highlight' | 'photo'
+  align?: 'left' | 'center'
+  space?: 'normal' | 'compact' | 'generous'
+  /** Kante zum nächsten Abschnitt, nur bei Farbe, Verlauf oder Bild */
+  edge?: 'straight' | 'slant' | 'wave'
+  /** Bild dahinter (Bildnummer) und Bildausschnitt, nur bei look „photo“ */
+  photo?: number | null
+  focus?: 'center' | 'top' | 'bottom'
   /** Nur „Bilderkarussell“ (Webseite #122): Titelzeilen (eine je Zeile) und Oberzeile */
   title?: string
   kicker?: string

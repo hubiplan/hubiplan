@@ -80,9 +80,24 @@ Events and chronicle only appear when their area is switched on. Drag the sectio
 
 For “Current results”, **Results of a competition**, **Gallery overview** and **Latest posts**, **How long to show** sets how long something counts as current: **Always** or 3 to 365 days after the competition, the date of the album or the post. Running and provisional competitions stay; albums without a date are then left out. If nothing is current any more, the section disappears by itself.
 
-## Background, width and column
+## Look of a section
 
-For each section you choose the **Background** (**None**, **Light**, a palette colour or a gradient, each with a matching text colour) and the **Section width** (**Text width**, **Content width** or **Full width**). In the “Newspaper” design, **Column** sets whether a section is in the **Main column** or the **Side column**. With a background you can add a **Watermark** behind it: the **Crest** or an **Image** from the image library, large, very faint and cropped on the right, for example a plain white heraldic animal on a transparent background; the text then stays on the left at reading width.
+Under **Look of the section** you click a small picture to choose how a section looks:
+
+- **Plain**: no background.
+- **Surface**: a light surface.
+- **Colour**: a palette colour or a gradient, each with a matching text colour. Below, under **Colour**, you pick the one you want.
+- **Card**: the section is set off as a box, with a border or shadow like the cards of the website.
+- **Highlighted**: a card with an edge in the club colour and a slightly larger heading, for example for the next festival.
+- **Image behind**: an image from the image library behind the text, with **Image crop** top, middle or bottom. The image is always darkened so the text on it stays easy to read; a little more with “Higher contrast”. Banners, images, albums and the cover image do not offer this, as they are images themselves.
+
+With **Surface** and **Colour** you can add a **Watermark** behind it: the **Crest** or an **Image** from the image library, large, very faint and cropped on the right, for example a plain white heraldic animal on a transparent background; the text then stays on the left at reading width.
+
+Under **More: width, alignment, spacing** are the less common settings: **Section width** (**Text width**, **Content width** or **Full width**), **Content alignment** (**left** or **centre**), **Spacing around the section** (**compact**, **normal** or **generous**) and, with a colour or image, the **Edge to the next section** (**straight**, **slanted** or **wave**). In the “Newspaper” design, **Column** there sets whether a section is in the **Main column** or the **Side column**.
+
+## Point at a section in the preview
+
+With **Show** above the preview, the website frames each section as you move over it. A click opens that section here for editing, so you do not have to look for it in the list first.
 
 For the “Image carousel” block you enter **Title lines on the cover photo (optional)** (one per line, at most six) and an **Overline (optional)**. They appear when **Width** is set to “in content width” or “edge to edge” under Fine-tuning › Title image and home page; several title lines change with the carousel images. In the “Newspaper” design, **Column** sets whether a section is in the **Main column** or the **Side column**.
 

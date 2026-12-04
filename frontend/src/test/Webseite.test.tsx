@@ -220,6 +220,8 @@ describe('Webseite', () => {
     await user.click(within(dialog).getByRole('button', { name: /^Text\s*Überschrift und Text/ }))
     const editor = await screen.findByRole('dialog', { name: 'Text' })
     await user.type(within(editor).getByLabelText('Überschrift (optional)'), 'Über uns')
+    // Breite steht unter „Mehr“ (Aussehen als Galerie, webseite-individueller W1)
+    await user.click(within(editor).getByText('Mehr: Breite, Ausrichtung, Abstand'))
     await user.click(within(editor).getByRole('button', { name: 'Volle Breite' }))
     await user.click(within(editor).getByRole('button', { name: 'Übernehmen' }))
     await waitFor(
