@@ -26,7 +26,7 @@ export function ClubOffersCard() {
     <section className="card card-wide">
       <h2>{t('Sammelanmeldungen beim Dachverband')}</h2>
       <p className="muted">
-        {t('Zu diesen Terminen von {name} meldet ihr eure Mitglieder gesammelt an.', {
+        {t('Zu diesen Terminen von {name} meldest du eure Mitglieder gesammelt an.', {
           name: data.federation,
         })}
       </p>

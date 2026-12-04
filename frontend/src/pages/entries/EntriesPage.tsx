@@ -189,10 +189,10 @@ function NewCall({
         <p className="muted">
           {v.internal
             ? t(
-                'Die Untereinheiten finden die Ausschreibung in ihrem Bereich unter „Meldungen“ und melden dort; ihr bestätigt im Eingang.',
+                'Die Untereinheiten finden die Ausschreibung in ihrem Bereich unter „Meldungen“ und melden dort; du bestätigst im Eingang.',
               )
             : t(
-                'Übertragt hier die Ausschreibung, die ihr per Brief oder Mail bekommen habt. Bei jährlichen Anlässen könnt ihr später die Ausschreibung des Vorjahres kopieren.',
+                'Übertrage hier die Ausschreibung, die du per Brief oder Mail bekommen hast. Bei jährlichen Anlässen kannst du später die Ausschreibung des Vorjahres kopieren.',
               )}
         </p>
         <div className="grid-3">

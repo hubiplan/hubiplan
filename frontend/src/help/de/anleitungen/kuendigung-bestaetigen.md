@@ -13,4 +13,4 @@ stichworte: [Kündigung, Austritt, Austrittsbestätigung, Mitgliederbereich]
 3. Schreibe bei Bedarf eine Antwort an das Mitglied.
 4. Klicke auf **Austritt bestätigen** oder auf **Ablehnen** und bestätige die Rückfrage.
 
-Beim Bestätigen trägt HUBIplan den Austritt mit dem Grund „Austritt“ ein; bis zum Austrittsdatum bleibt die Person Mitglied. Das Mitglied bekommt eine Austrittsbestätigung per Mail. Lehnt ihr ab, läuft die Mitgliedschaft weiter, und das Mitglied bekommt eure Antwort.
+Beim Bestätigen trägt HUBIplan den Austritt mit dem Grund „Austritt“ ein; bis zum Austrittsdatum bleibt die Person Mitglied. Das Mitglied bekommt eine Austrittsbestätigung per Mail. Lehnst du ab, läuft die Mitgliedschaft weiter, und das Mitglied bekommt eure Antwort.

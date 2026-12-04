@@ -55,7 +55,7 @@ export function TrophiesPage() {
       <PageHeader name={t('Wanderpokale')} />
       <p className="muted">
         {t(
-          'Ein Wanderpokal wechselt seine Inhaber. Ihr verknüpft ihn beim Wettbewerb unter „Einrichten“ › Auszeichnungen mit einem Platz; frühere Inhaber tragt ihr hier nach.',
+          'Ein Wanderpokal wechselt seine Inhaber. Du verknüpfst ihn beim Wettbewerb unter „Einrichten“ › Auszeichnungen mit einem Platz; frühere Inhaber trägst du hier nach.',
         )}
       </p>
       {error && <LoadError message={error} onRetry={reload} />}

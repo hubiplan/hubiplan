@@ -115,10 +115,10 @@ export function AccountsPage() {
         <p className="muted small">
           {hasMembers
             ? t(
-                'Ein Konto ist die Anmeldung einer Person. Hier stehen alle Konten mit Rollen in dieser Einheit und alle, die den Mitgliederbereich nutzen dürfen. Rollen besetzt ihr unter Mitglieder › Ämter, einzelne Konten bearbeitet ihr in der Mitgliederakte.',
+                'Ein Konto ist die Anmeldung einer Person. Hier stehen alle Konten mit Rollen in dieser Einheit und alle, die den Mitgliederbereich nutzen dürfen. Rollen besetzt du unter Mitglieder › Ämter, einzelne Konten bearbeitest du in der Mitgliederakte.',
               )
             : t(
-                'Ein Konto ist die Anmeldung einer Person. Hier stehen alle Konten mit Rollen in dieser Einheit. Rollen besetzt ihr weiter unten unter „Rolle besetzen“; gibt es zur E-Mail-Adresse noch kein Konto, wird eines angelegt.',
+                'Ein Konto ist die Anmeldung einer Person. Hier stehen alle Konten mit Rollen in dieser Einheit. Rollen besetzt du weiter unten unter „Rolle besetzen“; gibt es zur E-Mail-Adresse noch kein Konto, wird eines angelegt.',
               )}
         </p>
         <SelectField

@@ -1,6 +1,6 @@
 // Gemeinsame Helfer, Typen und Konstanten von MeetingsPage.
 import type { Meeting, MeetingStatus } from '../../api/meetings.ts'
-import { locale, t } from '../../i18n/index.ts'
+import { locale, t, tc } from '../../i18n/index.ts'
 import './meetings.css'
 
 export const ZONE = 'Europe/Berlin'
@@ -23,7 +23,7 @@ export function statusLabel(status: MeetingStatus) {
     held: t('durchgeführt'),
     minutes: t('Protokoll in Arbeit'),
     done: t('Protokoll freigegeben'),
-    cancelled: t('abgesagt'),
+    cancelled: tc('event-status', 'abgesagt'),
   }[status]
 }
 

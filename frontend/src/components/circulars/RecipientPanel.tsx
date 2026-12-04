@@ -108,7 +108,7 @@ function EventRecipients({
   const labels: [EventResponseFilter, string][] = [
     ['open', t('noch keine Rückmeldung')],
     ['yes', t('zugesagt')],
-    ['no', t('abgesagt')],
+    ['no', t('nicht dabei')],
   ]
   const chosen = filters.event_responses ?? []
   const toggle = (value: EventResponseFilter, on: boolean) =>

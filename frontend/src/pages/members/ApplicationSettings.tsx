@@ -332,7 +332,7 @@ function SettingsForm({
           {v.sepa !== 'off' && v.signature === 'none' && (
             <Alert kind="info">
               {t(
-                'Ohne Unterschrift erteilte Lastschriftmandate: Widerspricht ein Mitglied einer Lastschrift, kann die Bank ein unterschriebenes Mandat verlangen. Könnt ihr keines vorlegen, wird der Betrag bis zu 13 Monate lang zurückgebucht. Wer das nicht tragen möchte, stellt unten „Unterschrift nötig“ ein.',
+                'Ohne Unterschrift erteilte Lastschriftmandate: Widerspricht ein Mitglied einer Lastschrift, kann die Bank ein unterschriebenes Mandat verlangen. Kannst du keines vorlegen, wird der Betrag bis zu 13 Monate lang zurückgebucht. Wer das nicht tragen möchte, stellt unten „Unterschrift nötig“ ein.',
               )}
             </Alert>
           )}

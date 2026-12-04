@@ -278,7 +278,7 @@ export function FeedCard({
                   )
                 }
                 hint={t(
-                  'Kommentare stammen von anderen Personen. Zeigt sie nur, wenn ihr das verantworten könnt; „erst nach Freigabe“ ist sicherer. Ausschalten löscht alle gespeicherten Kommentare. Nach dem Einschalten den Kanal neu verbinden.',
+                  'Kommentare stammen von anderen Personen. Zeige sie nur, wenn du das verantworten kannst; „erst nach Freigabe“ ist sicherer. Ausschalten löscht alle gespeicherten Kommentare. Nach dem Einschalten den Kanal neu verbinden.',
                 )}
               >
                 <option value="off">{t('nicht zeigen')}</option>
@@ -460,7 +460,7 @@ function RedirectInfo({
         <div className="muted">
           <p>
             {t(
-              'Dieser Kanal nutzt noch die frühere Adresse, die in eurer Meta-App eingetragen ist. Ihr könnt auf die Vereinsadresse umstellen:',
+              'Dieser Kanal nutzt noch die frühere Adresse, die in eurer Meta-App eingetragen ist. Du kannst auf die Vereinsadresse umstellen:',
             )}{' '}
             <code className="break-all">{feed.unit_redirect_uri}</code>
           </p>

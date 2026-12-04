@@ -15,4 +15,4 @@ Einheitsdaten und Rollen haben getrennte Rechte. Mit Einstellungen „lesen“ s
 
 Unter „Wer hat welche Rolle?“ stehen die heutigen Inhaber je Rolle. Mit **Besetzen** gibst du eine Rolle an ein Mitglied, ohne Konto und ohne E-Mail; auf Wunsch endet dabei die Amtszeit des Vorgängers. Frühere Amtszeiten stehen unter Mitglieder › Ämter mit dem Filter Einheit. Hat inzwischen jemand anderes dieselbe Rolle geändert, meldet HUBIplan „Der Eintrag wurde inzwischen geändert. Bitte neu laden.“
 
-Mit eigenem Arbeitsbereich wählt ihr unter „Module für diese Einheit“, welche Module des Vereins die Untereinheit dort zusätzlich nutzt, etwa Steuern & Gemeinnützigkeit zur eigenen Kasse oder Social Media zur eigenen Webseite. Vorgabe ist: alle.
+Mit eigenem Arbeitsbereich wählst du unter „Module für diese Einheit“, welche Module des Vereins die Untereinheit dort zusätzlich nutzt, etwa Steuern & Gemeinnützigkeit zur eigenen Kasse oder Social Media zur eigenen Webseite. Vorgabe ist: alle.

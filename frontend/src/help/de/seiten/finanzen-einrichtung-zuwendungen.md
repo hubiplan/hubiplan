@@ -9,9 +9,9 @@ stichworte:
   [Freistellungsbescheid, Finanzamt, steuerbegünstigt, Zuwendungsbestätigung, Spenden bis 300 €]
 ---
 
-Hier tragt ihr ein, was auf jeder Zuwendungsbestätigung stehen muss. Ohne diese Angaben stellt HUBIplan keine Bestätigung aus.
+Hier trägst du ein, was auf jeder Zuwendungsbestätigung stehen muss. Ohne diese Angaben stellt HUBIplan keine Bestätigung aus.
 
-- **Art des Bescheids**, **Datum des Bescheids** und **Begünstigte Zwecke (wie im Bescheid)**: Übernehmt die Angaben wörtlich aus dem Bescheid des Finanzamts. HUBIplan zeigt, bis wann damit Bestätigungen möglich sind; danach tragt ihr den neuen Bescheid ein.
+- **Art des Bescheids**, **Datum des Bescheids** und **Begünstigte Zwecke (wie im Bescheid)**: Übernehmt die Angaben wörtlich aus dem Bescheid des Finanzamts. HUBIplan zeigt, bis wann damit Bestätigungen möglich sind; danach trägst du den neuen Bescheid ein.
 - **Unterschrift durch (Name)**: wer die Bestätigungen unterschreibt.
 
 ## Spenden bis 300 €

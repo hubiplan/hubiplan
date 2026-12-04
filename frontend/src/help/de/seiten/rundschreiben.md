@@ -6,7 +6,7 @@ routen: [/rundschreiben, /rundschreiben/brief, /rundschreiben/empfangen]
 stichworte: [Rundmail, Brief, Newsletter, Verteiler, Einladung]
 ---
 
-Rundschreiben gehen per E-Mail, als Brief oder in die App an Mitglieder, Vorstände oder die Inhaber bestimmter Rollen. Ihr wählt die Art: Offizielle Mitteilungen wie Einladungen bekommt jeder, von „Information“ können sich Mitglieder abmelden. Versandte Rundschreiben bleiben nachlesbar.
+Rundschreiben gehen per E-Mail, als Brief oder in die App an Mitglieder, Vorstände oder die Inhaber bestimmter Rollen. Du wählst die Art: Offizielle Mitteilungen wie Einladungen bekommt jeder, von „Information“ können sich Mitglieder abmelden. Versandte Rundschreiben bleiben nachlesbar.
 
 ## Organisationen und Haushalte
 
@@ -26,7 +26,7 @@ Für einen einzelnen Brief erzeugst du unter Rundschreiben › Brief eine Word-V
 
 Lädt jemand mit Terminrecht einen Verteiler im Mailprogramm zu einem Termin ein, etwa `vorstand@…` in Outlook, Thunderbird, im Nextcloud-Kalender oder am Handy, legt HUBIplan daraus einen Termin an. Wie beim Rundschreiben kommt zuerst ein Bestätigungslink; erst **Übernehmen und informieren** legt den Termin an und schickt den Empfängern des Verteilers eine Einladung mit Wann, Wo und Videolink. Im Kalender des Absenders steht der Verteiler danach auf „angenommen“.
 
-Der Termin ist bei Verteilern an Rolleninhaber „nur Vorstand“, sonst für Mitglieder sichtbar, nie öffentlich. Zu- und Absagen gibt es nur bei Mitgliederterminen. Ein Videolink aus der Einladung (Talk, Teams, Zoom, Jitsi) wird übernommen; steht keiner drin und ist **Videoraum anlegen, wenn die Einladung keinen Videolink hat** eingeschaltet, legt HUBIplan einen neuen Raum in Nextcloud Talk an. Änderungen und Absagen aus dem Mailprogramm kommen ebenso an. Mitgliederversammlungen mit Einberufung legt ihr weiter in HUBIplan an.
+Der Termin ist bei Verteilern an Rolleninhaber „nur Vorstand“, sonst für Mitglieder sichtbar, nie öffentlich. Zu- und Absagen gibt es nur bei Mitgliederterminen. Ein Videolink aus der Einladung (Talk, Teams, Zoom, Jitsi) wird übernommen; steht keiner drin und ist **Videoraum anlegen, wenn die Einladung keinen Videolink hat** eingeschaltet, legt HUBIplan einen neuen Raum in Nextcloud Talk an. Änderungen und Absagen aus dem Mailprogramm kommen ebenso an. Mitgliederversammlungen mit Einberufung legst du weiter in HUBIplan an.
 
 ## Listen
 

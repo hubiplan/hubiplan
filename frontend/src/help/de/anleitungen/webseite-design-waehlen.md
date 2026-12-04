@@ -15,6 +15,6 @@ stichworte: [Design, Farben, Aussehen, Layout, Vorschau]
 5. Prüfe die Vorschau auch mit **Handy** und **Tablet**.
 6. Klicke auf **Veröffentlichen**.
 
-Bis zum Veröffentlichen sehen Besucher den bisherigen Stand. Die Palette pflegt ihr unter Einstellungen › Erscheinungsbild.
+Bis zum Veröffentlichen sehen Besucher den bisherigen Stand. Die Palette pflegst du unter Einstellungen › Erscheinungsbild.
 
 ![Ausgangspunkt: Design und Farben der Webseite wählen](bild:webseite-design-waehlen)

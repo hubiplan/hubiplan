@@ -51,7 +51,7 @@ describe('Startseite der Verwaltung', () => {
     expect(await screen.findByText(/^(Guten Morgen|Guten Tag|Guten Abend), Petra$/)).toBeVisible()
     const summary = await screen.findByRole('list', { name: 'Kurzübersicht' })
     const links = within(summary).getAllByRole('link')
-    expect(links.map((l) => l.textContent)).toEqual(['2 Mitgliedsantrag', '1 Datenänderung'])
+    expect(links.map((l) => l.textContent)).toEqual(['Mitgliedsantrag 2', 'Datenänderung 1'])
     expect(links[1]).toHaveAttribute('href', '/mitglieder/anfragen/aenderungen')
   })
 })

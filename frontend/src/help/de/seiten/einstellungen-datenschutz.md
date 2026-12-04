@@ -7,4 +7,4 @@ siehe: [guide.privacy_request]
 stichworte: [Datenschutz, DSGVO, Datenschutzhinweise, Löschfristen]
 ---
 
-Hier pflegt ihr die Datenschutzhinweise eurer Einheit und Webseite. Ein Entwurf wird erst mit „Veröffentlichen“ öffentlich. Die Hinweise erklären Mitgliedern, welche Daten ihr wozu speichert.
+Hier pflegst du die Datenschutzhinweise eurer Einheit und Webseite. Ein Entwurf wird erst mit „Veröffentlichen“ öffentlich. Die Hinweise erklären Mitgliedern, welche Daten der Verein wozu speichert.

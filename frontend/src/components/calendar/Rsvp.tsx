@@ -37,7 +37,7 @@ function deadlineText(iso: string): string {
 export function RsvpBadge({ o }: { o: Occurrence }) {
   if (!o.rsvp_enabled || o.is_cancelled) return null
   if (o.my_response === 'yes') return <span className="badge badge-yes">{t('zugesagt')}</span>
-  if (o.my_response === 'no') return <span className="badge">{t('abgesagt')}</span>
+  if (o.my_response === 'no') return <span className="badge">{t('nicht dabei')}</span>
   if (o.my_response === 'maybe') return <span className="badge">{t('vielleicht')}</span>
   if (o.my_response === null)
     return <span className="badge badge-open">{t('Rückmeldung offen')}</span>

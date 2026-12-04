@@ -371,7 +371,7 @@ export function LicensePage() {
       )}
       <p>
         {t(
-          'HUBIplan ist freie Software unter der GNU Affero General Public License, Version 3 oder später (AGPL-3.0-or-later). Ihr dürft HUBIplan nutzen, verändern und weitergeben. Wer eine veränderte Fassung weitergibt oder als Online-Dienst betreibt, muss den Quellcode dieser Fassung unter derselben Lizenz zugänglich machen.',
+          'HUBIplan ist freie Software unter der GNU Affero General Public License, Version 3 oder später (AGPL-3.0-or-later). Du darfst HUBIplan nutzen, verändern und weitergeben. Wer eine veränderte Fassung weitergibt oder als Online-Dienst betreibt, muss den Quellcode dieser Fassung unter derselben Lizenz zugänglich machen.',
         )}
       </p>
       <p>
@@ -380,7 +380,7 @@ export function LicensePage() {
         )}
       </p>
       <p>
-        {t('Den Quellcode bekommt ihr kostenlos auf GitHub:')}{' '}
+        {t('Den Quellcode bekommst du kostenlos auf GitHub:')}{' '}
         {commit ? (
           <NewTabLink href={`${SOURCE_REPO}/tree/${commit}`}>
             {t('Quellcode dieser Fassung ({x})', { x: commit.slice(0, 7) })}

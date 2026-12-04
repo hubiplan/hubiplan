@@ -8,7 +8,7 @@ stichworte:
   [Menü, Hauptmenü, Hauptmenüpunkt, Bereich, anordnen, verschieben, Reihenfolge, Leiste, umbenennen]
 ---
 
-Hier legt ihr fest, wie das Menü links für alle in eurer Einheit aussieht: welche Hauptmenüpunkte in der Leiste stehen, in welcher Reihenfolge, und unter welchem Hauptmenüpunkt jeder Menüpunkt steht. Ein Menüpunkt kann auch selbst Hauptmenüpunkt sein, etwa **Webseite** oder **Wettbewerbe**; seine Unterpunkte stehen dann direkt im Menü daneben.
+Hier legst du fest, wie das Menü links für alle in eurer Einheit aussieht: welche Hauptmenüpunkte in der Leiste stehen, in welcher Reihenfolge, und unter welchem Hauptmenüpunkt jeder Menüpunkt steht. Ein Menüpunkt kann auch selbst Hauptmenüpunkt sein, etwa **Webseite** oder **Wettbewerbe**; seine Unterpunkte stehen dann direkt im Menü daneben.
 
 Die Anordnung bestimmt nur den Ort. Wer was sieht, entscheiden weiter die eingeschalteten Module und die Rechte der Rollen. Ein Hauptmenüpunkt ohne sichtbaren Menüpunkt erscheint für die Person nicht.
 

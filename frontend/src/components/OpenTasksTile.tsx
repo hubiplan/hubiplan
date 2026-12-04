@@ -37,7 +37,8 @@ export function OpenTasksTile({ org }: { org: OrgSummary }) {
           {groups.map((g) => (
             <li key={g.label}>
               <Link to={g.link}>
-                <strong>{g.count}</strong> {g.label}
+                {/* Bezeichnung vor der Zahl: „Aufgabe 4“ statt „4 Aufgabe“ (UX-Evaluation 04.12.) */}
+                {g.label} <span className="badge">{g.count}</span>
               </Link>
             </li>
           ))}

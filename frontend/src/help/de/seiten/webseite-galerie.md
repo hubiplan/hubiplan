@@ -7,13 +7,13 @@ routen: [/webseite/galerie]
 stichworte: [Galerie, Fotoalbum, Album, Unteralbum, Fotos, Titelbild, Sortierung]
 ---
 
-In der Galerie legt ihr Fotoalben für die Webseite an. Ein Album kann Unteralben haben, zum Beispiel „2024“ mit „Sommerfest“ und „Jahresausflug“; tiefer geht es nicht.
+In der Galerie legst du Fotoalben für die Webseite an. Ein Album kann Unteralben haben, zum Beispiel „2024“ mit „Sommerfest“ und „Jahresausflug“; tiefer geht es nicht.
 
-Album anlegen: Titel eingeben und „Neues Album“ wählen. Die Adresse auf der Webseite (z. B. /galerie/schuetzenfest-2024/) entsteht aus dem Titel und lässt sich ändern. Mit einem Datum zeigt die Webseite das Jahr und kann die Alben danach sortieren. Für ein Unteralbum wählt ihr bei „Gehört zu Album“ das Oberalbum.
+Album anlegen: Titel eingeben und „Neues Album“ wählen. Die Adresse auf der Webseite (z. B. /galerie/schuetzenfest-2024/) entsteht aus dem Titel und lässt sich ändern. Mit einem Datum zeigt die Webseite das Jahr und kann die Alben danach sortieren. Für ein Unteralbum wählst du bei „Gehört zu Album“ das Oberalbum.
 
 ## Im Einzelnen
 
-Fotos: „Fotos hochladen“ nimmt viele Fotos auf einmal; ihr könnt sie auch auf die Seite ziehen. Die Fotos landen zugleich in der Bilderverwaltung. Zuschneiden ist beim Hochladen aus, damit es schnell geht; einzeln geht es später über „Bild bearbeiten“. Mit „Aus der Bilderverwaltung wählen“ nehmt ihr vorhandene Bilder ins Album. „Aus dem Album nehmen“ löscht das Bild nicht.
+Fotos: „Fotos hochladen“ nimmt viele Fotos auf einmal; du kannst sie auch auf die Seite ziehen. Die Fotos landen zugleich in der Bilderverwaltung. Zuschneiden ist beim Hochladen aus, damit es schnell geht; einzeln geht es später über „Bild bearbeiten“. Mit „Aus der Bilderverwaltung wählen“ nimmst du vorhandene Bilder ins Album. „Aus dem Album nehmen“ löscht das Bild nicht.
 
 Sortierung: Bilder sortiert die Galerie standardmäßig nach Aufnahmedatum, Alben nach Datum (neueste zuerst). Wer „eigene Reihenfolge“ wählt, kann per Ziehen sortieren. Das Titelbild ist das gewählte, sonst das erste Bild.
 
