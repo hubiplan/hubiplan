@@ -64,7 +64,7 @@ export function RolesPage() {
         </div>
         <p className="muted small">
           {t(
-            'Eine Rolle bündelt Rechte, zum Beispiel „Kassierer“. Name und Rechte legt ihr selbst fest.',
+            'Eine Rolle bündelt Rechte, zum Beispiel „Kassierer“. Name und Rechte legst du selbst fest.',
           )}
         </p>
         {editing !== null && (
@@ -260,7 +260,7 @@ export function UsersCard({
 
       {!readOnly && isClub && (
         <p className="muted small">
-          {t('Rollen besetzt ihr unter')}{' '}
+          {t('Rollen besetzt du unter')}{' '}
           <Link to="/mitglieder/aemter">{t('Mitglieder › Ämter')}</Link>
           {t('. Dort endet die Amtszeit des Vorgängers gleich mit.')}
         </p>

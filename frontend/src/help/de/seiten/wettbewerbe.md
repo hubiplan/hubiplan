@@ -7,7 +7,7 @@ routen: [/wettbewerbe, /wettbewerbe/statistik]
 stichworte: [Schießen, Vogelschießen, Rangliste, Stechen, Ergebnis]
 ---
 
-Hier richtet ihr eigene Schießen mit Einzel- und Zugwertung ein, erfasst Ergebnisse und entscheidet Gleichstände im Stechen. Auch Vogelschießen mit Pfändern und fremde Wettbewerbe, bei denen ihr nur eure Plätze eintragt, gehören hierher. Vorläufige Ergebnisse werden erst mit „endgültig“ fest. Ist das Modul Schießsport nicht eingeschaltet, spricht die Seite neutral von Teilnehmenden, Wertungen, Entscheidungsrunde und Erfassung vor Ort statt von Schützen, Schüssen, Stechen und Standmodus; die Abläufe sind dieselben.
+Hier richtest du eigene Schießen mit Einzel- und Zugwertung ein, erfasst Ergebnisse und entscheidest Gleichstände im Stechen. Auch Vogelschießen mit Pfändern und fremde Wettbewerbe, bei denen du nur eure Plätze einträgst, gehören hierher. Vorläufige Ergebnisse werden erst mit „endgültig“ fest. Ist das Modul Schießsport nicht eingeschaltet, spricht die Seite neutral von Teilnehmenden, Wertungen, Entscheidungsrunde und Erfassung vor Ort statt von Schützen, Schüssen, Stechen und Standmodus; die Abläufe sind dieselben.
 
 ## Standmodus und Kamera
 
@@ -17,7 +17,7 @@ In der Live-Kamera zeigt der gestrichelte Kreis, wo der äußerste Ring der Sche
 
 ## Einrichtung
 
-Unter **Einrichten** sind **Grunddaten**, **Schießbedingungen**, **Wertungen** und **Ausgabe & Freigabe** getrennt. Die Scheibe wird mit Bild einmal pro Schießdurchgang gewählt. Einzel- und Teilerwertungen können dieselben Treffer verwenden; eine Zugwertung berechnet sich aus einer Einzelwertung. Die Schießinfrastruktur unter [Wettbewerbe › Einrichtung](/wettbewerbe/einrichtung) filtert die angebotenen Scheiben, ohne vorhandene Auswahlen zu entfernen. Scheiben mit Trefferbild, die Fotoauswertung und das Vogelschießen gehören zum Modul „Schießsport“; ohne dieses Modul tragt ihr Ergebnisse als Werte ein.
+Unter **Einrichten** sind **Grunddaten**, **Schießbedingungen**, **Wertungen** und **Ausgabe & Freigabe** getrennt. Die Scheibe wird mit Bild einmal pro Schießdurchgang gewählt. Einzel- und Teilerwertungen können dieselben Treffer verwenden; eine Zugwertung berechnet sich aus einer Einzelwertung. Die Schießinfrastruktur unter [Wettbewerbe › Einrichtung](/wettbewerbe/einrichtung) filtert die angebotenen Scheiben, ohne vorhandene Auswahlen zu entfernen. Scheiben mit Trefferbild, die Fotoauswertung und das Vogelschießen gehören zum Modul „Schießsport“; ohne dieses Modul trägst du Ergebnisse als Werte ein.
 
 Unter **Grunddaten** › **Termin im Kalender** verknüpfst du den Wettbewerb mit einem Termin. Der Wettbewerb übernimmt dann das Datum des Termins, leere Angaben zu Ort und Beschreibung ebenfalls. Wird der Termin später verschoben, zieht der Wettbewerb mit; endgültig abgeschlossene Wettbewerbe behalten ihr Datum. Weicht das Datum doch einmal ab, erscheint ein Hinweis mit **Datum des Termins übernehmen**. Hat der Termin eine verbindliche Anmeldung, übernimmt **Angemeldete als Starter übernehmen** alle angemeldeten Personen: eigene Mitglieder als Mitglied, alle anderen als Gast mit ihrem Verein; „volljährig“ ergibt sich aus dem Geburtsdatum. Wer schon in der Starterliste steht, kommt nicht doppelt hinein.
 

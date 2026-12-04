@@ -63,6 +63,9 @@ OPTIONS: dict[str, tuple[str, ...] | type] = {
     # Webseite #75: „Start“ in der Menüleiste am Bildschirm (Logo und Kopfbild führen zur
     # Startseite, im Handymenü bleibt er) und Lage der Suche (aus: Baustein „Suche“)
     "nav_start": bool,
+    # UX-Evaluation 04.12.2026: ab acht Punkten die hinteren am Bildschirm unter „Verein ▾“
+    # (nur auf Wunsch; im Handymenü bleibt alles wie angeordnet)
+    "nav_group": bool,
     "search": ("nav", "header", "footer"),
     # Startseite
     "hero": ("low", "medium", "normal", "high"),
@@ -239,6 +242,7 @@ _BASE_DEFAULTS: dict[str, str | bool] = {
     "sticky": False,
     "nav_mobile": "toggle",
     "nav_start": True,
+    "nav_group": False,
     "search": "nav",
     "hero": "normal",
     "hero_name": False,

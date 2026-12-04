@@ -70,7 +70,7 @@ export function GrantsCard({
       </div>
       {grants.length === 0 ? (
         <p className="muted">
-          {t('Keine. Auszeichnungen richtet ihr unter „Einrichten“ ein, dann „Neu vergeben“.')}
+          {t('Keine. Auszeichnungen richtest du unter „Einrichten“ ein, dann „Neu vergeben“.')}
         </p>
       ) : (
         <ul className="plain-list">

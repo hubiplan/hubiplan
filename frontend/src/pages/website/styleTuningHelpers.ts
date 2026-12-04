@@ -101,6 +101,7 @@ export function AREAS(): Area[] {
             s('nav_case', true),
             s('nav_size', true),
             s('nav_start', true),
+            s('nav_group', true),
             s('search', true),
           ],
         },

@@ -41,7 +41,7 @@ export function NextcloudPage() {
         <h2>{t('Anmeldung an der Nextcloud')}</h2>
         <p>
           {t(
-            'Nutzt ihr eine Nextcloud, können sich Vorstand, Rollen und auf Wunsch Mitglieder dort mit ihrem HUBIplan-Konto anmelden. Die Nextcloud bekommt Name, E-Mail-Adresse und die Gruppen; Konten legt sie bei der ersten Anmeldung selbst an. Wer bei HUBIplan keinen Zugang mehr hat, kann sich dort nicht mehr anmelden.',
+            'Nutzt du eine Nextcloud, können sich Vorstand, Rollen und auf Wunsch Mitglieder dort mit ihrem HUBIplan-Konto anmelden. Die Nextcloud bekommt Name, E-Mail-Adresse und die Gruppen; Konten legt sie bei der ersten Anmeldung selbst an. Wer bei HUBIplan keinen Zugang mehr hat, kann sich dort nicht mehr anmelden.',
           )}
         </p>
         <p className="muted small">

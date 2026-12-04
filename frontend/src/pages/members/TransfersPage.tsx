@@ -24,7 +24,7 @@ export function TransfersPage() {
     <>
       <p className="muted">
         {t(
-          'Will {e_ein_anderer} {dv_im} ein Mitglied aktiv aufnehmen, das bei euch noch aktiv ist, bestätigt ihr hier den Austritt oder den Wechsel zu einer nicht aktiven Art.',
+          'Will {e_ein_anderer} {dv_im} ein Mitglied aktiv aufnehmen, das bei euch noch aktiv ist, bestätigst du hier den Austritt oder den Wechsel zu einer nicht aktiven Art.',
           { e_ein_anderer: terms.e_ein_anderer, dv_im: terms.dv_im },
         )}
       </p>

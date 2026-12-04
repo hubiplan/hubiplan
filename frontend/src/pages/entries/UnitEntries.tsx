@@ -55,7 +55,7 @@ export function UnitsPanel({ org, call }: { org: number; call: CallDetail }) {
           )}
           {call.deadline ? t(' Meldeschluss {x}.', { x: formatDate(call.deadline) }) : ''}{' '}
           {t(
-            'Ihr könnt jede Meldung auch selbst eintragen, etwa für Untereinheiten ohne eigenen Zugang.',
+            'Du kannst jede Meldung auch selbst eintragen, etwa für Untereinheiten ohne eigenen Zugang.',
           )}
         </p>
         <div className="button-row">
@@ -195,7 +195,7 @@ function DeptCallList({ deptId }: { deptId: number }) {
     <>
       <p className="muted">
         {t(
-          'Ausschreibungen von oben, zu denen ihr eure Mitglieder meldet, etwa Teilnehmer für ein Turnier.',
+          'Ausschreibungen von oben, zu denen du eure Mitglieder meldest, etwa Teilnehmer für ein Turnier.',
         )}
       </p>
       <DataTable<Call>

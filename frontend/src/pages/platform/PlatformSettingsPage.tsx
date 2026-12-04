@@ -232,7 +232,7 @@ function SettingsForm({
           {!form.values.peering_allowed_hosts.trim() && (
             <Alert kind="info">
               {t(
-                'Die Liste ist leer: Jede HUBIplan-Instanz kann sich mit einem Kopplungscode koppeln. Für den Echtbetrieb besser nur die Instanzen eintragen, mit denen ihr wirklich zusammenarbeitet.',
+                'Die Liste ist leer: Jede HUBIplan-Instanz kann sich mit einem Kopplungscode koppeln. Für den Echtbetrieb besser nur die Instanzen eintragen, mit denen du wirklich zusammenarbeitest.',
               )}
             </Alert>
           )}

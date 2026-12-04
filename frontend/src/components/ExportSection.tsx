@@ -74,7 +74,7 @@ export function ExportSection({
               { pl: tm.pl },
             )
           : t(
-              'Alle Daten als eine Datei: Stammdaten, Rollen, Kasse mit Belegen, Geschäftspartner und alles Weitere, was ihr eingeschaltet habt. Benutzerkonten und Passwörter sind nicht enthalten. Jeder Export wird protokolliert, die Datei wird nach 7 Tagen gelöscht.',
+              'Alle Daten als eine Datei: Stammdaten, Rollen, Kasse mit Belegen, Geschäftspartner und alles Weitere, was eingeschaltet ist. Benutzerkonten und Passwörter sind nicht enthalten. Jeder Export wird protokolliert, die Datei wird nach 7 Tagen gelöscht.',
             )}
       </p>
       <div className="filters">

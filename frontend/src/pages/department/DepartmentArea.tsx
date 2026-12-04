@@ -517,7 +517,7 @@ function DeptRolesPage({ dept, canEdit }: { dept: DeptSummary; canEdit: boolean 
         <h2>{t('Rollen und Rechte')}</h2>
         <p className="muted small">
           {t(
-            'Hier legt ihr fest, was jede Rolle in der {label} darf. Rechte wirken für alle, die die Rolle innehaben und einen Zugang haben.',
+            'Hier legst du fest, was jede Rolle in der {label} darf. Rechte wirken für alle, die die Rolle innehaben und einen Zugang haben.',
             { label: dept.label },
           )}
         </p>

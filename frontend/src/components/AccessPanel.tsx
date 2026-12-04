@@ -101,7 +101,7 @@ export function AccessPanel({
       {moved && canManage && (
         <Alert kind="info">
           {t(
-            'Die Kontakt-Adresse ist jetzt {contactEmail}. Die Freischaltung bleibt bei {email}, bis ihr sie ausdrücklich übertragt.',
+            'Die Kontakt-Adresse ist jetzt {contactEmail}. Die Freischaltung bleibt bei {email}, bis du sie ausdrücklich überträgst.',
             { contactEmail, email: access?.email },
           )}
         </Alert>
@@ -210,7 +210,7 @@ export function MemberAccessSection({
       disabledHint={
         enabled || data.access ? undefined : (
           <>
-            {t('Der Mitgliederbereich ist ausgeschaltet. Ihr schaltet ihn unter')}{' '}
+            {t('Der Mitgliederbereich ist ausgeschaltet. Du schaltest ihn unter')}{' '}
             <Link to="/mitglieder/einrichtung/mitgliederbereich">
               {t('Mitglieder › Einrichtung › Mitgliederbereich & Fotos')}
             </Link>{' '}

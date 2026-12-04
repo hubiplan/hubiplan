@@ -3818,6 +3818,7 @@
        "nav": "buttons",
        "nav_active": "filled",
        "nav_case": "normal",
+       "nav_group": false,
        "nav_mobile": "toggle",
        "nav_size": "normal",
        "nav_start": true,
@@ -3885,6 +3886,7 @@
        "nav": "text",
        "nav_active": "underline",
        "nav_case": "normal",
+       "nav_group": false,
        "nav_mobile": "toggle",
        "nav_size": "normal",
        "nav_start": true,
@@ -3948,6 +3950,7 @@
        "nav": "bar",
        "nav_active": "filled",
        "nav_case": "normal",
+       "nav_group": false,
        "nav_mobile": "toggle",
        "nav_size": "normal",
        "nav_start": true,
@@ -4013,6 +4016,7 @@
        "name": true,
        "nav_active": "underline",
        "nav_case": "normal",
+       "nav_group": false,
        "nav_mobile": "toggle",
        "nav_size": "normal",
        "nav_start": true,
@@ -4075,6 +4079,7 @@
        "nav": "text",
        "nav_active": "underline",
        "nav_case": "normal",
+       "nav_group": false,
        "nav_mobile": "toggle",
        "nav_size": "normal",
        "nav_start": true,
@@ -4336,6 +4341,7 @@
        "normal",
        "upper"
       ],
+      "nav_group": "switch",
       "nav_mobile": [
        "toggle",
        "scroll"

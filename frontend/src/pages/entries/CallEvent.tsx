@@ -60,7 +60,7 @@ export function CallEventCard({
           ) : (
             <Alert kind="info">
               {t(
-                'Der Termin hat keine Zu- und Absagen. Schaltet sie im Kalender ein, damit Mitglieder sagen können, dass sie dabei sein möchten.',
+                'Der Termin hat keine Zu- und Absagen. Schalte sie im Kalender ein, damit Mitglieder sagen können, dass sie dabei sein möchten.',
               )}
             </Alert>
           )}
@@ -241,7 +241,7 @@ export function InterestCard({
       )}
       {!locked && list.length === 0 && yes.length > 0 && (
         <p className="muted small">
-          {t('Legt zuerst eine Mannschaft an, dann lassen sich die Zusagen zuordnen.')}
+          {t('Lege zuerst eine Mannschaft an, dann lassen sich die Zusagen zuordnen.')}
         </p>
       )}
     </div>
