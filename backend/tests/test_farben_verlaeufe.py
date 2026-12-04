@@ -148,7 +148,7 @@ class TestRollen:
     def test_katalog_kennt_neue_rollen(self):
         roles = designs.catalog()[0]["roles"]
         keys = [r["key"] for r in roles]
-        assert keys[-4:] == ["text", "muted", "surface", "background"]
+        assert keys[-6:] == ["text", "muted", "surface", "background", "headings", "buttons"]
         assert next(r for r in roles if r["key"] == "header")["gradient"] is True
         assert next(r for r in roles if r["key"] == "nav")["gradient"] is False
 

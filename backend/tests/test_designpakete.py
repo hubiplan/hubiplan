@@ -9,6 +9,7 @@ from django.test import Client
 
 from organizations.models import Organization
 from website import design_packages as dp
+from website import designs
 from website.models import DesignPackage, WebsiteDomain
 
 from .factories import give_role, make_user, make_website
@@ -278,7 +279,7 @@ class TestEinspielen:
     def test_fremde_webseite_sieht_paket_nicht(self, api, orgs, admin, site):
         upload(api(admin), orgs["a"], make_zip(), key="hubertus", label="Hubertus")
         other = make_website(orgs["b"], public_key="schluessel-q")
-        assert other.design_choices() == {"classic", "festive", "sidebar", "stage", "newspaper"}
+        assert other.design_choices() == set(designs.DESIGNS)
         # Gespeichertes, aber nicht freigegebenes Design zählt als Klassisch
         other.design = "hubertus"
         other.save()
