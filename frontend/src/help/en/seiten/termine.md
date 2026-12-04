@@ -36,7 +36,7 @@ If your unit has switched on **Video room for events** under Settings › Nextcl
 
 ## Circular for the event
 
-**Write a circular about it** in the button bar creates a draft to those invited. It contains title, time, place, description and the reply deadline, and the event's PDF attachments go along as attachments. In the circular you can pick only those invited with **no reply yet**, **accepted** or **declined**, for example for a reminder. All circulars for the event are then listed in the **Circulars** row. **Reminder to everyone without a reply** creates such a draft right away to everyone who has not replied yet (and, if “Maybe” is allowed, to those as well). You see the replies in the event's participant list.
+**Write a circular about it** in the button bar creates a draft to those invited. It contains title, time, place, description and the reply deadline, and the event's PDF attachments go along as attachments. In the circular you can pick only those invited with **no reply yet**, **attending** or **not attending**, for example for a reminder. All circulars for the event are then listed in the **Circulars** row. **Reminder to everyone without a reply** creates such a draft right away to everyone who has not replied yet (and, if “Maybe” is allowed, to those as well). You see the replies in the event's participant list.
 
 ## Create and edit an event
 
