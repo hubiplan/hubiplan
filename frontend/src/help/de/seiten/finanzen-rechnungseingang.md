@@ -23,6 +23,7 @@ zu keinem Geschäftspartner (E-Mail-Adresse unter Verwaltung › Geschäftspartn
 der Mailserver die Herkunft der Mail nicht bestätigen, erscheint **Absender nicht bestätigt**;
 prüfe dann Rechnungssteller und Bankverbindung besonders genau. Absenderadressen lassen sich
 fälschen; nicht jeder Mailserver prüft sie.
+
 Mails ohne E-Rechnung, etwa mit einer gewöhnlichen PDF-Rechnung, Spam oder Schadsoftware,
 stehen unter **Hinweise aus dem Postfach**, bis du **Erledigt** wählst. Eine gewöhnliche
 PDF-Rechnung aus einer Mail speicherst du und lädst sie oben selbst hoch. **Neue Adresse vergeben**

@@ -16,7 +16,9 @@ Check different files with the same invoice number for duplicates yourself.
 
 ## In detail
 
-If the sender does not match any business partner (email address under Administration › Business partners) or the mail server could not confirm where the email came from, **Sender not confirmed** appears; then check the issuer and bank details with particular care. Sender addresses can be forged, and not every mail server checks them. Emails without an e-invoice, such as an ordinary PDF invoice, spam or malware, are listed under **Notices from the mailbox** until you choose **Done**. **Assign new address** invalidates the previous address, for example if it receives spam.
+If the sender does not match any business partner (email address under Administration › Business partners) or the mail server could not confirm where the email came from, **Sender not confirmed** appears; then check the issuer and bank details with particular care. Sender addresses can be forged, and not every mail server checks them.
+
+Emails without an e-invoice, such as an ordinary PDF invoice, spam or malware, are listed under **Notices from the mailbox** until you choose **Done**. **Assign new address** invalidates the previous address, for example if it receives spam.
 
 **Invoice details**: HUBIplan files a PDF without e-invoice data or a photo
 (JPEG, PNG, WebP, HEIC, up to 15 MB) as an ordinary invoice. There is no technical validation
