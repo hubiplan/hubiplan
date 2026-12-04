@@ -849,9 +849,9 @@ class SectionTemplate(models.Model):
     Ohne Einheit gilt sie für alle Einheiten (nur Plattformverwalter, ohne Verweise)."""
 
     class Kind(models.TextChoices):
-        SECTION = "section", "Abschnitt"
-        HOME = "home", "Startseite"
-        PAGE = "page", "Textseite"
+        SECTION = "section", gettext_lazy("Abschnitt")
+        HOME = "home", gettext_lazy("Startseite")
+        PAGE = "page", gettext_lazy("Textseite")
 
     organization = models.ForeignKey(
         "organizations.Organization",

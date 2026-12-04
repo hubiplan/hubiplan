@@ -18754,3 +18754,9 @@ msgstr "This design does not exist."
 
 msgid "Dieses Design löscht nur, wer es angelegt hat."
 msgstr "Only whoever created this design can delete it."
+
+msgid "Abschnitt"
+msgstr "Section"
+
+msgid "Verschlüsselte Datei gehört nicht zu diesem Verein."
+msgstr "Encrypted file does not belong to this club."
