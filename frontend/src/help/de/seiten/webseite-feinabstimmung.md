@@ -47,11 +47,11 @@ stichworte:
   ]
 ---
 
-Unter **Feinabstimmung** passt ihr das gewählte Design an, ohne etwas zu programmieren. Jeder Regler hat feste Stufen, zum Beispiel Ecken „eckig“, „leicht“ oder „rund“; bei den Schriften wählt ihr aus einer Liste; Ja/Nein-Fragen sind Schalter. Wo es hilft, zeigt ein kleines Bildzeichen über dem Wort, wie die Stufe aussieht. Ohne eigene Wahl zeigt die Webseite, was das Design vorsieht; diese Stufe ist mit einem Punkt markiert, bei Schaltern steht „wie das Design“. Liegt ein Design zwischen den Stufen (etwa bei den Ecken), fehlt der Punkt. Alle Änderungen gehen zuerst in den Entwurf, rechts zeigt die Vorschau die Wirkung.
+Unter **Feinabstimmung** passt du das gewählte Design an, ohne etwas zu programmieren. Jeder Regler hat feste Stufen, zum Beispiel Ecken „eckig“, „leicht“ oder „rund“; bei den Schriften wählst du aus einer Liste; Ja/Nein-Fragen sind Schalter. Wo es hilft, zeigt ein kleines Bildzeichen über dem Wort, wie die Stufe aussieht. Ohne eigene Wahl zeigt die Webseite, was das Design vorsieht; diese Stufe ist mit einem Punkt markiert, bei Schaltern steht „wie das Design“. Liegt ein Design zwischen den Stufen (etwa bei den Ecken), fehlt der Punkt. Alle Änderungen gehen zuerst in den Entwurf, rechts zeigt die Vorschau die Wirkung.
 
 ## Aufbau der Seite
 
-Links steht die Leiste mit den Bereichen der Webseite, von oben nach unten: **Grundstil**, **Schrift**, **Lesbarkeit**, **Kopf und Menü**, **Titelbild und Startseite**, **Unterseiten**, **Bereiche der Webseite** und **Fuß**. Ein Klick zeigt rechts die Regler des Bereichs, gegliedert in kleine Abschnitte (bei Kopf und Menü etwa „Kopf“, „Menü“ und „Auf dem Handy“). Die Zahl neben einem Bereich sagt, wie viele Regler dort verstellt sind. Auf dem Handy seht ihr zuerst die Liste der Bereiche; „‹ Alle Bereiche“ führt zurück.
+Links steht die Leiste mit den Bereichen der Webseite, von oben nach unten: **Grundstil**, **Schrift**, **Lesbarkeit**, **Kopf und Menü**, **Titelbild und Startseite**, **Unterseiten**, **Bereiche der Webseite** und **Fuß**. Ein Klick zeigt rechts die Regler des Bereichs, gegliedert in kleine Abschnitte (bei Kopf und Menü etwa „Kopf“, „Menü“ und „Auf dem Handy“). Die Zahl neben einem Bereich sagt, wie viele Regler dort verstellt sind. Auf dem Handy siehst du zuerst die Liste der Bereiche; „‹ Alle Bereiche“ führt zurück.
 
 In jedem Abschnitt stehen zuerst die wichtigsten Regler. Seltener gebrauchte liegen unter **Weitere Einstellungen** und werden dort mit Namen genannt; verstellte Regler bleiben immer sichtbar. Der Schalter **Alle Regler zeigen** klappt alles auf und merkt sich das für dieses Gerät. Ein kleines „i“ neben dem Namen klappt eine Erklärung auf.
 
@@ -61,7 +61,7 @@ Was gerade nicht greift, bleibt ausgegraut stehen und sagt warum, etwa „Erst �
 
 Unter **Schnellstart** setzen **Voreinstellungen** mehrere Regler auf einmal: **Ruhig** (schlicht, viel Weißraum), **Festlich** (Serifen, Schmuckschrift, Titelbild in Vereinsfarbe), **Modern** (runde Ecken, Schatten, Menü als Knöpfe) und **Gut lesbar** (Schrift Atkinson Hyperlegible, große Schrift, hoher Kontrast, gestreifte Tabellen). Danach bleibt jeder Regler einzeln änderbar. Das Suchfeld durchsucht alle Bereiche, auch die weiteren Einstellungen, zum Beispiel nach „Wappen“ oder „Handy“; jeder Treffer nennt Bereich und Abschnitt. **Nur Verstelltes** listet alle verstellten Regler: Ein Klick springt zum Regler, „×“ stellt ihn zurück. „↺“ neben einem Regler stellt ihn zurück, „↺ … verstellt“ den Abschnitt, **Bereich zurücksetzen** den ganzen Bereich und **Alles zurücksetzen** unter Schnellstart alle Regler. Ein zweiter Klick auf das gewählte Feld stellt den Regler ebenfalls zurück.
 
-**Rückgängig** und **Wiederholen** oben über den Reglern nehmen die letzten Schritte zurück oder holen sie wieder, auch nach einer Voreinstellung oder einem Zurücksetzen (bis zu 50 Schritte, zusammen mit Design und Farben). Außerhalb von Textfeldern geht das auch mit Strg+Z und Strg+Umschalt+Z. Der Verlauf beginnt neu, wenn ihr die Seite neu ladet, veröffentlicht oder verwerft.
+**Rückgängig** und **Wiederholen** oben über den Reglern nehmen die letzten Schritte zurück oder holen sie wieder, auch nach einer Voreinstellung oder einem Zurücksetzen (bis zu 50 Schritte, zusammen mit Design und Farben). Außerhalb von Textfeldern geht das auch mit Strg+Z und Strg+Umschalt+Z. Der Verlauf beginnt neu, wenn du die Seite neu lädst, veröffentlichst oder verwirfst.
 
 ## Vorschau und Zeigen
 
@@ -79,7 +79,7 @@ Mit **Zeigen** über der Vorschau geht es auch umgekehrt: Fahrt mit der Maus üb
 
 Die Schriften liegen auf der Webseite selbst (freie Lizenzen), es wird nichts von fremden Servern geladen.
 
-**Eigene Schriftfolge** nimmt eine Hausschrift aus dem Styleguide, die nicht frei ist, etwa „Lucida Sans, Lucida Grande, Segoe UI, Arial“: bis zu sechs Namen von Schriften, durch Komma getrennt. Die Webseite liefert dafür keine Schriftdatei aus; die Schrift erscheint nur, wo sie auf dem Gerät installiert ist, sonst die nächste in der Reihe und am Ende eine Ersatzschrift ohne Serifen (oder mit Serifen, wenn ihr „serif“ als Letztes schreibt).
+**Eigene Schriftfolge** nimmt eine Hausschrift aus dem Styleguide, die nicht frei ist, etwa „Lucida Sans, Lucida Grande, Segoe UI, Arial“: bis zu sechs Namen von Schriften, durch Komma getrennt. Die Webseite liefert dafür keine Schriftdatei aus; die Schrift erscheint nur, wo sie auf dem Gerät installiert ist, sonst die nächste in der Reihe und am Ende eine Ersatzschrift ohne Serifen (oder mit Serifen, wenn du „serif“ als Letztes schreibst).
 
 Auf Handys und unter Linux erscheint meist die Ersatzschrift. Die freien Schriften oben betrifft das nicht. Die eigene Schriftfolge geht der Schriftart vor und gilt auch für die Überschriften, solange dort keine eigene **Schrift der Überschriften** gewählt ist; mit **Eigene Schriftfolge der Überschriften** bekommen sie eine eigene Folge. Erlaubt sind nur Buchstaben, Ziffern, Leerzeichen und Bindestrich.
 
@@ -95,11 +95,11 @@ Auf farbigen Abschnitten stehen Knöpfe und Zierlinien immer in der Schriftfarbe
 
 ## Kopf und Menü
 
-Bei **Hintergrund** › **Kopfbild** wählt ihr ein Bild aus der Bilderverwaltung, das oben auf der Webseite statt Wappen und Vereinsnamen steht, zum Beispiel ein Banner mit Schriftzug. Es sollte den Vereinsnamen enthalten und breit sein, etwa 1200 × 300 Pixel. Ohne Kopfbild, oder mit Hintergrund „weiß“ oder „farbig“, bleibt es bei Wappen und Namen. Wie hoch das Kopfbild höchstens wird, stellt **Höhe** ein: „niedrig“, „mittel“, „normal“ oder „hoch“.
+Bei **Hintergrund** › **Kopfbild** wählst du ein Bild aus der Bilderverwaltung, das oben auf der Webseite statt Wappen und Vereinsnamen steht, zum Beispiel ein Banner mit Schriftzug. Es sollte den Vereinsnamen enthalten und breit sein, etwa 1200 × 300 Pixel. Ohne Kopfbild, oder mit Hintergrund „weiß“ oder „farbig“, bleibt es bei Wappen und Namen. Wie hoch das Kopfbild höchstens wird, stellt **Höhe** ein: „niedrig“, „mittel“, „normal“ oder „hoch“.
 
-Auf dem Handy wird ein breites Kopfbild neben dem Menüknopf schnell unleserlich klein; dafür wählt ihr unter dem Kopfbild optional ein **Kopfbild für Handys**, das die Webseite unter 600 Pixel Breite zeigt. Ihr könnt auch mehrere Kopfbilder (und mehrere Kopfbilder für Handys) wählen, bis zu zehn: Dann zeigt die Webseite bei jedem Aufruf eines davon, auf allen Seiten. Dazu kommen **Wappen** mit der Lage, **Vereinsname**, **Linie unter dem Kopf** und **Oben anheften**. Wappen und Vereinsname lassen sich nicht beide ausblenden.
+Auf dem Handy wird ein breites Kopfbild neben dem Menüknopf schnell unleserlich klein; dafür wählst du unter dem Kopfbild optional ein **Kopfbild für Handys**, das die Webseite unter 600 Pixel Breite zeigt. Du kannst auch mehrere Kopfbilder (und mehrere Kopfbilder für Handys) wählen, bis zu zehn: Dann zeigt die Webseite bei jedem Aufruf eines davon, auf allen Seiten. Dazu kommen **Wappen** mit der Lage, **Vereinsname**, **Linie unter dem Kopf** und **Oben anheften**. Wappen und Vereinsname lassen sich nicht beide ausblenden.
 
-Im Abschnitt Menü: **Form des Menüs** (Leiste, Knöpfe, Text), **Aktiver Punkt**, **Schreibweise** („normal“ oder in Großbuchstaben), **Schriftgröße im Menü**, **Menü auf dem Handy** („aufklappbar“ hinter dem Knopf „Menü“ oder als **Leiste zum Wischen**), **„Start“ im Menü** (aus: am Bildschirm führen Wappen, Name oder Kopfbild zur Startseite, im Handymenü bleibt „Start“) und **Lage der Suche** („im Menü“, „oben rechts“ im Kopf oder „im Fuß“). Ganz ausblenden lässt sich die Suche mit dem Baustein „Suche“ unter Webseite › Menü und Seiten.
+Im Abschnitt Menü: **Form des Menüs** (Leiste, Knöpfe, Text), **Aktiver Punkt**, **Schreibweise** („normal“ oder in Großbuchstaben), **Schriftgröße im Menü**, **Menü auf dem Handy** („aufklappbar“ hinter dem Knopf „Menü“ oder als **Leiste zum Wischen**), **„Start“ im Menü** (aus: am Bildschirm führen Wappen, Name oder Kopfbild zur Startseite, im Handymenü bleibt „Start“), **Menü bündeln** (an: ab acht Punkten rücken die hinteren Punkte am Bildschirm unter „Verein“; im Handymenü bleibt alles, wie es angeordnet ist) und **Lage der Suche** („im Menü“, „oben rechts“ im Kopf oder „im Fuß“). Ganz ausblenden lässt sich die Suche mit dem Baustein „Suche“ unter Webseite › Menü und Seiten.
 
 ## Titelbild und Startseite
 
@@ -117,7 +117,7 @@ Unter **Unterseiten**: **Seitentitel** „schlicht“, als **farbiges Band** ode
 
 Unter **Bereiche der Webseite** stehen die Regler je Bereich: bei den Terminen die **Ansicht der Termine** („Liste nach Monaten“ oder „Monatskalender“; auf dem Handy stehen nur die Tage mit Terminen), das **Datum** als Kachel, Streifen oder **Karten** (die nächsten Termine auf der Startseite und den Seiten der Untereinheiten als Karten nebeneinander mit großem Datum, der nächste in der Vereinsfarbe) und **Datum daneben**: nur der Wochentag, kurz („Sa., 14.11.2026“) oder lang („Samstag, 14. November 2026“).
 
-Die **Ansicht der Pinnwand** ist „Karten mit Foto“ oder „Kompakte Liste“, die **Ansicht der Untereinheiten** große oder kleine Kacheln oder eine Liste, die **Ansicht der Galerie** „Kacheln“ oder „Mauerwerk“ mit Bildern in ihrer eigenen Höhe; eine Skizze zeigt jede Darstellung. Eine Einleitung oben im Bereich schreibt ihr unter Webseite › Texte. Ist ein Bereich ausgeschaltet, steht das dort mit einem Link zu Menü und Seiten.
+Die **Ansicht der Pinnwand** ist „Karten mit Foto“ oder „Kompakte Liste“, die **Ansicht der Untereinheiten** große oder kleine Kacheln oder eine Liste, die **Ansicht der Galerie** „Kacheln“ oder „Mauerwerk“ mit Bildern in ihrer eigenen Höhe; eine Skizze zeigt jede Darstellung. Eine Einleitung oben im Bereich schreibst du unter Webseite › Texte. Ist ein Bereich ausgeschaltet, steht das dort mit einem Link zu Menü und Seiten.
 
 ## Einzelne Seiten
 
@@ -126,7 +126,7 @@ Dazu kommen Regler für einzelne Seiten; ohne eigene Wahl bleibt jede Seite, wie
 - **Würdenträger** „Band und Karten“: Die amtierenden Würdenträger stehen groß als Band in der dunklen Vereinsfarbe direkt unter dem Seitentitel, links das Foto, rechts die Würde als Oberzeile mit kurzer Linie in der Zweitfarbe, der Name groß und die Amtszeit. Darunter stehen die letzten acht Vorgänger als Karten (auf dem Handy zwei nebeneinander) und ein Knopf „Alle … Einträge“, der die ganze Liste aufklappt. Ohne Foto bleibt das Band, nur mit Text.
 - **Personen ohne Foto** „ohne Platzhalter“: Vorstand, Ehrungen und Ansprechpartner der Untereinheiten zeigen ohne Foto keinen Anfangsbuchstaben mehr, der Name rückt nach links. Fotos bleiben.
 - **Karten der Personen** „Amt als Etikett“: das Amt klein in Großbuchstaben über dem Namen, der Name groß in der Schrift der Überschriften, „Nachricht schreiben“ als unterstrichener Textlink, oben eine Kante in der Vereinsfarbe; mehrere Personen eines Amts stehen untereinander, Ehrenmitglieder im Raster mit drei Spalten.
-- **Ehrungen** „eine Karte je Person“: Alle Geehrten stehen in einem gemeinsamen Raster mit drei Spalten (am Handy eine) wie der Vorstand, ohne Zwischenüberschriften. Oben auf jeder Karte steht klein die Ehrung, darunter groß der Name. Hat jemand bei der Verleihung einen eigenen **Titel** bekommen (z. B. „Ehrenhauptmann“ bei der Ehrung „Ehrenmitglied“), steht dieser Titel auf der Karte. Den Titel tragt ihr in der Mitgliederakte bei der Ehrung ein.
+- **Ehrungen** „eine Karte je Person“: Alle Geehrten stehen in einem gemeinsamen Raster mit drei Spalten (am Handy eine) wie der Vorstand, ohne Zwischenüberschriften. Oben auf jeder Karte steht klein die Ehrung, darunter groß der Name. Hat jemand bei der Verleihung einen eigenen **Titel** bekommen (z. B. „Ehrenhauptmann“ bei der Ehrung „Ehrenmitglied“), steht dieser Titel auf der Karte. Den Titel trägst du in der Mitgliederakte bei der Ehrung ein.
 
 ## Anrede, Chronik und Listen
 
@@ -136,7 +136,7 @@ Dazu kommen Regler für einzelne Seiten; ohne eigene Wahl bleibt jede Seite, wie
 - **Lange Listen** „zweispaltig“: Lange, schmale Tabellen wie die Liste aller Könige, die Gewinner eines Wanderpokals oder die Sieger eines Wettbewerbs über die Jahre stehen am Bildschirm in zwei Spalten nebeneinander, so ist die Seite nur noch halb so lang. Gelesen wird erst die linke Spalte von oben nach unten, dann die rechte. Das gilt nur für Tabellen mit höchstens zwei Spalten und mindestens 20 Zeilen und erst ab etwa 800 Pixeln Breite; auf dem Handy und in schmalen Fenstern bleibt es eine Spalte. Vorleseprogramme lesen weiter eine Tabelle in der richtigen Reihenfolge.
 - **Kontaktangaben neben dem Formular**: Neben dem Kontaktformular stehen Anschrift, Telefon und E-Mail aus den Vereinsdaten, damit Besucher auch ohne Formular einen Weg zu euch finden. Ausgeschaltet zeigt die Kontaktseite nur das Formular.
 
-Etiketten, die Ziffern der Plätze 2 und 3 und der Kasten neben dem Kontaktformular stehen in der Farbe, die ihr bei den Farben des Designs für das Datumsfeld gewählt habt.
+Etiketten, die Ziffern der Plätze 2 und 3 und der Kasten neben dem Kontaktformular stehen in der Farbe, die du bei den Farben des Designs für das Datumsfeld gewählt hast.
 
 ## Fuß
 

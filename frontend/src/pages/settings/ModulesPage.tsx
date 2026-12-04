@@ -112,7 +112,7 @@ export function ModulesPage() {
       <h2>{t('Module')}</h2>
       <p className="muted small">
         {t(
-          'Schaltet ein, was ihr nutzt; ausgeschaltete Module verschwinden aus dem Menü, ihre Daten bleiben erhalten. Welche Module zur Wahl stehen, gibt die Plattform-Verwaltung frei.',
+          'Schalte ein, was euer Verein nutzt; ausgeschaltete Module verschwinden aus dem Menü, ihre Daten bleiben erhalten. Welche Module zur Wahl stehen, gibt die Plattform-Verwaltung frei.',
         )}
       </p>
       {message && <Alert kind={message.kind}>{message.text}</Alert>}

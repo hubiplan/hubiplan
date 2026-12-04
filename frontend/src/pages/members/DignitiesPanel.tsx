@@ -128,7 +128,7 @@ export function DignitiesPanel() {
       </div>
       <p className="muted small">
         {t(
-          'Welche Würden es gibt, legt ihr selbst fest, z. B. König, Prinz, Schülerprinz oder Kaiser. Würden einer Untereinheit (z. B. Zugkönig) erscheinen auf deren Seite. Eine Würde trägt jemand für eine Zeit, meist ein Jahr, danach folgt der Nächste. Dauerhafte Auszeichnungen wie Ehrenmitglied sind dagegen Ehrungen (Mitglieder › Einrichtung › Ehrungen).',
+          'Welche Würden es gibt, legst du selbst fest, z. B. König, Prinz, Schülerprinz oder Kaiser. Würden einer Untereinheit (z. B. Zugkönig) erscheinen auf deren Seite. Eine Würde trägt jemand für eine Zeit, meist ein Jahr, danach folgt der Nächste. Dauerhafte Auszeichnungen wie Ehrenmitglied sind dagegen Ehrungen (Mitglieder › Einrichtung › Ehrungen).',
         )}
       </p>
       {editing !== null && units.error && (
@@ -195,7 +195,7 @@ export function DignitiesPanel() {
                 action={{ label: t('Neue Würde'), onClick: () => setEditing('new') }}
               >
                 {t(
-                  'Welche Würden es gibt, etwa Königin, Prinz oder Vereinsmeister, legt ihr selbst fest; danach tragt ihr die Regentschaften ein.',
+                  'Welche Würden es gibt, etwa Königin, Prinz oder Vereinsmeister, legst du selbst fest; danach trägst du die Regentschaften ein.',
                 )}
               </EmptyList>
             ) : undefined

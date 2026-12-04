@@ -120,7 +120,7 @@ export function CategoriesPage() {
           />
           <p className="muted small">
             {t(
-              'Ob die Kasse so unterteilt werden muss, entscheidet ihr selbst, zum Beispiel mit eurem Steuerberater. Name und Bereich einer Kategorie werden beim Jahresabschluss festgehalten: Spätere Änderungen gelten nur für noch offene Geschäftsjahre.',
+              'Ob die Kasse so unterteilt werden muss, entscheidest du selbst, zum Beispiel mit eurem Steuerberater. Name und Bereich einer Kategorie werden beim Jahresabschluss festgehalten: Spätere Änderungen gelten nur für noch offene Geschäftsjahre.',
             )}
           </p>
           <Why k="tax_areas" />

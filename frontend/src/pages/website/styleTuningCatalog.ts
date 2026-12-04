@@ -235,6 +235,13 @@ export function ROWS(): Row[] {
       ),
     },
     {
+      key: 'nav_group',
+      label: t('Menü bündeln'),
+      hint: t(
+        'An: Ab acht Punkten rücken die hinteren Punkte am Bildschirm unter „Verein“. Im Handymenü bleibt alles, wie es angeordnet ist.',
+      ),
+    },
+    {
       key: 'search',
       label: t('Lage der Suche'),
       options: { nav: t('im Menü'), header: t('oben rechts'), footer: t('im Fuß') },
@@ -512,6 +519,7 @@ export const SWITCH_DEFAULTS: Record<string, boolean> = {
   contrast: false,
   to_top: false,
   nav_start: true,
+  nav_group: false,
   stripes: false,
   footer_name: true,
   footer_founded: true,

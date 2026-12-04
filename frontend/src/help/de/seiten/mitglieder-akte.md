@@ -51,7 +51,7 @@ Im Reiter **Beiträge** legst du unter **Rechnungsanschrift** fest, wohin Rechnu
 
 ## Mitgliedschaft und Verlauf
 
-Die Akte zeigt alles zu einer Person: Stammdaten, Mitgliedschaften mit Zeiträumen und Mitgliedsarten, Ehrungen, Ämter, Kontakt, SEPA-Mandat und Foto. Änderungen werden kurz nach der Eingabe gespeichert; oben rechts machst du sie bei Bedarf rückgängig. Einen Austritt erfasst du als Ende der Mitgliedschaft, die Akte bleibt erhalten. Ehrungen stehen im Reiter **Mitgliedschaft**. Im Reiter **Rollen und Konto** siehst du die Rollen der Person und schaltest ihr den Mitgliederbereich frei oder sperrst ihn. **Rolle besetzen** öffnet denselben Dialog wie unter Mitglieder › Ämter.
+Die Akte zeigt alles zu einer Person: Stammdaten, Mitgliedschaften mit Zeiträumen und Mitgliedsarten, Ehrungen, Ämter, Kontakt, SEPA-Mandat und Foto. Änderungen werden kurz nach der Eingabe gespeichert; oben rechts machst du sie bei Bedarf rückgängig. Einen Austritt erfasst du als Ende der Mitgliedschaft, die Akte bleibt erhalten. Ehrungen stehen im Reiter **Mitgliedschaft**. Im Reiter **Rollen und Konto** siehst du die Rollen der Person und schaltest den Mitgliederbereich frei oder sperrst ihn. **Rolle besetzen** öffnet denselben Dialog wie unter Mitglieder › Ämter.
 
 Hat inzwischen jemand anderes dieselben Angaben geändert, speichert HUBIplan deine Eingabe nicht und meldet zum Beispiel „Die Mitgliedsdaten wurden inzwischen geändert. Bitte neu laden.“ Lade dann die Seite neu und trage die Änderung noch einmal ein. Das gilt für Stammdaten, Ansprechpartner, Rechnungsangaben, Zeiträume und Zuordnungen zu Untereinheiten. Auch verliehene Ehrungen sind so geschützt.
 

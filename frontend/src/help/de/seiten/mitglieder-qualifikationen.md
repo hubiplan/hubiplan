@@ -12,8 +12,8 @@ Hier siehst du für alle aktuellen Mitglieder den maßgeblichen Nachweis je Qual
 den am längsten gültigen, mit Ablaufdatum und Stand (**gültig**, **läuft bald ab** oder
 **abgelaufen**). Ganz oben steht, was zuerst abläuft.
 
-Mit **Stand** › **abgelaufen oder läuft bald ab** bleiben nur die Nachweise übrig, um die ihr
-euch kümmern müsst; **Qualifikation** zeigt nur eine Art. Der Name führt in die Akte, wo ihr den
+Mit **Stand** › **abgelaufen oder läuft bald ab** bleiben nur die Nachweise übrig, um die du dich
+kümmern musst; **Qualifikation** zeigt nur eine Art. Der Name führt in die Akte, wo du den
 Nachweis verlängert.
 
 „Bald“ heißt: innerhalb der Tage, die bei der Art als Erinnerung eingestellt sind. Abgelaufene

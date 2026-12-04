@@ -16,6 +16,6 @@ Hat die Person dabei einen besonderen Titel, trage ihn unter **Titel** ein, z. B
 „Ehrenhauptmann“ bei der Ehrung „Ehrenmitglied“. Die Webseite zeigt dann diesen Titel statt
 des Namens der Ehrung. Ändern kannst du ihn später mit dem Stift neben der Ehrung.
 
-Welche Ehrungen es gibt, legt ihr unter Mitglieder › Einrichtung › Ehrungen fest.
+Welche Ehrungen es gibt, legst du unter Mitglieder › Einrichtung › Ehrungen fest.
 
 ![Ausgangspunkt: Ehrung vergeben](bild:ehrung-vergeben)

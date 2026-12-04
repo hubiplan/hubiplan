@@ -101,7 +101,7 @@ export function AwardsCard({ org, comp }: { org: number; comp: CompetitionDetail
               'Was es für welche Plätze gibt: Titel (z. B. „Vereinsmeister“, das Jahr kommt dazu), Preis, Würde oder Wanderpokal.',
             )}{' '}
         {t(
-          'Vergeben wird, sobald der Wettbewerb endgültig ist; eine Würde erst, wenn ihr den Vorschlag bestätigt.',
+          'Vergeben wird, sobald der Wettbewerb endgültig ist; eine Würde erst, wenn du den Vorschlag bestätigst.',
         )}
       </p>
       {error && <LoadError message={error} onRetry={reload} />}
@@ -191,7 +191,7 @@ export function AwardsCard({ org, comp }: { org: number; comp: CompetitionDetail
               label={t('Wanderpokal')}
               term="challenge_cup"
               value={v.trophy}
-              hint={t('Wanderpokale legt ihr unter Wettbewerbe › Wanderpokale an')}
+              hint={t('Wanderpokale legst du unter Wettbewerbe › Wanderpokale an')}
               onChange={(e) => setV({ ...v, trophy: e.target.value })}
             >
               <option value="">{t('keiner')}</option>

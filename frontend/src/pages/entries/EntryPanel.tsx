@@ -57,7 +57,7 @@ export function EntryPanel({
         {call.blocks.length === 0 && (
           <Alert kind="info">
             {t(
-              'Die Ausschreibung hat noch keine Bausteine. Legt unter „Ausschreibung“ fest, was gemeldet wird, z. B. Mannschaften.',
+              'Die Ausschreibung hat noch keine Bausteine. Lege unter „Ausschreibung“ fest, was gemeldet wird, z. B. Mannschaften.',
             )}
           </Alert>
         )}
@@ -127,7 +127,7 @@ export function EntryPanel({
           <p>
             {t('Zur Meldung gehört der Wettbewerb')}{' '}
             <Link to={`/wettbewerbe/${entry.competition}`}>{call.title}</Link>
-            {t('; dort tragt ihr später eure Plätze ein.')}
+            {t('; dort trägst du später eure Plätze ein.')}
           </p>
         )}
         {message && <Alert kind="error">{message}</Alert>}
@@ -205,7 +205,7 @@ function WithdrawnCard({
       </div>
       <p className="muted">
         {t(
-          'Öffnet ihr die Meldung wieder, wird sie zum Entwurf mit den bisherigen Angaben; die Fassungen bleiben erhalten. Beim Löschen verschwindet die Meldung mit allen Fassungen, und ihr könnt neu anfangen.',
+          'Öffnest du die Meldung wieder, wird sie zum Entwurf mit den bisherigen Angaben; die Fassungen bleiben erhalten. Beim Löschen verschwindet die Meldung mit allen Fassungen, und du kannst neu anfangen.',
         )}
       </p>
       <div className="button-row">

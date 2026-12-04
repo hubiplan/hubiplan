@@ -134,7 +134,7 @@ function CompanyCard({
       {canReport ? (
         <ReportForm url={`${base}report/`} />
       ) : (
-        <p className="muted">{t('Neue Mitarbeiter meldet ihr bitte direkt beim Verein.')}</p>
+        <p className="muted">{t('Neue Mitarbeiter meldest du bitte direkt beim Verein.')}</p>
       )}
     </section>
   )

@@ -213,7 +213,7 @@ export function QualificationTypesPage() {
     <div className="stack">
       <p className="muted">
         {t(
-          'Lege fest, welche Nachweise ihr festhaltet, etwa Erste Hilfe, Übungsleiter oder Standaufsicht. Eingetragen wird in der Mitgliedsakte; vor dem Ablauf kommt eine Erinnerung, und bei Helferdiensten lässt sich eine Qualifikation voraussetzen.',
+          'Lege fest, welche Nachweise der Verein festhält, etwa Erste Hilfe, Übungsleiter oder Standaufsicht. Eingetragen wird in der Mitgliedsakte; vor dem Ablauf kommt eine Erinnerung, und bei Helferdiensten lässt sich eine Qualifikation voraussetzen.',
         )}
       </p>
       {message && <Alert kind={message.kind}>{message.text}</Alert>}

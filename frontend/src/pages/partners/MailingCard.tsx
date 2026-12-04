@@ -38,7 +38,7 @@ export function MailingCard({ onClose }: { onClose: () => void }) {
       <h3>{t('Serienbrief und Verteiler')}</h3>
       <p className="muted small">
         {t(
-          'Wählt eine Gruppe, etwa alle Sponsoren. Für E-Mails kopiert ihr die Adressen in euer Mailprogramm (am besten als Bcc); der Serienbrief kommt als PDF auf euren Briefbogen, ein Brief je Partner mit Anschrift.',
+          'Wähle eine Gruppe, etwa alle Sponsoren. Für E-Mails kopierst du die Adressen in euer Mailprogramm (am besten als Bcc); der Serienbrief kommt als PDF auf euren Briefbogen, ein Brief je Partner mit Anschrift.',
         )}
       </p>
       <div className="form-grid">

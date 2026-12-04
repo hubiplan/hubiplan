@@ -69,3 +69,11 @@ def test_stilregler_start_und_suche():
     for bad in ({"search": "off"}, {"nav_start": "aus"}):
         with pytest.raises(ValueError):
             style.validate(bad)
+
+
+def test_stilregler_menue_buendeln():
+    """UX-Evaluation 04.12.2026: Menü bündeln nur auf Wunsch."""
+    assert style.validate({"nav_group": True}) == {"nav_group": True}
+    assert style.defaults("classic")["nav_group"] is False
+    with pytest.raises(ValueError):
+        style.validate({"nav_group": "an"})

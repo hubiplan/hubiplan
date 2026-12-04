@@ -16,13 +16,13 @@ stichworte:
   ]
 ---
 
-Unter Jahresabschluss erstellt ihr den Kassenbericht für die Versammlung und schließt ein Geschäftsjahr ab. Nach dem Abschluss lassen sich die Buchungen nicht mehr ändern. Außerdem gibt es Exporte, etwa für DATEV oder für die Kassenprüfung.
+Unter Jahresabschluss erstellst du den Kassenbericht für die Versammlung und schließt ein Geschäftsjahr ab. Nach dem Abschluss lassen sich die Buchungen nicht mehr ändern. Außerdem gibt es Exporte, etwa für DATEV oder für die Kassenprüfung.
 
 Die **Kassenprüfung** steht als eigener Reiter im Jahresabschluss. Auswertung, Steuern, Anlagen und Pauschalen haben eigene Punkte im Menü von Finanzen.
 
 ## Kasse festschreiben
 
-Unter **Festschreibung** schreibt ihr die Kasse nach der Prüfung bis zu einem Tag fest (**Festgeschrieben bis**). Buchungen bis zu diesem Tag lassen sich danach nicht mehr ändern oder löschen, nur stornieren. Auch neue Buchungen mit einem Datum in diesem Zeitraum sind nicht mehr möglich, egal auf welchem Weg: Kassenbuch, Zahlung zur Rechnung, Bankimport, Auslagen, Quittung, Kassenzählung oder Rechnung aus dem Verbund. HUBIplan nennt dann den Grund; bucht mit heutigem Datum. Im Bankimport bleibt eine solche Zeile mit dem Grund offen.
+Unter **Festschreibung** schreibst du die Kasse nach der Prüfung bis zu einem Tag fest (**Festgeschrieben bis**). Buchungen bis zu diesem Tag lassen sich danach nicht mehr ändern oder löschen, nur stornieren. Auch neue Buchungen mit einem Datum in diesem Zeitraum sind nicht mehr möglich, egal auf welchem Weg: Kassenbuch, Zahlung zur Rechnung, Bankimport, Auslagen, Quittung, Kassenzählung oder Rechnung aus dem Verbund. HUBIplan nennt dann den Grund; bucht mit heutigem Datum. Im Bankimport bleibt eine solche Zeile mit dem Grund offen.
 
 ## Abschluss aufheben
 
@@ -30,4 +30,4 @@ Einen Abschluss heben Vorstände mit Rollenverwaltung mit Grund wieder auf; der 
 
 ## Alte Daten löschen
 
-Nach Ablauf der Aufbewahrungsfrist (Belege 8 Jahre, Bücher 10 Jahre nach Ende des Kalenderjahres) lassen sich Belege löschen und Bücher anonymisieren. Die Fristen sind gesetzlich und lassen sich nicht verkürzen. Läuft noch eine Prüfung oder ein Rechtsstreit, setzt ihr beim Geschäftsjahr mit **Löschsperre setzen** eine Sperre mit Grund. Solange sie gilt, wird nichts gelöscht. Setzen und Aufheben dürfen Vorstände mit Rollenverwaltung; beides steht im Protokoll.
+Nach Ablauf der Aufbewahrungsfrist (Belege 8 Jahre, Bücher 10 Jahre nach Ende des Kalenderjahres) lassen sich Belege löschen und Bücher anonymisieren. Die Fristen sind gesetzlich und lassen sich nicht verkürzen. Läuft noch eine Prüfung oder ein Rechtsstreit, setzt du beim Geschäftsjahr mit **Löschsperre setzen** eine Sperre mit Grund. Solange sie gilt, wird nichts gelöscht. Setzen und Aufheben dürfen Vorstände mit Rollenverwaltung; beides steht im Protokoll.

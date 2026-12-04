@@ -365,7 +365,7 @@ export function PartnerForm({
           )}
           <p className="muted small">
             {t(
-              'Die Einwilligung bitte schriftlich festhalten. Das Logo wählt ihr im Webseiten-Abschnitt „Partner und Sponsoren“.',
+              'Die Einwilligung bitte schriftlich festhalten. Das Logo wählst du im Webseiten-Abschnitt „Partner und Sponsoren“.',
             )}
           </p>
         </fieldset>

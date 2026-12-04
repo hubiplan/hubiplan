@@ -211,7 +211,7 @@ function DesignImport({ platform, onChanged }: { platform: boolean; onChanged: (
       <p className="muted small">
         {platform
           ? t(
-              'Als Plattformverwalter spielt ihr ein Paket für die ganze Installation ein und gebt es je Webseite frei, oder nur für diese Einheit.',
+              'Als Plattformverwalter spielst du ein Paket für die ganze Installation ein und gibst es je Webseite frei, oder nur für diese Einheit.',
             )
           : t(
               'Das Paket gilt nur für die Webseite dieser Einheit; andere Vereine sehen es nicht. Höchstens 10 eigene Designs, je Paket höchstens 2 MB.',

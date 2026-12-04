@@ -132,11 +132,11 @@ function ReignsPanel() {
       </div>
       <p className="muted small">
         {t(
-          'Wer in welchem Jahr welche Würde trug, mit Begleitpersonen. Personen aus der Zeit vor HUBIplan tragt ihr als Namen ein. Auf der Webseite erscheinen Namen, solange die Person nicht widersprochen hat; Fotos verknüpfter Mitglieder nur mit Einwilligung.',
+          'Wer in welchem Jahr welche Würde trug, mit Begleitpersonen. Personen aus der Zeit vor HUBIplan trägst du als Namen ein. Auf der Webseite erscheinen Namen, solange die Person nicht widersprochen hat; Fotos verknüpfter Mitglieder nur mit Einwilligung.',
         )}
       </p>
       {usable.length === 0 && (
-        <Alert kind="info">{t('Legt zuerst unter „Würden“ an, welche Würden es gibt.')}</Alert>
+        <Alert kind="info">{t('Lege zuerst unter „Würden“ an, welche Würden es gibt.')}</Alert>
       )}
       {editing !== null && (
         <EditAt at={editing === 'new' ? null : editKey('reign', editing.id)}>
@@ -325,7 +325,7 @@ function ImportPanel() {
         t('{created} Regentschaften übernommen.', { created: res.created }) +
           (res.dignities_created.length
             ? t(
-                ' Neu angelegte Würden: {x}. Sie sind erst intern; unter „Würden“ könnt ihr sie zur Veröffentlichung freigeben.',
+                ' Neu angelegte Würden: {x}. Sie sind erst intern; unter „Würden“ kannst du sie zur Veröffentlichung freigeben.',
                 { x: res.dignities_created.join(', ') },
               )
             : ''),
@@ -373,7 +373,7 @@ function ImportPanel() {
           {newDignities.length > 0 && (
             <Alert kind="info">
               {t('Neue Würden werden angelegt:')} {newDignities.join(', ')}
-              {t('. Sie erscheinen nicht auf der Webseite, bis ihr sie unter „Würden“ freigebt.')}
+              {t('. Sie erscheinen nicht auf der Webseite, bis du sie unter „Würden“ freigibst.')}
             </Alert>
           )}
           <div className="table-scroll">

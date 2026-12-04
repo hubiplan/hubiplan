@@ -15,6 +15,6 @@ stichworte: [Zusatzfeld, eigenes Feld, Konfektionsgröße, Instrument, Spalte]
 5. Klicke auf **Anlegen**.
 6. Trage die Werte in der Akte der Mitglieder ein oder zeige das Feld in der Liste als Spalte.
 
-Lege nur an, was ihr wirklich braucht (Datensparsamkeit).
+Lege nur an, was du wirklich brauchst (Datensparsamkeit).
 
 ![Ausgangspunkt: Eigenes Feld für Mitglieder anlegen](bild:zusatzfeld-anlegen)

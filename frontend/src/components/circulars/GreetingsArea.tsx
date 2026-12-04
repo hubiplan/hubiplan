@@ -161,11 +161,11 @@ export function GreetingsArea({ orgId }: { orgId: number }) {
         <p className="muted small">
           {form.active
             ? form.approval
-              ? t('{n} Tage vorher entsteht ein Entwurf. Ihr gebt jeden Glückwunsch selbst frei.', {
+              ? t('{n} Tage vorher entsteht ein Entwurf. Du gibst jeden Glückwunsch selbst frei.', {
                   n: form.lead_days,
                 })
               : t(
-                  '{n} Tage vorher entsteht ein Entwurf, damit ihr Briefe rechtzeitig drucken könnt. Am Tag geht er ab {h} Uhr per App oder E-Mail von selbst hinaus.',
+                  '{n} Tage vorher entsteht ein Entwurf, damit du Briefe rechtzeitig drucken kannst. Am Tag geht er ab {h} Uhr per App oder E-Mail von selbst hinaus.',
                   { n: form.lead_days, h: form.send_hour },
                 )
             : t('Glückwünsche sind ausgeschaltet. Unten unter „Einstellung“ einschalten.')}

@@ -8,7 +8,7 @@ stichworte:
   [Text, Seite, Startseite, Bausteine, Abschnitte, Banner, Kacheln, Chronik, Zeitleiste, Kapitel]
 ---
 
-Hier schreibt ihr die Texte der Webseite und stellt die Bausteine der Startseite zusammen. Änderungen werden gespeichert, sobald du tippst; die letzten Fassungen jedes Texts bleiben erhalten.
+Hier schreibst du die Texte der Webseite und stellst die Bausteine der Startseite zusammen. Änderungen werden gespeichert, sobald du tippst; die letzten Fassungen jedes Texts bleiben erhalten.
 
 ## Textseiten aus Abschnitten
 
@@ -18,7 +18,7 @@ Beim „Text der Seite“ steht der Text mit **Inhaltsbreite** in Lesebreite an 
 
 ## Veranstaltungsseiten
 
-Eine Veranstaltungsseite ist eine Textseite zu einem öffentlichen Termin. Ihr legt sie am Termin unter „Zu diesem Termin“ › **Webseite** › **Anlegen** an. Oben auf der Seite stehen von selbst Datum, Ort, Anfahrt, Programm, Preise, freie Plätze, Abmelderegel, Teilnahmebedingungen und der Knopf zur Anmeldung, alles aus dem Termin. Hier schreibt ihr nur Text und Abschnitte darunter, etwa Ausschreibung, Sponsoren oder Bilder vom Vorjahr. Der Menüpunkt verschwindet am Tag nach dem Ende; mit **Nach dem Ende der Veranstaltung von der Webseite nehmen** verschwindet auch die Seite.
+Eine Veranstaltungsseite ist eine Textseite zu einem öffentlichen Termin. Du legst sie am Termin unter „Zu diesem Termin“ › **Webseite** › **Anlegen** an. Oben auf der Seite stehen von selbst Datum, Ort, Anfahrt, Programm, Preise, freie Plätze, Abmelderegel, Teilnahmebedingungen und der Knopf zur Anmeldung, alles aus dem Termin. Hier schreibst du nur Text und Abschnitte darunter, etwa Ausschreibung, Sponsoren oder Bilder vom Vorjahr. Der Menüpunkt verschwindet am Tag nach dem Ende; mit **Nach dem Ende der Veranstaltung von der Webseite nehmen** verschwindet auch die Seite.
 
 ## Seiten der Untereinheiten aus Abschnitten
 
@@ -30,7 +30,7 @@ Fehlt das Foto noch, lass bei **Text mit Bild** oder bei **Bilder** das Bild lee
 
 ## Einleitungen der Bereiche
 
-Mit **Einleitung für einen Bereich** schreibt ihr einen kurzen Text, auf Wunsch mit Bild, der oben über Vorstand, Terminen, Untereinheiten oder Galerie steht, wie bei „In Gedenken“. Die Einleitung **Kontakt** steht als Kasten rechts neben dem Kontaktformular (auf dem Handy darunter): Titel als Überschrift, darunter der Text; steht im letzten Absatz nur ein Link, etwa auf eure Seite „Mitmachen“, wird er zum Knopf. Ohne diese Einleitung bleibt die Kontaktseite einspaltig. Je Bereich gibt es eine Einleitung; sie erscheint mit **Veröffentlichen**.
+Mit **Einleitung für einen Bereich** schreibst du einen kurzen Text, auf Wunsch mit Bild, der oben über Vorstand, Terminen, Untereinheiten oder Galerie steht, wie bei „In Gedenken“. Die Einleitung **Kontakt** steht als Kasten rechts neben dem Kontaktformular (auf dem Handy darunter): Titel als Überschrift, darunter der Text; steht im letzten Absatz nur ein Link, etwa auf eure Seite „Mitmachen“, wird er zum Knopf. Ohne diese Einleitung bleibt die Kontaktseite einspaltig. Je Bereich gibt es eine Einleitung; sie erscheint mit **Veröffentlichen**.
 
 ## Bildunterschriften
 
