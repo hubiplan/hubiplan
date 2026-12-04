@@ -448,7 +448,26 @@ def recheck_quarantine(limit: int = 200) -> dict:
     for item in QuarantinedFile.objects.filter(status=QuarantinedFile.Status.INFECTED):
         if not storage.exists(item.name):
             item.delete()
-    for item in pending.order_by("checked_at", "pk")[:limit]:
+    todo = pending
+    if required():
+        # Schon als zu groß erkannt: bleibt gesperrt, ohne erneut gesendet zu werden
+        todo = pending.filter(signature="")
+        counts["waiting"] += pending.exclude(signature="").count()
+    for item in todo.order_by("checked_at", "pk")[:limit]:
+        try:
+            too_big = storage.size(item.name) > max_bytes()
+        except FileNotFoundError:
+            item.delete()  # Datei inzwischen gelöscht
+            continue
+        if too_big and required():
+            # Zu groß für clamd: nicht alle 10 Minuten erneut entschlüsseln und senden; die
+            # Datei bleibt gesperrt (Sicherheitsprüfung 04.12.2026, BE-M2)
+            item.signature = gettext("zu groß für die Virenprüfung")
+            item.checked_at = timezone.now()
+            item.attempts += 1
+            item.save(update_fields=["signature", "checked_at", "attempts"])
+            counts["waiting"] += 1
+            continue
         try:
             handle = storage.open(item.name, "rb")
         except FileNotFoundError:

@@ -6,8 +6,9 @@ from pathlib import Path
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 
-from billing import einvoice_validator, incoming_mail
+from billing import einvoice_validator
 from billing.incoming_check import check_org
+from billing.incoming_partner import known_sender
 from billing.models import BusinessPartner, PartnerContact
 from core.tenancy import tenant_context
 from finance.models import Booking
@@ -187,5 +188,5 @@ def test_ansprechpartner_macht_absender_bekannt(club):
             last_name="Muster",
             email="Buchhaltung@Lieferant.example.com",
         )
-        assert incoming_mail._known_sender(club, "buchhaltung@lieferant.example.com")
-        assert not incoming_mail._known_sender(club, "jemand@lieferant.example.com")
+        assert known_sender(club, "buchhaltung@lieferant.example.com")
+        assert not known_sender(club, "jemand@lieferant.example.com")

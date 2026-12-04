@@ -4,6 +4,7 @@ import datetime
 
 import pytest
 
+from core.tenancy import rls_bypass
 from tests.vorrat.training import (
     JSON,
     ok,
@@ -168,6 +169,19 @@ def test_schiesstraining_anwesenheit_fuehrt_zum_schiessbuch(setup):
         )
     )
     assert set(entries.values_list("discipline", flat=True)) == {"Großkaliber-Pistole"}
+    # Bestätigte Einträge gelten danach wieder als gemeldet, jede Änderung steht im Protokoll
+    # (Sicherheitsprüfung 04.12.2026, BE-M7)
+    assert set(entries.values_list("status", flat=True)) == {"reported"}
+    assert not entries.filter(confirmed_at__isnull=False).exists()
+    from audit.models import AuditEntry
+
+    with rls_bypass():
+        protokoll = AuditEntry.objects.filter(
+            action="update",
+            object_type__icontains="shooting",
+            object_id__in=[str(pk) for pk in entries.values_list("pk", flat=True)],
+        )
+        assert protokoll.count() == 2
     # Austragen nimmt den Schießbuch-Eintrag mit
     ok(
         s["chef"].post(

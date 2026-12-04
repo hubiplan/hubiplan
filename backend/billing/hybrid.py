@@ -149,10 +149,24 @@ def convert(source, seller):
         return pdf, cii, cii_report, result.stdout
 
 
+def _complete(row) -> bool:
+    return bool(row.pdf and row.xml and row.cii_report and row.pdf_report)
+
+
 def create(invoice, document):
+    """ZUGFeRD-Hybrid erzeugen oder den vorhandenen liefern.
+
+    Gleichzeitige Anfragen laufen nicht in einen Fehler, und eine abgebrochene Erzeugung
+    hinterlässt keine Zeile ohne Dateien, die künftig ausgeliefert würde (Sicherheitsprüfung
+    04.12.2026, BE-M5): Zeile und Dateien entstehen in einer Transaktion unter Sperre der
+    Rechnung; eine unvollständige Zeile wird ersetzt."""
+    from django.db import transaction
+
+    from .models import Invoice
+
     source = read_artifact(invoice, "cancellation_xml" if document == "cancellation" else "xml")
     existing = invoice.hybrid_artifacts.filter(document=document).first()
-    if existing:
+    if existing and _complete(existing):
         return existing
     try:
         pdf, xml, cii_report, pdf_report = convert(source, parse_xml(source)["seller"])
@@ -160,22 +174,29 @@ def create(invoice, document):
         raise ValidationError(
             gettext("Die ZUGFeRD-Prüfung ist fehlgeschlagen. Es wurde keine Datei freigegeben.")
         ) from exc
-    row = InvoiceHybridArtifact.objects.create(
-        organization=invoice.organization,
-        invoice=invoice,
-        document=document,
-        sha256=hashlib.sha256(pdf).hexdigest(),
-        xml_sha256=hashlib.sha256(xml).hexdigest(),
-        source_sha256=hashlib.sha256(source).hexdigest(),
-    )
-    for field, raw, name in [
-        ("pdf", pdf, "invoice.pdf"),
-        ("xml", xml, "factur-x.xml"),
-        ("cii_report", cii_report, "cii-validation.xml"),
-        ("pdf_report", pdf_report, "pdfa-validation.xml"),
-    ]:
-        getattr(row, field).save(name, ContentFile(raw), save=False)
-    row.save()
+    with transaction.atomic():
+        Invoice.objects.select_for_update().filter(pk=invoice.pk).first()
+        existing = invoice.hybrid_artifacts.filter(document=document).first()
+        if existing and _complete(existing):
+            return existing  # inzwischen von einer anderen Anfrage erzeugt
+        if existing:
+            existing.delete()
+        row = InvoiceHybridArtifact.objects.create(
+            organization=invoice.organization,
+            invoice=invoice,
+            document=document,
+            sha256=hashlib.sha256(pdf).hexdigest(),
+            xml_sha256=hashlib.sha256(xml).hexdigest(),
+            source_sha256=hashlib.sha256(source).hexdigest(),
+        )
+        for field, raw, name in [
+            ("pdf", pdf, "invoice.pdf"),
+            ("xml", xml, "factur-x.xml"),
+            ("cii_report", cii_report, "cii-validation.xml"),
+            ("pdf_report", pdf_report, "pdfa-validation.xml"),
+        ]:
+            getattr(row, field).save(name, ContentFile(raw), save=False)
+        row.save()
     return row
 
 

@@ -109,3 +109,27 @@ def test_kennungen_im_alphabet_ohne_nw():
     for _ in range(200):
         tag = incoming_mail._new_tag()
         assert len(tag) == incoming_mail.TAG_LENGTH and not tag.startswith("nw")
+
+
+def test_rechnung_mit_nachweis_adresse_im_cc_kommt_trotzdem_an(club, rabatt, anna_portal):
+    """Sicherheitsprüfung 04.12.2026, BE-H1: Eine zusätzliche +nw-Adresse verschluckt die
+    E-Rechnung nicht mehr."""
+    anna = anna_portal["anna"]
+    with tenant_context(club.pk):
+        discount = ProofDiscount.objects.get(pk=rabatt["id"])
+        link, _ = notify.new_link(anna, discount, JAHR, datetime.date(2099, 1, 1))
+    raw = mail(address(club), [xml_part()], Cc=notify.reply_address(link.mail_key))
+    assert incoming_mail.process_message(raw) == Result.MOVE
+    assert len(invoices(club)) == 1
+
+
+def test_zu_grosse_mail_an_zwei_einheiten_meldet_beide(club, orgs):
+    zweite = orgs["c"]
+    kopf = mail(f"{address(club)}, {address(zweite)}").split(b"\n\n", 1)[0]
+    assert incoming_mail.reject_oversized(kopf) == Result.KEEP
+    with rls_bypass():
+        assert set(
+            IncomingMail.objects.filter(skipped__0__reason="mail_too_big").values_list(
+                "organization_id", flat=True
+            )
+        ) == {club.pk, zweite.pk}

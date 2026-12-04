@@ -119,12 +119,9 @@ class _StandPublic(APIView):
                 .filter(token_hash=hash_token(token))
                 .first()
             )
-        if (
-            access is None
-            or not access.is_active
-            or not access.organization.is_active
-            or MODULE not in (access.organization.enabled_modules or [])
-        ):
+            # Wie überall über module_on (Untereinheiten erben vom Verein), BE-L2
+            on = access is not None and module_on(access.organization, MODULE)
+        if access is None or not access.is_active or not access.organization.is_active or not on:
             # Unbekannte Schlüssel zählen je Adresse, nicht je Schlüssel: Sonst legte jeder
             # geratene Schlüssel einen eigenen Zähler an und füllte den Zwischenspeicher, den
             # sich die Grenzen mit der Auftragsschlange teilen (Gesamtaudit 13.11. V-01)

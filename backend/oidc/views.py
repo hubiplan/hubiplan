@@ -605,6 +605,13 @@ def mapping_changed(client: Client, serializer: ClientSerializer) -> bool:
             return True
     if "calendar_board" in data and data["calendar_board"] and not client.calendar_board:
         return True
+    # Zugang des Dienstkontos, Talk-Räume anlegen und eine abgeschaltete Anbindung wieder
+    # einschalten (Sicherheitsprüfung 04.12.2026, BE-M4)
+    if data.get("service_password") and data["service_password"] != client.service_password:
+        return True
+    for name in ("talk_enabled", "is_active"):
+        if name in data and data[name] and not getattr(client, name):
+            return True
     # Wer die abgelegten Dateien sieht (Ablage einschalten, andere Gruppe) und was HUBIplan aus der
     # Nextcloud lesen darf (Ordner zum Übernehmen)
     if "files_enabled" in data and data["files_enabled"] and not client.files_enabled:
@@ -695,6 +702,9 @@ class ClientViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
             _sync_calendars_later(serializer.instance)
 
     def perform_destroy(self, instance):
+        # Entfernt die Anbindung samt ihrer Kalender in der Nextcloud: nur mit frischer
+        # Bestätigung (Sicherheitsprüfung 04.12.2026, BE-M4)
+        step_up.require(self.request)
         # Kalender in der Nextcloud nicht verwaist zurücklassen (bestmöglich)
         for kind in instance.calendar_items.values_list("kind", flat=True).distinct():
             try:

@@ -147,7 +147,12 @@ else
     fi
     # Rücksicherungstest vor dem Aufräumen und vor der Kopie: Ein Backup, das sich
     # nicht einspielen lässt, verdrängt weder alte Backups noch die Kopie (Audit I-F01)
-    restore-test.sh > /dev/null || fail "Rücksicherungstest für $STAMP fehlgeschlagen"
+    # Scheitert er, kommt das schon signierte Backup wieder weg: Es bliebe sonst als neuestes
+    # liegen und ginge beim nächsten Lauf in die Kopie (Sicherheitsprüfung 04.12.2026, INFRA-M2)
+    if ! restore-test.sh > /dev/null; then
+        rm -f "$DIR"/*_"$STAMP".*
+        fail "Rücksicherungstest für $STAMP fehlgeschlagen"
+    fi
 fi
 
 # Löschliste (nur Kennungen, keine Namen) neben die Backups legen: Nach dem Einspielen

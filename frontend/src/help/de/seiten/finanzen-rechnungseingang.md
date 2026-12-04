@@ -19,8 +19,10 @@ Dubletten prüfen.
 die Adresse deiner Einheit, z. B. `rechnung+k7m2q9ab@example.org`. Gib sie deinen Lieferanten.
 HUBIplan holt das Postfach jede Minute ab und übernimmt XML-Anhänge und ZUGFeRD/Factur-X-PDFs
 wie beim Import. Beim Eingang steht dann **Per Mail von** mit dem Absender. Passt der Absender
-zu keinem Geschäftspartner (E-Mail-Adresse unter Verwaltung › Geschäftspartner), erscheint
-**Absender unbekannt**; prüfe dann Rechnungssteller und Bankverbindung besonders genau.
+zu keinem Geschäftspartner (E-Mail-Adresse unter Verwaltung › Geschäftspartner) oder konnte
+der Mailserver die Herkunft der Mail nicht bestätigen, erscheint **Absender nicht bestätigt**;
+prüfe dann Rechnungssteller und Bankverbindung besonders genau. Absenderadressen lassen sich
+fälschen; nicht jeder Mailserver prüft sie.
 Mails ohne E-Rechnung, etwa mit einer gewöhnlichen PDF-Rechnung, Spam oder Schadsoftware,
 stehen unter **Hinweise aus dem Postfach**, bis du **Erledigt** wählst. Eine gewöhnliche
 PDF-Rechnung aus einer Mail speicherst du und lädst sie oben selbst hoch. **Neue Adresse vergeben**

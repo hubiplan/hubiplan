@@ -374,20 +374,40 @@ def confirm_shooting(session: TrainingSession, user, membership_id=None) -> int:
 
 
 def sync_shooting(session: TrainingSession, user) -> None:
-    """Nach einer Änderung des Termins: Schießbuch-Einträge der Anwesenden angleichen."""
-    linked = ShootingEntry.objects.filter(attendance__session=session)
-    if not (session.shooting and access.shooting_on(session.organization)):
-        linked.delete()
+    """Nach einer Änderung des Termins: Schießbuch-Einträge der Anwesenden angleichen.
+
+    Ändert sich an einem bestätigten Eintrag etwas, gilt er wieder als nur gemeldet: Die
+    Aufsicht hat ihn so nicht bestätigt (§ 14 WaffG). Jede Änderung und jedes Löschen steht
+    einzeln im Protokoll (Sicherheitsprüfung 04.12.2026, BE-M7)."""
+    org = session.organization
+    linked = list(ShootingEntry.objects.filter(attendance__session=session))
+    if not (session.shooting and access.shooting_on(org)):
+        for entry in linked:
+            record(org, user, "delete", entry, diff(snapshot(entry), {}))
+            entry.delete()
         return
-    linked.update(
-        date=session.date,
-        discipline=session.discipline,
-        weapon_class=session.weapon_class,
-        caliber=session.caliber,
-        permit_required=session.permit_required,
-        competition=session.kind == TrainingSession.Kind.COMPETITION,
-        place=session.location,
-    )
+    values = {
+        "date": session.date,
+        "discipline": session.discipline,
+        "weapon_class": session.weapon_class,
+        "caliber": session.caliber,
+        "permit_required": session.permit_required,
+        "competition": session.kind == TrainingSession.Kind.COMPETITION,
+        "place": session.location,
+    }
+    for entry in linked:
+        if all(getattr(entry, name) == value for name, value in values.items()):
+            continue
+        before = snapshot(entry)
+        for name, value in values.items():
+            setattr(entry, name, value)
+        if entry.status == ShootingEntry.Status.CONFIRMED:
+            entry.status = ShootingEntry.Status.REPORTED
+            entry.confirmed_by = None
+            entry.confirmed_by_name = ""
+            entry.confirmed_at = None
+        entry.save()
+        record(org, user, "update", entry, diff(before, snapshot(entry)))
     for att in session.attendances.filter(shooting__isnull=True):
         _shooting_from(session, att, user)
 

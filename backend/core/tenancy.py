@@ -273,3 +273,6 @@ class TenantMiddleware:
             return self.get_response(request)
         finally:
             reset_rls()
+            from .encfields import reset_seen
+
+            reset_seen()

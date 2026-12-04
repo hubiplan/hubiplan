@@ -126,7 +126,10 @@ PROJEKT=${PROJEKT:-$(basename "$(pwd)")}
 DATEIEN="-f docker-compose.server.yml"
 grep -q '^HUBIPLAN_HINTER_PROXY=1' .env && DATEIEN="$DATEIEN -f docker-compose.proxy.yml"
 grep -q '^CLAMD_SOCKET_DIR=.' .env && DATEIEN="$DATEIEN -f docker-compose.clamav.yml"
-docker compose -p "$PROJEKT" $DATEIEN exec -T backup backup.sh
+# Vor einem Release ohne Rückweg nur mit vollständiger Sicherung (Dateien und Schlüsselkopie),
+# wie beim Selbstupdate (Sicherheitsprüfung 04.12.2026, INFRA-M2)
+docker compose -p "$PROJEKT" $DATEIEN exec -T -e BACKUP_REQUIRE_COMPLETE=1 backup backup.sh
+docker compose -p "$PROJEKT" $DATEIEN exec -T backup sh -c 'test ! -e "${BACKUP_DIR:-/backups}/.unvollstaendig"'
 SKRIPT
     then
         abbruch "Sicherung auf $ZIEL fehlgeschlagen; nichts ausgerollt."

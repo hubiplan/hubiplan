@@ -329,7 +329,8 @@ def save_answers(
     part.answered_at = None if survey.anonymous else timezone.now()
     part.save()
     if survey.anonymous:
-        random.shuffle(answers)
+        # Reihenfolge nicht vorhersagbar (wie mix_answers)
+        random.SystemRandom().shuffle(answers)
     else:
         for a in answers:
             a.participation = part
@@ -418,7 +419,10 @@ def result_data(survey: Survey, *, with_names: bool) -> dict:
     for q in survey.questions.prefetch_related("options"):
         answers = list(q.answers.all())
         row = {"id": q.pk, "kind": q.kind, "text": q.text, "answered": 0}
-        row["answered"] = len({a.participation_id for a in answers} if names_on else answers)
+        # Mit Teilnahme (nicht anonym, auch ohne Namen): Personen zählen, nicht angekreuzte
+        # Optionen (Sicherheitsprüfung 04.12.2026, BE-L2). Anonym fehlt die Zuordnung bewusst.
+        by_person = not survey.anonymous
+        row["answered"] = len({a.participation_id for a in answers} if by_person else answers)
         if q.kind == Kind.YESNO:
             row["values"] = {
                 v: {
@@ -489,7 +493,7 @@ def result_data(survey: Survey, *, with_names: bool) -> dict:
             row["options"] = opts
             if q.kind == Kind.DATES:
                 # Bei Terminfindung haben alle Teilnehmenden die Frage gesehen
-                row["answered"] = len({a.participation_id for a in answers}) if names_on else count
+                row["answered"] = len({a.participation_id for a in answers}) if by_person else count
                 best = max((o["count"] for o in opts), default=0)
                 row["best"] = [o["id"] for o in opts if best and o["count"] == best]
         questions.append(row)

@@ -242,8 +242,14 @@ def file_document(meeting: Meeting, content: bytes, user):
     except DjangoValidationError:
         return None
     folder_name = _("Protokolle")
+    # Nur ein Ordner „nur Vorstand“: Heißt ein freigegebener Ordner (Mitglieder, öffentlich)
+    # zufällig auch so, landen Protokolle nicht still darin (Sicherheitsprüfung 04.12.2026,
+    # BE-M3). Freigeben kann der Vorstand ein Protokoll danach selbst.
     folder = Folder.objects.filter(
-        organization=org, department_id=meeting.department_id, name=folder_name
+        organization=org,
+        department_id=meeting.department_id,
+        name=folder_name,
+        visibility=Folder.Visibility.BOARD,
     ).first()
     if folder is None:
         folder = Folder.objects.create(

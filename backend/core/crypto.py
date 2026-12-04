@@ -497,10 +497,21 @@ def plain_size(total: int) -> int:
     return body - chunks * TAG
 
 
+def _check_file_owner(key_id: int, org_id: int) -> None:
+    """Gehört der Schlüssel einer Datei dem Verein (oder dessen Schlüsselinhaber), dem der
+    Datensatz gehört? Sonst wurde der Dateiname eines anderen Vereins untergeschoben
+    (Sicherheitsprüfung 04.12.2026, BE-H2)."""
+    holder = key_holder(key_id)
+    if holder == org_id or holder == key_owner_id(org_id):
+        return
+    logger.warning("Datei mit fremdem Schlüssel %s für Organisation %s", key_id, org_id)
+    raise DecryptionError(gettext("Verschlüsselte Datei gehört nicht zu diesem Verein."))
+
+
 class DecryptingReader(io.RawIOBase):
     """Liest eine verschlüsselte Datei als Klartext; unterstützt ``seek``."""
 
-    def __init__(self, raw):
+    def __init__(self, raw, org_id: int | None = None):
         super().__init__()
         self._raw = raw
         raw.seek(0)
@@ -509,7 +520,10 @@ class DecryptingReader(io.RawIOBase):
             raise DecryptionError(gettext("Keine verschlüsselte Datei."))
         self._header = header
         self._prefix = header[16:24]
-        self._aes = AESGCM(key_by_id(struct.unpack(">Q", header[8:16])[0]))
+        key_id = struct.unpack(">Q", header[8:16])[0]
+        if org_id is not None:
+            _check_file_owner(key_id, org_id)
+        self._aes = AESGCM(key_by_id(key_id))
         raw.seek(0, io.SEEK_END)
         total = raw.tell()
         self._size = plain_size(total)
@@ -582,14 +596,15 @@ class DecryptingReader(io.RawIOBase):
             super().close()
 
 
-def open_plain(raw):
+def open_plain(raw, org_id: int | None = None):
     """Datei-Objekt im Klartext: entschlüsselt, wenn verschlüsselt; sonst unverändert
-    (Dateien von vor der Verschlüsselung, bis ``dateien_verschluesseln`` lief)."""
+    (Dateien von vor der Verschlüsselung, bis ``dateien_verschluesseln`` lief). Mit
+    ``org_id`` muss der Schlüssel diesem Verein gehören."""
     head = raw.read(len(MAGIC))
     raw.seek(0)
     if not is_encrypted_header(head):
         return raw
-    return io.BufferedReader(DecryptingReader(raw), buffer_size=CHUNK)
+    return io.BufferedReader(DecryptingReader(raw, org_id), buffer_size=CHUNK)
 
 
 def decrypt_bytes(data: bytes) -> bytes:
