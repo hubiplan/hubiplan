@@ -302,6 +302,7 @@ export function PreviewFrame({
   focus,
   onPick,
   pickNames,
+  pickMode = 'bereiche',
 }: {
   website: Website
   focus?: PreviewFocus
@@ -309,6 +310,9 @@ export function PreviewFrame({
   onPick?: (area: string) => void
   /** Namen der Bereiche für das Schild in der Vorschau */
   pickNames?: Record<string, string>
+  /** „abschnitte“: Klick wählt einen Abschnitt der Seite statt eines Bereichs der
+   * Feinabstimmung (webseite-individueller W3); gemeldet als „abschnitt:<Schlüssel>“ */
+  pickMode?: 'bereiche' | 'abschnitte'
 }) {
   const org = useActiveOrg()
   const [device, setDevice] = useState<Device>('desktop')
@@ -390,7 +394,10 @@ export function PreviewFrame({
     } catch {
       return
     }
-    target.postMessage({ hubiplan: 'zeigen', an: on, namen: pickNames ?? {} }, origin)
+    target.postMessage(
+      { hubiplan: 'zeigen', an: on, namen: pickNames ?? {}, modus: pickMode },
+      origin,
+    )
   }
   useEffect(() => {
     if (!onPick) return
@@ -442,7 +449,11 @@ export function PreviewFrame({
             type="button"
             className="button button-ghost"
             aria-pressed={pointing}
-            title={t('Klick in die Vorschau öffnet die passenden Regler')}
+            title={
+              pickMode === 'abschnitte'
+                ? t('Klick in die Vorschau öffnet den Abschnitt')
+                : t('Klick in die Vorschau öffnet die passenden Regler')
+            }
             onClick={() => setPointing((p) => !p)}
           >
             ☝ {t('Zeigen')}
@@ -458,7 +469,9 @@ export function PreviewFrame({
       {error && <Alert kind="error">{error}</Alert>}
       {pointing && canPoint && (
         <p className="muted small">
-          {t('Fahre über die Webseite und klicke auf den Teil, den du einstellen möchtest.')}
+          {pickMode === 'abschnitte'
+            ? t('Fahre über die Webseite und klicke auf den Abschnitt, den du bearbeiten möchtest.')
+            : t('Fahre über die Webseite und klicke auf den Teil, den du einstellen möchtest.')}
         </p>
       )}
       <div className="preview-frame" ref={pane}>

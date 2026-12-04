@@ -793,6 +793,11 @@ def abschnitte(website: Website) -> None:
     ]
     eigene[0]["mark"] = home.MARK_LOGO
     eigene[1]["mark"] = bild_id
+    # Aussehen aus der Galerie (webseite-individueller W1/W2): jede Stufe einmal
+    eigene[3].update({"look": "photo", "photo": bild_id, "focus": "top", "edge": "wave"})
+    eigene[4].update({"look": "card", "align": "center", "space": "compact"})
+    eigene[5].update({"look": "highlight", "space": "generous"})
+    eigene[6].update({"edge": "slant"})
     feste = [{"key": key, "on": True} for key in HOME_SECTIONS]
     for eintrag in feste:
         if eintrag["key"] == home.HERO_KEY:

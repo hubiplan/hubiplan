@@ -81,6 +81,13 @@ export function WebsiteAdmin(props: WebsiteAdminProps) {
   const admin = useWebsiteAdmin(props)
   const { v, set, errors, auto, focus, setFocus, navigate, history, settings } = admin
   const model = { ...props, ...admin }
+  // Klick in die Vorschau öffnet einen Abschnitt der Startseite (webseite-individueller W3)
+  const [openSection, setOpenSection] = useState<{ key: string; n: number } | null>(null)
+  const pickSection = (area: string) => {
+    if (!area.startsWith('abschnitt:')) return
+    const key = area.slice('abschnitt:'.length)
+    setOpenSection((o) => ({ key, n: (o?.n ?? 0) + 1 }))
+  }
   const overview = <WebsiteOverview m={model} />
 
   const headerImage = (
@@ -103,7 +110,7 @@ export function WebsiteAdmin(props: WebsiteAdminProps) {
   const shell = (
     children: React.ReactNode,
     preview = true,
-    options: { undo?: boolean; tuning?: boolean } = {},
+    options: { undo?: boolean; tuning?: boolean; sections?: boolean } = {},
   ) =>
     !preview ? (
       // Ohne Vorschau keine leere rechte Spalte: Karten als Stapel, auf breiten Schirmen
@@ -128,11 +135,20 @@ export function WebsiteAdmin(props: WebsiteAdminProps) {
               <PreviewFrame
                 website={website}
                 focus={focus}
-                pickNames={options.tuning ? tuningAreaNames() : undefined}
+                pickNames={
+                  options.tuning
+                    ? tuningAreaNames()
+                    : options.sections
+                      ? { abschnitt: t('Abschnitt bearbeiten') }
+                      : undefined
+                }
+                pickMode={options.sections ? 'abschnitte' : 'bereiche'}
                 onPick={
                   options.tuning
                     ? (area) => void navigate(`/webseite/feinabstimmung/${area}`)
-                    : undefined
+                    : options.sections
+                      ? pickSection
+                      : undefined
                 }
               />
             </aside>
@@ -258,12 +274,15 @@ export function WebsiteAdmin(props: WebsiteAdminProps) {
               value={v.home_sections}
               blocks={v.blocks}
               design={v.design ?? 'classic'}
+              open={openSection}
               onChange={(next) => {
                 setFocus({ target: 'inhalt' })
                 set('home_sections', next)
               }}
             />,
           ),
+          true,
+          { sections: true },
         )
       : null
 

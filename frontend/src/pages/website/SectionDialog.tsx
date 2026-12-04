@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { gradientCss } from '../../api/orgs.ts'
 import { contentApi } from '../../api/website.ts'
 import type {
   HomeSection,
@@ -15,12 +14,9 @@ import { t } from '../../i18n/index.ts'
 import { ImageChoice } from './ImageChoice.tsx'
 import type { Unit } from './imagesHelpers.ts'
 import { Segments } from './Segments.tsx'
+import { SectionLook } from './SectionLook.tsx'
 import { SectionContent } from './SectionContent.tsx'
 import { DaysField } from './DaysField.tsx'
-
-/** Hintergrund aus der Palette: p0 … p9 */
-const paletteKey = (i: number) => 'p' + String(i)
-const gradientKey = (i: number) => 'g' + String(i)
 
 export function SectionDialog({
   data,
@@ -54,8 +50,6 @@ export function SectionDialog({
   // Wasserzeichen „Bild“ auch, solange noch keins gewählt ist (Webseite #123)
   const [markImage, setMarkImage] = useState(typeof section.mark === 'number')
   const images = useLoad(() => contentApi.images(org.id), [org.id])
-  const palette = data.palette ?? []
-  const gradients = data.gradients ?? []
   const d = s.data ?? {}
   const setData = (patch: Partial<HomeSectionData>) => setS({ ...s, data: { ...d, ...patch } })
   const imageField = (
@@ -125,111 +119,49 @@ export function SectionDialog({
             />
           </>
         )}
-        {looks && <h3>{t('Aussehen')}</h3>}
         {looks && (
-          <div className="field">
-            <span className="field-label" id="abschnitt-hg">
-              {t('Hintergrund')}
-            </span>
-            <div className="home-bg-choices" role="radiogroup" aria-labelledby="abschnitt-hg">
-              {[
-                ['none', t('Keiner'), undefined] as const,
-                ['light', t('Hell'), undefined] as const,
-                ...palette.map(
-                  (c, i) =>
-                    [
-                      paletteKey(i),
-                      c.name || c.color,
-                      { background: c.color, color: c.on_color },
-                    ] as const,
-                ),
-                ...gradients.map(
-                  (g, i) =>
-                    [
-                      gradientKey(i),
-                      g.name || t('Verlauf {x}', { x: i + 1 }),
-                      {
-                        background: gradientCss(g.colors[0], g.colors[1], g.direction),
-                        color: g.on_color,
-                      },
-                    ] as const,
-                ),
-              ].map(([key, text, color]) => (
-                <label key={key} className="home-bg-choice">
-                  <input
-                    type="radio"
-                    name="abschnitt-hg"
-                    checked={(s.bg ?? 'none') === key}
-                    onChange={() => setS({ ...s, bg: key })}
-                  />
-                  <span
-                    className={`home-bg-swatch home-bg-${key === 'none' || key === 'light' ? key : 'color'}`}
-                    style={color}
-                    aria-hidden="true"
-                  ></span>
-                  <span>{text}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-        )}
-        {looks && !!s.bg && !['none'].includes(s.bg) && (
-          <>
-            <Segments
-              label={t('Wasserzeichen')}
-              value={s.mark === 'logo' ? 'logo' : markImage ? 'image' : 'none'}
-              options={[
-                ['none', t('keins')],
-                ['logo', t('Wappen')],
-                ['image', t('Bild')],
-              ]}
-              onChange={(v) => {
-                setMarkImage(v === 'image')
-                setS({
-                  ...s,
-                  mark:
-                    v === 'logo'
-                      ? 'logo'
-                      : v === 'image' && typeof s.mark === 'number'
-                        ? s.mark
-                        : null,
-                })
-              }}
-            />
-            {markImage &&
-              imageField(
-                t('Bild für das Wasserzeichen'),
-                typeof s.mark === 'number' ? s.mark : null,
-                (v) => setS({ ...s, mark: v }),
-              )}
-            <small className="muted">
-              {t(
-                'Groß, zart und rechts angeschnitten hinter dem Text, z. B. ein einfarbig weißes Wappentier mit durchsichtigem Hintergrund.',
-              )}
-            </small>
-          </>
-        )}
-        {looks && (
-          <Segments
-            label={t('Breite des Abschnitts')}
-            value={s.width ?? 'content'}
-            options={[
-              ['text', t('Textbreite')],
-              ['content', t('Inhaltsbreite')],
-              ['full', t('Volle Breite')],
-            ]}
-            onChange={(width) => setS({ ...s, width })}
-          />
-        )}
-        {looks && design === 'newspaper' && (
-          <Segments
-            label={t('Spalte')}
-            value={s.column ?? 'main'}
-            options={[
-              ['main', t('Hauptspalte')],
-              ['side', t('Seitenspalte')],
-            ]}
-            onChange={(column) => setS({ ...s, column })}
+          <SectionLook
+            data={data}
+            section={s}
+            design={design}
+            setS={setS}
+            imageField={imageField}
+            markFields={
+              <>
+                <Segments
+                  label={t('Wasserzeichen')}
+                  value={s.mark === 'logo' ? 'logo' : markImage ? 'image' : 'none'}
+                  options={[
+                    ['none', t('keins')],
+                    ['logo', t('Wappen')],
+                    ['image', t('Bild')],
+                  ]}
+                  onChange={(v) => {
+                    setMarkImage(v === 'image')
+                    setS({
+                      ...s,
+                      mark:
+                        v === 'logo'
+                          ? 'logo'
+                          : v === 'image' && typeof s.mark === 'number'
+                            ? s.mark
+                            : null,
+                    })
+                  }}
+                />
+                {markImage &&
+                  imageField(
+                    t('Bild für das Wasserzeichen'),
+                    typeof s.mark === 'number' ? s.mark : null,
+                    (v) => setS({ ...s, mark: v }),
+                  )}
+                <small className="muted">
+                  {t(
+                    'Groß, zart und rechts angeschnitten hinter dem Text, z. B. ein einfarbig weißes Wappentier mit durchsichtigem Hintergrund.',
+                  )}
+                </small>
+              </>
+            }
           />
         )}
         <div className="button-row">

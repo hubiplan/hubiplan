@@ -81,9 +81,24 @@ Termine und Chronik erscheinen nur, wenn ihr Bereich eingeschaltet ist. Am Griff
 
 Bei „Aktuelle Ergebnisse“, **Ergebnisse eines Wettbewerbs**, **Galerie-Übersicht** und **Neueste Beiträge** legt **Wie lange zeigen** fest, wie lange etwas als aktuell gilt: **Immer** oder 3 bis 365 Tage nach dem Wettbewerb, dem Datum des Albums oder dem Beitrag. Laufende und vorläufige Wettbewerbe bleiben stehen, Alben ohne Datum fallen dann weg. Ist nichts mehr aktuell, verschwindet der Abschnitt von selbst.
 
-## Hintergrund, Breite und Spalte
+## Aussehen eines Abschnitts
 
-Für jeden Abschnitt wählst du den **Hintergrund** (**Keiner**, **Hell**, eine Farbe der Palette oder ein Verlauf, jeweils mit passender Schriftfarbe) und die **Breite des Abschnitts** (**Textbreite**, **Inhaltsbreite** oder **Volle Breite**). Im Design „Zeitung“ legt **Spalte** fest, ob ein Abschnitt in der **Hauptspalte** oder der **Seitenspalte** steht. Mit einem Hintergrund liegt auf Wunsch ein **Wasserzeichen** dahinter: das **Wappen** oder ein **Bild** aus der Bilderverwaltung, groß, sehr zart und rechts angeschnitten, etwa ein einfarbig weißes Wappentier mit durchsichtigem Hintergrund; der Text bleibt dann links in Lesebreite.
+Unter **Aussehen des Abschnitts** wählst du per Klick auf ein kleines Bild, wie ein Abschnitt aussieht:
+
+- **Schlicht**: ohne Hintergrund.
+- **Fläche**: eine helle Fläche.
+- **Farbe**: eine Farbe der Palette oder ein Verlauf, jeweils mit passender Schriftfarbe. Darunter wählst du unter **Farbe** die gewünschte.
+- **Karte**: der Abschnitt steht als Kasten abgesetzt vom Rest, mit Rahmen oder Schatten wie die Karten der Webseite.
+- **Hervorgehoben**: eine Karte mit einer Kante in Vereinsfarbe und etwas größerer Überschrift, etwa für das nächste Fest.
+- **Bild dahinter**: ein Bild aus der Bilderverwaltung hinter dem Text, mit **Bildausschnitt** oben, in der Mitte oder unten. Das Bild wird immer abgedunkelt, damit der Text darauf gut lesbar bleibt; bei „Kontrast erhöht“ noch etwas stärker. Banner, Bilder, Alben und das Titelbild bieten das nicht an, sie sind selbst Bilder.
+
+Bei **Fläche** und **Farbe** liegt auf Wunsch ein **Wasserzeichen** dahinter: das **Wappen** oder ein **Bild** aus der Bilderverwaltung, groß, sehr zart und rechts angeschnitten, etwa ein einfarbig weißes Wappentier mit durchsichtigem Hintergrund; der Text bleibt dann links in Lesebreite.
+
+Unter **Mehr: Breite, Ausrichtung, Abstand** stehen die selteneren Einstellungen: **Breite des Abschnitts** (**Textbreite**, **Inhaltsbreite** oder **Volle Breite**), **Ausrichtung des Inhalts** (**links** oder **mittig**), **Abstand um den Abschnitt** (**kompakt**, **normal** oder **großzügig**) und bei Farbe oder Bild die **Kante zum nächsten Abschnitt** (**gerade**, **schräg** oder **Welle**). Im Design „Zeitung“ legt dort **Spalte** fest, ob ein Abschnitt in der **Hauptspalte** oder der **Seitenspalte** steht.
+
+## In der Vorschau auf einen Abschnitt zeigen
+
+Mit **Zeigen** über der Vorschau rahmt die Webseite beim Überfahren jeden Abschnitt ein. Ein Klick öffnet diesen Abschnitt hier zum Bearbeiten, so musst du ihn nicht erst in der Liste suchen.
 
 Beim Baustein „Bilderkarussell“ trägst du **Titelzeilen auf dem Titelfoto (optional)** (eine je Zeile, höchstens sechs) und eine **Oberzeile (optional)** ein. Sie erscheinen, wenn unter Feinabstimmung › Titelbild und Startseite **Breite** auf „in Inhaltsbreite“ oder „randlos“ steht; mehrere Titelzeilen wechseln mit den Bildern des Karussells. Im Design „Zeitung“ legt **Spalte** fest, ob ein Abschnitt in der **Hauptspalte** oder der **Seitenspalte** steht. Knöpfe und Kacheln führen zu einer Seite der Webseite, zum Kontakt, zur Seite einer **Untereinheit** (etwa eines Zugs), zu einem Termin oder als **Link nach außen** in ein neues Fenster.
 
@@ -95,7 +110,7 @@ Knöpfe und Kacheln führen zu einer Seite der Webseite, zum Kontakt, zur Seite 
 
 ## Rechte, Entwurf und Veröffentlichen
 
-Mit dem Recht „Inhalte bearbeiten“ änderst du den Inhalt der eigenen Abschnitte, zum Beispiel Überschrift und Text, das Bild oder die Knöpfe. Welche Abschnitte es gibt, in welcher Reihenfolge sie stehen und wie sie aussehen (Hintergrund, Breite, Spalte), legt fest, wer die Webseite verwaltet.
+Mit dem Recht „Inhalte bearbeiten“ änderst du den Inhalt der eigenen Abschnitte, zum Beispiel Überschrift und Text, das Bild oder die Knöpfe. Welche Abschnitte es gibt, in welcher Reihenfolge sie stehen und wie sie aussehen (Aussehen, Breite, Spalte), legt fest, wer die Webseite verwaltet.
 
 **Bearbeiten** öffnet einen Abschnitt, **Übernehmen** speichert die Änderung in den Entwurf. Besucher sehen weiter den bisherigen Stand, bis du **Veröffentlichen** wählst.
 
