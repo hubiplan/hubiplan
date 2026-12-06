@@ -7410,6 +7410,18 @@
   "Schlägt Module und die Bezeichnung der Untereinheiten vor. Danach ist alles frei änderbar.": "Suggests modules and the name for sub-units. Everything can be changed freely afterwards.",
   "– ohne Vorlage –": "– no template –",
   "Darf den Einheiten darunter Module freigeben": "May release modules to the units below",
+  "Es gibt noch keine Einheit. Lege sie unter Einheiten an.": "There are no units yet. Create one under Units.",
+  "Hier legst du fest, welche Module eine Einheit nutzen darf. Neu freigegebene Module werden eingeschaltet; die Einheit kann sie unter Einstellungen › Module selbst aus- und wieder einschalten.": "Choose which modules a unit may use. Newly released modules are switched on; the unit can switch them off and on again itself under Settings › Modules.",
+  "Ohne übergeordnete Einheit": "Without a parent unit",
+  "{n} von {m} Modulen freigegeben": "{n} of {m} modules released",
+  "Alle freigeben": "Release all",
+  "{n} Modul freigegeben": {
+    "one": "{n} module released",
+    "other": "{n} modules released"
+  },
+  "Unter Plattform › Module ändern": "Change under Platform › Modules",
+  "Freigegeben werden die Module der Vorlage, ohne Vorlage Mitglieder und Kasse. Weitere gibst du nach dem Anlegen unter Plattform › Module frei.": "The template's modules are released, without a template members and cash book. Release more after creating the unit under Platform › Modules.",
+  "Module freigeben": "Release modules",
   "Dann ändert sie die Freigabe für diese Einheiten selbst, ohne die Plattform-Verwaltung.": "It then changes the release for these units itself, without the platform administration.",
   "E-Rechnung für Behörden": "E-invoices for public authorities",
   "Rechnungen an Mitglieder mit Leitweg-ID als E-Rechnung (XRechnung)": "Issue invoices to members with a Leitweg-ID as e-invoices (XRechnung)",
@@ -11503,17 +11515,5 @@
   "Weicht nur auf dieser Seite ab. Kopf, Menü und Fuß bleiben wie auf der ganzen Webseite.": "Differs only on this page. Header, menu and footer stay as on the whole website.",
   "Aus eigenem Design übernehmen": "Take from own design",
   "Noch keine eigenen Designs.": "No own designs yet.",
-  "Wie die Webseite": "Like the website",
-  "Es gibt noch keine Einheit. Lege sie unter Einheiten an.": "There are no units yet. Create one under Units.",
-  "Hier legst du fest, welche Module eine Einheit nutzen darf. Neu freigegebene Module werden eingeschaltet; die Einheit kann sie unter Einstellungen › Module selbst aus- und wieder einschalten.": "Choose which modules a unit may use. Newly released modules are switched on; the unit can switch them off and on again itself under Settings › Modules.",
-  "Ohne übergeordnete Einheit": "Without a parent unit",
-  "{n} von {m} Modulen freigegeben": "{n} of {m} modules released",
-  "Alle freigeben": "Release all",
-  "{n} Modul freigegeben": {
-    "one": "{n} module released",
-    "other": "{n} modules released"
-  },
-  "Unter Plattform › Module ändern": "Change under Platform › Modules",
-  "Freigegeben werden die Module der Vorlage, ohne Vorlage Mitglieder und Kasse. Weitere gibst du nach dem Anlegen unter Plattform › Module frei.": "The template's modules are released, without a template members and cash book. Release more after creating the unit under Platform › Modules.",
-  "Module freigeben": "Release modules"
+  "Wie die Webseite": "Like the website"
 }
