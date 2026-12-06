@@ -847,6 +847,7 @@
 "^api/orgs/([0-9]+)/expenses/settings/$",
 "^api/orgs/([0-9]+)/expenses/transfers/$",
 "^api/orgs/([0-9]+)/expenses/transfers/([0-9]+)/$",
+"^api/orgs/([0-9]+)/expenses/transfers/([0-9]+)/bank/$",
 "^api/orgs/([0-9]+)/export-templates/$",
 "^api/orgs/([0-9]+)/export-templates/([^/.]+)/$",
 "^api/orgs/([0-9]+)/export\\-columns/$",

@@ -3,9 +3,9 @@
 Mit der Bankanbindung holt HUBIplan die Umsätze direkt bei der Bank, statt dass die Kasse einen
 Kontoauszug als Datei hochlädt ([kontoauszug.md](kontoauszug.md)). Der Weg heißt FinTS (früher
 HBCI, „HBCI mit PIN/TAN“) und wird von fast allen deutschen Banken und Sparkassen angeboten.
-Dieser Stand umfasst **Bankzugang einrichten, Umsätze abrufen und Lastschriftläufe einreichen**.
-Überweisungen direkt einreichen folgt in einem eigenen Schritt; bis dahin bleibt dafür der Weg
-über die SEPA-Datei.
+Dieser Stand umfasst **Bankzugang einrichten, Umsätze abrufen, Lastschriftläufe und
+Sammelüberweisungen der Auslagen einreichen** (Überweisungen mit Empfängerüberprüfung).
+Auszahlungen der Musikervergütungen gehen weiter über die SEPA-Datei.
 
 Die Bankanbindung ist auf einem neuen Server **aus**. Sie braucht zwei Dinge: die Einstellung
 des Betreibers auf dem Server und den Schalter des Vereins.
@@ -148,6 +148,38 @@ Technisch meldet `billing/sepa_bank.py` den Gegenstand `debitrun` bei
 `finance.bank_fetch.register_order` an; der Bankvorgang (Art `order`, Gegenstand
 `debitrun:<id>`) läuft wie Einrichten und Abruf über `…/finance/bank-tasks/<id>/continue/`.
 
+## Sammelüberweisung einreichen (Empfängerüberprüfung)
+
+Unter **Finanzen › Auslagen › Sammelüberweisung** steht an einem Lauf **Bei der Bank
+einreichen**, wenn das Konto des Laufs an einem eingerichteten Bankzugang hängt (Rechte
+`expenses.edit` und `finance.edit`, frischer zweiter Faktor).
+
+- Eingereicht wird die Datei des Laufs (pain.001.001.09) als ein Sammelauftrag (HKCCM). Die
+  Bank muss das Format laut HISPAS annehmen, sonst kommt der Hinweis auf den Datei-Upload.
+- **Empfängerüberprüfung** (Verification of Payee, Pflicht seit 9. Oktober 2025, Verordnung
+  (EU) 2024/886): Verlangt die Bank sie für HKCCM (HIVPPS), geht zuerst ein Prüfauftrag (HKVPP)
+  mit dem Auftrag an die Bank. Ihr Bericht (pain.002) liefert je Posten „passt“ (RCVC), „passt
+  fast“ mit dem bei der Bank geführten Namen (RVMC), „passt nicht“ (RVNM) oder „nicht prüfbar“
+  (RVNA). Meldet die Bank „noch in Prüfung“, fragt HUBIplan wenige Male mit ihrer
+  Abfragekennung nach; danach kommt der Hinweis, später erneut einzureichen (Code `vop`).
+- Das Ergebnis sieht der Nutzer vor der Freigabe. Passt nicht alles, bestätigt er ausdrücklich,
+  dass er trotzdem überweisen will (die Bank haftet dann nicht für eine Fehlleitung). Erst dann
+  geht der Auftrag mit der Prüfkennung (HKVPA) an die Bank, die die TAN verlangt. Ohne
+  Bestätigung antwortet `…/bank-tasks/<id>/continue/` mit Code `vop`; „Abbrechen“ beendet den
+  Vorgang, ohne dass etwas überwiesen wird.
+- python-fints 5.0.1 wertet nur das Ergebnis einer Einzelüberweisung aus; den Ablauf für
+  Sammelüberweisungen übernimmt `backend/finance/payee_check.py`. Ob eine Bank beim Nachfragen
+  den Auftrag erneut erwartet, ist nur gegen die nachgebaute Bank geprüft.
+- Nimmt die Bank den Auftrag an, steht er mit dem bestätigten Ergebnis (Name und Code, ohne
+  IBAN) am Lauf (`bank_orders`), und HUBIplan bucht jede Auslage am Ausführungstag wie beim
+  Herunterladen der Datei. Danach sind Datei und erneutes Einreichen gesperrt. Wurde die Datei
+  schon heruntergeladen, verlangt das Einreichen eine Bestätigung (Code `downloaded`).
+- Vier-Augen-Prinzip wie bei Lastschriften: Den Lauf reicht eine andere Person ein als die, die
+  ihn angelegt hat. Der Ausführungstag darf nicht in der Vergangenheit liegen.
+
+Technisch meldet `backend/expenses/sepa_bank.py` den Gegenstand `transferrun` bei
+`finance.bank_fetch.register_order` an.
+
 ## PIN, TAN und was gespeichert wird
 
 - **Die PIN wird nie gespeichert**, nicht protokolliert und nicht zurückgegeben. Sie kommt mit
@@ -180,13 +212,15 @@ Technisch meldet `billing/sepa_bank.py` den Gegenstand `debitrun` bei
 | MT940 lesen | `backend/finance/mt940.py` |
 | API | `backend/finance/bank_access_views.py` (`…/finance/bank-access/`, `…/finance/bank-tasks/`) |
 | Lastschriftlauf einreichen | `backend/billing/sepa_bank.py`, API `…/billing/debits/<id>/bank/` |
-| Oberfläche | `frontend/src/pages/finance/BankAccess.tsx`, `frontend/src/pages/billing/DebitsPage.tsx` |
-| Nachgebaute Bank für Tests | `backend/tests/fints_server.py`, Tests in `backend/tests/test_bankanbindung.py` und `backend/tests/test_lastschrift_bei_der_bank.py` |
+| Sammelüberweisung einreichen | `backend/expenses/sepa_bank.py`, `backend/finance/payee_check.py`, API `…/expenses/transfers/<id>/bank/` |
+| Oberfläche | `frontend/src/pages/finance/BankAccess.tsx`, `frontend/src/pages/billing/DebitsPage.tsx`, `frontend/src/pages/expenses/ExpensesArea.tsx` |
+| Nachgebaute Bank für Tests | `backend/tests/fints_server.py`, Tests in `backend/tests/test_bankanbindung.py` und `backend/tests/test_lastschrift_bei_der_bank.py`, `backend/tests/test_ueberweisung_bei_der_bank.py` |
 
 Fehler der Bank kommen als HTTP 409 mit `code`: `pin` (Anmeldung abgelehnt), `pin_retry`
 (Bestätigung nötig), `paused` (Zugang ruht), `locked` (bei der Bank gesperrt), `tan` (Freigabe
 abgelehnt), `expired`, `busy`, `connection`, `unsupported`, `bank`, `import`; beim Einreichen
-außerdem `order` (Lauf lässt sich gerade nicht einreichen) und `downloaded`.
+außerdem `order` (Lauf lässt sich gerade nicht einreichen), `downloaded` und bei Überweisungen
+`vop` (Empfängerüberprüfung noch offen oder nicht bestätigt).
 
 Getestet ist gegen die nachgebaute Bank. Der Betrieb gegen eine echte Bank setzt die
 Registrierungsnummer voraus; Besonderheiten einzelner Banken zeigen sich erst dort.

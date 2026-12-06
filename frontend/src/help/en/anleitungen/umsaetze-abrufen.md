@@ -34,3 +34,7 @@ Your PIN is entered anew for every fetch. HUBIplan does not store it. If the ban
 ## Submit direct debits
 
 With a set-up bank access you can also submit direct debit runs directly to the bank, see “Create a direct debit and submit it to the bank”. If only a second person should be allowed to do this, tick “Orders only by a second person (four-eyes principle)” under **Edit** for the bank access.
+
+## Submit transfers
+
+You can also submit batch transfers of expenses directly, see “Review and pay out an expense claim”. Before approval HUBIplan shows the result of the bank's verification of payee; the TAN follows only after your confirmation. The four-eyes principle applies here as well.

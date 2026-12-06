@@ -12,6 +12,7 @@ org_patterns = [
     path("expenses/review/", views.ReviewView.as_view()),
     path("expenses/transfers/", transfer.TransferRunsView.as_view()),
     path("expenses/transfers/<int:pk>/", transfer.TransferActionView.as_view()),
+    path("expenses/transfers/<int:pk>/bank/", transfer.TransferBankView.as_view()),
     path("expenses/links/", link.LinksView.as_view()),
     path("expenses/links/<int:pk>/", link.LinkDetailView.as_view()),
     path("expenses/<int:pk>/", views.DetailView.as_view()),

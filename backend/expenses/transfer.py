@@ -19,11 +19,14 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from accounts import step_up
 from core import idempotency
+from finance.bank_access_views import BankProblem
+from finance.bankweg import BankError
 from finance.models import Account
 from finance.services import lock_bank_sources
 
-from . import services
+from . import sepa_bank, services
 from .data import masked
 from .models import ExpenseClaim, TransferItem, TransferRun
 from .transfer_runs import cancel_run, create_run, export_run
@@ -32,9 +35,25 @@ from .views import ExpenseMixin
 S = ExpenseClaim.Status
 
 
-def run_data(run: TransferRun) -> dict:
+def _bank_data(run: TransferRun, user) -> dict:
+    by = run.bank_submitted_by
+    return {
+        "bank_submitted_at": run.bank_submitted_at,
+        "bank_submitted_by_name": (by.get_full_name() or by.get_username()) if by else "",
+        "bank_orders": [
+            {k: o.get(k) for k in ("order", "count", "at", "vop")} for o in run.bank_orders
+        ],
+        "bank": {
+            "connected": sepa_bank.connected(run),
+            "obstacle": sepa_bank.obstacle(run, user) if sepa_bank.connected(run) else "",
+        },
+    }
+
+
+def run_data(run: TransferRun, user=None) -> dict:
     items = list(run.items.select_related("claim__membership__person").order_by("pk"))
     return {
+        **_bank_data(run, user),
         "id": run.pk,
         "reference": str(run.reference),
         "bank_account": run.bank_account_id,
@@ -98,7 +117,10 @@ class TransferRunsView(ExpenseMixin, APIView):
         return Response(
             {
                 "runs": [
-                    run_data(r) for r in TransferRun.objects.filter(organization=self.org)[:50]
+                    run_data(r, request.user)
+                    for r in TransferRun.objects.filter(organization=self.org).select_related(
+                        "bank_account__bank_access", "organization", "bank_submitted_by"
+                    )[:50]
                 ],
                 "ready": ready,
                 "banks": [
@@ -119,10 +141,10 @@ class TransferRunsView(ExpenseMixin, APIView):
         key = idempotency.claim(request, f"expenses.transfer.{self.org.pk}", required=True)
         if key.done:
             run = get_object_or_404(TransferRun, organization=self.org, pk=key.result["run"])
-            return Response(run_data(run))
+            return Response(run_data(run, request.user))
         run = create_run(self.org, request.user, request.data)
         key.remember({"run": run.pk})
-        return Response(run_data(run), status=status.HTTP_201_CREATED)
+        return Response(run_data(run, request.user), status=status.HTTP_201_CREATED)
 
 
 class TransferActionView(ExpenseMixin, APIView):
@@ -140,7 +162,7 @@ class TransferActionView(ExpenseMixin, APIView):
         action = request.data.get("action")
         if action == "cancel":
             cancel_run(self.org, request.user, run)
-            return Response(run_data(run))
+            return Response(run_data(run, request.user))
         if action != "export" or run.cancelled_at:
             raise serializers.ValidationError(gettext("Dieser Lauf lässt sich nicht exportieren."))
         content = export_run(self.org, request.user, run)
@@ -148,3 +170,38 @@ class TransferActionView(ExpenseMixin, APIView):
         response["Content-Disposition"] = f'attachment; filename="auslagen-{run.reference}.xml"'
         response["Cache-Control"] = "no-store"
         return response
+
+
+class BankSubmitInput(serializers.Serializer):
+    pin = serializers.CharField(max_length=100, trim_whitespace=False)
+    confirm_retry = serializers.BooleanField(required=False, default=False)
+    confirm_download = serializers.BooleanField(required=False, default=False)
+
+
+class TransferBankView(ExpenseMixin, APIView):
+    """POST: Lauf bei der Bank einreichen (FinTS). PIN nur im Anfragekörper, nie gespeichert;
+    Empfängerüberprüfung und Freigabe gehen über …/finance/bank-tasks/<id>/continue/ weiter."""
+
+    def post(self, request, org_id: int, pk: int):
+        if not self.can_pay:
+            raise PermissionDenied(gettext("Zum Auszahlen fehlt das Recht, die Kasse zu führen."))
+        step_up.require(request)
+        data = BankSubmitInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        values = data.validated_data
+        run = get_object_or_404(
+            TransferRun.objects.select_related("bank_account__bank_access", "organization"),
+            organization=self.org,
+            pk=pk,
+        )
+        try:
+            answer = sepa_bank.submit(
+                run,
+                request.user,
+                values["pin"],
+                confirm_retry=values["confirm_retry"],
+                confirm_download=values["confirm_download"],
+            )
+        except BankError as exc:
+            raise BankProblem(exc) from exc
+        return Response(answer)

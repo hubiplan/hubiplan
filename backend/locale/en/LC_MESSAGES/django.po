@@ -18902,3 +18902,31 @@ msgstr "The bank list cannot be deleted on the server."
 #: finance/bankenliste_views.py
 msgid "Die Bankanbindung ist auf diesem Server nicht eingerichtet."
 msgstr "The bank connection is not set up on this server."
+
+#: expenses/sepa_bank.py
+msgid "Der Lauf ist aufgehoben."
+msgstr "The run has been cancelled."
+
+#: expenses/sepa_bank.py
+msgid "Das Konto ist mit keinem eingerichteten Bankzugang verbunden (Finanzen › Kontoauszüge › Bankzugang)."
+msgstr "The account is not linked to a set-up bank access (Finances › Bank statements › Bank access)."
+
+#: expenses/sepa_bank.py
+msgid "Vier-Augen-Prinzip: Den Lauf reicht eine andere Person ein als die, die ihn angelegt hat."
+msgstr "Four-eyes principle: the run is submitted by a different person than the one who created it."
+
+#: expenses/sepa_bank.py
+msgid "Der Ausführungstag liegt in der Vergangenheit. Bitte den Lauf aufheben und neu anlegen."
+msgstr "The execution date is in the past. Please cancel the run and create a new one."
+
+#: expenses/sepa_bank.py
+msgid "Die Datei wurde am {date} heruntergeladen. Ist sie schon im Online-Banking hochgeladen, würde zweimal überwiesen. Bitte bestätigen, dass sie dort nicht eingereicht ist."
+msgstr "The file was downloaded on {date}. If it has already been uploaded in online banking, the money would be transferred twice. Please confirm that it has not been submitted there."
+
+#: finance/payee_check.py
+msgid "Die Bank hat die Empfängerüberprüfung noch nicht abgeschlossen. Bitte in einigen Minuten erneut einreichen."
+msgstr "The bank has not finished the verification of payee yet. Please submit again in a few minutes."
+
+#: finance/bank_fetch.py
+msgid "Bitte das Ergebnis der Empfängerüberprüfung bestätigen oder den Vorgang abbrechen."
+msgstr "Please confirm the result of the verification of payee or cancel the process."

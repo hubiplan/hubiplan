@@ -9,6 +9,11 @@ auftaucht.
 Für Zahlungsaufträge (FT2): Sammellastschriften (HKDME) mit TAN; angenommene Aufträge
 stehen in ``state["orders"]``. ``options["pain08"] = False`` lässt pain.008.001.08 aus den
 Formaten der Bank weg, ``options["reject_order"] = n`` lehnt den n-ten Auftrag (ab 1) ab.
+
+Für Überweisungen (FT3): Sammelüberweisungen (HKCCM) mit TAN; ``options["pain09"] = False``
+lässt pain.001.001.09 weg. ``options["vop"] = {IBAN: Code}`` schaltet die Empfängerüberprüfung
+ein (HIVPPS für HKCCM; ohne Eintrag RCVC), ``options["vop_pending"] = n`` meldet die ersten n
+Male „noch in Prüfung“. Angenommene Überweisungen stehen auch in ``state["transfers"]``.
 """
 # ruff: noqa  (übernommener Testcode, bewusst nah am Original)
 
@@ -34,10 +39,53 @@ IBAN = "DE111234567800000001"
 TAN = "123456"
 
 
+def pain002(pain: str, results: dict) -> bytes:
+    """Bericht zur Empfängerüberprüfung: je Posten das Ergebnis aus ``results`` (IBAN → Code,
+    sonst RCVC); bei RVMC mit abweichendem Namen."""
+    rows = []
+    for tx in re.findall(r"<CdtTrfTxInf>.*?</CdtTrfTxInf>", pain, re.S):
+        ref = re.search(r"<EndToEndId>([^<]+)</EndToEndId>", tx).group(1)
+        iban = re.search(r"<CdtrAcct>\s*<Id>\s*<IBAN>([^<]+)</IBAN>", tx).group(1)
+        code = results.get(iban, "RCVC")
+        name = (
+            "<OrgnlTxRef><Cdtr><Pty><Nm>Erika Beispiel-Muster</Nm></Pty></Cdtr></OrgnlTxRef>"
+            if code == "RVMC"
+            else ""
+        )
+        rows.append(
+            "<TxInfAndSts><OrgnlEndToEndId>{}</OrgnlEndToEndId><TxSts>{}</TxSts>{}"
+            "</TxInfAndSts>".format(ref, code, name)
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?><Document '
+        'xmlns="urn:iso:std:iso:20022:tech:xsd:pain.002.001.10"><CstmrPmtStsRpt><GrpHdr>'
+        "<MsgId>VOP-1</MsgId></GrpHdr><OrgnlGrpInfAndSts><OrgnlMsgId>X</OrgnlMsgId>"
+        "<OrgnlMsgNmId>pain.001</OrgnlMsgNmId></OrgnlGrpInfAndSts><OrgnlPmtInfAndSts>"
+        "<OrgnlPmtInfId>X</OrgnlPmtInfId>{}</OrgnlPmtInfAndSts></CstmrPmtStsRpt></Document>"
+    ).format("".join(rows)).encode("utf-8")
+
+
 def start(options=None):
     """Startet den Server. Liefert (Adresse, Zustand, Stopp-Funktion)."""
     options = options if options is not None else {}
-    state = {"messages": [], "options": options, "orders": []}
+    state = {"messages": [], "options": options, "orders": [], "vop_polls": 0}
+
+    def vop_answer(segno: str, pain: str, datadict) -> bytes:
+        from fints.segments.auth import HIVPP1
+        from fints.types import SegmentSequence as Seq
+
+        if state["vop_polls"] < options.get("vop_pending", 0):
+            state["vop_polls"] += 1
+            seg = HIVPP1(polling_id=b"POLL-1", wait_for_seconds=1)
+        else:
+            seg = HIVPP1(
+                vop_id=b"VOP-1",
+                payment_status_report_descriptor="urn:iso:std:iso:20022:tech:xsd:pain.002.001.10",
+                payment_status_report=pain002(pain, options.get("vop") or {}),
+                manual_authorization_notice="Bitte pruefen Sie die Empfaenger.",
+            )
+        seg.header.reference = int(segno)
+        return Seq([seg]).render_bytes()
     dialog_prefix = base64.b64encode(uuid.uuid4().bytes, altchars=b"_/").decode("us-ascii")
     system_prefix = base64.b64encode(uuid.uuid4().bytes, altchars=b"_/").decode("us-ascii")
     dialogs = {}
@@ -124,6 +172,18 @@ def start(options=None):
                             b"pain.008.003.02.xsd:urn?:iso?:std?:iso?:20022?:tech?:xsd?:pain.008.001.08'HICCMS"
                             if options.get("pain08", True)
                             else b"pain.008.003.02.xsd'HICCMS",
+                        )
+                        .replace(
+                            b"pain.001.003.03.xsd:",
+                            b"pain.001.003.03.xsd:urn?:iso?:std?:iso?:20022?:tech?:xsd?:pain.001.001.09:"
+                            if options.get("pain09", True)
+                            else b"pain.001.003.03.xsd:",
+                        )
+                        .replace(
+                            b"'HIVISS:",
+                            b"'HIVPPS:98:1:4+1+1+0+1000:N:V:J:N:sepade.pain.002.001.10.xsd:HKCCM'HIVISS:"
+                            if options.get("vop") is not None
+                            else b"'HIVISS:",
                         )
                     )
 
@@ -277,6 +337,37 @@ def start(options=None):
                     ).encode("us-ascii")
                 )
 
+            hkccm = re.search(rb"'HKCCM:(\d+):(\d+)\+.*?@(\d+)@", message, re.S)
+            if hkccm:
+                start = hkccm.end()
+                pain = message[start : start + int(hkccm.group(3))].decode("utf-8")
+                hktan4 = re.search(rb"'HKTAN:(\d+):(\d+)\+4", message)
+                hkvpp = re.search(rb"'HKVPP:(\d+):1\+", message)
+                if hkvpp and b"'HKVPA:" not in message:
+                    # Empfängerüberprüfung: erst das Ergebnis, die Freigabe folgt nach HKVPA
+                    result.append(vop_answer(hkvpp.group(1).decode("us-ascii"), pain, datadict))
+                else:
+                    ref = uuid.uuid4().hex
+                    datadict.setdefault("pending", {})[ref] = {
+                        "kind": "ccm",
+                        "seg": hkccm.group(1).decode("us-ascii"),
+                        "pain": pain,
+                        "tan": TAN,
+                        "vop": b"'HKVPA:" in message,
+                    }
+                    result.append(
+                        "HIRMS::2:{}+0030::Auftragsfreigabe erforderlich'".format(
+                            hktan4.group(1).decode("us-ascii")
+                        ).encode("us-ascii")
+                    )
+                    result.append(
+                        "HITAN::{}:{}+4++{}+Bitte TAN eingeben'".format(
+                            hktan4.group(2).decode("us-ascii"),
+                            hktan4.group(1).decode("us-ascii"),
+                            ref,
+                        ).encode("us-ascii")
+                    )
+
             hktan = re.search(rb"'HKTAN:(\d+):(\d+)\+2\+\+\+\+([^+]+)\+", message)
             if hktan:
                 segno = hktan.group(1).decode("us-ascii")
@@ -306,6 +397,21 @@ def start(options=None):
                         )
                         result.append(
                             "HIDME::1:{}+AUFTRAG-{}'".format(task["seg"], number).encode("us-ascii")
+                        )
+                elif task and task.get("kind") == "ccm":
+                    if tan != task["tan"]:
+                        result.append(
+                            "HIRMS::2:{}+9941::TAN ungueltig'".format(segno).encode("iso-8859-1")
+                        )
+                    else:
+                        state["orders"].append(task["pain"])
+                        state.setdefault("transfers", []).append(
+                            {"pain": task["pain"], "vop_confirmed": task["vop"]}
+                        )
+                        result.append(
+                            "HIRMS::2:{}+0020::Auftrag ausgefuehrt'".format(segno).encode(
+                                "iso-8859-1"
+                            )
                         )
                 elif task and task.get("kind") == "kaz":
                     if tan == task["tan"]:

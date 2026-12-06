@@ -125,6 +125,8 @@ class StepSerializer(serializers.Serializer):
     mechanism = serializers.CharField(max_length=10, required=False, allow_blank=True)
     medium = serializers.CharField(max_length=100, required=False, allow_blank=True)
     confirm_retry = serializers.BooleanField(required=False, default=False)
+    # Ergebnis der Empfängerüberprüfung gesehen und bestätigt (Überweisungen)
+    confirm_vop = serializers.BooleanField(required=False, default=False)
 
 
 class BankAccessViewSet(FinanceMixin, viewsets.ModelViewSet):
@@ -295,6 +297,7 @@ class BankTaskViewSet(FinanceMixin, mixins.ListModelMixin, viewsets.GenericViewS
                 request.user,
                 data.validated_data["pin"],
                 data.validated_data.get("tan", ""),
+                confirm_vop=data.validated_data.get("confirm_vop", False),
             )
         except BankError as exc:
             raise BankProblem(exc) from exc

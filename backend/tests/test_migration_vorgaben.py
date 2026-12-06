@@ -18,6 +18,7 @@ SPALTEN = [
     ("finance_bankaccess", "four_eyes"),
     ("finance_banktask", "subject"),
     ("billing_debitrun", "bank_orders"),
+    ("expenses_transferrun", "bank_orders"),
 ]
 
 

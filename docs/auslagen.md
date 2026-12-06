@@ -28,8 +28,11 @@ gibt `expenses.view` allen Vereinsrollen mit `finance.view` oder `finance.edit` 
    ablehnen (mit Grund).
 4. **Auszahlen**: bar oder per Überweisung (GiroCode zum Abscannen) mit Buchung auf dem
    gewählten Konto, oder gesammelt als **Sammelüberweisung** (pain.001 wie bei den
-   Musikerauszahlungen). Beim Export werden alle Auslagen der Datei gebucht. Ein Storno der
-   Buchung setzt die Auslage auf „freigegeben“ zurück.
+   Musikerauszahlungen). Beim Export werden alle Auslagen der Datei gebucht. Mit Bankanbindung
+   lässt sich der Lauf auch direkt bei der Bank einreichen, mit Empfängerüberprüfung vor der
+   Freigabe; gebucht wird dann, sobald die Bank den Auftrag annimmt
+   ([bankanbindung.md](bankanbindung.md)). Ein Storno der Buchung setzt die Auslage auf
+   „freigegeben“ zurück.
 5. **Verzicht** (wenn in den Einstellungen mit Satzung oder Beschluss hinterlegt): das Mitglied
    verzichtet auf die Erstattung, die Kasse stellt eine Zuwendungsbestätigung
    (Aufwandsspende) aus. Nur bei einem vorher bestehenden Anspruch (§ 10b Abs. 3 EStG).

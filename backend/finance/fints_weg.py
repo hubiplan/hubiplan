@@ -23,6 +23,7 @@ from django.utils.translation import gettext
 
 from core import safehttp
 
+from . import payee_check
 from .bankweg import BankError, Bankweg, Step, fints_available
 
 logger = logging.getLogger(__name__)
@@ -116,6 +117,10 @@ class FinTSWeg(Bankweg):
         with self._errors() as bank_messages:
             client = self._client(access, secret, dialog["client"], bank_messages)
             return self._run(client, dialog["ctx"], bank_messages, paused=dialog, tan=tan)
+
+    def needs_confirmation(self, dialog: dict) -> bool:
+        """Wartet der Vorgang auf die Bestätigung der Empfängerüberprüfung (statt einer TAN)?"""
+        return bool(dialog.get("vop"))
 
     # --- Aufbau ---
 
@@ -225,12 +230,18 @@ class FinTSWeg(Bankweg):
             raise
 
     def _loop(self, client, ctx: dict, bank_messages: list, ops, paused, tan: str) -> Step:
-        from fints.client import NeedRetryResponse, NeedTANResponse
+        from fints.client import NeedRetryResponse, NeedTANResponse, NeedVOPResponse
 
         pos = ctx["pos"]
         waiting = None
         with self._dialog(client, paused) as dialog:
-            if paused is not None:
+            if paused is not None and paused.get("vop"):
+                # Empfängerüberprüfung bestätigt: Auftrag erneut mit der Prüfkennung senden
+                value = payee_check.approve(
+                    client, NeedRetryResponse.from_data(_unb64(paused["vop"]))
+                )
+                have = True
+            elif paused is not None:
                 self._prime(client, ops[pos], ctx)
                 challenge = NeedRetryResponse.from_data(_unb64(paused["tan"]))
                 # Die Bibliothek speichert das Kennzeichen nicht mit
@@ -243,7 +254,7 @@ class FinTSWeg(Bankweg):
                 if not have:
                     value = self._call(client, ops[pos], ctx)
                 have = False
-                if isinstance(value, NeedTANResponse):
+                if isinstance(value, (NeedTANResponse, NeedVOPResponse)):
                     waiting = value
                     ctx["pos"] = pos
                     break
@@ -257,6 +268,22 @@ class FinTSWeg(Bankweg):
                 pos += 1
             state = self._pause(dialog) if waiting is not None else None
         client_state = _b64(client.deconstruct(including_private=True))
+        if isinstance(waiting, NeedVOPResponse):
+            order = ctx["job"]["orders"][ops[ctx["pos"]][1]]
+            summary = payee_check.summary(waiting, order)
+            # Was der Nutzer bestätigt hat, bleibt beim Auftrag vermerkt
+            ctx["out"].setdefault("vop", {})[str(order["block"])] = summary["results"]
+            return Step(
+                done=False,
+                vop=summary,
+                dialog={
+                    "dialog": state,
+                    "vop": _b64(waiting.get_data()),
+                    "decoupled": False,
+                    "ctx": ctx,
+                    "client": client_state,
+                },
+            )
         if waiting is not None:
             image = ""
             if waiting.challenge_matrix:
@@ -435,13 +462,18 @@ class FinTSWeg(Bankweg):
         raise AssertionError(kind)
 
     def _order(self, client, ctx: dict, order: dict):
-        """Einen Zahlungsauftrag einreichen. Bisher: SEPA-Sammellastschrift (CORE)."""
+        """Einen Zahlungsauftrag einreichen: SEPA-Sammellastschrift (CORE) oder
+        Sammelüberweisung (mit Empfängerüberprüfung, ``payee_check``)."""
         from decimal import Decimal
 
         account = self._sepa_iban(ctx, ctx["job"]["iban"])
+        self._check_format(client, order["format"])
+        if order["type"] == "transfer":
+            return payee_check.transfer(
+                client, account, order["xml"], Decimal(order["sum"]), PAIN_URN + order["format"]
+            )
         if order["type"] != "debit":
             raise AssertionError(order["type"])
-        self._check_format(client, order["format"])
         return client.sepa_debit(
             account,
             order["xml"],
@@ -500,13 +532,15 @@ class FinTSWeg(Bankweg):
                 ),
             )
         data = getattr(value, "data", None) or {}
-        out.setdefault("orders", []).append(
-            {
-                "block": order["block"],
-                "order": str(data.get("task_id") or "")[:99],
-                "text": next((t for t in texts if t), ""),
-            }
-        )
+        entry = {
+            "block": order["block"],
+            "order": str(data.get("task_id") or "")[:99],
+            "text": next((t for t in texts if t), ""),
+        }
+        checked = out.get("vop", {}).get(str(order["block"]))
+        if checked is not None:
+            entry["vop"] = checked
+        out.setdefault("orders", []).append(entry)
 
     # --- Fehler ---
 

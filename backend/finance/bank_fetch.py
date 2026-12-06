@@ -284,7 +284,9 @@ def _order_failed(org, task: BankTask, user, exc: BankError) -> None:
     _order_handler(task)(org, task, user, partial.get("orders", []), exc)
 
 
-def proceed(org, task: BankTask, user, pin: str, tan: str) -> dict:
+def proceed(org, task: BankTask, user, pin: str, tan: str, *, confirm_vop=False) -> dict:
+    """Vorgang nach der Freigabe fortsetzen. Wartet er auf die Bestätigung der
+    Empfängerüberprüfung, geht es nur mit ``confirm_vop`` weiter (sonst: abbrechen)."""
     access = task.access
     if not enabled(org):
         raise BankError("unsupported", gettext("Die Bankanbindung ist nicht eingeschaltet."))
@@ -300,6 +302,14 @@ def proceed(org, task: BankTask, user, pin: str, tan: str) -> dict:
         # Fortsetzung nicht mehr an die Bank (Sicherheitsprüfung 04.12.2026, BE-L1)
         _check_lock(access, confirm_retry=True)
         way = bankweg.get(access.way)
+        if way.needs_confirmation(task.dialog or {}) and not confirm_vop:
+            raise BankError(
+                "vop",
+                gettext(
+                    "Bitte das Ergebnis der Empfängerüberprüfung bestätigen oder den Vorgang "
+                    "abbrechen."
+                ),
+            )
         try:
             step = way.resume(access, pin, task.dialog, tan)
         except BankError as exc:
@@ -332,6 +342,7 @@ def _after_step(org, access: BankAccess, task: BankTask, user, step) -> dict:
             "challenge": step.challenge,
             "decoupled": step.decoupled,
             "image": step.image,
+            "vop": step.vop,
             "expires_at": task.expires_at.isoformat(),
         }
     result = step.result
