@@ -13,7 +13,9 @@ stichworte: [bank statement, CAMT, bank, transactions, matching, PayPal, CSV]
 3. HUBIplan suggests what each transaction belongs to. Check the suggestions and click **Apply**, or **Apply all suggestions**.
 4. For transactions without a suggestion, choose **Assign invoice** or **New entry**.
 
-**PayPal account:** Under [Finance › Set up › Bank accounts and cash](/finanzen/einrichtung/konten), create a bank account "PayPal" without an IBAN.
+## PayPal account
+
+Under [Finance › Set up › Bank accounts and cash](/finanzen/einrichtung/konten), create a bank account "PayPal" without an IBAN.
 In PayPal, download the transactions as CSV under Activity › Statements › Activity download
 (only euro and only completed payments are taken over). When importing, choose the PayPal
 account under **Account**. Each payment comes in with its full amount; the PayPal fee appears

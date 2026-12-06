@@ -13,7 +13,9 @@ stichworte: [Kontoauszug, CAMT, Bank, Umsätze, Zuordnung, PayPal, CSV]
 3. HUBIplan schlägt für jeden Umsatz vor, wozu er gehört. Prüfe die Vorschläge und klicke auf **Übernehmen**, oder auf **Alle Vorschläge übernehmen**.
 4. Für Umsätze ohne Vorschlag wählst du **Rechnung zuordnen** oder **Neue Buchung**.
 
-**PayPal-Konto:** Lege unter [Finanzen › Einrichten › Bankkonten und Kassen](/finanzen/einrichtung/konten) ein Bankkonto „PayPal“ ohne IBAN an. In
+## PayPal-Konto
+
+Lege unter [Finanzen › Einrichten › Bankkonten und Kassen](/finanzen/einrichtung/konten) ein Bankkonto „PayPal“ ohne IBAN an. In
 PayPal lädst du unter Aktivitäten › Kontoauszüge › Aktivitäten herunterladen die Umsätze als
 CSV herunter (nur Euro, nur abgeschlossene Zahlungen werden übernommen). Beim Einlesen wählst du
 unter **Konto** das PayPal-Konto. Jede Zahlung kommt mit dem vollen Betrag herein, das
