@@ -202,14 +202,19 @@ function UploadForm({
         <Term k="return_debit">{t('Rücklastschriften')}</Term>{' '}
         {t('und liest keinen Umsatz zweimal ein.')}
       </p>
+      <p className="muted small">
+        {t(
+          'PayPal-Konto: In PayPal unter Aktivitäten die Umsätze als CSV herunterladen, hier hochladen und das PayPal-Konto wählen. Entgelte erscheinen als eigene Umsätze.',
+        )}
+      </p>
       <HowTo k="how_bank_match" />
       <div className="grid-2">
         <label className="field">
-          <span>{t('Datei (XML oder ZIP)')}</span>
+          <span>{t('Datei (XML, ZIP oder PayPal-CSV)')}</span>
           <input
             key={inputKey}
             type="file"
-            accept=".xml,.zip,application/xml,text/xml,application/zip"
+            accept=".xml,.zip,.csv,application/xml,text/xml,application/zip,text/csv"
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
           />
         </label>
@@ -217,7 +222,7 @@ function UploadForm({
           label={t('Konto')}
           value={account ?? ''}
           onChange={(e) => setAccount(e.target.value ? Number(e.target.value) : null)}
-          hint={t('nur nötig, wenn beim Konto keine IBAN eingetragen ist')}
+          hint={t('nur nötig, wenn beim Konto keine IBAN eingetragen ist (z. B. PayPal)')}
         >
           <option value="">{t('an der IBAN erkennen')}</option>
           {accounts.map((a) => (
