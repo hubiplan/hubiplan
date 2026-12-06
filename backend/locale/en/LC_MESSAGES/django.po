@@ -18760,3 +18760,12 @@ msgstr "Section"
 
 msgid "Verschlüsselte Datei gehört nicht zu diesem Verein."
 msgstr "Encrypted file does not belong to this club."
+
+msgid "Planung"
+msgstr "Planning"
+
+msgid "Finanzen"
+msgstr "Finances"
+
+msgid "Anbindungen"
+msgstr "Connections"

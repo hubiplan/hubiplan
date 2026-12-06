@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { EditAt } from '../../components/EditInPlace.tsx'
 import { displayName, platformApi } from '../../api/orgs.ts'
 import { flatModules, moduleApi } from '../../api/modules.ts'
@@ -74,6 +75,9 @@ export function PlatformOrgsPage() {
           </div>
         )}
         <ModuleChips ids={o.released_modules ?? o.enabled_modules} labels={moduleList} />
+        <Link className="small" to={`/plattform/module?einheit=${o.id}`}>
+          {t('Module freigeben')}
+        </Link>
       </td>
       <td className="actions">
         <button type="button" className="link-button" onClick={() => setEditing(o)}>

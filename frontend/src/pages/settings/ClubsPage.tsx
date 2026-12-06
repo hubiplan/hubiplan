@@ -2,7 +2,13 @@
 // ihrem Baum (nur Namen), Stammdaten pflegen, deaktivieren, neu anlegen oder importieren.
 import { useEffect, useRef, useState } from 'react'
 import { orgApi } from '../../api/orgs.ts'
-import { flatModules, moduleApi, withoutDependents, withRequirements } from '../../api/modules.ts'
+import {
+  flatModules,
+  moduleApi,
+  moduleTree,
+  withoutDependents,
+  withRequirements,
+} from '../../api/modules.ts'
 import type { FederationClub } from '../../api/orgs.ts'
 import { ClubCreateForm } from '../../components/ClubCreateForm.tsx'
 import { ImportSection } from '../../components/ImportSection.tsx'
@@ -366,23 +372,24 @@ function ClubRelease({
         return (
           <fieldset key={group.id} className="stack">
             <legend>{group.label}</legend>
-            {modules.map((m) => (
-              <Checkbox
-                key={m.id}
-                label={m.label}
-                hint={m.description}
-                checked={released.includes(m.id)}
-                onChange={(on) =>
-                  onChange(
-                    on
-                      ? withRequirements([...released, m.id], all)
-                      : withoutDependents(
-                          released.filter((x) => x !== m.id),
-                          all,
-                        ),
-                  )
-                }
-              />
+            {moduleTree(modules).map(({ module: m, child }) => (
+              <div key={m.id} className={child ? 'module-child' : undefined}>
+                <Checkbox
+                  label={m.label}
+                  hint={m.description}
+                  checked={released.includes(m.id)}
+                  onChange={(on) =>
+                    onChange(
+                      on
+                        ? withRequirements([...released, m.id], all)
+                        : withoutDependents(
+                            released.filter((x) => x !== m.id),
+                            all,
+                          ),
+                    )
+                  }
+                />
+              </div>
             ))}
           </fieldset>
         )

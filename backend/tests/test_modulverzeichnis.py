@@ -31,6 +31,27 @@ def test_voraussetzungen_bekannt_und_gruppen_vorhanden():
         assert set(m.requires) | set(m.requires_any) <= set(MODULE_BY_ID), m.id
 
 
+def test_gruppen_wie_menue_und_voraussetzung_zuerst():
+    # Gruppen folgen den Bereichen des Menüs; ein Modul steht in seiner Gruppe vor denen, die
+    # darauf aufbauen (die Oberfläche rückt diese darunter ein).
+    assert [g.id for g in GROUPS] == [
+        "members",
+        "planning",
+        "life",
+        "communication",
+        "website",
+        "finance",
+        "connections",
+    ]
+    order = [m.id for m in MODULES]
+    for m in MODULES:
+        for need in m.requires:
+            if MODULE_BY_ID[need].group == m.group:
+                assert order.index(need) < order.index(m.id), (need, m.id)
+    groups_in_order = [m.group for m in MODULES]
+    assert groups_in_order == sorted(groups_in_order, key=[g.id for g in GROUPS].index)
+
+
 def test_voraussetzungen_einschalten_und_abhaengige_ausschalten():
     assert with_requirements(["music"]) == {"music", "events", "scores"}
     assert with_requirements(["meetings", "unbekannt"]) == {"meetings", "events"}
