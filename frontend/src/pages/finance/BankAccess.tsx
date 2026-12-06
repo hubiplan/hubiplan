@@ -3,7 +3,7 @@
 // Die PIN steht nur im Speicher dieses Dialogs und geht mit jedem Schritt neu an den Server,
 // der sie nicht speichert (finance/bank_fetch.py). Beim Schließen ist sie weg.
 import { useEffect, useRef, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 import { bankAccessApi } from '../../api/bank.ts'
 import type { BankAccess, BankAccessInput, BankStep, BankStepInput } from '../../api/bank.ts'
 import { ApiError } from '../../api/client.ts'
@@ -13,6 +13,7 @@ import { Modal } from '../../components/Modal.tsx'
 import { Alert, Checkbox, Field, LoadError, SelectField } from '../../components/ui.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t, tn } from '../../i18n/index.ts'
+import { PayeeCheckForm } from './PayeeCheckForm.tsx'
 
 type Kind = 'setup' | 'fetch'
 type Open =
@@ -215,6 +216,7 @@ function AccessForm({
   const [url, setUrl] = useState(access?.url ?? '')
   const [login, setLogin] = useState('')
   const [customer, setCustomer] = useState('')
+  const [fourEyes, setFourEyes] = useState(access?.four_eyes ?? false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [fields, setFields] = useState<Record<string, string>>({})
@@ -247,7 +249,12 @@ function AccessForm({
     setBusy(true)
     setError(null)
     setFields({})
-    const data: BankAccessInput = { name: name.trim(), bank_code: bankCode.trim(), url: url.trim() }
+    const data: BankAccessInput = {
+      name: name.trim(),
+      bank_code: bankCode.trim(),
+      url: url.trim(),
+      four_eyes: fourEyes,
+    }
     // Beim Bearbeiten bleibt der Anmeldename, solange das Feld leer ist
     if (!access || login.trim()) data.login = login.trim()
     if (!access || customer.trim()) data.customer_id = customer.trim()
@@ -336,6 +343,14 @@ function AccessForm({
             maxLength={100}
           />
         </div>
+        <Checkbox
+          label={t('Aufträge nur durch eine zweite Person (Vier-Augen-Prinzip)')}
+          hint={t(
+            'Einen Lastschriftlauf reicht dann jemand anderes bei der Bank ein als die Person, die ihn erstellt hat.',
+          )}
+          checked={fourEyes}
+          onChange={setFourEyes}
+        />
         {access?.ready && (
           <p className="muted small">
             {t(
@@ -377,13 +392,93 @@ function StepDialog({
   onFetched: (text: string, firstId: number | null) => Promise<void>
 }) {
   const org = useActiveOrg()
+  return (
+    <BankStepDialog
+      title={
+        kind === 'setup'
+          ? t('Bankzugang einrichten: {name}', { name: access.name })
+          : t('Umsätze abrufen: {name}', { name: access.name })
+      }
+      intro={
+        kind === 'setup'
+          ? t(
+              'HUBIplan meldet sich bei der Bank an, fragt das Freigabeverfahren ab und verbindet die Konten, deren IBAN unter Finanzen › Konten eingetragen ist.',
+            )
+          : t(
+              'Abgerufen werden die Umsätze seit dem letzten Abruf, beim ersten Mal die der letzten 90 Tage. Schon eingelesene Umsätze kommen nicht doppelt.',
+            )
+      }
+      submitLabel={kind === 'setup' ? t('Bei der Bank anmelden') : t('Umsätze abrufen')}
+      decoupledText={t(
+        'Bitte bestätige den Abruf jetzt in der App deiner Bank. HUBIplan fragt alle paar Sekunden nach und macht dann von selbst weiter.',
+      )}
+      retryNeedsConfirm={access.retry_needs_confirm}
+      start={(data) =>
+        kind === 'setup'
+          ? bankAccessApi.setup(org.id, access.id, data)
+          : bankAccessApi.fetch(org.id, access.id, data)
+      }
+      onDone={async (answer) => {
+        if (answer.kind !== 'fetch') return false
+        const dup = answer.duplicates
+          ? t(' {duplicates} waren schon eingelesen.', { duplicates: answer.duplicates })
+          : ''
+        await onFetched(
+          t('{lines} Umsätze eingelesen.{dup}', { lines: answer.lines, dup }),
+          answer.statements[0] ?? null,
+        )
+        // Das Ergebnis steht als Meldung auf der Seite, der neue Auszug ist ausgewählt
+        return true
+      }}
+      onClose={onClose}
+    />
+  )
+}
+
+type DoneStep = Extract<BankStep, { status: 'done' }>
+
+/**
+ * Ein Vorgang bei der Bank mit PIN und Freigabe: einrichten, abrufen oder einen Auftrag
+ * einreichen (etwa einen Lastschriftlauf). Die PIN bleibt nur im Speicher dieses Dialogs.
+ */
+export function BankStepDialog({
+  title,
+  intro,
+  summary,
+  extra,
+  canStart = true,
+  submitLabel,
+  decoupledText,
+  retryNeedsConfirm = false,
+  start,
+  onDone,
+  onClose,
+}: {
+  title: string
+  /** Erklärung vor der PIN */
+  intro: ReactNode
+  /** Steht über jedem Schritt, z. B. Anzahl und Summe eines Auftrags */
+  summary?: ReactNode
+  /** Zusätzliche Eingaben vor der PIN (z. B. eine Bestätigung) */
+  extra?: ReactNode
+  canStart?: boolean
+  submitLabel: string
+  /** Text, solange die Freigabe in der App der Bank aussteht */
+  decoupledText: string
+  retryNeedsConfirm?: boolean
+  start: (data: BankStepInput) => Promise<BankStep>
+  /** Nach dem Ende; true schließt den Dialog, sonst zeigt er das Ergebnis mit „Fertig“ */
+  onDone: (answer: DoneStep) => Promise<boolean>
+  onClose: () => void
+}) {
+  const org = useActiveOrg()
   const [pin, setPin] = useState('')
   const [tan, setTan] = useState('')
   const [step, setStep] = useState<BankStep | null>(null)
   const [mechanism, setMechanism] = useState('')
   const [medium, setMedium] = useState('')
   const [confirmRetry, setConfirmRetry] = useState(false)
-  const [needConfirm, setNeedConfirm] = useState(access.retry_needs_confirm)
+  const [needConfirm, setNeedConfirm] = useState(retryNeedsConfirm)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   // Nach einem Fehler, der den Vorgang beendet: neu mit der PIN beginnen
@@ -412,20 +507,13 @@ function StepDialog({
         setMechanism(answer.mechanism || answer.mechanisms[0]?.id || '')
         setMedium(answer.media[0] ?? '')
       }
-      if (answer.status === 'done' && answer.kind === 'fetch') {
+      if (answer.status === 'done') {
         setPin('')
-        const dup = answer.duplicates
-          ? t(' {duplicates} waren schon eingelesen.', { duplicates: answer.duplicates })
-          : ''
-        await onFetched(
-          t('{lines} Umsätze eingelesen.{dup}', { lines: answer.lines, dup }),
-          answer.statements[0] ?? null,
-        )
-        // Das Ergebnis steht als Meldung auf der Seite, der neue Auszug ist ausgewählt
-        onClose()
-        return
+        if (await onDone(answer)) {
+          onClose()
+          return
+        }
       }
-      if (answer.status === 'done') setPin('')
     } catch (err) {
       if (!alive.current) return
       const code = errorCode(err)
@@ -442,13 +530,9 @@ function StepDialog({
     }
   }
 
-  function begin(extra: Partial<BankStepInput> = {}) {
-    const data: BankStepInput = { pin, confirm_retry: confirmRetry, ...extra }
-    return run(() =>
-      kind === 'setup'
-        ? bankAccessApi.setup(org.id, access.id, data)
-        : bankAccessApi.fetch(org.id, access.id, data),
-    )
+  function begin(more: Partial<BankStepInput> = {}) {
+    const data: BankStepInput = { pin, confirm_retry: confirmRetry, ...more }
+    return run(() => start(data))
   }
 
   // Freigabe in der App: regelmäßig bei der Bank nachfragen, bis sie bestätigt ist
@@ -470,13 +554,9 @@ function StepDialog({
     onClose()
   }
 
-  const title =
-    kind === 'setup'
-      ? t('Bankzugang einrichten: {name}', { name: access.name })
-      : t('Umsätze abrufen: {name}', { name: access.name })
-
   return (
     <Modal title={title} onClose={close} guard={false}>
+      {summary}
       {done ? (
         <>
           {done.kind === 'setup' && <SetupResult linked={done.linked} unlinked={done.unlinked} />}
@@ -486,6 +566,17 @@ function StepDialog({
             </button>
           </div>
         </>
+      ) : waiting?.vop ? (
+        <PayeeCheckForm
+          check={waiting.vop}
+          busy={busy}
+          error={error}
+          expiresAt={waiting.expires_at}
+          onConfirm={() =>
+            void run(() => bankAccessApi.proceed(org.id, waiting.task, { pin, confirm_vop: true }))
+          }
+          onCancel={close}
+        />
       ) : waiting ? (
         <form
           onSubmit={(e) => {
@@ -501,11 +592,7 @@ function StepDialog({
             </p>
           )}
           {waiting.decoupled ? (
-            <p role="status">
-              {t(
-                'Bitte bestätige den Abruf jetzt in der App deiner Bank. HUBIplan fragt alle paar Sekunden nach und macht dann von selbst weiter.',
-              )}
-            </p>
+            <p role="status">{decoupledText}</p>
           ) : (
             <Field
               label={t('TAN')}
@@ -584,15 +671,8 @@ function StepDialog({
             void begin()
           }}
         >
-          <p className="muted small">
-            {kind === 'setup'
-              ? t(
-                  'HUBIplan meldet sich bei der Bank an, fragt das Freigabeverfahren ab und verbindet die Konten, deren IBAN unter Finanzen › Konten eingetragen ist.',
-                )
-              : t(
-                  'Abgerufen werden die Umsätze seit dem letzten Abruf, beim ersten Mal die der letzten 90 Tage. Schon eingelesene Umsätze kommen nicht doppelt.',
-                )}
-          </p>
+          <p className="muted small">{intro}</p>
+          {extra}
           {ended && !error && <Alert kind="error">{t('Bitte neu beginnen.')}</Alert>}
           <Field
             label={t('PIN für das Online-Banking')}
@@ -619,13 +699,9 @@ function StepDialog({
             <button
               type="submit"
               className="button button-primary"
-              disabled={busy || (needConfirm && !confirmRetry)}
+              disabled={busy || !canStart || (needConfirm && !confirmRetry)}
             >
-              {busy
-                ? t('Verbindung zur Bank …')
-                : kind === 'setup'
-                  ? t('Bei der Bank anmelden')
-                  : t('Umsätze abrufen')}
+              {busy ? t('Verbindung zur Bank …') : submitLabel}
             </button>
             <button type="button" className="button button-ghost" onClick={close}>
               {t('Abbrechen')}

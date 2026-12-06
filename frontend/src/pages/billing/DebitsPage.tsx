@@ -1,4 +1,5 @@
-// Finanzen › Lastschriften: Lastschriftläufe mit Datei für die Bank, SEPA-Mandate.
+// Finanzen › Lastschriften: Lastschriftläufe mit Datei für die Bank oder direkt bei der Bank
+// eingereicht (FinTS), SEPA-Mandate.
 import { todayIso } from '../../api/members.ts'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
@@ -10,8 +11,9 @@ import { euro } from '../../api/finance.ts'
 import type { MemberRow } from '../../api/members.ts'
 import { PERM } from '../../api/orgs.ts'
 import { MemberPicker } from '../../components/MemberPicker.tsx'
-import { errorMessage, formatDate, useLoad } from '../../components/forms.ts'
+import { errorMessage, formatDate, formatDateTime, useLoad } from '../../components/forms.ts'
 import { Alert, Field, LoadError, SelectField, Loading } from '../../components/ui.tsx'
+import { DebitSubmitDialog } from './DebitSubmitDialog.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { confirmDialog } from '../../components/dialog.ts'
 import { useTerms } from '../../org/terms.ts'
@@ -62,7 +64,14 @@ export function DebitsPage() {
       )}
       {ready && canEdit && <NewRun orgId={org.id} proposals={p} onCreated={reload} />}
       {(showAll ? runs.data : runs.data.slice(0, RUNS_SHOWN)).map((run) => (
-        <RunCard key={run.id} orgId={org.id} run={run} canEdit={canEdit} onChanged={reload} />
+        <RunCard
+          key={run.id}
+          orgId={org.id}
+          run={run}
+          canEdit={canEdit}
+          canSubmit={canEdit && org.permissions.includes(PERM.financeEdit)}
+          onChanged={reload}
+        />
       ))}
       {!showAll && runs.data.length > RUNS_SHOWN && (
         <button type="button" className="button button-ghost" onClick={() => setShowAll(true)}>
@@ -234,15 +243,21 @@ function RunCard({
   orgId,
   run,
   canEdit,
+  canSubmit,
   onChanged,
 }: {
   orgId: number
   run: DebitRun
   canEdit: boolean
+  /** Bei der Bank einreichen braucht zusätzlich das Recht an der Kasse (Bankzugang) */
+  canSubmit: boolean
   onChanged: () => Promise<void>
 }) {
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<Notice>(null)
+  const [submitting, setSubmitting] = useState(false)
+  const submitted = !!run.bank_submitted_at
+  const orders = run.bank_orders ?? []
   // Einzelne Lastschriften erst beim Aufklappen erzeugen (Läufe können groß sein)
   const [open, setOpen] = useState(false)
   const unsent = run.items.filter((i) => !i.prenotified_at).length
@@ -309,10 +324,48 @@ function RunCard({
           {t('. Bitte den Lauf verwerfen und neu erstellen.')}
         </Alert>
       )}
+      {submitted && (
+        <p className="muted small">
+          {t('Bei der Bank eingereicht am {time} von {name}. Auftragsnummer der Bank: {orders}', {
+            time: formatDateTime(run.bank_submitted_at!),
+            name: run.bank_submitted_by_name || '–',
+            orders: orders.map((o) => o.order || '–').join(', '),
+          })}
+        </p>
+      )}
+      {!submitted && orders.length > 0 && run.status === 'created' && (
+        <Alert kind="error">
+          {t(
+            'Nur ein Teil ist bei der Bank eingereicht ({count} Aufträge). Bitte noch einmal einreichen; dann gehen nur die fehlenden.',
+            { count: orders.length },
+          )}
+        </Alert>
+      )}
+      {run.status === 'created' && !submitted && canSubmit && run.bank?.connected && (
+        <p className="muted small">
+          {run.bank.obstacle ||
+            t(
+              'Du kannst den Lauf direkt bei der Bank einreichen; die Datei musst du dann nicht hochladen.',
+            )}
+        </p>
+      )}
       {run.status !== 'cancelled' && (
         <div className="button-row">
-          {problems.length === 0 && (
-            <a className="button button-primary" href={sepaApi.xmlUrl(orgId, run.id)}>
+          {run.status === 'created' && !submitted && canSubmit && run.bank?.connected && (
+            <button
+              type="button"
+              className="button button-primary"
+              disabled={busy || !!run.bank.obstacle}
+              onClick={() => setSubmitting(true)}
+            >
+              {t('Bei der Bank einreichen')}
+            </button>
+          )}
+          {problems.length === 0 && !submitted && (
+            <a
+              className={`button ${run.bank?.connected && canSubmit ? 'button-ghost' : 'button-primary'}`}
+              href={sepaApi.xmlUrl(orgId, run.id)}
+            >
               {t('Datei für die Bank (SEPA-XML)')}
             </a>
           )}
@@ -360,7 +413,12 @@ function RunCard({
                     await confirmDialog({
                       final: true,
                       title: t('Lastschriftlauf verwerfen?'),
-                      message: t('Die Rechnungen bleiben offen.'),
+                      message:
+                        orders.length > 0
+                          ? t(
+                              'Der Lauf ist bei der Bank eingereicht. Verwerfen zieht ihn dort nicht zurück; das geht nur im Online-Banking. Die Rechnungen bleiben offen.',
+                            )
+                          : t('Die Rechnungen bleiben offen.'),
                       confirmLabel: t('Verwerfen'),
                     })
                   )
@@ -382,6 +440,18 @@ function RunCard({
             'Kommt eine Lastschrift zurück, entferne die Zahlung an der Rechnung. Die Buchung in der Kasse verschwindet dann mit.',
           )}
         </p>
+      )}
+      {submitting && (
+        <DebitSubmitDialog
+          orgId={orgId}
+          run={run}
+          onDone={(text) => setNotice({ kind: 'success', text })}
+          onClose={() => {
+            setSubmitting(false)
+            // Auch nach Abbruch oder Fehler: angenommene Aufträge zeigen
+            void onChanged()
+          }}
+        />
       )}
     </div>
   )

@@ -10,16 +10,20 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers, status, viewsets
 from rest_framework.decorators import action
-from rest_framework.exceptions import NotFound
+from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 
+from access.catalog import FINANCE_EDIT
+from accounts import step_up
 from audit.log import record
+from finance.bank_access_views import BankProblem
+from finance.bankweg import BankError
 from members.models import Membership
 from members.personsearch import name_ids
 from organizations.models import Organization
 from organizations.terms import fill
 
-from . import pdf, sepa, services
+from . import pdf, sepa, sepa_bank, services
 from .models import (
     DebitRun,
     Mandate,
@@ -165,6 +169,12 @@ class MandateViewSet(SepaMixin, viewsets.ReadOnlyModelViewSet):
         return Response(MandateSerializer(mandate).data)
 
 
+class BankSubmitInput(serializers.Serializer):
+    pin = serializers.CharField(max_length=100, trim_whitespace=False)
+    confirm_retry = serializers.BooleanField(required=False, default=False)
+    confirm_download = serializers.BooleanField(required=False, default=False)
+
+
 class DebitRunViewSet(SepaMixin, viewsets.ReadOnlyModelViewSet):
     serializer_class = DebitRunSerializer
     pagination_class = None
@@ -172,7 +182,7 @@ class DebitRunViewSet(SepaMixin, viewsets.ReadOnlyModelViewSet):
     def get_queryset(self):
         return (
             DebitRun.objects.filter(organization=self.org)
-            .select_related("account", "organization")
+            .select_related("account__bank_access", "organization", "bank_submitted_by")
             .prefetch_related("items__invoice__organization", "items__mandate")
         )
 
@@ -227,7 +237,7 @@ class DebitRunViewSet(SepaMixin, viewsets.ReadOnlyModelViewSet):
             for item in run.items.select_related("invoice__organization", "mandate", "run")
             if send_prenotification(item)
         )
-        data = DebitRunSerializer(self.get_queryset().get(pk=run.pk)).data
+        data = self.get_serializer(self.get_queryset().get(pk=run.pk)).data
         return Response({**data, "prenotified": sent}, status=status.HTTP_201_CREATED)
 
     @action(detail=True, methods=["get"])
@@ -242,15 +252,47 @@ class DebitRunViewSet(SepaMixin, viewsets.ReadOnlyModelViewSet):
                 + "; ".join(problems)
                 + ". Bitte den Lauf verwerfen und neu erstellen."
             )
-        if not run.xml:
-            run.xml = sepa.pain008(run).decode()
-            run.save(update_fields=["xml"])
-        response = HttpResponse(run.xml.encode(), content_type="application/xml")
+        if run.bank_submitted_at:
+            raise serializers.ValidationError(
+                gettext(
+                    "Der Lauf ist schon bei der Bank eingereicht. Die Datei bitte nicht "
+                    "zusätzlich hochladen."
+                )
+            )
+        xml = sepa_bank.run_xml(run)
+        if not run.downloaded_at:
+            run.downloaded_at = timezone.now()
+            run.save(update_fields=["downloaded_at"])
+        response = HttpResponse(xml.encode(), content_type="application/xml")
         response["Content-Disposition"] = (
             f'attachment; filename="Lastschrift-{run.collection_date:%Y-%m-%d}-{run.pk}.xml"'
         )
         response["Cache-Control"] = "private, no-store"
         return response
+
+    @action(detail=True, methods=["post"])
+    def bank(self, request, org_id: int, pk: int):
+        """Bei der Bank einreichen (FinTS). PIN nur im Anfragekörper, nie gespeichert; die
+        Freigabe geht über …/finance/bank-tasks/<id>/continue/ weiter."""
+        run = self.get_object()
+        # Der Bankzugang gehört zur Kasse: Einreichen nur mit Bearbeitungsrecht dort
+        if FINANCE_EDIT not in self.org_permissions:
+            raise PermissionDenied(gettext("Dafür fehlt das Recht, die Kasse zu bearbeiten."))
+        step_up.require(request)
+        data = BankSubmitInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        values = data.validated_data
+        try:
+            answer = sepa_bank.submit(
+                run,
+                request.user,
+                values["pin"],
+                confirm_retry=values["confirm_retry"],
+                confirm_download=values["confirm_download"],
+            )
+        except BankError as exc:
+            raise BankProblem(exc) from exc
+        return Response(answer)
 
     @action(detail=True, methods=["get"])
     def prenotifications(self, request, org_id: int, pk: int):
@@ -281,7 +323,7 @@ class DebitRunViewSet(SepaMixin, viewsets.ReadOnlyModelViewSet):
             run,
             {"Lastschriftlauf": ["erstellt", f"gebucht ({booked} Zahlungen)"]},
         )
-        data = DebitRunSerializer(self.get_queryset().get(pk=run.pk)).data
+        data = self.get_serializer(self.get_queryset().get(pk=run.pk)).data
         return Response({**data, "booked": booked})
 
     @action(detail=True, methods=["post"])
@@ -295,4 +337,4 @@ class DebitRunViewSet(SepaMixin, viewsets.ReadOnlyModelViewSet):
         record(
             self.org, request.user, "update", run, {"Lastschriftlauf": ["erstellt", "verworfen"]}
         )
-        return Response(DebitRunSerializer(self.get_queryset().get(pk=run.pk)).data)
+        return Response(self.get_serializer(self.get_queryset().get(pk=run.pk)).data)

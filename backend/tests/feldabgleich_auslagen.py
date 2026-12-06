@@ -194,4 +194,30 @@ def fuelle(vorstand: Client, club, access) -> None:
             },
             neu=True,
         )
+        _bei_der_bank(club)
     assert not fehler, "\n".join(fehler)
+
+
+def _bei_der_bank(club) -> None:
+    """Die Sammelüberweisung als bei der Bank eingereicht kennzeichnen, wie es
+    ``expenses/sepa_bank.py`` nach der TAN tut (ohne nachgebaute Bank)."""
+    from django.utils import timezone
+
+    from expenses.models import TransferRun
+
+    run = TransferRun.objects.filter(organization=club).order_by("-pk").first()
+    if run is None:
+        return
+    jetzt = timezone.now()
+    run.bank_orders = [
+        {
+            "block": "1",
+            "order": "AUFTRAG-1",
+            "count": run.items.count(),
+            "at": jetzt.isoformat(),
+            "task": None,
+            "vop": [{"name": "Erika Muster", "status": "RCVC"}],
+        }
+    ]
+    run.bank_submitted_at = jetzt
+    run.save(update_fields=["bank_orders", "bank_submitted_at"])

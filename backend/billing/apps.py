@@ -19,12 +19,14 @@ class BillingConfig(AppConfig):
             net_assets,
             open_tasks,
             retention,
+            sepa_bank,
             setup,
         )
 
         finanzdaten.register()
         setup.register()
         kasse.register()
+        sepa_bank.register()
 
         auskunft.register()
         gobd_export.register()

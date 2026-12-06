@@ -1,8 +1,10 @@
 """API Bankzugänge: /api/orgs/<org_id>/finance/bank-access/ und …/bank-tasks/.
 
-Lesen mit finance.view, alles andere mit finance.edit. Einrichten, Ändern und Löschen eines
-Zugangs verlangen zusätzlich einen frischen zweiten Faktor (accounts/step_up.py); der Abruf
-nicht, weil die Bank ihn selbst mit PIN und TAN absichert. Ablauf in finance/bank_fetch.py.
+Lesen mit finance.view, alles andere mit finance.edit. Zahlungsaufträge (FT2) beginnen beim
+Gegenstand, etwa am Lastschriftlauf (billing/sepa_bank.py), und gehen hier weiter.
+Einrichten, Ändern und Löschen eines Zugangs verlangen zusätzlich einen frischen zweiten
+Faktor (accounts/step_up.py); der Abruf nicht, weil die Bank ihn selbst mit PIN und TAN
+absichert. Ablauf in finance/bank_fetch.py.
 
 Die PIN steht nur im Anfragekörper dieses einen Schritts. Sie wird weder gespeichert noch
 protokolliert noch in einer Antwort zurückgegeben.
@@ -68,6 +70,7 @@ class BankAccessSerializer(serializers.ModelSerializer):
             "last_success",
             "paused_until",
             "retry_needs_confirm",
+            "four_eyes",
         ]
         read_only_fields = [
             "id",
@@ -122,6 +125,8 @@ class StepSerializer(serializers.Serializer):
     mechanism = serializers.CharField(max_length=10, required=False, allow_blank=True)
     medium = serializers.CharField(max_length=100, required=False, allow_blank=True)
     confirm_retry = serializers.BooleanField(required=False, default=False)
+    # Ergebnis der Empfängerüberprüfung gesehen und bestätigt (Überweisungen)
+    confirm_vop = serializers.BooleanField(required=False, default=False)
 
 
 class BankAccessViewSet(FinanceMixin, viewsets.ModelViewSet):
@@ -162,7 +167,16 @@ class BankAccessViewSet(FinanceMixin, viewsets.ModelViewSet):
             if field in serializer.validated_data
             and serializer.validated_data[field] != getattr(before, field)
         }
+        four_eyes_before = before.four_eyes
         access = serializer.save()
+        if access.four_eyes != four_eyes_before:
+            record(
+                self.org,
+                self.request.user,
+                "update",
+                access,
+                {"Aufträge nur durch eine zweite Person": [four_eyes_before, access.four_eyes]},
+            )
         if changed:
             # Andere Bank oder anderer Anmeldename: Sitzungsstand und Konten gelten nicht mehr
             access.state = ""
@@ -283,6 +297,7 @@ class BankTaskViewSet(FinanceMixin, mixins.ListModelMixin, viewsets.GenericViewS
                 request.user,
                 data.validated_data["pin"],
                 data.validated_data.get("tan", ""),
+                confirm_vop=data.validated_data.get("confirm_vop", False),
             )
         except BankError as exc:
             raise BankProblem(exc) from exc

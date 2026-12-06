@@ -1,5 +1,6 @@
 // Auslagen erstatten (docs/auslagen.md): Mitglieder melden selbst bezahlte Ausgaben mit
 // Beleg, die Kasse prüft, gibt frei und zahlt aus.
+import type { BankStep, BankStepInput } from './bank.ts'
 import { api, newRequestKey, requestBlob } from './client.ts'
 
 export type ExpenseKind = 'expense' | 'mileage' | 'advance'
@@ -203,6 +204,21 @@ export interface TransferRun {
   created_at: string
   total: string
   items: TransferRunItem[]
+  /** direkt bei der Bank eingereicht (FinTS) */
+  bank_submitted_at: string | null
+  bank_submitted_by_name: string
+  bank_orders: {
+    order: string
+    count: number
+    at: string
+    vop: { name: string; status: string }[]
+  }[]
+  /** Konto mit Bankzugang verbunden; ``obstacle``: warum Einreichen gerade nicht geht */
+  bank: { connected: boolean; obstacle: string }
+}
+
+export interface TransferBankInput extends BankStepInput {
+  confirm_download?: boolean
 }
 
 export interface TransferOverview {
@@ -289,6 +305,8 @@ export const expenseApi = {
   ) => api.post<TransferRun>(`${org(orgId)}transfers/`, data, newRequestKey()),
   cancelTransfer: (orgId: number, id: number) =>
     api.post<TransferRun>(`${org(orgId)}transfers/${id}/`, { action: 'cancel' }),
+  submitTransfer: (orgId: number, id: number, data: TransferBankInput) =>
+    api.post<BankStep>(`${org(orgId)}transfers/${id}/bank/`, data),
   exportTransfer: (orgId: number, id: number) =>
     requestBlob('POST', `${org(orgId)}transfers/${id}/`, { action: 'export' }),
   links: (orgId: number) => api.get<{ links: ExpenseLink[] }>(`${org(orgId)}links/`),

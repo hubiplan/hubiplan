@@ -840,6 +840,46 @@ msgstr "Please choose at least one invoice with a valid mandate."
 msgid "Nur noch nicht gebuchte Läufe lassen sich verwerfen."
 msgstr "Only runs that have not been booked can be discarded."
 
+#: billing/sepa_bank.py
+msgid "Nur offene Läufe lassen sich einreichen."
+msgstr "Only open runs can be submitted."
+
+#: billing/sepa_bank.py
+msgid "Der Lauf ist schon bei der Bank eingereicht."
+msgstr "The run has already been submitted to the bank."
+
+#: billing/sepa_bank.py
+msgid "Das Einzugskonto ist mit keinem eingerichteten Bankzugang verbunden (Finanzen › Kontoauszüge › Bankzugang)."
+msgstr "The collection account is not linked to a set-up bank access (Finances › Bank statements › Bank access)."
+
+#: billing/sepa_bank.py
+msgid "Vier-Augen-Prinzip: Den Lauf reicht eine andere Person ein als die, die ihn erstellt hat."
+msgstr "Four-eyes principle: the run must be submitted by someone other than the person who created it."
+
+#: billing/sepa_bank.py
+msgid "Das Einzugsdatum ist zu nah, die Bank braucht den Auftrag mindestens einen Bankarbeitstag vorher. Bitte den Lauf verwerfen und neu erstellen."
+msgstr "The collection date is too close; the bank needs the order at least one bank business day in advance. Please discard the run and create it again."
+
+#: billing/sepa_bank.py
+msgid "Die Datei passt nicht mehr zum Stand. Bitte den Lauf verwerfen."
+msgstr "The file no longer matches the current data. Please discard the run."
+
+#: billing/sepa_bank.py
+msgid "Firmenlastschriften (B2B) lassen sich nicht direkt einreichen. Bitte die Datei herunterladen und im Online-Banking hochladen."
+msgstr "Business direct debits (B2B) cannot be submitted directly. Please download the file and upload it in online banking."
+
+#: billing/sepa_bank.py
+msgid "Die Datei wurde am {date} heruntergeladen. Ist sie schon im Online-Banking hochgeladen, würde zweimal eingezogen. Bitte bestätigen, dass sie dort nicht eingereicht ist."
+msgstr "The file was downloaded on {date}. If it has already been uploaded in online banking, the money would be collected twice. Please confirm that it has not been submitted there."
+
+#: billing/sepa_views.py
+msgid "Der Lauf ist schon bei der Bank eingereicht. Die Datei bitte nicht zusätzlich hochladen."
+msgstr "The run has already been submitted to the bank. Please do not upload the file as well."
+
+#: billing/sepa_views.py
+msgid "Dafür fehlt das Recht, die Kasse zu bearbeiten."
+msgstr "You need permission to edit the cash book for this."
+
 msgid "Der Lauf ist schon gebucht oder verworfen."
 msgstr "The run has already been booked or discarded."
 
@@ -16874,6 +16914,18 @@ msgstr "The bank asks for a new approval. Please fetch again."
 msgid "Der Vorgang bei der Bank ist fehlgeschlagen."
 msgstr "The operation at the bank failed."
 
+#: finance/fints_weg.py
+msgid "Die Bank nimmt Dateien im Format {format} nicht über FinTS an. Bitte die Datei herunterladen und im Online-Banking hochladen."
+msgstr "The bank does not accept files in the {format} format via FinTS. Please download the file and upload it in online banking."
+
+#: finance/fints_weg.py
+msgid "Die Bank hat den Auftrag abgelehnt: {text}"
+msgstr "The bank rejected the order: {text}"
+
+#: finance/bank_fetch.py
+msgid "Für diesen Auftrag wartet schon eine Freigabe bei der Bank. Bitte erst freigeben oder abbrechen."
+msgstr "An approval for this order is already pending at the bank. Please approve or cancel it first."
+
 #: finance/models.py
 msgid "FinTS"
 msgstr "FinTS"
@@ -16885,6 +16937,10 @@ msgstr "Set up"
 #: finance/models.py
 msgid "Umsätze abrufen"
 msgstr "Fetch transactions"
+
+#: finance/models.py
+msgid "Auftrag einreichen"
+msgstr "Submit order"
 
 #: finance/models.py
 msgid "abgelaufen"
@@ -18846,3 +18902,31 @@ msgstr "The bank list cannot be deleted on the server."
 #: finance/bankenliste_views.py
 msgid "Die Bankanbindung ist auf diesem Server nicht eingerichtet."
 msgstr "The bank connection is not set up on this server."
+
+#: expenses/sepa_bank.py
+msgid "Der Lauf ist aufgehoben."
+msgstr "The run has been cancelled."
+
+#: expenses/sepa_bank.py
+msgid "Das Konto ist mit keinem eingerichteten Bankzugang verbunden (Finanzen › Kontoauszüge › Bankzugang)."
+msgstr "The account is not linked to a set-up bank access (Finances › Bank statements › Bank access)."
+
+#: expenses/sepa_bank.py
+msgid "Vier-Augen-Prinzip: Den Lauf reicht eine andere Person ein als die, die ihn angelegt hat."
+msgstr "Four-eyes principle: the run is submitted by a different person than the one who created it."
+
+#: expenses/sepa_bank.py
+msgid "Der Ausführungstag liegt in der Vergangenheit. Bitte den Lauf aufheben und neu anlegen."
+msgstr "The execution date is in the past. Please cancel the run and create a new one."
+
+#: expenses/sepa_bank.py
+msgid "Die Datei wurde am {date} heruntergeladen. Ist sie schon im Online-Banking hochgeladen, würde zweimal überwiesen. Bitte bestätigen, dass sie dort nicht eingereicht ist."
+msgstr "The file was downloaded on {date}. If it has already been uploaded in online banking, the money would be transferred twice. Please confirm that it has not been submitted there."
+
+#: finance/payee_check.py
+msgid "Die Bank hat die Empfängerüberprüfung noch nicht abgeschlossen. Bitte in einigen Minuten erneut einreichen."
+msgstr "The bank has not finished the verification of payee yet. Please submit again in a few minutes."
+
+#: finance/bank_fetch.py
+msgid "Bitte das Ergebnis der Empfängerüberprüfung bestätigen oder den Vorgang abbrechen."
+msgstr "Please confirm the result of the verification of payee or cancel the process."

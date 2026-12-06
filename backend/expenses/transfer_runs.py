@@ -99,7 +99,7 @@ def create_run(org, user, data) -> TransferRun:
 
 def cancel_run(org, user, run: TransferRun) -> None:
     """Lauf aufheben, solange die Datei noch nicht heruntergeladen und gebucht ist."""
-    if run.exported_at:
+    if run.exported_at or run.bank_orders:
         raise serializers.ValidationError(
             gettext(
                 "Die Datei wurde schon heruntergeladen und gebucht. Bitte einzelne "
@@ -113,29 +113,50 @@ def cancel_run(org, user, run: TransferRun) -> None:
         record(org, user, "update", run, {"Sammelüberweisung aufgehoben": [False, True]})
 
 
+def changed(run: TransferRun) -> str:
+    """Nummer der ersten Auslage, die nicht mehr zum Lauf passt; leer, wenn alle passen."""
+    for item in run.items.select_related("claim").order_by("pk"):
+        claim = item.claim
+        if claim.status != S.APPROVED or claim.amount_due != item.amount:
+            return claim.number
+    return ""
+
+
+def book_run(org, user, run: TransferRun, *, via: str = "Bankexport") -> None:
+    """Jede Auslage des Laufs am Ausführungstag als Ausgabe buchen (einmal)."""
+    if run.exported_at:
+        return
+    with drf_errors():
+        for item in run.items.select_related("claim").order_by("pk"):
+            claim = item.claim
+            if claim.status != S.APPROVED or claim.amount_due != item.amount:
+                raise serializers.ValidationError(
+                    gettext(
+                        "{number} hat sich geändert. Bitte den Lauf aufheben und neu anlegen."
+                    ).format(number=claim.number)
+                )
+            services.pay(
+                claim,
+                user,
+                account=run.bank_account,
+                date=run.execution_date,
+                transfer=run,
+            )
+    # Bezahlt: Ein späteres Storno macht die Auslage wieder frei für einen neuen Lauf
+    run.items.update(released=True)
+    run.exported_at = timezone.now()
+    run.save(update_fields=["exported_at"])
+    record(org, user, "update", run, {via: [None, str(run.reference)]})
+
+
 def export_run(org, user, run: TransferRun) -> bytes:
     """Datei des Laufs; beim ersten Mal wird jede Auslage am Ausführungstag gebucht."""
-
-    if not run.exported_at:
-        with drf_errors():
-            for item in run.items.select_related("claim").order_by("pk"):
-                claim = item.claim
-                if claim.status != S.APPROVED or claim.amount_due != item.amount:
-                    raise serializers.ValidationError(
-                        gettext(
-                            "{number} hat sich geändert. Bitte den Lauf aufheben und neu anlegen."
-                        ).format(number=claim.number)
-                    )
-                services.pay(
-                    claim,
-                    user,
-                    account=run.bank_account,
-                    date=run.execution_date,
-                    transfer=run,
-                )
-        # Bezahlt: Ein späteres Storno macht die Auslage wieder frei für einen neuen Lauf
-        run.items.update(released=True)
-        run.exported_at = timezone.now()
-        run.save(update_fields=["exported_at"])
-        record(org, user, "update", run, {"Bankexport": [None, str(run.reference)]})
+    if run.bank_submitted_at:
+        raise serializers.ValidationError(
+            gettext(
+                "Der Lauf ist schon bei der Bank eingereicht. Die Datei bitte nicht zusätzlich "
+                "hochladen."
+            )
+        )
+    book_run(org, user, run)
     return xml(run, remittance)

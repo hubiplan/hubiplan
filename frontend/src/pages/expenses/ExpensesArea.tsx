@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { changedOnly, saveBlob } from '../../api/client.ts'
 import { expenseApi } from '../../api/expenses.ts'
-import type { ExpenseLink, ExpenseSettings } from '../../api/expenses.ts'
+import type { ExpenseLink, ExpenseSettings, TransferRun } from '../../api/expenses.ts'
 import { confirmDialog } from '../../components/dialog.ts'
-import { errorMessage, formatDate, useLoad } from '../../components/forms.ts'
+import { errorMessage, formatDate, formatDateTime, useLoad } from '../../components/forms.ts'
 import { Alert, Checkbox, Field, LoadError, Loading, SelectField } from '../../components/ui.tsx'
 import { formatEuro } from '../../i18n/format.ts'
 import { t } from '../../i18n/index.ts'
@@ -15,6 +15,7 @@ import { ExpensesPage } from './ExpensesPage.tsx'
 import { todayIso } from './expensesHelpers.ts'
 import { useRowSearch } from '../../components/RowSearch.tsx'
 import { useRowSort } from '../../components/RowSort.tsx'
+import { BankStepDialog } from '../finance/BankAccess.tsx'
 
 /** Unterseiten unter /finanzen/auslagen */
 export function ExpensesArea({ canPay }: { canPay: boolean }) {
@@ -38,6 +39,7 @@ function TransfersPage({ canPay }: { canPay: boolean }) {
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState('')
   const [notice, setNotice] = useState('')
+  const [submitting, setSubmitting] = useState<TransferRun | null>(null)
   const runSearch = useRowSearch(
     load.data?.runs ?? [],
     (r) => `${formatDate(r.created_at)} ${r.items.map((i) => i.number).join(' ')} ${r.reference}`,
@@ -163,12 +165,34 @@ function TransfersPage({ canPay }: { canPay: boolean }) {
                   <td>
                     {run_.cancelled
                       ? t('aufgehoben')
-                      : run_.exported
-                        ? t('heruntergeladen und gebucht')
-                        : t('bereit')}
+                      : run_.bank_submitted_at
+                        ? t('am {time} von {name} bei der Bank eingereicht', {
+                            time: formatDateTime(run_.bank_submitted_at),
+                            name: run_.bank_submitted_by_name || '–',
+                          })
+                        : run_.exported
+                          ? t('heruntergeladen und gebucht')
+                          : t('bereit')}
+                    {!run_.cancelled &&
+                      !run_.bank_submitted_at &&
+                      run_.bank.connected &&
+                      run_.bank.obstacle && <div className="muted small">{run_.bank.obstacle}</div>}
                   </td>
                   <td>
-                    {!run_.cancelled && canPay && (
+                    {!run_.cancelled &&
+                      !run_.bank_submitted_at &&
+                      run_.bank.connected &&
+                      canPay && (
+                        <button
+                          type="button"
+                          className="button button-primary"
+                          disabled={busy || !!run_.bank.obstacle}
+                          onClick={() => setSubmitting(run_)}
+                        >
+                          {t('Bei der Bank einreichen')}
+                        </button>
+                      )}
+                    {!run_.cancelled && !run_.bank_submitted_at && canPay && (
                       <button
                         type="button"
                         className="button"
@@ -183,21 +207,24 @@ function TransfersPage({ canPay }: { canPay: boolean }) {
                         {t('Datei herunterladen')}
                       </button>
                     )}
-                    {!run_.cancelled && !run_.exported && canPay && (
-                      <button
-                        type="button"
-                        className="button button-ghost"
-                        disabled={busy}
-                        onClick={() =>
-                          void run(
-                            () => expenseApi.cancelTransfer(org.id, run_.id),
-                            t('Sammelüberweisung aufgehoben.'),
-                          )
-                        }
-                      >
-                        {t('Aufheben')}
-                      </button>
-                    )}
+                    {!run_.cancelled &&
+                      !run_.exported &&
+                      run_.bank_orders.length === 0 &&
+                      canPay && (
+                        <button
+                          type="button"
+                          className="button button-ghost"
+                          disabled={busy}
+                          onClick={() =>
+                            void run(
+                              () => expenseApi.cancelTransfer(org.id, run_.id),
+                              t('Sammelüberweisung aufgehoben.'),
+                            )
+                          }
+                        >
+                          {t('Aufheben')}
+                        </button>
+                      )}
                   </td>
                 </tr>
               ))}
@@ -205,7 +232,85 @@ function TransfersPage({ canPay }: { canPay: boolean }) {
           </table>
         </div>
       )}
+      {submitting && (
+        <SubmitTransferDialog
+          orgId={org.id}
+          run={submitting}
+          onDone={(text) => {
+            setNotice(text)
+            setFailure('')
+            void load.reload()
+          }}
+          onClose={() => {
+            setSubmitting(null)
+            void load.reload()
+          }}
+        />
+      )}
     </div>
+  )
+}
+
+/** Sammelüberweisung direkt bei der Bank einreichen: PIN, Empfängerüberprüfung, TAN */
+function SubmitTransferDialog({
+  orgId,
+  run,
+  onDone,
+  onClose,
+}: {
+  orgId: number
+  run: TransferRun
+  onDone: (text: string) => void
+  onClose: () => void
+}) {
+  const [notUploaded, setNotUploaded] = useState(false)
+  return (
+    <BankStepDialog
+      title={t('Sammelüberweisung bei der Bank einreichen')}
+      summary={
+        <p>
+          {t('{count} Überweisungen über {total}, Ausführung am {date}', {
+            count: run.items.length,
+            total: euro(run.total),
+            date: formatDate(run.execution_date),
+          })}
+        </p>
+      }
+      intro={t(
+        'Die Bank prüft zuerst, ob Name und IBAN jedes Empfängers zusammenpassen. Du siehst das Ergebnis und gibst den Auftrag danach mit TAN frei. Nimmt die Bank ihn an, bucht HUBIplan die Auslagen am Ausführungstag.',
+      )}
+      extra={
+        run.exported ? (
+          <Checkbox
+            label={t(
+              'Die Datei wurde schon heruntergeladen. Ich bestätige, dass sie nicht im Online-Banking eingereicht ist.',
+            )}
+            checked={notUploaded}
+            onChange={setNotUploaded}
+          />
+        ) : undefined
+      }
+      canStart={!run.exported || notUploaded}
+      submitLabel={t('Einreichen')}
+      decoupledText={t(
+        'Bitte gib den Auftrag jetzt in der App deiner Bank frei. HUBIplan fragt alle paar Sekunden nach und macht dann von selbst weiter.',
+      )}
+      start={(data) =>
+        expenseApi.submitTransfer(orgId, run.id, { ...data, confirm_download: notUploaded })
+      }
+      onDone={async (answer) => {
+        if (answer.kind !== 'order') return false
+        onDone(
+          answer.booked === false
+            ? t(
+                'Bei der Bank eingereicht. Die Auslagen ließen sich nicht buchen, bitte von Hand buchen.',
+              )
+            : t('Bei der Bank eingereicht und gebucht.'),
+        )
+        return true
+      }}
+      onClose={onClose}
+    />
   )
 }
 

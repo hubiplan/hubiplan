@@ -1,4 +1,5 @@
-"""Bankzugänge: einrichten und Umsätze direkt bei der Bank abrufen (FT1).
+"""Bankzugänge: einrichten, Umsätze direkt bei der Bank abrufen (FT1) und Zahlungsaufträge
+einreichen (FT2, ``begin_order``).
 
 Ablauf eines Vorgangs: ``begin`` startet ihn mit der PIN des Nutzers. Verlangt die Bank eine
 Freigabe, entsteht ein ``BankTask`` im Zustand „wartet auf Freigabe“; ``proceed`` setzt ihn
@@ -37,6 +38,22 @@ OVERLAP_DAYS = 7
 BUSY_SECONDS = 150
 
 
+# Zahlungsaufträge (FT2): Wer einen Auftrag einreicht (z. B. billing für Lastschriftläufe),
+# meldet hier eine Funktion für das Ergebnis an. Schlüssel ist der Teil des Gegenstands vor
+# dem Doppelpunkt („debitrun:12“ → „debitrun“). Sie bekommt (org, task, user, orders, error):
+# die von der Bank angenommenen Aufträge und, falls der Vorgang danach scheiterte, den Fehler.
+# Ihr Rückgabewert (dict) ergänzt die Antwort.
+ORDER_HANDLERS: dict = {}
+
+
+def register_order(prefix: str, handler) -> None:
+    ORDER_HANDLERS[prefix] = handler
+
+
+def _order_handler(task: BankTask):
+    return ORDER_HANDLERS[task.subject.split(":", 1)[0]]
+
+
 def available() -> bool:
     return bankweg.fints_available()
 
@@ -58,7 +75,22 @@ def expire_tasks(access: BankAccess) -> None:
     now = timezone.now()
     for task in BankTask.objects.filter(access=access, status=BankTask.Status.TAN):
         if task.expires_at is None or task.expires_at <= now:
-            _finish(task, BankTask.Status.EXPIRED, gettext("Die Freigabe kam nicht rechtzeitig."))
+            message = gettext("Die Freigabe kam nicht rechtzeitig.")
+            accepted = _accepted_orders(task)
+            _finish(task, BankTask.Status.EXPIRED, message)
+            _settle(task, accepted, BankError("expired", message))
+
+
+def _accepted_orders(task: BankTask) -> list[dict]:
+    """Aufträge, die die Bank in einem angehaltenen Vorgang schon angenommen hat."""
+    if task.kind != BankTask.Kind.ORDER:
+        return []
+    return list(((task.dialog or {}).get("ctx") or {}).get("out", {}).get("orders", []))
+
+
+def _settle(task: BankTask, accepted: list[dict], error: BankError) -> None:
+    if task.kind == BankTask.Kind.ORDER:
+        _order_handler(task)(task.organization, task, task.user, accepted, error)
 
 
 def _finish(task: BankTask, status: str, message: str = "") -> None:
@@ -170,16 +202,21 @@ def begin(
     """Vorgang starten. Liefert das Ergebnis für die API (siehe ``_answer``)."""
     if not enabled(org):
         raise BankError("unsupported", gettext("Die Bankanbindung ist nicht eingeschaltet."))
-    if kind == BankTask.Kind.FETCH and not access.ready:
+    if kind != BankTask.Kind.SETUP and not access.ready:
         raise BankError("unsupported", gettext("Bitte den Bankzugang zuerst fertig einrichten."))
     _check_lock(access, confirm_retry)
     with _Busy(access):
         expire_tasks(access)
+        subject = ""
         if kind == BankTask.Kind.SETUP:
             job = {"kind": "setup", **(options or {})}
+        elif kind == BankTask.Kind.ORDER:
+            subject = options["subject"]
+            _no_waiting_order(org, subject)
+            job = {"kind": "order", "iban": options["iban"], "orders": options["orders"]}
         else:
             job = fetch_job(access)
-        task = BankTask(organization=org, access=access, kind=kind, user=user)
+        task = BankTask(organization=org, access=access, kind=kind, user=user, subject=subject)
         way = bankweg.get(access.way)
         try:
             step = way.start(access, pin, job)
@@ -189,11 +226,67 @@ def begin(
             task.message = exc.message[:300]
             task.finished_at = timezone.now()
             task.save()
+            _order_failed(org, task, user, exc)
             raise
         return _after_step(org, access, task, user, step)
 
 
-def proceed(org, task: BankTask, user, pin: str, tan: str) -> dict:
+def begin_order(
+    org,
+    access: BankAccess,
+    user,
+    pin: str,
+    *,
+    subject: str,
+    iban: str,
+    orders: list[dict],
+    confirm_retry=False,
+) -> dict:
+    """Zahlungsaufträge einreichen (FT2). ``orders``: je Auftrag ``block`` (Kennung),
+    ``type`` („debit“), ``format`` (z. B. „pain.008.001.08“), ``xml``, ``count`` und
+    ``sum``. Das Ergebnis meldet die mit ``register_order`` angemeldete Funktion."""
+    return begin(
+        org,
+        access,
+        user,
+        pin,
+        BankTask.Kind.ORDER,
+        options={"subject": subject, "iban": iban, "orders": orders},
+        confirm_retry=confirm_retry,
+    )
+
+
+def _no_waiting_order(org, subject: str) -> None:
+    """Für denselben Gegenstand wartet schon eine Freigabe (auch über einen anderen Zugang)."""
+    waiting = BankTask.objects.filter(
+        organization=org,
+        kind=BankTask.Kind.ORDER,
+        subject=subject,
+        status=BankTask.Status.TAN,
+        expires_at__gt=timezone.now(),
+    )
+    if waiting.exists():
+        raise BankError(
+            "busy",
+            gettext(
+                "Für diesen Auftrag wartet schon eine Freigabe bei der Bank. Bitte erst "
+                "freigeben oder abbrechen."
+            ),
+        )
+
+
+def _order_failed(org, task: BankTask, user, exc: BankError) -> None:
+    """Scheitert ein Vorgang, nachdem die Bank schon Aufträge angenommen hat, gilt das
+    Angenommene trotzdem."""
+    if task.kind != BankTask.Kind.ORDER:
+        return
+    partial = getattr(exc, "partial", None) or {}
+    _order_handler(task)(org, task, user, partial.get("orders", []), exc)
+
+
+def proceed(org, task: BankTask, user, pin: str, tan: str, *, confirm_vop=False) -> dict:
+    """Vorgang nach der Freigabe fortsetzen. Wartet er auf die Bestätigung der
+    Empfängerüberprüfung, geht es nur mit ``confirm_vop`` weiter (sonst: abbrechen)."""
     access = task.access
     if not enabled(org):
         raise BankError("unsupported", gettext("Die Bankanbindung ist nicht eingeschaltet."))
@@ -209,18 +302,29 @@ def proceed(org, task: BankTask, user, pin: str, tan: str) -> dict:
         # Fortsetzung nicht mehr an die Bank (Sicherheitsprüfung 04.12.2026, BE-L1)
         _check_lock(access, confirm_retry=True)
         way = bankweg.get(access.way)
+        if way.needs_confirmation(task.dialog or {}) and not confirm_vop:
+            raise BankError(
+                "vop",
+                gettext(
+                    "Bitte das Ergebnis der Empfängerüberprüfung bestätigen oder den Vorgang "
+                    "abbrechen."
+                ),
+            )
         try:
             step = way.resume(access, pin, task.dialog, tan)
         except BankError as exc:
             _note_failure(access, exc)
             _finish(task, BankTask.Status.FAILED, exc.message)
+            _order_failed(org, task, user, exc)
             raise
         return _after_step(org, access, task, user, step)
 
 
 def cancel(task: BankTask) -> None:
     if task.status == BankTask.Status.TAN:
+        accepted = _accepted_orders(task)
         _finish(task, BankTask.Status.FAILED, gettext("Abgebrochen."))
+        _settle(task, accepted, BankError("cancelled", gettext("Abgebrochen.")))
 
 
 def _after_step(org, access: BankAccess, task: BankTask, user, step) -> dict:
@@ -238,6 +342,7 @@ def _after_step(org, access: BankAccess, task: BankTask, user, step) -> dict:
             "challenge": step.challenge,
             "decoupled": step.decoupled,
             "image": step.image,
+            "vop": step.vop,
             "expires_at": task.expires_at.isoformat(),
         }
     result = step.result
@@ -259,6 +364,16 @@ def _after_step(org, access: BankAccess, task: BankTask, user, step) -> dict:
     _note_success(access, step.state)
     if task.kind == BankTask.Kind.SETUP:
         answer = _setup_done(org, access, user, result)
+    elif task.kind == BankTask.Kind.ORDER:
+        task.save()  # Der Vorgang braucht eine Nummer, bevor das Ergebnis auf ihn verweist
+        orders = result.get("orders", [])
+        answer = {
+            "status": "done",
+            "kind": "order",
+            "orders": orders,
+            **_order_handler(task)(org, task, user, orders, None),
+            "_message": f"{len(orders)} Aufträge eingereicht",
+        }
     else:
         try:
             answer = _fetch_done(org, access, user, result)

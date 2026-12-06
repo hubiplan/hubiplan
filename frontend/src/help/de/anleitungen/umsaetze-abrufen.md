@@ -30,3 +30,11 @@ Abgerufen wird seit dem letzten Abruf, beim ersten Mal die letzten 90 Tage. Ums�
 ## Deine PIN
 
 Deine PIN gibst du bei jedem Abruf neu ein. HUBIplan speichert sie nicht. Lehnt die Bank die Anmeldung ab, fragt HUBIplan vor dem nächsten Versuch nach; nach zwei Ablehnungen ruht der Zugang 24 Stunden, damit die Bank ihn nicht sperrt.
+
+## Lastschriften einreichen
+
+Mit einem eingerichteten Bankzugang reichst du Lastschriftläufe auch direkt bei der Bank ein, siehe „Lastschrift erstellen und bei der Bank einreichen“. Soll das nur eine zweite Person dürfen, hake beim Bankzugang unter **Bearbeiten** „Aufträge nur durch eine zweite Person (Vier-Augen-Prinzip)“ an.
+
+## Überweisungen einreichen
+
+Sammelüberweisungen der Auslagen reichst du ebenso direkt ein, siehe „Auslage prüfen und auszahlen“. Vor der Freigabe zeigt HUBIplan das Ergebnis der Empfängerüberprüfung der Bank; erst nach deiner Bestätigung folgt die TAN. Das Vier-Augen-Prinzip gilt auch hier.

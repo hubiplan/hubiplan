@@ -174,6 +174,11 @@ class BankAccess(models.Model):
     # Fehlversuche mit der PIN: Banken sperren nach wenigen; HUBIplan bremst vorher
     failures = models.PositiveSmallIntegerField("Fehlversuche", default=0)
     locked_until = models.DateTimeField("gesperrt bis", null=True, blank=True)
+    # Vier-Augen-Prinzip für Zahlungsaufträge: Wer einen Lastschriftlauf erstellt hat,
+    # reicht ihn nicht selbst bei der Bank ein
+    four_eyes = models.BooleanField(
+        "Aufträge nur durch eine zweite Person", default=False, db_default=False
+    )
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
     )
@@ -197,6 +202,7 @@ class BankTask(models.Model):
     class Kind(models.TextChoices):
         SETUP = "setup", gettext_lazy("Einrichten")
         FETCH = "fetch", gettext_lazy("Umsätze abrufen")
+        ORDER = "order", gettext_lazy("Auftrag einreichen")
 
     class Status(models.TextChoices):
         TAN = "tan", gettext_lazy("wartet auf Freigabe")
@@ -209,6 +215,8 @@ class BankTask(models.Model):
     )
     access = models.ForeignKey(BankAccess, on_delete=models.CASCADE, related_name="tasks")
     kind = models.CharField(max_length=10, choices=Kind.choices)
+    # Wofür ein Auftrag eingereicht wurde, z. B. „debitrun:12“ (siehe bank_fetch.register_order)
+    subject = models.CharField("Gegenstand", max_length=50, blank=True, default="", db_default="")
     status = models.CharField(max_length=10, choices=Status.choices)
     dialog = EncryptedJSONField("angehaltener Dialog", default=dict, blank=True, strict=True)
     decoupled = models.BooleanField("Freigabe in der App", default=False)

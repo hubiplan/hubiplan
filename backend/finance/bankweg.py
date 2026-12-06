@@ -38,6 +38,8 @@ class Step:
     challenge: str = ""
     decoupled: bool = False
     image: str = ""  # data:-URL
+    # Empfängerüberprüfung bei Überweisungen: Ergebnis je Posten, vom Nutzer zu bestätigen
+    vop: dict | None = None
     # angehaltener Dialog; wird verschlüsselt abgelegt und beim nächsten Schritt mitgegeben
     dialog: dict | None = None
     # neuer Sitzungsstand des Zugangs (z. B. Kundensystem-ID), verschlüsselt zu speichern
@@ -56,6 +58,9 @@ class Bankweg:
 
     def resume(self, access, secret: str, dialog: dict, tan: str) -> Step:
         raise NotImplementedError
+
+    def needs_confirmation(self, dialog: dict) -> bool:
+        return False
 
 
 def fints_available() -> bool:

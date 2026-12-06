@@ -128,6 +128,8 @@ export interface BankAccess {
   last_success: string | null
   paused_until: string | null
   retry_needs_confirm: boolean
+  /** Zahlungsaufträge reicht eine andere Person ein als die, die sie erstellt hat */
+  four_eyes: boolean
 }
 
 export interface BankAccessInput {
@@ -136,6 +138,7 @@ export interface BankAccessInput {
   url: string
   login?: string
   customer_id?: string
+  four_eyes?: boolean
 }
 
 export interface BankAccessList {
@@ -146,6 +149,29 @@ export interface BankAccessList {
   accesses: BankAccess[]
 }
 
+/** Ergebnis der Empfängerüberprüfung für einen Posten einer Überweisung */
+export interface PayeeCheckRow {
+  ref: string
+  name: string
+  /** gekürzt, z. B. „DE02 … 2051“ */
+  iban: string
+  amount: string
+  /** RCVC passt, RVMC passt fast, RVNM passt nicht, RVNA nicht prüfbar, leer unbekannt */
+  status: '' | 'RCVC' | 'RVMC' | 'RVNM' | 'RVNA' | 'PDNG'
+  /** Name, den die Bank beim Empfänger führt (bei „passt fast“) */
+  bank_name: string
+  reason: string
+}
+
+export interface PayeeCheck {
+  block: string
+  results: PayeeCheckRow[]
+  counts: Record<string, number>
+  all_match: boolean
+  /** Hinweistext der Bank zur Ausführung trotz Abweichung */
+  notice: string
+}
+
 /** Antwort auf einen Schritt bei der Bank */
 export type BankStep =
   | {
@@ -154,6 +180,8 @@ export type BankStep =
       challenge: string
       decoupled: boolean
       image: string
+      /** Überweisungen: erst das Ergebnis der Empfängerüberprüfung bestätigen, dann TAN */
+      vop?: PayeeCheck | null
       expires_at: string
     }
   | {
@@ -165,6 +193,17 @@ export type BankStep =
     }
   | { status: 'done'; kind: 'setup'; linked: string[]; unlinked: string[] }
   | { status: 'done'; kind: 'fetch'; lines: number; duplicates: number; statements: number[] }
+  | {
+      status: 'done'
+      kind: 'order'
+      /** von der Bank angenommene Aufträge in diesem Vorgang */
+      orders: { block: string; order: string; text: string }[]
+      /** alle Blöcke sind jetzt eingereicht */
+      complete: boolean
+      accepted: number
+      /** Überweisungen: die Auslagen sind gebucht */
+      booked?: boolean
+    }
 
 /** Die PIN geht nur im Körper dieser einen Anfrage an den Server und wird nie gespeichert. */
 export interface BankStepInput {
@@ -173,6 +212,8 @@ export interface BankStepInput {
   mechanism?: string
   medium?: string
   confirm_retry?: boolean
+  /** Ergebnis der Empfängerüberprüfung gesehen und bestätigt */
+  confirm_vop?: boolean
 }
 
 export const bankAccessApi = {

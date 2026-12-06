@@ -357,7 +357,20 @@ class TransferRun(models.Model):
     execution_date = models.DateField()
     debtor = EncryptedJSONField(default=dict, strict=True)
     cancelled_at = models.DateTimeField(null=True, blank=True)
+    # Datei heruntergeladen oder bei der Bank eingereicht; die Auslagen sind dann gebucht
     exported_at = models.DateTimeField(null=True, blank=True)
+    # Direkt bei der Bank eingereicht (FinTS): Auftrag der Bank mit dem Ergebnis der
+    # Empfängerüberprüfung, Zeitpunkt und Person
+    bank_orders = models.JSONField("Aufträge bei der Bank", default=list, blank=True, db_default=[])
+    bank_submitted_at = models.DateTimeField("bei der Bank eingereicht", null=True, blank=True)
+    bank_submitted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name="eingereicht von",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"

@@ -1,5 +1,6 @@
 // Beiträge und Rechnungen: Beitragsregeln, Beitragsläufe, Rechnungen, Zahlungen.
 import { api, newRequestKey } from './client.ts'
+import type { BankStep, BankStepInput } from './bank.ts'
 import type { Party } from './einvoices.ts'
 import type { Page, PickedMember } from './members.ts'
 
@@ -545,6 +546,14 @@ export interface DebitRun {
   problems?: string[]
   prenotified?: number
   booked?: number
+  /** Direkt bei der Bank eingereicht: je Block der Datei die Auftragsnummer der Bank */
+  bank_orders?: { block: string; order: string; count: number; sum: string; at: string }[]
+  bank_submitted_at?: string | null
+  bank_submitted_by_name?: string
+  /** Datei heruntergeladen (vielleicht schon im Online-Banking hochgeladen) */
+  downloaded_at?: string | null
+  /** Einzugskonto mit Bankzugang verbunden; was gerade gegen das Einreichen spricht */
+  bank?: { connected: boolean; obstacle: string }
 }
 
 export interface DebitProposals {
@@ -594,6 +603,9 @@ export const sepaApi = {
     api.post<DebitRun>(`${base(org)}/debits/`, { invoices, collection_date }),
   bookRun: (org: number, id: number) => api.post<DebitRun>(`${base(org)}/debits/${id}/book/`),
   cancelRun: (org: number, id: number) => api.post<DebitRun>(`${base(org)}/debits/${id}/cancel/`),
+  /** Bei der Bank einreichen (FinTS); die PIN geht nur in dieser Anfrage an den Server */
+  submitRun: (org: number, id: number, data: BankStepInput & { confirm_download?: boolean }) =>
+    api.post<BankStep>(`${base(org)}/debits/${id}/bank/`, data),
   xmlUrl: (org: number, id: number) => `${base(org)}/debits/${id}/xml/`,
   prenotificationsUrl: (org: number, id: number, all = false) =>
     `${base(org)}/debits/${id}/prenotifications/${all ? '?alle=1' : ''}`,
