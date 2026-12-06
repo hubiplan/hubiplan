@@ -1,13 +1,18 @@
 // Rechnungen im Abteilungsbereich (Sammelrechnungen) und im Mitgliederbereich.
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import type { FormEvent, ReactNode } from 'react'
 import { portalBillingApi } from '../../api/billing.ts'
+import type { InvoiceRow } from '../../api/billing.ts'
+import { portalPayApi } from '../../api/onlinepay.ts'
+import type { PayCheck } from '../../api/onlinepay.ts'
 import { ApiError } from '../../api/client.ts'
 import { euro } from '../../api/finance.ts'
 import { errorMessage, formatDate, useLoad } from '../../components/forms.ts'
 import { Alert, Checkbox, Field, Loading } from '../../components/ui.tsx'
 import { StatusBadge } from './StatusBadge.tsx'
 import { confirmDialog } from '../../components/dialog.ts'
+import { useOrg } from '../../org/OrgContext.tsx'
 import { useTerms } from '../../org/terms.ts'
 import { t } from '../../i18n/index.ts'
 
@@ -82,13 +87,15 @@ export function DeptInvoices({ deptId }: { deptId: number }) {
 
 export function PortalInvoices({ accessId, empty }: { accessId: number; empty?: ReactNode }) {
   const tm = useTerms()
-  const { data, error } = useLoad(() => portalBillingApi.invoices(accessId), [accessId])
+  const { data, error, reload } = useLoad(() => portalBillingApi.invoices(accessId), [accessId])
+  const returned = usePayReturn(accessId, reload)
   if (error) return <Alert kind="error">{error}</Alert>
   if (!data) return null
   if (data.invoices.length === 0 && data.collective.length === 0) return empty ?? null
   return (
     <div className="card card-wide">
       <h2>{t('Meine Rechnungen')}</h2>
+      {returned}
       {data.invoices.length > 0 && (
         <table className="table">
           <tbody>
@@ -128,6 +135,9 @@ export function PortalInvoices({ accessId, empty }: { accessId: number; empty?: 
                       {t('offen')} {euro(inv.outstanding)}
                     </div>
                   )}
+                  {inv.status === 'open' && Number(inv.outstanding) > 0 && (
+                    <OnlinePayButton accessId={accessId} invoice={inv} />
+                  )}
                 </td>
               </tr>
             ))}
@@ -148,6 +158,89 @@ export function PortalInvoices({ accessId, empty }: { accessId: number; empty?: 
           </ul>
         </>
       )}
+    </div>
+  )
+}
+
+/** Rückkehr von der Bezahlseite des Anbieters: Stand abfragen und melden. */
+function usePayReturn(accessId: number, reload: () => void) {
+  const [params, setParams] = useSearchParams()
+  const [result, setResult] = useState<PayCheck | null>(null)
+  const [problem, setProblem] = useState<string | null>(null)
+  const done = useRef(false)
+  const { portal, select } = useOrg()
+  const invoice = Number(params.get('bezahlt'))
+  const target = Number(params.get('zugang'))
+  const forMe = target === accessId && invoice > 0
+  // Zurück von der Bezahlseite, aber ein anderer Zugang ist gewählt: zum richtigen wechseln
+  useEffect(() => {
+    if (invoice > 0 && target !== accessId && portal.some((a) => a.id === target))
+      select(`p:${target}`)
+  }, [invoice, target, accessId, portal, select])
+  useEffect(() => {
+    if (!forMe || done.current) return
+    done.current = true
+    portalPayApi
+      .check(accessId, invoice)
+      .then((r) => {
+        setResult(r)
+        reload()
+      })
+      .catch((err) => setProblem(errorMessage(err)))
+      .finally(() => {
+        const next = new URLSearchParams(params)
+        next.delete('bezahlt')
+        next.delete('zugang')
+        next.delete('abgebrochen')
+        setParams(next, { replace: true })
+      })
+  }, [forMe, accessId, invoice, params, setParams, reload])
+  if (problem) return <Alert kind="error">{problem}</Alert>
+  if (!result) return null
+  if (result.status === 'paid')
+    return <Alert kind="success">{t('Danke, die Zahlung ist angekommen.')}</Alert>
+  if (result.status === 'open')
+    return (
+      <Alert kind="info">
+        {t('Die Zahlung ist noch nicht bestätigt. Das kann ein paar Minuten dauern.')}
+      </Alert>
+    )
+  if (result.status === 'cancelled')
+    return <Alert kind="info">{t('Die Zahlung wurde abgebrochen.')}</Alert>
+  return <Alert kind="error">{t('Die Zahlung hat nicht geklappt.')}</Alert>
+}
+
+/** „Jetzt online bezahlen“, wenn der ausstellende Verein einen Anbieter eingerichtet hat. */
+function OnlinePayButton({ accessId, invoice }: { accessId: number; invoice: InvoiceRow }) {
+  const { data } = useLoad(() => portalPayApi.info(accessId, invoice.id), [accessId, invoice.id])
+  const [busy, setBusy] = useState(false)
+  const [problem, setProblem] = useState<string | null>(null)
+  if (!data?.available) return null
+  return (
+    <div className="small">
+      <button
+        type="button"
+        className="btn btn-primary btn-small"
+        disabled={busy}
+        onClick={async () => {
+          setBusy(true)
+          setProblem(null)
+          try {
+            const started = await portalPayApi.start(accessId, invoice.id)
+            portalPayApi.go(started.url)
+          } catch (err) {
+            setProblem(errorMessage(err))
+            setBusy(false)
+          }
+        }}
+      >
+        {t('Jetzt online bezahlen')}
+      </button>
+      <div className="muted">
+        {t('über {provider}', { provider: data.provider_label })}
+        {data.test_mode && ` · ${t('Testbetrieb')}`}
+      </div>
+      {problem && <Alert kind="error">{problem}</Alert>}
     </div>
   )
 }

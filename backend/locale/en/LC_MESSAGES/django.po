@@ -18951,3 +18951,111 @@ msgstr "At most {n} sessions at a time."
 
 msgid "Bitte höchstens 20 Mitglieder wählen."
 msgstr "Please choose at most 20 members."
+
+msgid "Unbekannte Adresse des Anbieters."
+msgstr "Unknown provider address."
+
+msgid "Der Anbieter lehnt die Zugangsdaten ab."
+msgstr "The provider rejects the credentials."
+
+msgid "Der Anbieter meldet einen Fehler ({status})."
+msgstr "The provider reports an error ({status})."
+
+msgid "Der Anbieter ist gerade nicht erreichbar."
+msgstr "The provider cannot be reached right now."
+
+msgid "Unerwartete Antwort des Anbieters."
+msgstr "Unexpected response from the provider."
+
+msgid "API-Schlüssel"
+msgstr "API key"
+
+msgid "Beginnt mit live_ oder test_ (Mollie › Entwickler › API-Schlüssel)."
+msgstr "Starts with live_ or test_ (Mollie › Developers › API keys)."
+
+msgid "Der API-Schlüssel beginnt mit live_ oder test_."
+msgstr "The API key starts with live_ or test_."
+
+msgid "Verbindung zu Mollie steht."
+msgstr "Connected to Mollie."
+
+msgid "Geheimer Schlüssel"
+msgstr "Secret key"
+
+msgid "Beginnt mit sk_live_, sk_test_ oder rk_ (Stripe › Entwickler › API-Schlüssel)."
+msgstr "Starts with sk_live_, sk_test_ or rk_ (Stripe › Developers › API keys)."
+
+msgid "Der geheime Schlüssel beginnt mit sk_live_, sk_test_ oder rk_."
+msgstr "The secret key starts with sk_live_, sk_test_ or rk_."
+
+msgid "Verbindung zu Stripe steht."
+msgstr "Connected to Stripe."
+
+msgid "Client-ID"
+msgstr "Client ID"
+
+msgid "PayPal Developer › Apps & Credentials › eigene App."
+msgstr "PayPal Developer › Apps & Credentials › your own app."
+
+msgid "Secret"
+msgstr "Secret"
+
+msgid "Umgebung"
+msgstr "Environment"
+
+msgid "Echtbetrieb"
+msgstr "Live"
+
+msgid "Sandbox"
+msgstr "Sandbox"
+
+msgid "Verbindung zu PayPal steht."
+msgstr "Connected to PayPal."
+
+msgid "Unbekannter Anbieter."
+msgstr "Unknown provider."
+
+msgid "Bitte ein Konto der Kasse wählen."
+msgstr "Please choose an account of the cash book."
+
+msgid "Bitte eine Kategorie für Ausgaben wählen."
+msgstr "Please choose an expense category."
+
+msgid "Bitte einen Anbieter wählen."
+msgstr "Please choose a provider."
+
+msgid "Bitte einen gültigen Wert wählen."
+msgstr "Please choose a valid value."
+
+msgid "Der Wert ist zu lang."
+msgstr "The value is too long."
+
+msgid "Bitte zuerst das Konto in der Kasse wählen, auf dem die Zahlungen eingehen."
+msgstr "Please first choose the cash book account on which payments are received."
+
+msgid "Bitte zuerst die Verbindung prüfen. Eingeschaltet wird erst, wenn die Zugangsdaten stimmen."
+msgstr "Please check the connection first. It is switched on only once the credentials are correct."
+
+msgid "Es fehlen noch Zugangsdaten."
+msgstr "Credentials are still missing."
+
+msgid "Diese Rechnung lässt sich gerade nicht online bezahlen."
+msgstr "This invoice cannot be paid online right now."
+
+msgid "Rechnung {number}, {org}"
+msgstr "Invoice {number}, {org}"
+
+msgid "Zahlung nicht gebucht: {reason}"
+msgstr "Payment not booked: {reason}"
+
+msgid "{amount} mehr erhalten als offen war; bitte erstatten oder verrechnen."
+msgstr "{amount} more received than was outstanding; please refund or offset."
+
+msgid "Gebühr nicht gebucht: {reason}"
+msgstr "Fee not booked: {reason}"
+
+msgid "Gebühr {provider} zu {number}"
+msgstr "{provider} fee for {number}"
+
+msgid "online bezahlt"
+msgstr "paid online"

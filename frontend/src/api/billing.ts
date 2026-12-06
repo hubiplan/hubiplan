@@ -245,7 +245,7 @@ export interface Payment {
   id: number
   date: string
   amount: string
-  method: 'transfer' | 'cash' | 'debit'
+  method: 'transfer' | 'cash' | 'debit' | 'online'
   method_label: string
   account_name: string
   booking_id: number

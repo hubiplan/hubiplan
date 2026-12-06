@@ -7,6 +7,7 @@ import { Alert, Checkbox, Field, SaveStatus, SelectField, Loading } from '../../
 import { useOrg } from '../../org/OrgContext.tsx'
 import { Why } from '../../learning/Aids.tsx'
 import { t } from '../../i18n/index.ts'
+import { OnlinePaymentCard } from './OnlinePaymentCard.tsx'
 import { useOrgBillingSettings } from './rulesHelpers.ts'
 
 /** Abrechnungsrhythmus, Konto und Kategorie, Rechnungstexte, Umsatzsteuer, SEPA. */
@@ -17,16 +18,19 @@ export function BillingSettingsPage() {
   if (!settings.data) return <Loading />
   const s = settings.data
   return (
-    <SettingsCard
-      key={org.id}
-      orgId={org.id}
-      settings={s}
-      onSaved={(d) => {
-        settings.setData(d)
-        // Menü „Lastschriften“ ein- oder ausblenden
-        if (d.sepa_enabled !== s.sepa_enabled) void refresh()
-      }}
-    />
+    <>
+      <SettingsCard
+        key={org.id}
+        orgId={org.id}
+        settings={s}
+        onSaved={(d) => {
+          settings.setData(d)
+          // Menü „Lastschriften“ ein- oder ausblenden
+          if (d.sepa_enabled !== s.sepa_enabled) void refresh()
+        }}
+      />
+      <OnlinePaymentCard key={`online-${org.id}`} orgId={org.id} />
+    </>
   )
 }
 
