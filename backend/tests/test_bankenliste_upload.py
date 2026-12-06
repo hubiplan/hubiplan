@@ -11,10 +11,10 @@ from audit.models import AuditEntry
 from core.tenancy import tenant_context
 from finance import bankenliste
 from organizations.models import Organization
+from tests.vorrat.bankenliste import KOPF, ZEILEN
 from tests.vorrat.impressum import platform_admin  # noqa: F401
 
 from .factories import give_role, make_user
-from .test_bankenliste import KOPF, ZEILEN
 
 pytestmark = pytest.mark.django_db
 
