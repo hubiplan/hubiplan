@@ -141,7 +141,9 @@ export function PortalBookings({ accessId }: { accessId: number }) {
                   n: chosen.max_hours,
                 })
               : t('Freie Zeiten buchst du hier sofort.')
-            : t('Die Verwaltung bestätigt deine Anfrage oder lehnt sie ab; du bekommst eine E-Mail.')}
+            : t(
+                'Die Verwaltung bestätigt deine Anfrage oder lehnt sie ab; du bekommst eine E-Mail.',
+              )}
         </p>
         <fieldset disabled={busy}>
           <label className="field">
