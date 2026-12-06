@@ -68,6 +68,17 @@ exactly that date is booked.
 
 On the website: Under **Booking calendar** you choose per item whether the “Bookings” section of the website shows nothing, only booked times or, for public bookings, also the purpose. Switch the section on under Website › Menu and pages.
 
+## Booking in the members' area
+
 Requests from the members' area: With **Members may send requests from the members' area** an
-item appears in My area on the Bookings tile. Such requests always need approval. Whoever made a
+item appears in My area on the Bookings tile. Such requests need approval.
+
+Book straight away: With **Members book free times straight away, without approval** members
+reserve a free time themselves, for example a tennis court, a lane or the shooting range. If the
+time is already taken, HUBIplan refuses the booking. So that nobody keeps an item for themselves,
+you set the maximum hours per booking (0 = no limit) and the maximum number of upcoming bookings
+a member may hold per item. How far ahead people can book is set under
+**Bookable up to (days ahead)**.
+
+Whoever made a
 request or booking receives an email when someone else confirms, rejects or cancels it.

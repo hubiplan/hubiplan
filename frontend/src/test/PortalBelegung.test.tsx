@@ -31,7 +31,17 @@ describe('Belegung im Mitgliederbereich', () => {
       [`GET /api/portal/9/bookings/?start=${thisMonday()}`]: () => ({
         status: 200,
         body: {
-          items: [{ id: 4, kind: 'facility', title: 'Saal', facility: 3, horizon_days: 365 }],
+          items: [
+            {
+              id: 4,
+              kind: 'facility',
+              title: 'Saal',
+              facility: 3,
+              horizon_days: 365,
+              instant: false,
+              max_hours: 0,
+            },
+          ],
           occurrences: [
             {
               item: 4,
@@ -63,5 +73,56 @@ describe('Belegung im Mitgliederbereich', () => {
     expect(await screen.findByText('Deine Anfrage ist eingegangen.')).toBeInTheDocument()
     expect(sent).toMatchObject({ item: 4, title: 'Geburtstag', starts_at: '2026-11-20T15:00:00' })
     expect(await screen.findByRole('button', { name: 'Buchung stornieren' })).toBeInTheDocument()
+  })
+
+  it('bucht freie Zeiten sofort, wenn das Objekt es erlaubt', async () => {
+    fakeApi({
+      [`GET /api/portal/9/bookings/?start=${thisMonday()}`]: () => ({
+        status: 200,
+        body: {
+          items: [
+            {
+              id: 4,
+              kind: 'facility',
+              title: 'Tennisplatz 1',
+              facility: 3,
+              horizon_days: 7,
+              instant: true,
+              max_hours: 2,
+            },
+          ],
+          occurrences: [],
+          own: [],
+        },
+      }),
+      'POST /api/portal/9/bookings/': () => ({
+        status: 201,
+        body: {
+          id: 6,
+          item: 4,
+          item_title: 'Tennisplatz 1',
+          title: 'Einzel',
+          note: '',
+          starts_at: '2026-11-20T14:00:00Z',
+          ends_at: '2026-11-20T15:00:00Z',
+          all_day: false,
+          status: 'confirmed',
+          version: 1,
+        },
+      }),
+    })
+    render(
+      <MemoryRouter>
+        <PortalBookings accessId={9} />
+      </MemoryRouter>,
+    )
+    expect(
+      await screen.findByText('Freie Zeiten buchst du hier sofort, höchstens 2 Stunden am Stück.'),
+    ).toBeInTheDocument()
+    await userEvent.type(screen.getByLabelText('Zweck'), 'Einzel')
+    await userEvent.type(screen.getByLabelText('Beginn'), '2026-11-20T15:00')
+    await userEvent.type(screen.getByLabelText('Ende'), '2026-11-20T16:00')
+    await userEvent.click(screen.getByRole('button', { name: 'Jetzt buchen' }))
+    expect(await screen.findByText('Gebucht. Die Zeit ist für dich belegt.')).toBeInTheDocument()
   })
 })

@@ -229,6 +229,9 @@ export const gegenstaende: (BookableItems)[] = [
      "enabled": true,
      "horizon_days": 365,
      "portal": false,
+     "portal_instant": false,
+     "portal_max_hours": 0,
+     "portal_max_open": 2,
      "price": "",
      "price_unit": "booking",
      "website": "off"
@@ -251,6 +254,9 @@ export const gegenstaende: (BookableItems)[] = [
      "enabled": true,
      "horizon_days": 90,
      "portal": true,
+     "portal_instant": false,
+     "portal_max_hours": 0,
+     "portal_max_open": 2,
      "price": "",
      "price_unit": "booking",
      "website": "off"
@@ -273,6 +279,9 @@ export const gegenstaende: (BookableItems)[] = [
      "enabled": true,
      "horizon_days": 90,
      "portal": true,
+     "portal_instant": false,
+     "portal_max_hours": 0,
+     "portal_max_open": 2,
      "price": "",
      "price_unit": "booking",
      "website": "off"

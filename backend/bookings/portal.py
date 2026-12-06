@@ -1,8 +1,14 @@
-"""Anfragen von Mitgliedern im Mitgliederbereich (konzepte/infrastruktur.md, Schritt 5).
+"""Anfragen und Sofortbuchungen von Mitgliedern im Mitgliederbereich (konzepte/infrastruktur.md,
+Schritt 5).
 
 Mitglieder ohne Verwaltungsrecht sehen nur Objekte mit ``booking_rules.portal``, deren
 belegte Zeiten (ohne Zweck fremder Buchungen) und ihre eigenen Anfragen. Eine Anfrage
 blockiert nichts, bis die Verwaltung sie bestätigt; dann prüft die Datenbank Überschneidungen.
+
+Mit ``booking_rules.portal_instant`` bucht das Mitglied eine freie Zeit sofort (Platz, Bahn,
+Halle): Die Buchung ist gleich bestätigt, eine Überschneidung weist die Datenbank ab (409).
+Grenzen: Dauer je Buchung (``portal_max_hours``) und kommende Buchungen je Mitglied und Objekt
+(``portal_max_open``), damit niemand ein Objekt für sich reserviert.
 """
 
 from __future__ import annotations
@@ -83,6 +89,52 @@ class PortalInput(serializers.Serializer):
     all_day = serializers.BooleanField(required=False, default=False)
 
 
+def checked_times(item, data, own) -> tuple[datetime.datetime, datetime.datetime, bool]:
+    """Zeiten einer Anfrage oder Sofortbuchung prüfen (ganztägig auf Tage gerundet).
+
+    Gibt Beginn, Ende und ob sofort gebucht wird zurück. ``own``: eigene Buchungen des
+    Mitglieds (Grenzen für kommende Sofortbuchungen und offene Anfragen)."""
+    start, end = data["starts_at"], data["ends_at"]
+    if data["all_day"]:
+        first = timezone.localtime(start, services.BERLIN).date()
+        last = max(timezone.localtime(end, services.BERLIN).date(), first)
+        start = datetime.datetime.combine(first, datetime.time(), services.BERLIN)
+        end = datetime.datetime.combine(
+            last + datetime.timedelta(days=1), datetime.time(), services.BERLIN
+        )
+    now = timezone.now()
+    if end <= start:
+        raise ValidationError({"ends_at": _("Das Ende liegt vor dem Beginn.")})
+    if end - start > datetime.timedelta(days=60):
+        raise ValidationError({"ends_at": _("Eine Buchung dauert höchstens 60 Tage.")})
+    if end < now:
+        raise ValidationError(
+            {"starts_at": _("Vergangene Zeiten kann nur die Verwaltung eintragen.")}
+        )
+    if start > now + datetime.timedelta(days=rules_of(item)["horizon_days"]):
+        raise ValidationError(
+            {"starts_at": _("So weit im Voraus ist dieses Objekt nicht buchbar.")}
+        )
+    rules = rules_of(item)
+    instant = bool(rules["portal_instant"])
+    if instant:
+        hours = rules["portal_max_hours"]
+        if hours and end - start > datetime.timedelta(hours=hours):
+            message = _("Eine Buchung dauert hier höchstens {n} Stunden.").format(n=hours)
+            raise ValidationError({"ends_at": message})
+        coming = own.filter(item=item, status=Booking.Status.CONFIRMED, ends_at__gt=now).count()
+        if coming >= rules["portal_max_open"]:
+            raise ValidationError(
+                _(
+                    "Du hast für dieses Objekt schon {n} kommende Buchungen. "
+                    "Eine neue geht, wenn eine vorbei oder storniert ist."
+                ).format(n=coming)
+            )
+    elif own.filter(status=Booking.Status.REQUESTED).count() >= 20:
+        raise ValidationError(_("Du hast schon 20 offene Anfragen."))
+    return start, end, instant
+
+
 class Base(APIView):
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
@@ -146,6 +198,8 @@ class ListView(Base):
                         "title": i.title,
                         "facility": i.facility_id,
                         "horizon_days": rules_of(i)["horizon_days"],
+                        "instant": bool(rules_of(i)["portal_instant"]),
+                        "max_hours": rules_of(i)["portal_max_hours"],
                     }
                     for i in items
                 ],
@@ -165,29 +219,7 @@ class ListView(Base):
         item = portal_items(self.org).filter(pk=data["item"]).first()
         if item is None:
             raise ValidationError({"item": _("Bitte ein Objekt mit Buchungskalender wählen.")})
-        start, end = data["starts_at"], data["ends_at"]
-        if data["all_day"]:
-            first = timezone.localtime(start, services.BERLIN).date()
-            last = max(timezone.localtime(end, services.BERLIN).date(), first)
-            start = datetime.datetime.combine(first, datetime.time(), services.BERLIN)
-            end = datetime.datetime.combine(
-                last + datetime.timedelta(days=1), datetime.time(), services.BERLIN
-            )
-        now = timezone.now()
-        if end <= start:
-            raise ValidationError({"ends_at": _("Das Ende liegt vor dem Beginn.")})
-        if end - start > datetime.timedelta(days=60):
-            raise ValidationError({"ends_at": _("Eine Buchung dauert höchstens 60 Tage.")})
-        if end < now:
-            raise ValidationError(
-                {"starts_at": _("Vergangene Zeiten kann nur die Verwaltung eintragen.")}
-            )
-        if start > now + datetime.timedelta(days=rules_of(item)["horizon_days"]):
-            raise ValidationError(
-                {"starts_at": _("So weit im Voraus ist dieses Objekt nicht buchbar.")}
-            )
-        if self.own().filter(status=Booking.Status.REQUESTED).count() >= 20:
-            raise ValidationError(_("Du hast schon 20 offene Anfragen."))
+        start, end, instant = checked_times(item, data, self.own())
         booking = Booking.objects.create(
             organization=self.org,
             item=item,
@@ -196,11 +228,20 @@ class ListView(Base):
             starts_at=start,
             ends_at=end,
             all_day=data["all_day"],
-            status=Booking.Status.REQUESTED,
+            status=Booking.Status.CONFIRMED if instant else Booking.Status.REQUESTED,
             visibility=Booking.Visibility.MEMBERS,
             booked_by=request.user,
         )
-        services.rebuild(booking)
+        # Sofortbuchung belegt die Zeit gleich. Ist sie schon belegt, bleibt nichts gespeichert;
+        # das Mitglied erfährt nur das, nicht wessen Buchung es ist.
+        try:
+            with transaction.atomic():
+                services.rebuild(booking)
+        except services.Conflict:
+            transaction.set_rollback(True)
+            return Response(
+                {"detail": _("Das Objekt ist in dieser Zeit schon belegt.")}, status=409
+            )
         booking.item = item
         return Response(own_data(booking), status=201)
 
