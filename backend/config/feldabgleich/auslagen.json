@@ -989,7 +989,14 @@
     ],
     "runs": [
      {
+      "bank": {
+       "connected": false,
+       "obstacle": ""
+      },
       "bank_account": 377,
+      "bank_orders": [],
+      "bank_submitted_at": null,
+      "bank_submitted_by_name": "",
       "cancelled": false,
       "created_at": "2026-12-02T07:18:22.304110Z",
       "execution_date": "2026-12-04",
