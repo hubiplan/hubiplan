@@ -531,6 +531,7 @@
 "^api/orgs/([0-9]+)/billing/age-rates/([^/.]+)/$",
 "^api/orgs/([0-9]+)/billing/debits/$",
 "^api/orgs/([0-9]+)/billing/debits/([^/.]+)/$",
+"^api/orgs/([0-9]+)/billing/debits/([^/.]+)/bank/$",
 "^api/orgs/([0-9]+)/billing/debits/([^/.]+)/book/$",
 "^api/orgs/([0-9]+)/billing/debits/([^/.]+)/cancel/$",
 "^api/orgs/([0-9]+)/billing/debits/([^/.]+)/prenotifications/$",

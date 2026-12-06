@@ -32,6 +32,7 @@ logging.getLogger("fints").setLevel(logging.WARNING)
 MAX_RESPONSE = 20 * 1024 * 1024
 PRODUCT_VERSION = "1"
 ONE_STEP = "999"
+PAIN_URN = "urn:iso:std:iso:20022:tech:xsd:"
 
 
 def _b64(data: bytes) -> str:
@@ -209,12 +210,23 @@ class FinTSWeg(Bankweg):
         if job["kind"] == "fetch":
             for index, _account in enumerate(job["accounts"]):
                 ops += [("tx", index), ("balance", index)]
+        elif job["kind"] == "order":
+            ops += [("order", index) for index in range(len(job["orders"]))]
         return ops
 
     def _run(self, client, ctx: dict, bank_messages: list, paused=None, tan: str = "") -> Step:
+        ops = self._ops(ctx["job"])
+        try:
+            return self._loop(client, ctx, bank_messages, ops, paused, tan)
+        except Exception as exc:
+            # Was bis zum Fehler schon bei der Bank erledigt ist (eingereichte Aufträge),
+            # darf nicht verloren gehen
+            exc.partial = ctx["out"]
+            raise
+
+    def _loop(self, client, ctx: dict, bank_messages: list, ops, paused, tan: str) -> Step:
         from fints.client import NeedRetryResponse, NeedTANResponse
 
-        ops = self._ops(ctx["job"])
         pos = ctx["pos"]
         waiting = None
         with self._dialog(client, paused) as dialog:
@@ -327,9 +339,11 @@ class FinTSWeg(Bankweg):
     # --- einzelne Aufträge ---
 
     def _sepa(self, ctx: dict, index: int):
+        return self._sepa_iban(ctx, ctx["job"]["accounts"][index]["iban"])
+
+    def _sepa_iban(self, ctx: dict, wanted: str):
         from fints.models import SEPAAccount
 
-        wanted = ctx["job"]["accounts"][index]["iban"]
         for row in ctx["sepa"]:
             if row[0] == wanted:
                 return SEPAAccount(*row)
@@ -416,7 +430,42 @@ class FinTSWeg(Bankweg):
                 return client.get_balance(self._sepa(ctx, op[1]))
             except FinTSUnsupportedOperation:
                 return None
+        if kind == "order":
+            return self._order(client, ctx, ctx["job"]["orders"][op[1]])
         raise AssertionError(kind)
+
+    def _order(self, client, ctx: dict, order: dict):
+        """Einen Zahlungsauftrag einreichen. Bisher: SEPA-Sammellastschrift (CORE)."""
+        from decimal import Decimal
+
+        account = self._sepa_iban(ctx, ctx["job"]["iban"])
+        if order["type"] != "debit":
+            raise AssertionError(order["type"])
+        self._check_format(client, order["format"])
+        return client.sepa_debit(
+            account,
+            order["xml"],
+            multiple=True,
+            control_sum=Decimal(order["sum"]),
+            pain_descriptor=PAIN_URN + order["format"],
+        )
+
+    def _check_format(self, client, wanted: str) -> None:
+        """Nimmt die Bank das Format der Datei an (HISPAS)? Ohne Angabe der Bank: versuchen."""
+        hispas = client.bpd.find_segment_first("HISPAS")
+        formats = [
+            str(f)
+            for f in getattr(getattr(hispas, "parameter", None), "supported_sepa_formats", None)
+            or []
+        ]
+        if formats and not any(wanted in f for f in formats):
+            raise BankError(
+                "unsupported",
+                gettext(
+                    "Die Bank nimmt Dateien im Format {format} nicht über FinTS an. Bitte die "
+                    "Datei herunterladen und im Online-Banking hochladen."
+                ).format(format=wanted),
+            )
 
     def _store(self, op: tuple, value, ctx: dict) -> None:
         kind = op[0]
@@ -431,19 +480,51 @@ class FinTSWeg(Bankweg):
             if value and value.get("mt940"):
                 entry["mt940"] = _b64(value["mt940"])
             out.setdefault("statements", []).append(entry)
+        elif kind == "order":
+            self._store_order(ctx["job"]["orders"][op[1]], value, out)
         elif kind == "balance":
             entry = out["statements"][-1]
             if value is not None and getattr(value, "amount", None) is not None:
                 entry["balance"] = str(value.amount.amount)
                 entry["balance_date"] = value.date.isoformat() if value.date else ""
 
+    def _store_order(self, order: dict, value, out: dict) -> None:
+        from fints.client import ResponseStatus
+
+        texts = [str(r.text or "")[:200] for r in getattr(value, "responses", [])]
+        if getattr(value, "status", None) == ResponseStatus.ERROR:
+            raise BankError(
+                "bank",
+                gettext("Die Bank hat den Auftrag abgelehnt: {text}").format(
+                    text="; ".join(t for t in texts if t) or "-"
+                ),
+            )
+        data = getattr(value, "data", None) or {}
+        out.setdefault("orders", []).append(
+            {
+                "block": order["block"],
+                "order": str(data.get("task_id") or "")[:99],
+                "text": next((t for t in texts if t), ""),
+            }
+        )
+
     # --- Fehler ---
 
     @contextmanager
     def _errors(self):
-        from fints import exceptions as fx
-
         bank_messages: list = []
+        try:
+            yield bank_messages
+        except BankError:
+            raise
+        except Exception as exc:  # noqa: BLE001 - Bibliothek wirft auch einfache Exceptions
+            error = self._translate(exc, bank_messages)
+            # Schon eingereichte Aufträge (siehe _run) gehen mit der Fehlermeldung zurück
+            error.partial = getattr(exc, "partial", None)
+            raise error from exc
+
+    def _translate(self, exc: Exception, bank_messages: list) -> BankError:
+        from fints import exceptions as fx
 
         def bank_text() -> str:
             if not bank_messages:
@@ -451,41 +532,36 @@ class FinTSWeg(Bankweg):
             code, text = bank_messages[-1]
             return f" ({text} [{code}])" if text else f" [{code}]"
 
-        try:
-            yield bank_messages
-        except BankError:
-            raise
-        except fx.FinTSClientPINError as exc:
-            raise BankError(
+        if isinstance(exc, fx.FinTSClientPINError):
+            return BankError(
                 "pin",
                 gettext("Die Bank hat die Anmeldung abgelehnt. Bitte Anmeldename und PIN prüfen.")
                 + bank_text(),
-            ) from exc
-        except fx.FinTSClientTemporaryAuthError as exc:
-            raise BankError(
+            )
+        if isinstance(exc, fx.FinTSClientTemporaryAuthError):
+            return BankError(
                 "locked",
                 gettext(
                     "Der Zugang ist bei der Bank vorläufig gesperrt. Bitte im Online-Banking "
                     "der Bank entsperren."
                 ),
-            ) from exc
-        except fx.FinTSConnectionError as exc:
-            raise BankError(
+            )
+        if isinstance(exc, fx.FinTSConnectionError):
+            return BankError(
                 "connection",
                 gettext("Die Bank ist nicht erreichbar: {reason}").format(reason=str(exc)[:200]),
-            ) from exc
-        except fx.FinTSUnsupportedOperation as exc:
-            raise BankError(
+            )
+        if isinstance(exc, fx.FinTSUnsupportedOperation):
+            return BankError(
                 "unsupported", gettext("Die Bank bietet das für diesen Zugang nicht an.")
-            ) from exc
-        except fx.FinTSSCARequiredError as exc:
-            raise BankError(
+            )
+        if isinstance(exc, fx.FinTSSCARequiredError):
+            return BankError(
                 "bank", gettext("Die Bank verlangt eine neue Freigabe. Bitte erneut abrufen.")
-            ) from exc
-        except Exception as exc:  # noqa: BLE001 - Bibliothek wirft auch einfache Exceptions
-            # Weder Ausnahmetext noch Nachricht protokollieren: Sie können Kontodaten enthalten
-            logger.warning("FinTS-Vorgang fehlgeschlagen: %s", exc.__class__.__name__)
-            raise BankError(
-                "bank",
-                gettext("Der Vorgang bei der Bank ist fehlgeschlagen.") + bank_text(),
-            ) from exc
+            )
+        # Weder Ausnahmetext noch Nachricht protokollieren: Sie können Kontodaten enthalten
+        logger.warning("FinTS-Vorgang fehlgeschlagen: %s", exc.__class__.__name__)
+        return BankError(
+            "bank",
+            gettext("Der Vorgang bei der Bank ist fehlgeschlagen.") + bank_text(),
+        )

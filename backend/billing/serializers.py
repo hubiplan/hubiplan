@@ -578,6 +578,8 @@ class DebitRunSerializer(serializers.ModelSerializer):
     account_name = serializers.CharField(source="account.name", read_only=True)
     items = DebitItemSerializer(many=True, read_only=True)
     problems = serializers.SerializerMethodField()
+    bank_submitted_by_name = serializers.SerializerMethodField()
+    bank = serializers.SerializerMethodField()
 
     class Meta:
         model = DebitRun
@@ -593,6 +595,11 @@ class DebitRunSerializer(serializers.ModelSerializer):
             "booked_at",
             "items",
             "problems",
+            "bank_orders",
+            "bank_submitted_at",
+            "bank_submitted_by_name",
+            "downloaded_at",
+            "bank",
         ]
         read_only_fields = fields
 
@@ -600,3 +607,18 @@ class DebitRunSerializer(serializers.ModelSerializer):
         from .sepa import run_problems
 
         return run_problems(run)
+
+    def get_bank_submitted_by_name(self, run) -> str:
+        user = run.bank_submitted_by
+        return (user.get_full_name() or user.get_username()) if user else ""
+
+    def get_bank(self, run) -> dict:
+        """Direkt bei der Bank einreichen: ob es den Weg gibt und was gerade dagegen spricht."""
+        from . import sepa_bank
+
+        request = self.context.get("request")
+        user = getattr(request, "user", None)
+        return {
+            "connected": sepa_bank.connected(run),
+            "obstacle": sepa_bank.obstacle(run, user) if run.status == "created" else "",
+        }

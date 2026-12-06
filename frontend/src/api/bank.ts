@@ -128,6 +128,8 @@ export interface BankAccess {
   last_success: string | null
   paused_until: string | null
   retry_needs_confirm: boolean
+  /** Zahlungsaufträge reicht eine andere Person ein als die, die sie erstellt hat */
+  four_eyes: boolean
 }
 
 export interface BankAccessInput {
@@ -136,6 +138,7 @@ export interface BankAccessInput {
   url: string
   login?: string
   customer_id?: string
+  four_eyes?: boolean
 }
 
 export interface BankAccessList {
@@ -165,6 +168,15 @@ export type BankStep =
     }
   | { status: 'done'; kind: 'setup'; linked: string[]; unlinked: string[] }
   | { status: 'done'; kind: 'fetch'; lines: number; duplicates: number; statements: number[] }
+  | {
+      status: 'done'
+      kind: 'order'
+      /** von der Bank angenommene Aufträge in diesem Vorgang */
+      orders: { block: string; order: string; text: string }[]
+      /** alle Blöcke sind jetzt eingereicht */
+      complete: boolean
+      accepted: number
+    }
 
 /** Die PIN geht nur im Körper dieser einen Anfrage an den Server und wird nie gespeichert. */
 export interface BankStepInput {

@@ -141,6 +141,20 @@ class DebitRun(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
     )
     created_at = models.DateTimeField(auto_now_add=True)
+    # Direkt bei der Bank eingereicht (FinTS): je Block der Datei die Auftragsnummer der Bank,
+    # [{"block", "order", "count", "sum", "at"}]; vollständig eingereicht, wenn alle Blöcke da
+    bank_orders = models.JSONField("Aufträge bei der Bank", default=list, blank=True, db_default=[])
+    bank_submitted_at = models.DateTimeField("bei der Bank eingereicht", null=True, blank=True)
+    bank_submitted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name="eingereicht von",
+    )
+    # Datei heruntergeladen: Dann ist sie vielleicht schon im Online-Banking hochgeladen
+    downloaded_at = models.DateTimeField("Datei heruntergeladen", null=True, blank=True)
 
     class Meta:
         verbose_name = "Lastschriftlauf"

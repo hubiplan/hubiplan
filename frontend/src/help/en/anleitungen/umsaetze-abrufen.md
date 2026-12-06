@@ -30,3 +30,7 @@ HUBIplan fetches from the last fetch onwards, the first time the last 90 days. T
 ## Your PIN
 
 Your PIN is entered anew for every fetch. HUBIplan does not store it. If the bank rejects the sign-in, HUBIplan asks before the next attempt; after two rejections the access is paused for 24 hours so that the bank does not block it.
+
+## Submit direct debits
+
+With a set-up bank access you can also submit direct debit runs directly to the bank, see “Create a direct debit and submit it to the bank”. If only a second person should be allowed to do this, tick “Orders only by a second person (four-eyes principle)” under **Edit** for the bank access.

@@ -15,6 +15,9 @@ SPALTEN = [
     ("finance_yearclosing", "purged_by_name"),
     ("organizations_organization", "reserves_enabled"),
     ("members_honorarytitle", "year_only"),
+    ("finance_bankaccess", "four_eyes"),
+    ("finance_banktask", "subject"),
+    ("billing_debitrun", "bank_orders"),
 ]
 
 

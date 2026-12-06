@@ -5,6 +5,10 @@ LGPL-3.0-or-later, https://github.com/raphaelm/python-fints). Ergänzt um: Umsä
 Zeitraum, Saldo (HKSAL), TAN für den Umsatzabruf (``options["tan"]``) und das Mitschneiden
 der empfangenen Nachrichten (``state["messages"]``), damit Tests prüfen können, wo die PIN
 auftaucht.
+
+Für Zahlungsaufträge (FT2): Sammellastschriften (HKDME) mit TAN; angenommene Aufträge
+stehen in ``state["orders"]``. ``options["pain08"] = False`` lässt pain.008.001.08 aus den
+Formaten der Bank weg, ``options["reject_order"] = n`` lehnt den n-ten Auftrag (ab 1) ab.
 """
 # ruff: noqa  (übernommener Testcode, bewusst nah am Original)
 
@@ -33,7 +37,7 @@ TAN = "123456"
 def start(options=None):
     """Startet den Server. Liefert (Adresse, Zustand, Stopp-Funktion)."""
     options = options if options is not None else {}
-    state = {"messages": [], "options": options}
+    state = {"messages": [], "options": options, "orders": []}
     dialog_prefix = base64.b64encode(uuid.uuid4().bytes, altchars=b"_/").decode("us-ascii")
     system_prefix = base64.b64encode(uuid.uuid4().bytes, altchars=b"_/").decode("us-ascii")
     dialogs = {}
@@ -115,6 +119,12 @@ def start(options=None):
                         )
                         .encode("us-ascii")
                         .replace(b"HKKAZ:N", b"HKKAZ:J" if options.get("tan") else b"HKKAZ:N")
+                        .replace(
+                            b"pain.008.003.02.xsd'HICCMS",
+                            b"pain.008.003.02.xsd:urn?:iso?:std?:iso?:20022?:tech?:xsd?:pain.008.001.08'HICCMS"
+                            if options.get("pain08", True)
+                            else b"pain.008.003.02.xsd'HICCMS",
+                        )
                     )
 
                 if hkvvb.group(3) != b"3":
@@ -242,6 +252,31 @@ def start(options=None):
                                 ).encode("us-ascii")
                             )
 
+            hkdme = re.search(rb"'HKDME:(\d+):(\d+)\+.*?@(\d+)@", message, re.S)
+            if hkdme:
+                start = hkdme.end()
+                pain = message[start : start + int(hkdme.group(3))].decode("utf-8")
+                hktan4 = re.search(rb"'HKTAN:(\d+):(\d+)\+4", message)
+                ref = uuid.uuid4().hex
+                datadict.setdefault("pending", {})[ref] = {
+                    "kind": "dme",
+                    "seg": hkdme.group(1).decode("us-ascii"),
+                    "pain": pain,
+                    "tan": TAN,
+                }
+                result.append(
+                    "HIRMS::2:{}+0030::Auftragsfreigabe erforderlich'".format(
+                        hktan4.group(1).decode("us-ascii")
+                    ).encode("us-ascii")
+                )
+                result.append(
+                    "HITAN::{}:{}+4++{}+Bitte TAN eingeben'".format(
+                        hktan4.group(2).decode("us-ascii"),
+                        hktan4.group(1).decode("us-ascii"),
+                        ref,
+                    ).encode("us-ascii")
+                )
+
             hktan = re.search(rb"'HKTAN:(\d+):(\d+)\+2\+\+\+\+([^+]+)\+", message)
             if hktan:
                 segno = hktan.group(1).decode("us-ascii")
@@ -249,7 +284,30 @@ def start(options=None):
                 ref = hktan.group(3).decode("us-ascii")
 
                 task = datadict.setdefault("pending", {}).get(ref, None)
-                if task and task.get("kind") == "kaz":
+                if task and task.get("kind") == "dme":
+                    number = len(state["orders"]) + 1
+                    if tan != task["tan"]:
+                        result.append(
+                            "HIRMS::2:{}+9941::TAN ungueltig'".format(segno).encode("iso-8859-1")
+                        )
+                    elif options.get("reject_order") == number:
+                        state["orders"].append(None)
+                        result.append(
+                            "HIRMS::2:{}+9050::Auftrag abgelehnt'".format(segno).encode(
+                                "iso-8859-1"
+                            )
+                        )
+                    else:
+                        state["orders"].append(task["pain"])
+                        result.append(
+                            "HIRMS::2:{}+0020::Auftrag ausgefuehrt'".format(segno).encode(
+                                "iso-8859-1"
+                            )
+                        )
+                        result.append(
+                            "HIDME::1:{}+AUFTRAG-{}'".format(task["seg"], number).encode("us-ascii")
+                        )
+                elif task and task.get("kind") == "kaz":
                     if tan == task["tan"]:
                         result.extend(statement_answer(task["seg"], 0))
                     else:
