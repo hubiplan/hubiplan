@@ -1,4 +1,4 @@
-"""Kontoauszug (CAMT.053) einlesen, Umsätze zuordnen und buchen.
+"""Kontoauszug (CAMT.053, PayPal-CSV) einlesen, Umsätze zuordnen und buchen.
 
 Ablauf: Datei hochladen → jeder gebuchte Umsatz wird einmal gespeichert (zweites Einlesen
 derselben Umsätze wird erkannt) → HUBIplan schlägt eine Zuordnung vor → die Kasse übernimmt
@@ -35,7 +35,7 @@ from django.utils.translation import gettext
 
 from members.models import Membership
 
-from . import camt, rechnungen, services
+from . import camt, paypal, rechnungen, services
 from .models import Account, BankLine, BankStatement, Booking, Category, YearClosing
 
 DAYS_BOOKED = 3
@@ -112,7 +112,13 @@ def _import_file(org, data, file_name, user, account, created, parsed=None, chan
         chosen = {id(st): acc for st, acc in parsed}
     else:
         try:
-            statements = camt.parse(data)
+            if paypal.looks_like(data):
+                # PayPal-Konten haben keine IBAN: das Konto wählt die Kasse beim Hochladen
+                if account is None:
+                    raise ValidationError({"account": gettext("Bitte das PayPal-Konto wählen.")})
+                statements = paypal.parse(data)
+            else:
+                statements = camt.parse(data)
         except camt.CamtError as exc:
             raise ValidationError(str(exc)) from exc
     result = {"statements": [], "lines": 0, "duplicates": 0}

@@ -2903,6 +2903,41 @@ msgstr "At most {n} bank statements per file."
 msgid "Höchstens {n} Umsätze je Datei."
 msgstr "At most {n} transactions per file."
 
+msgid "Bitte das PayPal-Konto wählen."
+msgstr "Please choose the PayPal account."
+
+msgid "Die PayPal-Datei ist nicht lesbar."
+msgstr "The PayPal file cannot be read."
+
+#, python-brace-format
+msgid "Der Betrag „{value}“ in der PayPal-Datei ist nicht lesbar."
+msgstr "The amount “{value}” in the PayPal file cannot be read."
+
+msgid "Ein Betrag in der PayPal-Datei ist zu groß."
+msgstr "An amount in the PayPal file is too large."
+
+#, python-brace-format
+msgid "Das Datum „{value}“ in der PayPal-Datei ist nicht lesbar."
+msgstr "The date “{value}” in the PayPal file cannot be read."
+
+#, python-brace-format
+msgid "In der PayPal-Datei fehlen die Spalten: {names}."
+msgstr "The PayPal file lacks these columns: {names}."
+
+msgid "Die PayPal-Datei ist leer."
+msgstr "The PayPal file is empty."
+
+#, python-brace-format
+msgid ""
+"Die PayPal-Datei enthält Umsätze in {currency}. Bitte nur Euro-Umsätze "
+"exportieren (Filter Währung: EUR). Eingelesen wurde nichts."
+msgstr ""
+"The PayPal file contains transactions in {currency}. Please export only euro "
+"transactions (currency filter: EUR). Nothing was imported."
+
+msgid "Die PayPal-Datei enthält keine abgeschlossenen Umsätze."
+msgstr "The PayPal file contains no completed transactions."
+
 msgid "Bitte ganze Stückzahlen angeben."
 msgstr "Please enter whole quantities."
 
