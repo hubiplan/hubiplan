@@ -143,6 +143,9 @@ def b2b_allowed(membership=None, club=None, household=None) -> bool:
     return membership is not None and membership.person.is_organization
 
 
+# Widerruf des alten und Anlage des neuen Mandats gelingen nur zusammen, auch beim Aufruf
+# ohne äußere Transaktion (Sicherheitsprüfung 06.12.2026, L-03)
+@transaction.atomic
 def create_mandate(
     org,
     *,

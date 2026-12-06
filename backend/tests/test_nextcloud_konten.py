@@ -181,11 +181,11 @@ def test_einstellungen_passwort_nie_in_der_antwort(api, orgs, board_a, cloud):
     assert "service_password" not in data and data["has_service_password"]
     assert "geheim-123" not in resp.content.decode()
     client.refresh_from_db()
-    assert client.service_password.startswith("enc1:")
+    assert client.service_password.startswith("enc2:nextcloud:")
     # Leeres Passwort behält das gespeicherte
     resp = c.patch(url, {"service_password": ""}, content_type=JSON)
     client.refresh_from_db()
-    assert resp.status_code == 200 and client.service_password.startswith("enc1:")
+    assert resp.status_code == 200 and client.service_password.startswith("enc2:nextcloud:")
 
     resp = c.post(f"{url}check/", content_type=JSON)
     assert resp.status_code == 200 and "HUBIplan-Dienst" in resp.json()["detail"]

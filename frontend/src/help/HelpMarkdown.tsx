@@ -8,7 +8,7 @@ import { fillTerms, useTerms } from '../org/terms.ts'
 import { useOptionalOrg } from '../org/OrgContext.tsx'
 import { fillAreas } from './menu.ts'
 import { t } from '../i18n/index.ts'
-import { renderHelp, sectionAnchor, splitSections } from './markdown.ts'
+import { escapeMarkdown, renderHelp, sectionAnchor, splitSections } from './markdown.ts'
 
 export function HelpMarkdown({ body, onNavigate }: { body: string; onNavigate?: () => void }) {
   const terms = useTerms()
@@ -17,7 +17,7 @@ export function HelpMarkdown({ body, onNavigate }: { body: string; onNavigate?: 
   // Bereich eines Menüpunkts nach der Anordnung der Einheit ({bereich:belegung})
   const layout = orgCtx?.active?.menu_layout ?? orgCtx?.activeDept?.menu_layout ?? null
   const html = useMemo(
-    () => renderHelp(fillTerms(fillAreas(body, layout), terms)),
+    () => renderHelp(fillTerms(fillAreas(body, layout, escapeMarkdown), terms, escapeMarkdown)),
     [body, terms, layout],
   )
   const click = (e: MouseEvent<HTMLDivElement>) => {

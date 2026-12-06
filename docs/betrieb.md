@@ -122,7 +122,8 @@ der Datenbank). Fehlende Einträge ergänzt es bei jedem Ausrollen, vorhandene b
 > (hat Vorrang vor `MFA_ENCRYPTION_KEY`; Backend, Worker und Beat bekommen ihn über die
 > gemeinsame Umgebung), `docker compose -f docker-compose.server.yml up -d`, dann
 > `docker compose -f docker-compose.server.yml exec backend python manage.py
-> mfa_schluessel_wechseln`. Danach `MFA_ENCRYPTION_KEY=neuer` setzen,
+> mfa_schluessel_wechseln` (schlüsselt alle Geheimnisse mit diesem Schlüssel um: 2FA,
+> Nextcloud-Dienstkonto und Videoräume, Fremdkalender, Facebook/Instagram). Danach `MFA_ENCRYPTION_KEY=neuer` setzen,
 > `MFA_ENCRYPTION_KEYS` leeren und erneut `up -d`. Den alten Schlüssel erst löschen,
 > wenn kein Backup mit Datenbankstand vor dem Wechsel mehr gebraucht wird.
 >

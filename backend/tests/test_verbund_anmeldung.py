@@ -179,6 +179,54 @@ class TestAnmeldung:
         token = confirm(net, api(world["fed_board"]), resp.json()["url"], code=totp_code(secret))
         assert finish(net, browser, token).status_code == 200
 
+    def test_passkey_hier_verlangt_2fa_dort(self, net, world, coupled):
+        """Sicherheitsprüfung 06.12.2026, H-02: Auch ein Passkey ist hier ein zweiter Faktor.
+        Eine Anmeldung dort nur mit Passwort reicht dann nicht."""
+        from allauth.mfa.models import Authenticator
+
+        link(net, world, coupled)
+        with net.on(VEREIN):
+            Authenticator.objects.create(
+                user=world["club_user"], type=Authenticator.Type.WEBAUTHN, data={"name": "S"}
+            )
+        browser = Client()
+        resp = start(net, browser, coupled["verband"])
+        token = confirm(net, api(world["fed_board"]), resp.json()["url"])
+        resp = finish(net, browser, token)
+        assert resp.status_code == 403
+
+    def test_alter_zweiter_faktor_zaehlt_nicht(self, net, world, coupled):
+        """H-02: Nur das Passwort frisch bestätigt, der zweite Faktor stammt aus einer alten
+        Anmeldung: Die Bestätigung meldet keinen zweiten Faktor."""
+        import time
+
+        from peering import sso
+
+        link(net, world, coupled)
+        browser = Client()
+        resp = start(net, browser, coupled["verband"])
+        query = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(resp.json()["url"]).query))
+        home = api(world["fed_board"])
+        alt = time.time() - sso.FRESH_SECONDS - 600
+        with net.on(VERBAND):
+            session = home.session
+            session["account_authentication_methods"] = [
+                {"method": "password", "at": alt},
+                {"method": "mfa", "type": "webauthn", "at": alt},
+                {"method": "password", "at": time.time() - 60},
+            ]
+            session.save()
+            resp = home.post("/api/peering/sso/issue/", query, content_type=JSON)
+            assert resp.status_code == 200, resp.json()
+        token = resp.json()["url"].split("#", 1)[1]
+        with net.on(VEREIN):
+            from allauth.mfa.models import Authenticator
+
+            Authenticator.objects.create(
+                user=world["club_user"], type=Authenticator.Type.WEBAUTHN, data={"name": "S"}
+            )
+        assert finish(net, browser, token).status_code == 403
+
     def test_ausgeschaltet(self, net, world, coupled):
         ps = PlatformSettings.load()
         ps.peering_login = False

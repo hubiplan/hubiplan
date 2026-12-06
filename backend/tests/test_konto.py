@@ -67,7 +67,13 @@ def test_email_aendern_mit_bestaetigung(api):
     r = c.post(
         "/api/me/email/", {"email": "vergeben@example.org", "password": PASSWORD}, content_type=JSON
     )
-    assert r.status_code == 400
+    # Vergebene Adresse: Antwort wie sonst, erst der Link an diese Adresse scheitert
+    # (Sicherheitsprüfung 06.12.2026, L-04)
+    assert r.status_code == 201, r.json()
+    vergeben = _link("vergeben@example.org")
+    assert Client().post(f"/api/public/email-confirm/{vergeben}/").status_code == 409
+    u.refresh_from_db()
+    assert u.email == "alt@example.org"
     r = c.post(
         "/api/me/email/", {"email": "neu@example.org", "password": "falsch"}, content_type=JSON
     )

@@ -38,7 +38,7 @@ def stored(user, kind):
 def test_totp_geheimnis_liegt_verschluesselt(user):
     TOTP.activate(user, SECRET)
     data = stored(user, Authenticator.Type.TOTP)
-    assert data["secret"].startswith("enc1:")
+    assert data["secret"].startswith("enc2:mfa:")
     assert SECRET not in str(data)
     instance = Authenticator.objects.get(user=user, type=Authenticator.Type.TOTP)
     assert TOTP(instance).validate_code(totp_code(SECRET))
@@ -47,7 +47,7 @@ def test_totp_geheimnis_liegt_verschluesselt(user):
 def test_wiederherstellungscodes_verschluesselt_und_nutzbar(user):
     codes = RecoveryCodes.activate(user)
     seed = stored(user, Authenticator.Type.RECOVERY_CODES)["seed"]
-    assert seed.startswith("enc1:")
+    assert seed.startswith("enc2:mfa:")
     first = codes.generate_codes()[0]
     assert RecoveryCodes(codes.instance).validate_code(first)
 

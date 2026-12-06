@@ -123,6 +123,39 @@ class TestDateien:
         with pytest.raises(crypto.DecryptionError), version.file.open("rb") as handle:
             handle.read()
 
+    @pytest.mark.parametrize("rest", [1, 15, crypto.TAG])
+    def test_abgeschnitten_mit_restbytes_faellt_auf(self, orgs, rest):
+        """Sicherheitsprüfung 06.12.2026, H-01: Nach einem vollen Block bleiben 1 bis 16 Byte
+        des nächsten stehen. Früher las der Leser die vollen Blöcke ohne Endmarke als ganze
+        Datei."""
+        version = _version(orgs["a"], os.urandom(2 * crypto.CHUNK + 10), "x.bin")
+        path = version.file.storage.path(version.file.name)
+        with open(path, "r+b") as handle:
+            handle.truncate(crypto.HEADER + crypto.CHUNK + crypto.TAG + rest)
+        with pytest.raises(crypto.DecryptionError), version.file.open("rb") as handle:
+            handle.read()
+
+    def test_abgeschnitten_faellt_schon_beim_oeffnen_auf(self, orgs):
+        """Auch wer nur den Anfang liest, bemerkt eine fehlende Endmarke."""
+        inhalt = os.urandom(3 * crypto.CHUNK)
+        version = _version(orgs["a"], inhalt, "x.bin")
+        path = version.file.storage.path(version.file.name)
+        with open(path, "r+b") as handle:
+            handle.truncate(crypto.HEADER + 2 * (crypto.CHUNK + crypto.TAG))
+        with open(path, "rb") as raw, pytest.raises(crypto.DecryptionError):
+            crypto.DecryptingReader(raw)
+
+    def test_lesen_nie_ueber_das_ende(self, orgs):
+        inhalt = os.urandom(crypto.CHUNK + 5)
+        version = _version(orgs["a"], inhalt, "x.bin")
+        with open(version.file.storage.path(version.file.name), "rb") as raw:
+            reader = crypto.DecryptingReader(raw)
+            puffer = bytearray(2 * crypto.CHUNK)
+            gelesen = reader.readinto(puffer)
+            gelesen += reader.readinto(memoryview(puffer)[gelesen:])
+            assert gelesen == reader.size == len(inhalt)
+            assert bytes(puffer[:gelesen]) == inhalt
+
     def test_veraenderte_datei_faellt_auf(self, orgs):
         version = _version(orgs["a"], b"Inhalt" * 50)
         path = version.file.storage.path(version.file.name)

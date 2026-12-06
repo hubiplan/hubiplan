@@ -1,27 +1,18 @@
-"""2FA-Geheimnisse mit dem ersten Schlüssel aus MFA_ENCRYPTION_KEYS neu verschlüsseln."""
+"""Geheimnisse mit dem MFA-Schlüssel mit dem ersten Schlüssel aus MFA_ENCRYPTION_KEYS neu
+verschlüsseln: 2FA, Nextcloud, Fremdkalender, Facebook/Instagram (je Zweck, enc2)."""
 
-from functools import partial
-
-from allauth.mfa.models import Authenticator
+from django.apps import apps
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from accounts.mfa import rotate, transform_data
+from accounts.zweckschluessel import umschluesseln
 from core.tenancy import rls_bypass
 
 
 class Command(BaseCommand):
-    help = (
-        "Verschlüsselt alle 2FA-Geheimnisse mit dem neuen Schlüssel (MFA_ENCRYPTION_KEYS=neu,alt)."
-    )
+    help = "Verschlüsselt alle Geheimnisse mit dem MFA-Schlüssel neu (MFA_ENCRYPTION_KEYS=neu,alt)."
 
     def handle(self, *args, **options):
-        changed = 0
         with transaction.atomic(), rls_bypass():
-            for item in Authenticator.objects.select_for_update():
-                data = transform_data(item.type, item.data, partial(rotate, purpose="mfa"))
-                if data != item.data:
-                    item.data = data
-                    item.save(update_fields=["data"])
-                    changed += 1
+            changed = umschluesseln(apps.get_model, nur_alte=False)
         self.stdout.write(f"{changed} Einträge neu verschlüsselt.")

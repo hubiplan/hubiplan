@@ -493,6 +493,12 @@ def plain_size(total: int) -> int:
     body = total - HEADER
     if body < TAG:
         raise DecryptionError(gettext("Verschlüsselte Datei ist abgeschnitten."))
+    # Ein Restblock am Ende hat mindestens sein Tag und, außer bei einer leeren Datei, auch
+    # Inhalt. Weniger heißt: Die Datei wurde mitten in einem Block abgeschnitten
+    # (Sicherheitsprüfung 06.12.2026, H-01).
+    rest = body % (CHUNK + TAG)
+    if body > TAG and 0 < rest <= TAG:
+        raise DecryptionError(gettext("Verschlüsselte Datei ist abgeschnitten."))
     chunks = max(1, -(-body // (CHUNK + TAG)))
     return body - chunks * TAG
 
@@ -530,10 +536,11 @@ class DecryptingReader(io.RawIOBase):
         self._chunks = max(1, -(-(total - HEADER) // (CHUNK + TAG)))
         self._pos = 0
         self._cached: tuple[int, bytes] | None = None
-        # Auch eine leere Datei enthält ein GCM-Tag. readinto() liefert für Größe 0
-        # sofort EOF; deshalb diesen einen Block schon beim Öffnen authentifizieren.
-        if self._size == 0:
-            self._chunk(0)
+        # Den letzten Block schon beim Öffnen authentifizieren: Nur er trägt die Endmarke.
+        # Eine nach einem vollen Block abgeschnittene Datei fällt so sofort auf, auch wenn
+        # nur der Anfang gelesen wird (Sicherheitsprüfung 06.12.2026, H-01). Das gilt auch
+        # für eine leere Datei, für die readinto() sofort EOF liefert.
+        self._chunk(self._chunks - 1)
 
     @property
     def size(self) -> int:
@@ -584,7 +591,7 @@ class DecryptingReader(io.RawIOBase):
             return 0
         index, offset = divmod(self._pos, CHUNK)
         plain = self._chunk(index)[offset:]
-        n = min(len(buffer), len(plain))
+        n = min(len(buffer), len(plain), self._size - self._pos)
         buffer[:n] = plain[:n]
         self._pos += n
         return n

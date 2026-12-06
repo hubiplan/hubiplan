@@ -137,7 +137,10 @@ if [ -d "$PRIVAT" ] && [ ! -L "$PRIVAT" ] && { [ -e "$AUFTRAG" ] || [ -L "$AUFTR
         VERSION="$(head -c 400 "$AUFTRAG" | sed -n 's/^version=\([0-9.]*\)$/\1/p' | head -n1)"
     fi
     echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) ? ${VERSION:-?} selbstupdate abgebrochen" >> "$ZIEL.protokoll" || true
-    ergebnis fehler "Das letzte Selbstupdate wurde hart abgebrochen (z. B. durch einen Neustart). Bitte den Betreiber prüfen lassen, welche Fassung läuft; eine liegengebliebene Sperre $SPERRE entfernt er erst danach."
+    # fehler beendet den Lauf: Ein schon wartender neuer Auftrag läuft nicht gleich auf dem
+    # womöglich halben Stand weiter (Sicherheitsprüfung 06.12.2026, M-03); er bleibt liegen
+    # und kommt erst im nächsten Lauf dran.
+    fehler "Das letzte Selbstupdate wurde hart abgebrochen (z. B. durch einen Neustart). Bitte den Betreiber prüfen lassen, welche Fassung läuft; eine liegengebliebene Sperre $SPERRE entfernt er erst danach."
 fi
 
 # Auch eine Pipe, ein Ordner oder ein hängender Symlink zählt als Auftrag: Er wird unten

@@ -87,7 +87,10 @@ def _remember(field, value, key_id: int) -> None:
     if seen is None:
         seen = {}
         _seen.set(seen)
-    seen[field] = (value, key_id)
+    # Je Feld eine Liste: Holt eine Abfrage per select_related dasselbe Modell zweimal (z. B.
+    # Eintrag und übergeordneter Eintrag), überschriebe sonst die zweite Zeile die erste und
+    # deren Wert bliebe ungeprüft (Sicherheitsprüfung 06.12.2026, M-02)
+    seen.setdefault(field, []).append((value, key_id))
 
 
 def check_owner(instance) -> None:
@@ -106,13 +109,30 @@ def check_owner(instance) -> None:
     for field in instance._meta.concrete_fields:
         if not isinstance(field, EncryptedMixin):
             continue
-        entry = seen.pop(field, None)
-        if entry is not None and instance.__dict__.get(field.attname) is entry[0]:
-            found.append((field, entry))
+        entries = seen.get(field)
+        if not entries:
+            continue
+        value = instance.__dict__.get(field.attname)
+        for i, entry in enumerate(entries):
+            if value is entry[0]:
+                found.append((field, entries.pop(i)))
+                break
+        if not entries:
+            seen.pop(field, None)
     if not found:
         return
     org_id = _owner_of_loaded(instance)
     if org_id is None:
+        if callable(getattr(instance, "encryption_org_id", None)):
+            # Eigene Zuordnung, die unter RLS nicht immer nachzusehen ist (Verbund): wie bisher
+            return
+        # Ohne Verein in der Zeile hätte der Wert nie verschlüsselt werden können
+        # (_owner_or_fail): untergeschoben (Sicherheitsprüfung 06.12.2026, M-02)
+        for field, _entry in found:
+            if field.strict:
+                raise crypto.DecryptionError(gettext("Verschlüsselter Wert ist verändert."))
+            logger.warning("Wert in %s ohne Inhaber", field.model._meta.label)
+            instance.__dict__[field.attname] = field._broken()
         return
     holder = None
     for field, entry in found:

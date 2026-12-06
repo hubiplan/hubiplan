@@ -218,11 +218,15 @@ export const DEFAULT_TERMS: DeptTerms = {
 }
 
 /** Platzhalter wie {gen} oder {Pl} füllen; unbekannte bleiben stehen. */
-export function fillTerms(text: string, terms: DeptTerms = DEFAULT_TERMS): string {
-  return text.replace(
-    /\{(\w+)\}/g,
-    (all, key: string) => terms[key] ?? DEFAULT_FED_TERMS[key] ?? DEFAULT_OWN_TERMS[key] ?? all,
-  )
+export function fillTerms(
+  text: string,
+  terms: DeptTerms = DEFAULT_TERMS,
+  escape: (value: string) => string = (value) => value,
+): string {
+  return text.replace(/\{(\w+)\}/g, (all, key: string) => {
+    const value = terms[key] ?? DEFAULT_FED_TERMS[key] ?? DEFAULT_OWN_TERMS[key]
+    return value === undefined ? all : escape(value)
+  })
 }
 
 /** Eigene Formen aus Bezeichnung oder Typ, falls der Server keine liefert. */

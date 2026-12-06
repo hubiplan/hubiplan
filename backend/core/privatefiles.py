@@ -148,7 +148,14 @@ class PrivateFieldFile(FieldFile):
     def _open_stored(self):
         storage = self.storage
         if isinstance(storage, EncryptedStorage):
-            return storage.open_for(self.name, org_id_of(self.instance))
+            org_id = org_id_of(self.instance)
+            if org_id is None:
+                # save() verschlüsselt ohne Verein mit dem Schlüssel der Plattform; dann muss
+                # die Datei auch diesen tragen (Sicherheitsprüfung 06.12.2026, M-02)
+                from . import orgtree
+
+                org_id = orgtree.platform_id()
+            return storage.open_for(self.name, org_id)
         return storage.open(self.name, "rb")
 
     def _get_file(self):
