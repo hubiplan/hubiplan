@@ -57,12 +57,16 @@ def pain002(pain: str, results: dict) -> bytes:
             "</TxInfAndSts>".format(ref, code, name)
         )
     return (
-        '<?xml version="1.0" encoding="UTF-8"?><Document '
-        'xmlns="urn:iso:std:iso:20022:tech:xsd:pain.002.001.10"><CstmrPmtStsRpt><GrpHdr>'
-        "<MsgId>VOP-1</MsgId></GrpHdr><OrgnlGrpInfAndSts><OrgnlMsgId>X</OrgnlMsgId>"
-        "<OrgnlMsgNmId>pain.001</OrgnlMsgNmId></OrgnlGrpInfAndSts><OrgnlPmtInfAndSts>"
-        "<OrgnlPmtInfId>X</OrgnlPmtInfId>{}</OrgnlPmtInfAndSts></CstmrPmtStsRpt></Document>"
-    ).format("".join(rows)).encode("utf-8")
+        (
+            '<?xml version="1.0" encoding="UTF-8"?><Document '
+            'xmlns="urn:iso:std:iso:20022:tech:xsd:pain.002.001.10"><CstmrPmtStsRpt><GrpHdr>'
+            "<MsgId>VOP-1</MsgId></GrpHdr><OrgnlGrpInfAndSts><OrgnlMsgId>X</OrgnlMsgId>"
+            "<OrgnlMsgNmId>pain.001</OrgnlMsgNmId></OrgnlGrpInfAndSts><OrgnlPmtInfAndSts>"
+            "<OrgnlPmtInfId>X</OrgnlPmtInfId>{}</OrgnlPmtInfAndSts></CstmrPmtStsRpt></Document>"
+        )
+        .format("".join(rows))
+        .encode("utf-8")
+    )
 
 
 def start(options=None):
@@ -86,6 +90,7 @@ def start(options=None):
             )
         seg.header.reference = int(segno)
         return Seq([seg]).render_bytes()
+
     dialog_prefix = base64.b64encode(uuid.uuid4().bytes, altchars=b"_/").decode("us-ascii")
     system_prefix = base64.b64encode(uuid.uuid4().bytes, altchars=b"_/").decode("us-ascii")
     dialogs = {}
