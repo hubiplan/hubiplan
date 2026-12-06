@@ -14,7 +14,7 @@ Statt eine Datei aus dem Online-Banking zu laden, kann HUBIplan die Umsätze sel
 
 1. Trage unter Finanzen › Konten beim Bankkonto die IBAN ein.
 2. Öffne [Finanzen › Kontoauszüge](/finanzen/kontoauszuege) und klicke auf **Bankzugang hinzufügen**.
-3. Gib Bezeichnung, Bankleitzahl, die FinTS-Adresse deiner Bank und deinen Anmeldenamen für das Online-Banking ein. Die FinTS-Adresse (auch „HBCI mit PIN/TAN“) nennt die Bank auf ihrer Webseite oder am Telefon.
+3. Gib Bezeichnung, Bankleitzahl, die FinTS-Adresse deiner Bank und deinen Anmeldenamen für das Online-Banking ein. Die FinTS-Adresse (auch „HBCI mit PIN/TAN“) nennt die Bank auf ihrer Webseite oder am Telefon. Hat der Betreiber eures Servers die Bankenliste hinterlegt, schlägt HUBIplan die Adresse nach der Bankleitzahl vor; du kannst sie ändern.
 4. Gib deine PIN ein und klicke auf **Bei der Bank anmelden**. Hat die Bank mehrere Freigabeverfahren, wählst du das, das du auch im Online-Banking nutzt.
 
 HUBIplan verbindet danach die Konten, deren IBAN die Bank zu diesem Zugang nennt.

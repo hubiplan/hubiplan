@@ -57,6 +57,8 @@ x-backend-env: &backend-env
   # Betreibers bei der Deutschen Kreditwirtschaft; die Nummer steht nur in der .env des Servers
   HUBIPLAN_FINTS: ${HUBIPLAN_FINTS:-0}
   HUBIPLAN_FINTS_PRODUKT_ID: ${HUBIPLAN_FINTS_PRODUKT_ID:-}
+  # Bankenliste der DK für den Adressvorschlag; leer: /app/private/fints/bankenliste.csv
+  HUBIPLAN_FINTS_BANKENLISTE: ${HUBIPLAN_FINTS_BANKENLISTE:-}
   FRONTEND_URL: https://${SITE_HOST}
   GOOGLE_WALLET_ISSUER_ID: ${GOOGLE_WALLET_ISSUER_ID:-}
   GOOGLE_WALLET_CREDENTIALS_FILE: ${GOOGLE_WALLET_CREDENTIALS_FILE:-}

@@ -218,6 +218,29 @@ function AccessForm({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [fields, setFields] = useState<Record<string, string>>({})
+  const [suggested, setSuggested] = useState<{ url: string; name: string } | null>(null)
+  const lastSuggestion = useRef('')
+
+  // Beim Anlegen: zur Bankleitzahl die FinTS-Adresse aus der Bankenliste des Betreibers
+  // vorschlagen. Eine eigene Eingabe wird nie überschrieben, nur ein früherer Vorschlag.
+  const digits = bankCode.replace(/\s/g, '')
+  useEffect(() => {
+    if (access || !/^\d{8}$/.test(digits)) return
+    let current = true
+    bankAccessApi
+      .lookup(org.id, digits)
+      .then((found) => {
+        if (!current || !found.found) return
+        const before = lastSuggestion.current
+        setUrl((old) => (old.trim() === '' || old === before ? found.url : old))
+        lastSuggestion.current = found.url
+        setSuggested({ url: found.url, name: found.name })
+      })
+      .catch(() => {})
+    return () => {
+      current = false
+    }
+  }, [access, digits, org.id])
 
   async function submit(e: FormEvent) {
     e.preventDefault()
@@ -277,6 +300,11 @@ function AccessForm({
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             error={fields.url}
+            hint={
+              suggested && url === suggested.url
+                ? t('Vorschlag aus der Bankenliste: {name}', { name: suggested.name })
+                : undefined
+            }
             type="url"
             placeholder="https://"
             required

@@ -44,6 +44,8 @@ ADDRESSES_FROM_LIST = env_bool("HUBIPLAN_ADRESSEN_AUS_LISTE", False)
 # die Registrierungsnummer seines Produkts einträgt. Die Nummer steht nie im Quellcode.
 FINTS_ENABLED = env_bool("HUBIPLAN_FINTS", False)
 FINTS_PRODUCT_ID = os.environ.get("HUBIPLAN_FINTS_PRODUKT_ID", "").strip()
+# Bankenliste der DK (CSV) für den Adressvorschlag; leer: PRIVATE_ROOT/fints/bankenliste.csv
+FINTS_BANK_LIST = os.environ.get("HUBIPLAN_FINTS_BANKENLISTE", "").strip()
 # Nur für Tests gegen einen nachgebauten Bankserver auf dem eigenen Rechner
 FINTS_ALLOW_INTERNAL = False
 FIXED_ALLOWED_HOSTS = list(ALLOWED_HOSTS)

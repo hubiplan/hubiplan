@@ -35,6 +35,34 @@ anderen Betreibers zu verwenden ist nicht erlaubt und kann dazu führen, dass Ba
 sperren. So hat es die Registrierungsstelle gegenüber anderen quelloffenen Projekten
 beschrieben.
 
+### Bankenliste für den Adressvorschlag (freiwillig)
+
+Mit der Registrierung schickt die DK eine **Bankenliste** (ZIP mit CSV- und Excel-Datei): alle
+Banken mit Bankleitzahl und FinTS-Adresse. Liegt sie auf dem Server, schlägt HUBIplan beim
+Anlegen eines Bankzugangs die FinTS-Adresse zur eingegebenen Bankleitzahl vor; das Feld bleibt
+änderbar. Ohne Liste trägt der Verein die Adresse wie bisher selbst ein.
+
+**Die Liste ist nur für den registrierten Betreiber bestimmt.** Sie gehört nicht ins Repository,
+in kein Image, in keine Beispieldatei und wird nicht weitergegeben. Jeder Betreiber verwendet
+seine eigene Fassung. HUBIplan liefert sie nicht aus, sondern beantwortet nur die Frage nach
+einer einzelnen Bankleitzahl (Name und Adresse), und nur für Rollen mit Schreibrecht in der Kasse.
+
+Ablegen: die CSV-Datei aus der ZIP (Semikolon, Windows-1252 oder UTF-8; HUBIplan sucht die
+Spalten „BLZ“ und „PIN/TAN-Zugang URL“ über die Überschrift) in den privaten Datenordner des
+Backends kopieren:
+
+```sh
+docker compose -f docker-compose.server.yml exec -T backend mkdir -p /app/private/fints
+docker compose -f docker-compose.server.yml cp <Bankenliste>.csv backend:/app/private/fints/bankenliste.csv
+```
+
+Ein anderer Ort lässt sich mit `HUBIPLAN_FINTS_BANKENLISTE=<Pfad im Container>` in der `.env`
+einstellen. Ein Neustart ist nicht nötig: HUBIplan liest die Datei neu, sobald sie sich ändert.
+**Erneuern:** Die DK schickt neue Fassungen per E-Mail; dann die Datei auf dieselbe Weise
+ersetzen. Eine unlesbare Datei stört den Bankzugang nicht, es gibt dann nur keinen Vorschlag
+(Hinweis im Protokoll des Backends). Zeilen ohne Bankleitzahl oder ohne PIN/TAN-Adresse werden
+übersprungen, vorgeschlagen werden nur `https://`-Adressen.
+
 Der Server braucht ausgehende HTTPS-Verbindungen zu den Banken (Port 443). HUBIplan spricht
 nur `https://`-Adressen an, folgt keinen Weiterleitungen und verbindet sich nicht mit
 internen Adressen.

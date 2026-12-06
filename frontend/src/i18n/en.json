@@ -11045,6 +11045,7 @@
   "Bankleitzahl": "Bank code (BLZ)",
   "acht Ziffern; in der IBAN die Stellen 5 bis 12": "eight digits; positions 5 to 12 of the IBAN",
   "FinTS-Adresse der Bank": "FinTS address of the bank",
+  "Vorschlag aus der Bankenliste: {name}": "Suggested from the bank list: {name}",
   "Anmeldename": "Login name",
   "gespeichert (endet auf {hint}); leer lassen, um ihn zu behalten": "stored (ends in {hint}); leave empty to keep it",
   "Kunden-ID (falls die Bank eine nennt)": "Customer ID (if the bank states one)",
