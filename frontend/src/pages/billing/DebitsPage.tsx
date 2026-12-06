@@ -12,8 +12,8 @@ import type { MemberRow } from '../../api/members.ts'
 import { PERM } from '../../api/orgs.ts'
 import { MemberPicker } from '../../components/MemberPicker.tsx'
 import { errorMessage, formatDate, formatDateTime, useLoad } from '../../components/forms.ts'
-import { Alert, Checkbox, Field, LoadError, SelectField, Loading } from '../../components/ui.tsx'
-import { BankStepDialog } from '../finance/BankAccess.tsx'
+import { Alert, Field, LoadError, SelectField, Loading } from '../../components/ui.tsx'
+import { DebitSubmitDialog } from './DebitSubmitDialog.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { confirmDialog } from '../../components/dialog.ts'
 import { useTerms } from '../../org/terms.ts'
@@ -442,7 +442,7 @@ function RunCard({
         </p>
       )}
       {submitting && (
-        <SubmitDialog
+        <DebitSubmitDialog
           orgId={orgId}
           run={run}
           onDone={(text) => setNotice({ kind: 'success', text })}
@@ -454,67 +454,6 @@ function RunCard({
         />
       )}
     </div>
-  )
-}
-
-function SubmitDialog({
-  orgId,
-  run,
-  onDone,
-  onClose,
-}: {
-  orgId: number
-  run: DebitRun
-  onDone: (text: string) => void
-  onClose: () => void
-}) {
-  const [notUploaded, setNotUploaded] = useState(false)
-  const downloaded = run.downloaded_at
-  return (
-    <BankStepDialog
-      title={t('Lastschriftlauf bei der Bank einreichen')}
-      summary={
-        <p>
-          {t('{count} Lastschriften über {total}, Einzug am {date}, Konto {account}', {
-            count: run.items.length,
-            total: euro(run.total),
-            date: formatDate(run.collection_date),
-            account: run.account_name,
-          })}
-        </p>
-      }
-      intro={t(
-        'Erst- und Folgelastschriften gehen als getrennte Aufträge an die Bank; jeder braucht eine eigene Freigabe. Gebucht wird erst, wenn das Geld eingegangen ist.',
-      )}
-      extra={
-        downloaded ? (
-          <Checkbox
-            label={t(
-              'Die Datei wurde am {time} heruntergeladen. Ich bestätige, dass sie nicht im Online-Banking eingereicht ist.',
-              { time: formatDateTime(downloaded) },
-            )}
-            checked={notUploaded}
-            onChange={setNotUploaded}
-          />
-        ) : undefined
-      }
-      canStart={!downloaded || notUploaded}
-      submitLabel={t('Einreichen')}
-      decoupledText={t(
-        'Bitte gib den Auftrag jetzt in der App deiner Bank frei. HUBIplan fragt alle paar Sekunden nach und macht dann von selbst weiter.',
-      )}
-      start={(data) => sepaApi.submitRun(orgId, run.id, { ...data, confirm_download: notUploaded })}
-      onDone={async (answer) => {
-        if (answer.kind !== 'order') return false
-        onDone(
-          answer.complete
-            ? t('Bei der Bank eingereicht.')
-            : t('Ein Teil ist eingereicht ({count} Aufträge).', { count: answer.accepted }),
-        )
-        return true
-      }}
-      onClose={onClose}
-    />
   )
 }
 
