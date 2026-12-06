@@ -120,3 +120,31 @@ export function requirementText(m: ModuleInfo, all: ModuleInfo[]): string {
   if (m.requires_any.length) parts.push(m.requires_any.map(name).join(' / '))
   return parts.join(', ')
 }
+
+/**
+ * Module einer Gruppe in Anzeigereihenfolge: Ein Modul, das ein anderes derselben Gruppe
+ * voraussetzt, steht eingerückt darunter (z. B. Schießsport unter Wettbewerbe). Das
+ * Verzeichnis liefert die Voraussetzung schon vor den Modulen, die darauf aufbauen.
+ */
+export function moduleTree<M extends { id: string; requires: string[] }>(
+  modules: M[],
+): { module: M; child: boolean }[] {
+  const ids = new Set(modules.map((m) => m.id))
+  const top = modules.filter((m) => !m.requires.some((x) => ids.has(x)))
+  const result: { module: M; child: boolean }[] = []
+  const placed = new Set<string>()
+  for (const parent of top) {
+    result.push({ module: parent, child: false })
+    placed.add(parent.id)
+    for (const m of modules) {
+      // unter der ersten Voraussetzung aus derselben Gruppe
+      if (!placed.has(m.id) && m.requires.find((x) => ids.has(x)) === parent.id) {
+        result.push({ module: m, child: true })
+        placed.add(m.id)
+      }
+    }
+  }
+  // Voraussetzung in derselben Gruppe, die selbst eingerückt ist: hinten anhängen
+  for (const m of modules) if (!placed.has(m.id)) result.push({ module: m, child: true })
+  return result
+}

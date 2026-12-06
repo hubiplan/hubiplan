@@ -1,7 +1,7 @@
 // Einstellungen › Module: freigegebene Module ein- und ausschalten (konzepte/module-neustruktur.md, M3)
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { moduleApi } from '../../api/modules.ts'
+import { moduleApi, moduleTree } from '../../api/modules.ts'
 import type { OrgModule, OrgModules } from '../../api/modules.ts'
 import { PERM } from '../../api/orgs.ts'
 import { errorMessage, useLoad } from '../../components/forms.ts'
@@ -119,7 +119,7 @@ export function ModulesPage() {
       {groups.map((group) => (
         <fieldset key={group.id} className="stack">
           <legend>{group.label}</legend>
-          {group.modules.map((m) => {
+          {moduleTree(group.modules).map(({ module: m, child }) => {
             const needs = [
               ...m.requires.map(name),
               ...(m.requires_any.length
@@ -137,7 +137,7 @@ export function ModulesPage() {
               ...(m.released ? [] : [t('von der Plattform nicht freigegeben')]),
             ].join(' · ')
             return (
-              <div key={m.id} className="stack">
+              <div key={m.id} className={child ? 'stack module-child' : 'stack'}>
                 <Checkbox
                   label={m.label}
                   hint={hint}

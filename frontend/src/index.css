@@ -5926,6 +5926,15 @@ label:has(> .file-input:focus-visible) {
   padding-left: 2.15rem;
 }
 
+/* Module, die auf einem anderen derselben Gruppe aufbauen, stehen eingerückt darunter */
+.module-child {
+  padding-left: 2.15rem;
+}
+.module-group-actions {
+  margin-top: -0.25rem;
+  gap: 1rem;
+}
+
 /* Einstellungen › Menü: Hauptmenüpunkte als Karten, daneben eine Vorschau der Leiste */
 .menu-layout {
   display: grid;

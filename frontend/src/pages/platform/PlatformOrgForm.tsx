@@ -1,20 +1,15 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { displayName, platformApi } from '../../api/orgs.ts'
-import {
-  flatModules,
-  moduleApi,
-  requirementText,
-  withoutDependents,
-  withRequirements,
-} from '../../api/modules.ts'
+import { moduleApi } from '../../api/modules.ts'
 import type { PlatformOrg } from '../../api/orgs.ts'
-import { Alert, Checkbox, Field, LoadError, SelectField } from '../../components/ui.tsx'
+import { Alert, Checkbox, Field, SelectField } from '../../components/ui.tsx'
 import { useForm, useLoad } from '../../components/forms.ts'
 import { useOrg } from '../../org/OrgContext.tsx'
 import { LabelFields } from '../../components/LabelFields.tsx'
 import { buildTerms } from '../../org/terms.ts'
-import { t } from '../../i18n/index.ts'
+import { t, tn } from '../../i18n/index.ts'
 import { EraseCard } from './EraseCard.tsx'
 import { ACCESS_LABELS } from './platformHelpers.ts'
 
@@ -29,6 +24,10 @@ const DEFAULT_LABELS = {
   },
   members: { label: 'Verein', plural: 'Vereine', gender: 'm', genitive: 'Vereins' },
 } as const
+
+function modulesOf(org: PlatformOrg) {
+  return org.released_modules ?? org.enabled_modules
+}
 
 function suggestedLabels(keeps: boolean) {
   return DEFAULT_LABELS[keeps ? 'members' : 'without']
@@ -67,22 +66,23 @@ export function PlatformOrgForm({
     label_genitive: org?.label_genitive ?? suggestedLabels(initialKeeps).genitive,
     federation_member_access: org?.federation_member_access ?? 'none',
     federation_show_former_memberships: org?.federation_show_former_memberships ?? false,
-    released_modules: org?.released_modules ?? org?.enabled_modules ?? ['finance', 'members'],
-    modules_pass_down: org?.modules_pass_down ?? false,
     is_active: org?.is_active ?? true,
   })
   // Vorlage beim Anlegen: schlägt Module und die Bezeichnung der Untereinheiten vor
   const templates = useLoad(() => (org ? Promise.resolve([]) : moduleApi.templates()), [org])
   const [template, setTemplate] = useState('')
+  // Freigabe beim Anlegen (Vorlage oder Grundausstattung); danach unter Plattform › Module
+  const [newModules, setNewModules] = useState<string[]>(['finance', 'members'])
   const [unitLabels, setUnitLabels] = useState<Partial<PlatformOrg>>({})
   function applyTemplate(id: string) {
     setTemplate(id)
     const tpl = (templates.data ?? []).find((x) => x.id === id)
     if (!tpl) {
       setUnitLabels({})
+      setNewModules(['finance', 'members'])
       return
     }
-    form.set('released_modules', tpl.modules)
+    setNewModules(tpl.modules)
     if (tpl.org_type === 'federation' && v.keeps_members && v.federation === null) setKeeps(false)
     if (tpl.org_type === 'club' && !v.keeps_members) setKeeps(true)
     setUnitLabels({
@@ -101,8 +101,6 @@ export function PlatformOrgForm({
   }
   const v = form.values
   const e = form.errors
-  const directory = useLoad(() => moduleApi.directory(), [])
-  const allModules = flatModules(directory.data)
   const [board, setBoard] = useState('')
   const [boardName, setBoardName] = useState({ first_name: '', last_name: '' })
   const [boardResult, setBoardResult] = useState<string | null>(null)
@@ -131,7 +129,7 @@ export function PlatformOrgForm({
     const { keeps_members, ...rest } = v
     const payload = {
       ...rest,
-      ...(org ? {} : unitLabels),
+      ...(org ? {} : { ...unitLabels, released_modules: newModules }),
       // Nur senden, was sich ändern lässt
       ...(switchable && (!org || keeps_members !== initialKeeps) ? { keeps_members } : {}),
       founding_year: v.founding_year ? Number(v.founding_year) : null,
@@ -367,55 +365,24 @@ export function PlatformOrgForm({
               checked={v.federation_show_former_memberships}
               onChange={(val) => form.set('federation_show_former_memberships', val)}
             />
-            <Checkbox
-              label={t('Darf den Einheiten darunter Module freigeben')}
-              hint={t(
-                'Dann ändert sie die Freigabe für diese Einheiten selbst, ohne die Plattform-Verwaltung.',
-              )}
-              checked={v.modules_pass_down}
-              onChange={(val) => form.set('modules_pass_down', val)}
-            />
           </>
         )}
 
         <h3>{t('Freigegebene Module')}</h3>
-        <p className="muted small">
-          {t(
-            'Neu freigegebene Module werden eingeschaltet. Die Einheit kann freigegebene Module unter Einstellungen › Module selbst aus- und wieder einschalten.',
-          )}
-        </p>
-        {directory.error && <LoadError message={directory.error} onRetry={directory.reload} />}
-        {(directory.data ?? []).map((group) => (
-          <fieldset key={group.id} className="stack">
-            <legend>{group.label}</legend>
-            {group.modules.map((m) => {
-              const needs = requirementText(m, allModules)
-              return (
-                <Checkbox
-                  key={m.id}
-                  label={m.label}
-                  hint={
-                    needs
-                      ? t('{text} (braucht {needs})', { text: m.description, needs })
-                      : m.description
-                  }
-                  checked={v.released_modules.includes(m.id)}
-                  onChange={(on) =>
-                    form.set(
-                      'released_modules',
-                      on
-                        ? withRequirements([...v.released_modules, m.id], allModules)
-                        : withoutDependents(
-                            v.released_modules.filter((x) => x !== m.id),
-                            allModules,
-                          ),
-                    )
-                  }
-                />
-              )
-            })}
-          </fieldset>
-        ))}
+        {org ? (
+          <p className="small">
+            {tn('{n} Modul freigegeben', '{n} Module freigegeben', modulesOf(org).length)} ·{' '}
+            <Link to={`/plattform/module?einheit=${org.id}`}>
+              {t('Unter Plattform › Module ändern')}
+            </Link>
+          </p>
+        ) : (
+          <p className="muted small">
+            {t(
+              'Freigegeben werden die Module der Vorlage, ohne Vorlage Mitglieder und Kasse. Weitere gibst du nach dem Anlegen unter Plattform › Module frei.',
+            )}
+          </p>
+        )}
         {org && (
           <Checkbox
             label={t('{Sg} ist aktiv', { Sg: tm.Sg })}

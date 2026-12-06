@@ -147,6 +147,10 @@ const PlatformOrgsPage = lazyPage(
   () => import('./pages/platform/PlatformOrgsPage.tsx'),
   'PlatformOrgsPage',
 )
+const PlatformModulesPage = lazyPage(
+  () => import('./pages/platform/PlatformModulesPage.tsx'),
+  'PlatformModulesPage',
+)
 const PlatformSettingsPage = lazyPage(
   () => import('./pages/platform/PlatformSettingsPage.tsx'),
   'PlatformSettingsPage',
@@ -735,6 +739,7 @@ export default function App() {
             }
           >
             <Route path="organisationen" element={<PlatformOrgsPage />} />
+            <Route path="module" element={<PlatformModulesPage />} />
             <Route path="einstellungen" element={<PlatformSettingsPage />} />
             <Route path="impressum" element={<PlatformImprintPage />} />
             <Route path="postfach" element={<PlatformMailPage />} />

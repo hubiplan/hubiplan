@@ -5,6 +5,7 @@ import { PageHeader } from '../../components/PageHeader.tsx'
 
 const PLATFORM_TABS = [
   { to: '/plattform/organisationen', label: t('Einheiten') },
+  { to: '/plattform/module', label: t('Module') },
   { to: '/plattform/einstellungen', label: t('Einstellungen') },
   { to: '/plattform/impressum', label: t('Impressum') },
   { to: '/plattform/postfach', label: t('Postfach') },

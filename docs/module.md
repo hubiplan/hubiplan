@@ -5,7 +5,7 @@ Einzige Quelle: `backend/access/modules.py` (Modulverzeichnis). Die Oberfläche 
 abschaltbar sind und welche eine neue Einheit bekommt.
 
 - **Freigegeben** (Plattform, Obergrenze) steht in `Organization.released_modules`, gepflegt unter
-  Plattform › Einheiten (`apply_release`: neu Freigegebenes wird eingeschaltet, Entzogenes
+  Plattform › Module (je Einheit, `PATCH /api/platform/orgs/<id>/`; `apply_release`: neu Freigegebenes wird eingeschaltet, Entzogenes
   aus). Leer heißt für eine Fassung: wie eingeschaltet (`released_of`).
 - Die Einheit schaltet unter Einstellungen › Module (`/api/orgs/<id>/modules/`, Recht
   `settings.*`, `apply_enabled`) innerhalb der Freigabe ein und aus; `dry_run` zeigt vorher,
@@ -21,7 +21,10 @@ abschaltbar sind und welche eine neue Einheit bekommt.
   eigenen aufbauen (Steuern, Zuwendungen, Social Media), je Einheit aus
   (`Organization.unit_hidden_modules`, leer = alle). `module_on` beachtet das auch für die
   Einheiten darunter (`unit_hidden`).
-- **Weitergabe:** Mit `modules_pass_down` (Schalter der Plattform) gibt ein Dachverband seinen
+- **Gruppen** folgen den Bereichen des Menüs (Mitglieder, Planung, Vereinsleben, Kommunikation,
+  Webseite, Finanzen, Anbindungen). In einer Gruppe steht ein Modul vor denen, die darauf
+  aufbauen; die Oberfläche rückt diese darunter ein (`moduleTree` in `frontend/src/api/modules.ts`).
+- **Weitergabe:** Mit `modules_pass_down` (Schalter der Plattform unter Plattform › Module) gibt ein Dachverband seinen
   Vereinen unter Untereinheiten selbst Module frei (`released_modules` am Vereins-Endpunkt
   `/api/orgs/<id>/clubs/<club>/`, `apply_release`).
 - **Vorlagen** (`TEMPLATES`, `GET /api/modules/templates/`): schlagen beim Anlegen unter
@@ -57,39 +60,41 @@ abschaltbar sind und welche eine neue Einheit bekommt.
 | Gruppe | Modul | Kennung | Vorgabe | Setzt voraus |
 |---|---|---|---|---|
 | Mitglieder | Mitglieder | `members` | an | – |
-| | Mitgliedsausweise | `cards` | aus | Mitglieder |
 | | Mitgliederbereich | `portal` | an | Mitglieder |
+| | Mitgliedsausweise | `cards` | aus | Mitglieder |
 | | Ehrungen & Jubiläen | `awards` | an | Mitglieder |
 | | Qualifikationen | `qualifications` | an | Mitglieder |
 | | Würden | `honors` | aus | – |
-| Vereinsleben | Termine | `events` | an | – |
-| | Aufgaben | `todos` | an | – |
-| | Chronik | `chronicle` | aus | – |
+| Planung | Termine | `events` | an | – |
+| | Anmeldungen | `registrations` | aus | Termine, Beiträge und Rechnungen |
 | | Versammlungen | `meetings` | aus | Termine |
 | | Helferdienste | `helpers` | aus | Termine |
 | | Training und Anwesenheit | `training` | aus | Mitglieder |
-| Musik | Musik | `music` | aus | Termine, Notenarchiv |
-| | Notenarchiv | `scores` | aus | – |
-| Wettbewerbe | Wettbewerbe | `competitions` | aus | – |
+| | Aufgaben | `todos` | an | – |
+| | Fristenkalender | `obligations` | an | – |
+| | Material | `material` | aus | – |
+| | Räume und Anlagen | `infrastructure` | aus | – |
+| | Belegung | `bookings` | aus | Material oder Räume |
+| Vereinsleben | Wettbewerbe | `competitions` | aus | – |
 | | Schießsport | `shooting` | aus | Wettbewerbe |
 | | Meldungen | `entries` | aus | – |
 | | Ausschreibungen | `calls` | aus | – |
-| Kommunikation | Rundschreiben | `circulars` | an | – |
-| | Dokumente | `docs` | an | – |
-| | Umfragen | `surveys` | an | – |
-| | Pinnwand | `pinboard` | an | – |
-| | Social Media | `social` | aus | Webseite |
-| | Webseite | `website` | aus | – |
-| Verwaltung | Kasse | `finance` | an | – |
-| | Beiträge und Rechnungen | `billing` | an | – |
-| | Material | `material` | aus | – |
+| | Notenarchiv | `scores` | aus | – |
+| | Musik | `music` | aus | Termine, Notenarchiv |
+| | Chronik | `chronicle` | aus | – |
 | | Bestellungen | `orders` | an | – |
-| | Räume und Anlagen | `infrastructure` | aus | – |
-| | Belegung | `bookings` | aus | Material oder Räume |
+| Kommunikation | Rundschreiben | `circulars` | an | – |
+| | Pinnwand | `pinboard` | an | – |
+| | Umfragen | `surveys` | an | – |
+| | Dokumente | `docs` | an | – |
+| Webseite | Webseite | `website` | aus | – |
+| | Social Media | `social` | aus | Webseite |
+| Finanzen | Kasse | `finance` | an | – |
 | | Steuern & Gemeinnützigkeit | `tax` | aus | Kasse |
 | | Zuwendungsbestätigungen | `donations` | aus | Kasse |
-| | Fristenkalender | `obligations` | an | – |
-| | KI-Assistenten | `mcp` | aus | Webseite |
+| | Auslagen erstatten | `expenses` | aus | Kasse, Mitgliederbereich |
+| | Beiträge und Rechnungen | `billing` | an | – |
+| Anbindungen | KI-Assistenten | `mcp` | aus | Webseite |
 | | API für andere Programme ([api.md](api.md)) | `api` | aus | – |
 
 Konzept und weitere Schritte: Projektunterlage „Module neu ordnen“.

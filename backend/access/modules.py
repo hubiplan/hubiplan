@@ -41,12 +41,15 @@ class Module:
 
 
 GROUPS: tuple[Group, ...] = (
+    # Wie die Bereiche des Menüs (frontend/src/modules.tsx, AREAS). Innerhalb einer Gruppe steht
+    # ein Modul vor denen, die darauf aufbauen; die Oberfläche rückt diese darunter ein.
     Group("members", gettext_noop("Mitglieder")),
+    Group("planning", gettext_noop("Planung")),
     Group("life", gettext_noop("Vereinsleben")),
-    Group("music", gettext_noop("Musik")),
-    Group("competitions", gettext_noop("Wettbewerbe")),
     Group("communication", gettext_noop("Kommunikation")),
-    Group("admin", gettext_noop("Verwaltung")),
+    Group("website", gettext_noop("Webseite")),
+    Group("finance", gettext_noop("Finanzen")),
+    Group("connections", gettext_noop("Anbindungen")),
 )
 
 MODULES: tuple[Module, ...] = (
@@ -59,14 +62,6 @@ MODULES: tuple[Module, ...] = (
         org_types=("federation", "club"),
     ),
     Module(
-        "cards",
-        gettext_noop("Mitgliedsausweise"),
-        "members",
-        gettext_noop("Ausweise mit QR-Code, Prüfseite und Wallet"),
-        requires=("members",),
-        org_types=("federation", "club"),
-    ),
-    Module(
         "portal",
         gettext_noop("Mitgliederbereich"),
         "members",
@@ -74,6 +69,14 @@ MODULES: tuple[Module, ...] = (
         default=True,
         requires=("members",),
         org_types=("club",),
+    ),
+    Module(
+        "cards",
+        gettext_noop("Mitgliedsausweise"),
+        "members",
+        gettext_noop("Ausweise mit QR-Code, Prüfseite und Wallet"),
+        requires=("members",),
+        org_types=("federation", "club"),
     ),
     Module(
         "awards",
@@ -106,14 +109,14 @@ MODULES: tuple[Module, ...] = (
     Module(
         "events",
         gettext_noop("Termine"),
-        "life",
+        "planning",
         gettext_noop("Kalender mit Zu- und Absagen, Kalender-Abo und fremden Kalendern"),
         default=True,
     ),
     Module(
         "registrations",
         gettext_noop("Anmeldungen"),
-        "life",
+        "planning",
         gettext_noop(
             "Verbindliche Anmeldung zu Terminen mit Teilnahmegebühr, Tarifen und Preisstufen, "
             "Rechnung, Anmelde- und Zahlungsbestätigung"
@@ -124,27 +127,111 @@ MODULES: tuple[Module, ...] = (
     Module(
         "meetings",
         gettext_noop("Versammlungen"),
-        "life",
+        "planning",
         gettext_noop("Tagesordnung, Einladung, Protokoll und Beschlussbuch"),
         requires=("events",),
     ),
     Module(
         "helpers",
         gettext_noop("Helferdienste"),
-        "life",
+        "planning",
         gettext_noop("Dienstpläne mit Schichten und Einteilung"),
         requires=("events",),
     ),
     Module(
         "training",
         gettext_noop("Training und Anwesenheit"),
-        "life",
+        "planning",
         gettext_noop(
             "Übungsabende und Trainings mit Anwesenheit, Einchecken per QR-Code und Auswertung; "
             "mit Schießsport auch Schießbuch und Schießnachweis nach § 14 WaffG"
         ),
         requires=("members",),
         org_types=("club",),
+    ),
+    Module(
+        "todos",
+        gettext_noop("Aufgaben"),
+        "planning",
+        gettext_noop("Eigene und geteilte Aufgaben mit Frist und Erinnerung"),
+        default=True,
+    ),
+    Module(
+        "obligations",
+        gettext_noop("Fristenkalender"),
+        "planning",
+        gettext_noop(
+            "Wiederkehrende Pflichten des Vereins mit Erinnerung, zum Beispiel "
+            "Freistellungsbescheid, Kassenprüfung und Anmeldungen zum Vereinsregister"
+        ),
+        default=True,
+        org_types=("federation", "club"),
+    ),
+    Module(
+        "material",
+        gettext_noop("Material"),
+        "planning",
+        gettext_noop("Materialbestand, Standorte und Ausleihe"),
+        org_types=("federation", "club"),
+    ),
+    Module(
+        "infrastructure",
+        gettext_noop("Räume und Anlagen"),
+        "planning",
+        gettext_noop("Vereinsheim, Schießstand, Plätze und ihre Bereiche"),
+        org_types=("federation", "club"),
+    ),
+    Module(
+        "bookings",
+        gettext_noop("Belegung"),
+        "planning",
+        gettext_noop("Buchungskalender und Anfragen für Material, Räume und Anlagen"),
+        requires_any=("material", "infrastructure"),
+        org_types=("federation", "club"),
+    ),
+    Module(
+        "competitions",
+        gettext_noop("Wettbewerbe"),
+        "life",
+        gettext_noop("Wettbewerbe mit Wertungen, Ranglisten, Wanderpokalen und Urkunden"),
+        org_types=("federation", "club"),
+    ),
+    Module(
+        "shooting",
+        gettext_noop("Schießsport"),
+        "life",
+        gettext_noop("Schießscheiben mit Trefferbild und Fotoauswertung, Vogelschießen"),
+        requires=("competitions",),
+        org_types=("federation", "club"),
+    ),
+    Module(
+        "entries",
+        gettext_noop("Meldungen"),
+        "life",
+        gettext_noop("Meldungen an Veranstalter zusammenstellen und abgeben"),
+        org_types=("federation", "club"),
+    ),
+    Module(
+        "calls",
+        gettext_noop("Ausschreibungen"),
+        "life",
+        gettext_noop("Ausschreibungen an Untereinheiten, Meldungen bestätigen"),
+        org_types=("federation", "club"),
+    ),
+    Module(
+        "scores",
+        gettext_noop("Notenarchiv"),
+        "life",
+        gettext_noop("Notenbestand mit Stücken, Arrangements, Stimmen und Notendateien"),
+        org_types=("federation", "club"),
+    ),
+    Module(
+        "music",
+        gettext_noop("Musik"),
+        "life",
+        gettext_noop("Auftritte, Musiker, Proben, Notenausgabe und Besetzung"),
+        requires=("events", "scores"),
+        org_types=("federation", "club"),
     ),
     Module(
         "chronicle",
@@ -154,55 +241,14 @@ MODULES: tuple[Module, ...] = (
         org_types=("federation", "club"),
     ),
     Module(
-        "todos",
-        gettext_noop("Aufgaben"),
+        "orders",
+        gettext_noop("Bestellungen"),
         "life",
-        gettext_noop("Eigene und geteilte Aufgaben mit Frist und Erinnerung"),
+        gettext_noop(
+            "Sammelbestellungen wie Vereinskleidung oder Festschrift, auch reine Größenabfragen"
+        ),
         default=True,
-    ),
-    Module(
-        "music",
-        gettext_noop("Musik"),
-        "music",
-        gettext_noop("Auftritte, Musiker, Proben, Notenausgabe und Besetzung"),
-        requires=("events", "scores"),
-        org_types=("federation", "club"),
-    ),
-    Module(
-        "scores",
-        gettext_noop("Notenarchiv"),
-        "music",
-        gettext_noop("Notenbestand mit Stücken, Arrangements, Stimmen und Notendateien"),
-        org_types=("federation", "club"),
-    ),
-    Module(
-        "competitions",
-        gettext_noop("Wettbewerbe"),
-        "competitions",
-        gettext_noop("Wettbewerbe mit Wertungen, Ranglisten, Wanderpokalen und Urkunden"),
-        org_types=("federation", "club"),
-    ),
-    Module(
-        "shooting",
-        gettext_noop("Schießsport"),
-        "competitions",
-        gettext_noop("Schießscheiben mit Trefferbild und Fotoauswertung, Vogelschießen"),
-        requires=("competitions",),
-        org_types=("federation", "club"),
-    ),
-    Module(
-        "entries",
-        gettext_noop("Meldungen"),
-        "competitions",
-        gettext_noop("Meldungen an Veranstalter zusammenstellen und abgeben"),
-        org_types=("federation", "club"),
-    ),
-    Module(
-        "calls",
-        gettext_noop("Ausschreibungen"),
-        "competitions",
-        gettext_noop("Ausschreibungen an Untereinheiten, Meldungen bestätigen"),
-        org_types=("federation", "club"),
+        org_types=("club",),
     ),
     Module(
         "circulars",
@@ -211,6 +257,16 @@ MODULES: tuple[Module, ...] = (
         gettext_noop("E-Mails, Serienbriefe und Briefe an Mitglieder"),
         default=True,
         org_types=("federation", "club"),
+    ),
+    Module(
+        "pinboard",
+        gettext_noop("Pinnwand"),
+        "communication",
+        gettext_noop(
+            "Kurze Neuigkeiten mit Foto im Mitgliederbereich und in der App, auf Wunsch mit Push"
+        ),
+        default=True,
+        org_types=("club",),
     ),
     Module(
         "surveys",
@@ -224,16 +280,6 @@ MODULES: tuple[Module, ...] = (
         org_types=("club",),
     ),
     Module(
-        "pinboard",
-        gettext_noop("Pinnwand"),
-        "communication",
-        gettext_noop(
-            "Kurze Neuigkeiten mit Foto im Mitgliederbereich und in der App, auf Wunsch mit Push"
-        ),
-        default=True,
-        org_types=("club",),
-    ),
-    Module(
         "docs",
         gettext_noop("Dokumente"),
         "communication",
@@ -242,29 +288,43 @@ MODULES: tuple[Module, ...] = (
         org_types=("federation", "club"),
     ),
     Module(
+        "website",
+        gettext_noop("Webseite"),
+        "website",
+        gettext_noop("Inhalte und Einrichtung der Vereinswebseite"),
+    ),
+    Module(
         "social",
         gettext_noop("Social Media"),
-        "communication",
+        "website",
         gettext_noop("Beiträge aus Instagram und Facebook übernehmen und auf der Webseite zeigen"),
         requires=("website",),
     ),
     Module(
-        "website",
-        gettext_noop("Webseite"),
-        "communication",
-        gettext_noop("Inhalte und Einrichtung der Vereinswebseite"),
-    ),
-    Module(
         "finance",
         gettext_noop("Kasse"),
-        "admin",
+        "finance",
         gettext_noop("Kassenbuch, Konten, Belege, Abschluss"),
         default=True,
     ),
     Module(
+        "tax",
+        gettext_noop("Steuern & Gemeinnützigkeit"),
+        "finance",
+        gettext_noop("Steuerliche Bereiche in der Kasse, Auswertung nach Bereichen und Rücklagen"),
+        requires=("finance",),
+    ),
+    Module(
+        "donations",
+        gettext_noop("Zuwendungsbestätigungen"),
+        "finance",
+        gettext_noop("Zuwendungen erfassen und Bestätigungen nach amtlichem Muster ausstellen"),
+        requires=("finance",),
+    ),
+    Module(
         "expenses",
         gettext_noop("Auslagen erstatten"),
-        "admin",
+        "finance",
         gettext_noop(
             "Mitglieder melden selbst bezahlte Ausgaben mit Foto des Belegs, die Kasse prüft, "
             "gibt frei und zahlt aus"
@@ -275,71 +335,14 @@ MODULES: tuple[Module, ...] = (
     Module(
         "billing",
         gettext_noop("Beiträge und Rechnungen"),
-        "admin",
+        "finance",
         gettext_noop("Beitragsläufe, Rechnungen, Mahnungen, Lastschrift"),
         default=True,
     ),
     Module(
-        "tax",
-        gettext_noop("Steuern & Gemeinnützigkeit"),
-        "admin",
-        gettext_noop("Steuerliche Bereiche in der Kasse, Auswertung nach Bereichen und Rücklagen"),
-        requires=("finance",),
-    ),
-    Module(
-        "donations",
-        gettext_noop("Zuwendungsbestätigungen"),
-        "admin",
-        gettext_noop("Zuwendungen erfassen und Bestätigungen nach amtlichem Muster ausstellen"),
-        requires=("finance",),
-    ),
-    Module(
-        "material",
-        gettext_noop("Material"),
-        "admin",
-        gettext_noop("Materialbestand, Standorte und Ausleihe"),
-        org_types=("federation", "club"),
-    ),
-    Module(
-        "orders",
-        gettext_noop("Bestellungen"),
-        "admin",
-        gettext_noop(
-            "Sammelbestellungen wie Vereinskleidung oder Festschrift, auch reine Größenabfragen"
-        ),
-        default=True,
-        org_types=("club",),
-    ),
-    Module(
-        "infrastructure",
-        gettext_noop("Räume und Anlagen"),
-        "admin",
-        gettext_noop("Vereinsheim, Schießstand, Plätze und ihre Bereiche"),
-        org_types=("federation", "club"),
-    ),
-    Module(
-        "bookings",
-        gettext_noop("Belegung"),
-        "admin",
-        gettext_noop("Buchungskalender und Anfragen für Material, Räume und Anlagen"),
-        requires_any=("material", "infrastructure"),
-        org_types=("federation", "club"),
-    ),
-    Module(
-        "obligations",
-        gettext_noop("Fristenkalender"),
-        "admin",
-        gettext_noop(
-            "Wiederkehrende Pflichten des Vereins mit Erinnerung, zum Beispiel "
-            "Freistellungsbescheid, Kassenprüfung und Anmeldungen zum Vereinsregister"
-        ),
-        default=True,
-        org_types=("federation", "club"),
-    ),
-    Module(
         "mcp",
         gettext_noop("KI-Assistenten"),
-        "admin",
+        "connections",
         gettext_noop(
             "KI-Assistenten mit HUBIplan verbinden, die Webseite als Entwurf bearbeiten "
             "(nur mit dem Zusatzrecht und Zwei-Faktor-Anmeldung)"
@@ -349,7 +352,7 @@ MODULES: tuple[Module, ...] = (
     Module(
         "api",
         gettext_noop("API für andere Programme"),
-        "admin",
+        "connections",
         gettext_noop(
             "Anderen Programmen, etwa einer Verbandssoftware oder einer eigenen Webseite, "
             "mit einem Schlüssel ausgewählte Daten zum Lesen geben (nur mit dem Zusatzrecht "
