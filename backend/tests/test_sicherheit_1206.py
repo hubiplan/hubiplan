@@ -83,14 +83,19 @@ def test_kaputte_export_zip_schliesst_datei(orgs, monkeypatch):
     with rls_bypass():
         job = _job(orgs["a"], puffer.getvalue(), "export.zip")
     geoeffnet = []
-    original = job.file.storage.open
+    # Der Speicher ist ein LazyObject; an der Klasse des eigentlichen Speichers patchen,
+    # damit das Zurücksetzen nach dem Test sicher klappt.
+    speicher = job.file.storage
+    speicher.open  # noqa: B018 - lädt das LazyObject
+    klasse = type(getattr(speicher, "_wrapped", speicher))
+    original = klasse.open
 
-    def merken(name, mode="rb"):
-        handle = original(name, mode)
+    def merken(self, name, mode="rb"):
+        handle = original(self, name, mode)
         geoeffnet.append(handle)
         return handle
 
-    monkeypatch.setattr(job.file.storage, "open", merken)
+    monkeypatch.setattr(klasse, "open", merken)
     with pytest.raises(load.FileProblem):
         load.open_file(job.file)
     assert geoeffnet and all(handle.closed for handle in geoeffnet)
