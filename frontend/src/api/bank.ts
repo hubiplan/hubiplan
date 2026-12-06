@@ -196,3 +196,23 @@ export const bankAccessApi = {
 }
 
 export type BankLookup = { found: false } | { found: true; name: string; url: string }
+
+/** Plattformverwaltung: Bankenliste der DK für den Adressvorschlag (nie mit Inhalten) */
+export interface PlatformBankList {
+  available: boolean
+  present: boolean
+  loaded_at: string | null
+  banks: number
+  writable: boolean
+  custom_path: boolean
+}
+
+export const platformBankListApi = {
+  state: () => api.get<PlatformBankList>('/api/platform/fints-bankenliste/'),
+  upload: (file: File) => {
+    const form = new FormData()
+    form.append('file', file)
+    return api.post<PlatformBankList>('/api/platform/fints-bankenliste/', form)
+  },
+  remove: () => api.delWith<PlatformBankList>('/api/platform/fints-bankenliste/', {}),
+}

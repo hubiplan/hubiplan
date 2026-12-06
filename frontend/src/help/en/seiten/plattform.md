@@ -55,6 +55,10 @@ In the **Addresses per unit** section of the platform settings you assign furthe
 
 The unit uploads its own icon under Settings › Appearance; without one, HUBIplan uses its coat of arms. Sign-in applies per address. The address must point to the server via DNS. If the server has `HUBIPLAN_ADRESSEN_AUS_LISTE=1` set, it accepts listed addresses without further configuration and obtains the certificate on first access; otherwise the operator must allow them (`DJANGO_ALLOWED_HOSTS`, certificate). Nextcloud, the app connection and federation stay on the main address.
 
+## Bank list for the bank connection
+
+If the bank connection (FinTS) is set up on the server, the platform settings contain the section **Bank list for the bank connection**. There you upload the ZIP file that the Deutsche Kreditwirtschaft sends with the FinTS registration, or the CSV file it contains. HUBIplan checks the file and then shows when it was imported and how many banks have a FinTS address. When a bank access is set up, HUBIplan then suggests the FinTS address for the bank code. When a new version arrives by email, upload it with **Replace bank list**. Uploading and deleting require two-factor sign-in. The list is intended only for the operator: HUBIplan shows it to no one and does not offer it for download.
+
 ## Feedback on the help
 
 Below every guide and page help you find “Did this help?”. The **Help** tab shows the answers per help text, most “No” first, with the sentence about what was missing. Only the help text, language, version, answer, sentence and day are stored, no person and no club. If a sentence does name someone, take it out with **Remove**; the answer still counts.

@@ -18779,3 +18779,35 @@ msgstr "Finances"
 
 msgid "Anbindungen"
 msgstr "Connections"
+
+#: finance/bankenliste.py
+msgid "Die Datei ist zu groß."
+msgstr "The file is too large."
+
+#: finance/bankenliste.py
+msgid "In der ZIP-Datei muss genau eine CSV-Datei mit der Bankenliste liegen."
+msgstr "The ZIP file must contain exactly one CSV file with the bank list."
+
+#: finance/bankenliste.py
+msgid "Die ZIP-Datei lässt sich nicht lesen."
+msgstr "The ZIP file cannot be read."
+
+#: finance/bankenliste.py
+msgid "Das ist keine Bankenliste: Es fehlen die Spalten „BLZ“ und „PIN/TAN-Zugang URL“."
+msgstr "This is not a bank list: the columns “BLZ” and “PIN/TAN-Zugang URL” are missing."
+
+#: finance/bankenliste.py
+msgid "Die Bankenliste enthält keine Bank mit FinTS-Adresse."
+msgstr "The bank list contains no bank with a FinTS address."
+
+#: finance/bankenliste.py
+msgid "Die Bankenliste lässt sich auf dem Server nicht speichern."
+msgstr "The bank list cannot be saved on the server."
+
+#: finance/bankenliste.py
+msgid "Die Bankenliste lässt sich auf dem Server nicht löschen."
+msgstr "The bank list cannot be deleted on the server."
+
+#: finance/bankenliste_views.py
+msgid "Die Bankanbindung ist auf diesem Server nicht eingerichtet."
+msgstr "The bank connection is not set up on this server."

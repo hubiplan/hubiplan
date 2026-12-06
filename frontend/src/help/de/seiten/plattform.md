@@ -55,6 +55,10 @@ Im Abschnitt **Adressen je Einheit** der Plattform-Einstellungen ordnest du weit
 
 Ein eigenes Symbol lädt die Einheit unter Einstellungen › Erscheinungsbild hoch; ohne eigenes nimmt HUBIplan ihr Wappen. Die Anmeldung gilt je Adresse. Die Adresse muss per DNS auf den Server zeigen. Ist auf dem Server `HUBIPLAN_ADRESSEN_AUS_LISTE=1` gesetzt, nimmt er eingetragene Adressen ohne weitere Einstellung an und holt das Zertifikat beim ersten Aufruf; sonst muss der Betrieb sie selbst zulassen (`DJANGO_ALLOWED_HOSTS`, Zertifikat). Nextcloud, App-Verbindung und Verbund bleiben bei der Hauptadresse.
 
+## Bankenliste für die Bankanbindung
+
+Ist die Bankanbindung (FinTS) auf dem Server eingerichtet, steht in den Plattform-Einstellungen der Abschnitt **Bankenliste für die Bankanbindung**. Dort lädst du die ZIP-Datei hoch, die die Deutsche Kreditwirtschaft mit der FinTS-Registrierung schickt, oder die CSV-Datei daraus. HUBIplan prüft die Datei und zeigt danach, wann sie eingespielt wurde und wie viele Banken eine FinTS-Adresse haben. Beim Einrichten eines Bankzugangs schlägt HUBIplan dann die FinTS-Adresse zur Bankleitzahl vor. Kommt eine neue Fassung per Mail, lädst du sie mit **Bankenliste ersetzen** hoch. Hochladen und Löschen verlangen die Zwei-Faktor-Anmeldung. Die Liste ist nur für den Betreiber bestimmt: HUBIplan zeigt sie niemandem und bietet sie nicht zum Herunterladen an.
+
 ## Rückmeldungen zur Hilfe
 
 Unter jeder Anleitung und Seitenhilfe steht „Hat das geholfen?“. Der Reiter **Hilfe** zeigt die Antworten je Hilfetext, die meisten „Nein“ zuerst, mit dem Satz dazu, was gefehlt hat. Gespeichert sind nur Hilfetext, Sprache, Fassung, Antwort, Satz und Tag, keine Person und kein Verein. Nennt ein Satz doch einen Namen, nimmst du ihn mit **Entfernen** heraus; die Antwort bleibt gezählt.

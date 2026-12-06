@@ -47,9 +47,16 @@ in kein Image, in keine Beispieldatei und wird nicht weitergegeben. Jeder Betrei
 seine eigene Fassung. HUBIplan liefert sie nicht aus, sondern beantwortet nur die Frage nach
 einer einzelnen Bankleitzahl (Name und Adresse), und nur für Rollen mit Schreibrecht in der Kasse.
 
-Ablegen: die CSV-Datei aus der ZIP (Semikolon, Windows-1252 oder UTF-8; HUBIplan sucht die
-Spalten „BLZ“ und „PIN/TAN-Zugang URL“ über die Überschrift) in den privaten Datenordner des
-Backends kopieren:
+**Einspielen über die Oberfläche (Hauptweg):** Plattform › Einstellungen › „Bankenliste für die
+Bankanbindung“ (nur sichtbar, wenn die Bankanbindung eingerichtet ist). Dort die ZIP der DK oder
+die CSV daraus hochladen; aus der ZIP liest HUBIplan nur die eine CSV-Datei (Excel und PDF werden
+übergangen), im Speicher und mit Größengrenzen. Die Datei wird vor dem Speichern geprüft; ist sie
+unbrauchbar, bleibt die bisherige Liste. Hochladen und Löschen verlangen einen frischen zweiten
+Faktor und stehen im Protokoll der Plattform (ohne Inhalte). Gespeichert wird im privaten
+Datenordner des Backends.
+
+**Ausweg ohne Oberfläche:** die CSV-Datei (Semikolon, Windows-1252 oder UTF-8; HUBIplan sucht die
+Spalten „BLZ“ und „PIN/TAN-Zugang URL“ über die Überschrift) direkt in den Datenordner kopieren:
 
 ```sh
 docker compose -f docker-compose.server.yml exec -T backend mkdir -p /app/private/fints
@@ -58,8 +65,8 @@ docker compose -f docker-compose.server.yml cp <Bankenliste>.csv backend:/app/pr
 
 Ein anderer Ort lässt sich mit `HUBIPLAN_FINTS_BANKENLISTE=<Pfad im Container>` in der `.env`
 einstellen. Ein Neustart ist nicht nötig: HUBIplan liest die Datei neu, sobald sie sich ändert.
-**Erneuern:** Die DK schickt neue Fassungen per E-Mail; dann die Datei auf dieselbe Weise
-ersetzen. Eine unlesbare Datei stört den Bankzugang nicht, es gibt dann nur keinen Vorschlag
+**Erneuern:** Die DK schickt neue Fassungen per E-Mail; dann mit „Bankenliste ersetzen“ hochladen
+(oder die Datei auf dieselbe Weise ersetzen). Eine unlesbare Datei stört den Bankzugang nicht, es gibt dann nur keinen Vorschlag
 (Hinweis im Protokoll des Backends). Zeilen ohne Bankleitzahl oder ohne PIN/TAN-Adresse werden
 übersprungen, vorgeschlagen werden nur `https://`-Adressen.
 

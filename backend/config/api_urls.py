@@ -57,6 +57,7 @@ from finance import (
     asset_views,
     bank_access_views,
     bank_views,
+    bankenliste_views,
     budget_views,
     cash_audit_views,
     cash_count_views,
@@ -1762,6 +1763,11 @@ urlpatterns = [
         "platform/update/",
         organizations_platform_views.PlatformUpdateView.as_view(),
         name="platform-update",
+    ),
+    path(
+        "platform/fints-bankenliste/",
+        bankenliste_views.PlatformBankListView.as_view(),
+        name="platform-fints-bank-list",
     ),
     path("platform/decoys/", decoy_views.PlatformDecoysView.as_view(), name="platform-decoys"),
     path(

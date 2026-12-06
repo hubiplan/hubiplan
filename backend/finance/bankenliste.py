@@ -132,3 +132,148 @@ def lookup(bank_code: str) -> dict[str, str] | None:
         return None
     name = ", ".join(part for part in (row["name"], row["place"]) if part)
     return {"name": name, "url": url}
+
+
+# --- Einspielen über die Plattformverwaltung (finance/bankenliste_views.py) ---
+
+MAX_UPLOAD = 20 * 1024 * 1024  # ZIP oder CSV, wie hochgeladen
+MAX_CSV = 10 * 1024 * 1024  # die CSV, auch entpackt aus der ZIP
+
+
+class ListError(ValueError):
+    """Unbrauchbare Datei; ``message`` ist für die Oberfläche bestimmt."""
+
+    def __init__(self, message: str):
+        super().__init__(message)
+        self.message = message
+
+
+def csv_from_upload(raw: bytes) -> bytes:
+    """Aus der ZIP der DK nur die eine CSV lesen (im Speicher), sonst die Datei selbst."""
+    import zipfile
+
+    from django.utils.translation import gettext
+
+    if len(raw) > MAX_UPLOAD:
+        raise ListError(gettext("Die Datei ist zu groß."))
+    if not raw.startswith(b"PK\x03\x04"):
+        if len(raw) > MAX_CSV:
+            raise ListError(gettext("Die Datei ist zu groß."))
+        return raw
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            members = [
+                info
+                for info in archive.infolist()
+                if not info.is_dir() and info.filename.lower().endswith(".csv")
+            ]
+            if len(members) != 1:
+                raise ListError(
+                    gettext(
+                        "In der ZIP-Datei muss genau eine CSV-Datei mit der Bankenliste liegen."
+                    )
+                )
+            info = members[0]
+            if info.file_size > MAX_CSV:
+                raise ListError(gettext("Die Datei ist zu groß."))
+            with archive.open(info) as fh:
+                data = fh.read(MAX_CSV + 1)
+    except (zipfile.BadZipFile, RuntimeError, NotImplementedError, EOFError, OSError) as exc:
+        raise ListError(gettext("Die ZIP-Datei lässt sich nicht lesen.")) from exc
+    if len(data) > MAX_CSV:
+        raise ListError(gettext("Die Datei ist zu groß."))
+    return data
+
+
+def check(raw: bytes) -> int:
+    """Wie viele Banken mit FinTS-Adresse die CSV enthält; unbrauchbar: ``ListError``."""
+    from django.utils.translation import gettext
+
+    try:
+        rows = parse(raw)
+    except (ValueError, csv.Error) as exc:
+        raise ListError(
+            gettext(
+                "Das ist keine Bankenliste: Es fehlen die Spalten „BLZ“ und „PIN/TAN-Zugang URL“."
+            )
+        ) from exc
+    if not rows:
+        raise ListError(gettext("Die Bankenliste enthält keine Bank mit FinTS-Adresse."))
+    return len(rows)
+
+
+def writable() -> bool:
+    """Lässt sich die Liste an ``path()`` ablegen (Ordner notfalls anlegen)?"""
+    import os
+
+    folder = path().parent
+    while not folder.exists() and folder != folder.parent:
+        folder = folder.parent
+    return folder.is_dir() and os.access(folder, os.W_OK | os.X_OK)
+
+
+def store(raw: bytes) -> int:
+    """Geprüfte CSV atomar an ``path()`` schreiben; gibt die Zahl der Banken zurück."""
+    import os
+    import tempfile
+
+    from django.utils.translation import gettext
+
+    count = check(raw)
+    file = path()
+    try:
+        file.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=file.parent, prefix=".bankenliste-", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "wb") as fh:
+                fh.write(raw)
+            os.chmod(tmp, 0o640)
+            os.replace(tmp, file)
+        except BaseException:
+            Path(tmp).unlink(missing_ok=True)
+            raise
+    except OSError as exc:
+        log.warning("FinTS-Bankenliste nicht gespeichert: %s", exc)
+        raise ListError(
+            gettext("Die Bankenliste lässt sich auf dem Server nicht speichern.")
+        ) from exc
+    return count
+
+
+def remove() -> bool:
+    from django.utils.translation import gettext
+
+    file = path()
+    try:
+        if not file.exists():
+            return False
+        file.unlink()
+    except OSError as exc:
+        raise ListError(
+            gettext("Die Bankenliste lässt sich auf dem Server nicht löschen.")
+        ) from exc
+    return True
+
+
+def status() -> dict:
+    """Zustand für die Plattformverwaltung, ohne Inhalte der Liste."""
+    import datetime
+
+    from django.utils import timezone
+
+    from .bankweg import fints_available
+
+    file = path()
+    try:
+        stat = file.stat()
+        loaded_at = datetime.datetime.fromtimestamp(stat.st_mtime, tz=datetime.UTC)
+    except OSError:
+        stat, loaded_at = None, None
+    return {
+        "available": fints_available(),
+        "present": stat is not None,
+        "loaded_at": timezone.localtime(loaded_at).isoformat() if loaded_at else None,
+        "banks": len(_rows()) if stat else 0,
+        "writable": writable(),
+        "custom_path": bool(getattr(settings, "FINTS_BANK_LIST", "")),
+    }
