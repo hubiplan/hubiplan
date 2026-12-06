@@ -30,6 +30,15 @@ md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
   return defaultLink(tokens, idx, options, env, self)
 }
 
+/**
+ * Von der Einheit gewählte Bezeichnungen (Vereinsbegriffe, Menübereiche) als reinen Text in
+ * den Hilfetext setzen: Markdown-Zeichen darin wirken nicht, eingeschleuste Links oder
+ * Überschriften gibt es so nicht (Sicherheitsprüfung 06.12.2026, L-05).
+ */
+export function escapeMarkdown(value: string): string {
+  return value.replace(/[\\`*_[\]()<>!#|~{}]/g, '\\$&').replace(/\n/g, ' ')
+}
+
 /** Markdown in HTML (für Tests und die Anzeige). */
 export function renderHelp(body: string): string {
   return md.render(body)

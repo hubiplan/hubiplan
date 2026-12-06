@@ -58,9 +58,10 @@ PURPOSES = {
     "meta": "Zugänge zu Facebook/Instagram (App-Geheimnis, Seiten-Token)",
 }
 PREFIX2 = "enc2:"
-# Stufe 1 (diese Fassung): enc2 lesen, weiter enc1 schreiben, damit der Rückweg auf die vorige
-# Fassung offen bleibt. Stufe 2 schaltet das Schreiben um und schlüsselt den Bestand um.
-WRITE_PURPOSE_KEYS = False
+# Stufe 1 (2026.11.1): enc2 lesen, weiter enc1 schreiben. Stufe 2 (diese Fassung, Sicherheits-
+# prüfung 06.12.2026, M-01): enc2 schreiben, Bestand umschlüsseln (Migration accounts 0022).
+# Stufe 3 (eine Fassung später, Rückweg auf 2026.11.1 bleibt so offen): enc1 nicht mehr lesen.
+WRITE_PURPOSE_KEYS = True
 
 
 @lru_cache(maxsize=16)
@@ -138,7 +139,15 @@ def rotate(value: str, *, purpose: str) -> str:
         if stored != purpose:
             raise ImproperlyConfigured("Geheimnis gehört zu einem anderen Zweck.")
         return f"{PREFIX2}{purpose}:" + purpose_fernet(purpose).rotate(token.encode()).decode()
+    if WRITE_PURPOSE_KEYS:
+        # Altes enc1 gleich in den Schlüssel seines Zwecks umschlüsseln
+        return encrypt(decrypt(value, purpose=purpose), purpose=purpose)
     return PREFIX + fernet().rotate(value[len(PREFIX) :].encode()).decode()
+
+
+def is_legacy(value: str) -> bool:
+    """Noch mit dem gemeinsamen Schlüssel (enc1) gespeichert?"""
+    return isinstance(value, str) and value.startswith(PREFIX)
 
 
 # Felder in Authenticator.data, die Geheimnisse enthalten

@@ -191,8 +191,8 @@ class TestVerbinden:
             assert feed.status == "ok" and feed.account_name == "verein_a"
             assert feed.account_id == "17841" and feed.config_id == "987654"
             # Geheimnis und Zugang verschlüsselt
-            assert feed.app_secret.startswith("enc1:") and "geheim" not in feed.app_secret
-            assert feed.access_token.startswith("enc1:") and social.token(feed) == "SUAT"
+            assert feed.app_secret.startswith("enc2:meta:") and "geheim" not in feed.app_secret
+            assert feed.access_token.startswith("enc2:meta:") and social.token(feed) == "SUAT"
             assert feed.token_expires_at is None
             assert SocialPost.objects.filter(feed=feed).count() == 2
         data = c.get(url(setup["org"])).json()

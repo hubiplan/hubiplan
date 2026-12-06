@@ -205,10 +205,15 @@ class SafeFileMiddleware:
                 response.setdefault("X-Content-Type-Options", "nosniff")
             return response
         ctype = inline_type(response.get("Content-Type"))
-        if ctype is None and not disposition.lower().startswith("attachment"):
-            response["Content-Disposition"] = "attachment" + disposition[len("inline") :]
-            if not disposition:
-                response["Content-Disposition"] = "attachment"
+        stripped = disposition.strip()
+        if ctype is None and not stripped.lower().startswith("attachment"):
+            # Nur ein vorangestelltes „inline“ ersetzen; sonst „attachment; “ davor
+            # (Sicherheitsprüfung 06.12.2026, L-01)
+            if stripped.lower().startswith("inline"):
+                stripped = stripped[len("inline") :].lstrip(" ;")
+            response["Content-Disposition"] = (
+                f"attachment; {stripped}" if stripped else "attachment"
+            )
         if ctype != "application/pdf":
             response["Content-Security-Policy"] = SANDBOX_CSP
         response.setdefault("X-Content-Type-Options", "nosniff")

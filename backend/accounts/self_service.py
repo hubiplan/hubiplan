@@ -201,10 +201,9 @@ class EmailChangeView(APIView):
             raise serializers.ValidationError(
                 {"email": gettext("Das ist schon deine Anmelde-E-Mail.")}
             )
-        if User.objects.filter(email__iexact=new).exists():
-            raise serializers.ValidationError(
-                {"email": gettext("Diese E-Mail-Adresse gehört schon zu einem anderen Konto.")}
-            )
+        # Ob die Adresse schon zu einem anderen Konto gehört, erfährt erst, wer den Link an
+        # diese Adresse einlöst (EmailConfirmView): Sonst ließe sich hier von jedem Konto aus
+        # abfragen, wer bei dieser Instanz angemeldet ist (Sicherheitsprüfung 06.12.2026, L-04).
         # Ohne Passwort bestätigt auch die bisherige Adresse: Eine übernommene Sitzung
         # allein reicht so nicht, um das Konto umzulenken (Gesamtaudit 05.11. GA-10).
         request_email_change(user, new, confirm_old=not user.has_usable_password())

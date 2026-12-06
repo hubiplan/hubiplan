@@ -277,34 +277,52 @@ class Files:
         return content
 
 
+def _json_from_zip(archive) -> bytes:
+    if dump.JSON_NAME not in archive.namelist():
+        raise FileProblem(f"In der ZIP-Datei fehlt {dump.JSON_NAME}.")
+    info = archive.getinfo(dump.JSON_NAME)
+    if info.file_size > MAX_JSON_BYTES:
+        raise FileProblem("Die Exportdatei ist zu groß.")
+    try:
+        with archive.open(dump.JSON_NAME) as handle:
+            raw = handle.read(MAX_JSON_BYTES + 1)
+    except ZIP_FEHLER as exc:
+        raise FileProblem("Die ZIP-Datei ist beschädigt.") from exc
+    if len(raw) > MAX_JSON_BYTES:
+        raise FileProblem("Die Exportdatei ist zu groß.")
+    return raw
+
+
 def open_file(fieldfile) -> tuple[dict, Files]:
     with fieldfile.open("rb") as handle:
         magic = handle.read(2)
-    archive = None
-    if magic == b"PK":
-        try:
-            # Direkt aus dem Speicher lesen (blockweise entschlüsselt, mit Springen),
-            # nicht die ganze ZIP-Datei in den Arbeitsspeicher
-            archive = zipfile.ZipFile(fieldfile.storage.open(fieldfile.name, "rb"))
-        except ZIP_FEHLER as exc:
-            raise FileProblem("Die ZIP-Datei ist beschädigt.") from exc
-        if dump.JSON_NAME not in archive.namelist():
-            raise FileProblem(f"In der ZIP-Datei fehlt {dump.JSON_NAME}.")
-        info = archive.getinfo(dump.JSON_NAME)
-        if info.file_size > MAX_JSON_BYTES:
-            raise FileProblem("Die Exportdatei ist zu groß.")
-        try:
-            with archive.open(dump.JSON_NAME) as handle:
-                raw = handle.read(MAX_JSON_BYTES + 1)
-        except ZIP_FEHLER as exc:
-            raise FileProblem("Die ZIP-Datei ist beschädigt.") from exc
-        if len(raw) > MAX_JSON_BYTES:
-            raise FileProblem("Die Exportdatei ist zu groß.")
-    else:
+    if magic != b"PK":
         if fieldfile.size > MAX_JSON_BYTES:
             raise FileProblem("Die Exportdatei ist zu groß.")
         with fieldfile.open("rb") as handle:
             raw = handle.read()
+        return _parse(raw), Files(None)
+    # Direkt aus dem Speicher lesen (blockweise entschlüsselt, mit Springen),
+    # nicht die ganze ZIP-Datei in den Arbeitsspeicher
+    stored = fieldfile.storage.open(fieldfile.name, "rb")
+    files = None
+    try:
+        try:
+            files = Files(zipfile.ZipFile(stored))
+        except ZIP_FEHLER as exc:
+            raise FileProblem("Die ZIP-Datei ist beschädigt.") from exc
+        return _parse(_json_from_zip(files.archive)), files
+    except BaseException:
+        # Bei jedem Fehler Archiv und Datei darunter schließen (Sicherheitsprüfung
+        # 06.12.2026, L-02)
+        if files is not None:
+            files.close()
+        else:
+            stored.close()
+        raise
+
+
+def _parse(raw: bytes) -> dict:
     try:
         doc = json.loads(raw.decode("utf-8-sig"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -321,7 +339,7 @@ def open_file(fieldfile) -> tuple[dict, Files]:
         "permissions_schema", 1
     ) not in (1, 2):
         raise FileProblem(gettext("Das Rechteformat der Exportdatei wird nicht unterstützt."))
-    return doc, Files(archive)
+    return doc
 
 
 ADDRESS_LABELS = {"street": "Straße", "postal_code": "PLZ", "city": "Ort"}

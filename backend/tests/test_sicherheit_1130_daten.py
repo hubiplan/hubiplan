@@ -82,3 +82,41 @@ def test_postausgang_leert_betreff_und_antwort_an(orgs):
     assert frisch.subject == "Rechnung für Erika Muster"
     # Ein zweiter Lauf fasst die geleerte Mail nicht mehr an
     assert purge_sent() == 0
+
+
+@pytest.mark.django_db
+def test_zwei_zeilen_desselben_modells_in_einer_abfrage(orgs):
+    """Sicherheitsprüfung 06.12.2026, M-02: Holt eine Abfrage dasselbe Modell zweimal (etwa per
+    select_related auf sich selbst), wandelt Django erst beide Zeilen um und baut danach die
+    Objekte. Auch der Wert der ersten Zeile wird geprüft."""
+    erika = make_member(orgs["c"], "Erika", "Muster")
+    anna = make_member(orgs["a"], "Anna", "Bund")
+    with rls_bypass():
+        fremd = ContactDetails.objects.get(person=erika.person)
+        ziel = ContactDetails.objects.get(person=anna.person)
+    with connection.cursor() as cursor:
+        cursor.execute(
+            "UPDATE members_contactdetails SET street = "
+            "(SELECT street FROM members_contactdetails WHERE id = %s) WHERE id = %s",
+            [fremd.pk, ziel.pk],
+        )
+    fields = ContactDetails._meta.concrete_fields
+    names = [f.attname for f in fields]
+    zeilen = []
+    with connection.cursor() as cursor:
+        for pk in (ziel.pk, fremd.pk):
+            # Spaltennamen kommen aus dem Modell
+            sql = f"SELECT {', '.join(names)} FROM members_contactdetails WHERE id = %s"  # noqa: S608
+            cursor.execute(sql, [pk])
+            zeilen.append(cursor.fetchone())
+    with rls_bypass():
+        umgewandelt = [
+            [
+                f.from_db_value(v, None, connection) if hasattr(f, "from_db_value") else v
+                for f, v in zip(fields, zeile, strict=True)
+            ]
+            for zeile in zeilen
+        ]
+        gebaut = [ContactDetails.from_db("default", names, werte) for werte in umgewandelt]
+    assert gebaut[0].street == ""
+    assert gebaut[1].street == "Lindenweg 4"

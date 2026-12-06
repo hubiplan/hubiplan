@@ -36,6 +36,7 @@ from django.utils import timezone
 from django.utils.translation import gettext
 
 from access.permissions import is_platform_admin
+from accounts.mfa_policy import has_mfa
 from accounts.step_up import check_second_factor, record
 from core.i18n import date_text, language_of, user_language
 from organizations.models import PlatformSettings
@@ -257,6 +258,11 @@ def issue(
         )
     _ensure_fresh(request, user, password, code)
     auth = session_auth(request)
+    # Ein zweiter Faktor zählt nur, solange er selbst frisch ist. Sonst hätte eine nur mit
+    # Passwort erneuerte Sitzung den Faktor einer alten Anmeldung weitergegeben
+    # (Sicherheitsprüfung 06.12.2026, H-02).
+    if auth["mfa_time"] < time.time() - FRESH_SECONDS:
+        auth["amr"] = [m for m in auth["amr"] if m != "mfa"]
     ident = identity.identity()
     now = int(time.time())
     assertion = {
@@ -416,7 +422,10 @@ def complete_login(checked: dict):
         raise PermissionDenied(
             gettext("Für dieses Konto ist die Anmeldung über eine andere Instanz gesperrt.")
         )
-    if _uses_mfa(user) and "mfa" not in (data.get("amr") or []):
+    # Jeder zweite Faktor zählt, auch ein Passkey: Ein Konto, das sich hier nur mit Passkey
+    # anmeldet, wäre sonst über die andere Instanz mit Passwort allein erreichbar
+    # (Sicherheitsprüfung 06.12.2026, H-02).
+    if has_mfa(user) and "mfa" not in (data.get("amr") or []):
         raise PermissionDenied(
             gettext(
                 "Dieses Konto nutzt hier die Zwei-Faktor-Anmeldung. Bitte auf der "

@@ -1,7 +1,7 @@
 """Schlüssel je Zweck für Geheimnisse mit dem MFA-Schlüssel (Gesamtaudit 15.11., OPS-18).
 
-Stufe 1: Die Fassung liest enc1 (bisher) und enc2 (je Zweck), schreibt aber weiter enc1, damit
-der Rückweg auf die vorige Fassung offen bleibt. Erfundene Werte.
+Stufe 2 (Sicherheitsprüfung 06.12.2026, M-01): Die Fassung schreibt enc2 (je Zweck) und
+schlüsselt den Bestand um; enc1 liest sie noch (Rückweg). Erfundene Werte.
 """
 
 import ast
@@ -16,11 +16,59 @@ BACKEND = Path(__file__).resolve().parent.parent
 FUNCS = {"encrypt", "decrypt", "ensure_encrypted", "rotate"}
 
 
-def test_stufe_1_schreibt_weiter_enc1():
-    assert mfa.WRITE_PURPOSE_KEYS is False
+def test_stufe_2_schreibt_enc2():
+    assert mfa.WRITE_PURPOSE_KEYS is True
     value = mfa.encrypt("geheim", purpose="nextcloud")
-    assert value.startswith("enc1:")
+    assert value.startswith("enc2:nextcloud:")
     assert mfa.decrypt(value, purpose="nextcloud") == "geheim"
+
+
+def test_enc1_bleibt_lesbar_und_wird_umgeschluesselt(monkeypatch):
+    monkeypatch.setattr(mfa, "WRITE_PURPOSE_KEYS", False)
+    alt = mfa.encrypt("geheim", purpose="kalender")
+    monkeypatch.setattr(mfa, "WRITE_PURPOSE_KEYS", True)
+    assert alt.startswith("enc1:") and mfa.is_legacy(alt)
+    assert mfa.decrypt(alt, purpose="kalender") == "geheim"
+    neu = mfa.rotate(alt, purpose="kalender")
+    assert neu.startswith("enc2:kalender:")
+    assert mfa.decrypt(neu, purpose="kalender") == "geheim"
+
+
+@pytest.mark.django_db
+def test_bestand_umschluesseln(monkeypatch):
+    """Migration accounts 0022: enc1 aus 2FA und Fremdkalendern wird enc2."""
+    from allauth.mfa.models import Authenticator
+    from allauth.mfa.totp.internal.auth import TOTP
+    from django.apps import apps
+    from django.db import transaction
+
+    from accounts.zweckschluessel import umschluesseln
+    from core.tenancy import rls_bypass
+    from events.models import ExternalCalendar
+
+    from .factories import make_org, make_user
+
+    monkeypatch.setattr(mfa, "WRITE_PURPOSE_KEYS", False)
+    user = make_user("zweck@example.org")
+    TOTP.activate(user, "JBSWY3DPEHPK3PXP")
+    org = make_org("Musterverein Zweck")
+    with rls_bypass():
+        cal = ExternalCalendar.objects.create(
+            organization=org,
+            name="Muster",
+            kind=ExternalCalendar.Kind.choices[0][0],
+            token=mfa.encrypt("tok", purpose="kalender"),
+        )
+    monkeypatch.setattr(mfa, "WRITE_PURPOSE_KEYS", True)
+    with transaction.atomic(), rls_bypass():
+        assert umschluesseln(apps.get_model, nur_alte=True) >= 2
+        assert umschluesseln(apps.get_model, nur_alte=True) == 0
+        cal.refresh_from_db()
+    secret = Authenticator.objects.get(user=user, type="totp").data["secret"]
+    assert secret.startswith("enc2:mfa:")
+    assert mfa.decrypt(secret, purpose="mfa") == "JBSWY3DPEHPK3PXP"
+    assert cal.token.startswith("enc2:kalender:")
+    assert mfa.decrypt(cal.token, purpose="kalender") == "tok"
 
 
 def test_enc2_nur_fuer_den_eigenen_zweck(monkeypatch):

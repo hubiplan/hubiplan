@@ -273,6 +273,14 @@ pruefe "  Anzeige „läuft“ beendet" "$([ -e "$T/auftrag/auftrag.laeuft" ] &&
 pruefe "  im Protokoll" "$(tail -n1 "$ZIEL.protokoll" | cut -d ' ' -f 3-)" "2027.1.2 selbstupdate abgebrochen"
 bash "$QUELLE_SKRIPT" "$ZIEL" > /dev/null 2>&1 || true
 pruefe "  nur einmal gemeldet" "$(grep -c abgebrochen "$ZIEL.protokoll")" 1
+# M-03 (Sicherheitsprüfung 06.12.2026): Ein schon wartender Auftrag läuft nicht im selben Lauf
+rm -f "$T/auftrag/ergebnis"
+echo version=2027.1.2 > "$T/auftrag.root/auftrag.laeuft"
+echo version=2027.1.2 > "$T/auftrag/auftrag"
+bash "$QUELLE_SKRIPT" "$ZIEL" > /dev/null 2>&1 || true
+pruefe "abgebrochener Lauf mit neuem Auftrag gemeldet" "$(status)" fehler
+pruefe "  neuer Auftrag wartet" "$([ -f "$T/auftrag/auftrag" ] && echo ja || echo nein)" ja
+rm -f "$T/auftrag/auftrag"
 
 # INFRA-M1 (Sicherheitsprüfung 04.12.2026): Ordner statt Datei im Auftragsordner blockieren
 # das Selbstupdate nicht dauerhaft
