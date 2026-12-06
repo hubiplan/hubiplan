@@ -31,6 +31,9 @@ export function BookingRulesCard({
     horizon_days: 365,
     website: 'off' as 'off' | 'busy' | 'titles',
     portal: false,
+    portal_instant: false,
+    portal_max_hours: 0,
+    portal_max_open: 2,
     price: '',
     price_unit: 'booking' as 'booking' | 'day' | 'hour',
     ...(item.booking_rules ?? {}),
@@ -96,6 +99,46 @@ export function BookingRulesCard({
                   />{' '}
                   {t('Mitglieder dürfen im Mitgliederbereich anfragen')}
                 </label>
+                {rules.portal && (
+                  <>
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={rules.portal_instant}
+                        onChange={(e) => setRules({ ...rules, portal_instant: e.target.checked })}
+                      />{' '}
+                      {t('Mitglieder buchen freie Zeiten sofort, ohne Freigabe')}
+                    </label>
+                    {rules.portal_instant && (
+                      <div className="booking-times">
+                        <label className="field">
+                          <span>{t('Höchstens Stunden je Buchung (0 = ohne Grenze)')}</span>
+                          <input
+                            type="number"
+                            min={0}
+                            max={1440}
+                            value={rules.portal_max_hours}
+                            onChange={(e) =>
+                              setRules({ ...rules, portal_max_hours: Number(e.target.value) })
+                            }
+                          />
+                        </label>
+                        <label className="field">
+                          <span>{t('Höchstens kommende Buchungen je Mitglied')}</span>
+                          <input
+                            type="number"
+                            min={1}
+                            max={50}
+                            value={rules.portal_max_open}
+                            onChange={(e) =>
+                              setRules({ ...rules, portal_max_open: Number(e.target.value) })
+                            }
+                          />
+                        </label>
+                      </div>
+                    )}
+                  </>
+                )}
                 <div className="booking-times">
                   <label className="field">
                     <span>{t('Rüstzeit vorher (Minuten)')}</span>

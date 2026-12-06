@@ -15,6 +15,12 @@ DEFAULTS = {
     "website": "off",
     # Mitglieder dürfen im Mitgliederbereich (Portal) anfragen
     "portal": False,
+    # Mitglieder buchen freie Zeiten sofort, ohne Freigabe der Verwaltung
+    "portal_instant": False,
+    # Sofortbuchung: höchstens so viele Stunden je Buchung (0 = ohne Grenze)
+    "portal_max_hours": 0,
+    # Sofortbuchung: höchstens so viele kommende Buchungen je Mitglied und Objekt
+    "portal_max_open": 2,
     # Mietpreis als Vorschlag für „Rechnung anlegen“ ("" = keiner): je Buchung, Tag oder Stunde
     "price": "",
     "price_unit": "booking",
@@ -41,6 +47,11 @@ class RulesInput(serializers.Serializer):
         choices=["off", "busy", "titles"], required=False, default="off"
     )
     portal = serializers.BooleanField(required=False, default=False)
+    portal_instant = serializers.BooleanField(required=False, default=False)
+    portal_max_hours = serializers.IntegerField(
+        min_value=0, max_value=1440, required=False, default=0
+    )
+    portal_max_open = serializers.IntegerField(min_value=1, max_value=50, required=False, default=2)
     price = serializers.DecimalField(
         max_digits=9, decimal_places=2, min_value=0, required=False, allow_null=True
     )
@@ -51,6 +62,9 @@ class RulesInput(serializers.Serializer):
     def validate(self, data):
         if data["buffer_before"] % 5 or data["buffer_after"] % 5:
             raise serializers.ValidationError(_("Rüstzeiten bitte in Schritten von 5 Minuten."))
+        # Sofort buchen gibt es nur, wenn Mitglieder überhaupt buchen dürfen
+        if not data["portal"]:
+            data["portal_instant"] = False
         # Als Text speichern (JSON); leer = kein Mietpreis
         price = data.get("price")
         data["price"] = "" if price is None else str(price)

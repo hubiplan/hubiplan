@@ -11515,5 +11515,12 @@
   "Weicht nur auf dieser Seite ab. Kopf, Menü und Fuß bleiben wie auf der ganzen Webseite.": "Differs only on this page. Header, menu and footer stay as on the whole website.",
   "Aus eigenem Design übernehmen": "Take from own design",
   "Noch keine eigenen Designs.": "No own designs yet.",
-  "Wie die Webseite": "Like the website"
+  "Wie die Webseite": "Like the website",
+  "Jetzt buchen": "Book now",
+  "Mitglieder buchen freie Zeiten sofort, ohne Freigabe": "Members book free times straight away, without approval",
+  "Höchstens Stunden je Buchung (0 = ohne Grenze)": "Maximum hours per booking (0 = no limit)",
+  "Höchstens kommende Buchungen je Mitglied": "Maximum upcoming bookings per member",
+  "Freie Zeiten buchst du hier sofort, höchstens {n} Stunden am Stück.": "You book free times here straight away, for at most {n} hours at a time.",
+  "Freie Zeiten buchst du hier sofort.": "You book free times here straight away.",
+  "Gebucht. Die Zeit ist für dich belegt.": "Booked. The time is reserved for you."
 }

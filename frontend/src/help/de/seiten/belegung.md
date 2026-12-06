@@ -70,6 +70,13 @@ auf seiner Detailseite **Verbindlich buchen**. Das öffnet die Buchung mit diese
 Auf der Webseite: Unter **Buchungskalender** wählst du je Objekt, ob die Webseite im Bereich „Belegung“ nichts, nur belegte Zeiten oder bei öffentlichen Buchungen auch den Zweck zeigt. Den Bereich schaltest du unter Webseite › Menü und Seiten ein.
 
 Anfragen aus dem Mitgliederbereich: Mit **Mitglieder dürfen im Mitgliederbereich anfragen**
-erscheint ein Objekt in Mein Bereich auf der Kachel Belegung. Solche Anfragen brauchen immer eine Freigabe.
+erscheint ein Objekt in Mein Bereich auf der Kachel Belegung. Solche Anfragen brauchen eine Freigabe.
+
+Sofort buchen: Mit **Mitglieder buchen freie Zeiten sofort, ohne Freigabe** belegen Mitglieder
+eine freie Zeit gleich selbst, etwa einen Tennisplatz, eine Bahn oder den Schießstand. Ist die
+Zeit schon belegt, lehnt HUBIplan die Buchung ab. Damit niemand ein Objekt für sich reserviert,
+legst du fest, wie viele Stunden eine Buchung höchstens dauert (0 = ohne Grenze) und wie viele
+kommende Buchungen ein Mitglied je Objekt höchstens hat. Wie weit im Voraus gebucht werden
+kann, steht unter **Buchbar bis (Tage im Voraus)**.
 Wer eine Anfrage oder Buchung gestellt hat, bekommt eine E-Mail, wenn jemand anderes sie
 bestätigt, ablehnt oder storniert.

@@ -1,4 +1,4 @@
-// Belegung im Mitgliederbereich: belegte Zeiten ansehen, Anfragen stellen und stornieren.
+// Belegung im Mitgliederbereich: belegte Zeiten ansehen, anfragen oder sofort buchen, stornieren.
 import { useState } from 'react'
 import { portalBookingApi } from '../../api/bookings.ts'
 import type { PortalOwnBooking } from '../../api/bookings.ts'
@@ -54,12 +54,13 @@ export function PortalBookings({ accessId }: { accessId: number }) {
   const [form, setForm] = useState(empty)
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState<string | null>(null)
-  const [sent, setSent] = useState(false)
+  const [sent, setSent] = useState<'requested' | 'confirmed' | null>(null)
   if (error) return <LoadError message={error} onRetry={reload} />
   if (!data) return <Loading />
   if (data.items.length === 0)
     return <p className="muted">{t('Zurzeit lassen sich hier keine Objekte anfragen.')}</p>
   const item = form.item || data.items[0].id
+  const chosen = data.items.find((i) => i.id === item) ?? data.items[0]
   const cancel = async (booking: PortalOwnBooking) => {
     setBusy(true)
     setFailure(null)
@@ -110,9 +111,9 @@ export function PortalBookings({ accessId }: { accessId: number }) {
           e.preventDefault()
           setBusy(true)
           setFailure(null)
-          setSent(false)
+          setSent(null)
           try {
-            await portalBookingApi.request(accessId, {
+            const saved = await portalBookingApi.request(accessId, {
               item,
               title: form.title,
               note: form.note,
@@ -123,7 +124,7 @@ export function PortalBookings({ accessId }: { accessId: number }) {
                 : `${form.ends_at}:00`,
             })
             setForm(empty)
-            setSent(true)
+            setSent(saved.status === 'confirmed' ? 'confirmed' : 'requested')
             await reload()
           } catch (err) {
             setFailure(errorMessage(err))
@@ -132,9 +133,15 @@ export function PortalBookings({ accessId }: { accessId: number }) {
           }
         }}
       >
-        <h2>{t('Anfrage stellen')}</h2>
+        <h2>{chosen.instant ? t('Buchen') : t('Anfrage stellen')}</h2>
         <p className="muted">
-          {t('Die Verwaltung bestätigt deine Anfrage oder lehnt sie ab; du bekommst eine E-Mail.')}
+          {chosen.instant
+            ? chosen.max_hours
+              ? t('Freie Zeiten buchst du hier sofort, höchstens {n} Stunden am Stück.', {
+                  n: chosen.max_hours,
+                })
+              : t('Freie Zeiten buchst du hier sofort.')
+            : t('Die Verwaltung bestätigt deine Anfrage oder lehnt sie ab; du bekommst eine E-Mail.')}
         </p>
         <fieldset disabled={busy}>
           <label className="field">
@@ -196,10 +203,11 @@ export function PortalBookings({ accessId }: { accessId: number }) {
             />
           </label>
           <button className="button button-primary" type="submit">
-            {t('Anfrage senden')}
+            {chosen.instant ? t('Jetzt buchen') : t('Anfrage senden')}
           </button>
         </fieldset>
-        {sent && <p role="status">{t('Deine Anfrage ist eingegangen.')}</p>}
+        {sent === 'requested' && <p role="status">{t('Deine Anfrage ist eingegangen.')}</p>}
+        {sent === 'confirmed' && <p role="status">{t('Gebucht. Die Zeit ist für dich belegt.')}</p>}
         {failure && <p role="alert">{failure}</p>}
       </form>
       <section className="card">

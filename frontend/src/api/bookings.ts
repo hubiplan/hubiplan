@@ -9,6 +9,12 @@ export interface BookingRules {
   horizon_days: number
   website: 'off' | 'busy' | 'titles'
   portal?: boolean
+  /** Mitglieder buchen freie Zeiten sofort, ohne Freigabe */
+  portal_instant?: boolean
+  /** Sofortbuchung: höchstens so viele Stunden je Buchung (0 = ohne Grenze) */
+  portal_max_hours?: number
+  /** Sofortbuchung: höchstens so viele kommende Buchungen je Mitglied und Objekt */
+  portal_max_open?: number
   /** Mietpreis als Vorschlag für Rechnungen ("" = keiner) */
   price?: string
   price_unit?: 'booking' | 'day' | 'hour'
@@ -136,6 +142,10 @@ export interface PortalBookingItem {
   title: string
   facility: number | null
   horizon_days: number
+  /** freie Zeiten sofort buchen statt anfragen */
+  instant: boolean
+  /** höchstens so viele Stunden je Sofortbuchung (0 = ohne Grenze) */
+  max_hours: number
 }
 
 export interface PortalBusy {

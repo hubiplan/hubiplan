@@ -18769,3 +18769,13 @@ msgstr "Finances"
 
 msgid "Anbindungen"
 msgstr "Connections"
+
+msgid "Eine Buchung dauert hier höchstens {n} Stunden."
+msgstr "A booking here lasts at most {n} hours."
+
+msgid ""
+"Du hast für dieses Objekt schon {n} kommende Buchungen. Eine neue geht, wenn "
+"eine vorbei oder storniert ist."
+msgstr ""
+"You already have {n} upcoming bookings for this item. A new one is possible "
+"once one is over or cancelled."

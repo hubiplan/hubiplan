@@ -1,8 +1,14 @@
-"""Anfragen von Mitgliedern im Mitgliederbereich (konzepte/infrastruktur.md, Schritt 5).
+"""Anfragen und Sofortbuchungen von Mitgliedern im Mitgliederbereich (konzepte/infrastruktur.md,
+Schritt 5).
 
 Mitglieder ohne Verwaltungsrecht sehen nur Objekte mit ``booking_rules.portal``, deren
 belegte Zeiten (ohne Zweck fremder Buchungen) und ihre eigenen Anfragen. Eine Anfrage
 blockiert nichts, bis die Verwaltung sie bestätigt; dann prüft die Datenbank Überschneidungen.
+
+Mit ``booking_rules.portal_instant`` bucht das Mitglied eine freie Zeit sofort (Platz, Bahn,
+Halle): Die Buchung ist gleich bestätigt, eine Überschneidung weist die Datenbank ab (409).
+Grenzen: Dauer je Buchung (``portal_max_hours``) und kommende Buchungen je Mitglied und Objekt
+(``portal_max_open``), damit niemand ein Objekt für sich reserviert.
 """
 
 from __future__ import annotations
@@ -146,6 +152,8 @@ class ListView(Base):
                         "title": i.title,
                         "facility": i.facility_id,
                         "horizon_days": rules_of(i)["horizon_days"],
+                        "instant": bool(rules_of(i)["portal_instant"]),
+                        "max_hours": rules_of(i)["portal_max_hours"],
                     }
                     for i in items
                 ],
@@ -186,7 +194,26 @@ class ListView(Base):
             raise ValidationError(
                 {"starts_at": _("So weit im Voraus ist dieses Objekt nicht buchbar.")}
             )
-        if self.own().filter(status=Booking.Status.REQUESTED).count() >= 20:
+        rules = rules_of(item)
+        instant = bool(rules["portal_instant"])
+        if instant:
+            hours = rules["portal_max_hours"]
+            if hours and end - start > datetime.timedelta(hours=hours):
+                message = _("Eine Buchung dauert hier höchstens {n} Stunden.").format(n=hours)
+                raise ValidationError({"ends_at": message})
+            coming = (
+                self.own()
+                .filter(item=item, status=Booking.Status.CONFIRMED, ends_at__gt=now)
+                .count()
+            )
+            if coming >= rules["portal_max_open"]:
+                raise ValidationError(
+                    _(
+                        "Du hast für dieses Objekt schon {n} kommende Buchungen. "
+                        "Eine neue geht, wenn eine vorbei oder storniert ist."
+                    ).format(n=coming)
+                )
+        elif self.own().filter(status=Booking.Status.REQUESTED).count() >= 20:
             raise ValidationError(_("Du hast schon 20 offene Anfragen."))
         booking = Booking.objects.create(
             organization=self.org,
@@ -196,11 +223,20 @@ class ListView(Base):
             starts_at=start,
             ends_at=end,
             all_day=data["all_day"],
-            status=Booking.Status.REQUESTED,
+            status=Booking.Status.CONFIRMED if instant else Booking.Status.REQUESTED,
             visibility=Booking.Visibility.MEMBERS,
             booked_by=request.user,
         )
-        services.rebuild(booking)
+        # Sofortbuchung belegt die Zeit gleich. Ist sie schon belegt, bleibt nichts gespeichert;
+        # das Mitglied erfährt nur das, nicht wessen Buchung es ist.
+        try:
+            with transaction.atomic():
+                services.rebuild(booking)
+        except services.Conflict:
+            transaction.set_rollback(True)
+            return Response(
+                {"detail": _("Das Objekt ist in dieser Zeit schon belegt.")}, status=409
+            )
         booking.item = item
         return Response(own_data(booking), status=201)
 
