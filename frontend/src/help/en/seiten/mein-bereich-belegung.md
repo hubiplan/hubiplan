@@ -10,6 +10,7 @@ from the members' area is booked. Other people's bookings only appear as "Booked
 
 Under **Make a request** you choose the item, the purpose and the time and send it with
 **Send request**. The managers confirm or reject it; you then receive an email.
+
 Some items, such as a court or a lane, you book straight away: the section is then called
 **Book** and the button **Book now**. If the time is free, it is yours at once. The club can
 limit how long a booking lasts and how many upcoming bookings you hold. Under

@@ -68,6 +68,8 @@ exactly that date is booked.
 
 On the website: Under **Booking calendar** you choose per item whether the “Bookings” section of the website shows nothing, only booked times or, for public bookings, also the purpose. Switch the section on under Website › Menu and pages.
 
+## Booking in the members' area
+
 Requests from the members' area: With **Members may send requests from the members' area** an
 item appears in My area on the Bookings tile. Such requests need approval.
 

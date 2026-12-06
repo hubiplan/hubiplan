@@ -69,6 +69,8 @@ auf seiner Detailseite **Verbindlich buchen**. Das öffnet die Buchung mit diese
 
 Auf der Webseite: Unter **Buchungskalender** wählst du je Objekt, ob die Webseite im Bereich „Belegung“ nichts, nur belegte Zeiten oder bei öffentlichen Buchungen auch den Zweck zeigt. Den Bereich schaltest du unter Webseite › Menü und Seiten ein.
 
+## Buchen im Mitgliederbereich
+
 Anfragen aus dem Mitgliederbereich: Mit **Mitglieder dürfen im Mitgliederbereich anfragen**
 erscheint ein Objekt in Mein Bereich auf der Kachel Belegung. Solche Anfragen brauchen eine Freigabe.
 
