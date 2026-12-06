@@ -15,4 +15,4 @@ Name searches ignore letter case and normalize Unicode spelling variants; “ß�
 
 ## Fetch transactions from the bank
 
-If the bank connection is switched on (Settings › Modules), the card “Fetch transactions from the bank” appears at the top. There you set up a bank access and fetch the transactions directly with your PIN and the bank’s approval. The PIN is not stored. Fetched statements are marked “fetched”; the bank’s answer is kept as the original, like an uploaded file.
+If the bank connection is switched on (Settings › Modules), the card “Fetch transactions from the bank” appears at the top. There you set up a bank access (HUBIplan suggests the FinTS address from the bank code if the operator has provided the bank list) and fetch the transactions directly with your PIN and the bank’s approval. The PIN is not stored. Fetched statements are marked “fetched”; the bank’s answer is kept as the original, like an uploaded file.

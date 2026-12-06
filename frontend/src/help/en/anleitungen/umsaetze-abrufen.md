@@ -14,7 +14,7 @@ Instead of downloading a file from online banking, HUBIplan can fetch the transa
 
 1. Under Finance › Accounts, enter the IBAN for the bank account.
 2. Open [Finance › Bank statements](/finanzen/kontoauszuege) and click **Add bank access**.
-3. Enter a name, the bank code (BLZ), the FinTS address of your bank and your login name for online banking. The bank states the FinTS address (also “HBCI with PIN/TAN”) on its website or by phone.
+3. Enter a name, the bank code (BLZ), the FinTS address of your bank and your login name for online banking. The bank states the FinTS address (also “HBCI with PIN/TAN”) on its website or by phone. If the operator of your server has provided the bank list, HUBIplan suggests the address from the bank code; you can change it.
 4. Enter your PIN and click **Sign in to the bank**. If the bank offers several approval methods, choose the one you also use in online banking.
 
 HUBIplan then links the accounts whose IBAN the bank lists for this access.

@@ -190,4 +190,9 @@ export const bankAccessApi = {
     api.post<BankStep>(`${base(org)}/bank-tasks/${task}/continue/`, data),
   cancel: (org: number, task: number) =>
     api.post<unknown>(`${base(org)}/bank-tasks/${task}/cancel/`),
+  /** FinTS-Adresse zur Bankleitzahl aus der Bankenliste des Betreibers (falls er eine hat) */
+  lookup: (org: number, bankCode: string) =>
+    api.post<BankLookup>(`${base(org)}/bank-access/lookup/`, { bank_code: bankCode }),
 }
+
+export type BankLookup = { found: false } | { found: true; name: string; url: string }

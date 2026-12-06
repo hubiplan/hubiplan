@@ -899,6 +899,7 @@
 "^api/orgs/([0-9]+)/finance/bank-access/([^/.]+)/$",
 "^api/orgs/([0-9]+)/finance/bank-access/([^/.]+)/fetch/$",
 "^api/orgs/([0-9]+)/finance/bank-access/([^/.]+)/setup/$",
+"^api/orgs/([0-9]+)/finance/bank-access/lookup/$",
 "^api/orgs/([0-9]+)/finance/bank-lines/$",
 "^api/orgs/([0-9]+)/finance/bank-lines/([^/.]+)/assign/$",
 "^api/orgs/([0-9]+)/finance/bank-lines/apply-suggestions/$",

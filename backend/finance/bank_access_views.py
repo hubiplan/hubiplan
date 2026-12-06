@@ -13,6 +13,7 @@ from __future__ import annotations
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.translation import gettext
+from drf_spectacular.utils import extend_schema
 from rest_framework import mixins, serializers, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import APIException
@@ -21,7 +22,7 @@ from rest_framework.response import Response
 from accounts import step_up
 from audit.log import record
 
-from . import bank_fetch
+from . import bank_fetch, bankenliste
 from .bankweg import BankError
 from .fints_weg import check_url
 from .models import BankAccess, BankTask
@@ -218,6 +219,17 @@ class BankAccessViewSet(FinanceMixin, viewsets.ModelViewSet):
     def fetch(self, request, org_id: int, pk=None):
         """Umsätze aller Konten des Zugangs abrufen und einlesen."""
         return self._step(request, BankTask.Kind.FETCH)
+
+    @extend_schema(request=dict, responses=dict)
+    @action(detail=False, methods=["post"])
+    def lookup(self, request, org_id: int):
+        """FinTS-Adresse zur Bankleitzahl aus der Bankenliste des Betreibers vorschlagen.
+
+        Gibt nur Name und Adresse zu genau dieser Bankleitzahl zurück, nie die Liste.
+        """
+        self._require_enabled()
+        found = bankenliste.lookup(str(request.data.get("bank_code", ""))[:20])
+        return Response({"found": bool(found), **(found or {})})
 
 
 class BankTaskSerializer(serializers.ModelSerializer):
