@@ -82,7 +82,9 @@ export function PlatformBankList() {
             ? t(
                 'Der in der Server-Einstellung HUBIPLAN_FINTS_BANKENLISTE genannte Ort ist nicht beschreibbar. Hochladen ist deshalb nicht möglich.',
               )
-            : t('Der Ablageort auf dem Server ist nicht beschreibbar. Hochladen ist deshalb nicht möglich.')}
+            : t(
+                'Der Ablageort auf dem Server ist nicht beschreibbar. Hochladen ist deshalb nicht möglich.',
+              )}
         </Alert>
       )}
       {error && <Alert kind="error">{error}</Alert>}
