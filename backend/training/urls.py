@@ -2,13 +2,18 @@
 
 from django.urls import path
 
-from . import portal, views
+from . import group_views, portal, views
 
 # /api/orgs/<id>/training/… und /api/depts/<id>/training/…
 urlpatterns = [
     path("", views.ListView.as_view()),
     path("options/", views.OptionsView.as_view()),
     path("report/", views.ReportView.as_view()),
+    path("groups/", group_views.GroupListView.as_view()),
+    path("groups/<int:pk>/", group_views.GroupDetailView.as_view()),
+    path("groups/<int:pk>/members/", group_views.GroupMembersView.as_view()),
+    path("groups/<int:pk>/sessions/", group_views.GroupSessionsView.as_view()),
+    path("leader-hours/", group_views.LeaderHoursView.as_view()),
     path("<int:pk>/", views.DetailView.as_view()),
     path("<int:pk>/attendance/", views.AttendanceView.as_view()),
     path("<int:pk>/checkin/", views.CheckinView.as_view()),

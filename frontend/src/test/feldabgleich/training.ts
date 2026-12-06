@@ -223,6 +223,7 @@ export const bericht: (TrainingReport)[] = [
   "sessions": [
    {
     "caliber": "4,5 mm",
+    "cancelled": false,
     "checkin_open": false,
     "count": 6,
     "date": "2026-10-01",
@@ -231,11 +232,14 @@ export const bericht: (TrainingReport)[] = [
     "discipline": "Luftgewehr 10 m",
     "ends_at": "21:00",
     "event": null,
+    "group": null,
+    "group_name": "",
     "hours": 2,
     "id": 1371,
     "kind": "training",
     "kind_label": "Training",
     "leader": "Vera Vorstand",
+    "leaders": [],
     "location": "Luftgewehrstand",
     "note": "",
     "permit_required": false,
@@ -247,6 +251,7 @@ export const bericht: (TrainingReport)[] = [
    },
    {
     "caliber": ".22 lr",
+    "cancelled": false,
     "checkin_open": false,
     "count": 11,
     "date": "2026-10-08",
@@ -255,11 +260,14 @@ export const bericht: (TrainingReport)[] = [
     "discipline": "KK-Gewehr 50 m",
     "ends_at": "21:00",
     "event": null,
+    "group": null,
+    "group_name": "",
     "hours": 2,
     "id": 1372,
     "kind": "training",
     "kind_label": "Training",
     "leader": "Vera Vorstand",
+    "leaders": [],
     "location": "Schießstand am Schützenhaus",
     "note": "",
     "permit_required": true,
@@ -271,6 +279,7 @@ export const bericht: (TrainingReport)[] = [
    },
    {
     "caliber": "4,5 mm",
+    "cancelled": false,
     "checkin_open": false,
     "count": 8,
     "date": "2026-10-15",
@@ -279,11 +288,14 @@ export const bericht: (TrainingReport)[] = [
     "discipline": "Luftgewehr 10 m",
     "ends_at": "21:00",
     "event": null,
+    "group": null,
+    "group_name": "",
     "hours": 2,
     "id": 1373,
     "kind": "training",
     "kind_label": "Training",
     "leader": "Vera Vorstand",
+    "leaders": [],
     "location": "Luftgewehrstand",
     "note": "",
     "permit_required": false,
@@ -295,6 +307,7 @@ export const bericht: (TrainingReport)[] = [
    },
    {
     "caliber": ".22 lr",
+    "cancelled": false,
     "checkin_open": false,
     "count": 10,
     "date": "2026-10-22",
@@ -303,11 +316,14 @@ export const bericht: (TrainingReport)[] = [
     "discipline": "KK-Gewehr 50 m",
     "ends_at": "21:00",
     "event": null,
+    "group": null,
+    "group_name": "",
     "hours": 2,
     "id": 1374,
     "kind": "training",
     "kind_label": "Training",
     "leader": "Vera Vorstand",
+    "leaders": [],
     "location": "Schießstand am Schützenhaus",
     "note": "",
     "permit_required": true,
@@ -319,6 +335,7 @@ export const bericht: (TrainingReport)[] = [
    },
    {
     "caliber": "4,5 mm",
+    "cancelled": false,
     "checkin_open": false,
     "count": 6,
     "date": "2026-10-29",
@@ -327,11 +344,14 @@ export const bericht: (TrainingReport)[] = [
     "discipline": "Luftgewehr 10 m",
     "ends_at": "21:00",
     "event": null,
+    "group": null,
+    "group_name": "",
     "hours": 2,
     "id": 1375,
     "kind": "training",
     "kind_label": "Training",
     "leader": "Vera Vorstand",
+    "leaders": [],
     "location": "Luftgewehrstand",
     "note": "",
     "permit_required": false,
@@ -343,6 +363,7 @@ export const bericht: (TrainingReport)[] = [
    },
    {
     "caliber": ".22 lr",
+    "cancelled": false,
     "checkin_open": false,
     "count": 10,
     "date": "2026-11-05",
@@ -351,11 +372,14 @@ export const bericht: (TrainingReport)[] = [
     "discipline": "KK-Gewehr 50 m",
     "ends_at": "21:00",
     "event": null,
+    "group": null,
+    "group_name": "",
     "hours": 2,
     "id": 1376,
     "kind": "training",
     "kind_label": "Training",
     "leader": "Vera Vorstand",
+    "leaders": [],
     "location": "Schießstand am Schützenhaus",
     "note": "",
     "permit_required": true,
@@ -367,6 +391,7 @@ export const bericht: (TrainingReport)[] = [
    },
    {
     "caliber": "4,5 mm",
+    "cancelled": false,
     "checkin_open": false,
     "count": 10,
     "date": "2026-11-12",
@@ -375,11 +400,14 @@ export const bericht: (TrainingReport)[] = [
     "discipline": "Luftgewehr 10 m",
     "ends_at": "21:00",
     "event": null,
+    "group": null,
+    "group_name": "",
     "hours": 2,
     "id": 1377,
     "kind": "training",
     "kind_label": "Training",
     "leader": "Vera Vorstand",
+    "leaders": [],
     "location": "Luftgewehrstand",
     "note": "",
     "permit_required": false,
@@ -391,6 +419,7 @@ export const bericht: (TrainingReport)[] = [
    },
    {
     "caliber": ".22 lr",
+    "cancelled": false,
     "checkin_open": false,
     "count": 8,
     "date": "2026-11-19",
@@ -399,11 +428,14 @@ export const bericht: (TrainingReport)[] = [
     "discipline": "KK-Gewehr 50 m",
     "ends_at": "21:00",
     "event": null,
+    "group": null,
+    "group_name": "",
     "hours": 2,
     "id": 1378,
     "kind": "training",
     "kind_label": "Training",
     "leader": "Vera Vorstand",
+    "leaders": [],
     "location": "Schießstand am Schützenhaus",
     "note": "",
     "permit_required": true,
@@ -415,6 +447,7 @@ export const bericht: (TrainingReport)[] = [
    },
    {
     "caliber": "4,5 mm",
+    "cancelled": false,
     "checkin_open": false,
     "count": 11,
     "date": "2026-11-26",
@@ -423,11 +456,14 @@ export const bericht: (TrainingReport)[] = [
     "discipline": "Luftgewehr 10 m",
     "ends_at": "21:00",
     "event": null,
+    "group": null,
+    "group_name": "",
     "hours": 2,
     "id": 1379,
     "kind": "training",
     "kind_label": "Training",
     "leader": "Vera Vorstand",
+    "leaders": [],
     "location": "Luftgewehrstand",
     "note": "",
     "permit_required": false,
@@ -439,6 +475,7 @@ export const bericht: (TrainingReport)[] = [
    },
    {
     "caliber": ".22 lr",
+    "cancelled": false,
     "checkin_open": false,
     "count": 0,
     "date": "2026-12-03",
@@ -447,11 +484,14 @@ export const bericht: (TrainingReport)[] = [
     "discipline": "KK-Gewehr 50 m",
     "ends_at": "21:00",
     "event": null,
+    "group": null,
+    "group_name": "",
     "hours": 2,
     "id": 1380,
     "kind": "training",
     "kind_label": "Training",
     "leader": "Vera Vorstand",
+    "leaders": [],
     "location": "Schießstand am Schützenhaus",
     "note": "",
     "permit_required": true,
@@ -463,6 +503,7 @@ export const bericht: (TrainingReport)[] = [
    },
    {
     "caliber": "",
+    "cancelled": false,
     "checkin_open": false,
     "count": 0,
     "date": "2026-12-05",
@@ -471,11 +512,14 @@ export const bericht: (TrainingReport)[] = [
     "discipline": "",
     "ends_at": "21:00",
     "event": 3339,
+    "group": null,
+    "group_name": "",
     "hours": 2,
     "id": 1381,
     "kind": "practice",
     "kind_label": "Übungsabend",
     "leader": "",
+    "leaders": [],
     "location": "",
     "note": "",
     "permit_required": true,
@@ -498,6 +542,7 @@ export const einheit: (SessionDetail)[] = [
   "attendance": [
    {
     "first_name": "Anke",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42307,
     "name": "Anke Annahmer",
@@ -508,6 +553,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42393,
     "name": "Carsten Annahmer",
@@ -518,6 +564,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dennis",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42262,
     "name": "Dennis Annahmer",
@@ -528,6 +575,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Emil",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42212,
     "name": "Emil Annahmer",
@@ -538,6 +586,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42297,
     "name": "Hannes Annahmer",
@@ -548,6 +597,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42216,
     "name": "Jakob Annahmer",
@@ -558,6 +608,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Kurt",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42316,
     "name": "Kurt Annahmer",
@@ -568,6 +619,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42271,
     "name": "Nils Annahmer",
@@ -578,6 +630,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Theresa",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42219,
     "name": "Theresa Annahmer",
@@ -588,6 +641,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ulrich",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42245,
     "name": "Ulrich Annahmer",
@@ -598,6 +652,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ulrich",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42246,
     "name": "Ulrich Annahmer",
@@ -608,6 +663,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42322,
     "name": "Viktor Annahmer",
@@ -618,6 +674,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42388,
     "name": "Viktor Annahmer",
@@ -628,6 +685,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42403,
     "name": "Viktor Annahmer",
@@ -638,6 +696,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Walter",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42230,
     "name": "Walter Annahmer",
@@ -648,6 +707,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Bruno",
+    "in_group": false,
     "last_name": "Ausdenk",
     "membership": 42265,
     "name": "Bruno Ausdenk",
@@ -658,6 +718,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Ausdenk",
     "membership": 42311,
     "name": "Carsten Ausdenk",
@@ -668,6 +729,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Ausdenk",
     "membership": 42249,
     "name": "Felix Ausdenk",
@@ -678,6 +740,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Greta",
+    "in_group": false,
     "last_name": "Ausdenk",
     "membership": 42221,
     "name": "Greta Ausdenk",
@@ -688,6 +751,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Luise",
+    "in_group": false,
     "last_name": "Ausdenk",
     "membership": 42309,
     "name": "Luise Ausdenk",
@@ -698,6 +762,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42222,
     "name": "Albert Ausgedachtler",
@@ -708,6 +773,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Bruno",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42351,
     "name": "Bruno Ausgedachtler",
@@ -718,6 +784,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42215,
     "name": "Carsten Ausgedachtler",
@@ -728,6 +795,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42264,
     "name": "Carsten Ausgedachtler",
@@ -738,6 +806,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dennis",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42320,
     "name": "Dennis Ausgedachtler",
@@ -748,6 +817,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hanna",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42384,
     "name": "Hanna Ausgedachtler",
@@ -758,6 +828,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42259,
     "name": "Hannes Ausgedachtler",
@@ -768,6 +839,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42374,
     "name": "Hannes Ausgedachtler",
@@ -778,6 +850,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ida",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42204,
     "name": "Ida Ausgedachtler",
@@ -788,6 +861,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42248,
     "name": "Klara Ausgedachtler",
@@ -798,6 +872,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Kurt",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42378,
     "name": "Kurt Ausgedachtler",
@@ -808,6 +883,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Paula",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42290,
     "name": "Paula Ausgedachtler",
@@ -818,6 +894,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42406,
     "name": "Sven Ausgedachtler",
@@ -828,6 +905,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Walter",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42210,
     "name": "Walter Ausgedachtler",
@@ -838,6 +916,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Bruno",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42401,
     "name": "Bruno Beispielhoff",
@@ -848,6 +927,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dennis",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42340,
     "name": "Dennis Beispielhoff",
@@ -858,6 +938,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Frieda",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42287,
     "name": "Frieda Beispielhoff",
@@ -868,6 +949,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42273,
     "name": "Hannes Beispielhoff",
@@ -878,6 +960,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42363,
     "name": "Klara Beispielhoff",
@@ -888,6 +971,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42392,
     "name": "Klara Beispielhoff",
@@ -898,6 +982,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ludwig",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42235,
     "name": "Ludwig Beispielhoff",
@@ -908,6 +993,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nora",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42224,
     "name": "Nora Beispielhoff",
@@ -918,6 +1004,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42305,
     "name": "Oskar Beispielhoff",
@@ -928,6 +1015,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Paul",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42238,
     "name": "Paul Beispielhoff",
@@ -938,6 +1026,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Robert",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42410,
     "name": "Robert Beispielhoff",
@@ -948,6 +1037,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42404,
     "name": "Sven Beispielhoff",
@@ -958,6 +1048,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Yannick",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42292,
     "name": "Yannick Beispielhoff",
@@ -968,6 +1059,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Anke",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42420,
     "name": "Anke Entwurfner",
@@ -978,6 +1070,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42385,
     "name": "Carsten Entwurfner",
@@ -988,6 +1081,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42263,
     "name": "Jakob Entwurfner",
@@ -998,6 +1092,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42315,
     "name": "Nils Entwurfner",
@@ -1008,6 +1103,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42207,
     "name": "Oskar Entwurfner",
@@ -1018,6 +1114,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Paul",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42335,
     "name": "Paul Entwurfner",
@@ -1028,6 +1125,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Rita",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42283,
     "name": "Rita Entwurfner",
@@ -1038,6 +1136,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42389,
     "name": "Sven Entwurfner",
@@ -1048,6 +1147,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ulrich",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42247,
     "name": "Ulrich Entwurfner",
@@ -1058,6 +1158,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Erdachtberg",
     "membership": 42348,
     "name": "Gregor Erdachtberg",
@@ -1068,6 +1169,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Erdachtberg",
     "membership": 42314,
     "name": "Hannes Erdachtberg",
@@ -1078,6 +1180,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Erdachtberg",
     "membership": 42318,
     "name": "Hannes Erdachtberg",
@@ -1088,6 +1191,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Mia",
+    "in_group": false,
     "last_name": "Erdachtberg",
     "membership": 42232,
     "name": "Mia Erdachtberg",
@@ -1098,6 +1202,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42289,
     "name": "Felix Exemplarius",
@@ -1108,6 +1213,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hanna",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42268,
     "name": "Hanna Exemplarius",
@@ -1118,6 +1224,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hanna",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42365,
     "name": "Hanna Exemplarius",
@@ -1128,6 +1235,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42217,
     "name": "Hannes Exemplarius",
@@ -1138,6 +1246,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42409,
     "name": "Jakob Exemplarius",
@@ -1148,6 +1257,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Malte",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42341,
     "name": "Malte Exemplarius",
@@ -1158,6 +1268,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42226,
     "name": "Nils Exemplarius",
@@ -1168,6 +1279,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Robert",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42236,
     "name": "Robert Exemplarius",
@@ -1178,6 +1290,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42241,
     "name": "Sven Exemplarius",
@@ -1188,6 +1301,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42334,
     "name": "Sven Exemplarius",
@@ -1198,6 +1312,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Bruno",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42347,
     "name": "Bruno Fiktiwski",
@@ -1208,6 +1323,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42257,
     "name": "Carsten Fiktiwski",
@@ -1218,6 +1334,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dana",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42277,
     "name": "Dana Fiktiwski",
@@ -1228,6 +1345,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42327,
     "name": "Felix Fiktiwski",
@@ -1238,6 +1356,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ingo",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42376,
     "name": "Ingo Fiktiwski",
@@ -1248,6 +1367,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42319,
     "name": "Jakob Fiktiwski",
@@ -1258,6 +1378,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42405,
     "name": "Jakob Fiktiwski",
@@ -1268,6 +1389,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Mia",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42225,
     "name": "Mia Fiktiwski",
@@ -1278,6 +1400,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Paul",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42331,
     "name": "Paul Fiktiwski",
@@ -1288,6 +1411,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Rita",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42399,
     "name": "Rita Fiktiwski",
@@ -1298,6 +1422,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Robert",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42325,
     "name": "Robert Fiktiwski",
@@ -1308,6 +1433,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42267,
     "name": "Viktor Fiktiwski",
@@ -1318,6 +1444,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Karl",
+    "in_group": false,
     "last_name": "Kassenprüfer",
     "membership": 42422,
     "name": "Karl Kassenprüfer",
@@ -1328,6 +1455,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42285,
     "name": "Albert Modellhaus",
@@ -1338,6 +1466,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42371,
     "name": "Carsten Modellhaus",
@@ -1348,6 +1477,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42286,
     "name": "Gregor Modellhaus",
@@ -1358,6 +1488,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42391,
     "name": "Gregor Modellhaus",
@@ -1368,6 +1499,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42343,
     "name": "Hannes Modellhaus",
@@ -1378,6 +1510,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ingo",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42295,
     "name": "Ingo Modellhaus",
@@ -1388,6 +1521,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42234,
     "name": "Nils Modellhaus",
@@ -1398,6 +1532,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42395,
     "name": "Oskar Modellhaus",
@@ -1408,6 +1543,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Robert",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42418,
     "name": "Robert Modellhaus",
@@ -1418,6 +1554,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42386,
     "name": "Viktor Modellhaus",
@@ -1428,6 +1565,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Britta",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42228,
     "name": "Britta Musterfeld",
@@ -1438,6 +1576,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Britta",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42299,
     "name": "Britta Musterfeld",
@@ -1448,6 +1587,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42300,
     "name": "Carsten Musterfeld",
@@ -1458,6 +1598,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42303,
     "name": "Felix Musterfeld",
@@ -1468,6 +1609,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Frieda",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42360,
     "name": "Frieda Musterfeld",
@@ -1478,6 +1620,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Greta",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42291,
     "name": "Greta Musterfeld",
@@ -1488,6 +1631,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Mia",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42254,
     "name": "Mia Musterfeld",
@@ -1498,6 +1642,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Anke",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42333,
     "name": "Anke Musterkötter",
@@ -1508,6 +1653,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Britta",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42359,
     "name": "Britta Musterkötter",
@@ -1518,6 +1664,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42364,
     "name": "Carsten Musterkötter",
@@ -1528,6 +1675,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dana",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42370,
     "name": "Dana Musterkötter",
@@ -1538,6 +1686,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Eva",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42346,
     "name": "Eva Musterkötter",
@@ -1548,6 +1697,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ida",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42306,
     "name": "Ida Musterkötter",
@@ -1558,6 +1708,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Julia",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42266,
     "name": "Julia Musterkötter",
@@ -1568,6 +1719,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Kurt",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42419,
     "name": "Kurt Musterkötter",
@@ -1578,6 +1730,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Malte",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42253,
     "name": "Malte Musterkötter",
@@ -1588,6 +1741,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Malte",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42308,
     "name": "Malte Musterkötter",
@@ -1598,6 +1752,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42223,
     "name": "Nils Musterkötter",
@@ -1608,6 +1763,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42336,
     "name": "Nils Musterkötter",
@@ -1618,6 +1774,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nora",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42272,
     "name": "Nora Musterkötter",
@@ -1628,6 +1785,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Paul",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42349,
     "name": "Paul Musterkötter",
@@ -1638,6 +1796,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Rita",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42328,
     "name": "Rita Musterkötter",
@@ -1648,6 +1807,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42243,
     "name": "Sven Musterkötter",
@@ -1658,6 +1818,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Theresa",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42239,
     "name": "Theresa Musterkötter",
@@ -1668,6 +1829,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Anke",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42414,
     "name": "Anke Platzhalter-Berg",
@@ -1678,6 +1840,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Emil",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42329,
     "name": "Emil Platzhalter-Berg",
@@ -1688,6 +1851,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42375,
     "name": "Felix Platzhalter-Berg",
@@ -1698,6 +1862,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42252,
     "name": "Gregor Platzhalter-Berg",
@@ -1708,6 +1873,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42317,
     "name": "Gregor Platzhalter-Berg",
@@ -1718,6 +1884,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42373,
     "name": "Klara Platzhalter-Berg",
@@ -1728,6 +1895,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Malte",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42274,
     "name": "Malte Platzhalter-Berg",
@@ -1738,6 +1906,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42379,
     "name": "Viktor Platzhalter-Berg",
@@ -1748,6 +1917,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Walter",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42202,
     "name": "Walter Platzhalter-Berg",
@@ -1758,6 +1928,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42218,
     "name": "Albert Probandt",
@@ -1768,6 +1939,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Britta",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42310,
     "name": "Britta Probandt",
@@ -1778,6 +1950,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Eva",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42206,
     "name": "Eva Probandt",
@@ -1788,6 +1961,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42413,
     "name": "Hannes Probandt",
@@ -1798,6 +1972,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ida",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42296,
     "name": "Ida Probandt",
@@ -1808,6 +1983,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ingo",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42280,
     "name": "Ingo Probandt",
@@ -1818,6 +1994,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ingo",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42402,
     "name": "Ingo Probandt",
@@ -1828,6 +2005,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42260,
     "name": "Klara Probandt",
@@ -1838,6 +2016,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42302,
     "name": "Klara Probandt",
@@ -1848,6 +2027,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42293,
     "name": "Nils Probandt",
@@ -1858,6 +2038,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Timo",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42242,
     "name": "Timo Probandt",
@@ -1868,6 +2049,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Timo",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42339,
     "name": "Timo Probandt",
@@ -1878,6 +2060,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ulrich",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42281,
     "name": "Ulrich Probandt",
@@ -1888,6 +2071,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dennis",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42412,
     "name": "Dennis Probst-Erfunden",
@@ -1898,6 +2082,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Julia",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42400,
     "name": "Julia Probst-Erfunden",
@@ -1908,6 +2093,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Luise",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42380,
     "name": "Luise Probst-Erfunden",
@@ -1918,6 +2104,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Malte",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42354,
     "name": "Malte Probst-Erfunden",
@@ -1928,6 +2115,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42233,
     "name": "Nils Probst-Erfunden",
@@ -1938,6 +2126,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42324,
     "name": "Nils Probst-Erfunden",
@@ -1948,6 +2137,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Timo",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42231,
     "name": "Timo Probst-Erfunden",
@@ -1958,6 +2148,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42211,
     "name": "Viktor Probst-Erfunden",
@@ -1968,6 +2159,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42208,
     "name": "Albert Pseudonymer",
@@ -1978,6 +2170,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42415,
     "name": "Albert Pseudonymer",
@@ -1988,6 +2181,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dennis",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42237,
     "name": "Dennis Pseudonymer",
@@ -1998,6 +2192,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42213,
     "name": "Jakob Pseudonymer",
@@ -2008,6 +2203,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42214,
     "name": "Jakob Pseudonymer",
@@ -2018,6 +2214,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Kurt",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42350,
     "name": "Kurt Pseudonymer",
@@ -2028,6 +2225,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Rita",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42367,
     "name": "Rita Pseudonymer",
@@ -2038,6 +2236,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42220,
     "name": "Viktor Pseudonymer",
@@ -2048,6 +2247,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Yannick",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42353,
     "name": "Yannick Pseudonymer",
@@ -2058,6 +2258,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42344,
     "name": "Albert Schablonenkamp",
@@ -2068,6 +2269,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42337,
     "name": "Carsten Schablonenkamp",
@@ -2078,6 +2280,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Frieda",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42352,
     "name": "Frieda Schablonenkamp",
@@ -2088,6 +2291,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Frieda",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42398,
     "name": "Frieda Schablonenkamp",
@@ -2098,6 +2302,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42357,
     "name": "Gregor Schablonenkamp",
@@ -2108,6 +2313,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ingo",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42301,
     "name": "Ingo Schablonenkamp",
@@ -2118,6 +2324,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42205,
     "name": "Jakob Schablonenkamp",
@@ -2128,6 +2335,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42394,
     "name": "Jakob Schablonenkamp",
@@ -2138,6 +2346,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ludwig",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42288,
     "name": "Ludwig Schablonenkamp",
@@ -2148,6 +2357,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ludwig",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42312,
     "name": "Ludwig Schablonenkamp",
@@ -2158,6 +2368,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Malte",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42298,
     "name": "Malte Schablonenkamp",
@@ -2168,6 +2379,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Mia",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42250,
     "name": "Mia Schablonenkamp",
@@ -2178,6 +2390,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nora",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42326,
     "name": "Nora Schablonenkamp",
@@ -2188,6 +2401,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42411,
     "name": "Oskar Schablonenkamp",
@@ -2198,6 +2412,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Theresa",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42256,
     "name": "Theresa Schablonenkamp",
@@ -2208,6 +2423,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sonja",
+    "in_group": false,
     "last_name": "Schreiber",
     "membership": 42423,
     "name": "Sonja Schreiber",
@@ -2218,6 +2434,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42396,
     "name": "Albert Simulanski",
@@ -2228,6 +2445,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Anke",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42355,
     "name": "Anke Simulanski",
@@ -2238,6 +2456,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Bruno",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42282,
     "name": "Bruno Simulanski",
@@ -2248,6 +2467,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42321,
     "name": "Carsten Simulanski",
@@ -2258,6 +2478,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Emil",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42275,
     "name": "Emil Simulanski",
@@ -2268,6 +2489,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Emil",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42372,
     "name": "Emil Simulanski",
@@ -2278,6 +2500,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Emil",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42408,
     "name": "Emil Simulanski",
@@ -2288,6 +2511,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42269,
     "name": "Felix Simulanski",
@@ -2298,6 +2522,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hanna",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42203,
     "name": "Hanna Simulanski",
@@ -2308,6 +2533,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42332,
     "name": "Hannes Simulanski",
@@ -2318,6 +2544,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42362,
     "name": "Hannes Simulanski",
@@ -2328,6 +2555,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42294,
     "name": "Klara Simulanski",
@@ -2338,6 +2566,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ludwig",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42261,
     "name": "Ludwig Simulanski",
@@ -2348,6 +2577,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42345,
     "name": "Sven Simulanski",
@@ -2358,6 +2588,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42227,
     "name": "Viktor Simulanski",
@@ -2368,6 +2599,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Bruno",
+    "in_group": false,
     "last_name": "Skizzenbach",
     "membership": 42270,
     "name": "Bruno Skizzenbach",
@@ -2378,6 +2610,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Skizzenbach",
     "membership": 42229,
     "name": "Felix Skizzenbach",
@@ -2388,6 +2621,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Skizzenbach",
     "membership": 42278,
     "name": "Gregor Skizzenbach",
@@ -2398,6 +2632,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Julia",
+    "in_group": false,
     "last_name": "Skizzenbach",
     "membership": 42330,
     "name": "Julia Skizzenbach",
@@ -2408,6 +2643,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ludwig",
+    "in_group": false,
     "last_name": "Skizzenbach",
     "membership": 42244,
     "name": "Ludwig Skizzenbach",
@@ -2418,6 +2654,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Timo",
+    "in_group": false,
     "last_name": "Skizzenbach",
     "membership": 42416,
     "name": "Timo Skizzenbach",
@@ -2428,6 +2665,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42369,
     "name": "Gregor Testermann",
@@ -2438,6 +2676,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42323,
     "name": "Hannes Testermann",
@@ -2448,6 +2687,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42383,
     "name": "Klara Testermann",
@@ -2458,6 +2698,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42284,
     "name": "Nils Testermann",
@@ -2468,6 +2709,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nora",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42382,
     "name": "Nora Testermann",
@@ -2478,6 +2720,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42258,
     "name": "Oskar Testermann",
@@ -2488,6 +2731,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Paula",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42338,
     "name": "Paula Testermann",
@@ -2498,6 +2742,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Svenja",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42304,
     "name": "Svenja Testermann",
@@ -2508,6 +2753,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Walter",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42366,
     "name": "Walter Testermann",
@@ -2518,6 +2764,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dennis",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42358,
     "name": "Dennis Vorlagenberg",
@@ -2528,6 +2775,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ida",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42342,
     "name": "Ida Vorlagenberg",
@@ -2538,6 +2786,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42279,
     "name": "Klara Vorlagenberg",
@@ -2548,6 +2797,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ludwig",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42407,
     "name": "Ludwig Vorlagenberg",
@@ -2558,6 +2808,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Luise",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42276,
     "name": "Luise Vorlagenberg",
@@ -2568,6 +2819,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42240,
     "name": "Oskar Vorlagenberg",
@@ -2578,6 +2830,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42361,
     "name": "Oskar Vorlagenberg",
@@ -2588,6 +2841,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42368,
     "name": "Sven Vorlagenberg",
@@ -2598,6 +2852,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ulrich",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42356,
     "name": "Ulrich Vorlagenberg",
@@ -2608,6 +2863,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Vera",
+    "in_group": false,
     "last_name": "Vorstand",
     "membership": 42421,
     "name": "Vera Vorstand",
@@ -2619,6 +2875,7 @@ export const einheit: (SessionDetail)[] = [
   ],
   "caliber": "4,5 mm",
   "can_edit": true,
+  "cancelled": false,
   "checkin_open": false,
   "checkin_possible": false,
   "count": 6,
@@ -2628,11 +2885,14 @@ export const einheit: (SessionDetail)[] = [
   "discipline": "Luftgewehr 10 m",
   "ends_at": "21:00",
   "event": null,
+  "group": null,
+  "group_name": "",
   "hours": 2,
   "id": 1371,
   "kind": "training",
   "kind_label": "Training",
   "leader": "Vera Vorstand",
+  "leaders": [],
   "location": "Luftgewehrstand",
   "note": "",
   "permit_required": false,
@@ -2647,6 +2907,7 @@ export const einheit: (SessionDetail)[] = [
   "attendance": [
    {
     "first_name": "Anke",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42307,
     "name": "Anke Annahmer",
@@ -2657,6 +2918,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42393,
     "name": "Carsten Annahmer",
@@ -2667,6 +2929,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dennis",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42262,
     "name": "Dennis Annahmer",
@@ -2677,6 +2940,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Emil",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42212,
     "name": "Emil Annahmer",
@@ -2687,6 +2951,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42297,
     "name": "Hannes Annahmer",
@@ -2697,6 +2962,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42216,
     "name": "Jakob Annahmer",
@@ -2707,6 +2973,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Kurt",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42316,
     "name": "Kurt Annahmer",
@@ -2717,6 +2984,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42271,
     "name": "Nils Annahmer",
@@ -2727,6 +2995,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Theresa",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42219,
     "name": "Theresa Annahmer",
@@ -2737,6 +3006,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ulrich",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42245,
     "name": "Ulrich Annahmer",
@@ -2747,6 +3017,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ulrich",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42246,
     "name": "Ulrich Annahmer",
@@ -2757,6 +3028,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42322,
     "name": "Viktor Annahmer",
@@ -2767,6 +3039,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42388,
     "name": "Viktor Annahmer",
@@ -2777,6 +3050,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42403,
     "name": "Viktor Annahmer",
@@ -2787,6 +3061,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Walter",
+    "in_group": false,
     "last_name": "Annahmer",
     "membership": 42230,
     "name": "Walter Annahmer",
@@ -2797,6 +3072,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Bruno",
+    "in_group": false,
     "last_name": "Ausdenk",
     "membership": 42265,
     "name": "Bruno Ausdenk",
@@ -2807,6 +3083,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Ausdenk",
     "membership": 42311,
     "name": "Carsten Ausdenk",
@@ -2817,6 +3094,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Ausdenk",
     "membership": 42249,
     "name": "Felix Ausdenk",
@@ -2827,6 +3105,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Greta",
+    "in_group": false,
     "last_name": "Ausdenk",
     "membership": 42221,
     "name": "Greta Ausdenk",
@@ -2837,6 +3116,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Luise",
+    "in_group": false,
     "last_name": "Ausdenk",
     "membership": 42309,
     "name": "Luise Ausdenk",
@@ -2847,6 +3127,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42222,
     "name": "Albert Ausgedachtler",
@@ -2857,6 +3138,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Bruno",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42351,
     "name": "Bruno Ausgedachtler",
@@ -2867,6 +3149,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42215,
     "name": "Carsten Ausgedachtler",
@@ -2877,6 +3160,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42264,
     "name": "Carsten Ausgedachtler",
@@ -2887,6 +3171,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dennis",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42320,
     "name": "Dennis Ausgedachtler",
@@ -2897,6 +3182,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hanna",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42384,
     "name": "Hanna Ausgedachtler",
@@ -2907,6 +3193,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42259,
     "name": "Hannes Ausgedachtler",
@@ -2917,6 +3204,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42374,
     "name": "Hannes Ausgedachtler",
@@ -2927,6 +3215,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ida",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42204,
     "name": "Ida Ausgedachtler",
@@ -2937,6 +3226,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42248,
     "name": "Klara Ausgedachtler",
@@ -2947,6 +3237,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Kurt",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42378,
     "name": "Kurt Ausgedachtler",
@@ -2957,6 +3248,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Paula",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42290,
     "name": "Paula Ausgedachtler",
@@ -2967,6 +3259,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42406,
     "name": "Sven Ausgedachtler",
@@ -2977,6 +3270,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Walter",
+    "in_group": false,
     "last_name": "Ausgedachtler",
     "membership": 42210,
     "name": "Walter Ausgedachtler",
@@ -2987,6 +3281,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Bruno",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42401,
     "name": "Bruno Beispielhoff",
@@ -2997,6 +3292,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dennis",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42340,
     "name": "Dennis Beispielhoff",
@@ -3007,6 +3303,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Frieda",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42287,
     "name": "Frieda Beispielhoff",
@@ -3017,6 +3314,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42273,
     "name": "Hannes Beispielhoff",
@@ -3027,6 +3325,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42363,
     "name": "Klara Beispielhoff",
@@ -3037,6 +3336,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42392,
     "name": "Klara Beispielhoff",
@@ -3047,6 +3347,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ludwig",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42235,
     "name": "Ludwig Beispielhoff",
@@ -3057,6 +3358,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nora",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42224,
     "name": "Nora Beispielhoff",
@@ -3067,6 +3369,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42305,
     "name": "Oskar Beispielhoff",
@@ -3077,6 +3380,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Paul",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42238,
     "name": "Paul Beispielhoff",
@@ -3087,6 +3391,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Robert",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42410,
     "name": "Robert Beispielhoff",
@@ -3097,6 +3402,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42404,
     "name": "Sven Beispielhoff",
@@ -3107,6 +3413,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Yannick",
+    "in_group": false,
     "last_name": "Beispielhoff",
     "membership": 42292,
     "name": "Yannick Beispielhoff",
@@ -3117,6 +3424,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Anke",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42420,
     "name": "Anke Entwurfner",
@@ -3127,6 +3435,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42385,
     "name": "Carsten Entwurfner",
@@ -3137,6 +3446,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42263,
     "name": "Jakob Entwurfner",
@@ -3147,6 +3457,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42315,
     "name": "Nils Entwurfner",
@@ -3157,6 +3468,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42207,
     "name": "Oskar Entwurfner",
@@ -3167,6 +3479,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Paul",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42335,
     "name": "Paul Entwurfner",
@@ -3177,6 +3490,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Rita",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42283,
     "name": "Rita Entwurfner",
@@ -3187,6 +3501,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42389,
     "name": "Sven Entwurfner",
@@ -3197,6 +3512,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ulrich",
+    "in_group": false,
     "last_name": "Entwurfner",
     "membership": 42247,
     "name": "Ulrich Entwurfner",
@@ -3207,6 +3523,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Erdachtberg",
     "membership": 42348,
     "name": "Gregor Erdachtberg",
@@ -3217,6 +3534,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Erdachtberg",
     "membership": 42314,
     "name": "Hannes Erdachtberg",
@@ -3227,6 +3545,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Erdachtberg",
     "membership": 42318,
     "name": "Hannes Erdachtberg",
@@ -3237,6 +3556,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Mia",
+    "in_group": false,
     "last_name": "Erdachtberg",
     "membership": 42232,
     "name": "Mia Erdachtberg",
@@ -3247,6 +3567,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42289,
     "name": "Felix Exemplarius",
@@ -3257,6 +3578,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hanna",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42268,
     "name": "Hanna Exemplarius",
@@ -3267,6 +3589,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hanna",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42365,
     "name": "Hanna Exemplarius",
@@ -3277,6 +3600,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42217,
     "name": "Hannes Exemplarius",
@@ -3287,6 +3611,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42409,
     "name": "Jakob Exemplarius",
@@ -3297,6 +3622,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Malte",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42341,
     "name": "Malte Exemplarius",
@@ -3307,6 +3633,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42226,
     "name": "Nils Exemplarius",
@@ -3317,6 +3644,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Robert",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42236,
     "name": "Robert Exemplarius",
@@ -3327,6 +3655,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42241,
     "name": "Sven Exemplarius",
@@ -3337,6 +3666,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Exemplarius",
     "membership": 42334,
     "name": "Sven Exemplarius",
@@ -3347,6 +3677,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Bruno",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42347,
     "name": "Bruno Fiktiwski",
@@ -3357,6 +3688,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42257,
     "name": "Carsten Fiktiwski",
@@ -3367,6 +3699,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dana",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42277,
     "name": "Dana Fiktiwski",
@@ -3377,6 +3710,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42327,
     "name": "Felix Fiktiwski",
@@ -3387,6 +3721,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ingo",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42376,
     "name": "Ingo Fiktiwski",
@@ -3397,6 +3732,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42319,
     "name": "Jakob Fiktiwski",
@@ -3407,6 +3743,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42405,
     "name": "Jakob Fiktiwski",
@@ -3417,6 +3754,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Mia",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42225,
     "name": "Mia Fiktiwski",
@@ -3427,6 +3765,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Paul",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42331,
     "name": "Paul Fiktiwski",
@@ -3437,6 +3776,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Rita",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42399,
     "name": "Rita Fiktiwski",
@@ -3447,6 +3787,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Robert",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42325,
     "name": "Robert Fiktiwski",
@@ -3457,6 +3798,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Fiktiwski",
     "membership": 42267,
     "name": "Viktor Fiktiwski",
@@ -3467,6 +3809,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Karl",
+    "in_group": false,
     "last_name": "Kassenprüfer",
     "membership": 42422,
     "name": "Karl Kassenprüfer",
@@ -3477,6 +3820,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42285,
     "name": "Albert Modellhaus",
@@ -3487,6 +3831,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42371,
     "name": "Carsten Modellhaus",
@@ -3497,6 +3842,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42286,
     "name": "Gregor Modellhaus",
@@ -3507,6 +3853,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42391,
     "name": "Gregor Modellhaus",
@@ -3517,6 +3864,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42343,
     "name": "Hannes Modellhaus",
@@ -3527,6 +3875,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ingo",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42295,
     "name": "Ingo Modellhaus",
@@ -3537,6 +3886,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42234,
     "name": "Nils Modellhaus",
@@ -3547,6 +3897,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42395,
     "name": "Oskar Modellhaus",
@@ -3557,6 +3908,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Robert",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42418,
     "name": "Robert Modellhaus",
@@ -3567,6 +3919,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Modellhaus",
     "membership": 42386,
     "name": "Viktor Modellhaus",
@@ -3577,6 +3930,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Britta",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42228,
     "name": "Britta Musterfeld",
@@ -3587,6 +3941,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Britta",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42299,
     "name": "Britta Musterfeld",
@@ -3597,6 +3952,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42300,
     "name": "Carsten Musterfeld",
@@ -3607,6 +3963,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42303,
     "name": "Felix Musterfeld",
@@ -3617,6 +3974,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Frieda",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42360,
     "name": "Frieda Musterfeld",
@@ -3627,6 +3985,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Greta",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42291,
     "name": "Greta Musterfeld",
@@ -3637,6 +3996,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Mia",
+    "in_group": false,
     "last_name": "Musterfeld",
     "membership": 42254,
     "name": "Mia Musterfeld",
@@ -3647,6 +4007,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Anke",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42333,
     "name": "Anke Musterkötter",
@@ -3657,6 +4018,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Britta",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42359,
     "name": "Britta Musterkötter",
@@ -3667,6 +4029,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42364,
     "name": "Carsten Musterkötter",
@@ -3677,6 +4040,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dana",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42370,
     "name": "Dana Musterkötter",
@@ -3687,6 +4051,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Eva",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42346,
     "name": "Eva Musterkötter",
@@ -3697,6 +4062,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ida",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42306,
     "name": "Ida Musterkötter",
@@ -3707,6 +4073,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Julia",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42266,
     "name": "Julia Musterkötter",
@@ -3717,6 +4084,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Kurt",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42419,
     "name": "Kurt Musterkötter",
@@ -3727,6 +4095,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Malte",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42253,
     "name": "Malte Musterkötter",
@@ -3737,6 +4106,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Malte",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42308,
     "name": "Malte Musterkötter",
@@ -3747,6 +4117,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42223,
     "name": "Nils Musterkötter",
@@ -3757,6 +4128,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42336,
     "name": "Nils Musterkötter",
@@ -3767,6 +4139,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nora",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42272,
     "name": "Nora Musterkötter",
@@ -3777,6 +4150,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Paul",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42349,
     "name": "Paul Musterkötter",
@@ -3787,6 +4161,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Rita",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42328,
     "name": "Rita Musterkötter",
@@ -3797,6 +4172,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42243,
     "name": "Sven Musterkötter",
@@ -3807,6 +4183,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Theresa",
+    "in_group": false,
     "last_name": "Musterkötter",
     "membership": 42239,
     "name": "Theresa Musterkötter",
@@ -3817,6 +4194,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Anke",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42414,
     "name": "Anke Platzhalter-Berg",
@@ -3827,6 +4205,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Emil",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42329,
     "name": "Emil Platzhalter-Berg",
@@ -3837,6 +4216,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42375,
     "name": "Felix Platzhalter-Berg",
@@ -3847,6 +4227,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42252,
     "name": "Gregor Platzhalter-Berg",
@@ -3857,6 +4238,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42317,
     "name": "Gregor Platzhalter-Berg",
@@ -3867,6 +4249,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42373,
     "name": "Klara Platzhalter-Berg",
@@ -3877,6 +4260,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Malte",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42274,
     "name": "Malte Platzhalter-Berg",
@@ -3887,6 +4271,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42379,
     "name": "Viktor Platzhalter-Berg",
@@ -3897,6 +4282,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Walter",
+    "in_group": false,
     "last_name": "Platzhalter-Berg",
     "membership": 42202,
     "name": "Walter Platzhalter-Berg",
@@ -3907,6 +4293,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42218,
     "name": "Albert Probandt",
@@ -3917,6 +4304,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Britta",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42310,
     "name": "Britta Probandt",
@@ -3927,6 +4315,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Eva",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42206,
     "name": "Eva Probandt",
@@ -3937,6 +4326,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42413,
     "name": "Hannes Probandt",
@@ -3947,6 +4337,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ida",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42296,
     "name": "Ida Probandt",
@@ -3957,6 +4348,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ingo",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42280,
     "name": "Ingo Probandt",
@@ -3967,6 +4359,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ingo",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42402,
     "name": "Ingo Probandt",
@@ -3977,6 +4370,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42260,
     "name": "Klara Probandt",
@@ -3987,6 +4381,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42302,
     "name": "Klara Probandt",
@@ -3997,6 +4392,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42293,
     "name": "Nils Probandt",
@@ -4007,6 +4403,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Timo",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42242,
     "name": "Timo Probandt",
@@ -4017,6 +4414,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Timo",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42339,
     "name": "Timo Probandt",
@@ -4027,6 +4425,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ulrich",
+    "in_group": false,
     "last_name": "Probandt",
     "membership": 42281,
     "name": "Ulrich Probandt",
@@ -4037,6 +4436,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dennis",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42412,
     "name": "Dennis Probst-Erfunden",
@@ -4047,6 +4447,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Julia",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42400,
     "name": "Julia Probst-Erfunden",
@@ -4057,6 +4458,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Luise",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42380,
     "name": "Luise Probst-Erfunden",
@@ -4067,6 +4469,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Malte",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42354,
     "name": "Malte Probst-Erfunden",
@@ -4077,6 +4480,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42233,
     "name": "Nils Probst-Erfunden",
@@ -4087,6 +4491,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42324,
     "name": "Nils Probst-Erfunden",
@@ -4097,6 +4502,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Timo",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42231,
     "name": "Timo Probst-Erfunden",
@@ -4107,6 +4513,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Probst-Erfunden",
     "membership": 42211,
     "name": "Viktor Probst-Erfunden",
@@ -4117,6 +4524,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42208,
     "name": "Albert Pseudonymer",
@@ -4127,6 +4535,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42415,
     "name": "Albert Pseudonymer",
@@ -4137,6 +4546,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dennis",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42237,
     "name": "Dennis Pseudonymer",
@@ -4147,6 +4557,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42213,
     "name": "Jakob Pseudonymer",
@@ -4157,6 +4568,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42214,
     "name": "Jakob Pseudonymer",
@@ -4167,6 +4579,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Kurt",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42350,
     "name": "Kurt Pseudonymer",
@@ -4177,6 +4590,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Rita",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42367,
     "name": "Rita Pseudonymer",
@@ -4187,6 +4601,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42220,
     "name": "Viktor Pseudonymer",
@@ -4197,6 +4612,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Yannick",
+    "in_group": false,
     "last_name": "Pseudonymer",
     "membership": 42353,
     "name": "Yannick Pseudonymer",
@@ -4207,6 +4623,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42344,
     "name": "Albert Schablonenkamp",
@@ -4217,6 +4634,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42337,
     "name": "Carsten Schablonenkamp",
@@ -4227,6 +4645,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Frieda",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42352,
     "name": "Frieda Schablonenkamp",
@@ -4237,6 +4656,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Frieda",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42398,
     "name": "Frieda Schablonenkamp",
@@ -4247,6 +4667,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42357,
     "name": "Gregor Schablonenkamp",
@@ -4257,6 +4678,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ingo",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42301,
     "name": "Ingo Schablonenkamp",
@@ -4267,6 +4689,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42205,
     "name": "Jakob Schablonenkamp",
@@ -4277,6 +4700,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Jakob",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42394,
     "name": "Jakob Schablonenkamp",
@@ -4287,6 +4711,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ludwig",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42288,
     "name": "Ludwig Schablonenkamp",
@@ -4297,6 +4722,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ludwig",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42312,
     "name": "Ludwig Schablonenkamp",
@@ -4307,6 +4733,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Malte",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42298,
     "name": "Malte Schablonenkamp",
@@ -4317,6 +4744,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Mia",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42250,
     "name": "Mia Schablonenkamp",
@@ -4327,6 +4755,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nora",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42326,
     "name": "Nora Schablonenkamp",
@@ -4337,6 +4766,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42411,
     "name": "Oskar Schablonenkamp",
@@ -4347,6 +4777,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Theresa",
+    "in_group": false,
     "last_name": "Schablonenkamp",
     "membership": 42256,
     "name": "Theresa Schablonenkamp",
@@ -4357,6 +4788,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sonja",
+    "in_group": false,
     "last_name": "Schreiber",
     "membership": 42423,
     "name": "Sonja Schreiber",
@@ -4367,6 +4799,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Albert",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42396,
     "name": "Albert Simulanski",
@@ -4377,6 +4810,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Anke",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42355,
     "name": "Anke Simulanski",
@@ -4387,6 +4821,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Bruno",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42282,
     "name": "Bruno Simulanski",
@@ -4397,6 +4832,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Carsten",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42321,
     "name": "Carsten Simulanski",
@@ -4407,6 +4843,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Emil",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42275,
     "name": "Emil Simulanski",
@@ -4417,6 +4854,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Emil",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42372,
     "name": "Emil Simulanski",
@@ -4427,6 +4865,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Emil",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42408,
     "name": "Emil Simulanski",
@@ -4437,6 +4876,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42269,
     "name": "Felix Simulanski",
@@ -4447,6 +4887,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hanna",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42203,
     "name": "Hanna Simulanski",
@@ -4457,6 +4898,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42332,
     "name": "Hannes Simulanski",
@@ -4467,6 +4909,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42362,
     "name": "Hannes Simulanski",
@@ -4477,6 +4920,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42294,
     "name": "Klara Simulanski",
@@ -4487,6 +4931,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ludwig",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42261,
     "name": "Ludwig Simulanski",
@@ -4497,6 +4942,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42345,
     "name": "Sven Simulanski",
@@ -4507,6 +4953,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Viktor",
+    "in_group": false,
     "last_name": "Simulanski",
     "membership": 42227,
     "name": "Viktor Simulanski",
@@ -4517,6 +4964,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Bruno",
+    "in_group": false,
     "last_name": "Skizzenbach",
     "membership": 42270,
     "name": "Bruno Skizzenbach",
@@ -4527,6 +4975,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Felix",
+    "in_group": false,
     "last_name": "Skizzenbach",
     "membership": 42229,
     "name": "Felix Skizzenbach",
@@ -4537,6 +4986,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Skizzenbach",
     "membership": 42278,
     "name": "Gregor Skizzenbach",
@@ -4547,6 +4997,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Julia",
+    "in_group": false,
     "last_name": "Skizzenbach",
     "membership": 42330,
     "name": "Julia Skizzenbach",
@@ -4557,6 +5008,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ludwig",
+    "in_group": false,
     "last_name": "Skizzenbach",
     "membership": 42244,
     "name": "Ludwig Skizzenbach",
@@ -4567,6 +5019,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Timo",
+    "in_group": false,
     "last_name": "Skizzenbach",
     "membership": 42416,
     "name": "Timo Skizzenbach",
@@ -4577,6 +5030,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Gregor",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42369,
     "name": "Gregor Testermann",
@@ -4587,6 +5041,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Hannes",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42323,
     "name": "Hannes Testermann",
@@ -4597,6 +5052,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42383,
     "name": "Klara Testermann",
@@ -4607,6 +5063,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nils",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42284,
     "name": "Nils Testermann",
@@ -4617,6 +5074,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Nora",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42382,
     "name": "Nora Testermann",
@@ -4627,6 +5085,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42258,
     "name": "Oskar Testermann",
@@ -4637,6 +5096,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Paula",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42338,
     "name": "Paula Testermann",
@@ -4647,6 +5107,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Svenja",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42304,
     "name": "Svenja Testermann",
@@ -4657,6 +5118,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Walter",
+    "in_group": false,
     "last_name": "Testermann",
     "membership": 42366,
     "name": "Walter Testermann",
@@ -4667,6 +5129,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Dennis",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42358,
     "name": "Dennis Vorlagenberg",
@@ -4677,6 +5140,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ida",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42342,
     "name": "Ida Vorlagenberg",
@@ -4687,6 +5151,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Klara",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42279,
     "name": "Klara Vorlagenberg",
@@ -4697,6 +5162,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ludwig",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42407,
     "name": "Ludwig Vorlagenberg",
@@ -4707,6 +5173,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Luise",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42276,
     "name": "Luise Vorlagenberg",
@@ -4717,6 +5184,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42240,
     "name": "Oskar Vorlagenberg",
@@ -4727,6 +5195,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Oskar",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42361,
     "name": "Oskar Vorlagenberg",
@@ -4737,6 +5206,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Sven",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42368,
     "name": "Sven Vorlagenberg",
@@ -4747,6 +5217,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Ulrich",
+    "in_group": false,
     "last_name": "Vorlagenberg",
     "membership": 42356,
     "name": "Ulrich Vorlagenberg",
@@ -4757,6 +5228,7 @@ export const einheit: (SessionDetail)[] = [
    },
    {
     "first_name": "Vera",
+    "in_group": false,
     "last_name": "Vorstand",
     "membership": 42421,
     "name": "Vera Vorstand",
@@ -4768,6 +5240,7 @@ export const einheit: (SessionDetail)[] = [
   ],
   "caliber": "",
   "can_edit": true,
+  "cancelled": false,
   "checkin_open": false,
   "checkin_possible": false,
   "count": 0,
@@ -4777,11 +5250,14 @@ export const einheit: (SessionDetail)[] = [
   "discipline": "",
   "ends_at": "21:00",
   "event": 3339,
+  "group": null,
+  "group_name": "",
   "hours": 2,
   "id": 1381,
   "kind": "practice",
   "kind_label": "Übungsabend",
   "leader": "",
+  "leaders": [],
   "location": "",
   "note": "",
   "permit_required": true,
@@ -4801,6 +5277,7 @@ export const liste: (SessionList)[] = [
   "sessions": [
    {
     "caliber": "4,5 mm",
+    "cancelled": false,
     "checkin_open": false,
     "count": 6,
     "date": "2026-10-01",
@@ -4809,11 +5286,14 @@ export const liste: (SessionList)[] = [
     "discipline": "Luftgewehr 10 m",
     "ends_at": "21:00",
     "event": null,
+    "group": null,
+    "group_name": "",
     "hours": 2,
     "id": 1371,
     "kind": "training",
     "kind_label": "Training",
     "leader": "Vera Vorstand",
+    "leaders": [],
     "location": "Luftgewehrstand",
     "note": "",
     "permit_required": false,
@@ -4825,6 +5305,7 @@ export const liste: (SessionList)[] = [
    },
    {
     "caliber": "",
+    "cancelled": false,
     "checkin_open": false,
     "count": 0,
     "date": "2026-12-05",
@@ -4833,11 +5314,14 @@ export const liste: (SessionList)[] = [
     "discipline": "",
     "ends_at": "21:00",
     "event": 3339,
+    "group": null,
+    "group_name": "",
     "hours": 2,
     "id": 1381,
     "kind": "practice",
     "kind_label": "Übungsabend",
     "leader": "",
+    "leaders": [],
     "location": "",
     "note": "",
     "permit_required": true,

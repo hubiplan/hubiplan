@@ -16,10 +16,11 @@ import { useOrg } from '../../org/OrgContext.tsx'
 import { NoAccessPage } from '../NoticePages.tsx'
 import { SessionDialog } from './SessionDialog.tsx'
 import type { SessionForm } from './SessionDialog.tsx'
+import { Groups, LeaderHoursView } from './Groups.tsx'
 import { ShootingLog } from './ShootingLog.tsx'
 import './training.css'
 
-type View = 'sessions' | 'report' | 'shooting'
+type View = 'sessions' | 'groups' | 'hours' | 'report' | 'shooting'
 
 function isoDate(d: Date) {
   const pad = (n: number) => String(n).padStart(2, '0')
@@ -64,7 +65,9 @@ function Training({
   const [view, setView] = useState<View>('sessions')
   const views: { id: View; label: string }[] = [
     { id: 'sessions', label: t('Trainings') },
+    { id: 'groups', label: t('Gruppen') },
     { id: 'report', label: t('Auswertung') },
+    { id: 'hours', label: t('Übungsleiterstunden') },
     ...(shooting && orgId ? [{ id: 'shooting' as View, label: t('Schießbuch') }] : []),
   ]
   return (
@@ -88,7 +91,9 @@ function Training({
         ))}
       </div>
       {view === 'sessions' && <Sessions base={base} />}
+      {view === 'groups' && <Groups base={base} />}
       {view === 'report' && <Report base={base} />}
+      {view === 'hours' && <LeaderHoursView base={base} />}
       {view === 'shooting' && orgId && <ShootingLog orgId={orgId} />}
     </div>
   )
@@ -272,6 +277,7 @@ function SessionTable({
                     {s.title}
                   </button>
                   {s.shooting && <span className="muted small"> · {s.discipline}</span>}
+                  {s.cancelled && <span className="badge badge-cancelled">{t('fällt aus')}</span>}
                   {s.checkin_open && (
                     <span className="badge badge-info">{t('Einchecken offen')}</span>
                   )}

@@ -219,9 +219,12 @@ MODULE_MODELS = (
     "meetings.Attendance",
     "meetings.MinutesVersion",
     "meetings.Motion",
-    # Training nach den Terminen (ein Training kann an einem Termin hängen), Anwesenheit und
-    # Schießbuch nach ihrem Training
+    # Training nach den Terminen (ein Training kann an einem Termin hängen), Gruppen vor ihren
+    # Trainings; Anwesenheit, Leitung und Schießbuch nach ihrem Training
+    "training.TrainingGroup",
+    "training.GroupMember",
     "training.TrainingSession",
+    "training.SessionLeader",
     "training.Attendance",
     "training.ShootingEntry",
     # Kassenprüfung nach den Versammlungen (Verknüpfung zum Bericht der Kassenprüfer)
@@ -336,6 +339,8 @@ MEMBER_MODELS = {
     "feeproofs.feeproof",
     "training.attendance",
     "training.shootingentry",
+    "training.groupmember",
+    "training.sessionleader",
     "events.eventresponse",
     "circulars.circularrecipient",
     "website.publicationconsent",
@@ -425,6 +430,8 @@ DROP_IF_MISSING = {
     "feeproofs.feeproof": "membership",
     "training.attendance": "membership",
     "training.shootingentry": "membership",
+    "training.groupmember": "membership",
+    "training.sessionleader": "membership",
     "events.eventresponse": "membership",
     # Empfänger in anderen Vereinen (Rundschreiben des Dachverbands) kommen nicht mit
     "circulars.circularrecipient": "club",

@@ -4,6 +4,10 @@
   Wunsch zu einem Termin. Die Leitung öffnet das Einchecken; ihre Seite zeigt dann einen
   QR-Code, der alle 30 Sekunden wechselt (wie bei Versammlungen).
 - ``Attendance``: wer da war, von Hand eingetragen oder per QR-Code selbst.
+- ``TrainingGroup``: eine feste Gruppe (z. B. Jugendtraining dienstags) über eine Saison mit
+  Mitgliedern und Übungsleitern; aus ihr entstehen die wöchentlichen Termine.
+- ``GroupMember``: wer zur Gruppe gehört, als Teilnehmer oder Übungsleiter.
+- ``SessionLeader``: wer einen Termin geleitet hat (Grundlage der Übungsleiterstunden).
 - ``ShootingEntry``: ein Eintrag im Schießbuch eines Mitglieds (nur mit Modul „Schießsport“).
   Er entsteht aus der Anwesenheit bei einem Schießtraining, vom Vorstand von Hand oder als
   Meldung des Mitglieds, die der Vorstand bestätigt. Für den Nachweis zählen nur bestätigte
@@ -24,12 +28,81 @@ class WeaponClass(models.TextChoices):
     LONG = "long", _("Langwaffe")
 
 
+class Kind(models.TextChoices):
+    PRACTICE = "practice", _("Übungsabend")
+    TRAINING = "training", _("Training")
+    COMPETITION = "competition", _("Wettkampf")
+    OTHER = "other", _("Sonstiges")
+
+
+class TrainingGroup(models.Model):
+    """Feste Trainingsgruppe über eine Saison; Termine entstehen wöchentlich aus ihr."""
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    department = models.ForeignKey(
+        "organizations.Department",
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name="+",
+    )
+    name = models.CharField(_("Bezeichnung"), max_length=200)
+    description = models.CharField(_("Beschreibung"), max_length=500, blank=True)
+    kind = models.CharField(max_length=12, choices=Kind.choices, default=Kind.TRAINING)
+    # Wochentag 0 = Montag … 6 = Sonntag
+    weekday = models.PositiveSmallIntegerField(_("Wochentag"))
+    starts_at = models.TimeField(_("Beginn"))
+    ends_at = models.TimeField(_("Ende"))
+    location = models.CharField(_("Ort"), max_length=200, blank=True)
+    season_start = models.DateField(_("Saisonbeginn"))
+    season_end = models.DateField(_("Saisonende"))
+    # Vergütung je Stunde für die Übungsleiter (leer: keine Vergütung)
+    hourly_rate = models.DecimalField(
+        _("Satz je Stunde"), max_digits=8, decimal_places=2, null=True, blank=True
+    )
+    version = models.PositiveIntegerField(default=1)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["weekday", "starts_at", "name", "pk"]
+        indexes = [models.Index(fields=["organization", "department", "season_end"])]
+
+    def __str__(self):
+        return f"training group {self.pk}"
+
+
+class GroupMember(models.Model):
+    class Role(models.TextChoices):
+        MEMBER = "member", _("Teilnehmer")
+        LEADER = "leader", _("Übungsleiter")
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    group = models.ForeignKey(TrainingGroup, on_delete=models.CASCADE, related_name="members")
+    membership = models.ForeignKey("members.Membership", on_delete=models.CASCADE, related_name="+")
+    role = models.CharField(max_length=6, choices=Role.choices, default=Role.MEMBER)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["group", "pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["group", "membership"], name="training_group_once")
+        ]
+        indexes = [models.Index(fields=["organization", "membership"])]
+
+    def __str__(self):
+        return f"group member {self.pk}"
+
+
 class TrainingSession(models.Model):
-    class Kind(models.TextChoices):
-        PRACTICE = "practice", _("Übungsabend")
-        TRAINING = "training", _("Training")
-        COMPETITION = "competition", _("Wettkampf")
-        OTHER = "other", _("Sonstiges")
+    Kind = Kind
 
     organization = models.ForeignKey("organizations.Organization", on_delete=models.CASCADE)
     department = models.ForeignKey(
@@ -48,6 +121,12 @@ class TrainingSession(models.Model):
     title = models.CharField(_("Bezeichnung"), max_length=200)
     kind = models.CharField(max_length=12, choices=Kind.choices, default=Kind.PRACTICE)
     location = models.CharField(_("Ort"), max_length=200, blank=True)
+    # Aus einer Trainingsgruppe erzeugt (bleibt beim Löschen der Gruppe als Einzeltermin)
+    group = models.ForeignKey(
+        TrainingGroup, null=True, blank=True, on_delete=models.SET_NULL, related_name="sessions"
+    )
+    # Fällt aus: zählt nicht für Anwesenheit und Übungsleiterstunden
+    cancelled = models.BooleanField(_("fällt aus"), default=False, db_default=False)
     # Übungsleiter/in als Name (auch Gäste oder Trainer anderer Vereine)
     leader = models.CharField(_("Leitung"), max_length=200, blank=True)
     note = EncryptedCharField(_("Notiz"), max_length=MAX_NOTE, blank=True)
@@ -72,6 +151,26 @@ class TrainingSession(models.Model):
 
     def __str__(self):
         return f"training {self.pk}"
+
+
+class SessionLeader(models.Model):
+    """Wer einen Termin geleitet hat; zählt für die Übungsleiterstunden."""
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    session = models.ForeignKey(TrainingSession, on_delete=models.CASCADE, related_name="leaders")
+    membership = models.ForeignKey("members.Membership", on_delete=models.CASCADE, related_name="+")
+
+    class Meta:
+        ordering = ["session", "pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["session", "membership"], name="training_leader_once")
+        ]
+        indexes = [models.Index(fields=["organization", "membership"])]
+
+    def __str__(self):
+        return f"session leader {self.pk}"
 
 
 class Attendance(models.Model):

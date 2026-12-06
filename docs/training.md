@@ -21,6 +21,28 @@ Mitgliederbereich unter Training.
 - Rechte `training.view` und `training.edit`; die Migration gibt sie Rollen mit `events.edit`
   (beide) bzw. `events.view` (Ansehen).
 
+## Trainingsgruppen und Übungsleiterstunden
+
+- Eine **Trainingsgruppe** (`TrainingGroup`, `training/groups.py`) hat Wochentag, Uhrzeit, Ort,
+  Art, Saison (höchstens zwei Jahre) und optional einen Satz je Stunde. Mitglieder stehen in
+  `GroupMember` mit Rolle `member` oder `leader`. Kandidaten sind die aktuellen Mitglieder der
+  Einheit.
+- **Trainings anlegen** (`generate`) legt je Woche der Saison ein `TrainingSession` mit Verweis
+  `group` an, höchstens 120 auf einmal; vorhandene Tage der Gruppe werden übersprungen. Die
+  Übungsleiter der Gruppe werden als `SessionLeader` eingetragen, das freie Feld `leader` bekommt
+  ihre Namen. Änderungen an der Gruppe wirken nur auf danach angelegte Trainings. Gelöschte
+  Gruppen lassen ihre Trainings stehen (`SET_NULL`).
+- `TrainingSession.cancelled` (fällt aus): zählt weder in der Auswertung noch bei den Stunden.
+- **Übungsleiterstunden** (`leader_hours`, `GET …/training/leader-hours/?von=&bis=`): je Person
+  Trainings, Stunden und Betrag (Stunden × Satz der Gruppe), dazu der Übungsleiterfreibetrag des
+  Jahres aus `finance.allowances`. Grundlage sind nur `SessionLeader`, nicht der freie Text.
+  Auszahlung bleibt eine Buchung in der Kasse.
+- Die neuen Felder (`group`, `group_name`, `cancelled`, `leaders`, `in_group`) liefert nur die
+  Verwaltung; Mitgliederbereich und App-Schnittstelle bleiben unverändert.
+- RLS auf allen drei Tabellen; der Trigger `training_group_guard` prüft, dass Gruppe, Training
+  und Mitgliedschaft zur selben Organisation gehören. Datenübertragung nimmt Gruppen,
+  Gruppenmitglieder und Übungsleiter mit; Vergessen eines Mitglieds löscht seine Einträge.
+
 ## Schießbuch (mit Modul Schießsport)
 
 - Ein Training kann ein **Schießtermin** sein (Disziplin, Kurz- oder Langwaffe, Kaliber,

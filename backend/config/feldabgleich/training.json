@@ -222,6 +222,7 @@
     "sessions": [
      {
       "caliber": "4,5 mm",
+      "cancelled": false,
       "checkin_open": false,
       "count": 6,
       "date": "2026-10-01",
@@ -230,11 +231,14 @@
       "discipline": "Luftgewehr 10 m",
       "ends_at": "21:00",
       "event": null,
+      "group": null,
+      "group_name": "",
       "hours": 2.0,
       "id": 1371,
       "kind": "training",
       "kind_label": "Training",
       "leader": "Vera Vorstand",
+      "leaders": [],
       "location": "Luftgewehrstand",
       "note": "",
       "permit_required": false,
@@ -246,6 +250,7 @@
      },
      {
       "caliber": ".22 lr",
+      "cancelled": false,
       "checkin_open": false,
       "count": 11,
       "date": "2026-10-08",
@@ -254,11 +259,14 @@
       "discipline": "KK-Gewehr 50 m",
       "ends_at": "21:00",
       "event": null,
+      "group": null,
+      "group_name": "",
       "hours": 2.0,
       "id": 1372,
       "kind": "training",
       "kind_label": "Training",
       "leader": "Vera Vorstand",
+      "leaders": [],
       "location": "Schießstand am Schützenhaus",
       "note": "",
       "permit_required": true,
@@ -270,6 +278,7 @@
      },
      {
       "caliber": "4,5 mm",
+      "cancelled": false,
       "checkin_open": false,
       "count": 8,
       "date": "2026-10-15",
@@ -278,11 +287,14 @@
       "discipline": "Luftgewehr 10 m",
       "ends_at": "21:00",
       "event": null,
+      "group": null,
+      "group_name": "",
       "hours": 2.0,
       "id": 1373,
       "kind": "training",
       "kind_label": "Training",
       "leader": "Vera Vorstand",
+      "leaders": [],
       "location": "Luftgewehrstand",
       "note": "",
       "permit_required": false,
@@ -294,6 +306,7 @@
      },
      {
       "caliber": ".22 lr",
+      "cancelled": false,
       "checkin_open": false,
       "count": 10,
       "date": "2026-10-22",
@@ -302,11 +315,14 @@
       "discipline": "KK-Gewehr 50 m",
       "ends_at": "21:00",
       "event": null,
+      "group": null,
+      "group_name": "",
       "hours": 2.0,
       "id": 1374,
       "kind": "training",
       "kind_label": "Training",
       "leader": "Vera Vorstand",
+      "leaders": [],
       "location": "Schießstand am Schützenhaus",
       "note": "",
       "permit_required": true,
@@ -318,6 +334,7 @@
      },
      {
       "caliber": "4,5 mm",
+      "cancelled": false,
       "checkin_open": false,
       "count": 6,
       "date": "2026-10-29",
@@ -326,11 +343,14 @@
       "discipline": "Luftgewehr 10 m",
       "ends_at": "21:00",
       "event": null,
+      "group": null,
+      "group_name": "",
       "hours": 2.0,
       "id": 1375,
       "kind": "training",
       "kind_label": "Training",
       "leader": "Vera Vorstand",
+      "leaders": [],
       "location": "Luftgewehrstand",
       "note": "",
       "permit_required": false,
@@ -342,6 +362,7 @@
      },
      {
       "caliber": ".22 lr",
+      "cancelled": false,
       "checkin_open": false,
       "count": 10,
       "date": "2026-11-05",
@@ -350,11 +371,14 @@
       "discipline": "KK-Gewehr 50 m",
       "ends_at": "21:00",
       "event": null,
+      "group": null,
+      "group_name": "",
       "hours": 2.0,
       "id": 1376,
       "kind": "training",
       "kind_label": "Training",
       "leader": "Vera Vorstand",
+      "leaders": [],
       "location": "Schießstand am Schützenhaus",
       "note": "",
       "permit_required": true,
@@ -366,6 +390,7 @@
      },
      {
       "caliber": "4,5 mm",
+      "cancelled": false,
       "checkin_open": false,
       "count": 10,
       "date": "2026-11-12",
@@ -374,11 +399,14 @@
       "discipline": "Luftgewehr 10 m",
       "ends_at": "21:00",
       "event": null,
+      "group": null,
+      "group_name": "",
       "hours": 2.0,
       "id": 1377,
       "kind": "training",
       "kind_label": "Training",
       "leader": "Vera Vorstand",
+      "leaders": [],
       "location": "Luftgewehrstand",
       "note": "",
       "permit_required": false,
@@ -390,6 +418,7 @@
      },
      {
       "caliber": ".22 lr",
+      "cancelled": false,
       "checkin_open": false,
       "count": 8,
       "date": "2026-11-19",
@@ -398,11 +427,14 @@
       "discipline": "KK-Gewehr 50 m",
       "ends_at": "21:00",
       "event": null,
+      "group": null,
+      "group_name": "",
       "hours": 2.0,
       "id": 1378,
       "kind": "training",
       "kind_label": "Training",
       "leader": "Vera Vorstand",
+      "leaders": [],
       "location": "Schießstand am Schützenhaus",
       "note": "",
       "permit_required": true,
@@ -414,6 +446,7 @@
      },
      {
       "caliber": "4,5 mm",
+      "cancelled": false,
       "checkin_open": false,
       "count": 11,
       "date": "2026-11-26",
@@ -422,11 +455,14 @@
       "discipline": "Luftgewehr 10 m",
       "ends_at": "21:00",
       "event": null,
+      "group": null,
+      "group_name": "",
       "hours": 2.0,
       "id": 1379,
       "kind": "training",
       "kind_label": "Training",
       "leader": "Vera Vorstand",
+      "leaders": [],
       "location": "Luftgewehrstand",
       "note": "",
       "permit_required": false,
@@ -438,6 +474,7 @@
      },
      {
       "caliber": ".22 lr",
+      "cancelled": false,
       "checkin_open": false,
       "count": 0,
       "date": "2026-12-03",
@@ -446,11 +483,14 @@
       "discipline": "KK-Gewehr 50 m",
       "ends_at": "21:00",
       "event": null,
+      "group": null,
+      "group_name": "",
       "hours": 2.0,
       "id": 1380,
       "kind": "training",
       "kind_label": "Training",
       "leader": "Vera Vorstand",
+      "leaders": [],
       "location": "Schießstand am Schützenhaus",
       "note": "",
       "permit_required": true,
@@ -462,6 +502,7 @@
      },
      {
       "caliber": "",
+      "cancelled": false,
       "checkin_open": false,
       "count": 0,
       "date": "2026-12-05",
@@ -470,11 +511,14 @@
       "discipline": "",
       "ends_at": "21:00",
       "event": 3339,
+      "group": null,
+      "group_name": "",
       "hours": 2.0,
       "id": 1381,
       "kind": "practice",
       "kind_label": "Übungsabend",
       "leader": "",
+      "leaders": [],
       "location": "",
       "note": "",
       "permit_required": true,
@@ -500,6 +544,7 @@
     "attendance": [
      {
       "first_name": "Anke",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42307,
       "name": "Anke Annahmer",
@@ -510,6 +555,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42393,
       "name": "Carsten Annahmer",
@@ -520,6 +566,7 @@
      },
      {
       "first_name": "Dennis",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42262,
       "name": "Dennis Annahmer",
@@ -530,6 +577,7 @@
      },
      {
       "first_name": "Emil",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42212,
       "name": "Emil Annahmer",
@@ -540,6 +588,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42297,
       "name": "Hannes Annahmer",
@@ -550,6 +599,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42216,
       "name": "Jakob Annahmer",
@@ -560,6 +610,7 @@
      },
      {
       "first_name": "Kurt",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42316,
       "name": "Kurt Annahmer",
@@ -570,6 +621,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42271,
       "name": "Nils Annahmer",
@@ -580,6 +632,7 @@
      },
      {
       "first_name": "Theresa",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42219,
       "name": "Theresa Annahmer",
@@ -590,6 +643,7 @@
      },
      {
       "first_name": "Ulrich",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42245,
       "name": "Ulrich Annahmer",
@@ -600,6 +654,7 @@
      },
      {
       "first_name": "Ulrich",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42246,
       "name": "Ulrich Annahmer",
@@ -610,6 +665,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42322,
       "name": "Viktor Annahmer",
@@ -620,6 +676,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42388,
       "name": "Viktor Annahmer",
@@ -630,6 +687,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42403,
       "name": "Viktor Annahmer",
@@ -640,6 +698,7 @@
      },
      {
       "first_name": "Walter",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42230,
       "name": "Walter Annahmer",
@@ -650,6 +709,7 @@
      },
      {
       "first_name": "Bruno",
+      "in_group": false,
       "last_name": "Ausdenk",
       "membership": 42265,
       "name": "Bruno Ausdenk",
@@ -660,6 +720,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Ausdenk",
       "membership": 42311,
       "name": "Carsten Ausdenk",
@@ -670,6 +731,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Ausdenk",
       "membership": 42249,
       "name": "Felix Ausdenk",
@@ -680,6 +742,7 @@
      },
      {
       "first_name": "Greta",
+      "in_group": false,
       "last_name": "Ausdenk",
       "membership": 42221,
       "name": "Greta Ausdenk",
@@ -690,6 +753,7 @@
      },
      {
       "first_name": "Luise",
+      "in_group": false,
       "last_name": "Ausdenk",
       "membership": 42309,
       "name": "Luise Ausdenk",
@@ -700,6 +764,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42222,
       "name": "Albert Ausgedachtler",
@@ -710,6 +775,7 @@
      },
      {
       "first_name": "Bruno",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42351,
       "name": "Bruno Ausgedachtler",
@@ -720,6 +786,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42215,
       "name": "Carsten Ausgedachtler",
@@ -730,6 +797,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42264,
       "name": "Carsten Ausgedachtler",
@@ -740,6 +808,7 @@
      },
      {
       "first_name": "Dennis",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42320,
       "name": "Dennis Ausgedachtler",
@@ -750,6 +819,7 @@
      },
      {
       "first_name": "Hanna",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42384,
       "name": "Hanna Ausgedachtler",
@@ -760,6 +830,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42259,
       "name": "Hannes Ausgedachtler",
@@ -770,6 +841,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42374,
       "name": "Hannes Ausgedachtler",
@@ -780,6 +852,7 @@
      },
      {
       "first_name": "Ida",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42204,
       "name": "Ida Ausgedachtler",
@@ -790,6 +863,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42248,
       "name": "Klara Ausgedachtler",
@@ -800,6 +874,7 @@
      },
      {
       "first_name": "Kurt",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42378,
       "name": "Kurt Ausgedachtler",
@@ -810,6 +885,7 @@
      },
      {
       "first_name": "Paula",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42290,
       "name": "Paula Ausgedachtler",
@@ -820,6 +896,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42406,
       "name": "Sven Ausgedachtler",
@@ -830,6 +907,7 @@
      },
      {
       "first_name": "Walter",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42210,
       "name": "Walter Ausgedachtler",
@@ -840,6 +918,7 @@
      },
      {
       "first_name": "Bruno",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42401,
       "name": "Bruno Beispielhoff",
@@ -850,6 +929,7 @@
      },
      {
       "first_name": "Dennis",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42340,
       "name": "Dennis Beispielhoff",
@@ -860,6 +940,7 @@
      },
      {
       "first_name": "Frieda",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42287,
       "name": "Frieda Beispielhoff",
@@ -870,6 +951,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42273,
       "name": "Hannes Beispielhoff",
@@ -880,6 +962,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42363,
       "name": "Klara Beispielhoff",
@@ -890,6 +973,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42392,
       "name": "Klara Beispielhoff",
@@ -900,6 +984,7 @@
      },
      {
       "first_name": "Ludwig",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42235,
       "name": "Ludwig Beispielhoff",
@@ -910,6 +995,7 @@
      },
      {
       "first_name": "Nora",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42224,
       "name": "Nora Beispielhoff",
@@ -920,6 +1006,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42305,
       "name": "Oskar Beispielhoff",
@@ -930,6 +1017,7 @@
      },
      {
       "first_name": "Paul",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42238,
       "name": "Paul Beispielhoff",
@@ -940,6 +1028,7 @@
      },
      {
       "first_name": "Robert",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42410,
       "name": "Robert Beispielhoff",
@@ -950,6 +1039,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42404,
       "name": "Sven Beispielhoff",
@@ -960,6 +1050,7 @@
      },
      {
       "first_name": "Yannick",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42292,
       "name": "Yannick Beispielhoff",
@@ -970,6 +1061,7 @@
      },
      {
       "first_name": "Anke",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42420,
       "name": "Anke Entwurfner",
@@ -980,6 +1072,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42385,
       "name": "Carsten Entwurfner",
@@ -990,6 +1083,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42263,
       "name": "Jakob Entwurfner",
@@ -1000,6 +1094,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42315,
       "name": "Nils Entwurfner",
@@ -1010,6 +1105,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42207,
       "name": "Oskar Entwurfner",
@@ -1020,6 +1116,7 @@
      },
      {
       "first_name": "Paul",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42335,
       "name": "Paul Entwurfner",
@@ -1030,6 +1127,7 @@
      },
      {
       "first_name": "Rita",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42283,
       "name": "Rita Entwurfner",
@@ -1040,6 +1138,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42389,
       "name": "Sven Entwurfner",
@@ -1050,6 +1149,7 @@
      },
      {
       "first_name": "Ulrich",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42247,
       "name": "Ulrich Entwurfner",
@@ -1060,6 +1160,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Erdachtberg",
       "membership": 42348,
       "name": "Gregor Erdachtberg",
@@ -1070,6 +1171,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Erdachtberg",
       "membership": 42314,
       "name": "Hannes Erdachtberg",
@@ -1080,6 +1182,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Erdachtberg",
       "membership": 42318,
       "name": "Hannes Erdachtberg",
@@ -1090,6 +1193,7 @@
      },
      {
       "first_name": "Mia",
+      "in_group": false,
       "last_name": "Erdachtberg",
       "membership": 42232,
       "name": "Mia Erdachtberg",
@@ -1100,6 +1204,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42289,
       "name": "Felix Exemplarius",
@@ -1110,6 +1215,7 @@
      },
      {
       "first_name": "Hanna",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42268,
       "name": "Hanna Exemplarius",
@@ -1120,6 +1226,7 @@
      },
      {
       "first_name": "Hanna",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42365,
       "name": "Hanna Exemplarius",
@@ -1130,6 +1237,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42217,
       "name": "Hannes Exemplarius",
@@ -1140,6 +1248,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42409,
       "name": "Jakob Exemplarius",
@@ -1150,6 +1259,7 @@
      },
      {
       "first_name": "Malte",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42341,
       "name": "Malte Exemplarius",
@@ -1160,6 +1270,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42226,
       "name": "Nils Exemplarius",
@@ -1170,6 +1281,7 @@
      },
      {
       "first_name": "Robert",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42236,
       "name": "Robert Exemplarius",
@@ -1180,6 +1292,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42241,
       "name": "Sven Exemplarius",
@@ -1190,6 +1303,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42334,
       "name": "Sven Exemplarius",
@@ -1200,6 +1314,7 @@
      },
      {
       "first_name": "Bruno",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42347,
       "name": "Bruno Fiktiwski",
@@ -1210,6 +1325,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42257,
       "name": "Carsten Fiktiwski",
@@ -1220,6 +1336,7 @@
      },
      {
       "first_name": "Dana",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42277,
       "name": "Dana Fiktiwski",
@@ -1230,6 +1347,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42327,
       "name": "Felix Fiktiwski",
@@ -1240,6 +1358,7 @@
      },
      {
       "first_name": "Ingo",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42376,
       "name": "Ingo Fiktiwski",
@@ -1250,6 +1369,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42319,
       "name": "Jakob Fiktiwski",
@@ -1260,6 +1380,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42405,
       "name": "Jakob Fiktiwski",
@@ -1270,6 +1391,7 @@
      },
      {
       "first_name": "Mia",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42225,
       "name": "Mia Fiktiwski",
@@ -1280,6 +1402,7 @@
      },
      {
       "first_name": "Paul",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42331,
       "name": "Paul Fiktiwski",
@@ -1290,6 +1413,7 @@
      },
      {
       "first_name": "Rita",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42399,
       "name": "Rita Fiktiwski",
@@ -1300,6 +1424,7 @@
      },
      {
       "first_name": "Robert",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42325,
       "name": "Robert Fiktiwski",
@@ -1310,6 +1435,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42267,
       "name": "Viktor Fiktiwski",
@@ -1320,6 +1446,7 @@
      },
      {
       "first_name": "Karl",
+      "in_group": false,
       "last_name": "Kassenprüfer",
       "membership": 42422,
       "name": "Karl Kassenprüfer",
@@ -1330,6 +1457,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42285,
       "name": "Albert Modellhaus",
@@ -1340,6 +1468,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42371,
       "name": "Carsten Modellhaus",
@@ -1350,6 +1479,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42286,
       "name": "Gregor Modellhaus",
@@ -1360,6 +1490,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42391,
       "name": "Gregor Modellhaus",
@@ -1370,6 +1501,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42343,
       "name": "Hannes Modellhaus",
@@ -1380,6 +1512,7 @@
      },
      {
       "first_name": "Ingo",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42295,
       "name": "Ingo Modellhaus",
@@ -1390,6 +1523,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42234,
       "name": "Nils Modellhaus",
@@ -1400,6 +1534,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42395,
       "name": "Oskar Modellhaus",
@@ -1410,6 +1545,7 @@
      },
      {
       "first_name": "Robert",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42418,
       "name": "Robert Modellhaus",
@@ -1420,6 +1556,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42386,
       "name": "Viktor Modellhaus",
@@ -1430,6 +1567,7 @@
      },
      {
       "first_name": "Britta",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42228,
       "name": "Britta Musterfeld",
@@ -1440,6 +1578,7 @@
      },
      {
       "first_name": "Britta",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42299,
       "name": "Britta Musterfeld",
@@ -1450,6 +1589,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42300,
       "name": "Carsten Musterfeld",
@@ -1460,6 +1600,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42303,
       "name": "Felix Musterfeld",
@@ -1470,6 +1611,7 @@
      },
      {
       "first_name": "Frieda",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42360,
       "name": "Frieda Musterfeld",
@@ -1480,6 +1622,7 @@
      },
      {
       "first_name": "Greta",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42291,
       "name": "Greta Musterfeld",
@@ -1490,6 +1633,7 @@
      },
      {
       "first_name": "Mia",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42254,
       "name": "Mia Musterfeld",
@@ -1500,6 +1644,7 @@
      },
      {
       "first_name": "Anke",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42333,
       "name": "Anke Musterkötter",
@@ -1510,6 +1655,7 @@
      },
      {
       "first_name": "Britta",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42359,
       "name": "Britta Musterkötter",
@@ -1520,6 +1666,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42364,
       "name": "Carsten Musterkötter",
@@ -1530,6 +1677,7 @@
      },
      {
       "first_name": "Dana",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42370,
       "name": "Dana Musterkötter",
@@ -1540,6 +1688,7 @@
      },
      {
       "first_name": "Eva",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42346,
       "name": "Eva Musterkötter",
@@ -1550,6 +1699,7 @@
      },
      {
       "first_name": "Ida",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42306,
       "name": "Ida Musterkötter",
@@ -1560,6 +1710,7 @@
      },
      {
       "first_name": "Julia",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42266,
       "name": "Julia Musterkötter",
@@ -1570,6 +1721,7 @@
      },
      {
       "first_name": "Kurt",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42419,
       "name": "Kurt Musterkötter",
@@ -1580,6 +1732,7 @@
      },
      {
       "first_name": "Malte",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42253,
       "name": "Malte Musterkötter",
@@ -1590,6 +1743,7 @@
      },
      {
       "first_name": "Malte",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42308,
       "name": "Malte Musterkötter",
@@ -1600,6 +1754,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42223,
       "name": "Nils Musterkötter",
@@ -1610,6 +1765,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42336,
       "name": "Nils Musterkötter",
@@ -1620,6 +1776,7 @@
      },
      {
       "first_name": "Nora",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42272,
       "name": "Nora Musterkötter",
@@ -1630,6 +1787,7 @@
      },
      {
       "first_name": "Paul",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42349,
       "name": "Paul Musterkötter",
@@ -1640,6 +1798,7 @@
      },
      {
       "first_name": "Rita",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42328,
       "name": "Rita Musterkötter",
@@ -1650,6 +1809,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42243,
       "name": "Sven Musterkötter",
@@ -1660,6 +1820,7 @@
      },
      {
       "first_name": "Theresa",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42239,
       "name": "Theresa Musterkötter",
@@ -1670,6 +1831,7 @@
      },
      {
       "first_name": "Anke",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42414,
       "name": "Anke Platzhalter-Berg",
@@ -1680,6 +1842,7 @@
      },
      {
       "first_name": "Emil",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42329,
       "name": "Emil Platzhalter-Berg",
@@ -1690,6 +1853,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42375,
       "name": "Felix Platzhalter-Berg",
@@ -1700,6 +1864,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42252,
       "name": "Gregor Platzhalter-Berg",
@@ -1710,6 +1875,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42317,
       "name": "Gregor Platzhalter-Berg",
@@ -1720,6 +1886,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42373,
       "name": "Klara Platzhalter-Berg",
@@ -1730,6 +1897,7 @@
      },
      {
       "first_name": "Malte",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42274,
       "name": "Malte Platzhalter-Berg",
@@ -1740,6 +1908,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42379,
       "name": "Viktor Platzhalter-Berg",
@@ -1750,6 +1919,7 @@
      },
      {
       "first_name": "Walter",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42202,
       "name": "Walter Platzhalter-Berg",
@@ -1760,6 +1930,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42218,
       "name": "Albert Probandt",
@@ -1770,6 +1941,7 @@
      },
      {
       "first_name": "Britta",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42310,
       "name": "Britta Probandt",
@@ -1780,6 +1952,7 @@
      },
      {
       "first_name": "Eva",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42206,
       "name": "Eva Probandt",
@@ -1790,6 +1963,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42413,
       "name": "Hannes Probandt",
@@ -1800,6 +1974,7 @@
      },
      {
       "first_name": "Ida",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42296,
       "name": "Ida Probandt",
@@ -1810,6 +1985,7 @@
      },
      {
       "first_name": "Ingo",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42280,
       "name": "Ingo Probandt",
@@ -1820,6 +1996,7 @@
      },
      {
       "first_name": "Ingo",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42402,
       "name": "Ingo Probandt",
@@ -1830,6 +2007,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42260,
       "name": "Klara Probandt",
@@ -1840,6 +2018,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42302,
       "name": "Klara Probandt",
@@ -1850,6 +2029,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42293,
       "name": "Nils Probandt",
@@ -1860,6 +2040,7 @@
      },
      {
       "first_name": "Timo",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42242,
       "name": "Timo Probandt",
@@ -1870,6 +2051,7 @@
      },
      {
       "first_name": "Timo",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42339,
       "name": "Timo Probandt",
@@ -1880,6 +2062,7 @@
      },
      {
       "first_name": "Ulrich",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42281,
       "name": "Ulrich Probandt",
@@ -1890,6 +2073,7 @@
      },
      {
       "first_name": "Dennis",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42412,
       "name": "Dennis Probst-Erfunden",
@@ -1900,6 +2084,7 @@
      },
      {
       "first_name": "Julia",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42400,
       "name": "Julia Probst-Erfunden",
@@ -1910,6 +2095,7 @@
      },
      {
       "first_name": "Luise",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42380,
       "name": "Luise Probst-Erfunden",
@@ -1920,6 +2106,7 @@
      },
      {
       "first_name": "Malte",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42354,
       "name": "Malte Probst-Erfunden",
@@ -1930,6 +2117,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42233,
       "name": "Nils Probst-Erfunden",
@@ -1940,6 +2128,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42324,
       "name": "Nils Probst-Erfunden",
@@ -1950,6 +2139,7 @@
      },
      {
       "first_name": "Timo",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42231,
       "name": "Timo Probst-Erfunden",
@@ -1960,6 +2150,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42211,
       "name": "Viktor Probst-Erfunden",
@@ -1970,6 +2161,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42208,
       "name": "Albert Pseudonymer",
@@ -1980,6 +2172,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42415,
       "name": "Albert Pseudonymer",
@@ -1990,6 +2183,7 @@
      },
      {
       "first_name": "Dennis",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42237,
       "name": "Dennis Pseudonymer",
@@ -2000,6 +2194,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42213,
       "name": "Jakob Pseudonymer",
@@ -2010,6 +2205,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42214,
       "name": "Jakob Pseudonymer",
@@ -2020,6 +2216,7 @@
      },
      {
       "first_name": "Kurt",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42350,
       "name": "Kurt Pseudonymer",
@@ -2030,6 +2227,7 @@
      },
      {
       "first_name": "Rita",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42367,
       "name": "Rita Pseudonymer",
@@ -2040,6 +2238,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42220,
       "name": "Viktor Pseudonymer",
@@ -2050,6 +2249,7 @@
      },
      {
       "first_name": "Yannick",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42353,
       "name": "Yannick Pseudonymer",
@@ -2060,6 +2260,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42344,
       "name": "Albert Schablonenkamp",
@@ -2070,6 +2271,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42337,
       "name": "Carsten Schablonenkamp",
@@ -2080,6 +2282,7 @@
      },
      {
       "first_name": "Frieda",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42352,
       "name": "Frieda Schablonenkamp",
@@ -2090,6 +2293,7 @@
      },
      {
       "first_name": "Frieda",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42398,
       "name": "Frieda Schablonenkamp",
@@ -2100,6 +2304,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42357,
       "name": "Gregor Schablonenkamp",
@@ -2110,6 +2315,7 @@
      },
      {
       "first_name": "Ingo",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42301,
       "name": "Ingo Schablonenkamp",
@@ -2120,6 +2326,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42205,
       "name": "Jakob Schablonenkamp",
@@ -2130,6 +2337,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42394,
       "name": "Jakob Schablonenkamp",
@@ -2140,6 +2348,7 @@
      },
      {
       "first_name": "Ludwig",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42288,
       "name": "Ludwig Schablonenkamp",
@@ -2150,6 +2359,7 @@
      },
      {
       "first_name": "Ludwig",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42312,
       "name": "Ludwig Schablonenkamp",
@@ -2160,6 +2370,7 @@
      },
      {
       "first_name": "Malte",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42298,
       "name": "Malte Schablonenkamp",
@@ -2170,6 +2381,7 @@
      },
      {
       "first_name": "Mia",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42250,
       "name": "Mia Schablonenkamp",
@@ -2180,6 +2392,7 @@
      },
      {
       "first_name": "Nora",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42326,
       "name": "Nora Schablonenkamp",
@@ -2190,6 +2403,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42411,
       "name": "Oskar Schablonenkamp",
@@ -2200,6 +2414,7 @@
      },
      {
       "first_name": "Theresa",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42256,
       "name": "Theresa Schablonenkamp",
@@ -2210,6 +2425,7 @@
      },
      {
       "first_name": "Sonja",
+      "in_group": false,
       "last_name": "Schreiber",
       "membership": 42423,
       "name": "Sonja Schreiber",
@@ -2220,6 +2436,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42396,
       "name": "Albert Simulanski",
@@ -2230,6 +2447,7 @@
      },
      {
       "first_name": "Anke",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42355,
       "name": "Anke Simulanski",
@@ -2240,6 +2458,7 @@
      },
      {
       "first_name": "Bruno",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42282,
       "name": "Bruno Simulanski",
@@ -2250,6 +2469,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42321,
       "name": "Carsten Simulanski",
@@ -2260,6 +2480,7 @@
      },
      {
       "first_name": "Emil",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42275,
       "name": "Emil Simulanski",
@@ -2270,6 +2491,7 @@
      },
      {
       "first_name": "Emil",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42372,
       "name": "Emil Simulanski",
@@ -2280,6 +2502,7 @@
      },
      {
       "first_name": "Emil",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42408,
       "name": "Emil Simulanski",
@@ -2290,6 +2513,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42269,
       "name": "Felix Simulanski",
@@ -2300,6 +2524,7 @@
      },
      {
       "first_name": "Hanna",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42203,
       "name": "Hanna Simulanski",
@@ -2310,6 +2535,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42332,
       "name": "Hannes Simulanski",
@@ -2320,6 +2546,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42362,
       "name": "Hannes Simulanski",
@@ -2330,6 +2557,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42294,
       "name": "Klara Simulanski",
@@ -2340,6 +2568,7 @@
      },
      {
       "first_name": "Ludwig",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42261,
       "name": "Ludwig Simulanski",
@@ -2350,6 +2579,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42345,
       "name": "Sven Simulanski",
@@ -2360,6 +2590,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42227,
       "name": "Viktor Simulanski",
@@ -2370,6 +2601,7 @@
      },
      {
       "first_name": "Bruno",
+      "in_group": false,
       "last_name": "Skizzenbach",
       "membership": 42270,
       "name": "Bruno Skizzenbach",
@@ -2380,6 +2612,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Skizzenbach",
       "membership": 42229,
       "name": "Felix Skizzenbach",
@@ -2390,6 +2623,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Skizzenbach",
       "membership": 42278,
       "name": "Gregor Skizzenbach",
@@ -2400,6 +2634,7 @@
      },
      {
       "first_name": "Julia",
+      "in_group": false,
       "last_name": "Skizzenbach",
       "membership": 42330,
       "name": "Julia Skizzenbach",
@@ -2410,6 +2645,7 @@
      },
      {
       "first_name": "Ludwig",
+      "in_group": false,
       "last_name": "Skizzenbach",
       "membership": 42244,
       "name": "Ludwig Skizzenbach",
@@ -2420,6 +2656,7 @@
      },
      {
       "first_name": "Timo",
+      "in_group": false,
       "last_name": "Skizzenbach",
       "membership": 42416,
       "name": "Timo Skizzenbach",
@@ -2430,6 +2667,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42369,
       "name": "Gregor Testermann",
@@ -2440,6 +2678,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42323,
       "name": "Hannes Testermann",
@@ -2450,6 +2689,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42383,
       "name": "Klara Testermann",
@@ -2460,6 +2700,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42284,
       "name": "Nils Testermann",
@@ -2470,6 +2711,7 @@
      },
      {
       "first_name": "Nora",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42382,
       "name": "Nora Testermann",
@@ -2480,6 +2722,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42258,
       "name": "Oskar Testermann",
@@ -2490,6 +2733,7 @@
      },
      {
       "first_name": "Paula",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42338,
       "name": "Paula Testermann",
@@ -2500,6 +2744,7 @@
      },
      {
       "first_name": "Svenja",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42304,
       "name": "Svenja Testermann",
@@ -2510,6 +2755,7 @@
      },
      {
       "first_name": "Walter",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42366,
       "name": "Walter Testermann",
@@ -2520,6 +2766,7 @@
      },
      {
       "first_name": "Dennis",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42358,
       "name": "Dennis Vorlagenberg",
@@ -2530,6 +2777,7 @@
      },
      {
       "first_name": "Ida",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42342,
       "name": "Ida Vorlagenberg",
@@ -2540,6 +2788,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42279,
       "name": "Klara Vorlagenberg",
@@ -2550,6 +2799,7 @@
      },
      {
       "first_name": "Ludwig",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42407,
       "name": "Ludwig Vorlagenberg",
@@ -2560,6 +2810,7 @@
      },
      {
       "first_name": "Luise",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42276,
       "name": "Luise Vorlagenberg",
@@ -2570,6 +2821,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42240,
       "name": "Oskar Vorlagenberg",
@@ -2580,6 +2832,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42361,
       "name": "Oskar Vorlagenberg",
@@ -2590,6 +2843,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42368,
       "name": "Sven Vorlagenberg",
@@ -2600,6 +2854,7 @@
      },
      {
       "first_name": "Ulrich",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42356,
       "name": "Ulrich Vorlagenberg",
@@ -2610,6 +2865,7 @@
      },
      {
       "first_name": "Vera",
+      "in_group": false,
       "last_name": "Vorstand",
       "membership": 42421,
       "name": "Vera Vorstand",
@@ -2621,6 +2877,7 @@
     ],
     "caliber": "4,5 mm",
     "can_edit": true,
+    "cancelled": false,
     "checkin_open": false,
     "checkin_possible": false,
     "count": 6,
@@ -2630,11 +2887,14 @@
     "discipline": "Luftgewehr 10 m",
     "ends_at": "21:00",
     "event": null,
+    "group": null,
+    "group_name": "",
     "hours": 2.0,
     "id": 1371,
     "kind": "training",
     "kind_label": "Training",
     "leader": "Vera Vorstand",
+    "leaders": [],
     "location": "Luftgewehrstand",
     "note": "",
     "permit_required": false,
@@ -2649,6 +2909,7 @@
     "attendance": [
      {
       "first_name": "Anke",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42307,
       "name": "Anke Annahmer",
@@ -2659,6 +2920,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42393,
       "name": "Carsten Annahmer",
@@ -2669,6 +2931,7 @@
      },
      {
       "first_name": "Dennis",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42262,
       "name": "Dennis Annahmer",
@@ -2679,6 +2942,7 @@
      },
      {
       "first_name": "Emil",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42212,
       "name": "Emil Annahmer",
@@ -2689,6 +2953,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42297,
       "name": "Hannes Annahmer",
@@ -2699,6 +2964,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42216,
       "name": "Jakob Annahmer",
@@ -2709,6 +2975,7 @@
      },
      {
       "first_name": "Kurt",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42316,
       "name": "Kurt Annahmer",
@@ -2719,6 +2986,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42271,
       "name": "Nils Annahmer",
@@ -2729,6 +2997,7 @@
      },
      {
       "first_name": "Theresa",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42219,
       "name": "Theresa Annahmer",
@@ -2739,6 +3008,7 @@
      },
      {
       "first_name": "Ulrich",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42245,
       "name": "Ulrich Annahmer",
@@ -2749,6 +3019,7 @@
      },
      {
       "first_name": "Ulrich",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42246,
       "name": "Ulrich Annahmer",
@@ -2759,6 +3030,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42322,
       "name": "Viktor Annahmer",
@@ -2769,6 +3041,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42388,
       "name": "Viktor Annahmer",
@@ -2779,6 +3052,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42403,
       "name": "Viktor Annahmer",
@@ -2789,6 +3063,7 @@
      },
      {
       "first_name": "Walter",
+      "in_group": false,
       "last_name": "Annahmer",
       "membership": 42230,
       "name": "Walter Annahmer",
@@ -2799,6 +3074,7 @@
      },
      {
       "first_name": "Bruno",
+      "in_group": false,
       "last_name": "Ausdenk",
       "membership": 42265,
       "name": "Bruno Ausdenk",
@@ -2809,6 +3085,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Ausdenk",
       "membership": 42311,
       "name": "Carsten Ausdenk",
@@ -2819,6 +3096,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Ausdenk",
       "membership": 42249,
       "name": "Felix Ausdenk",
@@ -2829,6 +3107,7 @@
      },
      {
       "first_name": "Greta",
+      "in_group": false,
       "last_name": "Ausdenk",
       "membership": 42221,
       "name": "Greta Ausdenk",
@@ -2839,6 +3118,7 @@
      },
      {
       "first_name": "Luise",
+      "in_group": false,
       "last_name": "Ausdenk",
       "membership": 42309,
       "name": "Luise Ausdenk",
@@ -2849,6 +3129,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42222,
       "name": "Albert Ausgedachtler",
@@ -2859,6 +3140,7 @@
      },
      {
       "first_name": "Bruno",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42351,
       "name": "Bruno Ausgedachtler",
@@ -2869,6 +3151,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42215,
       "name": "Carsten Ausgedachtler",
@@ -2879,6 +3162,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42264,
       "name": "Carsten Ausgedachtler",
@@ -2889,6 +3173,7 @@
      },
      {
       "first_name": "Dennis",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42320,
       "name": "Dennis Ausgedachtler",
@@ -2899,6 +3184,7 @@
      },
      {
       "first_name": "Hanna",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42384,
       "name": "Hanna Ausgedachtler",
@@ -2909,6 +3195,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42259,
       "name": "Hannes Ausgedachtler",
@@ -2919,6 +3206,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42374,
       "name": "Hannes Ausgedachtler",
@@ -2929,6 +3217,7 @@
      },
      {
       "first_name": "Ida",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42204,
       "name": "Ida Ausgedachtler",
@@ -2939,6 +3228,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42248,
       "name": "Klara Ausgedachtler",
@@ -2949,6 +3239,7 @@
      },
      {
       "first_name": "Kurt",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42378,
       "name": "Kurt Ausgedachtler",
@@ -2959,6 +3250,7 @@
      },
      {
       "first_name": "Paula",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42290,
       "name": "Paula Ausgedachtler",
@@ -2969,6 +3261,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42406,
       "name": "Sven Ausgedachtler",
@@ -2979,6 +3272,7 @@
      },
      {
       "first_name": "Walter",
+      "in_group": false,
       "last_name": "Ausgedachtler",
       "membership": 42210,
       "name": "Walter Ausgedachtler",
@@ -2989,6 +3283,7 @@
      },
      {
       "first_name": "Bruno",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42401,
       "name": "Bruno Beispielhoff",
@@ -2999,6 +3294,7 @@
      },
      {
       "first_name": "Dennis",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42340,
       "name": "Dennis Beispielhoff",
@@ -3009,6 +3305,7 @@
      },
      {
       "first_name": "Frieda",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42287,
       "name": "Frieda Beispielhoff",
@@ -3019,6 +3316,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42273,
       "name": "Hannes Beispielhoff",
@@ -3029,6 +3327,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42363,
       "name": "Klara Beispielhoff",
@@ -3039,6 +3338,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42392,
       "name": "Klara Beispielhoff",
@@ -3049,6 +3349,7 @@
      },
      {
       "first_name": "Ludwig",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42235,
       "name": "Ludwig Beispielhoff",
@@ -3059,6 +3360,7 @@
      },
      {
       "first_name": "Nora",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42224,
       "name": "Nora Beispielhoff",
@@ -3069,6 +3371,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42305,
       "name": "Oskar Beispielhoff",
@@ -3079,6 +3382,7 @@
      },
      {
       "first_name": "Paul",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42238,
       "name": "Paul Beispielhoff",
@@ -3089,6 +3393,7 @@
      },
      {
       "first_name": "Robert",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42410,
       "name": "Robert Beispielhoff",
@@ -3099,6 +3404,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42404,
       "name": "Sven Beispielhoff",
@@ -3109,6 +3415,7 @@
      },
      {
       "first_name": "Yannick",
+      "in_group": false,
       "last_name": "Beispielhoff",
       "membership": 42292,
       "name": "Yannick Beispielhoff",
@@ -3119,6 +3426,7 @@
      },
      {
       "first_name": "Anke",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42420,
       "name": "Anke Entwurfner",
@@ -3129,6 +3437,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42385,
       "name": "Carsten Entwurfner",
@@ -3139,6 +3448,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42263,
       "name": "Jakob Entwurfner",
@@ -3149,6 +3459,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42315,
       "name": "Nils Entwurfner",
@@ -3159,6 +3470,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42207,
       "name": "Oskar Entwurfner",
@@ -3169,6 +3481,7 @@
      },
      {
       "first_name": "Paul",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42335,
       "name": "Paul Entwurfner",
@@ -3179,6 +3492,7 @@
      },
      {
       "first_name": "Rita",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42283,
       "name": "Rita Entwurfner",
@@ -3189,6 +3503,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42389,
       "name": "Sven Entwurfner",
@@ -3199,6 +3514,7 @@
      },
      {
       "first_name": "Ulrich",
+      "in_group": false,
       "last_name": "Entwurfner",
       "membership": 42247,
       "name": "Ulrich Entwurfner",
@@ -3209,6 +3525,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Erdachtberg",
       "membership": 42348,
       "name": "Gregor Erdachtberg",
@@ -3219,6 +3536,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Erdachtberg",
       "membership": 42314,
       "name": "Hannes Erdachtberg",
@@ -3229,6 +3547,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Erdachtberg",
       "membership": 42318,
       "name": "Hannes Erdachtberg",
@@ -3239,6 +3558,7 @@
      },
      {
       "first_name": "Mia",
+      "in_group": false,
       "last_name": "Erdachtberg",
       "membership": 42232,
       "name": "Mia Erdachtberg",
@@ -3249,6 +3569,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42289,
       "name": "Felix Exemplarius",
@@ -3259,6 +3580,7 @@
      },
      {
       "first_name": "Hanna",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42268,
       "name": "Hanna Exemplarius",
@@ -3269,6 +3591,7 @@
      },
      {
       "first_name": "Hanna",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42365,
       "name": "Hanna Exemplarius",
@@ -3279,6 +3602,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42217,
       "name": "Hannes Exemplarius",
@@ -3289,6 +3613,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42409,
       "name": "Jakob Exemplarius",
@@ -3299,6 +3624,7 @@
      },
      {
       "first_name": "Malte",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42341,
       "name": "Malte Exemplarius",
@@ -3309,6 +3635,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42226,
       "name": "Nils Exemplarius",
@@ -3319,6 +3646,7 @@
      },
      {
       "first_name": "Robert",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42236,
       "name": "Robert Exemplarius",
@@ -3329,6 +3657,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42241,
       "name": "Sven Exemplarius",
@@ -3339,6 +3668,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Exemplarius",
       "membership": 42334,
       "name": "Sven Exemplarius",
@@ -3349,6 +3679,7 @@
      },
      {
       "first_name": "Bruno",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42347,
       "name": "Bruno Fiktiwski",
@@ -3359,6 +3690,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42257,
       "name": "Carsten Fiktiwski",
@@ -3369,6 +3701,7 @@
      },
      {
       "first_name": "Dana",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42277,
       "name": "Dana Fiktiwski",
@@ -3379,6 +3712,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42327,
       "name": "Felix Fiktiwski",
@@ -3389,6 +3723,7 @@
      },
      {
       "first_name": "Ingo",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42376,
       "name": "Ingo Fiktiwski",
@@ -3399,6 +3734,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42319,
       "name": "Jakob Fiktiwski",
@@ -3409,6 +3745,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42405,
       "name": "Jakob Fiktiwski",
@@ -3419,6 +3756,7 @@
      },
      {
       "first_name": "Mia",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42225,
       "name": "Mia Fiktiwski",
@@ -3429,6 +3767,7 @@
      },
      {
       "first_name": "Paul",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42331,
       "name": "Paul Fiktiwski",
@@ -3439,6 +3778,7 @@
      },
      {
       "first_name": "Rita",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42399,
       "name": "Rita Fiktiwski",
@@ -3449,6 +3789,7 @@
      },
      {
       "first_name": "Robert",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42325,
       "name": "Robert Fiktiwski",
@@ -3459,6 +3800,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Fiktiwski",
       "membership": 42267,
       "name": "Viktor Fiktiwski",
@@ -3469,6 +3811,7 @@
      },
      {
       "first_name": "Karl",
+      "in_group": false,
       "last_name": "Kassenprüfer",
       "membership": 42422,
       "name": "Karl Kassenprüfer",
@@ -3479,6 +3822,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42285,
       "name": "Albert Modellhaus",
@@ -3489,6 +3833,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42371,
       "name": "Carsten Modellhaus",
@@ -3499,6 +3844,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42286,
       "name": "Gregor Modellhaus",
@@ -3509,6 +3855,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42391,
       "name": "Gregor Modellhaus",
@@ -3519,6 +3866,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42343,
       "name": "Hannes Modellhaus",
@@ -3529,6 +3877,7 @@
      },
      {
       "first_name": "Ingo",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42295,
       "name": "Ingo Modellhaus",
@@ -3539,6 +3888,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42234,
       "name": "Nils Modellhaus",
@@ -3549,6 +3899,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42395,
       "name": "Oskar Modellhaus",
@@ -3559,6 +3910,7 @@
      },
      {
       "first_name": "Robert",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42418,
       "name": "Robert Modellhaus",
@@ -3569,6 +3921,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Modellhaus",
       "membership": 42386,
       "name": "Viktor Modellhaus",
@@ -3579,6 +3932,7 @@
      },
      {
       "first_name": "Britta",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42228,
       "name": "Britta Musterfeld",
@@ -3589,6 +3943,7 @@
      },
      {
       "first_name": "Britta",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42299,
       "name": "Britta Musterfeld",
@@ -3599,6 +3954,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42300,
       "name": "Carsten Musterfeld",
@@ -3609,6 +3965,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42303,
       "name": "Felix Musterfeld",
@@ -3619,6 +3976,7 @@
      },
      {
       "first_name": "Frieda",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42360,
       "name": "Frieda Musterfeld",
@@ -3629,6 +3987,7 @@
      },
      {
       "first_name": "Greta",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42291,
       "name": "Greta Musterfeld",
@@ -3639,6 +3998,7 @@
      },
      {
       "first_name": "Mia",
+      "in_group": false,
       "last_name": "Musterfeld",
       "membership": 42254,
       "name": "Mia Musterfeld",
@@ -3649,6 +4009,7 @@
      },
      {
       "first_name": "Anke",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42333,
       "name": "Anke Musterkötter",
@@ -3659,6 +4020,7 @@
      },
      {
       "first_name": "Britta",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42359,
       "name": "Britta Musterkötter",
@@ -3669,6 +4031,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42364,
       "name": "Carsten Musterkötter",
@@ -3679,6 +4042,7 @@
      },
      {
       "first_name": "Dana",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42370,
       "name": "Dana Musterkötter",
@@ -3689,6 +4053,7 @@
      },
      {
       "first_name": "Eva",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42346,
       "name": "Eva Musterkötter",
@@ -3699,6 +4064,7 @@
      },
      {
       "first_name": "Ida",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42306,
       "name": "Ida Musterkötter",
@@ -3709,6 +4075,7 @@
      },
      {
       "first_name": "Julia",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42266,
       "name": "Julia Musterkötter",
@@ -3719,6 +4086,7 @@
      },
      {
       "first_name": "Kurt",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42419,
       "name": "Kurt Musterkötter",
@@ -3729,6 +4097,7 @@
      },
      {
       "first_name": "Malte",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42253,
       "name": "Malte Musterkötter",
@@ -3739,6 +4108,7 @@
      },
      {
       "first_name": "Malte",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42308,
       "name": "Malte Musterkötter",
@@ -3749,6 +4119,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42223,
       "name": "Nils Musterkötter",
@@ -3759,6 +4130,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42336,
       "name": "Nils Musterkötter",
@@ -3769,6 +4141,7 @@
      },
      {
       "first_name": "Nora",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42272,
       "name": "Nora Musterkötter",
@@ -3779,6 +4152,7 @@
      },
      {
       "first_name": "Paul",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42349,
       "name": "Paul Musterkötter",
@@ -3789,6 +4163,7 @@
      },
      {
       "first_name": "Rita",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42328,
       "name": "Rita Musterkötter",
@@ -3799,6 +4174,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42243,
       "name": "Sven Musterkötter",
@@ -3809,6 +4185,7 @@
      },
      {
       "first_name": "Theresa",
+      "in_group": false,
       "last_name": "Musterkötter",
       "membership": 42239,
       "name": "Theresa Musterkötter",
@@ -3819,6 +4196,7 @@
      },
      {
       "first_name": "Anke",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42414,
       "name": "Anke Platzhalter-Berg",
@@ -3829,6 +4207,7 @@
      },
      {
       "first_name": "Emil",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42329,
       "name": "Emil Platzhalter-Berg",
@@ -3839,6 +4218,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42375,
       "name": "Felix Platzhalter-Berg",
@@ -3849,6 +4229,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42252,
       "name": "Gregor Platzhalter-Berg",
@@ -3859,6 +4240,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42317,
       "name": "Gregor Platzhalter-Berg",
@@ -3869,6 +4251,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42373,
       "name": "Klara Platzhalter-Berg",
@@ -3879,6 +4262,7 @@
      },
      {
       "first_name": "Malte",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42274,
       "name": "Malte Platzhalter-Berg",
@@ -3889,6 +4273,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42379,
       "name": "Viktor Platzhalter-Berg",
@@ -3899,6 +4284,7 @@
      },
      {
       "first_name": "Walter",
+      "in_group": false,
       "last_name": "Platzhalter-Berg",
       "membership": 42202,
       "name": "Walter Platzhalter-Berg",
@@ -3909,6 +4295,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42218,
       "name": "Albert Probandt",
@@ -3919,6 +4306,7 @@
      },
      {
       "first_name": "Britta",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42310,
       "name": "Britta Probandt",
@@ -3929,6 +4317,7 @@
      },
      {
       "first_name": "Eva",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42206,
       "name": "Eva Probandt",
@@ -3939,6 +4328,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42413,
       "name": "Hannes Probandt",
@@ -3949,6 +4339,7 @@
      },
      {
       "first_name": "Ida",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42296,
       "name": "Ida Probandt",
@@ -3959,6 +4350,7 @@
      },
      {
       "first_name": "Ingo",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42280,
       "name": "Ingo Probandt",
@@ -3969,6 +4361,7 @@
      },
      {
       "first_name": "Ingo",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42402,
       "name": "Ingo Probandt",
@@ -3979,6 +4372,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42260,
       "name": "Klara Probandt",
@@ -3989,6 +4383,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42302,
       "name": "Klara Probandt",
@@ -3999,6 +4394,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42293,
       "name": "Nils Probandt",
@@ -4009,6 +4405,7 @@
      },
      {
       "first_name": "Timo",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42242,
       "name": "Timo Probandt",
@@ -4019,6 +4416,7 @@
      },
      {
       "first_name": "Timo",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42339,
       "name": "Timo Probandt",
@@ -4029,6 +4427,7 @@
      },
      {
       "first_name": "Ulrich",
+      "in_group": false,
       "last_name": "Probandt",
       "membership": 42281,
       "name": "Ulrich Probandt",
@@ -4039,6 +4438,7 @@
      },
      {
       "first_name": "Dennis",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42412,
       "name": "Dennis Probst-Erfunden",
@@ -4049,6 +4449,7 @@
      },
      {
       "first_name": "Julia",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42400,
       "name": "Julia Probst-Erfunden",
@@ -4059,6 +4460,7 @@
      },
      {
       "first_name": "Luise",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42380,
       "name": "Luise Probst-Erfunden",
@@ -4069,6 +4471,7 @@
      },
      {
       "first_name": "Malte",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42354,
       "name": "Malte Probst-Erfunden",
@@ -4079,6 +4482,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42233,
       "name": "Nils Probst-Erfunden",
@@ -4089,6 +4493,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42324,
       "name": "Nils Probst-Erfunden",
@@ -4099,6 +4504,7 @@
      },
      {
       "first_name": "Timo",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42231,
       "name": "Timo Probst-Erfunden",
@@ -4109,6 +4515,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Probst-Erfunden",
       "membership": 42211,
       "name": "Viktor Probst-Erfunden",
@@ -4119,6 +4526,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42208,
       "name": "Albert Pseudonymer",
@@ -4129,6 +4537,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42415,
       "name": "Albert Pseudonymer",
@@ -4139,6 +4548,7 @@
      },
      {
       "first_name": "Dennis",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42237,
       "name": "Dennis Pseudonymer",
@@ -4149,6 +4559,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42213,
       "name": "Jakob Pseudonymer",
@@ -4159,6 +4570,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42214,
       "name": "Jakob Pseudonymer",
@@ -4169,6 +4581,7 @@
      },
      {
       "first_name": "Kurt",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42350,
       "name": "Kurt Pseudonymer",
@@ -4179,6 +4592,7 @@
      },
      {
       "first_name": "Rita",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42367,
       "name": "Rita Pseudonymer",
@@ -4189,6 +4603,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42220,
       "name": "Viktor Pseudonymer",
@@ -4199,6 +4614,7 @@
      },
      {
       "first_name": "Yannick",
+      "in_group": false,
       "last_name": "Pseudonymer",
       "membership": 42353,
       "name": "Yannick Pseudonymer",
@@ -4209,6 +4625,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42344,
       "name": "Albert Schablonenkamp",
@@ -4219,6 +4636,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42337,
       "name": "Carsten Schablonenkamp",
@@ -4229,6 +4647,7 @@
      },
      {
       "first_name": "Frieda",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42352,
       "name": "Frieda Schablonenkamp",
@@ -4239,6 +4658,7 @@
      },
      {
       "first_name": "Frieda",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42398,
       "name": "Frieda Schablonenkamp",
@@ -4249,6 +4669,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42357,
       "name": "Gregor Schablonenkamp",
@@ -4259,6 +4680,7 @@
      },
      {
       "first_name": "Ingo",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42301,
       "name": "Ingo Schablonenkamp",
@@ -4269,6 +4691,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42205,
       "name": "Jakob Schablonenkamp",
@@ -4279,6 +4702,7 @@
      },
      {
       "first_name": "Jakob",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42394,
       "name": "Jakob Schablonenkamp",
@@ -4289,6 +4713,7 @@
      },
      {
       "first_name": "Ludwig",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42288,
       "name": "Ludwig Schablonenkamp",
@@ -4299,6 +4724,7 @@
      },
      {
       "first_name": "Ludwig",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42312,
       "name": "Ludwig Schablonenkamp",
@@ -4309,6 +4735,7 @@
      },
      {
       "first_name": "Malte",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42298,
       "name": "Malte Schablonenkamp",
@@ -4319,6 +4746,7 @@
      },
      {
       "first_name": "Mia",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42250,
       "name": "Mia Schablonenkamp",
@@ -4329,6 +4757,7 @@
      },
      {
       "first_name": "Nora",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42326,
       "name": "Nora Schablonenkamp",
@@ -4339,6 +4768,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42411,
       "name": "Oskar Schablonenkamp",
@@ -4349,6 +4779,7 @@
      },
      {
       "first_name": "Theresa",
+      "in_group": false,
       "last_name": "Schablonenkamp",
       "membership": 42256,
       "name": "Theresa Schablonenkamp",
@@ -4359,6 +4790,7 @@
      },
      {
       "first_name": "Sonja",
+      "in_group": false,
       "last_name": "Schreiber",
       "membership": 42423,
       "name": "Sonja Schreiber",
@@ -4369,6 +4801,7 @@
      },
      {
       "first_name": "Albert",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42396,
       "name": "Albert Simulanski",
@@ -4379,6 +4812,7 @@
      },
      {
       "first_name": "Anke",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42355,
       "name": "Anke Simulanski",
@@ -4389,6 +4823,7 @@
      },
      {
       "first_name": "Bruno",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42282,
       "name": "Bruno Simulanski",
@@ -4399,6 +4834,7 @@
      },
      {
       "first_name": "Carsten",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42321,
       "name": "Carsten Simulanski",
@@ -4409,6 +4845,7 @@
      },
      {
       "first_name": "Emil",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42275,
       "name": "Emil Simulanski",
@@ -4419,6 +4856,7 @@
      },
      {
       "first_name": "Emil",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42372,
       "name": "Emil Simulanski",
@@ -4429,6 +4867,7 @@
      },
      {
       "first_name": "Emil",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42408,
       "name": "Emil Simulanski",
@@ -4439,6 +4878,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42269,
       "name": "Felix Simulanski",
@@ -4449,6 +4889,7 @@
      },
      {
       "first_name": "Hanna",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42203,
       "name": "Hanna Simulanski",
@@ -4459,6 +4900,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42332,
       "name": "Hannes Simulanski",
@@ -4469,6 +4911,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42362,
       "name": "Hannes Simulanski",
@@ -4479,6 +4922,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42294,
       "name": "Klara Simulanski",
@@ -4489,6 +4933,7 @@
      },
      {
       "first_name": "Ludwig",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42261,
       "name": "Ludwig Simulanski",
@@ -4499,6 +4944,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42345,
       "name": "Sven Simulanski",
@@ -4509,6 +4955,7 @@
      },
      {
       "first_name": "Viktor",
+      "in_group": false,
       "last_name": "Simulanski",
       "membership": 42227,
       "name": "Viktor Simulanski",
@@ -4519,6 +4966,7 @@
      },
      {
       "first_name": "Bruno",
+      "in_group": false,
       "last_name": "Skizzenbach",
       "membership": 42270,
       "name": "Bruno Skizzenbach",
@@ -4529,6 +4977,7 @@
      },
      {
       "first_name": "Felix",
+      "in_group": false,
       "last_name": "Skizzenbach",
       "membership": 42229,
       "name": "Felix Skizzenbach",
@@ -4539,6 +4988,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Skizzenbach",
       "membership": 42278,
       "name": "Gregor Skizzenbach",
@@ -4549,6 +4999,7 @@
      },
      {
       "first_name": "Julia",
+      "in_group": false,
       "last_name": "Skizzenbach",
       "membership": 42330,
       "name": "Julia Skizzenbach",
@@ -4559,6 +5010,7 @@
      },
      {
       "first_name": "Ludwig",
+      "in_group": false,
       "last_name": "Skizzenbach",
       "membership": 42244,
       "name": "Ludwig Skizzenbach",
@@ -4569,6 +5021,7 @@
      },
      {
       "first_name": "Timo",
+      "in_group": false,
       "last_name": "Skizzenbach",
       "membership": 42416,
       "name": "Timo Skizzenbach",
@@ -4579,6 +5032,7 @@
      },
      {
       "first_name": "Gregor",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42369,
       "name": "Gregor Testermann",
@@ -4589,6 +5043,7 @@
      },
      {
       "first_name": "Hannes",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42323,
       "name": "Hannes Testermann",
@@ -4599,6 +5054,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42383,
       "name": "Klara Testermann",
@@ -4609,6 +5065,7 @@
      },
      {
       "first_name": "Nils",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42284,
       "name": "Nils Testermann",
@@ -4619,6 +5076,7 @@
      },
      {
       "first_name": "Nora",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42382,
       "name": "Nora Testermann",
@@ -4629,6 +5087,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42258,
       "name": "Oskar Testermann",
@@ -4639,6 +5098,7 @@
      },
      {
       "first_name": "Paula",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42338,
       "name": "Paula Testermann",
@@ -4649,6 +5109,7 @@
      },
      {
       "first_name": "Svenja",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42304,
       "name": "Svenja Testermann",
@@ -4659,6 +5120,7 @@
      },
      {
       "first_name": "Walter",
+      "in_group": false,
       "last_name": "Testermann",
       "membership": 42366,
       "name": "Walter Testermann",
@@ -4669,6 +5131,7 @@
      },
      {
       "first_name": "Dennis",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42358,
       "name": "Dennis Vorlagenberg",
@@ -4679,6 +5142,7 @@
      },
      {
       "first_name": "Ida",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42342,
       "name": "Ida Vorlagenberg",
@@ -4689,6 +5153,7 @@
      },
      {
       "first_name": "Klara",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42279,
       "name": "Klara Vorlagenberg",
@@ -4699,6 +5164,7 @@
      },
      {
       "first_name": "Ludwig",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42407,
       "name": "Ludwig Vorlagenberg",
@@ -4709,6 +5175,7 @@
      },
      {
       "first_name": "Luise",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42276,
       "name": "Luise Vorlagenberg",
@@ -4719,6 +5186,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42240,
       "name": "Oskar Vorlagenberg",
@@ -4729,6 +5197,7 @@
      },
      {
       "first_name": "Oskar",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42361,
       "name": "Oskar Vorlagenberg",
@@ -4739,6 +5208,7 @@
      },
      {
       "first_name": "Sven",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42368,
       "name": "Sven Vorlagenberg",
@@ -4749,6 +5219,7 @@
      },
      {
       "first_name": "Ulrich",
+      "in_group": false,
       "last_name": "Vorlagenberg",
       "membership": 42356,
       "name": "Ulrich Vorlagenberg",
@@ -4759,6 +5230,7 @@
      },
      {
       "first_name": "Vera",
+      "in_group": false,
       "last_name": "Vorstand",
       "membership": 42421,
       "name": "Vera Vorstand",
@@ -4770,6 +5242,7 @@
     ],
     "caliber": "",
     "can_edit": true,
+    "cancelled": false,
     "checkin_open": false,
     "checkin_possible": false,
     "count": 0,
@@ -4779,11 +5252,14 @@
     "discipline": "",
     "ends_at": "21:00",
     "event": 3339,
+    "group": null,
+    "group_name": "",
     "hours": 2.0,
     "id": 1381,
     "kind": "practice",
     "kind_label": "Übungsabend",
     "leader": "",
+    "leaders": [],
     "location": "",
     "note": "",
     "permit_required": true,
@@ -4806,6 +5282,7 @@
     "sessions": [
      {
       "caliber": "4,5 mm",
+      "cancelled": false,
       "checkin_open": false,
       "count": 6,
       "date": "2026-10-01",
@@ -4814,11 +5291,14 @@
       "discipline": "Luftgewehr 10 m",
       "ends_at": "21:00",
       "event": null,
+      "group": null,
+      "group_name": "",
       "hours": 2.0,
       "id": 1371,
       "kind": "training",
       "kind_label": "Training",
       "leader": "Vera Vorstand",
+      "leaders": [],
       "location": "Luftgewehrstand",
       "note": "",
       "permit_required": false,
@@ -4830,6 +5310,7 @@
      },
      {
       "caliber": "",
+      "cancelled": false,
       "checkin_open": false,
       "count": 0,
       "date": "2026-12-05",
@@ -4838,11 +5319,14 @@
       "discipline": "",
       "ends_at": "21:00",
       "event": 3339,
+      "group": null,
+      "group_name": "",
       "hours": 2.0,
       "id": 1381,
       "kind": "practice",
       "kind_label": "Übungsabend",
       "leader": "",
+      "leaders": [],
       "location": "",
       "note": "",
       "permit_required": true,

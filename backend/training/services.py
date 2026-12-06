@@ -39,7 +39,15 @@ from members.personsearch import ordered
 from pinboard.services import author_name
 
 from . import access
-from .models import MAX_NOTE, Attendance, ShootingEntry, TrainingSession, WeaponClass
+from .models import (
+    MAX_NOTE,
+    Attendance,
+    GroupMember,
+    SessionLeader,
+    ShootingEntry,
+    TrainingSession,
+    WeaponClass,
+)
 
 # Ein Code gilt für dieses Zeitfenster und das vorige (also 30 bis 60 Sekunden)
 WINDOW = 30
@@ -199,6 +207,8 @@ def clean_session(data, *, partial=False) -> dict:
         out["weapon_class"] = wclass
     if "permit_required" in data:
         out["permit_required"] = as_bool(data.get("permit_required"))
+    if "cancelled" in data:
+        out["cancelled"] = as_bool(data.get("cancelled"))
     starts, ends = out.get("starts_at"), out.get("ends_at")
     if starts and ends and ends < starts:
         raise ValidationError({"ends_at": _("Das Ende liegt vor dem Beginn.")})
@@ -220,8 +230,10 @@ def duration_hours(session: TrainingSession) -> float | None:
     return round((end - start).total_seconds() / 3600, 2)
 
 
-def session_data(session: TrainingSession, *, count: int | None = None) -> dict:
-    return {
+def session_data(session: TrainingSession, *, count: int | None = None, groups=False) -> dict:
+    """Angaben eines Trainings. ``groups``: mit Gruppe, Ausfall und Leitung (Verwaltung; der
+    Mitgliederbereich und die Apps bekommen diese Felder noch nicht)."""
+    data = {
         "id": session.pk,
         "department": session.department_id,
         "department_name": session.department.name if session.department_id else "",
@@ -245,6 +257,15 @@ def session_data(session: TrainingSession, *, count: int | None = None) -> dict:
         "count": count if count is not None else session.attendances.count(),
         "version": session.version,
     }
+    if groups:
+        data["group"] = session.group_id
+        data["group_name"] = session.group.name if session.group_id else ""
+        data["cancelled"] = session.cancelled
+        data["leaders"] = [
+            {"membership": r.membership_id, "name": person_name(r.membership)}
+            for r in session.leaders.all()
+        ]
+    return data
 
 
 def create_session(org, department, user, data) -> TrainingSession:
@@ -277,11 +298,41 @@ def update_session(session: TrainingSession, user, data) -> TrainingSession:
     check_shooting(session)
     session.version += 1
     session.save()
+    if "leaders" in data:
+        set_leaders(session, data.get("leaders"), user)
     sync_shooting(session, user)
     changes = diff(before, snapshot(session))
     if changes:
         record(session.organization, user, "update", session, changes)
     return session
+
+
+def set_leaders(session: TrainingSession, raw, user) -> None:
+    """Leitung des Trainings (Mitglieder der Einheit); zählt für die Übungsleiterstunden."""
+    if not isinstance(raw, list) or len(raw) > 20:
+        raise ValidationError({"leaders": _("Bitte höchstens 20 Mitglieder wählen.")})
+    try:
+        wanted = {int(x) for x in raw}
+    except (TypeError, ValueError):
+        raise ValidationError({"leaders": _("Bitte ein Mitglied wählen.")}) from None
+    have = set(session.leaders.values_list("membership_id", flat=True))
+    allowed = set(candidates(session).filter(pk__in=wanted).values_list("pk", flat=True))
+    if wanted - allowed - have:
+        raise ValidationError({"leaders": _("Dieses Mitglied gehört nicht zu dieser Einheit.")})
+    if wanted == have:
+        return
+    session.leaders.exclude(membership_id__in=wanted).delete()
+    SessionLeader.objects.bulk_create(
+        SessionLeader(organization=session.organization, session=session, membership_id=pk)
+        for pk in sorted(wanted - have)
+    )
+    record(
+        session.organization,
+        user,
+        "update",
+        session,
+        {"Leitung": [sorted(have), sorted(wanted)]},
+    )
 
 
 # --- Anwesenheit ------------------------------------------------------------------------
@@ -297,9 +348,15 @@ def candidates(session: TrainingSession):
     return Membership.objects.filter(pk__in=ids, organization=session.organization)
 
 
-def attendance_rows(session: TrainingSession) -> list[dict]:
+def attendance_rows(session: TrainingSession, *, groups=False) -> list[dict]:
+    """Anwesenheitsliste; ``groups``: Teilnehmer der Gruppe markiert und vorn (Verwaltung)."""
 
     present = {a.membership_id: a for a in session.attendances.select_related("shooting").all()}
+    in_group = (
+        set(session.group.members.filter(role="member").values_list("membership_id", flat=True))
+        if session.group_id
+        else set()
+    )
     rows = []
     for m in ordered(candidates(session).select_related("person")):
         att = present.get(m.pk)
@@ -319,6 +376,11 @@ def attendance_rows(session: TrainingSession) -> list[dict]:
                 ),
             }
         )
+    if groups:
+        for row in rows:
+            row["in_group"] = row["membership"] in in_group
+        # Teilnehmer der Gruppe zuerst (sonst in der gewohnten Reihenfolge)
+        rows.sort(key=lambda r: not r["in_group"])
     return rows
 
 
@@ -729,9 +791,14 @@ def report(org, department_id, start: datetime.date, end: datetime.date) -> dict
 
     sessions = list(
         TrainingSession.objects.filter(
-            organization=org, department_id=department_id, date__gte=start, date__lte=end
+            organization=org,
+            department_id=department_id,
+            date__gte=start,
+            date__lte=end,
+            cancelled=False,
         )
-        .select_related("department")
+        .select_related("department", "group")
+        .prefetch_related("leaders__membership__person")
         .order_by("date", "starts_at", "pk")
     )
     ids = [s.pk for s in sessions]
@@ -761,7 +828,9 @@ def report(org, department_id, start: datetime.date, end: datetime.date) -> dict
     return {
         "start": start,
         "end": end,
-        "sessions": [session_data(s, count=per_session.get(s.pk, 0)) for s in sessions],
+        "sessions": [
+            session_data(s, count=per_session.get(s.pk, 0), groups=True) for s in sessions
+        ],
         "members": people,
         "total_sessions": total,
         "total_attendances": sum(per_session.values()),
@@ -798,6 +867,8 @@ def forget_membership(membership) -> None:
     """Mitgliedsdaten gelöscht: Anwesenheit und Schießbuch der Person entfallen."""
     ShootingEntry.objects.filter(membership=membership).delete()
     Attendance.objects.filter(membership=membership).delete()
+    SessionLeader.objects.filter(membership=membership).delete()
+    GroupMember.objects.filter(membership=membership).delete()
 
 
 def purge_due(on: datetime.date | None = None) -> int:

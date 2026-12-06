@@ -14,6 +14,11 @@ stichworte:
     QR-Code,
     Übungsleiter,
     Übungsleiterabrechnung,
+    Übungsleiterstunden,
+    Trainingsgruppe,
+    Kurs,
+    Saison,
+    Ausfall,
     Zuschuss,
     Schießbuch,
     Schießnachweis,
@@ -47,6 +52,27 @@ füllt den Bildschirm, etwa für einen Fernseher im Vereinsheim.
 **Auswertung** zählt für einen Zeitraum, wer wie oft da war, und nennt die Summe der Stunden.
 **Als Excel herunterladen** liefert die Teilnahmen je Mitglied und die Liste der Trainings, etwa
 für Zuschussanträge.
+
+## Trainingsgruppen über eine Saison
+
+Unter **Gruppen** legst du mit **Neue Gruppe** eine Gruppe an, die jede Woche am selben Tag zur
+selben Zeit trainiert, etwa das Jugendtraining dienstags. Dazu gehören Saisonbeginn und -ende und,
+wenn du willst, ein Satz je Stunde für die Übungsleiter. In der Gruppe trägst du Teilnehmer und
+Übungsleiter ein.
+
+**Trainings anlegen** legt für jede Woche der Saison ein Training an, mit Ort, Zeit und den
+Übungsleitern der Gruppe. Schon vorhandene Tage bleiben, wie sie sind; du kannst also später
+nachlegen. In der Anwesenheitsliste stehen die Teilnehmer der Gruppe oben. Fällt ein Training aus,
+setzt du im Training das Häkchen **Fällt aus**; es zählt dann weder in der Auswertung noch bei den
+Stunden. Wird eine Gruppe gelöscht, bleiben ihre Trainings mit der Anwesenheit erhalten.
+
+## Übungsleiterstunden
+
+**Übungsleiterstunden** zeigt für einen Zeitraum, wer wie viele Trainings geleitet hat, mit
+Stunden und, wenn die Gruppe einen Satz hat, dem Betrag. Wer ein Training geleitet hat, legst du
+im Training unter **Übungsleiter für die Stunden** fest; das freie Feld „Leitung“ zählt nicht.
+Zum Vergleich steht der Übungsleiterfreibetrag des Jahres dabei. Ausgezahlt wird wie gewohnt in
+der Kasse als Aufwandsvergütung.
 
 ## Schießbuch und Schießnachweis
 
