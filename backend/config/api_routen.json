@@ -1474,6 +1474,7 @@
 "^api/platform/decoy\\-hits/$",
 "^api/platform/decoys/$",
 "^api/platform/decoys/([0-9]+)/$",
+"^api/platform/fints\\-bankenliste/$",
 "^api/platform/help\\-feedback/$",
 "^api/platform/help\\-feedback/comments/([0-9]+)/$",
 "^api/platform/help\\-feedback/misses/([0-9]+)/$",

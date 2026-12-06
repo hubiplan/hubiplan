@@ -9,6 +9,7 @@ import type { InstanceKeys, PendingPeerKeys } from '../../api/peering.ts'
 import { Why } from '../../learning/Aids.tsx'
 import { t, tn } from '../../i18n/index.ts'
 import { confirmDialog } from '../../components/dialog.ts'
+import { PlatformBankList } from './PlatformBankList.tsx'
 
 export function PlatformSettingsPage() {
   const { data, error, setData } = useLoad(() => platformApi.settings(), [])
@@ -18,6 +19,7 @@ export function PlatformSettingsPage() {
     <div className="stack">
       <SettingsForm settings={data} onSaved={setData} />
       <AddressesCard />
+      <PlatformBankList />
     </div>
   )
 }
