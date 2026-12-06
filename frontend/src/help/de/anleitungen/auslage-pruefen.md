@@ -5,7 +5,8 @@ modul: expenses
 rechte: [expenses.edit]
 routen: [/finanzen/auslagen]
 reihe: 10
-stichworte: [Auslage, freigeben, auszahlen, Kategorie, Buchung, Sammelüberweisung, Empfängerüberprüfung]
+stichworte:
+  [Auslage, freigeben, auszahlen, Kategorie, Buchung, Sammelüberweisung, Empfängerüberprüfung]
 ---
 
 1. Öffne [Finanzen › Auslagen](/finanzen/auslagen) und wähle unter **Zu prüfen** eine Auslage.
