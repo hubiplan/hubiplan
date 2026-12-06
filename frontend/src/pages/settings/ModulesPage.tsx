@@ -138,15 +138,27 @@ export function ModulesPage() {
             ].join(' · ')
             return (
               <div key={m.id} className={child ? 'stack module-child' : 'stack'}>
-                <Checkbox
-                  label={m.label}
-                  hint={hint}
-                  checked={m.enabled}
-                  disabled={!canEdit || (!m.released && !m.enabled)}
-                  busy={busy}
-                  onChange={(on) => void toggle(m, on)}
-                />
-                {m.enabled && (m.extras.length > 0 || SETUP[m.id]) && (
+                <div className="module-row">
+                  <Checkbox
+                    label={m.label}
+                    hint={hint}
+                    checked={m.enabled}
+                    disabled={!canEdit || (!m.released && !m.enabled)}
+                    busy={busy}
+                    onChange={(on) => void toggle(m, on)}
+                  />
+                  {/* Sprung zur Einrichtung direkt am Modul, nicht als eigene Zeile darunter */}
+                  {m.enabled && SETUP[m.id] && (
+                    <Link
+                      className="small module-setup"
+                      to={SETUP[m.id]}
+                      aria-label={t('Einrichtung von „{x}“', { x: m.label })}
+                    >
+                      {t('Einrichten')}
+                    </Link>
+                  )}
+                </div>
+                {m.enabled && m.extras.length > 0 && (
                   <div className="stack module-extras">
                     {m.extras.map((x) => (
                       <Checkbox
@@ -158,11 +170,6 @@ export function ModulesPage() {
                         onChange={(on) => void switchExtra(x.id, on)}
                       />
                     ))}
-                    {SETUP[m.id] && (
-                      <Link className="small" to={SETUP[m.id]}>
-                        {t('Einrichtung von „{x}“', { x: m.label })}
-                      </Link>
-                    )}
                   </div>
                 )}
               </div>

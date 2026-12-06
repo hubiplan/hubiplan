@@ -13,6 +13,6 @@ Zur Wahl stehen nur die Module, die die Plattform-Verwaltung freigegeben hat; an
 
 ## Im Einzelnen
 
-Unter einem eingeschalteten Modul stehen seine Zusatzfunktionen, etwa das Zählprotokoll in der Kasse, SEPA-Lastschrift bei Beiträgen und Rechnungen oder Rücklagen bei Steuern & Gemeinnützigkeit. Es sind dieselben Schalter wie in der Einrichtung des Moduls, die ihr über den Link darunter erreicht.
+Unter einem eingeschalteten Modul stehen seine Zusatzfunktionen, etwa das Zählprotokoll in der Kasse, SEPA-Lastschrift bei Beiträgen und Rechnungen oder Rücklagen bei Steuern & Gemeinnützigkeit. Es sind dieselben Schalter wie in der Einrichtung des Moduls, die ihr über **Einrichten** hinter dem Modulnamen erreicht. Module, die auf einem anderen aufbauen, stehen eingerückt darunter, etwa Auslagen erstatten unter Kasse.
 
 Ändern darf, wer das Recht „Einstellungen bearbeiten“ hat.
