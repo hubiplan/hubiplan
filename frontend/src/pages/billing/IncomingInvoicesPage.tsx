@@ -438,11 +438,15 @@ function PlainDetailsForm({
   act: (action: () => Promise<IncomingInvoice>) => Promise<void>
 }) {
   const org = useActiveOrg()
-  const [seller, setSeller] = useState(value.data.seller ?? '')
-  const [number, setNumber] = useState(value.data.number ?? '')
-  const [date, setDate] = useState(value.data.date ?? '')
+  // Noch nichts gespeichert: Vorschlag der Belegerkennung vorbelegen
+  const rec = value.data.payable ? undefined : value.data.recognized
+  const [seller, setSeller] = useState(value.data.seller || rec?.seller || '')
+  const [number, setNumber] = useState(value.data.number || rec?.number || '')
+  const [date, setDate] = useState(value.data.date || rec?.date || '')
   const [due, setDue] = useState(value.data.due_date ?? '')
-  const [payable, setPayable] = useState((value.data.payable ?? '').replace('.', ','))
+  const [payable, setPayable] = useState(
+    (value.data.payable || rec?.payable || '').replace('.', ','),
+  )
   const [credit, setCredit] = useState(!!value.data.credit_note)
   const amount = payable.trim().replace(',', '.')
   const amountOk = /^\d+(\.\d{1,2})?$/.test(amount) && Number(amount) > 0
@@ -464,6 +468,13 @@ function PlainDetailsForm({
       }}
     >
       <h3>{t('Angaben zur Rechnung')}</h3>
+      {rec && (
+        <Alert kind="info">
+          {t(
+            'Die Belegerkennung hat die Felder vorbelegt. Bitte alles mit der Rechnung vergleichen, bevor du speicherst.',
+          )}
+        </Alert>
+      )}
       <Field
         label={t('Rechnungssteller')}
         value={seller}

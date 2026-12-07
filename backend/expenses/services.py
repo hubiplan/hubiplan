@@ -24,6 +24,8 @@ from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from finance import belegerkennung
+
 from .models import (
     ExpenseClaim,
     ExpenseEvent,
@@ -448,6 +450,17 @@ def add_file(claim: ExpenseClaim, upload, user) -> ExpenseFile:
             info = {k: full.get(k) for k in ("number", "seller", "date", "payable")}
         if content_type != "application/pdf":
             content_type = "application/xml"
+    if not info and (content_type == "application/pdf" or content_type.startswith("image/")):
+        # Foto oder PDF ohne E-Rechnung: Betrag, Datum und Lieferant nur vorschlagen
+        erkannt = belegerkennung.erkennen(data, content_type)
+        if erkannt:
+            info = {
+                "number": erkannt["number"],
+                "seller": erkannt["seller"],
+                "date": erkannt["date"],
+                "payable": erkannt["amount"],
+                "recognized": True,
+            }
     name = upload.name.rsplit("/", 1)[-1].rsplit("\\", 1)[-1][:200] or "beleg"
     row = ExpenseFile(
         organization_id=claim.organization_id,
@@ -882,7 +895,8 @@ def pay(
                 content_type=row.content_type,
                 size=row.size,
                 uploaded_by=None,
-                einvoice=row.einvoice or {},
+                # Erkannte Angaben sind nur ein Vorschlag, keine E-Rechnung am Buchungsbeleg
+                einvoice={} if (row.einvoice or {}).get("recognized") else (row.einvoice or {}),
             )
             # Dieselbe Datei: der Antragsbeleg wird Buchungsbeleg (keine Kopie)
             receipt.file.name = row.file.name
@@ -1050,18 +1064,25 @@ def hints(claim: ExpenseClaim) -> list[str]:
                     )
                 )
                 break
-    for f in claim.files.all():
+    files = list(claim.files.all())
+    for f in files:
         payable = (f.einvoice or {}).get("payable")
-        if payable not in (None, ""):
-            try:
-                if Decimal(str(payable)) != claim.total and not claim.note:
-                    out.append(
-                        gettext(
-                            "Die E-Rechnung nennt {x} €, beantragt sind {y} € ohne Hinweis."
-                        ).format(x=comma(Decimal(str(payable))), y=comma(claim.total))
+        recognized = (f.einvoice or {}).get("recognized")
+        # Erkannte Beträge nur vergleichen, wenn der Antrag genau einen Beleg hat
+        if payable in (None, "") or (recognized and len(files) != 1):
+            continue
+        try:
+            if Decimal(str(payable)) != claim.total and not claim.note:
+                text = (
+                    gettext(
+                        "Auf dem Beleg wurden {x} € erkannt, beantragt sind {y} € ohne Hinweis."
                     )
-            except ArithmeticError:
-                pass
+                    if recognized
+                    else gettext("Die E-Rechnung nennt {x} €, beantragt sind {y} € ohne Hinweis.")
+                )
+                out.append(text.format(x=comma(Decimal(str(payable))), y=comma(claim.total)))
+        except ArithmeticError:
+            pass
     if claim.invoice_to == ExpenseClaim.InvoiceTo.ME:
         from billing.models import BillingSettings
 

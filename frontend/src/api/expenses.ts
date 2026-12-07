@@ -37,7 +37,14 @@ export interface ExpenseFile {
   content_type: string
   size: number
   created_at: string
-  einvoice: { payable?: string; seller?: string; number?: string; date?: string } | null
+  /** E-Rechnung oder, mit recognized, Vorschlag der Belegerkennung (Foto/PDF) */
+  einvoice: {
+    payable?: string
+    seller?: string
+    number?: string
+    date?: string
+    recognized?: boolean
+  } | null
 }
 
 /** Stand im Haushaltsplan je Kategorie der Positionen */

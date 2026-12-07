@@ -4,7 +4,19 @@ titel: Finanzen › Rechnungseingang
 modul: finance
 rechte: [finance.view]
 routen: [/finanzen/rechnungen/eingang]
-stichworte: [E-Rechnung, ZUGFeRD, Eingang, Freigabe, XML, PDF, Foto, Rechnung ablegen, ohne Buchung]
+stichworte:
+  [
+    E-Rechnung,
+    ZUGFeRD,
+    Eingang,
+    Freigabe,
+    XML,
+    PDF,
+    Foto,
+    Rechnung ablegen,
+    ohne Buchung,
+    Belegerkennung,
+  ]
 ---
 
 Lege hier eingehende Rechnungen ab, auch bevor sie bezahlt und gebucht sind: E-Rechnungen
@@ -49,6 +61,10 @@ warnt HUBIplan deutlich. Ruf den Rechnungssteller unter einer dir bekannten Numm
 unter der aus der Rechnung, und setze vor der Freigabe **Neue IBAN telefonisch bestätigt**.
 Die bestätigte IBAN speichert HUBIplan beim Geschäftspartner. So schützt du dich vor
 gefälschten Rechnungen mit fremder Bankverbindung.
+
+## Belegerkennung
+
+Beim Hochladen liest die Belegerkennung die Datei auf dem Server des Vereins und belegt Rechnungssteller, Nummer, Datum und Betrag vor, soweit sie etwas erkennt. Vergleiche die Felder mit der Rechnung, bevor du speicherst.
 
 ## Prüfung und Freigabe
 

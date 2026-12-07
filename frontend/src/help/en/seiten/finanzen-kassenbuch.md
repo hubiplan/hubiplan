@@ -4,7 +4,19 @@ titel: Finance › Cash book
 modul: finance
 rechte: [finance.view]
 routen: [/finanzen/kassenbuch]
-stichworte: [booking, receipt, income, expense, cash, split booking, split]
+stichworte:
+  [
+    booking,
+    receipt,
+    income,
+    expense,
+    cash,
+    split booking,
+    split,
+    receipt recognition,
+    photo,
+    till receipt,
+  ]
 ---
 
 The cash book records every income and expense with date, account, category and receipt. Bookings in a closed period can no longer be changed, only corrected with a reversing entry. This keeps the cash book auditable.
@@ -32,6 +44,10 @@ If two people edit the same booking, the change saved first applies. The second 
 **VAT included in the amount**: if the club is liable for VAT, choose the tax rate for income and expenses (19 %, 7 %, tax-exempt or none). The amount stays gross; HUBIplan calculates net amount and tax. New bookings take the default of the category (Set up › Categories, column **VAT**). For expenses with mixed use, enter the business share under **Deductible input VAT (%)**. The totals are under Finance › Taxes › VAT.
 
 **Record as fixed asset**: for an expense from €250, this button takes the amount, date and text into the fixed asset register (Finance › Fixed assets) and links the asset to the booking.
+
+## Read receipt
+
+**Read receipt (photo, PDF or e-invoice)**: for a new expense, choose the file and HUBIplan fills in the booking. An e-invoice (XML, ZUGFeRD) is read exactly. For a photo or another PDF, receipt recognition suggests amount, date, supplier and invoice number. It reads the text on the club's own server; no file goes to outside services. Text recognition can be wrong, so check every field. You choose account and category yourself. When you book, HUBIplan attaches the file as a receipt.
 
 ## Filters and views
 

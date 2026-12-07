@@ -10,8 +10,10 @@ import type {
   Category,
   EInvoiceInfo,
   Project,
+  RecognizedReceipt,
 } from '../../api/finance.ts'
 import type { MemberRow } from '../../api/members.ts'
+import { recognizedSummary } from './belegerkennung.ts'
 import { unitName } from '../../api/orgs.ts'
 import type { DepartmentChoice } from '../../api/orgs.ts'
 import { MemberPicker } from '../../components/MemberPicker.tsx'
@@ -111,7 +113,11 @@ export function BookingForm({
   const [again, setAgain] = useState(false)
   const [splitting, setSplitting] = useState(false)
   // E-Rechnung: gelesene Angaben füllen das Formular, die Datei wird nach dem Buchen Beleg
-  const [einvoice, setEinvoice] = useState<{ file: File; info: EInvoiceInfo } | null>(null)
+  const [einvoice, setEinvoice] = useState<{
+    file: File
+    info: EInvoiceInfo | null
+    recognized: RecognizedReceipt | null
+  } | null>(null)
   const [einvoiceError, setEinvoiceError] = useState<string | null>(null)
   const [suggestions, setSuggestions] = useState<
     { name: string; partner?: number; category?: number | null }[]
@@ -233,13 +239,15 @@ export function BookingForm({
     if (!file) return
     setEinvoiceError(null)
     try {
-      const { einvoice: info, suggestion: s } = await financeApi.readEinvoice(orgId, file)
+      const res = await financeApi.readEinvoice(orgId, file)
+      const s = res.suggestion
+      // Erkannte Angaben nur dort eintragen, wo etwas erkannt wurde
       if (s.date) set('date', s.date)
-      set('amount', s.amount.replace('.', ','))
-      set('counterparty', s.counterparty)
-      set('reference', s.reference)
-      set('text', s.text)
-      setEinvoice({ file, info })
+      if (s.amount) set('amount', s.amount.replace('.', ','))
+      if (s.counterparty) set('counterparty', s.counterparty)
+      if (s.reference) set('reference', s.reference)
+      if (s.text) set('text', s.text)
+      setEinvoice({ file, info: res.einvoice, recognized: res.recognized })
     } catch (err) {
       setEinvoice(null)
       setEinvoiceError(errorMessage(err))
@@ -338,10 +346,10 @@ export function BookingForm({
         {!booking && kind === 'expense' && canEdit && (
           <div className="einvoice-read">
             <label className="button button-ghost file-button">
-              {t('E-Rechnung einlesen (XML oder ZUGFeRD-PDF)')}
+              {t('Beleg einlesen (Foto, PDF oder E-Rechnung)')}
               <input
                 type="file"
-                accept=".xml,application/xml,text/xml,application/pdf"
+                accept=".xml,application/xml,text/xml,application/pdf,image/jpeg,image/png,image/webp"
                 className="file-input"
                 onChange={(e) => {
                   void readEinvoice(e.target.files?.[0])
@@ -349,7 +357,7 @@ export function BookingForm({
                 }}
               />
             </label>
-            {einvoice && (
+            {einvoice?.info && (
               <Alert kind="info">
                 {t(
                   'E-Rechnung {number} von {seller} über  {x} gelesen. Bitte Konto und Kategorie wählen; die Datei wird beim Buchen als Beleg angehängt.',
@@ -361,10 +369,21 @@ export function BookingForm({
                 )}
               </Alert>
             )}
+            {einvoice?.recognized && (
+              <Alert kind="info">
+                {t(
+                  'Vom Beleg erkannt: {what}. Bitte alle Angaben prüfen, die Texterkennung kann sich irren. Die Datei wird beim Buchen als Beleg angehängt.',
+                  { what: recognizedSummary(einvoice.recognized) },
+                )}
+              </Alert>
+            )}
             {einvoiceError && <Alert kind="error">{einvoiceError}</Alert>}
             <p className="muted small">
               {t('Eine')} <Term k="e_invoice">{t('E-Rechnung')}</Term>{' '}
-              {t('füllt die Buchung vor und wird unverändert als Beleg aufbewahrt.')}
+              {t('füllt die Buchung vor und wird unverändert als Beleg aufbewahrt.')}{' '}
+              {t(
+                'Bei Fotos und anderen PDFs schlägt die Belegerkennung Betrag, Datum und Lieferant vor; sie läuft nur auf dem Server des Vereins.',
+              )}
             </p>
           </div>
         )}

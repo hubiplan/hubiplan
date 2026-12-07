@@ -19,7 +19,7 @@ from django.utils.translation import gettext
 
 from audit.log import record
 from core import filecheck
-from finance import einvoice, services
+from finance import belegerkennung, einvoice, services
 from finance.models import Receipt
 from finance.services import lock_bank_sources
 
@@ -52,6 +52,31 @@ def is_plain(item: IncomingInvoice) -> bool:
     return (item.report or {}).get("status") == "plain"
 
 
+def recognize_plain(raw: bytes) -> dict:
+    """Vorschlag der Belegerkennung für eine gewöhnliche Rechnung (Foto, PDF ohne E-Rechnung).
+
+    Liegt als ``data["recognized"]`` am Eingang, bis jemand die Angaben speichert; leer, wenn
+    nichts erkannt wurde oder die Datei eine E-Rechnung enthält."""
+    sniffed = "application/pdf" if raw.startswith(b"%PDF") else (filecheck.sniff(raw) or "")
+    if sniffed not in PLAIN_TYPES:
+        return {}
+    if sniffed == "application/pdf":
+        try:
+            if einvoice.xml_from_pdf(raw):
+                return {}
+        except (einvoice.EInvoiceError, ValueError, RuntimeError):
+            return {}
+    erkannt = belegerkennung.erkennen(raw, sniffed)
+    if not erkannt:
+        return {}
+    return {
+        "seller": erkannt["seller"],
+        "number": erkannt["number"],
+        "date": erkannt["date"],
+        "payable": erkannt["amount"],
+    }
+
+
 def extension(content_type: str) -> str:
     return PLAIN_TYPES.get(content_type, "xml")
 
@@ -73,6 +98,9 @@ def store(
     if not connection.in_atomic_block:
         raise RuntimeError("Eingang nur innerhalb einer Transaktion übernehmen.")
     digest = hashlib.sha256(raw).hexdigest()
+    # Belegerkennung vor der Sperre: sie kann einige Sekunden dauern
+    known = IncomingInvoice.objects.filter(organization=org, sha256=digest).exists()
+    recognized = recognize_plain(raw) if plain and not known else {}
     # Gleichzeitige Wiederholungen serialisieren, ohne externe Daten als Sperrschlüssel.
     lock_bank_sources(org)
     existing = IncomingInvoice.objects.filter(organization=org, sha256=digest).first()
@@ -86,8 +114,9 @@ def store(
     report, report_xml = einvoice_validator.failed(
         gettext("Keine unterstützte E-Rechnung erkannt.")
     )
+    plain_data = {"currency": "EUR", **({"recognized": recognized} if recognized else {})}
     if content_type.startswith("image/"):
-        data, report = {"currency": "EUR"}, plain_report()
+        data, report = plain_data, plain_report()
     else:
         try:
             xml = einvoice.xml_from_pdf(raw) if content_type == "application/pdf" else raw
@@ -95,7 +124,7 @@ def store(
                 data = einvoice.as_json(einvoice.parse_xml(xml))
                 report, report_xml = incoming_check.pending_report(), b""
             elif plain and content_type == "application/pdf":
-                data, report = {"currency": "EUR"}, plain_report()
+                data, report = plain_data, plain_report()
         except (einvoice.EInvoiceError, ValueError, RuntimeError) as exc:
             report, report_xml = einvoice_validator.failed(str(exc))
     pending = report["status"] == "pending"

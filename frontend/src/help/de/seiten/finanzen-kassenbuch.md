@@ -4,7 +4,19 @@ titel: Finanzen › Kassenbuch
 modul: finance
 rechte: [finance.view]
 routen: [/finanzen/kassenbuch]
-stichworte: [Buchung, Beleg, Einnahme, Ausgabe, Kasse, Splitbuchung, Aufteilen]
+stichworte:
+  [
+    Buchung,
+    Beleg,
+    Einnahme,
+    Ausgabe,
+    Kasse,
+    Splitbuchung,
+    Aufteilen,
+    Belegerkennung,
+    Foto,
+    Kassenbon,
+  ]
 ---
 
 Im Kassenbuch steht jede Einnahme und Ausgabe mit Datum, Konto, Kategorie und Beleg. Buchungen eines abgeschlossenen Zeitraums lassen sich nicht mehr ändern, nur mit einer Gegenbuchung berichtigen. So bleibt das Kassenbuch prüfbar.
@@ -32,6 +44,10 @@ Bearbeiten zwei Personen dieselbe Buchung, gilt die zuerst gespeicherte Änderun
 **Umsatzsteuer im Betrag**: Ist der Verein umsatzsteuerpflichtig, wählst du bei Einnahmen und Ausgaben den Steuersatz (19 %, 7 %, steuerfrei oder keine). Der Betrag bleibt brutto; Netto und Steuer rechnet HUBIplan aus. Neue Buchungen übernehmen die Vorgabe der Kategorie (Einrichten › Kategorien, Spalte **Umsatzsteuer**). Bei gemischt genutzten Ausgaben trägst du unter **Vorsteuer abziehbar (%)** den unternehmerischen Anteil ein. Die Summen stehen unter Finanzen › Steuern › Umsatzsteuer.
 
 **Als Anlage erfassen**: Bei einer Ausgabe ab 250 € übernimmt dieser Knopf Betrag, Datum und Text in das Anlagenverzeichnis (Finanzen › Anlagegüter) und verknüpft die Anlage mit der Buchung.
+
+## Beleg einlesen
+
+**Beleg einlesen (Foto, PDF oder E-Rechnung)**: Bei einer neuen Ausgabe wählst du die Datei, und HUBIplan füllt die Buchung vor. Eine E-Rechnung (XML, ZUGFeRD) wird genau ausgelesen. Bei einem Foto oder einer anderen PDF schlägt die Belegerkennung Betrag, Datum, Lieferant und Rechnungsnummer vor. Sie liest den Text auf dem Server des Vereins, keine Datei geht an fremde Dienste. Die Texterkennung kann sich irren, prüfe deshalb jedes Feld. Konto und Kategorie wählst du selbst. Beim Buchen hängt HUBIplan die Datei als Beleg an.
 
 ## Filter und Ansichten
 

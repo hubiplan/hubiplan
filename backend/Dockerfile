@@ -16,11 +16,13 @@ COPY requirements.txt requirements-dev.txt ./
 RUN pip install --require-hashes --no-deps -r "$REQUIREMENTS"
 
 # XRechnung: lokale XSD-/Schematron-Prüfung. Keine Rechnungsdaten an externe Dienste.
+# Belegerkennung: Tesseract mit Deutsch und Englisch, läuft nur lokal (finance/beleg_text.py).
 COPY install_einvoice_validator.py install_pdf_validator.py ./
 # apt-get upgrade: Korrekturen für Systempakete, die das festgeschriebene Basis-Abbild noch
 # nicht enthält (scripts/sicherheitspruefung.sh fand so am 22.11.2026 eine Lücke in zlib).
 RUN apt-get update -q && apt-get upgrade -y -q > /dev/null \
-    && apt-get install -y -q --no-install-recommends default-jre-headless ghostscript > /dev/null \
+    && apt-get install -y -q --no-install-recommends default-jre-headless ghostscript \
+       tesseract-ocr tesseract-ocr-deu > /dev/null \
     && rm -rf /var/lib/apt/lists/* \
     && python install_einvoice_validator.py /opt/hubiplan-einvoice \
     && python install_pdf_validator.py

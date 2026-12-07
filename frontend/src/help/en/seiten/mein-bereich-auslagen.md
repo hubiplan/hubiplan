@@ -6,7 +6,7 @@ routen: [/mein-bereich/auslagen]
 stichworte: [expense, refund, receipt, till receipt, photo, mileage, advance, donation]
 ---
 
-If you paid for something for the club yourself, claim it here and get exactly that amount refunded. Choose **Claim an expense**, write what you bought and for whom, enter date and amount and add the receipt: with **Take photo** straight from your phone's camera or with **Choose file** as an image, PDF or e-invoice.
+If you paid for something for the club yourself, claim it here and get exactly that amount refunded. Choose **Claim an expense**, write what you bought and for whom, enter date and amount and add the receipt: with **Take photo** straight from your phone's camera or with **Choose file** as an image, PDF or e-invoice. Below the receipt you then see what amount receipt recognition read on it, for example “recognised: €11.48 dated 03/12/2026”. This only helps you compare; what counts is the amount you enter.
 
 For the payout choose **Bank transfer** (account holder and IBAN, prefilled from your direct debit mandate) or **cash**. **Submit** sends the claim to the treasurer and gives it a number; **Save as draft** lets you send it later.
 

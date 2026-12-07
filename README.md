@@ -185,6 +185,8 @@ Rechnungen.
   ([docs/e-rechnungen.md](docs/e-rechnungen.md)); Rechnungspostfach je Einheit, aus dem
   HUBIplan E-Rechnungen selbst abholt und im Hintergrund prüft; gewöhnliche Rechnungen (PDF,
   Foto) lassen sich dort auch ohne Buchung ablegen
+- Belegerkennung: aus Foto oder PDF schlägt HUBIplan Betrag, Datum und Lieferant vor, lokal auf
+  dem eigenen Server ohne fremde Dienste ([docs/belegerkennung.md](docs/belegerkennung.md))
 
 **Geschäftspartner**
 - Lieferanten, Dienstleister, Kunden, Sponsoren, Behörden und andere außerhalb der
@@ -575,6 +577,7 @@ docs/              Betrieb und Beschreibungen einzelner Bereiche
 | [docs/bankanbindung.md](docs/bankanbindung.md) | Bankanbindung (FinTS): Umsätze direkt bei der Bank abrufen, Einrichtung für Betreiber |
 | [docs/geschaeftspartner.md](docs/geschaeftspartner.md) | Geschäftspartner, Sponsoring, Verträge |
 | [docs/e-rechnungen.md](docs/e-rechnungen.md) | Leistungsrechnungen, E-Rechnungen, Rechnungspostfach |
+| [docs/belegerkennung.md](docs/belegerkennung.md) | Belegerkennung: Vorschläge aus Foto oder PDF, lokal |
 | [docs/verfahrensdokumentation-kasse.md](docs/verfahrensdokumentation-kasse.md) | Verfahrensdokumentation Kasse und Quittungen (GoBD) |
 | [docs/haushaltsplan.md](docs/haushaltsplan.md) | Haushaltsplan: Plan und Ist |
 | [docs/auslagen.md](docs/auslagen.md) | Auslagen erstatten |

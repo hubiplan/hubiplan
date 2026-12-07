@@ -19,6 +19,7 @@ import { formatEuro } from '../../i18n/format.ts'
 import { t } from '../../i18n/index.ts'
 import './expenses.css'
 import { HowTo, Term, Why } from '../../learning/Aids.tsx'
+import { recognizedSummary } from '../finance/belegerkennung.ts'
 
 const STATUS_BADGE: Record<ExpenseStatus, string> = {
   draft: 'badge',
@@ -149,10 +150,16 @@ export function ClaimFiles({
           <a href={url(f.id)} target="_blank" rel="noreferrer">
             {f.name}
           </a>
-          {f.einvoice?.payable && (
+          {f.einvoice?.payable && !f.einvoice.recognized && (
             <span className="muted small">
               {' '}
               · {t('E-Rechnung über {amount}', { amount: euro(f.einvoice.payable) })}
+            </span>
+          )}
+          {f.einvoice?.recognized && (
+            <span className="muted small">
+              {' '}
+              · {t('erkannt: {what}', { what: recognizedSummary(f.einvoice) })}
             </span>
           )}
           {onRemove && (

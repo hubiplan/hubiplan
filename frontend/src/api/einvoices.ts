@@ -118,6 +118,8 @@ export interface IncomingInvoice {
     iban?: string
     credit_note?: boolean
     lines?: { text: string; quantity: string; amount: string; unit: string }[]
+    /** Vorschlag der Belegerkennung (Foto, PDF ohne E-Rechnung), bis Angaben gespeichert sind */
+    recognized?: { seller: string; number: string; date: string; payable: string }
   }
   report: ValidationReport
   status: 'review' | 'approved' | 'rejected'
