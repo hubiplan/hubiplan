@@ -19059,3 +19059,39 @@ msgstr "{provider} fee for {number}"
 
 msgid "online bezahlt"
 msgstr "paid online"
+
+#: onlinepay/models.py
+msgid "Mollie"
+msgstr "Mollie"
+
+#: onlinepay/models.py
+msgid "Stripe"
+msgstr "Stripe"
+
+#: onlinepay/models.py
+msgid "PayPal"
+msgstr "PayPal"
+
+#: training/models.py
+msgid "Wochentag"
+msgstr "Weekday"
+
+#: training/models.py
+msgid "Saisonbeginn"
+msgstr "Season start"
+
+#: training/models.py
+msgid "Saisonende"
+msgstr "Season end"
+
+#: training/models.py
+msgid "Satz je Stunde"
+msgstr "Hourly rate"
+
+#: training/models.py
+msgid "Teilnehmer"
+msgstr "Participant"
+
+#: training/models.py
+msgid "fällt aus"
+msgstr "cancelled"

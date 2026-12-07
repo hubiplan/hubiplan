@@ -21,9 +21,9 @@ def new_hook_token() -> str:
 
 
 class Provider(models.TextChoices):
-    MOLLIE = "mollie", "Mollie"
-    STRIPE = "stripe", "Stripe"
-    PAYPAL = "paypal", "PayPal"
+    MOLLIE = "mollie", gettext_lazy("Mollie")
+    STRIPE = "stripe", gettext_lazy("Stripe")
+    PAYPAL = "paypal", gettext_lazy("PayPal")
 
 
 class ProviderConfig(models.Model):
