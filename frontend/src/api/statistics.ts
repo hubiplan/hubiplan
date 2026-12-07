@@ -181,3 +181,45 @@ export const censusApi = {
   fileUrl: (base: string, q: CensusQuery, als: 'pdf' | 'xlsx' | 'csv') =>
     `${base}${censusQuery(q, als)}`,
 }
+
+/** Bestandsmeldung an den Landessportbund (DOSB-Schnittstelle „SV-LSB“) */
+export interface LsbYear {
+  year: number
+  /** männlich, weiblich, divers */
+  counts: [number, number, number]
+}
+
+export interface LsbReport {
+  stichtag: string
+  persons: number
+  counted: number
+  organizations: number
+  no_birth: number
+  no_gender: number
+  total: LsbYear[]
+  sums: [number, number, number]
+  federations: { code: string; count: number; years: LsbYear[] }[]
+  warnings: string[]
+}
+
+export interface LsbSettings {
+  lsb_number: string
+  lsb_contact: string
+  sport_code: string
+  departments: { id: number; name: string; sport_code: string; active: boolean }[]
+}
+
+export type LsbSettingsInput = Partial<Omit<LsbSettings, 'departments'>> & {
+  departments?: { id: number; sport_code: string }[]
+}
+
+const lsbBase = (org: number) => `/api/orgs/${org}/members/statistics/verbandsmeldung/`
+
+export const lsbApi = {
+  report: (org: number, q: CensusQuery) => api.get<LsbReport>(`${lsbBase(org)}${censusQuery(q)}`),
+  fileUrl: (org: number, q: CensusQuery) =>
+    `${lsbBase(org)}${censusQuery(q)}${censusQuery(q) ? '&' : '?'}als=xml`,
+  settings: (org: number) => api.get<LsbSettings>(`${lsbBase(org)}angaben/`),
+  saveSettings: (org: number, data: LsbSettingsInput) =>
+    api.post<LsbSettings>(`${lsbBase(org)}angaben/`, data),
+}

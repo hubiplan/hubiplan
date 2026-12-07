@@ -1167,6 +1167,8 @@
 "^api/orgs/([0-9]+)/members/duplicates/$",
 "^api/orgs/([0-9]+)/members/statistics/$",
 "^api/orgs/([0-9]+)/members/statistics/stichtag/$",
+"^api/orgs/([0-9]+)/members/statistics/verbandsmeldung/$",
+"^api/orgs/([0-9]+)/members/statistics/verbandsmeldung/angaben/$",
 "^api/orgs/([0-9]+)/menu\\-layout/$",
 "^api/orgs/([0-9]+)/menu\\-layout/undo/$",
 "^api/orgs/([0-9]+)/modules/$",

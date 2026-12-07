@@ -390,6 +390,24 @@ class Organization(ShortNameMixin, FiscalYearFields, ThemeFields):
     vat_state = models.CharField(
         "Bundesland des Finanzamts", max_length=2, blank=True, default="", db_default=""
     )
+    # Bestandsmeldung an den Landessportbund (members/verbandsmeldung.py): Vereinsnummer und
+    # Ansprechpartner des Vereins, Code des Fachverbands (DOSB) je Verein oder Untereinheit
+    lsb_report_enabled = models.BooleanField(
+        "Bestandsmeldung an den Landessportbund", default=False, db_default=False
+    )
+    lsb_number = models.CharField(
+        "Vereinsnummer beim Landessportbund", max_length=20, blank=True, default="", db_default=""
+    )
+    lsb_contact = models.CharField(
+        "Ansprechpartner für die Bestandsmeldung",
+        max_length=100,
+        blank=True,
+        default="",
+        db_default="",
+    )
+    sport_code = models.CharField(
+        "Fachverband (Code)", max_length=4, blank=True, default="", db_default=""
+    )
     # Untereinheiten: Rolleninhaber bekommen eigene Zugänge mit Rechten. Aus: die
     # Einheit darüber verwaltet sie, ihre Rollen sind reine Ämter.
     self_managed = models.BooleanField(
@@ -703,6 +721,7 @@ class Department(Organization):
             "date_precision",
             "is_active",
             "fee_exempt",
+            "sport_code",
             "fiscal_start_month",
             "fiscal_start_day",
             "primary_color",

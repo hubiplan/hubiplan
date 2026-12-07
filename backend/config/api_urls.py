@@ -578,6 +578,16 @@ org_patterns = [
         name="member-census",
     ),
     path(
+        "members/statistics/verbandsmeldung/",
+        statistics_views.ClubLsbReportView.as_view(),
+        name="member-lsb-report",
+    ),
+    path(
+        "members/statistics/verbandsmeldung/angaben/",
+        statistics_views.ClubLsbSettingsView.as_view(),
+        name="member-lsb-settings",
+    ),
+    path(
         "federation/statistics/",
         statistics_views.FederationStatisticsView.as_view(),
         name="federation-statistics",

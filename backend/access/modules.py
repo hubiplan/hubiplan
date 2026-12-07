@@ -433,6 +433,12 @@ class Extra:
 
 EXTRAS: tuple[Extra, ...] = (
     Extra(
+        "lsb_report",
+        gettext_noop("Bestandsmeldung an den Landessportbund"),
+        "members",
+        "lsb_report_enabled",
+    ),
+    Extra(
         "photo_approval",
         gettext_noop("Hochgeladene Mitgliederfotos erst nach Freigabe anzeigen"),
         "members",

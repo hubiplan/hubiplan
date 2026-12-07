@@ -502,6 +502,8 @@ def organization_summary(org: Organization, perms: set[str]) -> dict:
         "sepa_enabled": _sepa_enabled(org),
         # Kasse: Zählprotokoll und Kassenbericht für Feste (Schalter unter Konten)
         "cash_counts_enabled": bool(org.cash_counts_enabled) and org.type != "platform",
+        # Mitglieder: Bestandsmeldung an den Landessportbund (Schalter unter Module)
+        "lsb_report_enabled": bool(org.lsb_report_enabled) and org.type != "platform",
         # Kasse: Umsätze direkt bei der Bank abrufen (nur wenn der Betreiber FinTS eingerichtet hat)
         "bank_access_enabled": _bank_access_enabled(org),
         # Dachverband darf seinen Vereinen Module freigeben (M6)

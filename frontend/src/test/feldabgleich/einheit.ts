@@ -2867,6 +2867,7 @@ export const meine: (OrgSummary[])[] = [
    "imprint_key": "5b43yD4y",
    "label": "Verein",
    "label_plural": "Vereine",
+   "lsb_report_enabled": false,
    "menu_layout": {
     "areas": [
      {

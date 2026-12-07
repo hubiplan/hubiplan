@@ -19540,3 +19540,42 @@ msgstr "prepaid expenses"
 
 msgid "passive Rechnungsabgrenzung"
 msgstr "deferred income"
+
+msgid "Ansprechpartner für die Bestandsmeldung"
+msgstr "Contact person for the membership report"
+
+msgid "Der Code des Fachverbands hat höchstens vier Ziffern."
+msgstr "The sports association code has at most four digits."
+
+msgid "Die Angabe ist zu lang."
+msgstr "The value is too long."
+
+msgid "Die Vereinsnummer beim Landessportbund fehlt."
+msgstr "The club number at the state sports federation is missing."
+
+msgid "Fachverband des Vereins"
+msgstr "Club's sports association"
+
+msgid "Fachverband von „{name}“"
+msgstr "Sports association of “{name}”"
+
+msgid "Vereinsnummer beim Landessportbund"
+msgstr "Club number at the state sports federation"
+
+msgid "{n} Mitglieder ohne Angabe zum Geschlecht fehlen in der Meldung."
+msgstr "{n} members without a gender are missing from the report."
+
+msgid "{n} Mitglieder ohne Geburtsdatum fehlen in der Meldung."
+msgstr "{n} members without a date of birth are missing from the report."
+
+msgid "„{name}“ hat keinen Fachverband ({n} Mitglieder)."
+msgstr "“{name}” has no sports association ({n} members)."
+
+msgid "{n} Mitglieder sind in keiner Abteilung mit Fachverband. Trag den Fachverband des Vereins ein, wenn sie dort zählen sollen."
+msgstr "{n} members are not in any department with a sports association. Enter the club's sports association if they should count there."
+
+msgid "Bestandsmeldung an den Landessportbund"
+msgstr "Membership report to the state sports federation"
+
+msgid "Die Bestandsmeldung ist nicht eingeschaltet."
+msgstr "The membership report is not switched on."

@@ -11878,5 +11878,18 @@
   "Konto oder Kategorie": "Account or category",
   "bisher": "previous",
   "Vorschlag": "Suggestion",
-  "Sachkonto für {n}": "Ledger account for {n}"
+  "Sachkonto für {n}": "Ledger account for {n}",
+  "Bestandsmeldung an den Landessportbund": "Membership report to the state sports federation",
+  "Viele Landessportbünde nehmen die jährliche Bestandserhebung als Datei der DOSB-Schnittstelle an: Mitglieder je Geburtsjahrgang und Geschlecht, insgesamt und je Fachverband. Lade die Datei im Portal deines Landessportbunds hoch.": "Many state sports federations accept the annual membership survey as a file in the DOSB interface format: members by year of birth and gender, in total and per sports association. Upload the file in your state sports federation's portal.",
+  "Vereinsnummer beim Landessportbund": "Club number at the state sports federation",
+  "Fachverband des Vereins (Code)": "Club's sports association (code)",
+  "Gilt für Mitglieder, die in keiner Abteilung sind": "Applies to members who are not in any department",
+  "Den Code des Fachverbands nennt dein Landessportbund (Liste der Fachverbände nach DOSB), etwa im Portal der Bestandserhebung.": "Your state sports federation provides the sports association codes (DOSB list of associations), for example in the membership survey portal.",
+  "Datei für den Landessportbund": "File for the state sports federation",
+  "{n} von {m} Mitgliedern gemeldet: {a} männlich, {b} weiblich, {c} divers.": "{n} of {m} members reported: {a} male, {b} female, {c} diverse.",
+  "Fachverband {code}: {n} Mitglieder": "Sports association {code}: {n} members",
+  "Abteilungen": "Departments",
+  "Fachverband (Code)": "Sports association (code)",
+  "Fachverband für {n}": "Sports association for {n}",
+  "Stichtag der Meldung": "Report cut-off date"
 }

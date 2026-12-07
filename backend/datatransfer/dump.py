@@ -198,6 +198,10 @@ ORG_FIELDS = (
     "minutes_four_eyes",
     "menu_layout",
     "photo_approval_required",
+    "lsb_report_enabled",
+    "lsb_number",
+    "lsb_contact",
+    "sport_code",
     "member_portal_enabled",
     "contact_changes_need_approval",
     "member_cancellation_enabled",
@@ -270,6 +274,7 @@ DEPT_FIELDS = (
     "own_workspace",
     "self_managed",
     "fee_exempt",
+    "sport_code",
     # Vom Verein für die Untereinheit ausgeblendete Module (M5)
     "unit_hidden_modules",
     # Finanzeinstellungen und Festschreibung (Gesamtaudit 01.11., GA-F08)
