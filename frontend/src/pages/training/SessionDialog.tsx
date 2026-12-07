@@ -60,6 +60,8 @@ function fromDetail(d: SessionDetail): SessionForm {
     weapon_class: d.weapon_class,
     caliber: d.caliber,
     permit_required: d.permit_required,
+    cancelled: !!d.cancelled,
+    leaders: (d.leaders ?? []).map((l) => l.membership),
     version: d.version,
   }
 }
@@ -227,6 +229,21 @@ export function SessionDialog({
             maxLength={300}
             onChange={(e) => set('note', e.target.value)}
           />
+          {detail && (
+            <LeaderPicker
+              candidates={detail.attendance}
+              value={form.leaders ?? []}
+              onChange={(v) => set('leaders', v)}
+            />
+          )}
+          {detail && (
+            <Checkbox
+              label={t('Fällt aus')}
+              hint={t('Zählt dann weder in der Auswertung noch bei den Übungsleiterstunden.')}
+              checked={!!form.cancelled}
+              onChange={(v) => set('cancelled', v)}
+            />
+          )}
           {options.shooting_enabled && (
             <fieldset className="stack-sm training-shooting">
               <legend>
@@ -363,6 +380,7 @@ function SessionView({
             ? `${detail.starts_at}${detail.ends_at ? `–${detail.ends_at}` : ''}`
             : '',
           detail.location,
+          detail.group_name ? t('Gruppe: {name}', { name: detail.group_name }) : '',
           detail.leader ? t('Leitung: {name}', { name: detail.leader }) : '',
           detail.shooting
             ? `${detail.discipline} (${detail.weapon_class === 'short' ? t('Kurzwaffe') : t('Langwaffe')})`
@@ -371,6 +389,14 @@ function SessionView({
           .filter(Boolean)
           .join(' · ')}
       </p>
+      {detail.cancelled && <p className="badge badge-cancelled">{t('Fällt aus')}</p>}
+      {detail.leaders && detail.leaders.length > 0 && (
+        <p className="muted small">
+          {t('Übungsleiterstunden für: {names}', {
+            names: detail.leaders.map((l) => l.name).join(', '),
+          })}
+        </p>
+      )}
       {detail.note && <p>{detail.note}</p>}
       {detail.can_edit && (
         <div className="button-row">
@@ -419,13 +445,15 @@ function SessionView({
             <Checkbox
               label={r.name}
               hint={
-                r.shooting_open
-                  ? t('per QR-Code, Schießbuch noch nicht bestätigt')
-                  : r.source === 'code'
-                    ? t('per QR-Code')
-                    : r.shooting
-                      ? t('im Schießbuch')
-                      : undefined
+                r.in_group && !r.present
+                  ? t('aus der Gruppe')
+                  : r.shooting_open
+                    ? t('per QR-Code, Schießbuch noch nicht bestätigt')
+                    : r.source === 'code'
+                      ? t('per QR-Code')
+                      : r.shooting
+                        ? t('im Schießbuch')
+                        : undefined
               }
               checked={r.present}
               disabled={!detail.can_edit}
@@ -552,5 +580,66 @@ function CheckinCard({
         </div>
       )}
     </section>
+  )
+}
+
+/** Leitung als Mitglieder wählen: Grundlage der Übungsleiterstunden */
+function LeaderPicker({
+  candidates,
+  value,
+  onChange,
+}: {
+  candidates: { membership: number; name: string }[]
+  value: number[]
+  onChange: (v: number[]) => void
+}) {
+  const [pick, setPick] = useState('')
+  const names = new Map(candidates.map((c) => [c.membership, c.name]))
+  const free = candidates.filter((c) => !value.includes(c.membership))
+  return (
+    <fieldset className="stack-sm">
+      <legend>{t('Übungsleiter für die Stunden')}</legend>
+      {value.length > 0 && (
+        <ul className="plain-list">
+          {value.map((id) => (
+            <li key={id}>
+              {names.get(id) ?? id}{' '}
+              <button
+                type="button"
+                className="button button-ghost"
+                onClick={() => onChange(value.filter((v) => v !== id))}
+              >
+                {t('Entfernen')}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="button-row">
+        <SelectField
+          label={t('Übungsleiter hinzufügen')}
+          value={pick}
+          onChange={(e) => setPick(e.target.value)}
+        >
+          <option value="">{t('Bitte wählen')}</option>
+          {free.map((c) => (
+            <option key={c.membership} value={c.membership}>
+              {c.name}
+            </option>
+          ))}
+        </SelectField>
+        <button
+          type="button"
+          className="button button-secondary"
+          disabled={!pick}
+          onClick={() => {
+            onChange([...value, Number(pick)])
+            setPick('')
+          }}
+        >
+          {t('Hinzufügen')}
+        </button>
+      </div>
+    </fieldset>
   )
 }

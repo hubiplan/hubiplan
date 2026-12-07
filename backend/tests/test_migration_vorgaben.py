@@ -19,6 +19,7 @@ SPALTEN = [
     ("finance_banktask", "subject"),
     ("billing_debitrun", "bank_orders"),
     ("expenses_transferrun", "bank_orders"),
+    ("training_trainingsession", "cancelled"),
 ]
 
 

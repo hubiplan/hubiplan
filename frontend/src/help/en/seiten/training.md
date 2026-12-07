@@ -15,6 +15,11 @@ stichworte: [
     coach
     expenses,
     grant,
+    trainer hours,
+    training group,
+    course,
+    season,
+    cancelled,
     shooting log,
     shooting record,
     firearms licence,
@@ -44,6 +49,25 @@ TV in the clubhouse.
 
 **Evaluation** counts who attended how often in a period and shows the total hours. **Download as Excel** gives the attendance per member and the list of sessions, for example for grant
 applications.
+
+## Training groups over a season
+
+Under **Groups**, **New group** creates a group that trains every week on the same day at the same
+time, for example the youth training on Tuesdays. It has a season start and end and, if you like,
+an hourly rate for the trainers. In the group you add participants and trainers.
+
+**Create training sessions** creates a session for every week of the season, with place, time and
+the group's trainers. Days that already exist stay as they are, so you can add more later. The
+attendance list shows the group's participants first. If a session does not take place, tick
+**Cancelled** in the session; it then counts neither in the report nor in the hours. If you delete
+a group, its sessions stay with their attendance.
+
+## Trainer hours
+
+**Trainer hours** shows for a period who led how many sessions, with hours and, if the group has a
+rate, the amount. You set who led a session under **Trainers for the hours** in the session; the
+free "Instructor" field does not count. The annual trainer allowance is shown for comparison. Payment
+is made from the cash book as an expense allowance, as usual.
 
 ## Shooting log and shooting record
 

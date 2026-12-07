@@ -119,7 +119,7 @@ class Base(APIView):
         )
 
     def session(self, pk, *, lock=False):
-        qs = self.sessions().select_related("department", "organization")
+        qs = self.sessions().select_related("department", "organization", "group")
         if lock:
             qs = qs.select_for_update(of=("self",))
         return get_object_or_404(qs, pk=pk)
@@ -135,9 +135,9 @@ class Base(APIView):
         return scoped_event(self.scope.org, self.scope.department_id, pk)
 
 
-def detail_data(session: TrainingSession, *, can_edit: bool) -> dict:
-    data = services.session_data(session)
-    data["attendance"] = services.attendance_rows(session)
+def detail_data(session: TrainingSession, *, can_edit: bool, groups=False) -> dict:
+    data = services.session_data(session, groups=groups)
+    data["attendance"] = services.attendance_rows(session, groups=groups)
     data["can_edit"] = can_edit
     data["checkin_possible"] = services.checkin_possible(session)
     data["shooting_enabled"] = access.shooting_on(session.organization)
@@ -152,12 +152,13 @@ class ListView(Base):
         rows = (
             self.sessions()
             .filter(date__gte=start, date__lte=end)
-            .select_related("department")
+            .select_related("department", "group")
+            .prefetch_related("leaders__membership__person")
             .annotate(n=Count("attendances"))[: services.LIST_LIMIT]
         )
         return Response(
             {
-                "sessions": [services.session_data(s, count=s.n) for s in rows],
+                "sessions": [services.session_data(s, count=s.n, groups=True) for s in rows],
                 "can_edit": self.scope.can_edit,
                 "start": start,
                 "end": end,
@@ -170,7 +171,7 @@ class ListView(Base):
         data = dict(request.data.items()) if hasattr(request.data, "items") else {}
         data["_event"] = self.event(request.data.get("event"))
         session = services.create_session(self.scope.org, self.department(), request.user, data)
-        return Response(detail_data(session, can_edit=True), status=201)
+        return Response(detail_data(session, can_edit=True, groups=True), status=201)
 
 
 class OptionsView(Base):
@@ -199,13 +200,13 @@ class OptionsView(Base):
 
 class DetailView(Base):
     def get(self, request, pk, **kwargs):
-        return Response(detail_data(self.session(pk), can_edit=self.scope.can_edit))
+        return Response(detail_data(self.session(pk), can_edit=self.scope.can_edit, groups=True))
 
     @transaction.atomic
     def patch(self, request, pk, **kwargs):
         access.require_edit(self.scope)
         session = services.update_session(self.session(pk, lock=True), request.user, request.data)
-        return Response(detail_data(session, can_edit=True))
+        return Response(detail_data(session, can_edit=True, groups=True))
 
     @transaction.atomic
     def delete(self, request, pk, **kwargs):
@@ -245,7 +246,7 @@ class AttendanceView(Base):
         access.require_edit(self.scope)
         session = self.session(pk, lock=True)
         if confirm_requested(session, request):
-            return Response(detail_data(session, can_edit=True))
+            return Response(detail_data(session, can_edit=True, groups=True))
         present = services.as_bool(request.data.get("present", True))
         many = request.data.get("members")
         if isinstance(many, list):
@@ -254,7 +255,7 @@ class AttendanceView(Base):
         else:
             membership = membership_in(session, request.data.get("membership"))
             services.set_present(session, membership, present, request.user)
-        return Response(detail_data(session, can_edit=True))
+        return Response(detail_data(session, can_edit=True, groups=True))
 
 
 class CheckinView(Base):
@@ -272,7 +273,7 @@ class CheckinView(Base):
         access.require_edit(self.scope)
         session = self.session(pk, lock=True)
         services.open_checkin(session, services.as_bool(request.data.get("open", True)))
-        return Response(detail_data(session, can_edit=True))
+        return Response(detail_data(session, can_edit=True, groups=True))
 
 
 class ReportView(Base):

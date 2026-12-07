@@ -18930,3 +18930,24 @@ msgstr "The bank has not finished the verification of payee yet. Please submit a
 #: finance/bank_fetch.py
 msgid "Bitte das Ergebnis der Empfängerüberprüfung bestätigen oder den Vorgang abbrechen."
 msgstr "Please confirm the result of the verification of payee or cancel the process."
+
+msgid "Bitte einen Wochentag wählen."
+msgstr "Please choose a weekday."
+
+msgid "Bitte einen Betrag bis 999,99 € angeben."
+msgstr "Please enter an amount up to €999.99."
+
+msgid "Das Saisonende liegt vor dem Beginn."
+msgstr "The end of the season is before its start."
+
+msgid "Eine Saison dauert höchstens zwei Jahre."
+msgstr "A season lasts at most two years."
+
+msgid "Die Gruppe wurde inzwischen geändert. Bitte neu laden."
+msgstr "The group has been changed in the meantime. Please reload."
+
+msgid "Höchstens {n} Termine auf einmal."
+msgstr "At most {n} sessions at a time."
+
+msgid "Bitte höchstens 20 Mitglieder wählen."
+msgstr "Please choose at most 20 members."

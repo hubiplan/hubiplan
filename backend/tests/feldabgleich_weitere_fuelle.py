@@ -618,6 +618,27 @@ def training(vorstand: Client, mitglied: Client, club, access) -> None:
                 "ends_at": "21:00",
             },
         )
+    # Trainingsgruppe über eine Saison mit Übungsleiter; zwei Termine aus der Gruppe
+    gruppe = sende(
+        "post",
+        "training/groups/",
+        {
+            "name": "Jugendtraining",
+            "kind": "training",
+            "weekday": heute.weekday(),
+            "starts_at": "18:00",
+            "ends_at": "19:30",
+            "location": "Halle Musterweg",
+            "season_start": heute.isoformat(),
+            "season_end": (heute + datetime.timedelta(days=90)).isoformat(),
+            "hourly_rate": "15,00",
+        },
+    )
+    if gruppe:
+        url = f"training/groups/{gruppe['id']}/"
+        sende("post", url + "members/", {"membership": access.membership_id, "role": "leader"})
+        bis = heute + datetime.timedelta(days=13)
+        sende("post", url + "sessions/", {"from": heute.isoformat(), "to": bis.isoformat()})
     eintrag = {
         "date": heute.isoformat(),
         "discipline": "KK-Pistole",

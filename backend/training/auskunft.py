@@ -6,7 +6,7 @@ from members import auskunft
 from members.auskunft import Anfrage, dump
 
 from .models import Attendance as TrainingAttendance
-from .models import ShootingEntry
+from .models import GroupMember, SessionLeader, ShootingEntry
 
 
 def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
@@ -23,6 +23,25 @@ def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
                     "eingetragen": a.get_source_display(),
                 }
                 for a in TrainingAttendance.objects.filter(membership=membership).select_related(
+                    "session"
+                )
+            ],
+            # Trainingsgruppen (Teilnehmer oder Übungsleiter) und geleitete Termine
+            "gruppen": [
+                {
+                    "gruppe": g.group.name,
+                    "rolle": g.get_role_display(),
+                    "saison_bis": g.group.season_end,
+                }
+                for g in GroupMember.objects.filter(membership=membership).select_related("group")
+            ],
+            "geleitet": [
+                {
+                    "datum": s.session.date,
+                    "training": s.session.title,
+                    "faellt_aus": s.session.cancelled,
+                }
+                for s in SessionLeader.objects.filter(membership=membership).select_related(
                     "session"
                 )
             ],

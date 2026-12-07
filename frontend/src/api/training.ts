@@ -26,6 +26,14 @@ export interface TrainingSession {
   permit_required: boolean
   checkin_open: boolean
   count: number
+  // Nur in der Verwaltung (nicht im Mitgliederbereich und in den Apps):
+  /** aus einer Trainingsgruppe erzeugt */
+  group?: number | null
+  group_name?: string
+  /** fällt aus: zählt weder in der Auswertung noch bei den Übungsleiterstunden */
+  cancelled?: boolean
+  /** Leitung als Mitglieder (Grundlage der Übungsleiterstunden) */
+  leaders?: { membership: number; name: string }[]
   version: number
 }
 
@@ -35,6 +43,8 @@ export interface AttendanceRow {
   first_name: string
   last_name: string
   present: boolean
+  /** gehört als Teilnehmer zur Gruppe des Trainings */
+  in_group?: boolean
   source: 'hand' | 'code' | null
   shooting: boolean
   /** Schießbuch-Eintrag aus dem Check-in, noch nicht bestätigt */
@@ -87,7 +97,65 @@ export interface SessionDraft {
   caliber: string
   permit_required: boolean
   event?: number | null
+  cancelled?: boolean
+  leaders?: number[]
   version?: number
+}
+
+/** Trainingsgruppe über eine Saison (wöchentlich gleicher Tag und gleiche Zeit) */
+export interface TrainingGroup {
+  id: number
+  department: number | null
+  name: string
+  description: string
+  kind: SessionKind
+  kind_label: string
+  /** 0 = Montag … 6 = Sonntag */
+  weekday: number
+  starts_at: string
+  ends_at: string
+  hours: number
+  location: string
+  season_start: string
+  season_end: string
+  hourly_rate: string | null
+  members_count: number
+  leaders_count: number
+  sessions_count: number
+  version: number
+}
+
+export interface GroupDetail extends TrainingGroup {
+  members: { membership: number; name: string; role: 'member' | 'leader' }[]
+  can_edit: boolean
+  /** wer aufgenommen werden kann (nur mit Bearbeitungsrecht) */
+  candidates?: { membership: number; name: string }[]
+  /** nach „Termine erzeugen“: so viele neu angelegt */
+  created?: number
+}
+
+export interface GroupDraft {
+  name: string
+  description: string
+  kind: SessionKind
+  weekday: number
+  starts_at: string
+  ends_at: string
+  location: string
+  season_start: string
+  season_end: string
+  hourly_rate: string
+  version?: number
+}
+
+export interface LeaderHours {
+  start: string
+  end: string
+  people: { membership: number; name: string; sessions: number; hours: number; amount: string }[]
+  total_hours: number
+  total_amount: string
+  /** Übungsleiterfreibetrag des Jahres je Person (Richtwert) */
+  trainer_limit: string
 }
 
 export interface CheckinCode {
@@ -267,6 +335,21 @@ export const trainingApi = {
     api.get<TrainingReport>(`${base}report/${query({ von, bis })}`),
   reportXlsx: (base: string, von?: string, bis?: string) =>
     requestBlob('GET', `${base}report/${query({ von, bis, format: 'xlsx' })}`),
+  groups: (base: string, all = false) =>
+    api.get<{ groups: TrainingGroup[]; can_edit: boolean }>(
+      `${base}groups/${all ? '?alle=1' : ''}`,
+    ),
+  group: (base: string, id: number) => api.get<GroupDetail>(`${base}groups/${id}/`),
+  createGroup: (base: string, draft: GroupDraft) => api.post<GroupDetail>(`${base}groups/`, draft),
+  updateGroup: (base: string, id: number, draft: Partial<GroupDraft>) =>
+    api.patch<GroupDetail>(`${base}groups/${id}/`, draft),
+  removeGroup: (base: string, id: number) => api.del(`${base}groups/${id}/`),
+  setGroupMember: (base: string, id: number, membership: number, role: '' | 'member' | 'leader') =>
+    api.post<GroupDetail>(`${base}groups/${id}/members/`, { membership, role }),
+  generate: (base: string, id: number, from: string, to: string) =>
+    api.post<GroupDetail>(`${base}groups/${id}/sessions/`, { from, to }),
+  leaderHours: (base: string, von?: string, bis?: string) =>
+    api.get<LeaderHours>(`${base}leader-hours/${query({ von, bis })}`),
 }
 
 export const shootingApi = {
