@@ -1,6 +1,5 @@
 // Einstellungen › Module: freigegebene Module ein- und ausschalten (konzepte/module-neustruktur.md, M3)
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { moduleApi, moduleTree } from '../../api/modules.ts'
 import type { OrgModule, OrgModules } from '../../api/modules.ts'
 import { PERM } from '../../api/orgs.ts'
@@ -10,18 +9,6 @@ import { Alert, Checkbox, LoadError, Loading } from '../../components/ui.tsx'
 import { useActiveOrg, useOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
 import { NoAccessPage } from '../NoticePages.tsx'
-
-// Einrichtung der Module, soweit es eine eigene Seite gibt
-const SETUP: Record<string, string> = {
-  members: '/mitglieder/einrichtung',
-  events: '/termine/einrichtung',
-  competitions: '/wettbewerbe/einrichtung',
-  finance: '/finanzen/einrichtung/konten',
-  tax: '/finanzen/einrichtung/kategorien',
-  billing: '/finanzen/einrichtung/beitraege',
-  donations: '/finanzen/einrichtung/zuwendungen',
-  music: '/musik/instrumente',
-}
 
 export function ModulesPage() {
   const org = useActiveOrg()
@@ -138,26 +125,14 @@ export function ModulesPage() {
             ].join(' · ')
             return (
               <div key={m.id} className={child ? 'stack module-child' : 'stack'}>
-                <div className="module-row">
-                  <Checkbox
-                    label={m.label}
-                    hint={hint}
-                    checked={m.enabled}
-                    disabled={!canEdit || (!m.released && !m.enabled)}
-                    busy={busy}
-                    onChange={(on) => void toggle(m, on)}
-                  />
-                  {/* Sprung zur Einrichtung direkt am Modul, nicht als eigene Zeile darunter */}
-                  {m.enabled && SETUP[m.id] && (
-                    <Link
-                      className="small module-setup"
-                      to={SETUP[m.id]}
-                      aria-label={t('Einrichtung von „{x}“', { x: m.label })}
-                    >
-                      {t('Einrichten')}
-                    </Link>
-                  )}
-                </div>
+                <Checkbox
+                  label={m.label}
+                  hint={hint}
+                  checked={m.enabled}
+                  disabled={!canEdit || (!m.released && !m.enabled)}
+                  busy={busy}
+                  onChange={(on) => void toggle(m, on)}
+                />
                 {m.enabled && m.extras.length > 0 && (
                   <div className="stack module-extras">
                     {m.extras.map((x) => (

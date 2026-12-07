@@ -142,8 +142,7 @@ it('schaltet Zusatzfunktionen eingeschalteter Module', async () => {
     </MemoryRouter>,
   )
   const user = userEvent.setup()
-  expect(await screen.findByRole('link', { name: /Einrichtung von „Kasse“/ })).toBeInTheDocument()
-  await user.click(screen.getByRole('checkbox', { name: /Zählprotokoll/ }))
+  await user.click(await screen.findByRole('checkbox', { name: /Zählprotokoll/ }))
   await waitFor(() => expect(screen.getByRole('checkbox', { name: /Zählprotokoll/ })).toBeChecked())
   const saves = calls.filter((c) => c.key === `PATCH ${M}`)
   expect(JSON.parse(String(saves[0].init?.body))).toEqual({ extras: { cash_counts: true } })
