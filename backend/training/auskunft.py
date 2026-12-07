@@ -6,7 +6,7 @@ from members import auskunft
 from members.auskunft import Anfrage, dump
 
 from .models import Attendance as TrainingAttendance
-from .models import GroupMember, SessionLeader, ShootingEntry
+from .models import GroupMember, PunchCard, SessionLeader, ShootingEntry
 
 
 def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
@@ -62,6 +62,29 @@ def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
                     "bestaetigt_am": e.confirmed_at,
                 }
                 for e in ShootingEntry.objects.filter(membership=membership)
+            ],
+            # Zehner- und Punktekarten mit Stempeln
+            "punktekarten": [
+                {
+                    "karte": c.card_type.name,
+                    "einheiten": c.units,
+                    "preis": c.price,
+                    "verkauft_am": c.sold_on,
+                    "gueltig_bis": c.valid_until,
+                    "bezahlung": c.get_payment_display(),
+                    "stempel": [
+                        {
+                            "tag": s.date,
+                            "art": s.get_source_display(),
+                            "notiz": s.note,
+                            "zurueckgenommen": s.cancelled_at,
+                        }
+                        for s in c.stamps.all()
+                    ],
+                }
+                for c in PunchCard.objects.filter(membership=membership)
+                .select_related("card_type")
+                .prefetch_related("stamps")
             ],
         }
     )

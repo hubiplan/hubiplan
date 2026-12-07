@@ -21,6 +21,9 @@ stichworte: [
     season,
     cancelled,
     shooting log,
+    punch card,
+    ten-visit card,
+    credit,
     shooting record,
     firearms licence,
     WaffG,
@@ -68,6 +71,25 @@ a group, its sessions stay with their attendance.
 rate, the amount. You set who led a session under **Trainers for the hours** in the session; the
 free "Instructor" field does not count. The annual trainer allowance is shown for comparison. Payment
 is made from the cash book as an expense allowance, as usual.
+
+## Punch cards
+
+With the **Punch cards** module you sell ten-visit or punch cards, for example for the shooting
+range or a course. Under **Card types** you set the name, price, number of units, optionally the
+validity in months, and what the card is valid for: any training, one training group or one kind
+of session (e.g. competitions only).
+
+Under **Sell card** you choose the card type, the member and the payment: **by invoice** (the
+invoice is finalised right away and can also be paid online in the member area),
+**cash into the till** (as income with the card type's category) or **without payment**.
+Invoices also need the right for invoices, cash the right for the till.
+
+When a member is marked present or checks in by QR code, HUBIplan automatically stamps the
+matching card that expires first. If you remove the attendance again, the stamp is taken back. In
+a card's **History** you can **Stamp by hand** and **Withdraw** stamps; withdrawn stamps stay
+visible. The **Overview** shows valid cards with open units and their value, cards expiring in
+the next 30 days and this year's sales per card type. Members see their cards in the member area
+and in the app under training.
 
 ## Shooting log and shooting record
 

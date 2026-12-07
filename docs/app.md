@@ -495,7 +495,10 @@ höchstens 200 Treffer. Rechte wie im Browser (`partners.view`, `finance.view` o
 - Training (Modul `training`, siehe [training.md](training.md)) im Mitgliederbereich, auch mit
   dem Geräteschlüssel: `GET /api/portal/<Zugang>/training/` (`attendance`, `count_year`,
   `count_12`, `checkin`: Trainings mit offenem Einchecken samt `present`, `shooting_enabled`,
-  mit Schießsport `shooting` mit `entries`, `evaluation` nach § 14 WaffG und `disciplines`),
+  mit Schießsport `shooting` mit `entries`, `evaluation` nach § 14 WaffG und `disciplines`,
+  `punch_cards`: eigene Zehner- und Punktekarten mit `type_name`, `units`, `used`, `remaining`,
+  `valid_until`, `state`, `state_label` und `stamps` (`date`, `session_title`, `source_label`);
+  leer ohne Modul Punktekarten),
   `POST …/training/<id>/checkin/` mit `code` aus dem QR-Code der Leitung
   (`…/mein-bereich/training/da/<id>?v=<Verein>&c=<Code>`), `POST …/training/shooting/` mit
   `Idempotency-Key` (Schießtermin melden: `date`, `discipline`, `weapon_class` `short`/`long`,

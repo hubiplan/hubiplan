@@ -19135,3 +19135,104 @@ msgstr "Please choose an income category."
 
 msgid "Bitte die Kategorie für Spenden wählen."
 msgstr "Please choose the category for donations."
+
+msgid "Punktekarten"
+msgstr "Punch cards"
+
+msgid "Zehner- und Punktekarten für Training und Schießstand: Verkauf per Rechnung oder bar, Stempel von selbst bei der Anwesenheit, Guthaben im Mitgliederbereich"
+msgstr "Ten-visit and punch cards for training and the shooting range: sale by invoice or cash, automatic stamps on attendance, balance in the member area"
+
+msgid "jedes Training"
+msgstr "any training"
+
+msgid "eine Trainingsgruppe"
+msgstr "one training group"
+
+msgid "eine Art von Termin"
+msgstr "one kind of session"
+
+msgid "Einheiten"
+msgstr "Units"
+
+msgid "Gültigkeit in Monaten"
+msgstr "Validity in months"
+
+msgid "im Verkauf"
+msgstr "on sale"
+
+msgid "per Rechnung"
+msgstr "by invoice"
+
+msgid "ohne Bezahlung"
+msgstr "without payment"
+
+msgid "verkauft am"
+msgstr "sold on"
+
+msgid "bei der Anwesenheit"
+msgstr "on attendance"
+
+msgid "Bitte einen Preis angeben."
+msgstr "Please enter a price."
+
+msgid "Bitte einen Preis bis 10.000 € angeben."
+msgstr "Please enter a price of up to €10,000."
+
+#, python-brace-format
+msgid "Bitte 1 bis {n} Einheiten angeben."
+msgstr "Please enter 1 to {n} units."
+
+#, python-brace-format
+msgid "Gültigkeit: 1 bis {n} Monate oder leer."
+msgstr "Validity: 1 to {n} months or empty."
+
+msgid "Bitte wählen, wofür die Karte gilt."
+msgstr "Please choose what the card is valid for."
+
+msgid "Bitte eine Trainingsgruppe wählen."
+msgstr "Please choose a training group."
+
+msgid "Bitte eine Art von Termin wählen."
+msgstr "Please choose a kind of session."
+
+msgid "gelöschte Gruppe"
+msgstr "deleted group"
+
+#, python-brace-format
+msgid "Gruppe {name}"
+msgstr "Group {name}"
+
+msgid "Von dieser Kartenart sind schon Karten verkauft. Bitte stattdessen aus dem Verkauf nehmen."
+msgstr "Cards of this type have already been sold. Please take it off sale instead."
+
+msgid "Punktekarten gibt es nur für Personen."
+msgstr "Punch cards are only available for persons."
+
+msgid "Bitte eine Kartenart wählen."
+msgstr "Please choose a card type."
+
+msgid "Bitte die Bezahlung wählen."
+msgstr "Please choose the payment."
+
+msgid "Dafür fehlt dir das Recht in Rechnungen bzw. Kasse."
+msgstr "You lack the right for invoices or the till for this."
+
+#, python-brace-format
+msgid "{n} Einheiten"
+msgstr "{n} units"
+
+msgid "Bitte die Kasse wählen."
+msgstr "Please choose the till."
+
+#, python-brace-format
+msgid "{type} für {name}"
+msgstr "{type} for {name}"
+
+msgid "Die Karte ist aufgebraucht."
+msgstr "The card is used up."
+
+msgid "An diesem Tag ist die Karte nicht gültig."
+msgstr "The card is not valid on this day."
+
+msgid "aufgebraucht"
+msgstr "used up"

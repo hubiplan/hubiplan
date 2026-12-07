@@ -21,6 +21,9 @@ stichworte:
     Ausfall,
     Zuschuss,
     Schießbuch,
+    Punktekarte,
+    Zehnerkarte,
+    Guthaben,
     Schießnachweis,
     Bedürfnis,
     Waffenbesitzkarte,
@@ -73,6 +76,26 @@ Stunden und, wenn die Gruppe einen Satz hat, dem Betrag. Wer ein Training geleit
 im Training unter **Übungsleiter für die Stunden** fest; das freie Feld „Leitung“ zählt nicht.
 Zum Vergleich steht der Übungsleiterfreibetrag des Jahres dabei. Ausgezahlt wird wie gewohnt in
 der Kasse als Aufwandsvergütung.
+
+## Punktekarten
+
+Mit dem Modul **Punktekarten** verkauft ihr Zehner- oder Punktekarten, etwa für den Schießstand
+oder einen Kurs. Unter **Kartenarten** legst du Bezeichnung, Preis, Zahl der Einheiten, auf Wunsch
+die Gültigkeit in Monaten und fest, wofür die Karte gilt: jedes Training, eine Trainingsgruppe
+oder eine Art von Termin (z. B. nur Wettkämpfe).
+
+Unter **Karte verkaufen** wählst du Kartenart und Mitglied und die Bezahlung: **per Rechnung**
+(die Rechnung wird gleich festgeschrieben und lässt sich im Mitgliederbereich auch online bezahlen),
+**bar in die Kasse** (als Einnahme mit der Kategorie der Kartenart) oder **ohne Bezahlung**.
+Für Rechnungen brauchst du zusätzlich das Recht in Rechnungen, für bar das Recht in der Kasse.
+
+Wird ein Mitglied als anwesend eingetragen oder checkt per QR-Code ein, stempelt HUBIplan von
+selbst die passende Karte, die am frühesten abläuft. Trägst du die Anwesenheit wieder aus, wird
+der Stempel zurückgenommen. Im **Verlauf** einer Karte kannst du **Von Hand stempeln** und Stempel
+**Zurücknehmen**; zurückgenommene Stempel bleiben sichtbar. Die **Übersicht** zeigt gültige
+Karten mit offenen Einheiten und ihrem Wert, Karten, die in den nächsten 30 Tagen ablaufen, und
+den Verkauf im laufenden Jahr je Kartenart. Mitglieder sehen ihre Karten im Mitgliederbereich und
+in der App unter Training.
 
 ## Schießbuch und Schießnachweis
 

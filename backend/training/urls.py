@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import group_views, portal, views
+from . import card_views, group_views, portal, views
 
 # /api/orgs/<id>/training/… und /api/depts/<id>/training/…
 urlpatterns = [
@@ -26,6 +26,13 @@ org_patterns = [
     path("shooting-log/<int:pk>/<str:action>/", views.ShootingDecideView.as_view()),
     path("members/<int:member_pk>/shooting-log/", views.MemberShootingView.as_view()),
     path("members/<int:member_pk>/shooting-log/pdf/", views.MemberShootingPdfView.as_view()),
+    # Zehner- und Punktekarten
+    path("punch-cards/", card_views.CardListView.as_view()),
+    path("punch-cards/types/", card_views.TypeListView.as_view()),
+    path("punch-cards/types/<int:pk>/", card_views.TypeDetailView.as_view()),
+    path("punch-cards/stamps/<int:pk>/cancel/", card_views.StampCancelView.as_view()),
+    path("punch-cards/<int:pk>/", card_views.CardDetailView.as_view()),
+    path("punch-cards/<int:pk>/stamps/", card_views.StampView.as_view()),
 ]
 
 # /api/portal/<Zugang>/…

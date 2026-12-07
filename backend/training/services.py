@@ -38,7 +38,7 @@ from members.models import Membership
 from members.personsearch import ordered
 from pinboard.services import author_name
 
-from . import access
+from . import access, punchcards
 from .models import (
     MAX_NOTE,
     Attendance,
@@ -493,9 +493,11 @@ def set_present(session: TrainingSession, membership, present: bool, user, *, so
             return False
         _shooting_from(session, att, user)
         record(session.organization, user, "create", att, diff({}, snapshot(att)))
+        punchcards.stamp_attendance(att, user)
         return True
     if existing is None:
         return False
+    punchcards.unstamp_attendance(existing, user)
     record(session.organization, user, "delete", existing, diff(snapshot(existing), {}))
     existing.delete()
     return True
@@ -864,7 +866,8 @@ def member_attendance(membership, start: datetime.date, end: datetime.date) -> l
 
 
 def forget_membership(membership) -> None:
-    """Mitgliedsdaten gelöscht: Anwesenheit und Schießbuch der Person entfallen."""
+    """Mitgliedsdaten gelöscht: Anwesenheit, Schießbuch und Punktekarten der Person entfallen."""
+    punchcards.forget_membership(membership)
     ShootingEntry.objects.filter(membership=membership).delete()
     Attendance.objects.filter(membership=membership).delete()
     SessionLeader.objects.filter(membership=membership).delete()

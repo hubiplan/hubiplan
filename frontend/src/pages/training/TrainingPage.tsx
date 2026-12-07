@@ -17,10 +17,11 @@ import { NoAccessPage } from '../NoticePages.tsx'
 import { SessionDialog } from './SessionDialog.tsx'
 import type { SessionForm } from './SessionDialog.tsx'
 import { Groups, LeaderHoursView } from './Groups.tsx'
+import { PunchCards } from './PunchCards.tsx'
 import { ShootingLog } from './ShootingLog.tsx'
 import './training.css'
 
-type View = 'sessions' | 'groups' | 'hours' | 'report' | 'shooting'
+type View = 'sessions' | 'groups' | 'hours' | 'report' | 'shooting' | 'cards'
 
 function isoDate(d: Date) {
   const pad = (n: number) => String(n).padStart(2, '0')
@@ -50,17 +51,22 @@ export function TrainingPage() {
   }
   const base = trainingBase(active?.id ?? null, active ? null : activeDept!.id)
   const shooting = !!active && active.modules.includes('shooting')
-  return <Training key={base} base={base} orgId={active?.id ?? null} shooting={shooting} />
+  const cards = !!active && active.modules.includes('punchcards')
+  return (
+    <Training key={base} base={base} orgId={active?.id ?? null} shooting={shooting} cards={cards} />
+  )
 }
 
 function Training({
   base,
   orgId,
   shooting,
+  cards,
 }: {
   base: string
   orgId: number | null
   shooting: boolean
+  cards: boolean
 }) {
   const [view, setView] = useState<View>('sessions')
   const views: { id: View; label: string }[] = [
@@ -69,6 +75,7 @@ function Training({
     { id: 'report', label: t('Auswertung') },
     { id: 'hours', label: t('Übungsleiterstunden') },
     ...(shooting && orgId ? [{ id: 'shooting' as View, label: t('Schießbuch') }] : []),
+    ...(cards && orgId ? [{ id: 'cards' as View, label: t('Punktekarten') }] : []),
   ]
   return (
     <div className="stack">
@@ -95,6 +102,7 @@ function Training({
       {view === 'report' && <Report base={base} />}
       {view === 'hours' && <LeaderHoursView base={base} />}
       {view === 'shooting' && orgId && <ShootingLog orgId={orgId} />}
+      {view === 'cards' && orgId && <PunchCards orgId={orgId} />}
     </div>
   )
 }

@@ -150,6 +150,17 @@ MODULES: tuple[Module, ...] = (
         org_types=("club",),
     ),
     Module(
+        "punchcards",
+        gettext_noop("Punktekarten"),
+        "planning",
+        gettext_noop(
+            "Zehner- und Punktekarten für Training und Schießstand: Verkauf per Rechnung oder "
+            "bar, Stempel von selbst bei der Anwesenheit, Guthaben im Mitgliederbereich"
+        ),
+        requires=("training", "billing"),
+        org_types=("club",),
+    ),
+    Module(
         "todos",
         gettext_noop("Aufgaben"),
         "planning",
