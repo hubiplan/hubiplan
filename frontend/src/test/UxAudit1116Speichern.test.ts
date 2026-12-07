@@ -80,6 +80,8 @@ const WITH_BUTTON: Record<string, string> = {
   'pages/portal/PortalPage.tsx': 'Mitgliederbereich (Änderungsmeldung an den Vorstand)',
   'pages/surveys/SurveyEditor.tsx': 'Umfrage (Fragen ändern laufende Antworten)',
   'pages/training/PunchCardTypes.tsx': 'Kartenart mit Preis, Einheiten und Geltung',
+  'pages/tabs/TabItems.tsx':
+    'Artikel mit Preis und Steuersatz; Obergrenze wirkt auf die Strichliste',
   'pages/training/SessionDialog.tsx':
     'Training: Datum und Schießtermin ändern die Einträge im Schießbuch aller Anwesenden',
   'pages/website/DocumentsPage.tsx': 'öffentliches Dokument',

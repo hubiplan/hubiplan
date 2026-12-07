@@ -85,6 +85,7 @@ abschaltbar sind und welche eine neue Einheit bekommt.
 | | Musik | `music` | aus | Termine, Notenarchiv |
 | | Chronik | `chronicle` | aus | – |
 | | Bestellungen | `orders` | an | – |
+| | Verzehrkonto | `tabs` | aus | Mitglieder, Beiträge und Rechnungen |
 | Kommunikation | Rundschreiben | `circulars` | an | – |
 | | Pinnwand | `pinboard` | an | – |
 | | Umfragen | `surveys` | an | – |

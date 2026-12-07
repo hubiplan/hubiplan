@@ -128,6 +128,8 @@ FACHMODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
             "expenses",
             "entries",
             "orders",
+            # Striche im Vereinsheim, abgerechnet per Rechnung
+            "tabs",
             "bookings",
             "training",
             "surveys",
@@ -160,6 +162,7 @@ FACHMODULE_BAUT_AUF = {
     ("feeproofs", "billing"): "Nachweise ermäßigen Beiträge auf Rechnungen",
     ("expenses", "billing"): "Auslagen werden wie Rechnungen erstattet und gebucht",
     ("onlinepay", "billing"): "Online-Bezahlung begleicht Rechnungen",
+    ("tabs", "billing"): "das Verzehrkonto wird per Rechnung abgerechnet",
     ("circulars", "events"): "Rundschreiben laden zu Terminen ein",
     ("meetings", "events"): "eine Versammlung ist ein Termin",
     ("memberaccess", "members"): "ein Zugang gehört zu einer Mitgliedschaft",

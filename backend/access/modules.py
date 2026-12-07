@@ -273,6 +273,17 @@ MODULES: tuple[Module, ...] = (
         org_types=("club",),
     ),
     Module(
+        "tabs",
+        gettext_noop("Verzehrkonto"),
+        "life",
+        gettext_noop(
+            "Strichliste für Getränke und Speisen im Vereinsheim und auf Festen, abgerechnet "
+            "per Rechnung oder Lastschrift; kein Barverkauf"
+        ),
+        requires=("members", "billing"),
+        org_types=("club",),
+    ),
+    Module(
         "circulars",
         gettext_noop("Rundschreiben"),
         "communication",

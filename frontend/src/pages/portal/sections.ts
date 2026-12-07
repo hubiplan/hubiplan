@@ -2,6 +2,7 @@
 // Die Seitenleiste nennt die Punkte ohne „Mein/Meine“, Kacheln und Kontomenü mit dem
 // gleichen Wort (Ausweis, Termine, Rechnungen).
 import type { PortalEntry } from '../../api/portal.ts'
+import { formatEuro } from '../../i18n/format.ts'
 import { t, tn } from '../../i18n/index.ts'
 
 export interface PortalSection {
@@ -131,6 +132,22 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
               text: entry.orders_open
                 ? tn('{n} offen, jetzt bestellen', '{n} offen, jetzt bestellen', entry.orders_open)
                 : t('Vereinskleidung und mehr gemeinsam bestellen'),
+            },
+          },
+        ]
+      : []),
+    // Verzehrkonto: offener Betrag aus der Strichliste
+    ...(entry.tabs_enabled
+      ? [
+          {
+            to: '/mein-bereich/verzehrkonto',
+            label: t('Verzehrkonto'),
+            tile: {
+              title: t('Verzehrkonto'),
+              text:
+                entry.tabs_balance && Number(entry.tabs_balance) > 0
+                  ? t('Offen: {sum}', { sum: formatEuro(Number(entry.tabs_balance)) })
+                  : t('Striche aus dem Vereinsheim und von Festen'),
             },
           },
         ]

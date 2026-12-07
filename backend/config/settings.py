@@ -83,6 +83,7 @@ INSTALLED_APPS = [
     "pinboard",
     "training",
     "orders",
+    "tabs",
     "onlinepay",
     "admission",
     "django.contrib.admin",

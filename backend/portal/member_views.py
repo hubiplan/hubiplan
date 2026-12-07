@@ -19,6 +19,7 @@ from members.serializers import TitleField
 from organizations.imprint import ensure as ensure_imprint
 from organizations.terms import department_terms
 from organizations.theme import effective_theme
+from tabs.services import balance as tab_balance
 
 from . import cancellation, services
 from .access import _portal_access
@@ -88,6 +89,13 @@ def _orders_open(club, access) -> int:
     return open_count(club, access.membership_id)
 
 
+def _tab_balance(club, access) -> str | None:
+    """Offener Betrag auf dem Verzehrkonto (None ohne Modul oder Mitgliedschaft)."""
+    if "tabs" not in (club.enabled_modules or []) or not access.membership_id:
+        return None
+    return str(tab_balance(club, access.membership_id))
+
+
 def _expenses_enabled(access) -> bool:
     from expenses.services import enabled
 
@@ -147,6 +155,9 @@ def portal_summary(access: PortalAccess) -> dict:
             # Sammelbestellungen: Menüpunkt und offene ohne eigene Bestellung
             "orders_enabled": "orders" in (club.enabled_modules or []),
             "orders_open": _orders_open(club, access),
+            # Verzehrkonto: Menüpunkt und offener Betrag
+            "tabs_enabled": "tabs" in (club.enabled_modules or []) and bool(access.membership_id),
+            "tabs_balance": _tab_balance(club, access),
             "meetings_enabled": "meetings" in (club.enabled_modules or []),
             # Auslagen erstatten: Menüpunkt und offene Rückfragen der Kasse
             "expenses_enabled": _expenses_enabled(access),

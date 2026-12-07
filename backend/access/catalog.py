@@ -231,6 +231,17 @@ AREAS: tuple[Area, ...] = (
         module="orders",
     ),
     Area(
+        "tabs",
+        gettext_noop("Verzehrkonto"),
+        gettext_noop("Offene Verzehrkonten und Striche sehen"),
+        gettext_noop(
+            "Striche eintragen und zurücknehmen, Artikel pflegen; abrechnen nur zusammen mit "
+            "dem Recht für Rechnungen"
+        ),
+        org_types=("club",),
+        module="tabs",
+    ),
+    Area(
         "infrastructure",
         gettext_noop("Infrastruktur"),
         gettext_noop("Infrastruktur wie Schießstand oder Vereinsheim sehen"),

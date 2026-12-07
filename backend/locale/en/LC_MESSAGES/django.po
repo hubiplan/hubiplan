@@ -19334,3 +19334,78 @@ msgstr "granted"
 
 msgid "nachgewiesen"
 msgstr "proven"
+
+msgid "Verzehr {period}"
+msgstr "Bar tab {period}"
+
+msgid "Diesen Termin gibt es nicht."
+msgstr "This event does not exist."
+
+msgid "Strichliste für Getränke und Speisen im Vereinsheim und auf Festen, abgerechnet per Rechnung oder Lastschrift; kein Barverkauf"
+msgstr "Tally sheet for drinks and food in the clubhouse and at festivals, billed by invoice or direct debit; no cash sales"
+
+msgid "Höchstens 30 Artikel auf einmal."
+msgstr "At most 30 items at once."
+
+msgid "Bis zu diesem Tag ist nichts offen."
+msgstr "Nothing is open up to this day."
+
+msgid "Diesen Artikel gibt es nicht mehr."
+msgstr "This item no longer exists."
+
+msgid "Offene Verzehrkonten und Striche sehen"
+msgstr "See open bar tabs and marks"
+
+msgid "Dieser Strich ist schon zurückgenommen."
+msgstr "This mark has already been withdrawn."
+
+msgid "Höchstens 200 Artikel."
+msgstr "At most 200 items."
+
+msgid "Bitte einen Preis bis 1.000 € angeben."
+msgstr "Please enter a price of up to €1,000."
+
+msgid "Dieser Strich ist schon abgerechnet. Bitte die Rechnung stornieren."
+msgstr "This mark has already been billed. Please cancel the invoice."
+
+msgid "Damit wäre die Obergrenze von {limit} € überschritten. Offen sind {open} €."
+msgstr "This would exceed the limit of €{limit}. €{open} is open."
+
+msgid "Verzehrkonto"
+msgstr "Bar tab"
+
+msgid "Auf diesen Artikel gibt es schon Striche. Nimm ihn stattdessen aus dem Angebot."
+msgstr "There are already marks on this item. Take it off the offer instead."
+
+msgid "Obergrenze je Konto"
+msgstr "Limit per tab"
+
+msgid "je {price} €"
+msgstr "€{price} each"
+
+msgid "Bitte einen Steuersatz wählen."
+msgstr "Please choose a VAT rate."
+
+msgid "im Angebot"
+msgstr "on offer"
+
+msgid "Bitte eine Menge von 1 bis 50 angeben."
+msgstr "Please enter a quantity from 1 to 50."
+
+msgid "Bitte Mitglieder auswählen."
+msgstr "Please select members."
+
+msgid "Der Stichtag darf nicht in der Zukunft liegen."
+msgstr "The cut-off date must not be in the future."
+
+msgid "Striche eintragen und zurücknehmen, Artikel pflegen; abrechnen nur zusammen mit dem Recht für Rechnungen"
+msgstr "Record and withdraw marks, maintain items; billing only together with the right for invoices"
+
+msgid "Bitte mindestens einen Artikel antippen."
+msgstr "Please tap at least one item."
+
+msgid "Bitte einen Tag aus den letzten vier Wochen angeben."
+msgstr "Please enter a day within the last four weeks."
+
+msgid "Bitte eine Obergrenze bis 10.000 € angeben oder das Feld leer lassen."
+msgstr "Please enter a limit of up to €10,000 or leave the field empty."

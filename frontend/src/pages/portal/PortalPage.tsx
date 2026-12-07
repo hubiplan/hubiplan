@@ -8,12 +8,14 @@ import { PortalSurveys } from './PortalSurveys.tsx'
 import { PortalPinboard } from './PortalPinboard.tsx'
 import { PortalTraining } from './PortalTraining.tsx'
 import { PortalOrders } from './PortalOrders.tsx'
+import { PortalTabs } from './PortalTabs.tsx'
 import { PortalExpenses } from './PortalExpenses.tsx'
 import { PortalFeeProofs } from './PortalFeeProofs.tsx'
 import { PortalMeetings } from './PortalMeetings.tsx'
 import { PortalMeetingLive } from './PortalMeetingLive.tsx'
 import { PortalCompany } from './PortalCompany.tsx'
 import { PortalCancellation } from './PortalCancellation.tsx'
+import { ClubContact } from './PortalClubContact.tsx'
 import { OwnMusic } from '../music/OwnMusic.tsx'
 import { useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
@@ -235,6 +237,16 @@ function PortalRoutes() {
           element={
             <PortalSection title={t('Bestellungen')}>
               <PortalOrders key={activePortal.id} accessId={activePortal.id} />
+            </PortalSection>
+          }
+        />
+      )}
+      {activePortal.tabs_enabled && (
+        <Route
+          path="verzehrkonto"
+          element={
+            <PortalSection title={t('Verzehrkonto')}>
+              <PortalTabs key={activePortal.id} accessId={activePortal.id} />
             </PortalSection>
           }
         />
@@ -566,47 +578,6 @@ function PortalData({ entry }: { entry: PortalEntry }) {
         <PortalCancellation accessId={entry.id} info={data.cancellation} onChanged={reload} />
       )}
     </PortalSection>
-  )
-}
-
-function ClubContact({ club }: { club: PortalDetail['club'] }) {
-  const tm = useTerms()
-  return (
-    <div className="card card-wide">
-      <h2>
-        {t('Kontakt')} {tm.e_zum}
-      </h2>
-      <p>
-        {club.name}
-        <br />
-        {club.address_extra && (
-          <>
-            {club.address_extra}
-            <br />
-          </>
-        )}
-        {club.street && (
-          <>
-            {club.street}
-            <br />
-          </>
-        )}
-        {club.postal_code} {club.city}
-      </p>
-      {club.email && (
-        <p>
-          <a href={`mailto:${club.email}`}>{club.email}</a>
-        </p>
-      )}
-      {club.phone && <p>{club.phone}</p>}
-      {club.website && (
-        <p>
-          <a href={club.website} target="_blank" rel="noreferrer">
-            {club.website}
-          </a>
-        </p>
-      )}
-    </div>
   )
 }
 
