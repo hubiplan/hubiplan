@@ -366,6 +366,10 @@ export interface FinanceSettings {
   vat_registered?: boolean
   vat_period?: VatPeriod
   vat_flat_rate?: boolean
+  /** Steuernummer wie im Bescheid und Land des Finanzamts (Datei für Mein ELSTER) */
+  vat_tax_number?: string
+  vat_state?: string
+  vat_states?: { value: string; label: string }[]
   /** DATEV-Export für die Steuerberatung (zuschaltbar) */
   datev_enabled?: boolean
   datev_consultant?: string
@@ -806,6 +810,8 @@ export const financeApi = {
     api.patch<FinanceSettings>(`${base(org)}/settings/`, data),
   /** DATEV-Buchungsstapel (EXTF) eines Geschäftsjahres */
   datevUrl: (org: number, year: number) => `${base(org)}/datev/?jahr=${year}`,
+  vatElsterUrl: (org: number, year: number, period: VatPeriod, index: number) =>
+    `${base(org)}/vat/elster/?jahr=${year}&art=${period}&zeitraum=${index}`,
   closings: (org: number) => api.get<Closings>(`${base(org)}/closings/`),
   closeYear: (org: number, year: number) => api.post<Closings>(`${base(org)}/closings/`, { year }),
   purgeYear: (org: number, year: number) =>

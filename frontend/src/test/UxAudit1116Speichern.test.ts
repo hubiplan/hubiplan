@@ -37,6 +37,8 @@ const WITH_BUTTON: Record<string, string> = {
   'pages/billing/FeeProofDiscounts.tsx': 'Ermäßigungen, wirken auf Beiträge',
   'pages/billing/HouseholdFeeRules.tsx': 'Beitragsregeln für Haushalte',
   'pages/expenses/ExpensesArea.tsx': 'Einstellungen der Auslagen (Freigabe, Konten)',
+  'pages/finance/VatElster.tsx':
+    'Steuernummer und Land werden erst zusammen geprüft (Umrechnung für ELSTER)',
   'pages/finance/BankAccess.tsx': 'Zugangsdaten zur Bank: eine Änderung richtet den Zugang neu ein',
   'pages/finance/CashReceiptsPage.tsx': 'Barbeleg',
   'pages/finance/DonationForm.tsx': 'Spenden und Bescheinigungen',

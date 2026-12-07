@@ -180,6 +180,54 @@ class VatView(FinanceMixin, APIView):
         return Response(services._money(vat.report(self.org, year, index, period)))
 
 
+class VatElsterView(FinanceMixin, APIView):
+    """Umsatzsteuer-Voranmeldung als Datei für Mein ELSTER (finance/elster.py): dieselben
+    Angaben wie ``VatView``; die Einheit, bei der das Finanzamt zusammenrechnet, braucht
+    Steuernummer und Land des Finanzamts. Gesendet wird in Mein ELSTER, nicht hier."""
+
+    def get(self, request, org_id: int):
+        from . import elster, vat
+        from .tax import tax_root
+
+        if not module_on(self.org, "tax"):
+            raise NotFound()
+        root = tax_root(self.org)
+        if not root.vat_tax_number or not root.vat_state:
+            raise serializers.ValidationError(
+                gettext(
+                    "Bitte zuerst Steuernummer und Bundesland des Finanzamts eintragen "
+                    "(Umsatzsteuer › An ELSTER übergeben)."
+                )
+            )
+        raw = request.query_params.get("jahr", "")
+        year = int(raw) if raw.isdigit() and 1990 <= int(raw) <= 2100 else None
+        year = year or timezone.localdate().year
+        index = request.query_params.get("zeitraum", "")
+        index = int(index) if index.isdigit() else None
+        period = request.query_params.get("art") or None
+        report = vat.report(self.org, year, index, period)
+        if not report["registered"]:
+            raise serializers.ValidationError(
+                gettext("Als Kleinunternehmer (§ 19 UStG) gibt der Verein keine Voranmeldung ab.")
+            )
+        try:
+            number = elster.tax_number_13(root.vat_tax_number, root.vat_state)
+            content = elster.ustva_xml(root, report, number, timezone.localdate())
+        except ValueError as error:
+            raise serializers.ValidationError(str(error)) from None
+        record(
+            self.org,
+            request.user,
+            "update",
+            self.org,
+            {"Umsatzsteuer-Voranmeldung für ELSTER": [None, report["label"]]},
+        )
+        response = HttpResponse(content, content_type="application/xml; charset=iso-8859-15")
+        response["Content-Disposition"] = f'attachment; filename="{elster.file_name(report)}"'
+        response["Cache-Control"] = "private, no-store"
+        return response
+
+
 class ExportView(FinanceMixin, APIView):
     """Datenexport für eine Prüfung (Finanzamt, Kassenprüfer) als ZIP: ?jahr="""
 

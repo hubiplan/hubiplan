@@ -39,6 +39,10 @@ def fuelle(client: Client, club) -> None:
     ausgabe2 = [k for k in kategorien if k["kind"] == "expense"][1]
     projekte = sende("get", "finance/projects/")
 
+    # Steuernummer für die Datei an Mein ELSTER (erfunden)
+    club.vat_tax_number = "133/8150/8159"
+    club.vat_state = "NW"
+    club.save(update_fields=["vat_tax_number", "vat_state"])
     # Festschreibung bis Ende des Vormonats
     sende(
         "patch",

@@ -11,4 +11,6 @@ The **VAT** tab under taxes (Tax & charitable status module) is a template for t
 
 ## In detail
 
-Under **Settings** you choose whether **The club is liable for VAT (not a small business)**, the **Advance return period** and whether input VAT is calculated as a flat rate under § 23a UStG: 7 % of taxable turnover instead of input VAT from invoices (box 63), only if this turnover did not exceed €50,000 in the previous year; the choice is binding for five years. HUBIplan does not transmit anything to ELSTER. In the DATEV export, bookings with a tax rate get the matching tax key.
+Under **Settings** you choose whether **The club is liable for VAT (not a small business)**, the **Advance return period** and whether input VAT is calculated as a flat rate under § 23a UStG: 7 % of taxable turnover instead of input VAT from invoices (box 63), only if this turnover did not exceed €50,000 in the previous year; the choice is binding for five years.
+
+Under **Hand over to ELSTER**, HUBIplan creates a file for the month or quarter that Mein ELSTER takes over into the form “Umsatzsteuer-Voranmeldung”; this needs the **Tax number** as in the notice and the **Federal state of the tax office**. You check and send in Mein ELSTER with the club’s access; HUBIplan sends nothing and stores no certificate. In the DATEV export, bookings with a tax rate get the matching tax key.

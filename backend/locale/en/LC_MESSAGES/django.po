@@ -19409,3 +19409,76 @@ msgstr "Please enter a day within the last four weeks."
 
 msgid "Bitte eine Obergrenze bis 10.000 € angeben oder das Feld leer lassen."
 msgstr "Please enter a limit of up to €10,000 or leave the field empty."
+
+msgid "Baden-Württemberg"
+msgstr "Baden-Württemberg"
+
+msgid "Bayern"
+msgstr "Bavaria"
+
+msgid "Berlin"
+msgstr "Berlin"
+
+msgid "Brandenburg"
+msgstr "Brandenburg"
+
+msgid "Bremen"
+msgstr "Bremen"
+
+msgid "Hamburg"
+msgstr "Hamburg"
+
+msgid "Hessen"
+msgstr "Hesse"
+
+msgid "Mecklenburg-Vorpommern"
+msgstr "Mecklenburg-Western Pomerania"
+
+msgid "Niedersachsen"
+msgstr "Lower Saxony"
+
+msgid "Nordrhein-Westfalen"
+msgstr "North Rhine-Westphalia"
+
+msgid "Rheinland-Pfalz"
+msgstr "Rhineland-Palatinate"
+
+msgid "Saarland"
+msgstr "Saarland"
+
+msgid "Sachsen"
+msgstr "Saxony"
+
+msgid "Sachsen-Anhalt"
+msgstr "Saxony-Anhalt"
+
+msgid "Schleswig-Holstein"
+msgstr "Schleswig-Holstein"
+
+msgid "Thüringen"
+msgstr "Thuringia"
+
+msgid "Eine Voranmeldung gibt es nur monatlich oder vierteljährlich, nicht jährlich."
+msgstr "An advance return only exists monthly or quarterly, not yearly."
+
+msgid "Bitte das Bundesland des Finanzamts wählen."
+msgstr "Please choose the federal state of the tax office."
+
+msgid "Die Steuernummer darf nur Ziffern, Schrägstriche und Leerzeichen enthalten."
+msgstr "The tax number may only contain digits, slashes and spaces."
+
+msgid "Die Steuernummer passt nicht zum gewählten Bundesland."
+msgstr "The tax number does not match the selected federal state."
+
+msgid "Die 13-stellige Steuernummer passt nicht zum gewählten Bundesland."
+msgstr "The 13-digit tax number does not match the selected federal state."
+
+#, python-brace-format
+msgid "Eine Steuernummer aus {state} hat {n} Ziffern (wie im Bescheid)."
+msgstr "A tax number from {state} has {n} digits (as in the notice)."
+
+msgid "Bitte zuerst Steuernummer und Bundesland des Finanzamts eintragen (Umsatzsteuer › An ELSTER übergeben)."
+msgstr "Please first enter the tax number and the federal state of the tax office (VAT › Hand over to ELSTER)."
+
+msgid "Als Kleinunternehmer (§ 19 UStG) gibt der Verein keine Voranmeldung ab."
+msgstr "As a small business (§ 19 UStG), the club does not file an advance return."

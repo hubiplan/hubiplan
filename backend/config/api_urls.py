@@ -731,6 +731,11 @@ org_patterns = [
     ),
     path("finance/vat/", finance_report_views.VatView.as_view(), name="finance-vat"),
     path(
+        "finance/vat/elster/",
+        finance_report_views.VatElsterView.as_view(),
+        name="finance-vat-elster",
+    ),
+    path(
         "finance/artist-fees/",
         finance_report_views.ArtistFeeView.as_view(),
         name="finance-artist-fees",

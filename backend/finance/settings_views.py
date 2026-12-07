@@ -18,7 +18,7 @@ from access.modules import module_on
 from audit.log import record
 from organizations.models import Organization
 
-from . import rechnungen, retention, services, tax
+from . import elster, rechnungen, retention, services, tax
 from .models import (
     ReopenedClosing,
     TaxArea,
@@ -72,6 +72,8 @@ class FinanceSettingsView(FinanceMixin, APIView):
             return self._vat_period(request)
         if "vat_registered" in request.data:
             return self._vat_registered(request)
+        if "vat_tax_number" in request.data or "vat_state" in request.data:
+            return self._vat_tax_number(request)
         value = request.data.get("tax_areas_enabled")
         if not isinstance(value, bool):
             raise serializers.ValidationError(
@@ -129,6 +131,37 @@ class FinanceSettingsView(FinanceMixin, APIView):
             )
             self.org.vat_period = value
             self.org.save(update_fields=["vat_period"])
+        return Response(self.data())
+
+    def _vat_tax_number(self, request):
+        """Steuernummer und Land des Finanzamts für die Datei an Mein ELSTER. Leer heißt:
+        keine Datei. Gespeichert wird die Nummer wie im Bescheid; sie muss sich umrechnen
+        lassen."""
+        number = request.data.get("vat_tax_number", self.org.vat_tax_number)
+        state = request.data.get("vat_state", self.org.vat_state)
+        if not isinstance(number, str) or not isinstance(state, str):
+            raise serializers.ValidationError({"vat_tax_number": gettext("Ungültige Angabe.")})
+        number = " ".join(number.split())[:20]
+        state = state.strip().upper()
+        if state and state not in elster.STATES:
+            raise serializers.ValidationError(
+                {"vat_state": gettext("Bitte das Bundesland des Finanzamts wählen.")}
+            )
+        if number:
+            try:
+                elster.tax_number_13(number, state)
+            except ValueError as error:
+                raise serializers.ValidationError({"vat_tax_number": str(error)}) from None
+        changes = {}
+        if number != self.org.vat_tax_number:
+            changes["Steuernummer für die Umsatzsteuer"] = [self.org.vat_tax_number, number]
+        if state != self.org.vat_state:
+            changes["Bundesland des Finanzamts"] = [self.org.vat_state, state]
+        if changes:
+            record(self.org, request.user, "update", self.org, changes)
+            self.org.vat_tax_number = number
+            self.org.vat_state = state
+            self.org.save(update_fields=["vat_tax_number", "vat_state"])
         return Response(self.data())
 
     def _vat_registered(self, request):
@@ -262,6 +295,9 @@ class FinanceSettingsView(FinanceMixin, APIView):
             "vat_registered": tax._vat_registered(self.org),
             "vat_period": self.org.vat_period,
             "vat_flat_rate": self.org.vat_flat_rate,
+            "vat_tax_number": self.org.vat_tax_number,
+            "vat_state": self.org.vat_state,
+            "vat_states": elster.state_choices(),
             "datev_enabled": self.org.datev_enabled,
             "datev_consultant": self.org.datev_consultant,
             "datev_client": self.org.datev_client,

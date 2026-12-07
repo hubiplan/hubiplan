@@ -382,6 +382,14 @@ class Organization(ShortNameMixin, FiscalYearFields, ThemeFields):
     vat_flat_rate = models.BooleanField(
         "Vorsteuer pauschal nach § 23a UStG", default=False, db_default=False
     )
+    # Umsatzsteuer-Voranmeldung als Datei für Mein ELSTER: Steuernummer wie im Bescheid und
+    # Land des Finanzamts (für die Umrechnung ins 13-stellige Bundesschema, finance/elster.py)
+    vat_tax_number = models.CharField(
+        "Steuernummer für die Umsatzsteuer", max_length=20, blank=True, default="", db_default=""
+    )
+    vat_state = models.CharField(
+        "Bundesland des Finanzamts", max_length=2, blank=True, default="", db_default=""
+    )
     # Untereinheiten: Rolleninhaber bekommen eigene Zugänge mit Rechten. Aus: die
     # Einheit darüber verwaltet sie, ihre Rollen sind reine Ämter.
     self_managed = models.BooleanField(

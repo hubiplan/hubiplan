@@ -229,6 +229,11 @@ ORG_FIELDS = (
     "datev_client",
     "datev_account_length",
     "datev_chart",
+    # Umsatzsteuer-Voranmeldung (Zeitraum, Pauschale, Steuernummer für Mein ELSTER)
+    "vat_period",
+    "vat_flat_rate",
+    "vat_tax_number",
+    "vat_state",
     # Hilfe: Ansprechpartner und Hinweise des Vereins
     "help_contacts",
     "help_notes",
@@ -283,6 +288,8 @@ DEPT_FIELDS = (
     "board_pay_allowed",
     "vat_period",
     "vat_flat_rate",
+    "vat_tax_number",
+    "vat_state",
 )
 MEMBERSHIP_PREFETCH = (
     "periods",

@@ -8,6 +8,7 @@ import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
 import { Term, Why } from '../../learning/Aids.tsx'
 import { useFinanceSettings } from '../../components/masterData.ts'
+import { VatElster } from './VatElster.tsx'
 
 function periodOptions(): { value: VatPeriod; label: string }[] {
   return [
@@ -174,6 +175,16 @@ function VatReportView({
           })}
         </p>
       </div>
+
+      <VatElster
+        orgId={org.id}
+        s={s}
+        year={year}
+        period={period}
+        index={shown}
+        editable={editable}
+        reloadSettings={reloadSettings}
+      />
 
       <div className="card card-wide stack">
         <h3>{t('Einstellungen')}</h3>

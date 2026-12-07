@@ -11829,5 +11829,13 @@
   "Eintragen ({sum})": "Record ({sum})",
   "Leeren": "Clear",
   "Bitte noch das Mitglied wählen.": "Please choose the member.",
-  "Zuletzt eingetragen": "Recently recorded"
+  "Zuletzt eingetragen": "Recently recorded",
+  "An ELSTER übergeben": "Hand over to ELSTER",
+  "HUBIplan erstellt eine Datei mit den Kennzahlen. In Mein ELSTER öffnen Sie das Formular „Umsatzsteuer-Voranmeldung“, laden die Datei hoch, prüfen die übernommenen Werte und senden selbst mit dem ELSTER-Zugang des Vereins.": "HUBIplan creates a file with the figures. In Mein ELSTER, open the form “Umsatzsteuer-Voranmeldung” (advance VAT return), upload the file, check the values taken over and send it yourself with the club’s ELSTER access.",
+  "Datei für ELSTER herunterladen": "Download file for ELSTER",
+  "Eine Voranmeldung gibt es nur monatlich oder vierteljährlich.": "An advance return only exists monthly or quarterly.",
+  "Als Kleinunternehmer gibt der Verein keine Voranmeldung ab.": "As a small business, the club does not file an advance return.",
+  "Dafür braucht es die Steuernummer und das Bundesland des Finanzamts.": "This needs the tax number and the federal state of the tax office.",
+  "Wie im Bescheid des Finanzamts, z. B. 133/8150/8159": "As in the tax office’s notice, e.g. 133/8150/8159",
+  "Bundesland des Finanzamts": "Federal state of the tax office"
 }
