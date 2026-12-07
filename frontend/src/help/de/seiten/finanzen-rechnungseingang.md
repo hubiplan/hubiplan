@@ -4,7 +4,19 @@ titel: Finanzen › Rechnungseingang
 modul: finance
 rechte: [finance.view]
 routen: [/finanzen/rechnungen/eingang]
-stichworte: [E-Rechnung, ZUGFeRD, Eingang, Freigabe, XML, PDF, Foto, Rechnung ablegen, ohne Buchung, Belegerkennung]
+stichworte:
+  [
+    E-Rechnung,
+    ZUGFeRD,
+    Eingang,
+    Freigabe,
+    XML,
+    PDF,
+    Foto,
+    Rechnung ablegen,
+    ohne Buchung,
+    Belegerkennung,
+  ]
 ---
 
 Lege hier eingehende Rechnungen ab, auch bevor sie bezahlt und gebucht sind: E-Rechnungen

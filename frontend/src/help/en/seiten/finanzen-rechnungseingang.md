@@ -4,7 +4,19 @@ titel: Finances › Incoming invoices
 modul: finance
 rechte: [finance.view]
 routen: [/finanzen/rechnungen/eingang]
-stichworte: [E-invoice, ZUGFeRD, incoming, approval, XML, PDF, photo, file invoice, without booking, receipt recognition]
+stichworte:
+  [
+    E-invoice,
+    ZUGFeRD,
+    incoming,
+    approval,
+    XML,
+    PDF,
+    photo,
+    file invoice,
+    without booking,
+    receipt recognition,
+  ]
 ---
 
 File incoming invoices here, even before they are paid and booked: e-invoices (XML,
