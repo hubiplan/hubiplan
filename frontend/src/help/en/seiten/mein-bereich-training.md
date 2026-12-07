@@ -14,6 +14,12 @@ When the session leader has opened check-in, scan the QR code on their screen wi
 app or your phone camera. You are recorded straight away. The code changes every 30 seconds;
 always scan the current one.
 
+## Punch cards
+
+If you bought a ten-visit or punch card, it appears under **My punch cards** with the remaining
+units and the expiry date. Every training it is valid for stamps it automatically; expand the
+history below the card.
+
 ## Shooting log
 
 If your club keeps the shooting log, you see your shooting sessions here and the status under

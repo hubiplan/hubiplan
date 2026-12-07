@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { newRequestKey } from '../../api/client.ts'
 import { portalTrainingApi } from '../../api/training.ts'
+import type { PunchCard } from '../../api/punchcards.ts'
 import type { PortalTraining as Data } from '../../api/training.ts'
 import { errorMessage, formatDate, useLoad } from '../../components/forms.ts'
 import { Alert, LoadError, Loading } from '../../components/ui.tsx'
@@ -64,11 +65,49 @@ export function PortalTraining({
           </ul>
         </section>
       )}
+      {(data.punch_cards ?? []).length > 0 && <MyCards cards={data.punch_cards ?? []} />}
       <Attendance data={data} />
       {data.shooting_enabled && data.shooting && (
         <Shooting accessId={accessId} data={data} onChange={setData} />
       )}
     </div>
+  )
+}
+
+function MyCards({ cards }: { cards: PunchCard[] }) {
+  return (
+    <section className="card stack-sm">
+      <h2>{t('Meine Punktekarten')}</h2>
+      <ul className="plain-list">
+        {cards.map((c) => (
+          <li key={c.id}>
+            <strong>{c.type_name}</strong>:{' '}
+            {t('noch {n} von {units}', { n: c.remaining, units: c.units })}
+            <span className="muted small">
+              {' '}
+              ·{' '}
+              {c.state !== 'active'
+                ? c.state_label
+                : c.valid_until
+                  ? t('gültig bis {date}', { date: formatDate(c.valid_until) })
+                  : t('ohne Ablauf')}
+            </span>
+            {(c.stamps ?? []).length > 0 && (
+              <details>
+                <summary>{t('Verlauf')}</summary>
+                <ul className="plain-list small">
+                  {(c.stamps ?? []).map((s) => (
+                    <li key={s.id}>
+                      {formatDate(s.date)}: {s.session_title || s.source_label}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

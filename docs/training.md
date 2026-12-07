@@ -72,6 +72,31 @@ Stichtag, wahlweise nur Kurz- oder Langwaffe) mit Stand nach Abs. 3 und 4, Best�
 Unterschriftsfeld für den Vorstand nach § 26 BGB und Vereinsstempel; Anlage zum Antrag beim
 Verband.
 
+## Punktekarten (Modul `punchcards`)
+
+Zehner- und Punktekarten, nur im Verein; das Modul setzt Training und Rechnungen voraus.
+
+- `CardType`: Bezeichnung, Preis, Einheiten (1–500), Gültigkeit in Monaten ab Verkauf (leer: ohne
+  Ablauf), Geltung `any` (jedes Training), `group` (eine Trainingsgruppe) oder `kind` (eine Art
+  von Termin), Einnahme-Kategorie, „im Verkauf“. Löschen nur ohne verkaufte Karten.
+- `PunchCard`: Karte eines Mitglieds (nur Personen). Einheiten, Preis und Ablauf werden beim
+  Verkauf festgehalten. Bezahlung `invoice` (Rechnung mit einer Zeile, gleich festgeschrieben;
+  braucht `billing.edit`), `cash` (Einnahme-Buchung auf dem gewählten Konto; braucht
+  `finance.edit`) oder `free`.
+- `Stamp`: Stempel, `auto` aus der Anwesenheit (`services.set_present`, auch beim Einchecken) oder
+  `hand`. Gestempelt wird die passende Karte mit Guthaben, die am frühesten abläuft (ohne Ablauf
+  zuletzt); abgesagte Trainings stempeln nicht. Austragen der Anwesenheit und „Zurücknehmen“
+  setzen `cancelled_at`, der Stempel bleibt im Verlauf. Höchstens ein gültiger Stempel je
+  Anwesenheit (Unique-Constraint).
+- Übersicht: gültige Karten, offene Einheiten und ihr Wert (anteiliger Preis), Karten mit Ablauf
+  in 30 Tagen, Verkauf im laufenden Jahr je Kartenart.
+- RLS auf allen drei Tabellen; der Trigger `training_card_guard` prüft Verein von Kartenart,
+  Gruppe, Mitgliedschaft, Rechnung, Karte, Training und Anwesenheit. Auskunft (`punktekarten` in
+  `training.json`), Vergessen löscht Karten und Stempel (Rechnung und Buchung bleiben),
+  Datenübertragung nimmt alles mit.
+- Mitgliederbereich und App: `punch_cards` in `/api/portal/<Zugang>/training/` (eigene Karten
+  mit gültigen Stempeln; leer ohne Modul).
+
 ## Datenschutz
 
 - Verarbeitungstätigkeit „training“ im Verzeichnis; Anwesenheit und Schießbuch stehen in der
@@ -87,4 +112,6 @@ Verband.
   (Liste mit `?von=&bis=`, `options/`, `report/?format=xlsx`, `<id>/`, `<id>/attendance/`,
   `<id>/checkin/`), Schießbuch nur im Verein: `/api/orgs/<Verein>/shooting-log/…` und
   `/api/orgs/<Verein>/members/<Mitglied>/shooting-log/` samt `pdf/?von=&bis=&waffe=`.
+- Punktekarten nur im Verein: `/api/orgs/<Verein>/punch-cards/` (Liste `?alle=1&mitglied=`,
+  POST verkauft), `types/`, `types/<id>/`, `<id>/`, `<id>/stamps/`, `stamps/<id>/cancel/`.
 - Mitgliederbereich und App: siehe [app.md](app.md) (`/api/portal/<Zugang>/training/…`).

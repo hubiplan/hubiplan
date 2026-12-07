@@ -1,7 +1,9 @@
 // Training und Anwesenheit samt Schießnachweis nach § 14 WaffG (Lückenliste 20.11.2026, B1)
 import { api, requestBlob } from './client.ts'
+import type { PunchCard } from './punchcards.ts'
 
 export type WeaponClass = 'short' | 'long'
+
 export type SessionKind = 'practice' | 'training' | 'competition' | 'other'
 
 export interface TrainingSession {
@@ -289,6 +291,8 @@ export interface PortalTraining {
   checkin: (TrainingSession & { present: boolean })[]
   shooting_enabled: boolean
   targets: { department: number | null; name: string }[]
+  /** eigene Zehner- und Punktekarten (leer ohne Modul) */
+  punch_cards?: PunchCard[]
   shooting?: {
     entries: ShootingEntry[]
     evaluation: Evaluation

@@ -326,5 +326,7 @@
 /api/portal/<zugang>/todos/<id>/.attachments[].deleted_at
 /api/portal/<zugang>/todos/<id>/.attachments[].document
 /api/portal/<zugang>/training/.checkin[].event
+/api/portal/<zugang>/training/.punch_cards[].invoice
+/api/portal/<zugang>/training/.punch_cards[].stamps[].cancelled_at
 /api/portal/<zugang>/training/manage/.sessions[].event
 /api/portal/<zugang>/training/manage/<id>/.event

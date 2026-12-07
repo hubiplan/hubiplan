@@ -31,7 +31,7 @@ from memberaccess.access import _portal_access
 from memberaccess.services import department_contexts
 from organizations.models import Department
 
-from . import access, services
+from . import access, punchcards, services
 from .models import ShootingEntry, TrainingSession
 from .views import detail_data, membership_in
 
@@ -109,6 +109,8 @@ def member_view(membership, user) -> dict:
         ],
         "shooting_enabled": access.shooting_on(org),
         "targets": targets(user, org),
+        # Zehner- und Punktekarten (leer ohne Modul)
+        "punch_cards": punchcards.member_cards(membership),
     }
     if data["shooting_enabled"]:
         entries = ShootingEntry.objects.filter(membership=membership).order_by("-date", "-pk")

@@ -227,6 +227,11 @@ MODULE_MODELS = (
     "training.SessionLeader",
     "training.Attendance",
     "training.ShootingEntry",
+    # Punktekarten nach Kategorien, Rechnungen und Buchungen (stehen weiter oben); Stempel nach
+    # Karten, Trainings und Anwesenheit
+    "training.CardType",
+    "training.PunchCard",
+    "training.Stamp",
     # Kassenprüfung nach den Versammlungen (Verknüpfung zum Bericht der Kassenprüfer)
     "finance.CashAudit",
     "finance.CashAuditSample",
@@ -341,6 +346,8 @@ MEMBER_MODELS = {
     "training.shootingentry",
     "training.groupmember",
     "training.sessionleader",
+    "training.punchcard",
+    "training.stamp",
     "events.eventresponse",
     "circulars.circularrecipient",
     "website.publicationconsent",

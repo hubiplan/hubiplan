@@ -254,3 +254,7 @@ class ShootingEntry(models.Model):
 
     def __str__(self):
         return f"shooting {self.pk}"
+
+
+# Zehner- und Punktekarten (eigene Datei, gleiche App)
+from .card_models import CardType, PunchCard, Stamp  # noqa: E402, F401

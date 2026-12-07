@@ -717,6 +717,22 @@ def fuelle_untereinheit(club, vorstand: Client, access) -> None:
                 "location": "Vereinsheim",
             },
         )
+    # Punktekarte des Mitglieds (Modul Punktekarten): das Training unten stempelt sie
+    club.enabled_modules = sorted({*(club.enabled_modules or []), "punchcards"})
+    club.save(update_fields=["enabled_modules"])
+    kartenart = sende(
+        vorstand,
+        "post",
+        f"{b}punch-cards/types/",
+        {"name": "Zehnerkarte Schießstand", "price": "45", "units": 10, "valid_months": 12},
+    )
+    if kartenart:
+        sende(
+            vorstand,
+            "post",
+            f"{b}punch-cards/",
+            {"type": kartenart["id"], "membership": access.membership_id, "payment": "free"},
+        )
     # Training der Untereinheit heute: Der Major hakt sich an und öffnet das Einchecken; im
     # Mitgliederbereich erscheint es unter „Einchecken“ und in „Anwesenheit erfassen“
     einheit = sende(
