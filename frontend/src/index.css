@@ -5930,16 +5930,6 @@ label:has(> .file-input:focus-visible) {
 .module-child {
   padding-left: 2.15rem;
 }
-/* Einstellungen › Module: „Einrichten“ direkt hinter Name und Beschreibung */
-.module-row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-}
-.module-setup {
-  flex: none;
-  white-space: nowrap;
-}
 .module-group-actions {
   margin-top: -0.25rem;
   gap: 1rem;
