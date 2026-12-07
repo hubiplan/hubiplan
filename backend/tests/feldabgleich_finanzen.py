@@ -62,6 +62,34 @@ def fuelle(client: Client, club) -> None:
             "earmark": zweck and zweck["id"],
         },
     )
+    # Zuschuss mit Auszahlung, damit Buchungen grant und grant_name zeigen
+    if "grants" not in club.enabled_modules:
+        club.enabled_modules = [*club.enabled_modules, "grants"]
+        club.save(update_fields=["enabled_modules"])
+    zuschuss = sende(
+        "post",
+        "finance/grants/",
+        {
+            "name": "Flutlicht",
+            "funder": "Stadt Musterstadt",
+            "status": "granted",
+            "amount_granted": "5000.00",
+        },
+    )
+    if zuschuss:
+        sende(
+            "post",
+            "finance/bookings/",
+            {
+                "date": heute.isoformat(),
+                "kind": "expense",
+                "amount": "80.00",
+                "account": giro["id"],
+                "category": ausgabe["id"],
+                "text": "Leuchtmittel aus dem Zuschuss",
+                "grant": zuschuss["id"],
+            },
+        )
     if buchung:
         sende(
             "post",

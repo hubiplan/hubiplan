@@ -41,6 +41,7 @@ const WITH_BUTTON: Record<string, string> = {
   'pages/finance/CashReceiptsPage.tsx': 'Barbeleg',
   'pages/finance/DonationForm.tsx': 'Spenden und Bescheinigungen',
   'pages/finance/DonationSettingsForm.tsx': 'Spenden und Bescheinigungen',
+  'pages/finance/GrantDialog.tsx': 'Zuschuss mit Beträgen und Fristen',
   'pages/finance/ProjectsPage.tsx': 'kleiner Dialog (Name)',
   'pages/finance/AssetsPage.tsx': 'Anlagegut mit Abschreibung',
   'pages/finance/AuditPage.tsx': 'Kassenprüfung',

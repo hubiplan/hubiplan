@@ -10,8 +10,8 @@ from access.api_base import ModelCleanMixin
 from members.models import Membership
 from organizations.models import Department
 
-from . import rechnungen
-from .models import Account, Booking, Category, Earmark, Project, ProjectSeries, Receipt
+from . import grants, rechnungen
+from .models import Account, Booking, Category, Earmark, Grant, Project, ProjectSeries, Receipt
 
 
 class AccountSerializer(ModelCleanMixin, serializers.ModelSerializer):
@@ -220,6 +220,8 @@ class BookingSerializer(ModelCleanMixin, serializers.ModelSerializer):
     partner_name = serializers.CharField(source="partner.name", read_only=True, default=None)
     earmark = OrgRelatedField(queryset=Earmark.objects.none(), allow_null=True, required=False)
     earmark_name = serializers.CharField(source="earmark.name", read_only=True, default=None)
+    grant = OrgRelatedField(queryset=Grant.objects.none(), allow_null=True, required=False)
+    grant_name = serializers.CharField(source="grant.name", read_only=True, default=None)
     account_name = serializers.CharField(source="account.name", read_only=True)
     to_account_name = serializers.CharField(source="to_account.name", read_only=True, default=None)
     category_name = serializers.CharField(source="category_label", read_only=True, default=None)
@@ -279,6 +281,8 @@ class BookingSerializer(ModelCleanMixin, serializers.ModelSerializer):
             "artist_fee",
             "earmark",
             "earmark_name",
+            "grant",
+            "grant_name",
             "vat_rate",
             "input_tax_share",
             "version",
@@ -390,6 +394,9 @@ class BookingSerializer(ModelCleanMixin, serializers.ModelSerializer):
             raise serializers.ValidationError(
                 {"earmark": gettext("Diese Zweckbindung ist archiviert.")}
             )
+        new_grant = attrs.get("grant")
+        if new_grant is not None and (not self.instance or self.instance.grant_id != new_grant.pk):
+            grants.check_assignable(self.context["org"], new_grant)
         if attrs.get("artist_fee") and (not self.instance or not self.instance.artist_fee):
             from access.modules import module_on
 

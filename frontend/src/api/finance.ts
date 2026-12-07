@@ -160,6 +160,9 @@ export interface Booking {
   /** Ausgabe für eine zweckgebundene Spende */
   earmark?: number | null
   earmark_name?: string | null
+  /** Zuschuss: Einnahme = Auszahlung des Geldgebers, Ausgabe = Verwendung */
+  grant?: number | null
+  grant_name?: string | null
   /** Umsatzsteuer im Betrag und abziehbarer Anteil der Vorsteuer (%) */
   vat_rate?: VatRate
   input_tax_share?: number

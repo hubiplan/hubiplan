@@ -26,6 +26,8 @@ export interface FinanceAccess {
   cashCounts: boolean
   /** Rücklagen nach § 62 AO (zuschaltbar) */
   reserves: boolean
+  /** Zuschüsse und Fördermittel: Modul „grants“ und Kasse */
+  grants: boolean
   /** Steuerliche Auswertung: Modul „Steuern & Gemeinnützigkeit“ und Kasse */
   tax: boolean
   /** Sammelauszahlungen aus der Musikerabrechnung (Modul Musik, Termine lesen) */
@@ -49,6 +51,7 @@ export function financeAccess(org: OrgSummary | null): FinanceAccess {
     donations: false,
     cashCounts: false,
     reserves: false,
+    grants: false,
     tax: false,
     payouts: false,
     expenses: false,
@@ -80,6 +83,7 @@ export function financeAccess(org: OrgSummary | null): FinanceAccess {
     donations: finance && org.modules.includes('donations'),
     cashCounts: finance && !!org.cash_counts_enabled,
     reserves: finance && !!org.reserves_enabled,
+    grants: finance && org.modules.includes('grants'),
     tax: finance && org.modules.includes('tax'),
     payouts: finance && org.modules.includes('music') && has(PERM.eventsView),
     expenses,
@@ -259,6 +263,11 @@ export function financeSections(a: FinanceAccess): NavItem[] {
         to: '/finanzen/ruecklagen',
         label: t('Rücklagen'),
         text: t('Rücklagen bilden und auflösen'),
+      },
+      a.grants && {
+        to: '/finanzen/zuschuesse',
+        label: t('Zuschüsse'),
+        text: t('Anträge, Fristen und Verwendungsnachweise für Fördermittel'),
       },
       a.finance && {
         to: '/finanzen/veranstaltungen',

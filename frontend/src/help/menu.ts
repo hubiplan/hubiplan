@@ -88,6 +88,7 @@ const FINANCE_ALL: FinanceAccess = {
   donations: true,
   cashCounts: true,
   reserves: true,
+  grants: true,
   tax: true,
   payouts: true,
   expenses: true,

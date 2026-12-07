@@ -1018,6 +1018,7 @@ def split_booking(booking: Booking, parts: list[dict], user) -> list[Booking]:
                 input_tax_share=booking.input_tax_share,
                 # Steuerliche Merkmale gelten für den ganzen Vorgang (B-M02)
                 earmark=booking.earmark,
+                grant=booking.grant,
                 allowance=booking.allowance,
                 artist_fee=booking.artist_fee,
                 split_of=booking,

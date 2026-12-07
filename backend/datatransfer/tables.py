@@ -52,6 +52,8 @@ MODULE_MODELS = (
     "finance.BudgetLine",
     # Zweckbindungen vor Buchungen und Zuwendungen (beide verweisen darauf)
     "finance.Earmark",
+    # Zuschüsse vor Buchungen (Buchungen verweisen darauf)
+    "finance.Grant",
     "finance.Booking",
     "finance.Receipt",
     "finance.YearClosing",

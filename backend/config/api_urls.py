@@ -63,6 +63,7 @@ from finance import (
     cash_audit_views,
     cash_count_views,
     donation_views,
+    grant_views,
     quittung_views,
     reserve_views,
 )
@@ -212,6 +213,7 @@ org_router.register(
     "finance/cash-counts", cash_count_views.CashCountViewSet, basename="finance-cash-count"
 )
 org_router.register("finance/reserves", reserve_views.ReserveViewSet, basename="finance-reserve")
+org_router.register("finance/grants", grant_views.GrantViewSet, basename="finance-grant")
 org_router.register("finance/assets", asset_views.FixedAssetViewSet, basename="finance-asset")
 org_router.register("finance/audits", cash_audit_views.CashAuditViewSet, basename="finance-audit")
 org_router.register(
