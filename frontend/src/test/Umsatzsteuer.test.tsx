@@ -118,4 +118,59 @@ describe('Umsatzsteuer', () => {
       ).toBe(true),
     )
   })
+
+  it('bietet die Datei für Mein ELSTER erst mit Steuernummer an', async () => {
+    const org = testOrg({
+      modules: ['members', 'finance', 'tax'],
+      permissions: ['finance.view', 'finance.edit'],
+      parent_name: null,
+    })
+    let current: Record<string, unknown> = {
+      ...settings,
+      vat_tax_number: '',
+      vat_state: '',
+      vat_states: [{ value: 'NW', label: 'Nordrhein-Westfalen' }],
+    }
+    const calls = fakeApi({
+      [SESSION]: loggedIn,
+      'GET /api/me/organizations/': () => ({ status: 200, body: [org] }),
+      [`GET ${F}/settings/`]: () => ({ status: 200, body: current }),
+      [`PATCH ${F}/settings/`]: () => {
+        current = { ...current, vat_tax_number: '133/8150/8159', vat_state: 'NW' }
+        return { status: 200, body: current }
+      },
+      [`GET ${F}/vat/?jahr=${YEAR}&art=quarter&zeitraum=${QUARTER}`]: () => ({
+        status: 200,
+        body: report,
+      }),
+    })
+    render(
+      <MemoryRouter initialEntries={['/finanzen/abschluss/umsatzsteuer']}>
+        <AuthProvider>
+          <OrgProvider>
+            <App />
+          </OrgProvider>
+        </AuthProvider>
+      </MemoryRouter>,
+    )
+    expect(await screen.findByText('An ELSTER übergeben')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Datei für ELSTER herunterladen' })).toBeNull()
+    fireEvent.change(screen.getByLabelText('Steuernummer'), {
+      target: { value: '133/8150/8159' },
+    })
+    fireEvent.change(screen.getByLabelText('Bundesland des Finanzamts'), {
+      target: { value: 'NW' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Speichern' }))
+    const link = await screen.findByRole('link', { name: 'Datei für ELSTER herunterladen' })
+    expect(link.getAttribute('href')).toBe(
+      `${F}/vat/elster/?jahr=${YEAR}&art=quarter&zeitraum=${QUARTER}`,
+    )
+    expect(
+      calls.some(
+        (c) =>
+          c.key === `PATCH ${F}/settings/` && String(c.init?.body).includes('"vat_state":"NW"'),
+      ),
+    ).toBe(true)
+  })
 })

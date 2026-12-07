@@ -1009,6 +1009,7 @@
 "^api/orgs/([0-9]+)/finance/tax/$",
 "^api/orgs/([0-9]+)/finance/use\\-of\\-funds/$",
 "^api/orgs/([0-9]+)/finance/vat/$",
+"^api/orgs/([0-9]+)/finance/vat/elster/$",
 "^api/orgs/([0-9]+)/greetings/$",
 "^api/orgs/([0-9]+)/greetings/([0-9]+)/restore/$",
 "^api/orgs/([0-9]+)/greetings/([0-9]+)/send/$",

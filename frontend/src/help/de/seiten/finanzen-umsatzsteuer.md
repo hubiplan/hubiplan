@@ -11,4 +11,6 @@ Der Reiter **Umsatzsteuer** unter Steuern (Modul Steuern & Gemeinnützigkeit) is
 
 ## Im Einzelnen
 
-Untereinheiten, die steuerlich zum Verein gehören, zählen mit. Unter **Einstellungen** stellst du ein, ob **Der Verein ist umsatzsteuerpflichtig (kein Kleinunternehmer)**, den **Voranmeldungszeitraum** und ob die Vorsteuer pauschal nach § 23a UStG angesetzt wird: 7 % der steuerpflichtigen Umsätze statt der Vorsteuer aus Rechnungen (Kennzahl 63), nur wenn diese Umsätze im Vorjahr 50.000 € nicht überstiegen haben; die Wahl bindet fünf Jahre. HUBIplan übermittelt nichts an ELSTER. Im DATEV-Export bekommen Buchungen mit Steuersatz den passenden BU-Schlüssel.
+Untereinheiten, die steuerlich zum Verein gehören, zählen mit. Unter **Einstellungen** stellst du ein, ob **Der Verein ist umsatzsteuerpflichtig (kein Kleinunternehmer)**, den **Voranmeldungszeitraum** und ob die Vorsteuer pauschal nach § 23a UStG angesetzt wird: 7 % der steuerpflichtigen Umsätze statt der Vorsteuer aus Rechnungen (Kennzahl 63), nur wenn diese Umsätze im Vorjahr 50.000 € nicht überstiegen haben; die Wahl bindet fünf Jahre.
+
+Unter **An ELSTER übergeben** erstellt HUBIplan für Monat oder Quartal eine Datei, die Mein ELSTER ins Formular „Umsatzsteuer-Voranmeldung“ übernimmt; dafür braucht es die **Steuernummer** wie im Bescheid und das **Bundesland des Finanzamts**. Prüfen und senden tust du in Mein ELSTER mit dem Zugang des Vereins; HUBIplan sendet nichts und speichert kein Zertifikat. Im DATEV-Export bekommen Buchungen mit Steuersatz den passenden BU-Schlüssel.
