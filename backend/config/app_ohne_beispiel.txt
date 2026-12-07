@@ -314,12 +314,8 @@
 /api/portal/<zugang>/results/.grants[].dignity
 /api/portal/<zugang>/results/.grants[].place
 /api/portal/<zugang>/results/.grants[].unit
-/api/portal/<zugang>/start/.next_event.category
 /api/portal/<zugang>/start/.next_event.changed_at
-/api/portal/<zugang>/start/.next_event.department_id
 /api/portal/<zugang>/start/.next_event.my_response
-/api/portal/<zugang>/start/.next_event.rsvp_deadline
-/api/portal/<zugang>/start/.next_event.source
 /api/portal/<zugang>/start/.next_event.video
 /api/portal/<zugang>/surveys/.surveys[].follow_event
 /api/portal/<zugang>/surveys/.surveys[].results.questions[].options[].maybe_names[]
