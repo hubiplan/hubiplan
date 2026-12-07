@@ -3,7 +3,7 @@ key: page.events
 titel: Events
 modul: events
 routen: [/termine]
-stichworte: [calendar, event, accept, decline, subscription]
+stichworte: [calendar, event, accept, decline, subscription, car pool, ride]
 ---
 
 The calendar shows the unit's events. With the right to do so, you create events, including recurring ones, and invite members who accept or decline. With the calendar subscription the events appear in your own calendar on phone or PC. Under Events › Setup you manage categories, external calendars, sharing with other units and the website link. Under “External calendars” the calendar imports other calendars’ events every hour, e.g. the federation’s from Vereinsplaner.
@@ -61,6 +61,12 @@ For replies to an event you can switch on **Allow “Maybe” as an answer**. �
 Every email about the event (invitation, reminder, circular about the event) contains a personal link “Accept or decline (without login)” for each member. It opens a page with time, place, description and attachments; there the member chooses “I am coming”, “Maybe” or “I am not coming” and saves. Just opening the link saves nothing. The same link lets them change the answer until the deadline, as do the member area and the app. The invitation carries the event's attachments directly as email attachments (up to 5 files, 10 MB each); larger ones are on the page behind the link.
 
 The invitation also carries a calendar entry: Outlook, Thunderbird and phones then show “Accept”, “Tentative” and “Decline”. The answer arrives as a reply (“entered by: email program”). Members with their own calendar subscription get no calendar entry in the mail, so the event does not appear twice in their calendar.
+
+## Car pools
+
+If "Car pools" is switched on under Settings › Modules, the **Car pools** card appears in the member area and in the app for every event of your own club. With **Offer a ride** you enter free seats, departure, meeting point and a note. Others choose **Ride along** on your offer as long as seats are free. Anyone without a ride yet can use **Look for a ride**; the request disappears as soon as the person rides along somewhere. For recurring events a ride applies to the particular day.
+
+For each event you either drive yourself or ride along with someone. Anyone who offers, joins or looks for a ride is visible by name to the other members who can see the event; address and phone number stay hidden. There are no car pools for past or cancelled events or for events passed on by the umbrella association.
 
 ## Binding registration with participation fee
 

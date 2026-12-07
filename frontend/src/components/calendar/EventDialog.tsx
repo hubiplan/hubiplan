@@ -17,6 +17,7 @@ import { errorMessage, useLoad } from '../forms.ts'
 import { Alert, Field, Loading } from '../ui.tsx'
 import { EventForm } from './EventForm.tsx'
 import { MyResponsePanel, ResponsesPanel } from './Rsvp.tsx'
+import { RidesPanel } from './RidesPanel.tsx'
 import { RegistrationPanel } from './RegistrationPanel.tsx'
 import { berlin, formatDay, formatRange, toApi } from './time.ts'
 import { alertDialog, confirmDialog, promptDialog } from '../dialog.ts'
@@ -458,6 +459,9 @@ export function EventDialog({
             <p className="muted small">{rsvpNote(data)}</p>
           )}
           <RegistrationPanel base={base} event={data} />
+          {base.startsWith('/api/portal/') && (
+            <RidesPanel base={base} eventId={data.id} date={berlin(occurrence.starts_at).date} />
+          )}
           <RelatedCard
             base={base}
             event={data}

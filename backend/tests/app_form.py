@@ -163,6 +163,13 @@ def abrufe(access, client: Client) -> list[tuple[str, str, object]]:
     for liste, schluessel, einzeln in EINZELN:
         for nummer in _nummern(listen.get(liste), schluessel):
             hole(muster + einzeln, basis + einzeln.replace("<id>", str(nummer)))
+    # Fahrgemeinschaften je Termin und Tag (Modul „rides“, sonst 404)
+    for termin in (listen.get("events/") or {}).get("items", []):
+        tag = str(termin.get("starts_at", ""))[:10]
+        hole(
+            muster + "events/<id>/rides/",
+            f"{basis}events/{termin['event_id']}/rides/?date={tag}",
+        )
     # Stand des Notenpults je Mappe und Termin (Ziel wie ``folder-3``)
     mappen = listen.get("music/folders/") or {}
     for ziel in [m["key"] for m in mappen.get("folders", [])] + [
