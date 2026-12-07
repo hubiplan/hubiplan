@@ -139,6 +139,17 @@ MODULES: tuple[Module, ...] = (
         requires=("events",),
     ),
     Module(
+        "rides",
+        gettext_noop("Fahrgemeinschaften"),
+        "planning",
+        gettext_noop(
+            "Mitglieder bieten zu Terminen Mitfahrten an, fahren mit oder suchen eine "
+            "Mitfahrt; im Mitgliederbereich und in der App"
+        ),
+        requires=("events", "portal"),
+        org_types=("club",),
+    ),
+    Module(
         "training",
         gettext_noop("Training und Anwesenheit"),
         "planning",

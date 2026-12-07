@@ -3,7 +3,7 @@ key: page.events
 titel: Termine
 modul: events
 routen: [/termine]
-stichworte: [Kalender, Termin, Zusage, Absage, Abo]
+stichworte: [Kalender, Termin, Zusage, Absage, Abo, Fahrgemeinschaft, Mitfahrt]
 ---
 
 Der Kalender zeigt die Termine der Einheit. Mit dem Recht dazu legst du Termine an, auch wiederkehrende, und lädst Mitglieder ein, die zu- oder absagen. Über das Kalender-Abo erscheinen die Termine im eigenen Kalender auf Handy oder PC. Unter Termine › Einrichtung legst du Kategorien, fremde Kalender, die Weitergabe an andere Einheiten und den Link für die Webseite fest. Unter „Fremde Kalender“ übernimmt der Kalender stündlich Termine anderer, z. B. des Dachverbands aus Vereinsplaner.
@@ -61,6 +61,12 @@ Bei den Zu- und Absagen eines Termins schaltest du auf Wunsch **Antwort „Viell
 Jede Mail zum Termin (Einladung, Erinnerung, Rundschreiben zum Termin) enthält für jedes Mitglied einen eigenen Link „Zu- oder absagen (ohne Anmeldung)“. Er öffnet eine Seite mit Zeit, Ort, Beschreibung und Anhängen; dort wählt das Mitglied „Ich komme“, „Vielleicht“ oder „Ich komme nicht“ und speichert. Das bloße Öffnen speichert nichts. Über denselben Link lässt sich die Antwort bis zum Anmeldeschluss ändern, ebenso im Mitgliederbereich und in der App. Die Einladung nimmt die Anhänge des Termins direkt als Mailanhang mit (bis 5 Dateien, je 10 MB); größere stehen auf der Seite hinter dem Link.
 
 Außerdem trägt die Einladung einen Kalendereintrag: Outlook, Thunderbird und Handys zeigen dann „Annehmen“, „Mit Vorbehalt“ und „Ablehnen“. Die Antwort kommt als Zu- oder Absage an („eingetragen von: Mailprogramm“). Mitglieder mit eigenem Kalender-Abo bekommen keinen Kalendereintrag in der Mail, damit der Termin nicht doppelt in ihrem Kalender steht.
+
+## Fahrgemeinschaften
+
+Ist unter Einstellungen › Module „Fahrgemeinschaften“ eingeschaltet, steht im Mitgliederbereich und in der App an jedem Termin des eigenen Vereins die Karte **Fahrgemeinschaften**. Mit **Fahrt anbieten** trägst du freie Plätze, Abfahrt, Treffpunkt und einen Hinweis ein. Andere wählen bei deinem Angebot **Mitfahren**, solange Plätze frei sind. Wer noch keine Fahrt hat, meldet sich mit **Mitfahrt suchen**; das Gesuch verschwindet, sobald die Person irgendwo mitfährt. Bei Serienterminen gilt eine Fahrt für den jeweiligen Tag.
+
+Je Termin fährst du entweder selbst oder bei einer Fahrt mit. Wer anbietet, mitfährt oder sucht, ist für die anderen Mitglieder, die den Termin sehen, mit Namen sichtbar; Anschrift und Telefonnummer bleiben verborgen. Für vergangene oder abgesagte Termine und für Termine, die der Dachverband weitergibt, gibt es keine Fahrgemeinschaften.
 
 ## Verbindliche Anmeldung mit Teilnahmegebühr
 

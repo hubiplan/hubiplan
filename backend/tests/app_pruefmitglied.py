@@ -434,6 +434,7 @@ def fuelle(club, vorstand: Client, mitglied: Client, access) -> None:
     _meldung(sende, vorstand, b, access)
     _wettbewerbe(club, access)
     _musik(club, access)
+    _fahrten(club, access)
     assert not fehler, "\n".join(fehler)
 
 
@@ -771,6 +772,51 @@ def fuelle_untereinheit(club, vorstand: Client, access) -> None:
         },
     )
     assert not fehler, "\n".join(fehler)
+
+
+def _fahrten(club, access) -> None:
+    """Fahrgemeinschaft zum nächsten Termin des Vereins: Ein anderes Mitglied fährt, das
+    Prüfmitglied fährt mit, ein drittes sucht eine Mitfahrt."""
+    from core.tenancy import rls_bypass
+    from events.models import Event, Ride, RidePassenger, RideRequest
+    from members.models import Membership
+
+    with rls_bypass():
+        club.enabled_modules = sorted({*club.enabled_modules, "rides"})
+        club.save(update_fields=["enabled_modules"])
+        termin = (
+            Event.objects.filter(
+                organization=club, starts_at__gt=timezone.now(), is_cancelled=False
+            )
+            .exclude(repeat__in=["weekly", "monthly", "yearly"])
+            .order_by("starts_at")
+            .first()
+        )
+        andere = list(
+            Membership.objects.filter(organization=club).exclude(pk=access.membership_id)[:2]
+        )
+        if termin is None or len(andere) < 2:
+            return
+        tag = timezone.localdate(termin.starts_at)
+        fahrt = Ride.objects.create(
+            organization=club,
+            event=termin,
+            date=tag,
+            driver=andere[0],
+            seats=3,
+            meeting_point="Parkplatz am Vereinsheim",
+            departs_at=datetime.time(17, 30),
+            note="Rückfahrt gegen 23 Uhr",
+        )
+        RidePassenger.objects.create(organization=club, ride=fahrt, membership=access.membership)
+        RideRequest.objects.create(
+            organization=club,
+            event=termin,
+            date=tag,
+            membership=andere[1],
+            place="Nordstadt",
+            note="Mit Rollstuhl",
+        )
 
 
 def _musik(club, access) -> None:

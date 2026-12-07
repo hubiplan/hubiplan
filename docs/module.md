@@ -69,6 +69,7 @@ abschaltbar sind und welche eine neue Einheit bekommt.
 | | Anmeldungen | `registrations` | aus | Termine, Beiträge und Rechnungen |
 | | Versammlungen | `meetings` | aus | Termine |
 | | Helferdienste | `helpers` | aus | Termine |
+| | Fahrgemeinschaften ([fahrgemeinschaften.md](fahrgemeinschaften.md)) | `rides` | aus | Termine, Mitgliederbereich |
 | | Training und Anwesenheit | `training` | aus | Mitglieder |
 | | Punktekarten | `punchcards` | aus | Training, Beiträge und Rechnungen |
 | | Aufgaben | `todos` | an | – |

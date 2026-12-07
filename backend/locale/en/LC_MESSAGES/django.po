@@ -19236,3 +19236,54 @@ msgstr "The card is not valid on this day."
 
 msgid "aufgebraucht"
 msgstr "used up"
+msgid "Fahrgemeinschaften"
+msgstr "Car pools"
+
+msgid ""
+"Mitglieder bieten zu Terminen Mitfahrten an, fahren mit oder suchen eine "
+"Mitfahrt; im Mitgliederbereich und in der App"
+msgstr ""
+"Members offer rides to events, ride along or look for a ride; in the member "
+"area and in the app"
+
+msgid "Fahrgemeinschaften sind nicht eingeschaltet."
+msgstr "Car pools are not switched on."
+
+msgid "Bitte den Tag des Termins angeben."
+msgstr "Please give the day of the event."
+
+msgid "Fahrgemeinschaften gibt es nur zu Terminen des eigenen Vereins."
+msgstr "Car pools are only available for events of your own club."
+
+msgid "Der Termin ist schon vorbei."
+msgstr "The event is already over."
+
+msgid "An diesem Tag findet der Termin nicht statt."
+msgstr "The event does not take place on this day."
+
+msgid "Bitte 1 bis 8 freie Plätze angeben."
+msgstr "Please give 1 to 8 free seats."
+
+msgid "Bitte eine Uhrzeit angeben."
+msgstr "Please give a time."
+
+msgid "Du fährst schon bei jemandem mit."
+msgstr "You are already riding with someone."
+
+msgid "Es fahren schon mehr Personen mit, als Plätze angegeben sind."
+msgstr "More people are already riding along than seats given."
+
+msgid "Du bietest zu diesem Termin keine Fahrt an."
+msgstr "You are not offering a ride to this event."
+
+msgid "Diese Fahrt gibt es nicht mehr."
+msgstr "This ride no longer exists."
+
+msgid "Du fährst diese Fahrt selbst."
+msgstr "You are driving this ride yourself."
+
+msgid "Du bietest selbst eine Fahrt an."
+msgstr "You are offering a ride yourself."
+
+msgid "In dieser Fahrt ist kein Platz mehr frei."
+msgstr "There are no free seats left in this ride."

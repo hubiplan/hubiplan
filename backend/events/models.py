@@ -552,3 +552,7 @@ class ExternalCalendar(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+
+# Fahrgemeinschaften (eigene Datei, gehören fachlich zu den Terminen)
+from .ride_models import Ride, RidePassenger, RideRequest  # noqa: E402, F401

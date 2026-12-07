@@ -46,6 +46,7 @@ from events import external_views as events_external_views
 from events import feed_views as events_feed_views
 from events import public_views as events_public_views
 from events import response_views as events_response_views
+from events import ride_views as events_ride_views
 from events import rsvp_link_views
 from events import sharing_views as events_sharing_views
 from events import views as event_views
@@ -1728,6 +1729,26 @@ urlpatterns = [
         "portal/<int:access_id>/events/<int:pk>/response/",
         events_response_views.PortalMyResponseView.as_view(),
         name="portal-event-response",
+    ),
+    path(
+        "portal/<int:access_id>/events/<int:pk>/rides/",
+        events_ride_views.PortalRidesView.as_view(),
+        name="portal-event-rides",
+    ),
+    path(
+        "portal/<int:access_id>/events/<int:pk>/rides/<int:ride_id>/seat/",
+        events_ride_views.PortalRideSeatView.as_view(),
+        name="portal-event-ride-seat",
+    ),
+    path(
+        "portal/<int:access_id>/events/<int:pk>/rides/seat/",
+        events_ride_views.PortalRideLeaveView.as_view(),
+        name="portal-event-ride-leave",
+    ),
+    path(
+        "portal/<int:access_id>/events/<int:pk>/rides/search/",
+        events_ride_views.PortalRideSearchView.as_view(),
+        name="portal-event-ride-search",
     ),
     path(
         "portal/<int:access_id>/events/<int:pk>/registration/",
