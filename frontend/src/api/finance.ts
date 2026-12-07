@@ -732,6 +732,94 @@ export interface NetAssets {
   free: string
 }
 
+/** Bilanz und GuV aus der Kasse (finance/balance_sheet.py) */
+export type YearEndKind = 'provision' | 'prepaid' | 'deferred'
+
+export interface YearEndItem {
+  id: number
+  year: number
+  kind: YearEndKind
+  kind_label?: string
+  text: string
+  amount: string
+  tax_area: string
+}
+
+export interface StatementLine {
+  id: number
+  name: string
+  account: string
+  tax_area: string
+  area_label: string
+  amount: string
+}
+
+export interface BalanceSheet {
+  year: number
+  label: string
+  start_date: string
+  end_date: string
+  tax_areas_enabled: boolean
+  aktiva: {
+    fixed_assets: string
+    receivables: string
+    receivables_count: number
+    accounts: { id: number; name: string; kind: string; balance: string }[]
+    cash: string
+    prepaid: string
+    total: string
+  }
+  passiva: {
+    equity: string
+    club_capital: string
+    reserves: string
+    reserve_items: { name: string; balance: string }[]
+    result: string
+    provisions: string
+    liabilities: string
+    liabilities_count: number
+    deferred: string
+    total: string
+  }
+  previous: { equity: string; aktiva: string }
+  income_statement: {
+    income: StatementLine[]
+    expense: StatementLine[]
+    income_total: string
+    expense_total: string
+    cash_result: string
+    corrections: { key: string; label: string; amount: string }[]
+    result: string
+  }
+  new_openings: string
+  items: YearEndItem[]
+  item_kinds: { value: YearEndKind; label: string }[]
+  tax_areas: { value: string; label: string }[]
+  closed: boolean
+  warnings: { kind: string; text: string }[]
+}
+
+/** Kontenrahmen SKR 42/49 mit Vorschlägen je Konto und Kategorie (finance/kontenrahmen.py) */
+export type ChartName = 'SKR42' | 'SKR49'
+
+export interface ChartRow {
+  type: 'account' | 'category'
+  id: number
+  name: string
+  detail: string
+  active: boolean
+  current: string
+  suggestion: string
+}
+
+export interface ChartSuggestions {
+  chart: ChartName | ''
+  current: ChartName | ''
+  charts: { value: ChartName; label: string }[]
+  account_length: number
+  rows: ChartRow[]
+}
+
 /** Haushaltsplan: Plan und Ist je Kategorie (und Untereinheit) eines Geschäftsjahres */
 export type BudgetKind = 'income' | 'expense'
 
@@ -835,6 +923,18 @@ export const financeApi = {
   overview: (org: number, year: number) => api.get<Overview>(`${base(org)}/overview/?jahr=${year}`),
   netAssets: (org: number, year: number) =>
     api.get<NetAssets>(`${base(org)}/net-assets/?jahr=${year}`),
+  balanceSheet: (org: number, year: number) =>
+    api.get<BalanceSheet>(`${base(org)}/balance-sheet/?jahr=${year}`),
+  createYearEndItem: (org: number, data: Omit<YearEndItem, 'id' | 'kind_label'>) =>
+    api.post<YearEndItem>(`${base(org)}/year-end-items/`, data),
+  deleteYearEndItem: (org: number, id: number) => api.del(`${base(org)}/year-end-items/${id}/`),
+  chart: (org: number, chart?: ChartName) =>
+    api.get<ChartSuggestions>(`${base(org)}/chart/${chart ? `?skr=${chart}` : ''}`),
+  applyChart: (
+    org: number,
+    chart: ChartName,
+    items: { type: ChartRow['type']; id: number; datev_account: string }[],
+  ) => api.post<ChartSuggestions>(`${base(org)}/chart/`, { chart, items }),
   vat: (org: number, year: number, period: VatPeriod, index: number) =>
     api.get<VatReport>(`${base(org)}/vat/?jahr=${year}&art=${period}&zeitraum=${index}`),
   budget: (org: number, year: number | null) =>

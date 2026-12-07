@@ -36,6 +36,7 @@ import { TaxPage } from './TaxPage.tsx'
 import { FinanceGroupPage } from './GroupPage.tsx'
 import { AuditPage } from './AuditPage.tsx'
 import { NetAssetsPage } from './NetAssetsPage.tsx'
+import { BalanceSheetPage } from './BalanceSheetPage.tsx'
 import { UseOfFundsPage } from './UseOfFundsPage.tsx'
 import { BudgetPage } from './BudgetPage.tsx'
 import { ArtistFeesPage } from './ArtistFeesPage.tsx'
@@ -344,11 +345,13 @@ function EvaluationArea() {
       tabs={[
         { to: '/finanzen/auswertung', label: tc('Finanzen', 'Auswertung') },
         { to: '/finanzen/auswertung/vermoegen', label: t('Vermögen') },
+        { to: '/finanzen/auswertung/bilanz', label: t('Bilanz') },
       ]}
     >
       <Routes>
         <Route index element={<EvaluationPage />} />
         <Route path="vermoegen" element={<NetAssetsPage />} />
+        <Route path="bilanz" element={<BalanceSheetPage />} />
         <Route path="*" element={<Navigate to="/finanzen/auswertung" replace />} />
       </Routes>
     </Section>

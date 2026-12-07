@@ -59,9 +59,11 @@ from finance import (
     bank_access_views,
     bank_views,
     bankenliste_views,
+    bilanz_views,
     budget_views,
     cash_audit_views,
     cash_count_views,
+    chart_views,
     donation_views,
     grant_views,
     quittung_views,
@@ -215,6 +217,9 @@ org_router.register(
 )
 org_router.register("finance/reserves", reserve_views.ReserveViewSet, basename="finance-reserve")
 org_router.register("finance/grants", grant_views.GrantViewSet, basename="finance-grant")
+org_router.register(
+    "finance/year-end-items", bilanz_views.YearEndItemViewSet, basename="finance-year-end-item"
+)
 org_router.register("finance/assets", asset_views.FixedAssetViewSet, basename="finance-asset")
 org_router.register("finance/audits", cash_audit_views.CashAuditViewSet, basename="finance-audit")
 org_router.register(
@@ -745,6 +750,12 @@ org_patterns = [
         finance_report_views.NetAssetsView.as_view(),
         name="finance-net-assets",
     ),
+    path(
+        "finance/balance-sheet/",
+        bilanz_views.BalanceSheetView.as_view(),
+        name="finance-balance-sheet",
+    ),
+    path("finance/chart/", chart_views.ChartView.as_view(), name="finance-chart"),
     path(
         "finance/use-of-funds/",
         finance_report_views.UseOfFundsView.as_view(),

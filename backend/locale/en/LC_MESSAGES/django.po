@@ -19482,3 +19482,61 @@ msgstr "Please first enter the tax number and the federal state of the tax offic
 
 msgid "Als Kleinunternehmer (§ 19 UStG) gibt der Verein keine Voranmeldung ab."
 msgstr "As a small business (§ 19 UStG), the club does not file an advance return."
+
+msgid "Anschaffungen von Anlagen (stattdessen Abschreibung)"
+msgstr "Purchases of fixed assets (replaced by depreciation)"
+
+msgid "Abschreibungen auf Anlagen"
+msgstr "Depreciation of fixed assets"
+
+msgid "Restbuchwert abgegangener Anlagen"
+msgstr "Residual book value of disposed assets"
+
+msgid "Veränderung der offenen Forderungen"
+msgstr "Change in open receivables"
+
+msgid "Veränderung der offenen Verbindlichkeiten"
+msgstr "Change in open liabilities"
+
+msgid "Veränderung der Rückstellungen"
+msgstr "Change in provisions"
+
+msgid "Veränderung der aktiven Rechnungsabgrenzung"
+msgstr "Change in prepaid expenses"
+
+msgid "Veränderung der passiven Rechnungsabgrenzung"
+msgstr "Change in deferred income"
+
+#, python-brace-format
+msgid ""
+"Das Eigenkapital zum Jahresende weicht um {x} € vom Vorjahr plus Ergebnis "
+"ab. Meist wurde ein Anfangsbestand oder eine Buchung im Vorjahr nachträglich "
+"geändert."
+msgstr ""
+"Equity at year end differs by €{x} from the previous year plus the result. "
+"Usually an opening balance or a booking in the previous year was changed "
+"afterwards."
+
+msgid "Ungültiges Geschäftsjahr."
+msgstr "Invalid financial year."
+
+msgid "Bitte SKR 42 oder SKR 49 wählen."
+msgstr "Please choose SKR 42 or SKR 49."
+
+msgid "SKR 42 (Vereine, Stiftungen, gGmbH)"
+msgstr "SKR 42 (clubs, foundations, non-profit companies)"
+
+msgid "SKR 49 (Vereine, ältere Branchenlösung)"
+msgstr "SKR 49 (clubs, older industry chart)"
+
+msgid "Ein Sachkonto hat nur Ziffern (höchstens 9)."
+msgstr "A ledger account consists of digits only (at most 9)."
+
+msgid "Rückstellung"
+msgstr "Provision"
+
+msgid "aktive Rechnungsabgrenzung"
+msgstr "prepaid expenses"
+
+msgid "passive Rechnungsabgrenzung"
+msgstr "deferred income"
