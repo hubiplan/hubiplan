@@ -115,6 +115,8 @@ export interface OrgSummary {
   sepa_enabled?: boolean
   /** Zählprotokoll und Kassenbericht für Feste eingeschaltet (Finanzen › Konten) */
   cash_counts_enabled?: boolean
+  /** Mitglieder: Bestandsmeldung an den Landessportbund (Schalter unter Module) */
+  lsb_report_enabled?: boolean
   /** Bankanbindung eingeschaltet und auf dem Server eingerichtet (Einstellungen › Module) */
   bank_access_enabled?: boolean
   /** Dachverband darf seinen Vereinen Module freigeben */

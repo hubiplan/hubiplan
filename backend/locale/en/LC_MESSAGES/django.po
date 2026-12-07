@@ -19573,3 +19573,9 @@ msgstr "“{name}” has no sports association ({n} members)."
 
 msgid "{n} Mitglieder sind in keiner Abteilung mit Fachverband. Trag den Fachverband des Vereins ein, wenn sie dort zählen sollen."
 msgstr "{n} members are not in any department with a sports association. Enter the club's sports association if they should count there."
+
+msgid "Bestandsmeldung an den Landessportbund"
+msgstr "Membership report to the state sports federation"
+
+msgid "Die Bestandsmeldung ist nicht eingeschaltet."
+msgstr "The membership report is not switched on."

@@ -37,7 +37,13 @@ describe('Bestandsmeldung an den Landessportbund', () => {
       [SESSION]: loggedIn,
       'GET /api/me/organizations/': () => ({
         status: 200,
-        body: [testOrg({ modules: ['members'], permissions: ['members.view', 'members.edit'] })],
+        body: [
+          testOrg({
+            modules: ['members'],
+            permissions: ['members.view', 'members.edit'],
+            lsb_report_enabled: true,
+          }),
+        ],
       }),
     })
     vi.spyOn(censusApi, 'load').mockResolvedValue(census)

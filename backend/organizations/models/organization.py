@@ -392,6 +392,9 @@ class Organization(ShortNameMixin, FiscalYearFields, ThemeFields):
     )
     # Bestandsmeldung an den Landessportbund (members/verbandsmeldung.py): Vereinsnummer und
     # Ansprechpartner des Vereins, Code des Fachverbands (DOSB) je Verein oder Untereinheit
+    lsb_report_enabled = models.BooleanField(
+        "Bestandsmeldung an den Landessportbund", default=False, db_default=False
+    )
     lsb_number = models.CharField(
         "Vereinsnummer beim Landessportbund", max_length=20, blank=True, default="", db_default=""
     )

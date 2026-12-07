@@ -16,6 +16,7 @@ Stichtagsstatistik.
   Vereins, wenn einer eingetragen ist.
 - Nicht in der Datei: Mitglieder ohne Geburtsdatum oder Geschlecht (die Auswertung nennt sie als
   Hinweis) und Organisationen als Mitglied.
+- Schalter `Organization.lsb_report_enabled` (Zusatz des Moduls Mitglieder, Einstellungen › Module, von Haus aus aus); ohne ihn antworten die Schnittstellen mit 404 und die Karte fehlt.
 - Angaben: `Organization.lsb_number`, `lsb_contact`, `sport_code` (auch an Untereinheiten),
   Migration organizations 0082.
 - Schnittstelle: `GET /api/orgs/<id>/members/statistics/verbandsmeldung/?stichtag=&arten=`

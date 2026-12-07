@@ -32,6 +32,7 @@ def _gender(member, gender: str, **more):
 def verein(orgs):
     club = orgs["a"]
     club.enabled_modules = ["members"]
+    club.lsb_report_enabled = True
     club.lsb_number = "12345"
     club.lsb_contact = "Erika Musterfrau"
     club.save()
@@ -130,3 +131,11 @@ def test_falscher_code(api, board_a, verein):
 def test_nur_mit_rechten(api, board_c, verein):
     resp = api(board_c).get(url(verein["club"]))
     assert resp.status_code in (403, 404)
+
+
+def test_nur_mit_schalter(api, board_a, verein):
+    club = verein["club"]
+    club.lsb_report_enabled = False
+    club.save(update_fields=["lsb_report_enabled"])
+    assert api(board_a).get(url(club)).status_code == 404
+    assert api(board_a).get(url(club, "angaben/")).status_code == 404

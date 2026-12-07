@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from django.db import transaction
 from django.http import HttpResponse
+from django.utils.translation import gettext
 from drf_spectacular.utils import extend_schema
+from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -62,7 +64,16 @@ class FederationCensusView(_FederationMixin, APIView):
         return census_response(request, self.org, statistics.federation_source(self.org))
 
 
-class ClubLsbReportView(_ClubMixin, APIView):
+class _LsbMixin(_ClubMixin):
+    """Nur mit eingeschalteter Bestandsmeldung (Einstellungen › Module, Mitglieder)."""
+
+    def initial(self, request, *args, **kwargs):
+        super().initial(request, *args, **kwargs)
+        if not self.org.lsb_report_enabled:
+            raise NotFound(gettext("Die Bestandsmeldung ist nicht eingeschaltet."))
+
+
+class ClubLsbReportView(_LsbMixin, APIView):
     """Bestandsmeldung an den Landessportbund: Zahlen als JSON oder Datei (``?als=xml``)."""
 
     @extend_schema(responses=dict)
@@ -81,7 +92,7 @@ class ClubLsbReportView(_ClubMixin, APIView):
         return response
 
 
-class ClubLsbSettingsView(_ClubMixin, APIView):
+class ClubLsbSettingsView(_LsbMixin, APIView):
     """Vereinsnummer, Ansprechpartner und Fachverband je Abteilung für die Bestandsmeldung."""
 
     @extend_schema(responses=dict)

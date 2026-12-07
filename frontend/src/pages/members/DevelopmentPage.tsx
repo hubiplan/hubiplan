@@ -58,7 +58,7 @@ export function MembersDevelopmentPage({
             base={federation ? censusBase.federation(org.id) : censusBase.club(org.id)}
             note={note}
           />
-          {!federation && <LsbReportCard />}
+          {!federation && org.lsb_report_enabled && <LsbReportCard />}
         </>
       ) : (
         <MemberDevelopment
