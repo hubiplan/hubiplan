@@ -734,6 +734,38 @@ def fuelle_untereinheit(club, vorstand: Client, access) -> None:
             f"{b}punch-cards/",
             {"type": kartenart["id"], "membership": access.membership_id, "payment": "free"},
         )
+    # Verzehrkonto (Modul Verzehrkonto): zwei Pils am Fest, abgerechnet; danach eine Bratwurst
+    # offen, damit die App offene Striche und eine Rechnung zeigt
+    club.enabled_modules = sorted({*(club.enabled_modules or []), "tabs"})
+    club.save(update_fields=["enabled_modules"])
+    pils = sende(vorstand, "post", f"{b}tabs/items/", {"name": "Pils 0,3 l", "price": "2.20"})
+    wurst = sende(
+        vorstand, "post", f"{b}tabs/items/", {"name": "Bratwurst", "price": "3.50", "vat_rate": "7"}
+    )
+    if pils and wurst:
+        fest = sende(
+            vorstand,
+            "post",
+            f"{b}events/",
+            {"title": "Sommerfest", "starts_at": in_tagen(0, 15), "ends_at": in_tagen(0, 23)},
+        )
+        sende(
+            vorstand,
+            "post",
+            f"{b}tabs/entries/",
+            {"membership": access.membership_id, "lines": [{"item": pils["id"], "quantity": 2}]},
+        )
+        sende(vorstand, "post", f"{b}tabs/settle/", {"members": [access.membership_id]})
+        sende(
+            vorstand,
+            "post",
+            f"{b}tabs/entries/",
+            {
+                "membership": access.membership_id,
+                "lines": [{"item": wurst["id"], "quantity": 1}],
+                "event": fest["id"] if fest else None,
+            },
+        )
     # Training der Untereinheit heute: Der Major hakt sich an und öffnet das Einchecken; im
     # Mitgliederbereich erscheint es unter „Einchecken“ und in „Anwesenheit erfassen“
     einheit = sende(

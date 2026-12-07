@@ -83,6 +83,9 @@ export interface PortalEntry {
   /** Sammelbestellungen (Modul) und offene ohne eigene Bestellung */
   orders_enabled?: boolean
   orders_open?: number
+  tabs_enabled?: boolean
+  /** offener Betrag auf dem Verzehrkonto */
+  tabs_balance?: string | null
   /** Auslagen erstatten (Modul) und offene Rückfragen der Kasse */
   expenses_enabled?: boolean
   expenses_questions?: number

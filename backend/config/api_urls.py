@@ -161,6 +161,7 @@ from registrations import views as registration_views
 from statutes import views as statute_views
 from surveys import link_views as survey_link_views
 from surveys import portal as survey_portal
+from tabs import portal as tabs_portal
 from todos import attachment_views as todo_attachments_views
 from todos import cross_views as todo_cross_views
 from todos import portal_views as todo_portal_views
@@ -405,6 +406,7 @@ org_patterns = [
     path("helpers/", include("helpers.urls")),
     path("surveys/", include("surveys.urls")),
     path("orders/", include("orders.urls")),
+    path("tabs/", include("tabs.urls")),
     path("pinboard/", include("pinboard.urls")),
     path("training/", include("training.urls")),
     path("obligations/", include("obligations.urls")),
@@ -1378,6 +1380,7 @@ urlpatterns = [
     path("portal/<int:access_id>/orders/", orders_portal.ListView.as_view()),
     path("portal/<int:access_id>/orders/<int:pk>/", orders_portal.DetailView.as_view()),
     path("portal/<int:access_id>/orders/<int:pk>/order/", orders_portal.OrderView.as_view()),
+    path("portal/<int:access_id>/tabs/", tabs_portal.TabView.as_view()),
     path("portal/<int:access_id>/pinboard/", pinboard_portal.ListView.as_view()),
     path("portal/<int:access_id>/pinboard/<int:pk>/", pinboard_portal.DetailView.as_view()),
     path(

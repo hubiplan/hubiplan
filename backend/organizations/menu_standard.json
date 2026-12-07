@@ -76,6 +76,7 @@
     "dsgvo": "verein",
     "material": "planung",
     "bestellungen": "vereinsleben",
+    "verzehrkonto": "vereinsleben",
     "einstellungen": "verein",
     "plattform": "verein"
   },
@@ -191,6 +192,10 @@
     "bestellungen": [
       "Bestellungen",
       "Orders"
+    ],
+    "verzehrkonto": [
+      "Verzehrkonto",
+      "Bar tab"
     ],
     "einstellungen": [
       "Einstellungen",

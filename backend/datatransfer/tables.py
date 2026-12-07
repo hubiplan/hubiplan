@@ -238,6 +238,10 @@ MODULE_MODELS = (
     "training.CardType",
     "training.PunchCard",
     "training.Stamp",
+    # Verzehrkonto nach Kategorien, Terminen und Rechnungen (stehen weiter oben)
+    "tabs.TabSettings",
+    "tabs.TabItem",
+    "tabs.TabEntry",
     # Kassenprüfung nach den Versammlungen (Verknüpfung zum Bericht der Kassenprüfer)
     "finance.CashAudit",
     "finance.CashAuditSample",
@@ -354,6 +358,7 @@ MEMBER_MODELS = {
     "training.sessionleader",
     "training.punchcard",
     "training.stamp",
+    "tabs.tabentry",
     "events.eventresponse",
     "events.ride",
     "events.ridepassenger",

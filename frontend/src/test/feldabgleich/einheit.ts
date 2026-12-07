@@ -3209,6 +3209,7 @@ export const menue: (MenuLayoutState)[] = [
     "umfragen": "kommunikation",
     "untereinheiten": "untereinheiten",
     "versammlungen": "planung",
+    "verzehrkonto": "vereinsleben",
     "webseite": "webseite",
     "wettbewerbe": "vereinsleben"
    }

@@ -534,6 +534,11 @@ höchstens 200 Treffer. Rechte wie im Browser (`partners.view`, `finance.view` o
   (zurückziehen). Bestellen und ändern nur bis zur Frist und solange keine Rechnung besteht;
   `can_order` sagt es. Zahlt der Verein, fehlen alle Preise. `orders_enabled` und `orders_open`
   (offene Sammelbestellungen ohne eigene Bestellung) stehen in `portal`.
+- Verzehrkonto (Modul `tabs`, siehe [verzehrkonto.md](verzehrkonto.md)) im Mitgliederbereich,
+  auch mit dem Geräteschlüssel, nur lesen: `GET /api/portal/<Zugang>/tabs/` (`balance`,
+  `limit` oder `null`, `open` mit den offenen Strichen `day`, `name`, `price`, `quantity`,
+  `total`, `event_title`, und `invoices` mit `number`, `date`, `subject`, `total`).
+  `tabs_enabled` und `tabs_balance` (offener Betrag) stehen in `portal`.
 - Auslagen (Modul `expenses`, siehe [auslagen.md](auslagen.md)) im Mitgliederbereich, auch mit
   dem Geräteschlüssel: `GET /api/portal/<Zugang>/expenses/` (`claims`, `options` mit
   vorbelegter Bankverbindung), `POST …/expenses/` mehrteilig mit `Idempotency-Key` (Felder,

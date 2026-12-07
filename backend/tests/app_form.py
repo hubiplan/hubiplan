@@ -64,6 +64,7 @@ LISTEN = (
     "training/manage/",
     "pinboard/",
     "orders/",
+    "tabs/",
     "surveys/",
     "helpers/",
     "circulars/",

@@ -108,6 +108,8 @@ export const verein: (OrgHelp)[] = [
    "settings.view": "Organisationsdaten, Satzung, Mitgliedsarten, Zusatzfelder, Briefvorlage und Impressum sehen",
    "surveys.edit": "Umfragen anlegen, starten und beenden",
    "surveys.view": "Umfragen und Ergebnisse mit Namen sehen",
+   "tabs.edit": "Striche eintragen und zurücknehmen, Artikel pflegen; abrechnen nur zusammen mit dem Recht für Rechnungen",
+   "tabs.view": "Offene Verzehrkonten und Striche sehen",
    "theme.edit": "Erscheinungsbild ändern",
    "theme.view": "Farben, Logo und Designs sehen",
    "todos.edit": "Aufgaben mit anderen teilen",

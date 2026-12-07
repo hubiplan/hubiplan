@@ -613,6 +613,20 @@ export const modules: AppModule[] = [
       org.modules.includes('orders') &&
       (org.permissions.includes(PERM.ordersView) || org.permissions.includes(PERM.ordersEdit)),
   },
+  // Verzehrkonto: Strichliste im Vereinsheim und auf Festen (Lückenliste 06.12., Nr. 10)
+  {
+    id: 'verzehrkonto',
+    area: 'vereinsleben',
+    label: t('Verzehrkonto'),
+    text: t('Strichliste für Getränke und Speisen, abgerechnet per Rechnung'),
+    path: '/verzehrkonto',
+    icon: icon('M7 3h10l-1 18H8zM7 8h10M10 12v5M14 12v5'),
+    visible: (org) =>
+      !!org &&
+      org.type === 'club' &&
+      org.modules.includes('tabs') &&
+      (org.permissions.includes(PERM.tabsView) || org.permissions.includes(PERM.tabsEdit)),
+  },
   {
     id: 'einstellungen',
     area: 'verein',
