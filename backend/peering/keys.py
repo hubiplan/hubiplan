@@ -145,13 +145,10 @@ def daily() -> None:
 # --- Eine Gegenstelle wechselt ---
 
 
-def _key(value) -> str:
+def _key(value, length: int = identity.PUBLIC_KEY_LEN) -> str:
     text = str(value or "")
-    try:
-        if len(identity.unb64(text)) != 32:
-            raise ValueError
-    except (ValueError, TypeError) as exc:
-        raise services.Refused(422, "Ungültiger Schlüssel.") from exc
+    if not identity.valid_public_key(text, length):
+        raise services.Refused(422, "Ungültiger Schlüssel.")
     return text
 
 
@@ -160,7 +157,7 @@ def receive(
 ) -> tuple[dict, transport.PeerKeys]:
     """Ankündigung prüfen. Die Anfrage ist schon mit einem bekannten Schlüssel geprüft."""
     public_key = _key(payload.get("public_key"))
-    enc_public_key = _key(payload.get("enc_public_key"))
+    enc_public_key = _key(payload.get("enc_public_key"), identity.ENC_PUBLIC_KEY_LEN)
     at = str(payload.get("at", ""))[:40]
     when = parse_datetime(at)
     if when is None or not timezone.is_aware(when) or when > timezone.now() + identity.TRANSITION:

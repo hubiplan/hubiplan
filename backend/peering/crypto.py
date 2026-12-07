@@ -1,9 +1,13 @@
 """Verschlüsseln und Unterschreiben von Verbund-Paketen.
 
-Jedes Paket ist zusätzlich zu HTTPS Ende-zu-Ende verschlüsselt: Schlüssel aus
-X25519 (Einmalschlüssel der Absenderin + Schlüssel der Empfängerin), HKDF-SHA256,
-ChaCha20-Poly1305. Die Instanz-IDs beider Seiten sind als Zusatzdaten
-eingebunden: Ein Paket für Instanz B lässt sich nicht an Instanz C umleiten.
+Jedes Paket ist zusätzlich zu HTTPS Ende-zu-Ende verschlüsselt, hybrid aus einem
+klassischen und einem Post-Quanten-Verfahren: X25519 (Einmalschlüssel der Absenderin +
+Schlüssel der Empfängerin) und ML-KEM-768 (FIPS 203, gekapselt an den Schlüssel der
+Empfängerin). Beide Geheimnisse gehen zusammen durch HKDF-SHA256 (Bauart wie X-Wing:
+Kapsel, Einmalschlüssel und Empfängerschlüssel als Salz), verschlüsselt wird mit
+ChaCha20-Poly1305. Wer ein Paket lesen will, muss X25519 und ML-KEM brechen. Die
+Instanz-IDs beider Seiten sind als Zusatzdaten eingebunden: Ein Paket für Instanz B lässt
+sich nicht an Instanz C umleiten.
 
 Unterschrieben wird die ganze Anfrage (Methode, Pfad, Zeit, Einmalwert,
 Prüfsumme des Inhalts) mit Ed25519. Der Empfänger prüft die Unterschrift mit
@@ -18,23 +22,28 @@ import os
 
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric.mlkem import MLKEM768PublicKey
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey, X25519PublicKey
 from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from django.utils.translation import gettext
 
-from .identity import Identity, b64, unb64, verify
+from .identity import ENC_PUBLIC_KEY_LEN, X25519_LEN, Identity, b64, unb64, verify
 
-INFO = b"hubiplan-peering-v1"
-ENVELOPE = "hubiplan-sealed-v1"
+INFO = b"hubiplan-peering-v2"
+ENVELOPE = "hubiplan-sealed-v2"
 
 
 class CryptoError(ValueError):
     pass
 
 
-def _key(shared: bytes, epk: bytes, rpk: bytes) -> bytes:
-    return HKDF(algorithm=hashes.SHA256(), length=32, salt=epk + rpk, info=INFO).derive(shared)
+def _key(kem_shared: bytes, x_shared: bytes, kem_ct: bytes, epk: bytes, rpk: bytes) -> bytes:
+    """Gemeinsamer Schlüssel aus beiden Verfahren. ``rpk``: ganzer öffentlicher Schlüssel der
+    Empfängerin (X25519 + ML-KEM)."""
+    return HKDF(algorithm=hashes.SHA256(), length=32, salt=kem_ct + epk + rpk, info=INFO).derive(
+        kem_shared + x_shared
+    )
 
 
 def _aad(sender: str, recipient: str) -> bytes:
@@ -44,17 +53,22 @@ def _aad(sender: str, recipient: str) -> bytes:
 def seal(payload: dict, *, sender: str, recipient: str, recipient_enc_key: str) -> dict:
     """Verschlüsselt ``payload`` für die Empfänger-Instanz."""
     rpk = unb64(recipient_enc_key)
+    if len(rpk) != ENC_PUBLIC_KEY_LEN:
+        raise CryptoError(gettext("Schlüssel der Empfängerin ist veraltet oder ungültig"))
     eph = X25519PrivateKey.generate()
     epk = eph.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
-    shared = eph.exchange(X25519PublicKey.from_public_bytes(rpk))
+    x_shared = eph.exchange(X25519PublicKey.from_public_bytes(rpk[:X25519_LEN]))
+    kem_shared, kem_ct = MLKEM768PublicKey.from_public_bytes(rpk[X25519_LEN:]).encapsulate()
     nonce = os.urandom(12)
     plain = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode()
-    ct = ChaCha20Poly1305(_key(shared, epk, rpk)).encrypt(nonce, plain, _aad(sender, recipient))
+    key = _key(kem_shared, x_shared, kem_ct, epk, rpk)
+    ct = ChaCha20Poly1305(key).encrypt(nonce, plain, _aad(sender, recipient))
     return {
         "format": ENVELOPE,
         "from": sender,
         "to": recipient,
         "epk": b64(epk),
+        "kem": b64(kem_ct),
         "nonce": b64(nonce),
         "ct": b64(ct),
     }
@@ -67,14 +81,22 @@ def open_sealed(envelope: dict, ident: Identity) -> dict:
     if envelope.get("to") != ident.instance_id:
         raise CryptoError(gettext("Paket ist nicht für diese Instanz"))
     # Nach einem geplanten Schlüsselwechsel: auch der alte Schlüssel (Übergangszeit)
-    for enc_key in ident.decryption_keys:
+    for enc_key, kem_key in ident.decryption_keys:
         try:
             epk = unb64(envelope["epk"])
-            rpk = enc_key.public_key().public_bytes(
-                serialization.Encoding.Raw, serialization.PublicFormat.Raw
+            kem_ct = unb64(envelope["kem"])
+            rpk = (
+                enc_key.public_key().public_bytes(
+                    serialization.Encoding.Raw, serialization.PublicFormat.Raw
+                )
+                + kem_key.public_key().public_bytes_raw()
             )
-            shared = enc_key.exchange(X25519PublicKey.from_public_bytes(epk))
-            plain = ChaCha20Poly1305(_key(shared, epk, rpk)).decrypt(
+            x_shared = enc_key.exchange(X25519PublicKey.from_public_bytes(epk))
+            # ML-KEM lehnt eine falsche Kapsel nicht ab, sondern liefert ein zufälliges
+            # Geheimnis: Dann scheitert unten die Prüfung des Inhalts (InvalidTag).
+            kem_shared = kem_key.decapsulate(kem_ct)
+            key = _key(kem_shared, x_shared, kem_ct, epk, rpk)
+            plain = ChaCha20Poly1305(key).decrypt(
                 unb64(envelope["nonce"]),
                 unb64(envelope["ct"]),
                 _aad(str(envelope.get("from", "")), ident.instance_id),

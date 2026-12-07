@@ -21,8 +21,10 @@ des Vereins bleibt unverändert). In Platzhaltern arbeitet niemand.
 ## Sicherheit
 
 - Nur HTTPS, keine internen Adressen, keine Weiterleitungen.
-- Jedes Paket ist zusätzlich Ende-zu-Ende verschlüsselt (X25519, HKDF-SHA256,
-  ChaCha20-Poly1305) und jede Anfrage und Antwort unterschrieben (Ed25519, Zeit ±5 min,
+- Jedes Paket ist zusätzlich Ende-zu-Ende verschlüsselt, hybrid mit X25519 und dem
+  Post-Quanten-Verfahren ML-KEM-768 (beide Geheimnisse über HKDF-SHA256, dann
+  ChaCha20-Poly1305; Umschlag `hubiplan-sealed-v2`). Mitgeschnittene Pakete bleiben damit
+  auch dann geschützt, wenn X25519 einmal gebrochen wird. Jede Anfrage und Antwort unterschrieben (Ed25519, Zeit ±5 min,
   Einmalwert). Ein vorgeschalteter Webserver sieht nur Chiffretext.
 - Der Schlüssel einer anderen Instanz wird beim Koppeln festgehalten; meldet sie später
   einen anderen, wird abgelehnt und eine Alarm-Mail geht hinaus. Ein Wechsel kommt nur als
@@ -85,7 +87,7 @@ Schnittstelle (nur für andere Instanzen, alles POST außer der Selbstauskunft):
 
 ## Schlüsselwechsel (Härtung H6)
 
-Die Instanz wechselt ihre Schlüssel (Ed25519 und X25519) **automatisch nach einem Jahr**
+Die Instanz wechselt ihre Schlüssel (Ed25519, X25519 und ML-KEM-768) **automatisch nach einem Jahr**
 und auf Knopfdruck unter Plattform › Einstellungen › Verbund (Bestätigungswort) oder mit
 `manage.py verbund_schluessel_wechseln [--notfall]`. Jeder Wechsel löst eine Alarm-Mail aus.
 
@@ -275,7 +277,7 @@ ihre Rollen weiter selbst, und es gibt keine gemeinsame Oberfläche.
 - **Sicherheit:** Die Heimat-Instanz stellt eine Anmeldebestätigung aus (Version 2: Kennung,
   Name, E-Mail, Anmeldeweg dieser Sitzung `amr` wie `pwd`/`mfa`/`link`, Anmeldezeit
   `auth_time`, Zufallswert der Sitzung). Sie ist für die Ziel-Instanz verschlüsselt
-  (X25519/ChaCha20-Poly1305), mit dem beim Koppeln gespeicherten Schlüssel unterschrieben
+  (X25519 + ML-KEM-768, ChaCha20-Poly1305), mit dem beim Koppeln gespeicherten Schlüssel unterschrieben
   (Ed25519), zwei Minuten gültig und nur einmal nutzbar. Der Browser bringt sie im Teil
   nach `#` (kommt in keinem Serverprotokoll an) zur Ziel-Instanz; die prüft sie gegen den
   Zufallswert ihrer eigenen Sitzung, damit niemand einen fremden Browser anmeldet.

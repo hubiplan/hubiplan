@@ -140,9 +140,10 @@ def fetch_info(base_url: str) -> dict:
         raise PeerError(gettext("Selbstauskunft ist kein JSON.")) from exc
     if info.get("format") != identity.FORMAT or not info.get("instance_id"):
         raise PeerError(gettext("Dort läuft keine HUBIplan-Instanz."))
-    for key in ("public_key", "enc_public_key"):
-        if not isinstance(info.get(key), str) or len(identity.unb64(info[key])) != 32:
-            raise PeerError(gettext("Selbstauskunft ohne gültigen Schlüssel."))
+    if not identity.valid_public_key(info.get("public_key")) or not identity.valid_public_key(
+        info.get("enc_public_key"), identity.ENC_PUBLIC_KEY_LEN
+    ):
+        raise PeerError(gettext("Selbstauskunft ohne gültigen Schlüssel."))
     info["fingerprint"] = identity.fingerprint(info["public_key"], info["enc_public_key"])
     info["base_url"] = base_url
     return info
