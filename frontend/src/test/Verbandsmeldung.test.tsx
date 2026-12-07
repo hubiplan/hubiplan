@@ -48,12 +48,10 @@ describe('Bestandsmeldung an den Landessportbund', () => {
       departments: [{ id: 9, name: 'Fußball', sport_code: '', active: true }],
     }
     vi.spyOn(lsbApi, 'settings').mockResolvedValue(settings)
-    const save = vi
-      .spyOn(lsbApi, 'saveSettings')
-      .mockResolvedValue({
-        ...settings,
-        departments: [{ ...settings.departments[0], sport_code: '12' }],
-      })
+    const save = vi.spyOn(lsbApi, 'saveSettings').mockResolvedValue({
+      ...settings,
+      departments: [{ ...settings.departments[0], sport_code: '12' }],
+    })
     vi.spyOn(lsbApi, 'report').mockResolvedValue({
       stichtag: '2026-01-01',
       persons: 4,
