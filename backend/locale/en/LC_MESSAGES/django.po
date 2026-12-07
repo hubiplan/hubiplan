@@ -4417,6 +4417,9 @@ msgstr "packet is not for this instance"
 msgid "Paket lässt sich nicht entschlüsseln"
 msgstr "packet cannot be decrypted"
 
+msgid "Schlüssel der Empfängerin ist veraltet oder ungültig"
+msgstr "recipient key is outdated or invalid"
+
 msgid "Für diese Instanz wartet kein Schlüsselwechsel."
 msgstr "No key change is pending for this instance."
 

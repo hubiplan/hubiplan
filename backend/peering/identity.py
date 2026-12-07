@@ -1,8 +1,12 @@
 """Identität dieser Instanz im Verbund: Instanz-ID und zwei Schlüsselpaare.
 
 - Ed25519 zum Unterschreiben (Absender und Unverändertheit jedes Pakets)
-- X25519 zum Verschlüsseln (nur die Empfänger-Instanz kann ein Paket lesen,
-  auch ein vorgeschalteter Webserver mit eigenem TLS nicht)
+- X25519 und ML-KEM-768 zum Verschlüsseln (nur die Empfänger-Instanz kann ein Paket lesen,
+  auch ein vorgeschalteter Webserver mit eigenem TLS nicht). Beide Verfahren zusammen
+  (hybrid): Ein Angreifer müsste beide brechen. ML-KEM ist ein Post-Quanten-Verfahren und
+  schützt mitgeschnittene Pakete auch dann, wenn X25519 einmal fällt (Hinweise auf
+  Schwächen der 256-Bit-Kurven, Dezember 2026). Der öffentliche Verschlüsselungsschlüssel
+  ist beides hintereinander: 32 Byte X25519, dann 1184 Byte ML-KEM-768.
 
 Der private Schlüssel liegt als Datei im privaten Speicher (nicht in der
 Datenbank). Er wird beim ersten Gebrauch erzeugt. Backend und Worker teilen sich
@@ -38,6 +42,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey,
     Ed25519PublicKey,
 )
+from cryptography.hazmat.primitives.asymmetric.mlkem import MLKEM768PrivateKey
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 from django.conf import settings
 from django.utils import timezone
@@ -52,6 +57,13 @@ FORMAT = "hubiplan-instance"
 TRANSITION = datetime.timedelta(days=30)
 # Automatischer Wechsel nach so langer Zeit
 MAX_AGE = datetime.timedelta(days=365)
+
+
+# Längen öffentlicher Schlüssel (Byte): Unterschrift Ed25519, Verschlüsselung X25519 + ML-KEM-768
+PUBLIC_KEY_LEN = 32
+X25519_LEN = 32
+MLKEM_PUBLIC_LEN = 1184
+ENC_PUBLIC_KEY_LEN = X25519_LEN + MLKEM_PUBLIC_LEN
 
 
 def b64(data: bytes) -> str:
@@ -75,6 +87,22 @@ def _pub(key) -> str:
     )
 
 
+def _enc_pub(enc_key: X25519PrivateKey, kem_key: MLKEM768PrivateKey) -> str:
+    raw = enc_key.public_key().public_bytes(
+        serialization.Encoding.Raw, serialization.PublicFormat.Raw
+    )
+    return b64(raw + kem_key.public_key().public_bytes_raw())
+
+
+def _new_kem() -> str:
+    """Neuer ML-KEM-768-Schlüssel (gespeichert wird der 64-Byte-Startwert)."""
+    return b64(MLKEM768PrivateKey.generate().private_bytes_raw())
+
+
+def _kem(value: str) -> MLKEM768PrivateKey:
+    return MLKEM768PrivateKey.from_seed_bytes(unb64(value))
+
+
 def _raw(key) -> str:
     return b64(
         key.private_bytes(
@@ -90,12 +118,14 @@ class Identity:
     instance_id: str
     private_key: Ed25519PrivateKey
     enc_key: X25519PrivateKey
+    kem_key: MLKEM768PrivateKey
     created: str
     # Zeitpunkt des letzten Wechsels (sonst created)
     rotated_at: str = ""
     # Alte Schlüssel während der Übergangszeit nach einem geplanten Wechsel
     previous_key: Ed25519PrivateKey | None = field(default=None, compare=False)
     previous_enc: X25519PrivateKey | None = field(default=None, compare=False)
+    previous_kem: MLKEM768PrivateKey | None = field(default=None, compare=False)
     previous_until: str = ""
     # Notfallwechsel: alter Schlüssel nur noch für die Ankündigung, nie für Pakete
     previous_revoked: bool = False
@@ -113,13 +143,17 @@ class Identity:
         return _pub(self.previous_key) if self.has_previous else ""
 
     @property
-    def decryption_keys(self) -> list[X25519PrivateKey]:
+    def decryption_keys(self) -> list[tuple[X25519PrivateKey, MLKEM768PrivateKey]]:
         # Auch nach einem Notfall: Partner haben Pakete vielleicht noch für den alten
         # Schlüssel versiegelt (Warteschlange, höchstens 14 Tage). Öffnen schadet nicht,
         # die Unterschrift der Absenderin wird davon unabhängig geprüft.
-        keys = [self.enc_key]
-        if self.previous_enc is not None and _future(self.previous_until):
-            keys.append(self.previous_enc)
+        keys = [(self.enc_key, self.kem_key)]
+        if (
+            self.previous_enc is not None
+            and self.previous_kem is not None
+            and _future(self.previous_until)
+        ):
+            keys.append((self.previous_enc, self.previous_kem))
         return keys
 
     def sign_previous(self, data: bytes) -> str:
@@ -147,7 +181,7 @@ class Identity:
 
     @property
     def enc_public_key(self) -> str:
-        return _pub(self.enc_key)
+        return _enc_pub(self.enc_key, self.kem_key)
 
     @property
     def fingerprint(self) -> str:
@@ -195,19 +229,23 @@ def _load(path: Path) -> Identity:
         raise RuntimeError(f"{path}: unbekanntes Format")
     key = Ed25519PrivateKey.from_private_bytes(unb64(data["private_key"]))
     enc = X25519PrivateKey.from_private_bytes(unb64(data["enc_key"]))
+    kem = _kem(data["kem_key"])
     prev = data.get("previous") or {}
-    prev_key = prev_enc = None
+    prev_key = prev_enc = prev_kem = None
     if prev and _future(prev.get("until", "")):
         prev_key = Ed25519PrivateKey.from_private_bytes(unb64(prev["private_key"]))
         prev_enc = X25519PrivateKey.from_private_bytes(unb64(prev["enc_key"]))
+        prev_kem = _kem(prev["kem_key"]) if prev.get("kem_key") else None
     return Identity(
         data["instance_id"],
         key,
         enc,
+        kem,
         data.get("created", ""),
         rotated_at=data.get("rotated_at", ""),
         previous_key=prev_key,
         previous_enc=prev_enc,
+        previous_kem=prev_kem,
         previous_until=prev.get("until", "") if prev_key else "",
         previous_revoked=bool(prev.get("emergency")),
     )
@@ -254,6 +292,7 @@ def _create(path: Path) -> None:
         "instance_id": str(uuid.uuid4()),
         "private_key": b64(raw),
         "enc_key": b64(enc_raw),
+        "kem_key": _new_kem(),
         "created": timezone.now().isoformat(),
     }
     tmp = path.with_name(f".{path.name}.{os.getpid()}.{uuid.uuid4().hex}")
@@ -273,6 +312,7 @@ def identity() -> Identity:
     path = key_path()
     if not path.exists():
         _create(path)
+    _add_kem(path)
     mtime = path.stat().st_mtime_ns
     cached = _cache.get(str(path))
     if cached is not None and cached[0] == mtime:
@@ -283,6 +323,23 @@ def identity() -> Identity:
     ident = _load(path)
     _cache[str(path)] = (mtime, ident)
     return ident
+
+
+def _add_kem(path: Path) -> None:
+    """Schlüsseldatei aus der Zeit vor ML-KEM (bis Dezember 2026) um den ML-KEM-Schlüssel
+    ergänzen. Der öffentliche Verschlüsselungsschlüssel ändert sich damit; Partner, die den
+    alten kennen, müssen neu koppeln (es gab noch keine verteilten Installationen)."""
+    cached = _cache.get(str(path))
+    if cached is not None and cached[0] == path.stat().st_mtime_ns:
+        return
+    if "kem_key" in json.loads(path.read_text()):
+        return
+    with _locked(path):
+        data = json.loads(path.read_text())
+        if "kem_key" in data:
+            return
+        data["kem_key"] = _new_kem()
+        _write(path, data)
 
 
 def reset_cache() -> None:
@@ -302,11 +359,13 @@ def rotate(*, emergency: bool = False) -> Identity:
         data["previous"] = {
             "private_key": data["private_key"],
             "enc_key": data["enc_key"],
+            "kem_key": data["kem_key"],
             "until": (now + TRANSITION).isoformat(),
             "emergency": emergency,
         }
         data["private_key"] = _raw(Ed25519PrivateKey.generate())
         data["enc_key"] = _raw(X25519PrivateKey.generate())
+        data["kem_key"] = _new_kem()
         data["rotated_at"] = now.isoformat()
         _write(path, data)
     reset_cache()
@@ -327,6 +386,14 @@ def drop_expired() -> bool:
         _write(path, data)
     reset_cache()
     return True
+
+
+def valid_public_key(value, length: int = PUBLIC_KEY_LEN) -> bool:
+    """Ist ``value`` ein öffentlicher Schlüssel der erwarteten Länge (base64url)?"""
+    try:
+        return isinstance(value, str) and len(unb64(value)) == length
+    except (ValueError, TypeError):
+        return False
 
 
 def key_statement(instance_id: str, public_key: str, enc_public_key: str, at: str) -> bytes:

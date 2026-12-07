@@ -152,6 +152,41 @@ class TestVerschluesselung:
         with pytest.raises(crypto.CryptoError):
             crypto.open_sealed(broken, b)
 
+    def test_hybrid_mit_ml_kem(self, tmp_path):
+        """Verschlüsselt mit X25519 und ML-KEM-768: Beide Teile gehen in den Schlüssel ein."""
+        a = other_identity(tmp_path, "a")
+        b = other_identity(tmp_path, "b")
+        assert len(identity.unb64(b.enc_public_key)) == identity.ENC_PUBLIC_KEY_LEN == 1216
+        env = crypto.seal(
+            {"x": 1},
+            sender=a.instance_id,
+            recipient=b.instance_id,
+            recipient_enc_key=b.enc_public_key,
+        )
+        assert env["format"] == "hubiplan-sealed-v2"
+        assert len(identity.unb64(env["kem"])) == 1088
+        # Kapsel verändert: ML-KEM liefert ein anderes Geheimnis, das Paket öffnet sich nicht
+        kem = bytearray(identity.unb64(env["kem"]))
+        kem[0] ^= 1
+        with pytest.raises(crypto.CryptoError):
+            crypto.open_sealed({**env, "kem": identity.b64(bytes(kem))}, b)
+        # Einmalschlüssel (X25519) verändert
+        epk = bytearray(identity.unb64(env["epk"]))
+        epk[0] ^= 1
+        with pytest.raises(crypto.CryptoError):
+            crypto.open_sealed({**env, "epk": identity.b64(bytes(epk))}, b)
+        # Ohne Kapsel (altes Format) nicht lesbar
+        with pytest.raises(crypto.CryptoError):
+            crypto.open_sealed({k: v for k, v in env.items() if k != "kem"}, b)
+        # Nur X25519 der Empfängerin (alter Schlüssel): wird nicht mehr verschlüsselt
+        with pytest.raises(crypto.CryptoError):
+            crypto.seal(
+                {"x": 1},
+                sender=a.instance_id,
+                recipient=b.instance_id,
+                recipient_enc_key=identity.b64(identity.unb64(b.enc_public_key)[:32]),
+            )
+
     def test_unterschrift(self, tmp_path):
         a = other_identity(tmp_path, "a")
         b = other_identity(tmp_path, "b")
@@ -176,3 +211,21 @@ class TestVerschluesselung:
         assert identity.fingerprint(a.public_key, a.enc_public_key) != identity.fingerprint(
             a.public_key, b.enc_public_key
         )
+
+
+def test_alte_schluesseldatei_bekommt_ml_kem(tmp_path, settings):
+    """Schlüsseldatei aus der Zeit vor ML-KEM: Beim ersten Gebrauch kommt der Schlüssel dazu."""
+    path = tmp_path / "alt" / "instance.json"
+    identity._create(path)
+    data = json.loads(path.read_text())
+    data.pop("kem_key")
+    path.write_text(json.dumps(data))
+    settings.PEERING_KEY_FILE = str(path)
+    identity.reset_cache()
+    try:
+        ident = identity.identity()
+        assert "kem_key" in json.loads(path.read_text())
+        assert ident.instance_id == data["instance_id"]
+        assert len(identity.unb64(ident.enc_public_key)) == identity.ENC_PUBLIC_KEY_LEN
+    finally:
+        identity.reset_cache()

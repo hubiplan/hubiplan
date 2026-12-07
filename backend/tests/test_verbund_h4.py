@@ -7,7 +7,7 @@ import pytest
 from django.core import mail
 from django.utils import timezone
 
-from peering import services
+from peering import crypto, services
 from peering.models import Coupling, Message, RemoteState
 from tests.vorrat.verbund_kopplung import (
     VERBAND,
@@ -42,7 +42,7 @@ class TestPostausgang:
         msg = Message.objects.filter(coupling=lower, state=Message.State.QUEUED).latest("seq")
         stored = json.dumps(msg.payload)
         assert "Anna" not in stored and "geheim" not in stored
-        assert msg.payload["sealed"]["format"] == "hubiplan-sealed-v1"
+        assert msg.payload["sealed"]["format"] == crypto.ENVELOPE
         net.down.clear()
         msg.next_try_at = timezone.now()
         msg.save()
