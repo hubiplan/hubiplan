@@ -54,6 +54,7 @@ MODULE_MODELS = (
     "finance.Earmark",
     # Zuschüsse vor Buchungen (Buchungen verweisen darauf)
     "finance.Grant",
+    "finance.YearEndItem",
     "finance.Booking",
     "finance.Receipt",
     "finance.YearClosing",

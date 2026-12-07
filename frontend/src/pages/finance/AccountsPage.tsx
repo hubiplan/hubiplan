@@ -12,6 +12,7 @@ import { Term, Why } from '../../learning/Aids.tsx'
 import { t } from '../../i18n/index.ts'
 import { EmptyList } from '../../components/EmptyList.tsx'
 import { useFinanceAccounts, useFinanceSettings } from '../../components/masterData.ts'
+import { ChartSuggestionsCard } from './ChartSuggestions.tsx'
 
 /** Aktuelles Jahr, beim Öffnen eines Formulars ermittelt (nicht beim Laden der Seite). */
 function thisYear() {
@@ -182,6 +183,16 @@ export function AccountsPage() {
               orgId={org.id}
               settings={settings.data}
               onChange={(next) => settings.setData(next)}
+            />
+          )}
+          {settings.data && (
+            <ChartSuggestionsCard
+              orgId={org.id}
+              canEdit={canEdit}
+              onApplied={() => {
+                void reload()
+                void settings.reload()
+              }}
             />
           )}
         </>
@@ -423,6 +434,7 @@ function DatevSettings({
               onBlur={blur('datev_account_length')}
             />
             <Field
+              key={settings.datev_chart ?? ''}
               label={t('Kontenrahmen')}
               placeholder={t('z. B. SKR 49')}
               defaultValue={settings.datev_chart ?? ''}

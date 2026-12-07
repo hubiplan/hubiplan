@@ -24,6 +24,7 @@ from .donations import Donation, DonationSettings, DonationStatement, donation_s
 from .grants import Grant
 from .projects import Project, ProjectSeries
 from .reserves import Earmark, Reserve, ReserveMovement
+from .year_end import YearEndItem
 
 __all__ = [
     "Account",
@@ -56,6 +57,7 @@ __all__ = [
     "TaxArea",
     "VatRate",
     "YearClosing",
+    "YearEndItem",
     "bank_statement_path",
     "cash_count_path",
     "donation_statement_path",
