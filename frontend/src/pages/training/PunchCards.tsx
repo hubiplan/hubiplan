@@ -226,7 +226,7 @@ function CardList({
         onChange={onAll}
       />
       {data.cards.length === 0 ? (
-        <EmptyList text={t('Noch keine gültigen Karten.')} />
+        <EmptyList title={t('Noch keine gültigen Karten.')} canAdd={false} />
       ) : (
         <>
           {search.field}
