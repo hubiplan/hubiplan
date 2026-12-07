@@ -119,6 +119,8 @@ from music.settlement import FeeTemplateViewSet, PerformanceInvoiceView, Settlem
 from oidc import files_views as oidc_files
 from oidc import urls as oidc_urls
 from oidc import views as oidc_views
+from onlinepay import portal_views as onlinepay_portal_views
+from onlinepay import views as onlinepay_views
 from orders import portal as orders_portal
 from organizations import (
     csp_reports,
@@ -785,6 +787,21 @@ org_patterns = [
         billing_rate_views.BillingSettingsView.as_view(),
         name="billing-settings",
     ),
+    path(
+        "billing/online-payment/",
+        onlinepay_views.OnlinePaymentView.as_view(),
+        name="billing-online-payment",
+    ),
+    path(
+        "billing/online-payment/check/",
+        onlinepay_views.OnlinePaymentCheckView.as_view(),
+        name="billing-online-payment-check",
+    ),
+    path(
+        "billing/online-payment/payments/",
+        onlinepay_views.OnlinePaymentListView.as_view(),
+        name="billing-online-payment-payments",
+    ),
     path("billing/fees/", billing_rate_views.FeeRatesView.as_view(), name="billing-fees"),
     path(
         "billing/work-hours/",
@@ -1422,6 +1439,11 @@ urlpatterns = [
     # API für andere Programme: Schlüssel hpk_…, nur lesen (docs/api.md)
     *partner_urls.api_patterns,
     path("public/card/<str:token>/", card_views.PublicCardView.as_view(), name="public-card"),
+    path(
+        "public/pay/hook/<str:token>/",
+        onlinepay_portal_views.PayHookView.as_view(),
+        name="public-pay-hook",
+    ),
     *admission_urls.public_patterns,
     *expense_urls.public_patterns,
     *feeproof_urls.public_patterns,
@@ -1612,6 +1634,16 @@ urlpatterns = [
         "portal/<int:access_id>/invoices/<int:pk>/pdf/",
         billing_portal_views.PortalInvoicePdfView.as_view(),
         name="portal-invoice-pdf",
+    ),
+    path(
+        "portal/<int:access_id>/invoices/<int:pk>/pay/",
+        onlinepay_portal_views.PortalPayView.as_view(),
+        name="portal-invoice-pay",
+    ),
+    path(
+        "portal/<int:access_id>/invoices/<int:pk>/pay/check/",
+        onlinepay_portal_views.PortalPayCheckView.as_view(),
+        name="portal-invoice-pay-check",
     ),
     path(
         "portal/<int:access_id>/mandate/",

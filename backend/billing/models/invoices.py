@@ -367,6 +367,7 @@ class Payment(models.Model):
         TRANSFER = "transfer", gettext_lazy("Überweisung")
         CASH = "cash", gettext_lazy("bar")
         DEBIT = "debit", gettext_lazy("Lastschrift")
+        ONLINE = "online", gettext_lazy("online bezahlt")
 
     organization = models.ForeignKey(
         "organizations.Organization", on_delete=models.CASCADE, related_name="+"

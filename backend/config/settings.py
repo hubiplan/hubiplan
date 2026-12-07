@@ -83,6 +83,7 @@ INSTALLED_APPS = [
     "pinboard",
     "training",
     "orders",
+    "onlinepay",
     "admission",
     "django.contrib.admin",
     "django.contrib.auth",
@@ -369,6 +370,8 @@ CELERY_BEAT_SCHEDULE = {
         "schedule": 3600.0,
     },
     "materials-purge": {"task": "materials.tasks.purge_deleted", "schedule": taeglich(2, 10)},
+    # Online-Bezahlung: offene Vorgänge beim Anbieter abgleichen
+    "online-zahlungen": {"task": "onlinepay.tasks.sync_open", "schedule": 900.0},
     # Benutzte und abgelaufene Anmeldelinks nach 30 Tagen löschen (Gesamtaudit 11.11., H-07)
     "anmeldelinks-aufraeumen": {
         "task": "portal.tasks.purge_login_links",

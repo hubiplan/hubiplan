@@ -18,7 +18,8 @@ from tests.vorrat.m12_events import JSON, cal, member_with_access  # noqa: F401
 from .factories import make_member
 
 pytestmark = pytest.mark.django_db
-TODAY = datetime.date.today()
+# Ortszeit wie der Server: zwischen 0 und 1 Uhr MEZ wäre date.today() (UTC) noch gestern
+TODAY = timezone.localdate()
 
 
 def url(org) -> str:
