@@ -8,6 +8,8 @@ import { grantApi } from '../../api/grants.ts'
 import type { Grant } from '../../api/grants.ts'
 import { confirmDialog } from '../../components/dialog.ts'
 import { EmptyList } from '../../components/EmptyList.tsx'
+import { useRowSearch } from '../../components/RowSearch.tsx'
+import { useRowSort } from '../../components/RowSort.tsx'
 import { errorMessage, formatDate, useLoad } from '../../components/forms.ts'
 import { Alert, Loading } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
@@ -201,31 +203,49 @@ function GrantBookings({ orgId, grant }: { orgId: number; grant: Grant }) {
         )}
       </p>
     )
+  return <GrantBookingsTable rows={data} />
+}
+
+type GrantBooking = Awaited<ReturnType<typeof grantApi.bookings>>[number]
+
+function GrantBookingsTable({ rows }: { rows: GrantBooking[] }) {
+  const search = useRowSearch(
+    rows,
+    (b) => `${b.display_number} ${b.text} ${b.counterparty ?? ''} ${b.kind_label}`,
+    t('Buchungen'),
+  )
+  const sorting = useRowSort(search.shown, {
+    date: (b) => b.date,
+    amount: (b) => Number(b.kind === 'expense' ? `-${b.amount}` : b.amount),
+  })
   return (
-    <table className="table">
-      <thead>
-        <tr>
-          <th>{t('Nr.')}</th>
-          <th>{t('Datum')}</th>
-          <th>{t('Art')}</th>
-          <th>{t('Buchungstext')}</th>
-          <th className="num">{t('Betrag')}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {data.map((b) => (
-          <tr key={b.id}>
-            <td>{b.display_number}</td>
-            <td>{formatDate(b.date)}</td>
-            <td>{b.kind_label}</td>
-            <td>
-              {b.text}
-              {b.counterparty && <span className="muted small"> · {b.counterparty}</span>}
-            </td>
-            <td className="num">{euro(b.kind === 'expense' ? `-${b.amount}` : b.amount)}</td>
+    <>
+      {search.field}
+      <table className="table">
+        <thead>
+          <tr>
+            <th>{t('Nr.')}</th>
+            {sorting.head('date', t('Datum'))}
+            <th>{t('Art')}</th>
+            <th>{t('Buchungstext')}</th>
+            {sorting.head('amount', t('Betrag'), { className: 'num' })}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {sorting.rows.map((b) => (
+            <tr key={b.id}>
+              <td>{b.display_number}</td>
+              <td>{formatDate(b.date)}</td>
+              <td>{b.kind_label}</td>
+              <td>
+                {b.text}
+                {b.counterparty && <span className="muted small"> · {b.counterparty}</span>}
+              </td>
+              <td className="num">{euro(b.kind === 'expense' ? `-${b.amount}` : b.amount)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   )
 }
