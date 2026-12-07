@@ -97,6 +97,43 @@ describe('E-Rechnungseingang', () => {
     )
   })
 
+  it('belegt die Angaben mit dem Vorschlag der Belegerkennung vor', async () => {
+    const plain: IncomingInvoice = {
+      ...item,
+      name: 'foto-rechnung.jpg',
+      content_type: 'image/jpeg',
+      plain: true,
+      data: {
+        currency: 'EUR',
+        recognized: {
+          seller: 'Baumarkt Muster GmbH',
+          number: '4711',
+          date: '2026-12-03',
+          payable: '11.48',
+        },
+      },
+      report: { status: 'plain', validator: '', messages: [] },
+    }
+    const calls = fakeApi({
+      [incoming + '1']: () => ({ status: 200, body: page([plain]) }),
+      'POST /api/orgs/7/finance/incoming/1/details/': () => ({ status: 200, body: plain }),
+    })
+    show()
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: 'foto-rechnung.jpg' }))
+    expect(screen.getByText(/Die Belegerkennung hat die Felder vorbelegt/)).toBeInTheDocument()
+    expect(screen.getByLabelText('Rechnungssteller')).toHaveValue('Baumarkt Muster GmbH')
+    expect(screen.getByLabelText(/Betrag in Euro/)).toHaveValue('11,48')
+    await user.click(screen.getByRole('button', { name: 'Angaben speichern' }))
+    const call = calls.find((c) => c.key === 'POST /api/orgs/7/finance/incoming/1/details/')
+    expect(JSON.parse(String(call?.init?.body))).toMatchObject({
+      seller: 'Baumarkt Muster GmbH',
+      number: '4711',
+      date: '2026-12-03',
+      payable: '11.48',
+    })
+  })
+
   it('zeigt Leserinnen nur die Originale und keine Schreibaktionen', async () => {
     fakeApi({
       [incoming + '1']: () => ({ status: 200, body: page([{ ...item, has_report: true }]) }),

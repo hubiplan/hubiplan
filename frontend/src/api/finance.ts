@@ -101,6 +101,17 @@ export interface EInvoiceSuggestion {
   text: string
 }
 
+/** Von der Belegerkennung vorgeschlagen (Foto oder PDF ohne E-Rechnung); leer = nicht erkannt */
+export interface RecognizedReceipt {
+  amount: string
+  date: string
+  seller: string
+  number: string
+  iban: string
+  recognized: true
+  source: 'pdf' | 'ocr' | ''
+}
+
 export interface Booking {
   id: number
   /** Fassung gegen gleichzeitiges Bearbeiten; geht bei jeder Änderung mit. */
@@ -978,14 +989,15 @@ export const financeApi = {
   receiptUrl: (org: number, id: number) => `${base(org)}/receipts/${id}/`,
   /** Lesbare Ansicht (PDF) einer E-Rechnung im XML-Format */
   receiptViewUrl: (org: number, id: number) => `${base(org)}/receipts/${id}/?ansicht=1`,
-  /** E-Rechnung lesen (nichts wird gespeichert): Angaben und Buchungsvorschlag */
+  /** Beleg lesen (nichts wird gespeichert): E-Rechnung auslesen oder Foto/PDF lokal erkennen */
   readEinvoice: (org: number, file: File) => {
     const form = new FormData()
     form.append('file', file)
-    return api.post<{ einvoice: EInvoiceInfo; suggestion: EInvoiceSuggestion }>(
-      `${base(org)}/einvoice/`,
-      form,
-    )
+    return api.post<{
+      einvoice: EInvoiceInfo | null
+      recognized: RecognizedReceipt | null
+      suggestion: EInvoiceSuggestion
+    }>(`${base(org)}/einvoice/`, form)
   },
   // Ohne Grund: löschen (nur kurz nach dem Hochladen), mit Grund: ausblenden
   deleteReceipt: (org: number, id: number, reason?: string) =>

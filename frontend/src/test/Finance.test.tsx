@@ -292,7 +292,7 @@ describe('Kasse', () => {
     const form = screen.getByRole('heading', { name: 'Neue Ausgabe' }).closest('form')!
     const f = within(form)
     const file = new File(['<Invoice/>'], 'rechnung.xml', { type: 'application/xml' })
-    await user.upload(f.getByLabelText(/E-Rechnung einlesen/), file)
+    await user.upload(f.getByLabelText(/Beleg einlesen/), file)
     expect(await f.findByText(/E-Rechnung RE-0815 von Musterbrauerei GmbH/)).toBeInTheDocument()
     expect(f.getByLabelText('Betrag (€)')).toHaveValue('595,00')
     await user.selectOptions(f.getByLabelText('Kategorie'), '4')
@@ -307,6 +307,79 @@ describe('Kasse', () => {
       amount: '595.00',
       counterparty: 'Musterbrauerei GmbH',
       reference: 'RE-0815',
+      category: 4,
+    })
+  })
+
+  it('schlägt aus einem Foto Betrag und Lieferant vor und hängt es als Beleg an', async () => {
+    const material = { ...beitraege, id: 4, name: 'Material', kind: 'expense' }
+    const calls = fakeApi({
+      [SESSION]: loggedIn,
+      'GET /api/me/organizations/': () => ({ status: 200, body: [kassierer] }),
+      [`GET ${F}/settings/`]: () => ({ status: 200, body: settings }),
+      [`GET ${F}/accounts/`]: () => ({ status: 200, body: [giro] }),
+      [`GET ${F}/categories/`]: () => ({ status: 200, body: [beitraege, material] }),
+      'GET /api/orgs/7/departments/': () => ({ status: 200, body: [] }),
+      [`GET ${F}/bookings/counterparties/?art=expense`]: () => ({ status: 200, body: [] }),
+      [`GET ${F}/bookings/?jahr=2025&page=1`]: () => ({
+        status: 200,
+        body: { count: 1, next: null, previous: null, results: [booking] },
+      }),
+      [`POST ${F}/einvoice/`]: () => ({
+        status: 200,
+        body: {
+          einvoice: null,
+          recognized: {
+            amount: '11.48',
+            date: '2025-07-14',
+            seller: 'Baumarkt Muster GmbH',
+            number: '',
+            iban: '',
+            recognized: true,
+            source: 'ocr',
+          },
+          suggestion: {
+            kind: 'expense',
+            date: '2025-07-14',
+            amount: '11.48',
+            counterparty: 'Baumarkt Muster GmbH',
+            reference: '',
+            text: 'Beleg Baumarkt Muster GmbH',
+          },
+        },
+      }),
+      [`POST ${F}/bookings/`]: () => ({
+        status: 201,
+        body: { ...booking, id: 10, number: 2, kind: 'expense' },
+      }),
+      [`POST ${F}/bookings/10/receipts/`]: () => ({
+        status: 201,
+        body: { id: 1, name: 'bon.jpg', content_type: 'image/jpeg', size: 10 },
+      }),
+    })
+    renderApp('/finanzen/kassenbuch')
+    expect(await screen.findByRole('button', { name: '2025/26-0001' })).toBeInTheDocument()
+    const user = userEvent.setup()
+    // Seitenkopf (S-05): „Neue Buchung“ mit Auswahl
+    await user.click(screen.getByRole('button', { name: 'Neue Buchung' }))
+    await user.click(screen.getByRole('button', { name: 'Ausgabe' }))
+    const form = screen.getByRole('heading', { name: 'Neue Ausgabe' }).closest('form')!
+    const f = within(form)
+    const file = new File(['foto'], 'bon.jpg', { type: 'image/jpeg' })
+    await user.upload(f.getByLabelText(/Beleg einlesen/), file)
+    expect(await f.findByText(/Vom Beleg erkannt: 11,48.*Baumarkt Muster GmbH/)).toBeInTheDocument()
+    expect(f.getByLabelText('Betrag (€)')).toHaveValue('11,48')
+    await user.selectOptions(f.getByLabelText('Kategorie'), '4')
+    await user.click(f.getByRole('button', { name: 'Buchen' }))
+    await waitFor(() =>
+      expect(calls.some((c) => c.key === `POST ${F}/bookings/10/receipts/`)).toBe(true),
+    )
+    const post = calls.find((c) => c.key === `POST ${F}/bookings/`)!
+    expect(JSON.parse(String(post.init?.body))).toMatchObject({
+      kind: 'expense',
+      date: '2025-07-14',
+      amount: '11.48',
+      counterparty: 'Baumarkt Muster GmbH',
       category: 4,
     })
   })

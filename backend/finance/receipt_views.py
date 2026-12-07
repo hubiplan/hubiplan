@@ -21,8 +21,8 @@ from .models import (
     Receipt,
 )
 from .receipts import (
-    MAX_RECEIPT_BYTES,
     attach_receipt,
+    read_for_booking,
     receipt_deletable,
 )
 from .serializers import (
@@ -49,42 +49,13 @@ class ReceiptUploadView(FinanceMixin, APIView):
 
 
 class EInvoiceReadView(FinanceMixin, APIView):
-    """POST (Datei): E-Rechnung lesen, Buchungsvorschlag liefern; nichts wird gespeichert."""
+    """POST (Datei): Beleg lesen, Buchungsvorschlag liefern; nichts wird gespeichert.
+
+    E-Rechnungen (XML, ZUGFeRD) werden ausgelesen, Fotos und andere PDFs über die lokale
+    Belegerkennung (finance/belegerkennung.py)."""
 
     def post(self, request, org_id: int):
-        from . import einvoice
-
-        upload = request.FILES.get("file")
-        if upload is None:
-            raise serializers.ValidationError({"file": gettext("Bitte eine Datei wählen.")})
-        if upload.size > MAX_RECEIPT_BYTES:
-            raise serializers.ValidationError({"file": gettext("Die Datei ist größer als 15 MB.")})
-        data = upload.read()
-        content_type = "application/pdf" if data.startswith(b"%PDF") else "application/xml"
-        try:
-            found = einvoice.read(data, content_type)
-        except einvoice.EInvoiceError as exc:
-            raise serializers.ValidationError({"file": str(exc)}) from exc
-        if not found:
-            raise serializers.ValidationError(
-                {"file": gettext("In dieser PDF steckt keine E-Rechnung (ZUGFeRD/Factur-X).")}
-            )
-        info = einvoice.as_json(found)
-        number = info["number"]
-        seller = info["seller"]
-        return Response(
-            {
-                "einvoice": info,
-                "suggestion": {
-                    "kind": "income" if info["credit_note"] else "expense",
-                    "date": info["date"],
-                    "amount": info["payable"],
-                    "counterparty": seller[:200],
-                    "reference": number[:100],
-                    "text": f"Rechnung {number} {seller}".strip()[:200],
-                },
-            }
-        )
+        return Response(read_for_booking(request.FILES.get("file")))
 
 
 class ReceiptView(FinanceMixin, APIView):

@@ -24,7 +24,7 @@ stichworte:
   ]
 ---
 
-Here the treasurer reviews members' expense claims. **To review** shows submitted claims with receipts and notes (old purchase, duplicate receipt, same amount on the same day, differing e-invoice, invoice in the member's name over €250) and, if there is a budget, what is still available in the category.
+Here the treasurer reviews members' expense claims. **To review** shows submitted claims with receipts and notes (old purchase, duplicate receipt, same amount on the same day, differing e-invoice or differing recognised amount with a single receipt, invoice in the member's name over €250) and, if there is a budget, what is still available in the category.
 
 Choose the **Category** for the booking for each item, then **Approve**, **Send a query** or **Decline**. Approving less needs a reason, which the person sees. From the set amount on, two different people approve. Your own claim is always approved by someone else. Only up to the small-amount limit (default €200) may the treasurer approve their own claim; a second person then reviews it under **Review afterwards**.
 

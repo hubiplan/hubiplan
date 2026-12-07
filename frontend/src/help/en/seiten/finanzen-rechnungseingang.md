@@ -4,7 +4,7 @@ titel: Finances › Incoming invoices
 modul: finance
 rechte: [finance.view]
 routen: [/finanzen/rechnungen/eingang]
-stichworte: [E-invoice, ZUGFeRD, incoming, approval, XML, PDF, photo, file invoice, without booking]
+stichworte: [E-invoice, ZUGFeRD, incoming, approval, XML, PDF, photo, file invoice, without booking, receipt recognition]
 ---
 
 File incoming invoices here, even before they are paid and booked: e-invoices (XML,
@@ -39,6 +39,10 @@ HUBIplan shows a clear warning. Call the issuer on a number you already know, no
 the invoice, and tick **New IBAN confirmed by phone** before approving. HUBIplan stores the
 confirmed IBAN with the business partner. This protects you against fake invoices with
 someone else's bank account.
+
+## Receipt recognition
+
+On upload, receipt recognition reads the file on the club's own server and fills in supplier, number, date and amount where it recognises them. Compare the fields with the invoice before you save.
 
 ## Validation and approval
 

@@ -24,7 +24,7 @@ stichworte:
   ]
 ---
 
-Hier prüft die Kasse die Auslagen der Mitglieder. **Zu prüfen** zeigt eingereichte Auslagen mit Belegen und Hinweisen (alter Kauf, doppelter Beleg, gleiche Summe am selben Tag, abweichende E-Rechnung, Rechnung auf das Mitglied über 250 €) und, wenn ein Haushaltsplan besteht, was in der Kategorie noch frei ist.
+Hier prüft die Kasse die Auslagen der Mitglieder. **Zu prüfen** zeigt eingereichte Auslagen mit Belegen und Hinweisen (alter Kauf, doppelter Beleg, gleiche Summe am selben Tag, abweichende E-Rechnung oder abweichender erkannter Betrag bei nur einem Beleg, Rechnung auf das Mitglied über 250 €) und, wenn ein Haushaltsplan besteht, was in der Kategorie noch frei ist.
 
 Wähle für jede Position die **Kategorie** für die Buchung und dann **Freigeben**, **Rückfrage stellen** oder **Ablehnen**. Weniger freigeben geht nur mit Grund; die Person sieht ihn. Ab dem eingestellten Betrag geben zwei verschiedene Personen frei. Eine eigene Auslage gibt immer jemand anderes frei. Nur bis zur Kleinbetragsgrenze (Vorgabe 200 €) darf die Kasse eine eigene Auslage selbst freigeben; eine zweite Person sichtet sie dann unter **Nachträglich sichten**.
 

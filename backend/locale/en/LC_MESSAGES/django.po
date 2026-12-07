@@ -19287,3 +19287,8 @@ msgstr "You are offering a ride yourself."
 
 msgid "In dieser Fahrt ist kein Platz mehr frei."
 msgstr "There are no free seats left in this ride."
+msgid "Auf dem Beleg war weder Betrag noch Datum zu erkennen. Bitte die Angaben von Hand eintragen."
+msgstr "Neither an amount nor a date could be recognised on the receipt. Please enter the details by hand."
+
+msgid "Auf dem Beleg wurden {x} € erkannt, beantragt sind {y} € ohne Hinweis."
+msgstr "€{x} was recognised on the receipt, €{y} is claimed without a note."

@@ -11731,5 +11731,11 @@
   "z. B. Parkplatz am Vereinsheim": "e.g. car park at the clubhouse",
   "Abfahrtsort": "Starting point",
   "z. B. Ortsteil oder Straße": "e.g. district or street",
-  "Gesuch eintragen": "Add request"
+  "Gesuch eintragen": "Add request",
+  "erkannt: {what}": "recognised: {what}",
+  "Beleg einlesen (Foto, PDF oder E-Rechnung)": "Read receipt (photo, PDF or e-invoice)",
+  "Vom Beleg erkannt: {what}. Bitte alle Angaben prüfen, die Texterkennung kann sich irren. Die Datei wird beim Buchen als Beleg angehängt.": "Recognised on the receipt: {what}. Please check every detail, text recognition can be wrong. The file is attached as a receipt when you book.",
+  "Bei Fotos und anderen PDFs schlägt die Belegerkennung Betrag, Datum und Lieferant vor; sie läuft nur auf dem Server des Vereins.": "For photos and other PDFs, receipt recognition suggests amount, date and supplier; it runs only on the club's own server.",
+  "von {seller}": "from {seller}",
+  "Die Belegerkennung hat die Felder vorbelegt. Bitte alles mit der Rechnung vergleichen, bevor du speicherst.": "Receipt recognition has filled in the fields. Please compare everything with the invoice before you save."
 }

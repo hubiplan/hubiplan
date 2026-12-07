@@ -13,7 +13,7 @@ from rest_framework import serializers
 from audit.log import record
 from core import filecheck
 
-from . import services
+from . import belegerkennung, einvoice, services
 from .models import (
     Booking,
     Receipt,
@@ -72,8 +72,6 @@ def attach_receipt(org, booking: Booking, upload, user) -> Receipt:
         raise serializers.ValidationError({"file": filecheck.image_message()})
     info: dict = {}
     if content_type in ("application/pdf", "application/xml", "text/xml"):
-        from . import einvoice
-
         data = upload.read()
         upload.seek(0)
         try:
@@ -108,6 +106,69 @@ def attach_receipt(org, booking: Booking, upload, user) -> Receipt:
 
 # Versehentlich hochgeladene Datei: nur kurz danach und nur von derselben Person löschbar
 RECEIPT_DELETE_MINUTES = 15
+
+
+def read_for_booking(upload) -> dict:
+    """Beleg lesen (nichts wird gespeichert): Angaben und Buchungsvorschlag.
+
+    E-Rechnungen (XML, ZUGFeRD) werden genau ausgelesen, Fotos und andere PDFs über die lokale
+    Belegerkennung (docs/belegerkennung.md)."""
+    if upload is None:
+        raise serializers.ValidationError({"file": gettext("Bitte eine Datei wählen.")})
+    if upload.size > MAX_RECEIPT_BYTES:
+        raise serializers.ValidationError({"file": gettext("Die Datei ist größer als 15 MB.")})
+    data = upload.read()
+    if data.startswith(b"%PDF"):
+        content_type = "application/pdf"
+    elif filecheck.is_image(data[:32]):
+        content_type = "image/*"
+    else:
+        content_type = "application/xml"
+    found = None
+    if content_type != "image/*":
+        try:
+            found = einvoice.read(data, content_type)
+        except einvoice.EInvoiceError as exc:
+            raise serializers.ValidationError({"file": str(exc)}) from exc
+    if found:
+        info = einvoice.as_json(found)
+        number, seller = info["number"], info["seller"]
+        return {
+            "einvoice": info,
+            "recognized": None,
+            "suggestion": {
+                "kind": "income" if info["credit_note"] else "expense",
+                "date": info["date"],
+                "amount": info["payable"],
+                "counterparty": seller[:200],
+                "reference": number[:100],
+                "text": f"Rechnung {number} {seller}".strip()[:200],
+            },
+        }
+    erkannt = belegerkennung.erkennen(data, content_type)
+    if not erkannt:
+        raise serializers.ValidationError(
+            {
+                "file": gettext(
+                    "Auf dem Beleg war weder Betrag noch Datum zu erkennen. Bitte die "
+                    "Angaben von Hand eintragen."
+                )
+            }
+        )
+    number, seller = erkannt["number"], erkannt["seller"]
+    text = (gettext("Beleg") + f" {number} {seller}").strip() if (number or seller) else ""
+    return {
+        "einvoice": None,
+        "recognized": erkannt,
+        "suggestion": {
+            "kind": "expense",
+            "date": erkannt["date"],
+            "amount": erkannt["amount"],
+            "counterparty": seller[:200],
+            "reference": number[:100],
+            "text": text[:200],
+        },
+    }
 
 
 def receipt_deletable(receipt: Receipt, user) -> bool:
