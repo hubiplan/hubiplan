@@ -7,6 +7,11 @@
 	# Caddy auf jede offene Anfrage, bis Docker nach 10 s abbricht; beim Messen auf dem
 	# Testserver (08.11.2026) hing eine Anfrage beim Caddy-Tausch so 19,6 s.
 	grace_period 3s
+	# Zertifikatsschlüssel RSA 4096 statt ECDSA P-256 (Caddy-Standard): Übergang, bis Let's Encrypt und
+	# die Browser Post-Quanten-Zertifikate (ML-DSA) können. Anlass: Hinweise auf Schwächen der
+	# elliptischen Kurven (Dezember 2026); RSA beruht auf anderer Mathematik. Gilt für neue und
+	# erneuerte Zertifikate.
+	key_type rsa4096
 	# Zertifikate für weitere Adressen (W7c, siehe unten) nur nach Rückfrage beim Backend
 	on_demand_tls {
 		ask http://backend:8000/api/intern/tls/
