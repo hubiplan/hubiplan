@@ -15,6 +15,8 @@ from members import open_tasks
 from members.open_tasks import STATEMENT_GRACE_DAYS
 from organizations.models import Organization
 
+from . import grants
+
 
 def bookkeeping_tasks(org: Organization, perms: set[str]) -> list[dict]:
     """Kassenführung (S-04, H3): Buchungen ohne Beleg im laufenden Geschäftsjahr und Bankkonten,
@@ -96,3 +98,4 @@ def bookkeeping_tasks(org: Organization, perms: set[str]) -> list[dict]:
 
 def register() -> None:
     open_tasks.register("finance", 62, "finance", bookkeeping_tasks)
+    open_tasks.register("grants", 63, "finance", grants.tasks)

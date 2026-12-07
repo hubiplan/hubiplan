@@ -21,6 +21,7 @@ import { BookingsPage } from './BookingsPage.tsx'
 import { CashCountsPage } from './CashCountsPage.tsx'
 import { CashReceiptsArea } from './CashReceiptsPage.tsx'
 import { ReservesPage } from './ReservesPage.tsx'
+import { GrantsPage } from './GrantsPage.tsx'
 import { ClosingsPage } from './ClosingsPage.tsx'
 import { DonationSettingsForm } from './DonationSettingsForm.tsx'
 import { DonationsArea } from './DonationsArea.tsx'
@@ -171,6 +172,18 @@ export function FinanzenPage() {
           a.reserves ? (
             <Section readOnly={!a.financeEdit}>
               <ReservesPage canEdit={a.financeEdit} />
+            </Section>
+          ) : (
+            home
+          )
+        }
+      />
+      <Route
+        path="zuschuesse"
+        element={
+          a.grants ? (
+            <Section readOnly={!a.financeEdit}>
+              <GrantsPage canEdit={a.financeEdit} />
             </Section>
           ) : (
             home

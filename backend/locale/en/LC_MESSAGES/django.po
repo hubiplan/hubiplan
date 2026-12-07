@@ -19292,3 +19292,45 @@ msgstr "Neither an amount nor a date could be recognised on the receipt. Please 
 
 msgid "Auf dem Beleg wurden {x} € erkannt, beantragt sind {y} € ohne Hinweis."
 msgstr "€{x} was recognised on the receipt, €{y} is claimed without a note."
+
+msgid "Zuschüsse und Fördermittel"
+msgstr "Grants and funding"
+
+msgid ""
+"Anträge, Bescheide und Fristen für Zuschüsse; Auszahlungen und Ausgaben aus "
+"dem Kassenbuch ergeben den Verwendungsnachweis"
+msgstr ""
+"Applications, decisions and deadlines for grants; payments and expenses from "
+"the cash book make up the proof of use"
+
+msgid "Zuschüsse sind nicht eingeschaltet."
+msgstr "Grants are not switched on."
+
+msgid "Dieser Zuschuss wurde abgelehnt."
+msgstr "This grant was rejected."
+
+msgid "Bitte den bewilligten Betrag eintragen."
+msgstr "Please enter the granted amount."
+
+msgid "Zu diesem Zuschuss gibt es Buchungen; bitte stattdessen abschließen."
+msgstr "This grant has entries; please close it instead."
+
+#, python-brace-format
+msgid "Antrag stellen: {name}"
+msgstr "Apply: {name}"
+
+#, python-brace-format
+msgid "Verwendungsnachweis einreichen: {name}"
+msgstr "Submit proof of use: {name}"
+
+msgid "Eine Umbuchung gehört zu keinem Zuschuss."
+msgstr "A transfer does not belong to a grant."
+
+msgid "beantragt"
+msgstr "applied"
+
+msgid "bewilligt"
+msgstr "granted"
+
+msgid "nachgewiesen"
+msgstr "proven"

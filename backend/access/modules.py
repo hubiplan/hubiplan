@@ -344,6 +344,17 @@ MODULES: tuple[Module, ...] = (
         requires=("finance",),
     ),
     Module(
+        "grants",
+        gettext_noop("Zuschüsse und Fördermittel"),
+        "finance",
+        gettext_noop(
+            "Anträge, Bescheide und Fristen für Zuschüsse; Auszahlungen und Ausgaben aus dem "
+            "Kassenbuch ergeben den Verwendungsnachweis"
+        ),
+        requires=("finance",),
+        org_types=("club", "federation"),
+    ),
+    Module(
         "expenses",
         gettext_noop("Auslagen erstatten"),
         "finance",

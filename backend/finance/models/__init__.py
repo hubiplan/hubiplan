@@ -21,6 +21,7 @@ from .cash import (
 from .cash_receipts import CashReceipt
 from .closings import ReopenedClosing, YearClosing
 from .donations import Donation, DonationSettings, DonationStatement, donation_statement_path
+from .grants import Grant
 from .projects import Project, ProjectSeries
 from .reserves import Earmark, Reserve, ReserveMovement
 
@@ -45,6 +46,7 @@ __all__ = [
     "DonationStatement",
     "Earmark",
     "FixedAsset",
+    "Grant",
     "Project",
     "ProjectSeries",
     "Receipt",

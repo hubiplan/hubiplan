@@ -109,6 +109,15 @@ class Booking(Versioned):
         related_name="bookings",
         verbose_name="Zweckbindung",
     )
+    # Zuschuss (Lückenliste Nr. 8): Einnahme = Auszahlung des Geldgebers, Ausgabe = Verwendung
+    grant = models.ForeignKey(
+        "Grant",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="bookings",
+        verbose_name="Zuschuss",
+    )
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
     )
@@ -226,6 +235,8 @@ class Booking(Versioned):
             errors["vat_rate"] = gettext("Eine Umbuchung enthält keine Umsatzsteuer.")
         if self.earmark_id and self.kind != self.Kind.EXPENSE:
             errors["earmark"] = gettext("Eine Zweckbindung gibt es nur für Ausgaben.")
+        if self.grant_id and self.kind == self.Kind.TRANSFER:
+            errors["grant"] = gettext("Eine Umbuchung gehört zu keinem Zuschuss.")
         if self.allowance and self.kind != self.Kind.EXPENSE:
             errors["allowance"] = gettext("Eine Aufwandsvergütung ist immer eine Ausgabe.")
         elif (

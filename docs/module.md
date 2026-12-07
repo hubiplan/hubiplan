@@ -94,6 +94,7 @@ abschaltbar sind und welche eine neue Einheit bekommt.
 | Finanzen | Kasse | `finance` | an | – |
 | | Steuern & Gemeinnützigkeit | `tax` | aus | Kasse |
 | | Zuwendungsbestätigungen | `donations` | aus | Kasse |
+| | Zuschüsse und Fördermittel ([zuschuesse.md](zuschuesse.md)) | `grants` | aus | Kasse |
 | | Auslagen erstatten | `expenses` | aus | Kasse, Mitgliederbereich |
 | | Beiträge und Rechnungen | `billing` | an | – |
 | Anbindungen | KI-Assistenten | `mcp` | aus | Webseite |

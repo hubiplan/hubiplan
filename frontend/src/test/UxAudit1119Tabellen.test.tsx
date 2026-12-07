@@ -54,6 +54,7 @@ const WITHOUT_SORT = [
   'pages/finance/ProjectsPage.tsx',
   'pages/finance/AssignBookings.tsx',
   'pages/finance/ProjectDetail.tsx',
+  'pages/finance/GrantsPage.tsx',
   'pages/finance/ReservesPage.tsx',
   'pages/finance/SplitEditor.tsx',
   'pages/finance/AllowancesPage.tsx',

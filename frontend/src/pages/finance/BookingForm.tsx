@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { earmarkApi } from '../../api/donations.ts'
+import { grantApi } from '../../api/grants.ts'
 import { euro, financeApi, parseAmount } from '../../api/finance.ts'
 import type {
   Account,
@@ -85,6 +86,7 @@ export function BookingForm({
     allowance: (booking?.allowance ?? '') as string,
     artist_fee: !!booking?.artist_fee,
     earmark: String(booking?.earmark ?? ''),
+    grant: String(booking?.grant ?? ''),
     vat_rate: (booking?.vat_rate ?? '') as string,
     input_tax_share: String(booking?.input_tax_share ?? 100),
   })
@@ -99,6 +101,16 @@ export function BookingForm({
   )
   const usableEarmarks = (earmarks.data ?? []).filter(
     (x) => x.is_active || x.id === booking?.earmark,
+  )
+  // Zuschüsse (Modul „Zuschüsse“): Einnahme = Auszahlung, Ausgabe = Verwendung
+  const hasGrants = useActiveOrg().modules.includes('grants')
+  const grants = useLoad(
+    () =>
+      hasGrants && kind !== 'transfer' ? grantApi.list(orgId).catch(() => []) : Promise.resolve([]),
+    [orgId, hasGrants, kind],
+  )
+  const usableGrants = (grants.data ?? []).filter(
+    (x) => x.status !== 'rejected' || x.id === booking?.grant,
   )
   const usableProjects = projects.filter((p) => p.status !== 'done' || p.id === booking?.project)
   const [member, setMember] = useState<MemberRow | null>(
@@ -180,6 +192,9 @@ export function BookingForm({
       allowance: kind === 'expense' ? x.allowance : '',
       artist_fee: kind === 'expense' && x.artist_fee,
       earmark: kind === 'expense' && x.earmark ? Number(x.earmark) : null,
+      ...(hasGrants || booking?.grant
+        ? { grant: kind !== 'transfer' && x.grant ? Number(x.grant) : null }
+        : {}),
       ...(kind !== 'transfer' && showVat
         ? {
             vat_rate: x.vat_rate,
@@ -552,6 +567,23 @@ export function BookingForm({
                 {usableEarmarks.map((x) => (
                   <option key={x.id} value={x.id}>
                     {x.name}
+                  </option>
+                ))}
+              </SelectField>
+            )}
+            {kind !== 'transfer' && usableGrants.length > 0 && (
+              <SelectField
+                label={
+                  kind === 'income' ? t('Auszahlung des Zuschusses') : t('Bezahlt aus Zuschuss')
+                }
+                value={v.grant}
+                error={errors.grant}
+                onChange={(e) => set('grant', e.target.value)}
+              >
+                <option value="">{t('keiner')}</option>
+                {usableGrants.map((x) => (
+                  <option key={x.id} value={x.id}>
+                    {x.name} ({x.funder})
                   </option>
                 ))}
               </SelectField>

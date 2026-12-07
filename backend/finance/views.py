@@ -282,6 +282,7 @@ class BookingViewSet(FinanceMixin, AuditMixin, _ProtectedDeleteMixin, viewsets.M
             "organization",
             "partner",
             "earmark",
+            "grant",
             "account",
             "to_account",
             "category",
@@ -540,9 +541,9 @@ class BookingViewSet(FinanceMixin, AuditMixin, _ProtectedDeleteMixin, viewsets.M
         changed = {k for k, v in serializer.validated_data.items() if v != getattr(instance, k)}
         if changed:
             self._donation_editable(instance)
-        if changed <= {"project", "allowance", "artist_fee", "earmark"}:
-            # Nur Veranstaltung, Aufwandsvergütung, Künstlerhonorar bzw. Zweckbindung: ändert keine
-            # Beträge, auch in abgeschlossenen Jahren
+        if changed <= {"project", "allowance", "artist_fee", "earmark", "grant"}:
+            # Nur Veranstaltung, Aufwandsvergütung, Künstlerhonorar, Zweckbindung bzw. Zuschuss:
+            # ändert keine Beträge, auch in abgeschlossenen Jahren
             super().perform_update(serializer)
             return
         self._open(year=instance.year)
