@@ -55,7 +55,7 @@ Under **Home page** you build the home page from sections and see every change s
 
 - **Countdown** (counts down days, hours, minutes and seconds to the start of a public event or to a date and time of your choice; under **Afterwards** you choose whether the section then disappears or shows a text of your own, such as “The festival has started!”)
 - **Become a member** (an invitation with a button to the “Become a member” page; only appears when the online application is switched on)
-- **Call for donations** (text, bank details, payment reference, optionally a target with a progress bar and a link to a donation page)
+- **Call for donations** (text, bank details, payment reference, optionally a target with a progress bar and a link to a donation page; with donations via the website under Finance › Set up › Invoice & payment, the “Donate online” button appears automatically)
 - **Opening and training hours** (days with times and a note)
 - **Two columns** (two blocks of text side by side, one below the other on phones)
 - **Table** (one to six columns with a header row)

@@ -21,6 +21,14 @@ export function OnlinePaymentCard({ orgId }: { orgId: number }) {
         data={data}
         onSaved={setData}
       />
+      {data.provider && (
+        <DonationSettings
+          key={`${data.donations}-${data.donation_category}`}
+          orgId={orgId}
+          data={data}
+          onSaved={setData}
+        />
+      )}
       {data.provider && <PaymentList orgId={orgId} />}
     </>
   )
@@ -219,6 +227,90 @@ function ProviderForm({
   )
 }
 
+/** Spenden über die Webseite: öffentliche Spendenseite in HUBIplan, die Webseite verlinkt sie. */
+function DonationSettings({
+  orgId,
+  data,
+  onSaved,
+}: {
+  orgId: number
+  data: OnlinePaymentSettings
+  onSaved: (d: OnlinePaymentSettings) => void
+}) {
+  const [category, setCategory] = useState(
+    data.donation_category ? String(data.donation_category) : '',
+  )
+  const [busy, setBusy] = useState(false)
+  const [problem, setProblem] = useState<string | null>(null)
+  const canEdit = data.can_edit
+
+  async function save(input: { donations?: boolean; donation_category?: number | null }) {
+    setBusy(true)
+    setProblem(null)
+    try {
+      onSaved(await onlinePayApi.save(orgId, input))
+    } catch (err) {
+      setProblem(errorMessage(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="card card-wide">
+      <h2>{t('Spenden über die Webseite')}</h2>
+      <p className="muted">
+        {t(
+          'HUBIplan stellt eine Spendenseite bereit. Der Baustein „Spendenaufruf“ der Webseite zeigt dann den Knopf „Online spenden“. Jede bezahlte Spende wird als Einnahme gebucht und, wenn Zuwendungsbestätigungen eingeschaltet sind, als Zuwendung erfasst.',
+        )}
+      </p>
+      <SelectField
+        label={t('Kategorie für Spenden')}
+        value={category}
+        disabled={!canEdit || busy}
+        onChange={(e) => {
+          setCategory(e.target.value)
+          if (data.donations && e.target.value)
+            void save({ donation_category: Number(e.target.value) })
+        }}
+      >
+        <option value="">{t('Bitte wählen')}</option>
+        {data.donation_categories.map((c) => (
+          <option key={c.id} value={c.id}>
+            {c.name}
+          </option>
+        ))}
+      </SelectField>
+      <Checkbox
+        label={t('Spenden über die Webseite annehmen')}
+        checked={data.donations}
+        disabled={!canEdit || (!data.donations && !category)}
+        busy={busy}
+        hint={!category ? t('geht erst, wenn eine Kategorie gewählt ist') : undefined}
+        onChange={(value) =>
+          void save({ donations: value, donation_category: category ? Number(category) : null })
+        }
+      />
+      {problem && <Alert kind="error">{problem}</Alert>}
+      {data.donations && !data.donation_url && (
+        <Alert kind="info">
+          {t(
+            'Die Spendenseite erscheint, sobald die Online-Bezahlung eingeschaltet und die Verbindung geprüft ist.',
+          )}
+        </Alert>
+      )}
+      {data.donation_url && (
+        <p className="small">
+          {t('Spendenseite:')}{' '}
+          <a href={data.donation_url} target="_blank" rel="noopener noreferrer">
+            {data.donation_url}
+          </a>
+        </p>
+      )}
+    </div>
+  )
+}
+
 function PaymentList({ orgId }: { orgId: number }) {
   const { data, error, setData } = useLoad(() => onlinePayApi.payments(orgId), [orgId])
   const [busy, setBusy] = useState(false)
@@ -262,7 +354,7 @@ function PaymentList({ orgId }: { orgId: number }) {
         <thead>
           <tr>
             {sort.head('created', t('Begonnen'))}
-            {sort.head('invoice', t('Rechnung'))}
+            {sort.head('invoice', t('Rechnung oder Spende'))}
             {sort.head('recipient', t('Empfänger'))}
             {sort.head('amount', t('Betrag'), { className: 'num' })}
             {sort.head('status', t('Stand'))}

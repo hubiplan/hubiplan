@@ -56,7 +56,7 @@ Mit **Abschnitt hinzufügen** kommen eigene Abschnitte dazu, die du beliebig oft
 
 - **Countdown** (zählt Tage, Stunden, Minuten und Sekunden bis zum Beginn eines öffentlichen Termins oder bis zu einem frei gewählten Datum mit Uhrzeit herunter; unter **Nach Ablauf** wählst du, ob der Abschnitt danach verschwindet oder einen eigenen Text zeigt, etwa „Das Sommerfest hat begonnen!“)
 - **Mitglied werden** (Werbetext mit Knopf zur Seite „Mitglied werden“; erscheint nur mit eingeschaltetem Online-Antrag)
-- **Spendenaufruf** (Text, Bankverbindung, Verwendungszweck, auf Wunsch ein Spendenziel mit Fortschrittsbalken und ein Link zu einer Spendenseite)
+- **Spendenaufruf** (Text, Bankverbindung, Verwendungszweck, auf Wunsch ein Spendenziel mit Fortschrittsbalken und ein Link zu einer Spendenseite; mit Spenden über die Webseite unter Finanzen › Einrichten › Rechnung & Zahlung erscheint der Knopf „Online spenden“ von selbst)
 - **Öffnungs- und Trainingszeiten** (Tage mit Uhrzeit und Hinweis)
 - **Zwei Spalten** (zwei Textblöcke nebeneinander, auf dem Handy untereinander)
 - **Tabelle** (eine bis sechs Spalten mit Kopfzeile)

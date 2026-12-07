@@ -16,6 +16,8 @@ stichworte:
     Stripe,
     PayPal,
     Kreditkarte,
+    Online-Spende,
+    Spendenseite,
   ]
 ---
 
@@ -32,5 +34,11 @@ Dazu wählt ihr das **Konto in der Kasse**, auf dem die Zahlungen eingehen, am b
 Mitglieder sehen dann bei offenen Rechnungen den Knopf **Jetzt online bezahlen**. Ist die Zahlung beim Anbieter angekommen, setzt HUBIplan die Rechnung auf bezahlt und bucht den Betrag auf das gewählte Konto. Nennt der Anbieter die Gebühr gleich mit (Stripe, PayPal), wird sie mit der gewählten Kategorie als eigene Ausgabe gebucht. Die Auszahlung vom Anbieter auf euer Bankkonto bucht ihr als Umbuchung.
 
 Unter **Online-Zahlungen** stehen die letzten Vorgänge mit ihrem Stand. **Offene jetzt abgleichen** fragt sofort beim Anbieter nach; sonst geschieht das alle 15 Minuten. Kommt eine Zahlung für eine schon bezahlte Rechnung an, steht ein Hinweis dabei; den Betrag erstattet ihr dann beim Anbieter.
+
+## Spenden über die Webseite
+
+Unter **Spenden über die Webseite** wählt ihr eine **Kategorie für Spenden** (eine Einnahme-Kategorie) und schaltet **Spenden über die Webseite annehmen** ein. HUBIplan stellt dann eine eigene Spendenseite bereit; ihre Adresse steht darunter. Der Baustein **Spendenaufruf** auf eurer Webseite zeigt von selbst den Knopf „Online spenden“, der dorthin führt.
+
+Auf der Spendenseite wählen Spender einen Betrag (1 € bis 10.000 €), nennen ihren Namen und bezahlen beim Anbieter. Ist die Spende angekommen, bucht HUBIplan sie als Einnahme mit der gewählten Kategorie auf das Konto des Anbieters. Ist das Modul **Zuwendungsbestätigungen** eingeschaltet, steht die Spende auch dort; habt ihr einen Freistellungsbescheid eingetragen, können Spender eine Zuwendungsbestätigung anfordern und müssen dann ihre Anschrift angeben. Die Bestätigung stellt ihr wie gewohnt unter Zuwendungen aus. In der Liste **Online-Zahlungen** stehen Spenden mit „Spende“ statt Rechnungsnummer.
 
 Buchungen mit Belegen nur stornieren. Importierte Kontoauszüge bleiben erhalten; unbenötigte Umsätze ignorieren. Gebuchte Kategorien für neue Zuordnungen archivieren und eine neue Kategorie anlegen. Mahnungen behalten ihre archivierte Fassung.

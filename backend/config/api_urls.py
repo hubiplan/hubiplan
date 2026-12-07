@@ -120,6 +120,7 @@ from oidc import files_views as oidc_files
 from oidc import urls as oidc_urls
 from oidc import views as oidc_views
 from onlinepay import portal_views as onlinepay_portal_views
+from onlinepay import public_views as onlinepay_public_views
 from onlinepay import views as onlinepay_views
 from orders import portal as orders_portal
 from organizations import (
@@ -1443,6 +1444,14 @@ urlpatterns = [
         "public/pay/hook/<str:token>/",
         onlinepay_portal_views.PayHookView.as_view(),
         name="public-pay-hook",
+    ),
+    path(
+        "public/donate/<str:key>/",
+        onlinepay_public_views.PublicDonateView.as_view(),
+    ),
+    path(
+        "public/donate/<str:key>/check/",
+        onlinepay_public_views.PublicDonateCheckView.as_view(),
     ),
     *admission_urls.public_patterns,
     *expense_urls.public_patterns,

@@ -1,12 +1,13 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { InvoiceRow } from '../api/billing.ts'
 import { portalPayApi } from '../api/onlinepay.ts'
-import type { OnlinePaymentSettings } from '../api/onlinepay.ts'
+import type { DonateInfo, OnlinePaymentSettings } from '../api/onlinepay.ts'
 import { PortalInvoices } from '../pages/billing/MyInvoices.tsx'
 import { OnlinePaymentCard } from '../pages/billing/OnlinePaymentCard.tsx'
+import { PublicDonatePage } from '../pages/PublicDonatePage.tsx'
 import { fakeApi } from './fakeApi.ts'
 
 const scope = vi.hoisted(() => ({ portal: [{ id: 9 }], select: vi.fn() }))
@@ -133,6 +134,9 @@ const settings: OnlinePaymentSettings = {
   stored: {},
   values: {},
   hook_url: '',
+  donations: false,
+  donation_category: null,
+  donation_url: '',
   providers: [
     {
       id: 'mollie',
@@ -151,6 +155,7 @@ const settings: OnlinePaymentSettings = {
   ],
   accounts: [{ id: 21, name: 'Stripe-Konto' }],
   fee_categories: [{ id: 31, name: 'Kontoführung' }],
+  donation_categories: [{ id: 41, name: 'Spenden', donations: true }],
   can_edit: true,
 }
 
@@ -200,5 +205,125 @@ describe('Online-Bezahlung einrichten', () => {
       'hinterlegt – leer lassen, um ihn zu behalten',
     )
     expect(screen.getByRole('checkbox', { name: /im Mitgliederbereich anbieten/ })).toBeEnabled()
+  })
+})
+
+describe('Spenden über die Webseite', () => {
+  const eingerichtet = {
+    ...settings,
+    provider: 'mollie' as const,
+    active: true,
+    account: 21,
+    check_ok: true,
+    checked_at: '2030-01-01T10:00:00Z',
+    check_message: 'Verbindung zu Mollie steht.',
+  }
+
+  it('schaltet Spenden mit Kategorie ein und zeigt die Spendenseite', async () => {
+    let sent: unknown = null
+    fakeApi({
+      'GET /api/orgs/7/billing/online-payment/': () => ({ status: 200, body: eingerichtet }),
+      'PUT /api/orgs/7/billing/online-payment/': (init) => {
+        sent = JSON.parse(String(init?.body))
+        return {
+          status: 200,
+          body: {
+            ...eingerichtet,
+            donations: true,
+            donation_category: 41,
+            donation_url: 'https://verein.example/spenden/k3Y',
+          },
+        }
+      },
+      'GET /api/orgs/7/billing/online-payment/payments/': () => ({
+        status: 200,
+        body: { payments: [] },
+      }),
+    })
+    render(<OnlinePaymentCard orgId={7} />)
+    const schalter = await screen.findByRole('checkbox', { name: /Spenden über die Webseite/ })
+    expect(schalter).toBeDisabled()
+    await userEvent.selectOptions(screen.getByLabelText('Kategorie für Spenden'), '41')
+    expect(schalter).toBeEnabled()
+    await userEvent.click(schalter)
+    expect(sent).toEqual({ donations: true, donation_category: 41 })
+    expect(
+      await screen.findByRole('link', { name: 'https://verein.example/spenden/k3Y' }),
+    ).toBeInTheDocument()
+  })
+})
+
+const spendenInfo: DonateInfo = {
+  club: 'Musikverein Musterdorf',
+  imprint_key: 'imp1',
+  provider_label: 'Mollie',
+  test_mode: true,
+  min: '1.00',
+  max: '10000.00',
+  presets: ['10', '25', '50', '100'],
+  receipt: true,
+}
+
+function spendenseite(path: string) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <Routes>
+        <Route path="/spenden/:key" element={<PublicDonatePage />} />
+      </Routes>
+    </MemoryRouter>,
+  )
+}
+
+describe('Öffentliche Spendenseite', () => {
+  it('nimmt Betrag und Namen auf und leitet zum Anbieter', async () => {
+    const go = vi.spyOn(portalPayApi, 'go').mockImplementation(() => {})
+    let sent: unknown = null
+    fakeApi({
+      'GET /api/public/donate/k3Y/': () => ({ status: 200, body: spendenInfo }),
+      'POST /api/public/donate/k3Y/': (init) => {
+        sent = JSON.parse(String(init?.body))
+        return { status: 201, body: { url: 'https://www.mollie.com/checkout/test1' } }
+      },
+    })
+    spendenseite('/spenden/k3Y')
+    expect(
+      await screen.findByRole('heading', { name: 'Spende an Musikverein Musterdorf' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/kein echtes Geld/)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Anderer Betrag' }))
+    await userEvent.type(screen.getByLabelText('Betrag in Euro'), '30')
+    await userEvent.type(screen.getByLabelText('Ihr Name'), 'Erika Muster')
+    await userEvent.click(screen.getByRole('checkbox', { name: /Zuwendungsbestätigung/ }))
+    await userEvent.type(screen.getByLabelText('Anschrift'), 'Am Markt 1')
+    await userEvent.click(screen.getByRole('button', { name: 'Weiter zur Bezahlung' }))
+    await waitFor(() => expect(go).toHaveBeenCalledWith('https://www.mollie.com/checkout/test1'))
+    expect(sent).toEqual({
+      amount: '30',
+      name: 'Erika Muster',
+      address: 'Am Markt 1',
+      receipt: true,
+      note: '',
+    })
+  })
+
+  it('bedankt sich nach der Rückkehr', async () => {
+    fakeApi({
+      'GET /api/public/donate/k3Y/': () => ({ status: 200, body: spendenInfo }),
+      'POST /api/public/donate/k3Y/check/': () => ({
+        status: 200,
+        body: { status: 'paid', status_label: 'bezahlt', amount: '25.00' },
+      }),
+    })
+    spendenseite('/spenden/k3Y?vorgang=abc')
+    expect(await screen.findByText(/Vielen Dank für Ihre Spende/)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Weiter zur Bezahlung' })).toBeNull()
+  })
+
+  it('meldet einen ungültigen Link', async () => {
+    fakeApi({
+      'GET /api/public/donate/weg/': () => ({ status: 404, body: { detail: 'Nicht gefunden.' } }),
+    })
+    spendenseite('/spenden/weg')
+    expect(await screen.findByText(/keine Spenden möglich/)).toBeInTheDocument()
   })
 })

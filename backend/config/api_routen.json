@@ -1609,6 +1609,8 @@
 "^api/public/circulars/optout/([^/]+)/$",
 "^api/public/documents/([^/]+)/$",
 "^api/public/documents/([^/]+)/([0-9]+)/$",
+"^api/public/donate/([^/]+)/$",
+"^api/public/donate/([^/]+)/check/$",
 "^api/public/email\\-confirm/([^/]+)/$",
 "^api/public/expense/([^/]+)/$",
 "^api/public/fee\\-proof/([^/]+)/$",

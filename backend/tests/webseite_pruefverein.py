@@ -11,6 +11,8 @@ import datetime
 
 from django.utils import timezone
 
+from finance.models import Account, Category
+from onlinepay.models import ProviderConfig
 from organizations.models import InstanceAddress, Organization
 from statutes.models import StatutePublication
 from website import style
@@ -622,6 +624,27 @@ def mitmachen(website: Website) -> None:
     rebuild(buchung)
 
 
+def spenden(website: Website) -> None:
+    """Online-Spenden eingerichtet: der Spendenaufruf bekommt den Knopf zur Spendenseite."""
+    club = website.organization
+    konto = Account.objects.create(
+        organization=club, name="Mollie", kind="bank", opening_date=datetime.date(2020, 1, 1)
+    )
+    kategorie = Category.objects.create(
+        organization=club, name="Spenden online", kind="income", donations=True
+    )
+    ProviderConfig.objects.create(
+        organization=club,
+        provider="mollie",
+        active=True,
+        check_ok=True,
+        account=konto,
+        donations=True,
+        donation_category=kategorie,
+        donation_key="pruefspende",
+    )
+
+
 def _daten_je_art(website: Website) -> dict[str, dict]:
     """Inhalt für jede Abschnittsart, mit allen Feldern."""
     from competitions.models import Competition
@@ -941,6 +964,7 @@ def fuelle(website: Website) -> Website:
     ergebnisse(website)
     inhalte(website)
     mitmachen(website)
+    spenden(website)
     abschnitte(website)
     menue(website)
     return website

@@ -14,7 +14,6 @@ import datetime
 import json
 from decimal import Decimal
 
-from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
@@ -26,7 +25,8 @@ from billing.models import Invoice, Payment
 from finance import services as finance_services
 from finance.models import Account, Booking, Category
 
-from . import providers
+from . import donations, providers
+from .common import credentials, hook_url
 from .models import OnlinePayment, ProviderConfig
 from .providers import ProviderError
 
@@ -48,18 +48,6 @@ def config_for(org) -> ProviderConfig | None:
     return ProviderConfig.objects.filter(organization=org).first()
 
 
-def credentials(cfg: ProviderConfig) -> dict:
-    try:
-        data = json.loads(cfg.credentials or "{}")
-    except ValueError:
-        return {}
-    return data if isinstance(data, dict) else {}
-
-
-def hook_url(cfg: ProviderConfig) -> str:
-    return f"{settings.FRONTEND_URL.rstrip('/')}/api/public/pay/hook/{cfg.hook_token}/"
-
-
 def config_data(org, cfg: ProviderConfig | None) -> dict:
     """Einstellungen für die Oberfläche. Geheime Felder nur als „hinterlegt“."""
     if cfg is None:
@@ -75,6 +63,9 @@ def config_data(org, cfg: ProviderConfig | None) -> dict:
             "stored": {},
             "values": {},
             "hook_url": "",
+            "donations": False,
+            "donation_category": None,
+            "donation_url": "",
         }
     creds = credentials(cfg)
     kind = providers.PROVIDERS.get(cfg.provider)
@@ -91,6 +82,9 @@ def config_data(org, cfg: ProviderConfig | None) -> dict:
         "stored": {f.name: bool(creds.get(f.name)) for f in fields},
         "values": {f.name: creds.get(f.name, "") for f in fields if not f.secret},
         "hook_url": hook_url(cfg),
+        "donations": cfg.donations,
+        "donation_category": cfg.donation_category_id,
+        "donation_url": donations.page_url(cfg) if donations.ready(cfg) else "",
     }
 
 
@@ -105,6 +99,18 @@ def choices(org) -> dict:
             {"id": c.pk, "name": c.name}
             for c in Category.objects.filter(organization=org, is_active=True)
             if c.allows("expense")
+        ],
+        # Spenden: Einnahme-Kategorien, Spenden-Kategorien zuerst
+        "donation_categories": [
+            {"id": c.pk, "name": c.name, "donations": c.donations}
+            for c in sorted(
+                (
+                    c
+                    for c in Category.objects.filter(organization=org, is_active=True)
+                    if c.allows("income")
+                ),
+                key=lambda c: (not c.donations, c.name),
+            )
         ],
     }
 
@@ -125,6 +131,17 @@ def _clean_category(org, value):
     if category is None or not category.allows("expense"):
         raise ValidationError(
             {"fee_category": gettext("Bitte eine Kategorie für Ausgaben wählen.")}
+        )
+    return category
+
+
+def _clean_income_category(org, value):
+    if value in (None, ""):
+        return None
+    category = Category.objects.filter(organization=org, is_active=True, pk=value).first()
+    if category is None or not category.allows("income"):
+        raise ValidationError(
+            {"donation_category": gettext("Bitte eine Kategorie für Einnahmen wählen.")}
         )
     return category
 
@@ -168,6 +185,14 @@ def save_config(org, user, data: dict) -> ProviderConfig:
         cfg.check_ok = False
         cfg.check_message = ""
         cfg.checked_at = None
+    if "donation_category" in data:
+        cfg.donation_category = _clean_income_category(org, data["donation_category"])
+    if "donations" in data:
+        cfg.donations = bool(data["donations"])
+    if cfg.donations and cfg.donation_category_id is None:
+        raise ValidationError(
+            {"donation_category": gettext("Bitte die Kategorie für Spenden wählen.")}
+        )
     if "active" in data:
         cfg.active = bool(data["active"])
     if cfg.active:
@@ -319,12 +344,30 @@ def sync(op: OnlinePayment) -> OnlinePayment:
 
 
 def _record_paid(op: OnlinePayment, cfg: ProviderConfig, state: providers.State) -> None:
-    invoice = op.invoice
     received = state.amount if state.amount is not None else op.amount
     op.status = OnlinePayment.Status.PAID
     op.paid_at = timezone.now()
     op.fee = state.fee
     today = timezone.localdate()
+    if op.kind == OnlinePayment.Kind.DONATION:
+        notes = donations.record_paid(op, cfg, received, today)
+    else:
+        notes = _record_invoice(op, cfg, received, today)
+    booked = op.payment_id or op.booking_id
+    if state.fee and booked and cfg.fee_category_id:
+        try:
+            with transaction.atomic():
+                op.fee_booking = _book_fee(op, cfg, today)
+        except ValidationError as err:
+            notes.append(
+                gettext("Gebühr nicht gebucht: {reason}").format(reason=" ".join(err.messages))
+            )
+    op.note = " ".join(notes)[:300]
+    op.save()
+
+
+def _record_invoice(op, cfg, received: Decimal, today) -> list[str]:
+    invoice = op.invoice
     invoice.refresh_from_db()
     pay = min(received, invoice.outstanding)
     notes = []
@@ -349,16 +392,7 @@ def _record_paid(op: OnlinePayment, cfg: ProviderConfig, state: providers.State)
                 "{amount} mehr erhalten als offen war; bitte erstatten oder verrechnen."
             ).format(amount=f"{received - pay:.2f} €".replace(".", ","))
         )
-    if state.fee and op.payment_id and cfg.fee_category_id:
-        try:
-            with transaction.atomic():
-                op.fee_booking = _book_fee(op, cfg, today)
-        except ValidationError as err:
-            notes.append(
-                gettext("Gebühr nicht gebucht: {reason}").format(reason=" ".join(err.messages))
-            )
-    op.note = " ".join(notes)[:300]
-    op.save()
+    return notes
 
 
 def _book_fee(op: OnlinePayment, cfg: ProviderConfig, date: datetime.date) -> Booking:
@@ -375,18 +409,25 @@ def _book_fee(op: OnlinePayment, cfg: ProviderConfig, date: datetime.date) -> Bo
         amount=op.fee,
         account=cfg.account,
         category=cfg.fee_category,
-        text=gettext("Gebühr {provider} zu {number}").format(
-            provider=label, number=op.invoice.display_number
-        )[:200],
+        text=gettext("Gebühr {provider} zu {number}").format(provider=label, number=_subject(op))[
+            :200
+        ],
         reference=op.external_id[:100],
         counterparty=label,
-        department=op.invoice.department,
-        project=op.invoice.project,
+        department=op.invoice.department if op.invoice_id else None,
+        project=op.invoice.project if op.invoice_id else None,
     )
     booking.full_clean(exclude=["organization", "created_by"])
     booking.save()
     finance_services.ensure_cash_ok([cfg.account], date)
     return booking
+
+
+def _subject(op: OnlinePayment) -> str:
+    """Rechnungsnummer oder „Spende“ für Texte und Listen."""
+    if op.invoice_id:
+        return op.invoice.display_number
+    return gettext("Spende")
 
 
 def sync_open(org, *, limit: int = HOOK_LIMIT) -> int:
@@ -423,11 +464,10 @@ def payment_rows(org, *, limit: int = 100) -> list[dict]:
     return [
         {
             "id": op.id,
+            "kind": op.kind,
             "invoice": op.invoice_id,
-            "invoice_number": op.invoice.display_number,
-            "recipient": (op.invoice.recipient_name or "").splitlines()[0]
-            if op.invoice.recipient_name
-            else "",
+            "invoice_number": _subject(op),
+            "recipient": _payer(op),
             "provider": op.provider,
             "amount": f"{op.amount:.2f}",
             "fee": f"{op.fee:.2f}" if op.fee is not None else None,
@@ -440,3 +480,10 @@ def payment_rows(org, *, limit: int = 100) -> list[dict]:
         }
         for op in rows
     ]
+
+
+def _payer(op: OnlinePayment) -> str:
+    if op.invoice_id:
+        name = op.invoice.recipient_name or ""
+        return name.splitlines()[0] if name else ""
+    return donations.donor(op).get("name", "")

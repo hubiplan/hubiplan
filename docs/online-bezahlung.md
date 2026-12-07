@@ -51,10 +51,28 @@ erstattet beim Anbieter). Nennt der Anbieter die Gebühr und ist eine Kategorie 
 eine eigene Ausgabe auf demselben Konto. Die Auszahlung des Anbieters ans Bankkonto ist eine
 Umbuchung.
 
+## Spenden über die Webseite
+
+`ProviderConfig.donations` mit `donation_category` (Einnahme) schaltet die öffentliche Spendenseite
+`/spenden/<donation_key>` ein (Kennung zufällig je Einheit). Sie ist nur erreichbar, wenn der
+Anbieter eingeschaltet und geprüft ist und ein Konto gewählt ist (`onlinepay.donations.ready`).
+Die Webseite nimmt selbst nichts an: Der Baustein `donation` bekommt `form_url` und zeigt den Knopf.
+
+- `GET /api/public/donate/<Kennung>/`: Verein, Anbieter, Testbetrieb, Grenzen (1 € bis 10.000 €),
+  Vorschläge, ob eine Zuwendungsbestätigung angefordert werden kann.
+- `POST /api/public/donate/<Kennung>/`: Betrag, Name, Anschrift, Wunsch nach Bestätigung, Notiz;
+  höchstens 10 je Adresse und Stunde. Legt `OnlinePayment` mit `kind=donation` an (Angaben des
+  Spenders verschlüsselt in `donor`) und antwortet mit der Bezahlseite.
+- `POST /api/public/donate/<Kennung>/check/` mit `token` (aus `?vorgang=` der Rückkehr): Stand.
+
+Bezahlt: Einnahme-Buchung auf dem Konto des Anbieters mit der Spenden-Kategorie, Gegenpartei der
+Name; mit Modul Zuwendungsbestätigungen zusätzlich eine Geldzuwendung (`finance.Donation`) mit
+Name, Anschrift und Buchung. Gebühr wie bei Rechnungen.
+
 ## Datenschutz und Übernahme
 
-Vorgänge enthalten keine Personendaten außer dem Verweis auf die Rechnung. Zeilenschutz je Einheit;
-ein Trigger prüft, dass die Rechnung zur selben Einheit gehört. Bei der Übernahme in eine andere
+Rechnungsvorgänge enthalten keine Personendaten außer dem Verweis auf die Rechnung; Spendenvorgänge Name, Anschrift und Notiz des Spenders verschlüsselt. Zeilenschutz je Einheit;
+ein Trigger prüft, dass eine Rechnung zur selben Einheit gehört. Bei der Übernahme in eine andere
 Instanz kommen Anbieter und Vorgänge nicht mit (Zugangsdaten neu einrichten; Zahlungen stehen an
 der Rechnung).
 

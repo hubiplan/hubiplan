@@ -19095,3 +19095,40 @@ msgstr "Participant"
 #: training/models.py
 msgid "fällt aus"
 msgstr "cancelled"
+
+#, python-brace-format
+msgid "Bitte einen Betrag zwischen {min} und {max} angeben."
+msgstr "Please enter an amount between {min} and {max}."
+
+msgid "Für die Zuwendungsbestätigung bitte die Anschrift angeben."
+msgstr "Please enter your address for the donation receipt."
+
+msgid "Spenden sind hier gerade nicht möglich."
+msgstr "Donations are currently not possible here."
+
+#, python-brace-format
+msgid "Spende an {org}"
+msgstr "Donation to {org}"
+
+msgid "Spende"
+msgstr "Donation"
+
+#, python-brace-format
+msgid "Spende nicht gebucht: {reason}"
+msgstr "Donation not booked: {reason}"
+
+msgid "Unbekannt"
+msgstr "Unknown"
+
+#, python-brace-format
+msgid "Online-Spende über {provider}"
+msgstr "Online donation via {provider}"
+
+msgid "Zuwendungsbestätigung gewünscht"
+msgstr "Donation receipt requested"
+
+msgid "Bitte eine Kategorie für Einnahmen wählen."
+msgstr "Please choose an income category."
+
+msgid "Bitte die Kategorie für Spenden wählen."
+msgstr "Please choose the category for donations."
