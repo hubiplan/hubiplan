@@ -16,6 +16,7 @@ import { useRange } from '../../components/charts/range.ts'
 import { formatDate, useQueryLoad } from '../../components/forms.ts'
 import { LoadError, Tabs } from '../../components/ui.tsx'
 import { MemberCensus } from './CensusPage.tsx'
+import { LsbReportCard } from './LsbReport.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { useTerms } from '../../org/terms.ts'
 import { HowTo } from '../../learning/Aids.tsx'
@@ -51,11 +52,14 @@ export function MembersDevelopmentPage({
       <PageHeader />
       <Tabs items={developmentTabs(path)} />
       {census ? (
-        <MemberCensus
-          scope={scope}
-          base={federation ? censusBase.federation(org.id) : censusBase.club(org.id)}
-          note={note}
-        />
+        <>
+          <MemberCensus
+            scope={scope}
+            base={federation ? censusBase.federation(org.id) : censusBase.club(org.id)}
+            note={note}
+          />
+          {!federation && <LsbReportCard />}
+        </>
       ) : (
         <MemberDevelopment
           scope={scope}

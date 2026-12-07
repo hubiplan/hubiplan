@@ -6,6 +6,9 @@ rechte: [members.view]
 routen: [/mitglieder/entwicklung/stichtag, /mitglieder/verbund/entwicklung/stichtag]
 stichworte:
   [
+    Landessportbund,
+    DOSB,
+    Fachverband,
     Stichtagsstatistik,
     Bestandserhebung,
     Sportbund,
@@ -26,3 +29,9 @@ Gezählt wird der Bestand nach den Austritten des Stichtags, wie unter Entwicklu
 Der Wohnort kommt aus der Anschrift in der Mitgliedsakte; gleiche Orte mit verschiedener Postleitzahl stehen in einer Zeile. Wer mehreren {pl_dat} angehört, zählt in jeder. Unter **Mitgliedsarten** lässt du zum Beispiel Fördermitglieder weg.
 
 Im Dachverband zählen nur Mitgliedschaften mit einer gemeldeten Mitgliedsart; statt {pl} stehen dort die Vereine.
+
+## Bestandsmeldung an den Landessportbund
+
+Darunter erstellst du die Datei für die jährliche Bestandserhebung. Viele Landessportbünde nehmen sie über die DOSB-Schnittstelle an: Mitglieder je Geburtsjahrgang und Geschlecht, einmal insgesamt und einmal je Fachverband. Trag die **Vereinsnummer beim Landessportbund** und den **Ansprechpartner** ein und gib jeder Abteilung den Code ihres Fachverbands. Den Code nennt dein Landessportbund. Ohne Abteilungen reicht der **Fachverband des Vereins (Code)**. Wähle den Stichtag (meist der 1. Januar) und lade die Datei mit **Datei für den Landessportbund** im Portal deines Landessportbunds hoch.
+
+Mitglieder ohne Geburtsdatum oder ohne Angabe zum Geschlecht passen in keine Zeile der Meldung. HUBIplan nennt sie als Hinweis, damit du sie vorher in der Mitgliedsakte nachträgst. Wer in zwei Abteilungen mit verschiedenem Fachverband ist, zählt bei beiden, insgesamt aber einmal.
