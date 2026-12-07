@@ -16,6 +16,8 @@ stichworte:
     Stripe,
     PayPal,
     credit card,
+    online donation,
+    donation page,
   ]
 ---
 
@@ -32,5 +34,11 @@ You also choose the **Account in the cash book** on which payments are received,
 Members then see the button **Pay online now** on open invoices. Once the payment has arrived at the provider, HUBIplan marks the invoice as paid and books the amount to the chosen account. If the provider states the fee right away (Stripe, PayPal), it is booked with the chosen category as a separate expense. Book the payout from the provider to your bank account as a transfer.
 
 **Online payments** lists the latest transactions with their status. **Check open ones now** asks the provider immediately; otherwise this happens every 15 minutes. If a payment arrives for an invoice that was already paid, a note is shown; refund the amount at the provider.
+
+## Donations via the website
+
+Under **Donations via the website** choose a **Category for donations** (an income category) and switch on **Accept donations via the website**. HUBIplan then provides its own donation page; its address is shown below. The **Call for donations** block on your website automatically shows the “Donate online” button leading there.
+
+On the donation page, donors choose an amount (€1 to €10,000), give their name and pay at the provider. Once the donation has arrived, HUBIplan books it as income with the chosen category on the provider's account. If the **Donation receipts** module is switched on, the donation also appears there; if you have entered an exemption notice, donors can request a donation receipt and then have to give their address. You issue the receipt as usual under donations. In the **Online payments** list, donations show “Donation” instead of an invoice number.
 
 Cancel bookings with receipts instead of deleting them. Imported bank statements are retained; ignore unwanted transactions. Archive used categories and create a new category for new assignments. Reminders retain their archived version.

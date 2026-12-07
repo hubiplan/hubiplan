@@ -36,9 +36,16 @@ export interface OnlinePaymentSettings {
   /** nicht geheime Felder (Client-ID, Umgebung) */
   values: Record<string, string>
   hook_url: string
+  /** Spenden über die Webseite annehmen */
+  donations: boolean
+  donation_category: number | null
+  /** Adresse der Spendenseite, sobald alles eingerichtet ist */
+  donation_url: string
   providers: ProviderInfo[]
   accounts: { id: number; name: string }[]
   fee_categories: { id: number; name: string }[]
+  /** Einnahme-Kategorien; Spenden-Kategorien zuerst */
+  donation_categories: { id: number; name: string; donations: boolean }[]
   can_edit: boolean
 }
 
@@ -48,13 +55,17 @@ export interface OnlinePaymentInput {
   account?: number | null
   fee_category?: number | null
   active?: boolean
+  donations?: boolean
+  donation_category?: number | null
 }
 
 export type OnlinePaymentStatus = 'open' | 'paid' | 'failed' | 'cancelled' | 'expired'
 
 export interface OnlinePaymentRow {
   id: number
-  invoice: number
+  kind: 'invoice' | 'donation'
+  invoice: number | null
+  /** Rechnungsnummer, bei Spenden „Spende“ */
   invoice_number: string
   recipient: string
   provider: ProviderId
@@ -112,4 +123,40 @@ export const portalPayApi = {
     api.post<PayCheck>(`/api/portal/${access}/invoices/${invoice}/pay/check/`, {}),
   /** zur Bezahlseite des Anbieters wechseln */
   go: (url: string) => window.location.assign(url),
+}
+
+/** Öffentliche Spendenseite /spenden/:key */
+export interface DonateInfo {
+  club: string
+  imprint_key: string
+  provider_label: string
+  test_mode: boolean
+  min: string
+  max: string
+  presets: string[]
+  /** Verein stellt Zuwendungsbestätigungen aus */
+  receipt: boolean
+}
+
+export interface DonateInput {
+  amount: string
+  name: string
+  address: string
+  receipt: boolean
+  note: string
+}
+
+export interface DonateCheck {
+  status: OnlinePaymentStatus
+  status_label: string
+  amount: string
+}
+
+const donateUrl = (key: string) => `/api/public/donate/${encodeURIComponent(key)}/`
+
+export const donateApi = {
+  info: (key: string) => api.get<DonateInfo>(donateUrl(key)),
+  start: (key: string, data: DonateInput) => api.post<{ url: string }>(donateUrl(key), data),
+  check: (key: string, token: string) =>
+    api.post<DonateCheck>(`${donateUrl(key)}check/`, { token }),
 }

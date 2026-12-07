@@ -20,6 +20,10 @@ def new_hook_token() -> str:
     return secrets.token_urlsafe(24)
 
 
+def new_public_key() -> str:
+    return secrets.token_urlsafe(9)
+
+
 class Provider(models.TextChoices):
     MOLLIE = "mollie", gettext_lazy("Mollie")
     STRIPE = "stripe", gettext_lazy("Stripe")
@@ -58,6 +62,17 @@ class ProviderConfig(models.Model):
     check_ok = models.BooleanField("Prüfung erfolgreich", default=False)
     check_message = models.CharField("Ergebnis der Prüfung", max_length=300, blank=True)
     hook_token = models.CharField(max_length=64, unique=True, default=new_hook_token)
+    # Spenden über die Webseite (öffentliche Spendenseite mit eigener Kennung)
+    donations = models.BooleanField("Spenden über die Webseite", default=False, db_default=False)
+    donation_category = models.ForeignKey(
+        "finance.Category",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name="Kategorie für Spenden",
+    )
+    donation_key = models.CharField(max_length=24, unique=True, default=new_public_key)
     updated_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
     )
@@ -82,8 +97,40 @@ class OnlinePayment(models.Model):
     organization = models.ForeignKey(
         "organizations.Organization", on_delete=models.CASCADE, related_name="+"
     )
+
+    class Kind(models.TextChoices):
+        INVOICE = "invoice", gettext_lazy("Rechnung")
+        DONATION = "donation", gettext_lazy("Spende")
+
+    kind = models.CharField(
+        "Art", max_length=10, choices=Kind.choices, default=Kind.INVOICE, db_default="invoice"
+    )
     invoice = models.ForeignKey(
-        "billing.Invoice", on_delete=models.CASCADE, related_name="online_payments"
+        "billing.Invoice",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="online_payments",
+    )
+    # Spende: Angaben der Spenderin oder des Spenders (JSON: name, address, receipt, note)
+    donor = EncryptedTextField("Angaben zur Spende", blank=True, default="")
+    # Kennung für die Rückkehr auf die öffentliche Spendenseite
+    public_token = models.CharField(max_length=32, blank=True, default="", db_default="")
+    booking = models.OneToOneField(
+        "finance.Booking",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name="Buchung der Spende",
+    )
+    donation = models.OneToOneField(
+        "finance.Donation",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name="Zuwendung",
     )
     provider = models.CharField("Anbieter", max_length=10, choices=Provider.choices)
     external_id = models.CharField("Kennung beim Anbieter", max_length=100)
@@ -126,6 +173,10 @@ class OnlinePayment(models.Model):
             ),
             models.CheckConstraint(
                 condition=models.Q(amount__gt=0), name="onlinepay_amount_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(kind="donation") | models.Q(invoice__isnull=False),
+                name="onlinepay_invoice_for_invoice",
             ),
         ]
 

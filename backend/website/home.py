@@ -25,6 +25,8 @@ from events import maps
 from events.models import Event, EventCategory
 from events.recurrence import occurrences
 from members.models import Membership
+from onlinepay import donations
+from onlinepay.models import ProviderConfig
 from places.models import Place
 
 from . import symbols
@@ -163,7 +165,8 @@ ARTEN: dict[str, Art] = {
         hinweis="Spendenzweck, Bankverbindung und auf Wunsch ein Fortschrittsbalken",
         felder=(
             "title, text (Markdown), holder, iban, bic, purpose, goal (Euro, ganze Zahl), raised "
-            "(Euro), label, url (https://…, z. B. Spendenseite)"
+            "(Euro), label, url (https://…, z. B. Spendenseite); sind Online-Spenden eingerichtet, "
+            "erscheint der Knopf „Online spenden“ von selbst"
         ),
     ),
     "hours": Art(
@@ -1748,8 +1751,15 @@ def _zeige_join(site, data: dict, title: str, images, known, event_entry) -> dic
     }
 
 
+def _online_spende(site) -> str:
+    """Adresse der Spendenseite in HUBIplan, wenn die Einheit Online-Spenden eingerichtet hat."""
+    cfg = ProviderConfig.objects.filter(organization=site.area).first()
+    return donations.page_url(cfg) if donations.ready(cfg) else ""
+
+
 def _zeige_donation(site, data: dict, title: str, images, known, event_entry) -> dict | None:
-    if not (title or data.get("text") or data.get("iban") or data.get("url")):
+    form_url = _online_spende(site)
+    if not (title or data.get("text") or data.get("iban") or data.get("url") or form_url):
         return None
     goal = data.get("goal")
     raised = data.get("raised")
@@ -1765,6 +1775,7 @@ def _zeige_donation(site, data: dict, title: str, images, known, event_entry) ->
         "percent": min(100, round(100 * (raised or 0) / goal)) if goal else None,
         "label": data.get("label") or "",
         "url": data.get("url") or "",
+        "form_url": form_url,
     }
 
 
