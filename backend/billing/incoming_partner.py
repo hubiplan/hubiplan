@@ -12,7 +12,8 @@ from __future__ import annotations
 
 import re
 
-from .models import BusinessPartner
+from partners.models import BusinessPartner
+from partners.services import next_number
 
 # Domains von Mailanbietern sagen nichts über den Absender
 FREEMAIL = {
@@ -117,8 +118,6 @@ def create_from(org, user, item, name: str) -> BusinessPartner:
     from django.utils import timezone
 
     from audit.log import record
-
-    from .partners import next_number
 
     details = {"name": name}
     if vat := str(item.data.get("seller_vat_id") or "").strip():

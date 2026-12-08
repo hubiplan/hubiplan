@@ -15,13 +15,8 @@ from django.utils import timezone
 
 from billing import einvoice_validator, einvoice_xml
 from billing.incoming_check import check_org
-from billing.models import (
-    BusinessPartner,
-    IncomingInvoice,
-    IncomingValidation,
-    Invoice,
-    InvoiceArtifact,
-)
+from partners.models import BusinessPartner
+from billing.models import IncomingInvoice, IncomingValidation, Invoice, InvoiceArtifact
 from core.tenancy import tenant_context
 from finance.models import Booking, Receipt, YearClosing
 from tests.vorrat.e_rechnung import zugferd_pdf

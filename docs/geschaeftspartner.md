@@ -35,6 +35,10 @@ Dachverbände und Untereinheiten mit eigenem Datenbereich.
 
 ## Schnittstelle
 
+Der Code liegt im Bereich `backend/partners/` (Stammdaten ohne eigenes Modul, vor Rechnungen in
+der Reihenfolge der Fachmodule). Tabellen (`billing_*`) und Pfade unter `/billing/` sind beim
+Umzug aus `billing` geblieben, damit Apps und Exportdateien weiter passen.
+
 `/api/orgs/<id>/billing/partners/`
 
 | Weg | Zweck |
@@ -44,7 +48,7 @@ Dachverbände und Untereinheiten mit eigenem Datenbereich.
 | `POST <pk>/merge/ {other}` | doppelten Eintrag übernehmen: Rechnungen, Buchungen, Bankzeilen, Quittungen, Zuwendungen, Vereinbarungen, Auftritte und Ansprechpartner wandern mit, Rollen und leere Angaben werden ergänzt |
 | `GET export/` | Excel mit allen Feldern, zweites Blatt „Ansprechpartner“ (Bank, Zahlungsziel, Standardkategorie, Künstlerkennzeichen nur mit Kassen- oder Beitragsrecht) |
 | `…/billing/partner-fields/` | Zusatzfelder anlegen, ändern, `usage/`, `archive/`, `restore/`, löschen (mit Werten nur `?mit_werten=1`); Bearbeitungsrecht für Geschäftspartner |
-| `POST import/` (`?probe=1`) | Excel wie der Export (Zusatzfelder ohne Wiederholung als Spalte mit ihrer Bezeichnung) (Spalten deutsch oder englisch, `billing/partner_excel.py`): bekannte Nummer aktualisiert (gefüllte Zellen), ohne Nummer mit bekanntem Namen übersprungen, sonst neu; Blatt mit „Partnernummer“ legt Ansprechpartner an oder aktualisiert sie (Name + Vorname). Mitglieder über Mitgliedsnummer oder eindeutigen Namen. Antwort `created`, `updated`, `skipped`, `contacts_created`, `contacts_updated`, `errors`; höchstens 2000 Zeilen je Blatt. `probe` läuft vollständig und rollt zurück |
+| `POST import/` (`?probe=1`) | Excel wie der Export (Zusatzfelder ohne Wiederholung als Spalte mit ihrer Bezeichnung) (Spalten deutsch oder englisch, `partners/excel.py`): bekannte Nummer aktualisiert (gefüllte Zellen), ohne Nummer mit bekanntem Namen übersprungen, sonst neu; Blatt mit „Partnernummer“ legt Ansprechpartner an oder aktualisiert sie (Name + Vorname). Mitglieder über Mitgliedsnummer oder eindeutigen Namen. Antwort `created`, `updated`, `skipped`, `contacts_created`, `contacts_updated`, `errors`; höchstens 2000 Zeilen je Blatt. `probe` läuft vollständig und rollt zurück |
 | `GET`, `PUT <pk>/fields/ {values}` | Zusatzfelder eines Partners lesen und speichern (Schlüssel: Feldnummer) |
 | `GET <pk>/turnover/` | Einnahmen/Ausgaben je Jahr ohne Stornos und Umbuchungen, letzte 10 Buchungen (Modul Finanzen, `finance.view`) |
 | `GET`, `POST suggestions/ {name, kind?, roles?}` | Bestand übernehmen: Freitexte, die mindestens zweimal ohne Partner im Kassenbuch stehen; POST legt den Partner an und verknüpft Buchungen und Bankzeilen mit genau diesem Namen (`finance.edit`) |

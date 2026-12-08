@@ -7,7 +7,7 @@ import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from openpyxl import load_workbook
 
-from billing.models import PartnerField, PartnerFieldValue
+from partners.models import PartnerField, PartnerFieldValue
 from core.tenancy import tenant_context
 from tests.vorrat.rls import as_app_role
 

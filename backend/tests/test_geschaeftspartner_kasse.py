@@ -5,7 +5,7 @@ from decimal import Decimal
 
 import pytest
 
-from billing.models import BusinessPartner
+from partners.models import BusinessPartner
 from core.tenancy import tenant_context
 from finance import artist_fees
 from finance.bank_import import partners_by_iban

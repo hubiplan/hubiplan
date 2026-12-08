@@ -12,9 +12,9 @@ from rest_framework.views import APIView
 from audit.log import record
 from customfields.views import FieldDefinitionViewSet
 
+from .fields import PartnerFieldSerializer, active_fields, save_values
 from .models import BusinessPartner, PartnerField, PartnerFieldValue
-from .partner_fields import PartnerFieldSerializer, active_fields, save_values
-from .partners import PartnerAccess
+from .services import PartnerAccess
 
 
 class PartnerFieldViewSet(PartnerAccess, FieldDefinitionViewSet):

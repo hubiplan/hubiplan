@@ -7,7 +7,7 @@ import uuid
 import pytest
 from django.utils import timezone
 
-from billing.models import BusinessPartner
+from partners.models import BusinessPartner
 from core.tenancy import tenant_context
 from music.models import PerformanceAccount
 from tests.vorrat.music import JSON, c, club, music  # noqa: F401

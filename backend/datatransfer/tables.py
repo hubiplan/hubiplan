@@ -72,12 +72,12 @@ MODULE_MODELS = (
     "billing.SizeRate",
     "billing.WorkHourRule",
     "billing.FeeRun",
-    "billing.BusinessPartner",
-    "billing.PartnerField",
-    "billing.PartnerFieldValue",
-    "billing.PartnerContact",
-    "billing.PartnerAgreement",
-    "billing.PartnerDocument",
+    "partners.BusinessPartner",
+    "partners.PartnerField",
+    "partners.PartnerFieldValue",
+    "partners.PartnerContact",
+    "partners.PartnerAgreement",
+    "partners.PartnerDocument",
     "billing.Invoice",
     "billing.InvoiceArtifact",
     "billing.InvoiceHybridArtifact",
@@ -435,6 +435,37 @@ DEPARTMENT_IMPORT_PERMISSIONS = {
     "todos": "todos.edit",
     "documents": "docs.edit",
 }
+
+
+# Umgezogene Modelle: ältere Exportdateien nennen sie noch mit dem früheren Bereich
+MOVED_TABLES = {
+    f"billing.{name}": f"partners.{name}"
+    for name in (
+        "businesspartner",
+        "partnercontact",
+        "partnerfield",
+        "partnerfieldvalue",
+        "partneragreement",
+        "partnerdocument",
+    )
+}
+
+
+def rename_moved_tables(doc) -> None:
+    """In allen ``tables``/``workspace_tables`` der Datei frühere Namen umstellen."""
+    if isinstance(doc, list):
+        for item in doc:
+            rename_moved_tables(item)
+        return
+    if not isinstance(doc, dict):
+        return
+    for key, value in list(doc.items()):
+        if key in ("tables", "workspace_tables") and isinstance(value, dict):
+            for old, new in MOVED_TABLES.items():
+                for name in [k for k in value if k.lower() == old]:
+                    value[new] = value.pop(name)
+        elif isinstance(value, (dict, list)):
+            rename_moved_tables(value)
 
 
 def department_field(model):

@@ -18,7 +18,7 @@ from django.test import Client
 from django.utils import timezone
 
 from audit.models import AuditEntry
-from billing.models import BusinessPartner
+from partners.models import BusinessPartner
 from cards.models import MemberCard
 from circulars.models import Circular
 from competitions.models import Competition, Score, Scoring, Starter

@@ -11,7 +11,7 @@ class MusicConfig(AppConfig):
         finance_export.register()
         loeschung.register()
         retention.register()
-        from billing import partners
+        from partners import services as partners
 
         from .models import Performance
 

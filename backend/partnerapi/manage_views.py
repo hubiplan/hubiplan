@@ -22,7 +22,7 @@ from access.catalog import API_MANAGE
 from access.modules import module_on
 from accounts import step_up
 from audit.log import diff, record, snapshot
-from billing.models import BusinessPartner
+from partners.models import BusinessPartner
 from organizations.models import Department
 from website.services import in_tree_order
 

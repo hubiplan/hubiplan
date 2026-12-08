@@ -14,7 +14,7 @@ from django.db import migrations, models
 
 
 def renumber(apps, schema_editor):
-    from billing.partners import resolve_duplicate_numbers
+    from partners.services import resolve_duplicate_numbers
 
     resolve_duplicate_numbers()
 

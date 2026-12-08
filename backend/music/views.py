@@ -10,7 +10,7 @@ from rest_framework.response import Response
 
 from access.api_base import AuditMixin, OrgScopedMixin, revalidate
 from access.modules import module_on
-from billing.models import BusinessPartner
+from partners.models import BusinessPartner
 from events import services
 
 from .instrument_list import InstrumentField

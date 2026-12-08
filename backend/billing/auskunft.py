@@ -9,8 +9,9 @@ from django.db.models import Q
 from members import auskunft
 from members.auskunft import Anfrage, dump, row, rows
 from members.models import Membership
+from partners.models import BusinessPartner
 
-from .models import BusinessPartner, HouseholdPayer, Invoice, Mandate
+from .models import HouseholdPayer, Invoice, Mandate
 
 
 def _paid_households(membership: Membership) -> list[int]:

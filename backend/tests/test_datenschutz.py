@@ -6,7 +6,7 @@ import datetime
 import pytest
 from django.utils import timezone
 
-from billing.models import BusinessPartner, PartnerAgreement
+from partners.models import BusinessPartner, PartnerAgreement
 from core.tenancy import tenant_context
 
 from .factories import give_role, make_user

@@ -22,6 +22,7 @@ from finance import einvoice
 from finance.models import Booking, Category, Project
 from finance.services import lock_bank_sources
 from finance.views import FinanceMixin
+from partners.models import BusinessPartner
 
 from . import (
     einvoice_services,
@@ -33,13 +34,7 @@ from . import (
     incoming_partner,
 )
 from .einvoice_schema import CommercialInvoiceSerializer
-from .models import (
-    BusinessPartner,
-    IncomingInvoice,
-    IncomingMail,
-    IncomingValidation,
-    Invoice,
-)
+from .models import IncomingInvoice, IncomingMail, IncomingValidation, Invoice
 
 # Geschäftspartner: billing/partners.py (Konzept P1)
 from .sending import _as_drf

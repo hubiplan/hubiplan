@@ -10,7 +10,7 @@ from audit.log import diff, record, snapshot
 from finance.models import BankLine, Booking
 
 from .models import BusinessPartner
-from .partners import next_number
+from .services import next_number
 
 
 def _open_bookings(org):

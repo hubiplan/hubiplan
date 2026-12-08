@@ -109,6 +109,8 @@ FACHMODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
             "finance",
             "changes",
             "todos",
+            # Stammdaten wie Orte, ohne eigenes Modul; Kasse, Rechnungen und Musik verweisen darauf
+            "partners",
             "cards",
             "billing",
             # bezahlt Rechnungen beim Anbieter des Vereins und bucht die Zahlung

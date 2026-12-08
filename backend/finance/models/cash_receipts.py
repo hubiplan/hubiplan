@@ -41,7 +41,7 @@ class CashReceipt(Versioned):
     status = models.CharField("Status", max_length=10, choices=Status.choices, default=Status.DRAFT)
     counterparty_name = EncryptedCharField("Name der Gegenseite", max_length=200, strict=True)
     partner = models.ForeignKey(
-        "billing.BusinessPartner",
+        "partners.BusinessPartner",
         on_delete=models.SET_NULL,
         null=True,
         blank=True,

@@ -11,8 +11,7 @@ from core.encfields import (
 )
 from core.versioning import Versioned
 from members.models import Household
-
-from .partners import BusinessPartner
+from partners.models import BusinessPartner
 
 
 class HouseholdPayer(models.Model):

@@ -1,4 +1,7 @@
-"""Abrechnung: Geschäftspartner, Ansprechpersonen, Zusatzfelder, Vereinbarungen und Dokumente."""
+"""Geschäftspartner, Ansprechpersonen, Zusatzfelder, Vereinbarungen und Dokumente.
+
+Die Tabellen heißen weiter ``billing_*`` (``db_table``): Die Modelle sind ohne Datenänderung
+aus ``billing`` hierher umgezogen (partners/0001, billing/0047)."""
 
 from __future__ import annotations
 
@@ -114,6 +117,7 @@ class BusinessPartner(Versioned):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        db_table = "billing_businesspartner"
         ordering = ["pk"]
         verbose_name = gettext_lazy("Geschäftspartner")
         constraints = [
@@ -161,6 +165,7 @@ class PartnerContact(Versioned):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        db_table = "billing_partnercontact"
         ordering = ["-is_primary", "pk"]
         verbose_name = gettext_lazy("Ansprechpartner")
 
@@ -186,6 +191,7 @@ class PartnerField(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
+        db_table = "billing_partnerfield"
         verbose_name = gettext_lazy("Zusatzfeld für Geschäftspartner")
         ordering = ["sort_order", "label"]
         constraints = [
@@ -219,6 +225,7 @@ class PartnerFieldValue(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        db_table = "billing_partnerfieldvalue"
         verbose_name = gettext_lazy("Zusatzfeld-Wert eines Geschäftspartners")
         constraints = [
             models.UniqueConstraint(fields=["definition", "partner"], name="partnerfeldwert_einmal")
@@ -289,6 +296,7 @@ class PartnerAgreement(Versioned):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        db_table = "billing_partneragreement"
         ordering = ["-start", "pk"]
         verbose_name = gettext_lazy("Vereinbarung")
 
@@ -325,6 +333,7 @@ class PartnerDocument(models.Model):
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
+        db_table = "billing_partnerdocument"
         ordering = ["-uploaded_at", "pk"]
         verbose_name = gettext_lazy("Dokument zum Geschäftspartner")
 

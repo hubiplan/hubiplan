@@ -16,13 +16,14 @@ from accounts import (
     step_up_views,
 )
 from admission import urls as admission_urls
-from billing import agreements as partner_agreements
+from partners import agreements as partner_agreements
 from billing import company_portal_views as billing_company_portal_views
 from billing import dunning_views as billing_dunning_views
-from billing import einvoice_views, partner_field_views, partner_files
+from billing import einvoice_views
+from partners import field_views as partner_field_views, files as partner_files
 from billing import feerun_views as billing_feerun_views
 from billing import household_views as billing_household_views
-from billing import partner_views as partner_views_views
+from partners import views as partner_views_views
 from billing import portal_views as billing_portal_views
 from billing import rate_views as billing_rate_views
 from billing import received_views as billing_received_views

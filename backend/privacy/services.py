@@ -5,7 +5,7 @@ from __future__ import annotations
 from django.utils import timezone
 from django.utils.translation import gettext
 
-from billing.models import BusinessPartner, PartnerAgreement
+from partners.models import BusinessPartner, PartnerAgreement
 from organizations.models import Imprint
 
 from .catalog import DEFAULT_TOMS, suggestions

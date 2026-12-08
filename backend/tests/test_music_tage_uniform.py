@@ -10,7 +10,7 @@ import uuid
 import pytest
 from django.utils import timezone
 
-from billing.models import BusinessPartner
+from partners.models import BusinessPartner
 from core.tenancy import tenant_context
 from events.models import Event
 from finance.models import Project

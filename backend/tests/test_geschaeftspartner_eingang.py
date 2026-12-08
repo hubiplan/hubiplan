@@ -9,7 +9,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from billing import einvoice_validator
 from billing.incoming_check import check_org
 from billing.incoming_partner import known_sender
-from billing.models import BusinessPartner, PartnerContact
+from partners.models import BusinessPartner, PartnerContact
 from core.tenancy import tenant_context
 from finance.models import Booking
 from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401

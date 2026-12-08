@@ -136,7 +136,7 @@ class ApiAccess(models.Model):
 
     # Wer die Daten bekommt: ein Geschäftspartner der Einheit
     partner = models.ForeignKey(
-        "billing.BusinessPartner",
+        "partners.BusinessPartner",
         verbose_name="Empfänger (Geschäftspartner)",
         on_delete=models.SET_NULL,
         null=True,

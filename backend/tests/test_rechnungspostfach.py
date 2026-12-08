@@ -8,7 +8,8 @@ from django.utils import timezone
 
 from billing import incoming_mail
 from billing.incoming_mail import Result
-from billing.models import BusinessPartner, IncomingInvoice, IncomingMail, IncomingMailbox
+from partners.models import BusinessPartner
+from billing.models import IncomingInvoice, IncomingMail, IncomingMailbox
 from core import virenscan
 from core.tenancy import rls_bypass, set_rls, tenant_context
 from tests.vorrat.e_rechnung import simple_pdf, zugferd_pdf

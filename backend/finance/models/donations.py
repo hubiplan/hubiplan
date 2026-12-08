@@ -165,7 +165,7 @@ class Donation(Versioned):
         related_name="+",
     )
     partner = models.ForeignKey(
-        "billing.BusinessPartner",
+        "partners.BusinessPartner",
         on_delete=models.SET_NULL,
         null=True,
         blank=True,

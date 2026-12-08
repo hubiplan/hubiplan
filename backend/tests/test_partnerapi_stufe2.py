@@ -18,7 +18,7 @@ from django.core.cache import cache
 from django.test import Client
 from django.utils import timezone
 
-from billing.models import BusinessPartner
+from partners.models import BusinessPartner
 from core import safehttp
 from core.tenancy import rls_bypass, tenant_context
 from members.models import (

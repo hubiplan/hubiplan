@@ -401,7 +401,7 @@ class PartnerImport:
         )
 
     def partner_row(self, index: int, values: dict, next_number) -> None:
-        from .partners import PartnerSerializer
+        from .services import PartnerSerializer
 
         number = str(values.get("number", "")).strip()
         partner = self.by_number.get(number.casefold()) if number else None
@@ -457,7 +457,7 @@ class PartnerImport:
         return incoming, definitions
 
     def _save(self, serializer, partner, number, values, next_number, user):
-        from .partner_fields import save_values
+        from .fields import save_values
 
         created = partner is None
         if created:
@@ -498,7 +498,7 @@ class PartnerImport:
     # Ansprechpartner
 
     def contact_row(self, index: int, values: dict) -> None:
-        from .partners import PartnerContactSerializer
+        from .services import PartnerContactSerializer
 
         sheet = gettext("Ansprechpartner")
         number = str(values.get("partner_number", "")).strip()

@@ -285,7 +285,7 @@ class Performance(models.Model):
     )
     kind = models.ForeignKey(PerformanceKind, on_delete=models.PROTECT, null=True, blank=True)
     customer = models.ForeignKey(
-        "billing.BusinessPartner", on_delete=models.PROTECT, null=True, blank=True
+        "partners.BusinessPartner", on_delete=models.PROTECT, null=True, blank=True
     )
     meeting_at = models.DateTimeField(null=True, blank=True)
     meeting_place = models.CharField(max_length=300, blank=True)

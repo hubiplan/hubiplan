@@ -9,8 +9,8 @@ import pytest
 from django.db import IntegrityError, connection, transaction
 
 from audit.models import AuditEntry
-from billing.models import BusinessPartner
-from billing.partners import resolve_duplicate_numbers
+from partners.models import BusinessPartner
+from partners.services import resolve_duplicate_numbers
 from core.tenancy import rls_bypass
 
 pytestmark = pytest.mark.django_db

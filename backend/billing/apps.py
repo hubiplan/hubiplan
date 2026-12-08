@@ -9,7 +9,7 @@ class BillingConfig(AppConfig):
     def ready(self):
         from documents import speicher
 
-        speicher.register_usage("billing", "billing.PartnerDocument")
+        speicher.register_usage("billing", "partners.PartnerDocument")
         from . import (
             auskunft,
             finanzdaten,
@@ -37,6 +37,9 @@ class BillingConfig(AppConfig):
         from access import modules
 
         modules.register_store("billing", target=_settings, is_on=_setting_on)
+        from . import partner_refs
+
+        partner_refs.register()
         from . import locks
 
         # Festgeschriebene Rechnungen bleiben beim Rückgängigmachen (changes/tracking.py)

@@ -12,9 +12,9 @@ from core.encfields import (
     EncryptedJSONField,
 )
 from core.privatefiles import PrivateFileField, private_storage
+from partners.models import BusinessPartner
 
 from .invoices import electronic_file_path
-from .partners import BusinessPartner
 
 
 class IncomingMailbox(models.Model):
