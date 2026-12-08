@@ -54,7 +54,7 @@ GROUPS: tuple[Group, ...] = (
     Group("communication", gettext_noop("Kommunikation")),
     Group("website", gettext_noop("Webseite")),
     Group("finance", gettext_noop("Finanzen")),
-    Group("connections", gettext_noop("Anbindungen")),
+    Group("connections", gettext_noop("Zugänge und Anbindungen")),
 )
 
 MODULES: tuple[Module, ...] = (
@@ -66,15 +66,6 @@ MODULES: tuple[Module, ...] = (
         default=True,
         org_types=("federation", "club"),
         apps=("members",),
-    ),
-    Module(
-        "portal",
-        gettext_noop("Mitgliederbereich"),
-        "members",
-        gettext_noop("Mitglieder melden sich an und sehen ihre Daten, Termine und Rechnungen"),
-        default=True,
-        requires=("members",),
-        org_types=("club",),
     ),
     Module(
         "cards",
@@ -108,6 +99,17 @@ MODULES: tuple[Module, ...] = (
         apps=("qualifications",),
     ),
     Module(
+        "workhours",
+        gettext_noop("Arbeitsstunden"),
+        "members",
+        gettext_noop(
+            "Pflichtstunden je Mitgliedsart, geleistet aus Helferschichten; Ersatzbeitrag mit "
+            "Beiträgen und Rechnungen"
+        ),
+        requires=("members",),
+        org_types=("club",),
+    ),
+    Module(
         "honors",
         gettext_noop("Würden"),
         "members",
@@ -128,10 +130,10 @@ MODULES: tuple[Module, ...] = (
         gettext_noop("Anmeldungen"),
         "planning",
         gettext_noop(
-            "Verbindliche Anmeldung zu Terminen mit Teilnahmegebühr, Tarifen und Preisstufen, "
-            "Rechnung, Anmelde- und Zahlungsbestätigung"
+            "Verbindliche Anmeldung zu Terminen mit Platzgrenze und Anmeldebestätigung; "
+            "Teilnahmegebühr, Tarife und Rechnung mit Beiträgen und Rechnungen"
         ),
-        requires=("events", "billing"),
+        requires=("events",),
         org_types=("federation", "club"),
         apps=("registrations",),
     ),
@@ -252,22 +254,21 @@ MODULES: tuple[Module, ...] = (
         "shooting",
         gettext_noop("Schießsport"),
         "life",
-        gettext_noop("Schießscheiben mit Trefferbild und Fotoauswertung, Vogelschießen"),
-        requires=("competitions",),
+        gettext_noop(
+            "Schießbuch und Schießnachweis im Training, Schießscheiben mit Trefferbild und "
+            "Fotoauswertung, Vogelschießen"
+        ),
+        requires_any=("training", "competitions"),
         org_types=("federation", "club"),
     ),
     Module(
         "entries",
-        gettext_noop("Meldungen"),
+        gettext_noop("Ausschreibungen und Meldungen"),
         "life",
-        gettext_noop("Meldungen an Veranstalter zusammenstellen und abgeben"),
-        org_types=("federation", "club"),
-    ),
-    Module(
-        "calls",
-        gettext_noop("Ausschreibungen"),
-        "life",
-        gettext_noop("Ausschreibungen an Untereinheiten, Meldungen bestätigen"),
+        gettext_noop(
+            "Ausschreibungen an Untereinheiten und Meldungen bestätigen; Meldungen an "
+            "Veranstalter zusammenstellen und abgeben"
+        ),
         org_types=("federation", "club"),
     ),
     Module(
@@ -420,6 +421,15 @@ MODULES: tuple[Module, ...] = (
         "finance",
         gettext_noop("Beitragsläufe, Rechnungen, Mahnungen, Lastschrift"),
         default=True,
+    ),
+    Module(
+        "portal",
+        gettext_noop("Mitgliederbereich"),
+        "connections",
+        gettext_noop("Mitglieder melden sich an und sehen ihre Daten, Termine und Rechnungen"),
+        default=True,
+        requires=("members",),
+        org_types=("club",),
     ),
     Module(
         "mcp",
@@ -738,7 +748,7 @@ TEMPLATES: tuple[Template, ...] = (
         "federation",
         gettext_noop("Dachverband"),
         "federation",
-        add=("calls", "circulars"),
+        add=("entries", "circulars"),
     ),
 )
 
@@ -787,7 +797,7 @@ def templates() -> list[dict]:
 # Rundschreiben, Ausweisen, Ausschreibungen, Belegung, Ehrungen & Jubiläen, Würden,
 # Mitgliederbereich und Social Media als eigene Module; 3 = mit Chronik; 4 = mit Steuern &
 # Gemeinnützigkeit und Zuwendungsbestätigungen; 5 = mit Notenarchiv; 6 = mit Schießsport
-MODULES_SCHEMA = 6
+MODULES_SCHEMA = 7
 
 
 def upgrade_modules(
@@ -801,6 +811,7 @@ def upgrade_modules(
     has_chronicle: bool = False,
     has_tax: bool = False,
     has_donations: bool = False,
+    has_work_hours: bool = False,
 ):
     """Module aus einem älteren Stand so ergänzen, dass nichts verschwindet."""
     modules = set(ids or [])
@@ -828,6 +839,14 @@ def upgrade_modules(
         modules.add("scores")
     if schema < 6 and "competitions" in modules:
         modules.add("shooting")
+    if schema < 7:
+        # Ausschreibungen gehören zum Modul „Ausschreibungen und Meldungen“
+        if "calls" in modules:
+            modules.add("entries")
+        modules.discard("calls")
+        # Arbeitsstunden waren ein Teil von Beiträgen und Rechnungen
+        if has_work_hours and "members" in modules:
+            modules.add("workhours")
     return modules
 
 

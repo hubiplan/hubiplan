@@ -19945,3 +19945,46 @@ msgstr "Advances"
 
 msgid "Einreichen über einen persönlichen Link (ohne Zugang)"
 msgstr "Submit via a personal link (without an account)"
+
+msgid "Arbeitsstunden sind hier nicht eingeschaltet."
+msgstr "Work hours are not switched on here."
+
+msgid "Anmeldungen mit Gebühr sind gerade nicht möglich. Bitte wende dich an den Verein."
+msgstr "Registrations with a fee are not possible at the moment. Please contact the club."
+
+msgid "Zugänge und Anbindungen"
+msgstr "Access and connections"
+
+msgid "Ausschreibungen und Meldungen"
+msgstr "Calls and entries"
+
+msgid ""
+"Ausschreibungen an Untereinheiten und Meldungen bestätigen; Meldungen an "
+"Veranstalter zusammenstellen und abgeben"
+msgstr ""
+"Publish calls to sub-units and confirm entries; compile entries and submit "
+"them to organisers"
+
+msgid ""
+"Pflichtstunden je Mitgliedsart, geleistet aus Helferschichten; Ersatzbeitrag mit "
+"Beiträgen und Rechnungen"
+msgstr ""
+"Required hours per membership type, counted from helper shifts; substitute fee "
+"with fees and invoices"
+
+msgid ""
+"Verbindliche Anmeldung zu Terminen mit Platzgrenze und Anmeldebestätigung; "
+"Teilnahmegebühr, Tarife und Rechnung mit Beiträgen und Rechnungen"
+msgstr ""
+"Binding registration for events with a place limit and confirmation; "
+"participation fee, rates and invoice with fees and invoices"
+
+msgid ""
+"Schießbuch und Schießnachweis im Training, Schießscheiben mit Trefferbild und "
+"Fotoauswertung, Vogelschießen"
+msgstr ""
+"Shooting log and proof of shooting in training, targets with hit pattern and "
+"photo evaluation, bird shooting"
+
+msgid "Arbeitsstunden"
+msgstr "Work hours"

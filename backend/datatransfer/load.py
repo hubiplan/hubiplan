@@ -1156,6 +1156,7 @@ class Loader:
                 has_donations=bool(
                     tables.get("finance.donationsettings") or tables.get("finance.donation")
                 ),
+                has_work_hours=bool(tables.get("billing.workhourrule")),
             )
         )
         if not self.by_platform:

@@ -82,6 +82,8 @@ export interface WorkHourRow {
 
 export interface WorkHours {
   helpers_on: boolean
+  /** Ersatzbeitrag nur mit dem Modul Beiträge und Rechnungen */
+  billing_on?: boolean
   min_age: number | null
   max_age: number | null
   years: { year: number; label: string }[]

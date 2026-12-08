@@ -7517,6 +7517,7 @@
   "„{x}“ wird ausgeschaltet. Die Daten bleiben erhalten, öffentliche Teile gehen offline.": "“{x}” will be switched off. The data is kept; public parts go offline.",
   "Mit eingeschaltet: {x}.": "Also switched on: {x}.",
   "Mit ausgeschaltet: {x}.": "Also switched off: {x}.",
+  "Den Ersatzbeitrag berechnet der Beitragslauf nur mit dem Modul Beiträge und Rechnungen. Ohne dieses Modul zeigt die Übersicht nur Soll und geleistete Stunden.": "The fee run only charges the substitute fee with the fees and invoices module. Without it, the overview only shows required and completed hours.",
   "{x}: {n} Eintrag bleibt gespeichert.": {
     "one": "{x}: {n} entry is kept.",
     "other": "{x}: {n} entries are kept."

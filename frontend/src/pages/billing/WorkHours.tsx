@@ -36,6 +36,13 @@ export function WorkHoursCard({ orgId, canEdit }: { orgId: number; canEdit: bool
           <Link to="/einstellungen/module">{t('Module einstellen')}</Link>
         </Alert>
       )}
+      {data && data.billing_on === false && (
+        <Alert kind="info">
+          {t(
+            'Den Ersatzbeitrag berechnet der Beitragslauf nur mit dem Modul Beiträge und Rechnungen. Ohne dieses Modul zeigt die Übersicht nur Soll und geleistete Stunden.',
+          )}
+        </Alert>
+      )}
       {data && <WorkHoursForm orgId={orgId} data={data} canEdit={canEdit} onSaved={setData} />}
       {data?.helpers_on && data.rows.some((r) => r.hours) && (
         <BalanceTable orgId={orgId} years={data.years} />

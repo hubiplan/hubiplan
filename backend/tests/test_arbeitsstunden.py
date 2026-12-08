@@ -22,7 +22,7 @@ JSON = "application/json"
 
 @pytest.fixture
 def wclub(club, setup):
-    club.enabled_modules = [*club.enabled_modules, "events", "helpers"]
+    club.enabled_modules = [*club.enabled_modules, "events", "helpers", "workhours"]
     club.save()
     with rls_bypass(), tenant_context(club.pk):
         WorkHourRule.objects.create(

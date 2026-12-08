@@ -23,6 +23,7 @@ import { QualificationTypesPage } from './members/QualificationTypesPage.tsx'
 import { MemberListPage } from './members/MemberListPage.tsx'
 import { MemberPortalSettings, MemberDurationSettings } from './members/SetupPages.tsx'
 import { TransfersPage } from './members/TransfersPage.tsx'
+import { WorkHoursCard } from './billing/WorkHours.tsx'
 import { JubileesPage } from './members/JubileesPage.tsx'
 import { ImportPage } from './members/ImportPage.tsx'
 import { FederationMembersPage } from './members/FederationMembersPage.tsx'
@@ -224,6 +225,15 @@ function SetupArea() {
       {club && <Route path="antrag" element={page(t('Einrichtung'), <ApplicationSettings />)} />}
       {awards && (
         <Route path="jubilaeen" element={page(t('Einrichtung'), <MemberDurationSettings />)} />
+      )}
+      {club && org.modules.includes('workhours') && (
+        <Route
+          path="arbeitsstunden"
+          element={page(
+            t('Einrichtung'),
+            <WorkHoursCard orgId={org.id} canEdit={org.permissions.includes(PERM.membersEdit)} />,
+          )}
+        />
       )}
       {club && (
         <Route

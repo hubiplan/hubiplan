@@ -467,7 +467,7 @@ AREAS: tuple[Area, ...] = (
         gettext_noop("Ausschreibungen"),
         gettext_noop("Ausschreibungen an die Untereinheiten sehen"),
         gettext_noop("Ausschreibungen verwalten, Meldungen bestätigen"),
-        module="calls",
+        module="entries",
     ),
     Area(
         "peering",
