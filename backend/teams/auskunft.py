@@ -5,7 +5,7 @@ from __future__ import annotations
 from members import auskunft
 from members.auskunft import Anfrage, dump
 
-from .models import MatchReply, MatchSquad, TeamMember
+from .models import MatchReply, MatchScorer, MatchSquad, TeamMember
 
 
 def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
@@ -26,7 +26,7 @@ def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
                 )
             ]
         ),
-        # Spiele: Zu- und Absagen mit Bemerkung und wer geantwortet hat, Nominierungen
+        # Spiele: Zu- und Absagen mit Bemerkung und wer geantwortet hat, Nominierungen, Tore
         "spiele.json": dump(
             {
                 "antworten": [
@@ -52,6 +52,16 @@ def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
                         "position": s.position,
                     }
                     for s in MatchSquad.objects.filter(
+                        membership=anfrage.membership
+                    ).select_related("match__event")
+                ],
+                "tore": [
+                    {
+                        "spiel": s.match.event.title,
+                        "anpfiff": s.match.event.starts_at,
+                        "tore": s.goals,
+                    }
+                    for s in MatchScorer.objects.filter(
                         membership=anfrage.membership
                     ).select_related("match__event")
                 ],

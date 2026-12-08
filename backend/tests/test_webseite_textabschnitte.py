@@ -170,6 +170,7 @@ def test_auswahl_fuer_abschnitte(orgs, editor, api, site):
         "documents",
         "units",
         "competitions",
+        "teams",
         "live_facts",
     }
     assert isinstance(options["blocks"], dict) and "menu_items" in options
