@@ -228,11 +228,13 @@ def _pruefen(club, unit, membership, circular, cs, gone_cs):
             club,
         )
         # danach übersetzt access/0016 in Bereiche (mit Lesen für Termine und Dokumente);
-        # training/0002 gibt allen, die Termine sehen, auch das Lesen der Trainings
+        # training/0002 gibt allen, die Termine sehen, auch das Lesen der Trainings;
+        # teams/0002 gibt allen, die Trainings sehen, auch das Lesen der Mannschaften
         assert role.permissions == [
             "docs.view",
             "events.view",
             "members.view",
+            "teams.view",
             "todos.view",
             "training.view",
         ]

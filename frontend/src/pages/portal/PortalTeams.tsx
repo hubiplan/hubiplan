@@ -1,0 +1,89 @@
+// Meine Mannschaften im Mitgliederbereich: Mannschaften der laufenden und kommenden Saison mit
+// Trainingszeiten und Kader. Trainer, Co-Trainer und Betreuer pflegen hier den Kader.
+import { useMemo } from 'react'
+import { portalTeamsApi } from '../../api/teams.ts'
+import type { MemberInput, PortalTeam } from '../../api/teams.ts'
+import { formatDate, useLoad } from '../../components/forms.ts'
+import { EmptyState, LoadError, Loading } from '../../components/ui.tsx'
+import { t } from '../../i18n/index.ts'
+import { TeamRoster } from '../teams/TeamRoster.tsx'
+import { trainingText } from '../teams/teamText.ts'
+
+export function PortalTeams({ accessId }: { accessId: number }) {
+  const { data, error, reload } = useLoad(() => portalTeamsApi.list(accessId), [accessId])
+  if (error) return <LoadError message={error} onRetry={reload} />
+  if (!data) return <Loading />
+  if (data.teams.length === 0) {
+    return (
+      <EmptyState title={t('Keine Mannschaft')}>
+        {t('Du stehst gerade in keinem Kader. Das trägt dein Trainer oder der Verein ein.')}
+      </EmptyState>
+    )
+  }
+  return (
+    <div className="stack">
+      {data.teams.map((team) => (
+        <PortalTeamCard
+          key={team.id}
+          accessId={accessId}
+          team={team}
+          onChanged={() => void reload()}
+        />
+      ))}
+    </div>
+  )
+}
+
+function PortalTeamCard({
+  accessId,
+  team,
+  onChanged,
+}: {
+  accessId: number
+  team: PortalTeam
+  onChanged: () => void
+}) {
+  const actions = useMemo(
+    () => ({
+      search: (q: string) => portalTeamsApi.candidates(accessId, team.id, q),
+      add: (input: MemberInput) => portalTeamsApi.addMember(accessId, team.id, input),
+      update: (member: number, input: MemberInput) =>
+        portalTeamsApi.updateMember(accessId, team.id, member, input),
+      remove: (member: number) => portalTeamsApi.removeMember(accessId, team.id, member),
+    }),
+    [accessId, team.id],
+  )
+  const facts = [team.league, team.age_group].filter(Boolean)
+  return (
+    <section className="card stack-sm">
+      <h2>{team.name}</h2>
+      <p className="muted">
+        {[
+          ...facts,
+          t('Saison {from} – {to}', {
+            from: formatDate(team.season_start),
+            to: formatDate(team.season_end),
+          }),
+        ].join(' · ')}
+      </p>
+      {team.trainings.length > 0 && (
+        <div>
+          <h3>{t('Training')}</h3>
+          <ul className="plain-list">
+            {team.trainings.map((g) => (
+              <li key={g.id}>{trainingText(g)}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <h3>{t('Kader')}</h3>
+      <TeamRoster
+        members={team.members}
+        roles={team.roles}
+        canManage={team.can_manage}
+        actions={actions}
+        onChanged={onChanged}
+      />
+    </section>
+  )
+}

@@ -110,6 +110,8 @@ export const verein: (OrgHelp)[] = [
    "surveys.view": "Umfragen und Ergebnisse mit Namen sehen",
    "tabs.edit": "Striche eintragen und zurücknehmen, Artikel pflegen; abrechnen nur zusammen mit dem Recht für Rechnungen",
    "tabs.view": "Offene Verzehrkonten und Striche sehen",
+   "teams.edit": "Mannschaften anlegen, Kader pflegen und die nächste Saison vorbereiten",
+   "teams.view": "Mannschaften und Kader sehen",
    "theme.edit": "Erscheinungsbild ändern",
    "theme.view": "Farben, Logo und Designs sehen",
    "todos.edit": "Aufgaben mit anderen teilen",

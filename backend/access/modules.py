@@ -161,6 +161,17 @@ MODULES: tuple[Module, ...] = (
         org_types=("club",),
     ),
     Module(
+        "teams",
+        gettext_noop("Mannschaften"),
+        "planning",
+        gettext_noop(
+            "Mannschaften je Saison mit Kader, Trainern und Trainingszeiten; Trainer pflegen "
+            "ihren Kader im Mitgliederbereich"
+        ),
+        requires=("members", "events"),
+        org_types=("club",),
+    ),
+    Module(
         "punchcards",
         gettext_noop("Punktekarten"),
         "planning",

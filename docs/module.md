@@ -71,6 +71,7 @@ abschaltbar sind und welche eine neue Einheit bekommt.
 | | Helferdienste | `helpers` | aus | Termine |
 | | Fahrgemeinschaften ([fahrgemeinschaften.md](fahrgemeinschaften.md)) | `rides` | aus | Termine, Mitgliederbereich |
 | | Training und Anwesenheit | `training` | aus | Mitglieder |
+| | Mannschaften ([mannschaften.md](mannschaften.md)) | `teams` | aus | Mitglieder, Termine |
 | | Punktekarten | `punchcards` | aus | Training, Beiträge und Rechnungen |
 | | Aufgaben | `todos` | an | – |
 | | Fristenkalender | `obligations` | an | – |

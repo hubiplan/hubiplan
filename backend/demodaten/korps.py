@@ -86,6 +86,7 @@ from pinboard.models import Notice
 from pinboard.services import author_name
 from statutes.models import Kind, StatutePublication, StatuteVersion
 from statutes.seed import demo_pdf
+from teams.models import Team, TeamMember
 from todos.models import Todo, TodoShare
 from training import services as ts
 from training.models import Attendance, TrainingSession
@@ -269,6 +270,7 @@ def seed(password: str, reset: bool = False) -> dict:
     _pinboard(club)
     _orders(club)
     _training(club)
+    _teams(club)
     _meetings(club)
     _budget(club)
     return {"club": club, "created": created["count"]}
@@ -1604,6 +1606,41 @@ def _training(club) -> None:
                 organization=club, session=session, membership=membership, created_by=board
             )
             ts._shooting_from(session, attendance, board)
+
+
+def _teams(club) -> None:
+    """Zwei Mannschaften im Rundenwettkampf mit Kader (Modul Mannschaften)."""
+    if Team.objects.filter(organization=club).exists():
+        return
+    today = timezone.localdate()
+    year = today.year if today.month >= 9 else today.year - 1
+    pool = _current(club)[20:34]
+    for position, (name, short, league, players) in enumerate(
+        [
+            ("Luftgewehr 1", "LG 1", "Kreisoberliga", pool[0:5]),
+            ("Luftgewehr 2", "LG 2", "Kreisliga", pool[5:10]),
+        ]
+    ):
+        team = Team.objects.create(
+            organization=club,
+            name=name,
+            short_name=short,
+            sport="Sportschießen",
+            age_group="Schützenklasse",
+            gender=Team.Gender.MIXED,
+            league=league,
+            season_start=datetime.date(year, 9, 1),
+            season_end=datetime.date(year + 1, 8, 31),
+            position=position,
+            created_by=_board_user(),
+        )
+        for index, membership in enumerate(players):
+            TeamMember.objects.create(
+                organization=club,
+                team=team,
+                membership=membership,
+                role=TeamMember.Role.COACH if index == 0 else TeamMember.Role.PLAYER,
+            )
 
 
 def _meetings(club) -> None:

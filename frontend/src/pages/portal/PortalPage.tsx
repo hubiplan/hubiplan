@@ -9,6 +9,7 @@ import { PortalPinboard } from './PortalPinboard.tsx'
 import { PortalTraining } from './PortalTraining.tsx'
 import { PortalOrders } from './PortalOrders.tsx'
 import { PortalTabs } from './PortalTabs.tsx'
+import { PortalTeams } from './PortalTeams.tsx'
 import { PortalExpenses } from './PortalExpenses.tsx'
 import { PortalFeeProofs } from './PortalFeeProofs.tsx'
 import { PortalMeetings } from './PortalMeetings.tsx'
@@ -247,6 +248,16 @@ function PortalRoutes() {
           element={
             <PortalSection title={t('Verzehrkonto')}>
               <PortalTabs key={activePortal.id} accessId={activePortal.id} />
+            </PortalSection>
+          }
+        />
+      )}
+      {activePortal.teams_enabled && (
+        <Route
+          path="mannschaften"
+          element={
+            <PortalSection title={t('Mannschaften')}>
+              <PortalTeams key={activePortal.id} accessId={activePortal.id} />
             </PortalSection>
           }
         />

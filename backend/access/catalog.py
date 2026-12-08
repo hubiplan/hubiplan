@@ -378,6 +378,14 @@ AREAS: tuple[Area, ...] = (
         dept_label=gettext_noop("Training {gen}"),
     ),
     Area(
+        "teams",
+        gettext_noop("Mannschaften"),
+        gettext_noop("Mannschaften und Kader sehen"),
+        gettext_noop("Mannschaften anlegen, Kader pflegen und die nächste Saison vorbereiten"),
+        org_types=("club",),
+        module="teams",
+    ),
+    Area(
         "surveys",
         gettext_noop("Umfragen"),
         gettext_noop("Umfragen und Ergebnisse mit Namen sehen"),
