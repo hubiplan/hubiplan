@@ -2,6 +2,7 @@
 // Die Seitenleiste nennt die Punkte ohne „Mein/Meine“, Kacheln und Kontomenü mit dem
 // gleichen Wort (Ausweis, Termine, Rechnungen).
 import type { PortalEntry } from '../../api/portal.ts'
+import { portalKann } from '../../api/portal.ts'
 import { formatEuro } from '../../i18n/format.ts'
 import { t, tn } from '../../i18n/index.ts'
 
@@ -19,7 +20,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
   if (!entry) return []
   return [
     { to: '/mein-bereich', label: t('Übersicht'), account: t('Übersicht') },
-    ...(entry.todos_enabled !== false
+    ...(portalKann(entry, 'todos')
       ? [
           {
             to: '/mein-bereich/aufgaben',
@@ -31,7 +32,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
           },
         ]
       : []),
-    ...(entry.cards_enabled !== false
+    ...(portalKann(entry, 'cards')
       ? [
           {
             to: '/mein-bereich/ausweis',
@@ -45,7 +46,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
         ]
       : []),
     // Termine haben einen eigenen Menüpunkt, hier nur Kachel und Kontomenü
-    ...(entry.events_enabled
+    ...(portalKann(entry, 'events')
       ? [
           {
             to: '/termine',
@@ -54,7 +55,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
           },
         ]
       : []),
-    ...(entry.bookings_enabled
+    ...(portalKann(entry, 'bookings')
       ? [
           {
             to: '/mein-bereich/belegung',
@@ -63,7 +64,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
           },
         ]
       : []),
-    ...(entry.helpers_enabled
+    ...(portalKann(entry, 'helpers')
       ? [
           {
             to: '/mein-bereich/helferdienste',
@@ -76,7 +77,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
         ]
       : []),
     // Pinnwand: kurze Neuigkeiten statt Messenger-Gruppe (Lückenliste 20.11., A3)
-    ...(entry.pinboard_enabled
+    ...(portalKann(entry, 'pinboard')
       ? [
           {
             to: '/mein-bereich/pinnwand',
@@ -91,23 +92,25 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
         ]
       : []),
     // Training: Anwesenheit, Einchecken, Schießbuch (Lückenliste 20.11., B1)
-    ...(entry.training_enabled
+    ...(portalKann(entry, 'training')
       ? [
           {
             to: '/mein-bereich/training',
             label: t('Training'),
             tile: {
-              title: entry.shooting_log_enabled ? t('Training und Schießbuch') : t('Training'),
+              title: portalKann(entry, 'shooting_log')
+                ? t('Training und Schießbuch')
+                : t('Training'),
               text: entry.training_checkin
                 ? t('Einchecken ist offen')
-                : entry.shooting_log_enabled
+                : portalKann(entry, 'shooting_log')
                   ? t('Anwesenheit und Schießnachweis')
                   : t('Deine Anwesenheit bei Übungsabenden'),
             },
           },
         ]
       : []),
-    ...(entry.surveys_enabled
+    ...(portalKann(entry, 'surveys')
       ? [
           {
             to: '/mein-bereich/umfragen',
@@ -122,7 +125,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
         ]
       : []),
     // Sammelbestellungen: Vereinskleidung, Festschrift, Größenabfragen (Lückenliste 20.11., B4)
-    ...(entry.orders_enabled
+    ...(portalKann(entry, 'orders')
       ? [
           {
             to: '/mein-bereich/bestellungen',
@@ -137,7 +140,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
         ]
       : []),
     // Mannschaften: Kader und Trainingszeiten, Trainer pflegen den Kader
-    ...(entry.teams_enabled
+    ...(portalKann(entry, 'teams')
       ? [
           {
             to: '/mein-bereich/mannschaften',
@@ -156,7 +159,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
         ]
       : []),
     // Verzehrkonto: offener Betrag aus der Strichliste
-    ...(entry.tabs_enabled
+    ...(portalKann(entry, 'tabs')
       ? [
           {
             to: '/mein-bereich/verzehrkonto',
@@ -171,7 +174,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
           },
         ]
       : []),
-    ...(entry.expenses_enabled
+    ...(portalKann(entry, 'expenses')
       ? [
           {
             to: '/mein-bereich/auslagen',
@@ -185,7 +188,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
           },
         ]
       : []),
-    ...(entry.fee_proofs_enabled
+    ...(portalKann(entry, 'fee_proofs')
       ? [
           {
             to: '/mein-bereich/beitragsnachweise',
@@ -199,7 +202,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
           },
         ]
       : []),
-    ...(entry.meetings_enabled
+    ...(portalKann(entry, 'meetings')
       ? [
           {
             to: '/mein-bereich/versammlungen',
@@ -212,7 +215,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
         ]
       : []),
     // Meldungen und Ergebnisse auf einer Seite (Menüprüfung 2, N-09)
-    ...(entry.entries_enabled || entry.competitions_enabled
+    ...(portalKann(entry, 'entries') || portalKann(entry, 'results')
       ? [
           {
             to: '/mein-bereich/wettbewerbe',
@@ -251,7 +254,7 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
       tile: { title: t('Rechnungen'), text: t('Beiträge, offene Beträge und Lastschrift') },
       account: t('Meine Rechnungen'),
     },
-    ...(entry.circulars_enabled !== false
+    ...(portalKann(entry, 'circulars')
       ? [
           {
             to: '/mein-bereich/rundschreiben',

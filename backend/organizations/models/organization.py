@@ -220,7 +220,8 @@ class Organization(ShortNameMixin, FiscalYearFields, ThemeFields):
     photo_approval_required = models.BooleanField(
         "Fotos von Mitgliedern erst nach Freigabe anzeigen", default=False
     )
-    # Zugänge (Phase 2)
+    # Zugänge (Phase 2). member_portal_enabled ist nur ein Spiegel des Moduls „portal“
+    # (save hält beide gleich); gelesen wird das Modul (tests/test_modulnamen.py).
     member_portal_enabled = models.BooleanField(
         "Mitgliederbereich freigeschaltet",
         default=False,

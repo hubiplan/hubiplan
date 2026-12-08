@@ -10,6 +10,7 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import module_on
 from core.change_context import active
 from core.tenancy import rls_bypass
 
@@ -141,7 +142,7 @@ class PublicationView(TodoScopeMixin, APIView):
         return Response(
             {
                 "choices": choices(self.scope),
-                "enabled": self.org.member_portal_enabled and self.org.type == "club",
+                "enabled": module_on(self.org, "portal") and self.org.type == "club",
                 "active": bool(pub and pub.active),
                 "mode": pub.mode if pub else "assigned",
                 "following": bool(pub and pub.following),

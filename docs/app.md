@@ -81,8 +81,11 @@ Auf allen anderen Pfaden antwortet HUBIplan mit `401`. Ein `401` mit
 
 Jeder Zugang zum Mitgliederbereich (in `/api/me/contexts/` und `/api/app/v1/me/`) und jede
 Untereinheit nennt in `modules` die eingeschalteten Module (für Untereinheiten die dort
-wirksamen). Die einzelnen Schalter (`events_enabled`, `helpers_enabled` …) bleiben für ältere
-App-Stände; die App nutzt die Liste, wenn sie da ist.
+wirksamen). Was ein Zugang davon zeigen darf, steht in `kann` (z. B. `events`, `results`,
+`invoices`, `training`, `shooting_log`, `scores`, `company`): Der Server rechnet Modul,
+Einstellungen und Art des Zugangs (etwa Ansprechperson einer Firma) schon ein. Die App zeigt
+einen Bereich nur, wenn er in `kann` steht. Die einzelnen Schalter (`events_enabled`,
+`helpers_enabled` …) bleiben für ältere App-Stände und entfallen mit der übernächsten Fassung.
 
 Der Schlüssel verfällt
 - beim Abmelden des Geräts (`DELETE /api/app/v1/devices/<id>/`, auch im Browser),

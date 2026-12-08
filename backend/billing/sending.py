@@ -6,6 +6,7 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils import timezone
 from rest_framework import serializers
 
+from access.modules import module_on
 from organizations.addresses import base_url
 from outbox import mail
 
@@ -37,7 +38,7 @@ def send_invoice(invoice: Invoice) -> bool:
         f"über {pdf.euro(invoice.outstanding)}, zahlbar bis {invoice.due_date:%d.%m.%Y}.\n\n"
         f"Betreff: {invoice.subject}\n\n"
     )
-    if invoice.recipient_kind == Invoice.Recipient.MEMBER and org.member_portal_enabled:
+    if invoice.recipient_kind == Invoice.Recipient.MEMBER and module_on(org, "portal"):
         body += f"Im Mitgliederbereich sehen Sie Ihre Rechnungen jederzeit: {base_url(org)}\n\n"
     body += f"Viele Grüße\n{org.name}\n"
     attachments = [(pdf.filename(invoice), archived_pdf(invoice), "application/pdf")]

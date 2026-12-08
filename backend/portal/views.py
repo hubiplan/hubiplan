@@ -24,6 +24,7 @@ from access.catalog import (
     LOGINS_EDIT,
     LOGINS_VIEW,
 )
+from access.modules import module_on
 from accounts.models import User
 from accounts.self_service import request_email_change
 from audit.log import record
@@ -85,7 +86,7 @@ class MemberAccessView(_ClubMixin, APIView):
         return Response(
             {
                 "access": services.access_info(access),
-                "portal_enabled": self.org.member_portal_enabled,
+                "portal_enabled": module_on(self.org, "portal"),
                 "department_access_enabled": self.org.department_access_enabled,
             }
         )
@@ -93,7 +94,7 @@ class MemberAccessView(_ClubMixin, APIView):
     @transaction.atomic
     def post(self, request, org_id: int, pk: int):
         membership = self.get_membership()
-        if not (self.org.member_portal_enabled or self.org.department_access_enabled):
+        if not (module_on(self.org, "portal") or self.org.department_access_enabled):
             raise serializers.ValidationError(
                 fill(
                     "Bitte zuerst unter Einstellungen → Organisation den Mitgliederbereich "

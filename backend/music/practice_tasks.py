@@ -5,7 +5,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext
 
-from access.modules import modules_on
+from access.modules import module_on, modules_on
 from core.i18n import language_of
 from core.tenancy import rls_bypass, tenant_context
 from events import recurrence
@@ -33,7 +33,7 @@ def send_notice(invite, original, kind):
         not access
         or not invite.active
         or not invite.musician.active
-        or not invite.organization.member_portal_enabled
+        or not module_on(invite.organization, "portal")
         or not modules_on(invite.organization, "music", "events")
         or not invite.musician.membership.current_period()
     ):

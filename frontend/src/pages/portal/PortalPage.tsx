@@ -1,5 +1,6 @@
 // Mitgliederbereich nach Aufgaben: Ausweis, Rechnungen, Rundschreiben, eigene Daten.
 import { PageHeader } from '../../components/PageHeader.tsx'
+import { portalKann } from '../../api/portal.ts'
 import { PortalCirculars } from './PortalCirculars.tsx'
 import { PortalTodos } from './PortalTodos.tsx'
 import { PortalBookings } from './PortalBookings.tsx'
@@ -222,7 +223,7 @@ function PortalRoutes() {
           </PortalSection>
         }
       />
-      {activePortal.training_enabled && (
+      {portalKann(activePortal, 'training') && (
         <Route
           path="training"
           element={
@@ -232,7 +233,7 @@ function PortalRoutes() {
           }
         />
       )}
-      {activePortal.orders_enabled && (
+      {portalKann(activePortal, 'orders') && (
         <Route
           path="bestellungen"
           element={
@@ -242,7 +243,7 @@ function PortalRoutes() {
           }
         />
       )}
-      {activePortal.tabs_enabled && (
+      {portalKann(activePortal, 'tabs') && (
         <Route
           path="verzehrkonto"
           element={
@@ -252,7 +253,7 @@ function PortalRoutes() {
           }
         />
       )}
-      {activePortal.teams_enabled && (
+      {portalKann(activePortal, 'teams') && (
         <Route
           path="mannschaften"
           element={
@@ -262,7 +263,7 @@ function PortalRoutes() {
           }
         />
       )}
-      {activePortal.pinboard_enabled && (
+      {portalKann(activePortal, 'pinboard') && (
         <Route
           path="pinnwand"
           element={
@@ -280,7 +281,7 @@ function PortalRoutes() {
           </PortalSection>
         }
       />
-      {activePortal.expenses_enabled && (
+      {portalKann(activePortal, 'expenses') && (
         <Route
           path="auslagen"
           element={
@@ -290,7 +291,7 @@ function PortalRoutes() {
           }
         />
       )}
-      {activePortal.fee_proofs_enabled && (
+      {portalKann(activePortal, 'fee_proofs') && (
         <Route
           path="beitragsnachweise"
           element={
@@ -370,13 +371,13 @@ function PortalRoutes() {
         path="wettbewerbe"
         element={
           <PortalSection title={t('Wettbewerbe')}>
-            {activePortal.entries_enabled && (
+            {portalKann(activePortal, 'entries') && (
               <>
                 <h2>{t('Wofür bin ich gemeldet?')}</h2>
                 <PortalEntries key={activePortal.id} accessId={activePortal.id} />
               </>
             )}
-            {activePortal.competitions_enabled && (
+            {portalKann(activePortal, 'results') && (
               <>
                 <h2>{t('Meine Ergebnisse')}</h2>
                 <PortalResults key={`r${activePortal.id}`} accessId={activePortal.id} />

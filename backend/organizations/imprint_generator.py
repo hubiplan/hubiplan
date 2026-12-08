@@ -15,7 +15,7 @@ from urllib.parse import urlparse
 from django.conf import settings
 from django.utils import timezone
 
-from access.modules import EXTRA_BY_ID, active_modules, extra_on
+from access.modules import EXTRA_BY_ID, active_modules, extra_on, module_on
 from core.tenancy import rls_bypass
 
 from . import facts
@@ -260,7 +260,7 @@ def unit_privacy(org: Organization) -> str:
             "(Art. 6 Abs. 1 lit. b und f DSGVO). Wird ein Ansprechpartner entfernt, löschen "
             "wir seine Kontaktdaten sofort; sein Name bleibt nur in Belegen und Protokollen."
         )
-    if org.member_portal_enabled:
+    if module_on(org, "portal"):
         purposes.append(
             "Mitgliederbereich: Sie können Ihre Daten online einsehen und Änderungen melden "
             "(Art. 6 Abs. 1 lit. b DSGVO)"

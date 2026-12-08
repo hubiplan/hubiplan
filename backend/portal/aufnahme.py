@@ -12,7 +12,7 @@ from . import services
 
 
 def invite(org, membership, user) -> None:
-    if not (getattr(org, "member_portal_enabled", False) and module_on(org, "portal")):
+    if not (module_on(org, "portal")):
         return
     if membership.person.is_organization:
         return

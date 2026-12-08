@@ -9,8 +9,7 @@ const entry = (extra: Partial<PortalEntry> = {}) =>
     club_id: 7,
     club_name: 'TV Beispielhausen',
     first_name: 'Erika',
-    events_enabled: true,
-    pinboard_enabled: true,
+    kann: ['events', 'pinboard', 'todos', 'cards', 'circulars', 'docs'],
     ...extra,
   }) as PortalEntry
 
@@ -30,10 +29,7 @@ describe('Bereiche der Sicht „Mein Verein“', () => {
   })
 
   it('lässt leere Bereiche weg', () => {
-    const areas = memberAreas(
-      entry({ events_enabled: false, pinboard_enabled: false, circulars_enabled: false }),
-      false,
-    )
+    const areas = memberAreas(entry({ kann: ['todos', 'cards', 'docs'] }), false)
     expect(areas.map((a) => a.id)).toEqual(['start', 'ich'])
   })
 

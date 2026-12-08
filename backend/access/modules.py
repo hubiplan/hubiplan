@@ -38,6 +38,10 @@ class Module:
     requires_any: tuple[str, ...] = ()
     # Für welche Einheiten (Organization.type) es das Modul gibt
     org_types: tuple[str, ...] = ALL_TYPES
+    # Django-Bereiche, die ganz zu diesem Modul gehören: Ist das Modul aus, antwortet keiner
+    # ihrer Pfade (tests/test_modul_bereiche.py). Bereiche, die mehrere Module tragen (z. B.
+    # materials für Material und Räume), stehen bei keinem.
+    apps: tuple[str, ...] = ()
 
 
 GROUPS: tuple[Group, ...] = (
@@ -60,6 +64,7 @@ MODULES: tuple[Module, ...] = (
         gettext_noop("Mitgliederliste, Akten, Ämter, Änderungen und Wechsel, Import"),
         default=True,
         org_types=("federation", "club"),
+        apps=("members",),
     ),
     Module(
         "portal",
@@ -77,6 +82,7 @@ MODULES: tuple[Module, ...] = (
         gettext_noop("Ausweise mit QR-Code, Prüfseite und Wallet"),
         requires=("members",),
         org_types=("federation", "club"),
+        apps=("cards",),
     ),
     Module(
         "awards",
@@ -98,6 +104,7 @@ MODULES: tuple[Module, ...] = (
         default=True,
         requires=("members",),
         org_types=("federation", "club"),
+        apps=("qualifications",),
     ),
     Module(
         "honors",
@@ -105,6 +112,7 @@ MODULES: tuple[Module, ...] = (
         "members",
         gettext_noop("Würden wie König oder Prinz, Regentschaften und Königsliste"),
         org_types=("federation", "club"),
+        apps=("honors",),
     ),
     Module(
         "events",
@@ -112,6 +120,7 @@ MODULES: tuple[Module, ...] = (
         "planning",
         gettext_noop("Kalender mit Zu- und Absagen, Kalender-Abo und fremden Kalendern"),
         default=True,
+        apps=("events",),
     ),
     Module(
         "registrations",
@@ -123,6 +132,7 @@ MODULES: tuple[Module, ...] = (
         ),
         requires=("events", "billing"),
         org_types=("federation", "club"),
+        apps=("registrations",),
     ),
     Module(
         "meetings",
@@ -130,6 +140,7 @@ MODULES: tuple[Module, ...] = (
         "planning",
         gettext_noop("Tagesordnung, Einladung, Protokoll und Beschlussbuch"),
         requires=("events",),
+        apps=("meetings",),
     ),
     Module(
         "helpers",
@@ -137,6 +148,7 @@ MODULES: tuple[Module, ...] = (
         "planning",
         gettext_noop("Dienstpläne mit Schichten und Einteilung"),
         requires=("events",),
+        apps=("helpers",),
     ),
     Module(
         "rides",
@@ -159,6 +171,7 @@ MODULES: tuple[Module, ...] = (
         ),
         requires=("members",),
         org_types=("club",),
+        apps=("training",),
     ),
     Module(
         "teams",
@@ -170,6 +183,7 @@ MODULES: tuple[Module, ...] = (
         ),
         requires=("members", "events"),
         org_types=("club",),
+        apps=("teams",),
     ),
     Module(
         "punchcards",
@@ -188,6 +202,7 @@ MODULES: tuple[Module, ...] = (
         "planning",
         gettext_noop("Eigene und geteilte Aufgaben mit Frist und Erinnerung"),
         default=True,
+        apps=("todos",),
     ),
     Module(
         "obligations",
@@ -199,6 +214,7 @@ MODULES: tuple[Module, ...] = (
         ),
         default=True,
         org_types=("federation", "club"),
+        apps=("obligations",),
     ),
     Module(
         "material",
@@ -221,6 +237,7 @@ MODULES: tuple[Module, ...] = (
         gettext_noop("Buchungskalender und Anfragen für Material, Räume und Anlagen"),
         requires_any=("material", "infrastructure"),
         org_types=("federation", "club"),
+        apps=("bookings",),
     ),
     Module(
         "competitions",
@@ -228,6 +245,7 @@ MODULES: tuple[Module, ...] = (
         "life",
         gettext_noop("Wettbewerbe mit Wertungen, Ranglisten, Wanderpokalen und Urkunden"),
         org_types=("federation", "club"),
+        apps=("competitions",),
     ),
     Module(
         "shooting",
@@ -282,6 +300,7 @@ MODULES: tuple[Module, ...] = (
         ),
         default=True,
         org_types=("club",),
+        apps=("orders",),
     ),
     Module(
         "tabs",
@@ -293,6 +312,7 @@ MODULES: tuple[Module, ...] = (
         ),
         requires=("members", "billing"),
         org_types=("club",),
+        apps=("tabs",),
     ),
     Module(
         "circulars",
@@ -301,6 +321,7 @@ MODULES: tuple[Module, ...] = (
         gettext_noop("E-Mails, Serienbriefe und Briefe an Mitglieder"),
         default=True,
         org_types=("federation", "club"),
+        apps=("circulars",),
     ),
     Module(
         "pinboard",
@@ -311,6 +332,7 @@ MODULES: tuple[Module, ...] = (
         ),
         default=True,
         org_types=("club",),
+        apps=("pinboard",),
     ),
     Module(
         "surveys",
@@ -322,6 +344,7 @@ MODULES: tuple[Module, ...] = (
         ),
         default=True,
         org_types=("club",),
+        apps=("surveys",),
     ),
     Module(
         "docs",
@@ -330,6 +353,7 @@ MODULES: tuple[Module, ...] = (
         gettext_noop("Dokumentenablage mit Ordnern, Freigaben und Papierkorb"),
         default=True,
         org_types=("federation", "club"),
+        apps=("documents",),
     ),
     Module(
         "website",
@@ -350,6 +374,7 @@ MODULES: tuple[Module, ...] = (
         "finance",
         gettext_noop("Kassenbuch, Konten, Belege, Abschluss"),
         default=True,
+        apps=("finance",),
     ),
     Module(
         "tax",
@@ -386,6 +411,7 @@ MODULES: tuple[Module, ...] = (
         ),
         requires=("finance", "portal"),
         org_types=("club",),
+        apps=("expenses",),
     ),
     Module(
         "billing",
@@ -403,6 +429,7 @@ MODULES: tuple[Module, ...] = (
             "(nur mit dem Zusatzrecht und Zwei-Faktor-Anmeldung)"
         ),
         requires=("website",),
+        apps=("mcpserver",),
     ),
     Module(
         "api",
@@ -414,6 +441,7 @@ MODULES: tuple[Module, ...] = (
             "und Zwei-Faktor-Anmeldung)"
         ),
         org_types=("federation", "club"),
+        apps=("partnerapi",),
     ),
 )
 
@@ -424,6 +452,8 @@ UNIT_OWN_MODULES = frozenset({"finance", "billing", "website"})
 MODULE_BY_ID: dict[str, Module] = {m.id: m for m in MODULES}
 MODULE_IDS: tuple[str, ...] = tuple(m.id for m in MODULES)
 DEFAULT_IDS: tuple[str, ...] = tuple(m.id for m in MODULES if m.default)
+# Django-Bereich → Modul, dem er ganz gehört
+MODULE_OF_APP: dict[str, str] = {app: m.id for m in MODULES for app in m.apps}
 
 
 @dataclass(frozen=True)

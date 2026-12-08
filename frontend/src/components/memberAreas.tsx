@@ -2,6 +2,7 @@
 // Apps, Start, Termine, Neues und Ich, statt der Gliederung der Verwaltung. Die Seiten bleiben
 // dieselben wie unter „Mein Bereich“; hier steht nur, in welchem Bereich sie erscheinen.
 import type { ReactNode } from 'react'
+import { portalKann } from '../api/portal.ts'
 import type { PortalEntry } from '../api/portal.ts'
 import { portalNav } from '../pages/portal/sections.ts'
 import { t } from '../i18n/index.ts'
@@ -46,7 +47,7 @@ export function memberAreas(entry: PortalEntry, documents: boolean): MemberArea[
       id: 'termine',
       label: t('Termine'),
       icon: icon('M4 6.5h16v13.5H4zM4 10.5h16M8.5 4v4M15.5 4v4M8 14h2M14 14h2M8 17h2'),
-      links: entry.events_enabled ? [{ to: '/termine', label: t('Termine') }] : [],
+      links: portalKann(entry, 'events') ? [{ to: '/termine', label: t('Termine') }] : [],
     },
     {
       id: 'neues',

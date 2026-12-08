@@ -42,7 +42,7 @@ export interface OutboxSettings {
 
 export interface PortalEntry {
   id: number
-  /** für diese Untereinheit wirksame Module (ohne ausgeblendete) */
+  /** eingeschaltete Module */
   modules?: string[]
   club_id: number
   club_name: string
@@ -97,6 +97,16 @@ export interface PortalEntry {
   company?: boolean
   terms?: DeptTerms
   imprint_key?: string
+  /**
+   * Was die Person in diesem Zugang sieht (vom Server entschieden). Die Felder `…_enabled` oben
+   * sind nur noch für ältere App-Stände da; die Oberfläche liest `kann`.
+   */
+  kann?: string[]
+}
+
+/** Sieht die Person in diesem Zugang den Bereich? Einzige Quelle ist `kann`. */
+export function portalKann(entry: PortalEntry | null | undefined, name: string): boolean {
+  return !!entry?.kann?.includes(name)
 }
 
 export interface Contexts {

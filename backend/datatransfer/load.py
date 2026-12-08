@@ -36,7 +36,7 @@ from access.catalog import (
     codes_for,
 )
 from access.models import Role, RoleAssignment
-from access.modules import upgrade_modules
+from access.modules import module_on, upgrade_modules
 from access.permissions import permissions_in
 from accounts.invitations import send_invitation
 from accounts.models import User
@@ -1164,7 +1164,7 @@ class Loader:
             org.tax_areas_enabled = False
         # Der Mitgliederbereich folgt dem mitgelieferten Schalter des Vereins
         modules = sorted(set(modules) - {"portal"})
-        if org.type == Organization.Type.CLUB and org.member_portal_enabled:
+        if org.type == Organization.Type.CLUB and module_on(org, "portal"):
             modules = sorted({*modules, "portal"})
         org.enabled_modules = modules
         # Freigabe bleibt auf der Instanz: freigegeben ist, was eingeschaltet ist, dazu der

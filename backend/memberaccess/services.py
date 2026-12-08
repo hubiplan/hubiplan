@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from django.db.models import Q
 
 from access.catalog import effective_for
+from access.modules import module_on
 from accounts.mfa_policy import gate
 from core.tenancy import tenant_context
 from members.models import ContactPerson, DepartmentRoleHolder, Membership, today
@@ -105,7 +106,7 @@ def portal_accesses(user) -> list[PortalAccess]:
     return [
         a
         for a in accesses_of(user)
-        if a.organization.type == Organization.Type.CLUB and a.organization.member_portal_enabled
+        if a.organization.type == Organization.Type.CLUB and module_on(a.organization, "portal")
     ]
 
 
