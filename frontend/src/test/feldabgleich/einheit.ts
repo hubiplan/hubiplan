@@ -3450,7 +3450,7 @@ export const offen: (OpenTaskList)[] = [
 
 export const protokoll: (AuditPage)[] = [
  {
-  "count": 63,
+  "count": 64,
   "page": 1,
   "pages": 2,
   "results": [
@@ -3463,10 +3463,10 @@ export const protokoll: (AuditPage)[] = [
       "2027-12-08"
      ]
     },
-    "id": 188,
-    "object_repr": "Rollenzuordnung 119",
+    "id": 65,
+    "object_repr": "Rollenzuordnung 1",
     "object_type": "Rollenzuordnung",
-    "timestamp": "2026-12-08T09:23:50.525542+01:00",
+    "timestamp": "2026-12-08T12:09:28.230270+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3480,12 +3480,12 @@ export const protokoll: (AuditPage)[] = [
       "eigene"
      ]
     },
-    "id": 187,
+    "id": 64,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-08T09:23:50.333666+01:00",
+    "timestamp": "2026-12-08T12:09:27.723810+01:00",
     "undo": {
-     "change_set": "d502f9c7-20ca-4a2c-8d7a-4b397d772692",
+     "change_set": "e12fe581-8620-4d5d-8c4a-f4076bbcb8e1",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -3499,13 +3499,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Vorschaubild der Homepage": [
       "",
-      "homepages/83-20261208082350.jpg"
+      "homepages/3-20261208110927.jpg"
      ]
     },
-    "id": 186,
+    "id": 63,
     "object_repr": "Grenadierkorps",
     "object_type": "Korps",
-    "timestamp": "2026-12-08T09:23:50.278793+01:00",
+    "timestamp": "2026-12-08T12:09:27.659035+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3516,13 +3516,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Logo/Wappen für den Dunkelmodus": [
       "",
-      "logos/abteilungen/83-dunkel-20261208082350.png"
+      "logos/abteilungen/3-dunkel-20261208110927.png"
      ]
     },
-    "id": 185,
+    "id": 62,
     "object_repr": "Grenadierkorps",
     "object_type": "Korps",
-    "timestamp": "2026-12-08T09:23:50.231970+01:00",
+    "timestamp": "2026-12-08T12:09:27.607232+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3533,13 +3533,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Logo/Wappen": [
       "",
-      "logos/abteilungen/83-20261208082350.png"
+      "logos/abteilungen/3-20261208110927.png"
      ]
     },
-    "id": 184,
+    "id": 61,
     "object_repr": "Grenadierkorps",
     "object_type": "Korps",
-    "timestamp": "2026-12-08T09:23:50.171728+01:00",
+    "timestamp": "2026-12-08T12:09:27.547198+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3569,12 +3569,12 @@ export const protokoll: (AuditPage)[] = [
       ]
      ]
     },
-    "id": 183,
+    "id": 60,
     "object_repr": "Grenadierkorps",
     "object_type": "Korps",
-    "timestamp": "2026-12-08T09:23:50.074371+01:00",
+    "timestamp": "2026-12-08T12:09:27.449019+01:00",
     "undo": {
-     "change_set": "8ada56aa-960f-407d-bc43-f5bc765e9073",
+     "change_set": "ecfce60c-fa75-4cbf-a0f1-bd795dc6da45",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -3588,13 +3588,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Logo/Wappen für den Dunkelmodus": [
       "",
-      "logos/organisationen/82-dunkel-20261208082349.png"
+      "logos/organisationen/2-dunkel-20261208110927.png"
      ]
     },
-    "id": 182,
+    "id": 59,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-08T09:23:49.759362+01:00",
+    "timestamp": "2026-12-08T12:09:27.114905+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3605,13 +3605,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Logo/Wappen": [
       "",
-      "logos/organisationen/82-20261208082349.png"
+      "logos/organisationen/2-20261208110927.png"
      ]
     },
-    "id": 181,
+    "id": 58,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-08T09:23:49.698574+01:00",
+    "timestamp": "2026-12-08T12:09:27.061427+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3641,17 +3641,34 @@ export const protokoll: (AuditPage)[] = [
       ]
      ]
     },
-    "id": 180,
+    "id": 57,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-08T09:23:49.622064+01:00",
+    "timestamp": "2026-12-08T12:09:26.988778+01:00",
     "undo": {
-     "change_set": "fd8296a3-1c1b-4248-b9be-c603a44b5874",
+     "change_set": "e19488f1-267b-4d3c-8497-c658a7f31384",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
     },
     "user_email": "vorstand@sv-musterstadt.test",
+    "via": ""
+   },
+   {
+    "action": "create",
+    "action_label": "angelegt",
+    "changes": {
+     "Spiel": [
+      null,
+      "SV Beispielhausen – LG J"
+     ]
+    },
+    "id": 55,
+    "object_repr": "match 1",
+    "object_type": "match",
+    "timestamp": "2026-12-08T12:09:26.406360+01:00",
+    "undo": null,
+    "user_email": "",
     "via": ""
    },
    {
@@ -3667,10 +3684,10 @@ export const protokoll: (AuditPage)[] = [
       "Brief"
      ]
     },
-    "id": 178,
+    "id": 54,
     "object_repr": "Meldung Kreisvergleichsschießen",
     "object_type": "Meldung",
-    "timestamp": "2026-12-08T09:23:49.077317+01:00",
+    "timestamp": "2026-12-08T12:09:26.286700+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3689,7 +3706,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "Mitglied": [
       null,
-      313
+      31
      ],
      "Name": [
       null,
@@ -3705,21 +3722,21 @@ export const protokoll: (AuditPage)[] = [
      ],
      "block": [
       null,
-      6
+      3
      ],
      "entry": [
       null,
-      10
+      5
      ],
      "team": [
       null,
-      2
+      1
      ]
     },
-    "id": 177,
-    "object_repr": "gemeldete Person 2",
+    "id": 53,
+    "object_repr": "gemeldete Person 1",
     "object_type": "gemeldete Person",
-    "timestamp": "2026-12-08T09:23:48.976126+01:00",
+    "timestamp": "2026-12-08T12:09:26.181370+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3738,17 +3755,17 @@ export const protokoll: (AuditPage)[] = [
      ],
      "block": [
       null,
-      6
+      3
      ],
      "entry": [
       null,
-      10
+      5
      ]
     },
-    "id": 176,
+    "id": 52,
     "object_repr": "SV Musterstadt I",
     "object_type": "gemeldete Mannschaft",
-    "timestamp": "2026-12-08T09:23:48.925212+01:00",
+    "timestamp": "2026-12-08T12:09:26.123209+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3775,7 +3792,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "call": [
       null,
-      4
+      2
      ],
      "geändert seit der letzten Fassung": [
       null,
@@ -3786,10 +3803,10 @@ export const protokoll: (AuditPage)[] = [
       {}
      ]
     },
-    "id": 175,
+    "id": 51,
     "object_repr": "Meldung Kreisvergleichsschießen",
     "object_type": "Meldung",
-    "timestamp": "2026-12-08T09:23:48.911471+01:00",
+    "timestamp": "2026-12-08T12:09:26.106835+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3815,10 +3832,10 @@ export const protokoll: (AuditPage)[] = [
       }
      ]
     },
-    "id": 174,
+    "id": 50,
     "object_repr": "Mannschaften",
     "object_type": "Baustein der Ausschreibung",
-    "timestamp": "2026-12-08T09:23:48.879121+01:00",
+    "timestamp": "2026-12-08T12:09:26.069342+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3856,13 +3873,13 @@ export const protokoll: (AuditPage)[] = [
      ],
      "call": [
       null,
-      4
+      2
      ]
     },
-    "id": 173,
+    "id": 49,
     "object_repr": "Mannschaften",
     "object_type": "Baustein der Ausschreibung",
-    "timestamp": "2026-12-08T09:23:48.845070+01:00",
+    "timestamp": "2026-12-08T12:09:26.032036+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3940,10 +3957,10 @@ export const protokoll: (AuditPage)[] = [
       "ersatz"
      ]
     },
-    "id": 172,
+    "id": 48,
     "object_repr": "Kreisvergleichsschießen",
     "object_type": "Ausschreibung",
-    "timestamp": "2026-12-08T09:23:48.835885+01:00",
+    "timestamp": "2026-12-08T12:09:26.024081+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3954,25 +3971,25 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "created by": [
       null,
-      63
+      1
      ],
      "discount": [
       null,
-      2
+      1
      ],
      "membership": [
       null,
-      313
+      31
      ],
      "von": [
       null,
       "2015-01-01"
      ]
     },
-    "id": 171,
-    "object_repr": "discount assignment 2",
+    "id": 47,
+    "object_repr": "discount assignment 1",
     "object_type": "discount assignment",
-    "timestamp": "2026-12-08T09:23:48.638953+01:00",
+    "timestamp": "2026-12-08T12:09:25.629397+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4034,10 +4051,10 @@ export const protokoll: (AuditPage)[] = [
       1
      ]
     },
-    "id": 170,
+    "id": 46,
     "object_repr": "Studierende",
     "object_type": "Ermäßigung mit Nachweis",
-    "timestamp": "2026-12-08T09:23:48.592952+01:00",
+    "timestamp": "2026-12-08T12:09:25.601888+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4048,13 +4065,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Protokoll freigegeben": [
       null,
-      "1560e483fe1eee9da7fa2aec58cd2ae54ae0c8893a6b6d0346f68d2e0fe95f08"
+      "8f6fd9531d1a33d431b03b21d09509905961df8a802bc6e11e864178bb654e16"
      ]
     },
-    "id": 169,
-    "object_repr": "meeting 10",
+    "id": 45,
+    "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-08T09:23:48.318311+01:00",
+    "timestamp": "2026-12-08T12:09:25.396808+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4068,10 +4085,10 @@ export const protokoll: (AuditPage)[] = [
       "Vera Vorstand"
      ]
     },
-    "id": 168,
-    "object_repr": "meeting 10",
+    "id": 44,
+    "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-08T09:23:48.267163+01:00",
+    "timestamp": "2026-12-08T12:09:25.346765+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4085,10 +4102,10 @@ export const protokoll: (AuditPage)[] = [
       "Vera Vorstand"
      ]
     },
-    "id": 167,
-    "object_repr": "meeting 10",
+    "id": 43,
+    "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-08T09:23:48.233381+01:00",
+    "timestamp": "2026-12-08T12:09:25.313679+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4110,10 +4127,10 @@ export const protokoll: (AuditPage)[] = [
       3
      ]
     },
-    "id": 166,
-    "object_repr": "meeting 10",
+    "id": 42,
+    "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-08T09:23:48.196023+01:00",
+    "timestamp": "2026-12-08T12:09:25.282569+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4135,10 +4152,10 @@ export const protokoll: (AuditPage)[] = [
       "held"
      ]
     },
-    "id": 165,
-    "object_repr": "meeting 10",
+    "id": 41,
+    "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-08T09:23:48.158881+01:00",
+    "timestamp": "2026-12-08T12:09:25.244050+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4169,15 +4186,15 @@ export const protokoll: (AuditPage)[] = [
      ],
      "created by": [
       null,
-      63
+      1
      ],
      "event": [
       null,
-      45
+      21
      ],
      "kind": [
       null,
-      5
+      1
      ],
      "remote": [
       null,
@@ -4192,12 +4209,12 @@ export const protokoll: (AuditPage)[] = [
       1
      ]
     },
-    "id": 164,
-    "object_repr": "meeting 10",
+    "id": 40,
+    "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-08T09:23:48.113928+01:00",
+    "timestamp": "2026-12-08T12:09:25.199220+01:00",
     "undo": {
-     "change_set": "1f78ea05-7c42-412e-aec6-3cd2fbe660ce",
+     "change_set": "b5082a99-5139-4893-8f66-67dd64ae39c1",
      "is_undo": false,
      "reason": "Lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4214,12 +4231,12 @@ export const protokoll: (AuditPage)[] = [
       false
      ]
     },
-    "id": 163,
+    "id": 39,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-08T09:23:48.023695+01:00",
+    "timestamp": "2026-12-08T12:09:25.131332+01:00",
     "undo": {
-     "change_set": "224a2eda-3595-4b59-ac74-383c7fe5f1c2",
+     "change_set": "a0647cc4-98f4-466d-9368-bade3fb325e4",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4236,10 +4253,10 @@ export const protokoll: (AuditPage)[] = [
       "zurückgenommen"
      ]
     },
-    "id": 162,
-    "object_repr": "Kündigung 3",
+    "id": 38,
+    "object_repr": "Kündigung 1",
     "object_type": "Kündigung",
-    "timestamp": "2026-12-08T09:23:47.946869+01:00",
+    "timestamp": "2026-12-08T12:09:25.094632+01:00",
     "undo": null,
     "user_email": "major.jaeger@sv-musterstadt.test",
     "via": ""
@@ -4253,10 +4270,10 @@ export const protokoll: (AuditPage)[] = [
       "2027-12-31"
      ]
     },
-    "id": 161,
-    "object_repr": "Kündigung 3",
+    "id": 37,
+    "object_repr": "Kündigung 1",
     "object_type": "Kündigung",
-    "timestamp": "2026-12-08T09:23:47.917486+01:00",
+    "timestamp": "2026-12-08T12:09:25.073886+01:00",
     "undo": null,
     "user_email": "major.jaeger@sv-musterstadt.test",
     "via": ""
@@ -4270,12 +4287,12 @@ export const protokoll: (AuditPage)[] = [
       true
      ]
     },
-    "id": 160,
+    "id": 36,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-08T09:23:47.868383+01:00",
+    "timestamp": "2026-12-08T12:09:25.032291+01:00",
     "undo": {
-     "change_set": "a0b9b4ee-d445-4ab5-be3c-43274d220f23",
+     "change_set": "ac003f7a-e556-480a-a577-ffc1a6582ffe",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4292,10 +4309,10 @@ export const protokoll: (AuditPage)[] = [
       "212 E-Mails, 0 Briefe"
      ]
     },
-    "id": 159,
+    "id": 35,
     "object_repr": "Einladung zum Sommerfest",
     "object_type": "Rundschreiben",
-    "timestamp": "2026-12-08T09:23:47.606530+01:00",
+    "timestamp": "2026-12-08T12:09:24.846482+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4309,10 +4326,10 @@ export const protokoll: (AuditPage)[] = [
       "Einladung zum Sommerfest"
      ]
     },
-    "id": 158,
+    "id": 34,
     "object_repr": "Einladung zum Sommerfest",
     "object_type": "Rundschreiben",
-    "timestamp": "2026-12-08T09:23:44.863418+01:00",
+    "timestamp": "2026-12-08T12:09:24.033071+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4330,10 +4347,10 @@ export const protokoll: (AuditPage)[] = [
       2
      ]
     },
-    "id": 157,
-    "object_repr": "helper plan 4",
+    "id": 33,
+    "object_repr": "helper plan 2",
     "object_type": "helper plan",
-    "timestamp": "2026-12-08T09:23:44.777631+01:00",
+    "timestamp": "2026-12-08T12:09:23.977900+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4356,7 +4373,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "created by": [
       null,
-      63
+      1
      ],
      "max shifts": [
       null,
@@ -4383,10 +4400,10 @@ export const protokoll: (AuditPage)[] = [
       1
      ]
     },
-    "id": 156,
-    "object_repr": "helper plan 4",
+    "id": 32,
+    "object_repr": "helper plan 2",
     "object_type": "helper plan",
-    "timestamp": "2026-12-08T09:23:44.681318+01:00",
+    "timestamp": "2026-12-08T12:09:23.913555+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4400,12 +4417,12 @@ export const protokoll: (AuditPage)[] = [
       "40,00 € von Girokonto (2026-0061)"
      ]
     },
-    "id": 155,
-    "object_repr": "expense claim 2",
+    "id": 31,
+    "object_repr": "expense claim 1",
     "object_type": "expense claim",
-    "timestamp": "2026-12-08T09:23:44.442730+01:00",
+    "timestamp": "2026-12-08T12:09:23.756473+01:00",
     "undo": {
-     "change_set": "bbc9f30f-dc5a-4535-a4c3-eefc9d311cd0",
+     "change_set": "557e2911-5e9e-4f22-9e1e-842c28c5798b",
      "is_undo": false,
      "reason": "Betrifft Belege (Dateien).",
      "state": "blocked"
@@ -4422,10 +4439,10 @@ export const protokoll: (AuditPage)[] = [
       "MITGL-2031-1 (DE02 **** 2051)"
      ]
     },
-    "id": 154,
-    "object_repr": "SEPA-Mandat 2",
+    "id": 30,
+    "object_repr": "SEPA-Mandat 1",
     "object_type": "SEPA-Mandat",
-    "timestamp": "2026-12-08T09:23:43.653620+01:00",
+    "timestamp": "2026-12-08T12:09:23.021149+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4439,10 +4456,10 @@ export const protokoll: (AuditPage)[] = [
       "R2026-0001 festgeschrieben"
      ]
     },
-    "id": 153,
-    "object_repr": "Rechnung 2",
+    "id": 29,
+    "object_repr": "Rechnung 1",
     "object_type": "Rechnung",
-    "timestamp": "2026-12-08T09:23:43.580172+01:00",
+    "timestamp": "2026-12-08T12:09:22.974526+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4456,12 +4473,12 @@ export const protokoll: (AuditPage)[] = [
       "Entwurf für Mia Erdachtberg"
      ]
     },
-    "id": 152,
-    "object_repr": "Rechnung 2",
+    "id": 28,
+    "object_repr": "Rechnung 1",
     "object_type": "Rechnung",
-    "timestamp": "2026-12-08T09:23:43.474653+01:00",
+    "timestamp": "2026-12-08T12:09:22.896425+01:00",
     "undo": {
-     "change_set": "042c8fbf-d906-495a-ad20-6656f3025f9c",
+     "change_set": "c643d9ca-7b70-4f1f-80c4-6d296201c4e6",
      "is_undo": false,
      "reason": "",
      "state": "possible"
@@ -4478,12 +4495,12 @@ export const protokoll: (AuditPage)[] = [
       "update"
      ]
     },
-    "id": 151,
+    "id": 27,
     "object_repr": "Aufgabe",
     "object_type": "Aufgabe",
-    "timestamp": "2026-12-08T09:23:43.059486+01:00",
+    "timestamp": "2026-12-08T12:09:22.550495+01:00",
     "undo": {
-     "change_set": "1ab94d6c-73be-46fe-8975-6f8ec208f0f7",
+     "change_set": "1abf60bc-34e7-4c17-be72-a8a4134b41a8",
      "is_undo": false,
      "reason": "Freigaben lassen sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4501,17 +4518,17 @@ export const protokoll: (AuditPage)[] = [
      ],
      "edited at": [
       null,
-      "2026-12-08T08:23:42.125452+00:00"
+      "2026-12-08T11:09:21.722400+00:00"
      ],
      "version": [
       1,
       2
      ]
     },
-    "id": 150,
-    "object_repr": "notice 12",
+    "id": 26,
+    "object_repr": "notice 6",
     "object_type": "notice",
-    "timestamp": "2026-12-08T09:23:42.132132+01:00",
+    "timestamp": "2026-12-08T12:09:21.728997+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4534,7 +4551,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "created by": [
       null,
-      63
+      1
      ],
      "pinned": [
       null,
@@ -4549,10 +4566,10 @@ export const protokoll: (AuditPage)[] = [
       1
      ]
     },
-    "id": 149,
-    "object_repr": "notice 12",
+    "id": 25,
+    "object_repr": "notice 6",
     "object_type": "notice",
-    "timestamp": "2026-12-08T09:23:42.100230+01:00",
+    "timestamp": "2026-12-08T12:09:21.700461+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4583,15 +4600,15 @@ export const protokoll: (AuditPage)[] = [
      ],
      "created by": [
       null,
-      63
+      1
      ],
      "event": [
       null,
-      44
+      20
      ],
      "kind": [
       null,
-      5
+      1
      ],
      "remote": [
       null,
@@ -4606,12 +4623,12 @@ export const protokoll: (AuditPage)[] = [
       1
      ]
     },
-    "id": 148,
-    "object_repr": "meeting 9",
+    "id": 24,
+    "object_repr": "meeting 3",
     "object_type": "meeting",
-    "timestamp": "2026-12-08T09:23:42.009151+01:00",
+    "timestamp": "2026-12-08T12:09:21.637816+01:00",
     "undo": {
-     "change_set": "3e239d63-c1e5-4465-9bea-9cebcce11ac6",
+     "change_set": "53e3b287-8893-4211-a342-25d14ecae075",
      "is_undo": false,
      "reason": "Lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4628,10 +4645,10 @@ export const protokoll: (AuditPage)[] = [
       "läuft"
      ]
     },
-    "id": 147,
-    "object_repr": "survey 2",
+    "id": 23,
+    "object_repr": "survey 1",
     "object_type": "survey",
-    "timestamp": "2026-12-08T09:23:41.173417+01:00",
+    "timestamp": "2026-12-08T12:09:21.287336+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4646,7 +4663,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "Ende": [
       null,
-      "2026-12-15T09:23:40.430769+01:00"
+      "2026-12-15T12:09:20.765832+01:00"
      ],
      "Titel": [
       null,
@@ -4658,11 +4675,11 @@ export const protokoll: (AuditPage)[] = [
      ],
      "created by": [
       null,
-      63
+      1
      ],
      "event": [
       null,
-      26
+      2
      ],
      "filters": [
       null,
@@ -4693,10 +4710,10 @@ export const protokoll: (AuditPage)[] = [
       1
      ]
     },
-    "id": 146,
-    "object_repr": "survey 2",
+    "id": 22,
+    "object_repr": "survey 1",
     "object_type": "survey",
-    "timestamp": "2026-12-08T09:23:41.128031+01:00",
+    "timestamp": "2026-12-08T12:09:21.252604+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4710,10 +4727,10 @@ export const protokoll: (AuditPage)[] = [
       "freigegeben"
      ]
     },
-    "id": 145,
-    "object_repr": "Vereinsmitgliedschaft 313",
+    "id": 21,
+    "object_repr": "Vereinsmitgliedschaft 31",
     "object_type": "Mitgliedschaft",
-    "timestamp": "2026-12-08T09:23:41.061698+01:00",
+    "timestamp": "2026-12-08T12:09:21.203087+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4731,10 +4748,10 @@ export const protokoll: (AuditPage)[] = [
       "08.12.2026 (Mitglied, App)"
      ]
     },
-    "id": 144,
-    "object_repr": "Vereinsmitgliedschaft 313",
+    "id": 20,
+    "object_repr": "Vereinsmitgliedschaft 31",
     "object_type": "Mitgliedschaft",
-    "timestamp": "2026-12-08T09:23:41.015628+01:00",
+    "timestamp": "2026-12-08T12:09:21.168949+01:00",
     "undo": null,
     "user_email": "major.jaeger@sv-musterstadt.test",
     "via": ""
@@ -4748,10 +4765,10 @@ export const protokoll: (AuditPage)[] = [
       "Muster-Beispiel"
      ]
     },
-    "id": 143,
-    "object_repr": "Änderungsmeldung 2",
+    "id": 19,
+    "object_repr": "Änderungsmeldung 1",
     "object_type": "Datenänderung",
-    "timestamp": "2026-12-08T09:23:40.964369+01:00",
+    "timestamp": "2026-12-08T12:09:21.133192+01:00",
     "undo": null,
     "user_email": "major.jaeger@sv-musterstadt.test",
     "via": ""
@@ -4765,12 +4782,12 @@ export const protokoll: (AuditPage)[] = [
       "0123 456789"
      ]
     },
-    "id": 142,
-    "object_repr": "Vereinsmitgliedschaft 313",
+    "id": 18,
+    "object_repr": "Vereinsmitgliedschaft 31",
     "object_type": "Mitgliedschaft",
-    "timestamp": "2026-12-08T09:23:40.907247+01:00",
+    "timestamp": "2026-12-08T12:09:21.092090+01:00",
     "undo": {
-     "change_set": "195a8be2-7f39-42b7-ab2f-a3a7d0750bfd",
+     "change_set": "bd5ea80b-e258-4db1-8cff-c69d1aef0bbf",
      "is_undo": false,
      "reason": "",
      "state": "possible"
@@ -4787,12 +4804,12 @@ export const protokoll: (AuditPage)[] = [
       "Zusage"
      ]
     },
-    "id": 141,
+    "id": 17,
     "object_repr": "Generalversammlung",
     "object_type": "Termin",
-    "timestamp": "2026-12-08T09:23:40.724361+01:00",
+    "timestamp": "2026-12-08T12:09:20.966479+01:00",
     "undo": {
-     "change_set": "1856a5bf-edeb-4880-9f7a-4005bd0a0db8",
+     "change_set": "9db8246e-5116-4aa0-8c18-950d0930bef4",
      "is_undo": false,
      "reason": "",
      "state": "possible"
@@ -4809,12 +4826,12 @@ export const protokoll: (AuditPage)[] = [
       "Bezirksjugendtag (04.01.2027)"
      ]
     },
-    "id": 140,
+    "id": 16,
     "object_repr": "Bezirksverband",
     "object_type": "Fremder Kalender",
-    "timestamp": "2026-12-08T09:23:40.312387+01:00",
+    "timestamp": "2026-12-08T12:09:20.650415+01:00",
     "undo": {
-     "change_set": "9e800485-c72f-4732-816e-166cc17b6297",
+     "change_set": "2c63190b-7d1a-4bd3-a58f-c9bf371a7c7c",
      "is_undo": false,
      "reason": "",
      "state": "possible"
@@ -4836,7 +4853,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "Kategorie": [
       null,
-      7
+      2
      ],
      "Name": [
       null,
@@ -4851,34 +4868,12 @@ export const protokoll: (AuditPage)[] = [
       false
      ]
     },
-    "id": 139,
+    "id": 15,
     "object_repr": "Bezirksverband",
     "object_type": "Fremder Kalender",
-    "timestamp": "2026-12-08T09:23:40.022848+01:00",
+    "timestamp": "2026-12-08T12:09:20.429716+01:00",
     "undo": {
-     "change_set": "57616bb4-1e3a-4ddd-beda-b6ea6eab28f1",
-     "is_undo": false,
-     "reason": "",
-     "state": "possible"
-    },
-    "user_email": "vorstand@sv-musterstadt.test",
-    "via": ""
-   },
-   {
-    "action": "update",
-    "action_label": "geändert",
-    "changes": {
-     "Kalender öffentlich": [
-      false,
-      true
-     ]
-    },
-    "id": 138,
-    "object_repr": "Kalender öffentlich: False",
-    "object_type": "Öffentlicher Kalender",
-    "timestamp": "2026-12-08T09:23:39.956910+01:00",
-    "undo": {
-     "change_set": "300e3e96-dc07-44c5-850d-b05dea9801d9",
+     "change_set": "34513536-dd73-4f3b-8b79-6ff7deb4bfe6",
      "is_undo": false,
      "reason": "",
      "state": "possible"
