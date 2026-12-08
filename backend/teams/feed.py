@@ -41,7 +41,6 @@ from .models import Match, MatchChange, Team
 
 log = logging.getLogger(__name__)
 
-PURPOSE = "kalender"
 # Höchstens so viele neue Spiele je Abruf (ein Vereinskalender statt Mannschaftskalender)
 MAX_NEW = 120
 
@@ -161,13 +160,13 @@ def check_url(raw) -> str:
 
 def set_url(team: Team, url: str) -> None:
     url = (url or "").strip()
-    team.feed_url = encrypt(url, purpose=PURPOSE) if url else ""
+    team.feed_url = encrypt(url, purpose="kalender") if url else ""
     team.feed_error = ""
     team.feed_synced_at = None
 
 
 def url_of(team: Team) -> str:
-    return decrypt(team.feed_url, purpose=PURPOSE) if team.feed_url else ""
+    return decrypt(team.feed_url, purpose="kalender") if team.feed_url else ""
 
 
 # --- Abgleich ---

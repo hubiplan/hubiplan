@@ -443,7 +443,8 @@ CELERY_BEAT_SCHEDULE = {
     },
     "spielplaene-abrufen": {
         "task": "teams.tasks.sync_feeds",
-        "schedule": 6 * 60 * 60,  # alle sechs Stunden
+        # alle sechs Stunden zu festen Uhrzeiten (ein Intervall begänne bei jedem Ausrollen neu)
+        "schedule": crontab(minute=35, hour="2,8,14,20"),
     },
     "spiele-bemerkungen-loeschen": {
         "task": "teams.tasks.purge_reply_notes",
