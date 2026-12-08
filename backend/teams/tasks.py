@@ -2,6 +2,8 @@
 
 from celery import shared_task
 
+from core.tenancy import rls_bypass
+
 from . import notify
 
 
@@ -20,8 +22,6 @@ def send_match_requests() -> int:
 @shared_task
 def purge_reply_notes() -> int:
     """Täglich: Bemerkungen zu Zu- und Absagen nach Saisonende löschen (Datensparsamkeit)."""
-    from core.tenancy import rls_bypass
-
     from .models import MatchReply
     from .services import today
 

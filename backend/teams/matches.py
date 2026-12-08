@@ -20,6 +20,7 @@ from rest_framework.exceptions import APIException, ValidationError
 
 from audit.log import diff, record, snapshot
 from events.models import Event
+from events.services import register_visibility
 from qualifications.models import Qualification
 
 from .models import STAFF, Match, MatchReply, MatchSquad, Team, TeamMember
@@ -594,3 +595,8 @@ def open_matches(membership_id: int) -> list[int]:
         .values_list("pk", flat=True)
         .distinct()
     )
+
+
+def register() -> None:
+    """Termine „nur Mannschaft“ sieht der Kader (``events.services.register_visibility``)."""
+    register_visibility(visible)
