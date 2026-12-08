@@ -28,6 +28,7 @@ from members.models import Membership
 from onlinepay import donations
 from onlinepay.models import ProviderConfig
 from places.models import Place
+from teams import public as teams_public
 
 from . import symbols
 
@@ -227,6 +228,16 @@ ARTEN: dict[str, Art] = {
         "Ergebnisse eines Wettbewerbs",
         hinweis="Sieger und Stand eines bestimmten Wettbewerbs",
         felder="title, competition (Nummer aus auswahl.competitions), days (Frist)",
+    ),
+    "team": Art(
+        "Mannschaft",
+        hinweis="Liga, Trainingszeiten, nächste Spiele und letzte Ergebnisse einer Mannschaft",
+        felder="title, team (Nummer aus auswahl.teams)",
+    ),
+    "matches": Art(
+        "Spiele am Wochenende",
+        hinweis="alle Spiele der Mannschaften von Freitag bis Sonntag, mit Ergebnis",
+        felder="title",
     ),
     "albums": Art(
         "Galerie-Übersicht",
@@ -1065,6 +1076,14 @@ def _pruefe_competition(data: dict, refs: dict, title: str) -> dict:
     }
 
 
+def _pruefe_team(data: dict, refs: dict, title: str) -> dict:
+    return {"title": title, "team": _ref(data.get("team"), refs["teams"])}
+
+
+def _pruefe_matches(data: dict, refs: dict, title: str) -> dict:
+    return {"title": title}
+
+
 def _pruefe_albums(data: dict, refs: dict, title: str) -> dict:
     count = data.get("count")
     return {
@@ -1160,6 +1179,7 @@ def references(website) -> dict:
         "roles": set(site.own_roles().filter(on_website=True).values_list("pk", flat=True)),
         "units": {u.pk for u in site.units},
         "competitions": set(competition_choices(site).values_list("pk", flat=True)),
+        "teams": set(teams_public.teams(site.org).values_list("pk", flat=True)),
         "pages": {
             key
             for key, item in menu.items(website).items()
@@ -1462,6 +1482,7 @@ REF_TABLES = {
     "document": "website.websitedocument",
     "unit": "organizations.department",
     "competition": "competitions.competition",
+    "team": "teams.team",
 }
 
 
@@ -1873,6 +1894,16 @@ def _zeige_competition(site, data: dict, title: str, images, known, event_entry)
     return _competition(site, title, data)
 
 
+def _zeige_team(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    team = teams_public.team_block(site.org, data.get("team"))
+    return {"title": title, "team": team} if team else None
+
+
+def _zeige_matches(site, data: dict, title: str, images, known, event_entry) -> dict | None:
+    weekend = teams_public.weekend_block(site.org)
+    return {"title": title, **weekend} if weekend else None
+
+
 def _zeige_albums(site, data: dict, title: str, images, known, event_entry) -> dict | None:
     from . import gallery
 
@@ -1971,6 +2002,8 @@ ZEIGEN = {
     "downloads": _zeige_downloads,
     "unit_honors": _zeige_unit_honors,
     "competition": _zeige_competition,
+    "team": _zeige_team,
+    "matches": _zeige_matches,
     "albums": _zeige_albums,
     "posts": _zeige_posts,
     "app": _zeige_app,

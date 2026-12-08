@@ -250,6 +250,7 @@ MODULE_MODELS = (
     "teams.Match",
     "teams.MatchReply",
     "teams.MatchSquad",
+    "teams.MatchScorer",
     "teams.MatchChange",
     # Kassenprüfung nach den Versammlungen (Verknüpfung zum Bericht der Kassenprüfer)
     "finance.CashAudit",
@@ -371,6 +372,7 @@ MEMBER_MODELS = {
     "teams.teammember",
     "teams.matchreply",
     "teams.matchsquad",
+    "teams.matchscorer",
     "events.eventresponse",
     "events.ride",
     "events.ridepassenger",

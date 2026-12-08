@@ -20,4 +20,5 @@ short note. Health details do not belong there. Parents and guardians reply for 
 same way. You see the line-up as soon as the coach announces it.
 
 Coaches, assistant coaches and team managers create matches here, enter replies for others, pick
-the line-up and announce it, as described in the help on teams.
+the line-up, announce it and enter the result after the match, as described in the help on teams.
+Under **Played matches** the squad sees results and the **Season statistics**.

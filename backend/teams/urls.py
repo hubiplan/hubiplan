@@ -12,6 +12,8 @@ urlpatterns = [
     path("<int:pk>/matches/", match_views.MatchListView.as_view()),
     path("<int:pk>/matches/import/", match_views.MatchImportView.as_view()),
     path("<int:pk>/feed/", match_views.FeedSyncView.as_view()),
+    path("<int:pk>/stats/", match_views.StatsView.as_view()),
+    path("matches/<int:match>/result/", match_views.MatchResultView.as_view()),
     path("matches/<int:match>/", match_views.MatchDetailView.as_view()),
     path("matches/<int:match>/replies/", match_views.MatchReplyView.as_view()),
     path("matches/<int:match>/squad/", match_views.MatchSquadView.as_view()),

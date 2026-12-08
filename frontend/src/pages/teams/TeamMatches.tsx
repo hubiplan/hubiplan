@@ -13,6 +13,7 @@ import { Alert, LoadError, Loading } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
 import { MatchDetail } from './MatchDetail.tsx'
 import { MatchForm } from './MatchForm.tsx'
+import { TeamStats } from './TeamStats.tsx'
 import { choiceLabel, lightClass, lightLabel, type MatchActions } from './matchText.ts'
 
 export function TeamMatches({
@@ -132,6 +133,7 @@ export function TeamMatches({
                     >
                       {m.title}
                     </button>
+                    {m.result && <strong> {m.result.text}</strong>}
                     {m.status !== 'scheduled' && (
                       <span className="badge">{choiceLabel(choices.statuses, m.status)}</span>
                     )}
@@ -156,6 +158,12 @@ export function TeamMatches({
             </tbody>
           </table>
         </>
+      )}
+      {past && rows.some((m) => m.result) && (
+        <details>
+          <summary>{t('Saisonstatistik')}</summary>
+          <TeamStats load={actions.stats} />
+        </details>
       )}
       {canManage && (
         <div className="button-row">

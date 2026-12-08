@@ -92,6 +92,13 @@ def clean_team(org, data, *, partial=False) -> dict:
             out[key] = _year(data.get(key), key)
     if not partial or "matches_public" in data:
         out["matches_public"] = bool(data.get("matches_public"))
+    if not partial or "score_mode" in data:
+        how = str(data.get("score_mode") or Team.ScoreMode.AUTO)
+        if how not in Team.ScoreMode.values:
+            raise ValidationError({"score_mode": _("Unbekannte Angabe.")})
+        out["score_mode"] = how
+    if not partial or "website" in data:
+        out["website"] = bool(data.get("website"))
     if not partial or "feed_portal" in data:
         portal = str(data.get("feed_portal") or Team.Portal.AUTO)
         if portal not in Team.Portal.values:
@@ -179,6 +186,12 @@ def create_team(org, user, data) -> Team:
     _set_groups(team, data.get("training_groups"))
     record(org, user, "create", team, diff({}, snapshot(team)))
     return team
+
+
+def _score_mode(team: Team) -> str:
+    from .results import mode
+
+    return mode(team)
 
 
 def _set_feed(team: Team, raw) -> bool:
@@ -404,6 +417,10 @@ def team_data(team: Team, *, detail: bool = False) -> dict:
         "min_players": team.min_players,
         "match_minutes": team.match_minutes,
         "pass_kind": team.pass_kind_id,
+        # Zählweise (gewählt und wirksam nach Sportart) und Webseite
+        "score_mode": team.score_mode,
+        "score_mode_effective": _score_mode(team),
+        "website": team.website,
         # Kalenderlink nie zurückgeben (kann einen Zugang enthalten), nur ob einer da ist
         "feed": {
             "set": bool(team.feed_url),
@@ -490,6 +507,8 @@ def next_season(org, user, data) -> list[Team]:
             gender=old.gender,
             league=old.league,
             matches_public=old.matches_public,
+            score_mode=old.score_mode,
+            website=old.website,
             ask_days=old.ask_days,
             min_players=old.min_players,
             match_minutes=old.match_minutes,

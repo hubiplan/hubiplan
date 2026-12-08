@@ -1632,6 +1632,8 @@ def _teams(club) -> None:
             season_start=datetime.date(year, 9, 1),
             season_end=datetime.date(year + 1, 8, 31),
             position=position,
+            # die erste Mannschaft steht auf der Webseite (Abschnitt „Mannschaft“)
+            website=position == 0,
             created_by=_board_user(),
         )
         for index, membership in enumerate(players):

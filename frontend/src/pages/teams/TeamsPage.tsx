@@ -240,6 +240,8 @@ function TeamDetail({
       squad: (id, rows) => teamsApi.setSquad(orgId, id, rows),
       publish: (id) => teamsApi.publishSquad(orgId, id),
       syncFeed: () => teamsApi.syncFeed(orgId, teamId),
+      result: (id, input) => teamsApi.setResult(orgId, id, input),
+      stats: () => teamsApi.stats(orgId, teamId),
     }),
     [orgId, teamId],
   )

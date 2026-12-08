@@ -23,6 +23,7 @@ from events.models import Event
 from events.services import register_visibility
 from qualifications.models import Qualification
 
+from . import results
 from .models import STAFF, Match, MatchReply, MatchSquad, Team, TeamMember
 from .services import person_name
 
@@ -508,6 +509,9 @@ def match_data(match: Match, *, staff: bool, membership_id: int | None = None) -
         "open": can_reply(match),
         # Aus dem Kalender des Verbands: Anpfiff, Ort und Absage kommen von dort
         "from_feed": bool(match.remote_key),
+        "result": results.result_data(match),
+        "scorers": results.scorers_data(match),
+        "score_mode": results.mode(match.team),
     }
     kader = list(match.team.members.select_related("membership__person").order_by("pk"))
     replies = {r.membership_id: r for r in match.replies.all()}

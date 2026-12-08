@@ -14,6 +14,7 @@ from events.models import Event, EventCategory
 from events.recurrence import occurrences
 from organizations.theme import effective_theme
 from places.models import Place
+from teams import public as teams_public
 
 from . import home, menu, services
 from .models import (
@@ -155,6 +156,11 @@ def home_choices(website: Website) -> dict:
         "competitions": [
             {"id": c.pk, "title": c.title, "date": c.date}
             for c in home.competition_choices(site).order_by("-date", "-pk")[:100]
+        ],
+        # Mannschaften mit „Auf der Webseite zeigen“ (Spielbetrieb Stufe 4)
+        "teams": [
+            {"id": t.pk, "name": t.name, "league": t.league}
+            for t in teams_public.teams(site.org).order_by("name", "pk")
         ],
         "live_facts": dict(home.LIVE_FACTS),
     }

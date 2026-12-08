@@ -4,7 +4,7 @@ import { ARTEN, defaults, KINDS, kindHint, kindLabel } from '../pages/website/ab
 
 describe('Abschnittsarten', () => {
   it('jede Art hat Name, Hinweis, Inhalt und Formular', () => {
-    expect(KINDS).toHaveLength(37)
+    expect(KINDS).toHaveLength(39)
     expect(KINDS.at(-1)).toBe('cover')
     for (const kind of KINDS) {
       expect(kindLabel(kind)).not.toBe('')

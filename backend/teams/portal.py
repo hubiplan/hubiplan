@@ -26,7 +26,7 @@ from rest_framework.views import APIView
 from core.tenancy import scope_of, set_rls, user_view
 from memberaccess.access import _portal_access
 
-from . import access, feed, matches, services
+from . import access, feed, matches, results, services
 from .models import Match, MatchReply, Team, TeamMember
 
 MAX_TEXT = 200_000
@@ -271,3 +271,17 @@ class MatchPublishView(Base):
             raise PermissionDenied()
         matches.publish_squad(found, request.user)
         return Response(self.match_out(found))
+
+
+class MatchResultView(Base):
+    def put(self, request, match, **kwargs):
+        found = self.match(match)
+        if not self.staff(found):
+            raise PermissionDenied()
+        results.set_result(found, request.user, request.data)
+        return Response(self.match_out(found))
+
+
+class StatsView(Base):
+    def get(self, request, pk, **kwargs):
+        return Response(results.stats(self.own(pk)))

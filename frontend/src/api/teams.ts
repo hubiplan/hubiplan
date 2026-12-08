@@ -56,9 +56,56 @@ export interface Team {
   pass_kind: number | null
   /** Kalenderlink des Verbands: nur ob einer hinterlegt ist, nie der Link selbst */
   feed: TeamFeed
+  /** Ergebnisart: nach Sportart, Tore oder Punkte, Sätze, nur Endstand */
+  score_mode: ScoreMode
+  /** was „nach Sportart“ ergibt */
+  score_mode_effective: Exclude<ScoreMode, 'auto'>
+  /** Auf der Webseite zeigen (Abschnitte „Mannschaft“ und „Spiele am Wochenende“) */
+  website: boolean
   version: number
   members?: TeamMemberRow[]
   trainings?: TeamTraining[]
+}
+
+export type ScoreMode = 'auto' | 'goals' | 'sets' | 'plain'
+
+export interface MatchResult {
+  own: number
+  opponent: number
+  /** Sätze: je Satz eigene und gegnerische Punkte */
+  sets: [number, number][]
+  note: string
+  /** Heim zuerst, etwa „3:1 (25:20, 22:25, 25:18, 25:23)“ */
+  text: string
+  outcome: 'win' | 'draw' | 'loss' | null
+}
+
+export interface MatchScorer {
+  membership: number
+  name: string
+  goals: number
+}
+
+export interface ResultInput {
+  own?: number | null
+  opponent?: number | null
+  sets?: [number, number][]
+  note?: string
+  scorers?: { membership: number; goals: number }[]
+  clear?: boolean
+}
+
+export interface TeamStats {
+  mode: Exclude<ScoreMode, 'auto'>
+  table: {
+    played: number
+    won: number
+    drawn: number
+    lost: number
+    for: number
+    against: number
+  }
+  players: { membership: number; name: string; appearances: number; goals: number }[]
 }
 
 export interface TeamFeed {
@@ -97,6 +144,7 @@ export interface TeamOverview {
   roles: Choice[]
   pass_kinds: { id: number; name: string }[]
   feed_portals: Choice[]
+  score_modes: Choice[]
   can_edit: boolean
   training_on: boolean
 }
@@ -119,6 +167,8 @@ export interface TeamInput {
   min_players?: number | null
   match_minutes?: number | null
   pass_kind?: number | null
+  score_mode?: ScoreMode
+  website?: boolean
   /** neuer Kalenderlink; leer entfernt ihn */
   feed_url?: string
   feed_portal?: string
@@ -208,6 +258,11 @@ export interface Match {
   from_feed: boolean
   /** Verwaltung und Trainer: was der Abruf geändert hat */
   changes?: MatchChange[]
+  /** Ergebnis, sobald eingetragen */
+  result: MatchResult | null
+  scorers: MatchScorer[]
+  /** Ergebnisart der Mannschaft (nach Sportart aufgelöst) */
+  score_mode: Exclude<ScoreMode, 'auto'>
 }
 
 export interface MatchChoices {
@@ -290,6 +345,9 @@ export const teamsApi = {
   publishSquad: (org: number, id: number) =>
     api.post<Match>(`${base(org)}matches/${id}/squad/publish/`, {}),
   syncFeed: (org: number, team: number) => api.post<FeedResult>(`${base(org)}${team}/feed/`, {}),
+  setResult: (org: number, id: number, data: ResultInput) =>
+    api.put<Match>(`${base(org)}matches/${id}/result/`, data),
+  stats: (org: number, team: number) => api.get<TeamStats>(`${base(org)}${team}/stats/`),
 }
 
 // --- Mitgliederbereich ---
@@ -338,4 +396,8 @@ export const portalTeamsApi = {
     api.post<Match>(`${portalBase(access)}matches/${id}/squad/publish/`, {}),
   syncFeed: (access: number, team: number) =>
     api.post<FeedResult>(`${portalBase(access)}${team}/feed/`, {}),
+  setResult: (access: number, id: number, data: ResultInput) =>
+    api.put<Match>(`${portalBase(access)}matches/${id}/result/`, data),
+  stats: (access: number, team: number) =>
+    api.get<TeamStats>(`${portalBase(access)}${team}/stats/`),
 }

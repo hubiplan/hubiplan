@@ -22,5 +22,6 @@ Erziehungsberechtigte antworten so für ihr Kind. Die Aufstellung siehst du, sob
 sie bekanntgibt.
 
 Trainer, Co-Trainer und Betreuer legen hier Spiele an, tragen Antworten für andere ein, stellen
-die Mannschaft auf und geben die Aufstellung bekannt, wie in der Hilfe zu Mannschaften
-beschrieben.
+die Mannschaft auf, geben die Aufstellung bekannt und tragen nach dem Spiel das Ergebnis ein, wie
+in der Hilfe zu Mannschaften beschrieben. Unter **Gespielte Spiele** sieht der Kader Ergebnisse
+und die **Saisonstatistik**.

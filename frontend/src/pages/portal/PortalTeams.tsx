@@ -67,6 +67,8 @@ function PortalTeamCard({
       squad: (id, rows) => portalTeamsApi.setSquad(accessId, id, rows),
       publish: (id) => portalTeamsApi.publishSquad(accessId, id),
       syncFeed: () => portalTeamsApi.syncFeed(accessId, team.id),
+      result: (id, input) => portalTeamsApi.setResult(accessId, id, input),
+      stats: () => portalTeamsApi.stats(accessId, team.id),
     }),
     [accessId, team.id],
   )

@@ -95,6 +95,38 @@ Trainingsgruppen kommen immer mit. Spieler:
 
 Ausgetretene Mitglieder kommen nie mit.
 
+## Spielplan vom Verband (`teams/feed.py`)
+
+Je Mannschaft ein Kalenderlink (iCal) aus dem Verbandsportal, verschlüsselt gespeichert
+(`Team.feed_url`, Zweck „kalender“) und nie ausgegeben; die API meldet nur `feed.set`, Portal,
+Zeitpunkt und Fehler des letzten Abrufs. Alle 6 Stunden (`spielplaene-abrufen`) und auf Knopfdruck
+(höchstens einmal je Minute) liest `sync` den Kalender: neue künftige Termine werden Spiele
+(`Match.remote_key` = UID), bei bekannten übernimmt HUBIplan nur Anpfiff, Ort und Absage.
+Verschiebt sich ein schon abgefragtes Spiel, bekommt der Kader eine Nachricht. Fehlt ein Spiel
+im Kalender, wird es einmal als „nicht mehr im Spielplan“ vermerkt, nicht gelöscht. Jede Änderung
+steht in `MatchChange` (Verlauf für Trainer und Verwaltung). Gegner, Heim/Auswärts, Art und
+Spielnummer liest `read_item` aus Titel und Beschreibung; was es nicht erkennt, bleibt als
+neutraler Titel stehen.
+
+## Ergebnisse und Statistik (`teams/results.py`)
+
+`Team.score_mode`: `auto` (nach `sport`: Satzsportarten Volleyball, Tischtennis, Badminton,
+Tennis; Tore oder Punkte bei Fußball, Handball, Hockey, Basketball u. a.; sonst Endstand),
+`goals`, `sets`, `plain`. `set_result` nimmt `own`/`opponent` oder `sets` (Liste
+`[eigen, Gegner]`, höchstens sieben; die Satzzahl rechnet der Server), `note` (Zusatz) und bei
+`goals` `scorers` (nur Spieler des Kaders, Summe höchstens `own`). Ein Ergebnis gibt es erst ab
+einer Stunde vor dem Anpfiff und nicht bei abgesagten Spielen; `clear` nimmt es zurück.
+`stats` liefert die Saisonbilanz und je Spieler Einsätze (nominiert in gespielten Spielen) und
+Tore.
+
+## Webseite (`teams/public.py`)
+
+Nur Mannschaften mit `Team.website` in laufender Saison. Abschnitt „Mannschaft“ (`team`):
+Name, Liga, Altersklasse, Trainingszeiten, bis zu drei nächste Spiele und drei letzte Ergebnisse.
+„Spiele am Wochenende“ (`matches`): alle Spiele von Freitag bis Sonntag (Montag bis Donnerstag
+das kommende Wochenende), höchstens 40, ohne Spiele kein Abschnitt. Keine Namen von Personen,
+keine Zu- und Absagen.
+
 ## API
 
 Verwaltung unter `/api/orgs/<id>/teams/`:
@@ -113,6 +145,9 @@ Verwaltung unter `/api/orgs/<id>/teams/`:
 | `GET/PATCH/DELETE matches/<id>/` | Spiel; `PATCH` mit `version` (sonst 409) |
 | `POST matches/<id>/replies/` | Antwort für eine Kaderperson (`membership`, `answer`, `note`) |
 | `PUT matches/<id>/squad/`, `POST matches/<id>/squad/publish/` | Aufstellung setzen, bekanntgeben |
+| `POST <pk>/feed/` | Spielplan vom Verband jetzt abrufen |
+| `PUT matches/<id>/result/` | Ergebnis eintragen (`own`, `opponent` oder `sets`, `note`, `scorers`) oder `clear` |
+| `GET <pk>/stats/` | Saisonstatistik |
 
 Mitgliederbereich unter `/api/portal/<Zugang>/teams/` (auch für Erziehungsberechtigte, dann
 ohne Kaderpflege; Aufrufe in [app.md](app.md)): Liste der eigenen Mannschaften mit
