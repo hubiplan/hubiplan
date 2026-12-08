@@ -132,6 +132,8 @@ FACHMODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
             "tabs",
             "bookings",
             "training",
+            # Mannschaften trainieren in Trainingsgruppen und spielen an Terminen
+            "teams",
             "surveys",
             # Orte sammeln, was Termine, Wettbewerbe und Dienste als Ort nennen
             "places",
@@ -163,6 +165,7 @@ FACHMODULE_BAUT_AUF = {
     ("expenses", "billing"): "Auslagen werden wie Rechnungen erstattet und gebucht",
     ("onlinepay", "billing"): "Online-Bezahlung begleicht Rechnungen",
     ("tabs", "billing"): "das Verzehrkonto wird per Rechnung abgerechnet",
+    ("teams", "training"): "eine Mannschaft trainiert in Trainingsgruppen",
     ("circulars", "events"): "Rundschreiben laden zu Terminen ein",
     ("meetings", "events"): "eine Versammlung ist ein Termin",
     ("memberaccess", "members"): "ein Zugang gehört zu einer Mitgliedschaft",

@@ -53,6 +53,7 @@
     "termine": "planung",
     "versammlungen": "planung",
     "training": "planung",
+    "mannschaften": "planung",
     "helferdienste": "planung",
     "aufgaben": "planung",
     "fristenkalender": "planung",
@@ -196,6 +197,10 @@
     "verzehrkonto": [
       "Verzehrkonto",
       "Bar tab"
+    ],
+    "mannschaften": [
+      "Mannschaften",
+      "Teams"
     ],
     "einstellungen": [
       "Einstellungen",

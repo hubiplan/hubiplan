@@ -84,6 +84,7 @@ INSTALLED_APPS = [
     "training",
     "orders",
     "tabs",
+    "teams",
     "onlinepay",
     "admission",
     "django.contrib.admin",

@@ -243,6 +243,10 @@ MODULE_MODELS = (
     "tabs.TabSettings",
     "tabs.TabItem",
     "tabs.TabEntry",
+    # Mannschaften nach Abteilungen, Mitgliedern und Trainingsgruppen (stehen weiter oben)
+    "teams.Team",
+    "teams.TeamMember",
+    "teams.TeamTraining",
     # Kassenprüfung nach den Versammlungen (Verknüpfung zum Bericht der Kassenprüfer)
     "finance.CashAudit",
     "finance.CashAuditSample",
@@ -360,6 +364,7 @@ MEMBER_MODELS = {
     "training.punchcard",
     "training.stamp",
     "tabs.tabentry",
+    "teams.teammember",
     "events.eventresponse",
     "events.ride",
     "events.ridepassenger",

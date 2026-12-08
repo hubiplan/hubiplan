@@ -2198,6 +2198,7 @@
     "surveys_open": "zahl",
     "tabs_balance": "text",
     "tabs_enabled": "bool",
+    "teams_enabled": "bool",
     "terms": {
      "Akk": "text",
      "Beim": "text",

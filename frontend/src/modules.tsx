@@ -278,6 +278,22 @@ export const modules: AppModule[] = [
               ws.dept.permissions.includes(PERM.trainingEdit))
           ),
   },
+  // Mannschaften mit Kader je Saison (Konzept Mannschaften und Spielbetrieb)
+  {
+    id: 'mannschaften',
+    area: 'planung',
+    label: t('Mannschaften'),
+    text: t('Mannschaften je Saison mit Kader, Trainern und Trainingszeiten'),
+    path: '/mannschaften',
+    icon: icon(
+      'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M14 15.5c.6-.3 1.3-.5 2-.5 3 0 6 2 6 5',
+    ),
+    visible: (org) =>
+      !!org &&
+      org.type === 'club' &&
+      org.modules.includes('teams') &&
+      (org.permissions.includes(PERM.teamsView) || org.permissions.includes(PERM.teamsEdit)),
+  },
   {
     id: 'helferdienste',
     area: 'planung',

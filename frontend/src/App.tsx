@@ -106,6 +106,7 @@ const PinboardPage = lazyPage(() => import('./pages/pinboard/PinboardPage.tsx'),
 const TrainingPage = lazyPage(() => import('./pages/training/TrainingPage.tsx'), 'TrainingPage')
 const OrdersPage = lazyPage(() => import('./pages/orders/OrdersPage.tsx'), 'OrdersPage')
 const TabsPage = lazyPage(() => import('./pages/tabs/TabsPage.tsx'), 'TabsPage')
+const TeamsPage = lazyPage(() => import('./pages/teams/TeamsPage.tsx'), 'TeamsPage')
 const PublicSurveyPage = lazyPage(() => import('./pages/PublicSurveyPage.tsx'), 'PublicSurveyPage')
 const PublicExpensePage = lazyPage(
   () => import('./pages/PublicExpensePage.tsx'),
@@ -473,6 +474,7 @@ export default function App() {
           <Route path="umfragen" element={<SurveysPage />} />
           <Route path="pinnwand" element={<PinboardPage />} />
           <Route path="training" element={<TrainingPage />} />
+          <Route path="mannschaften" element={<TeamsPage />} />
           <Route path="bestellungen" element={<OrdersPage />} />
           <Route path="verzehrkonto" element={<TabsPage />} />
           <Route path="auslagen" element={<DeptExpensesPage />} />

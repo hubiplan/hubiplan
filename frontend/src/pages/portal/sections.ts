@@ -136,6 +136,19 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
           },
         ]
       : []),
+    // Mannschaften: Kader und Trainingszeiten, Trainer pflegen den Kader
+    ...(entry.teams_enabled
+      ? [
+          {
+            to: '/mein-bereich/mannschaften',
+            label: t('Mannschaften'),
+            tile: {
+              title: t('Mannschaften'),
+              text: t('Kader und Trainingszeiten deiner Mannschaften'),
+            },
+          },
+        ]
+      : []),
     // Verzehrkonto: offener Betrag aus der Strichliste
     ...(entry.tabs_enabled
       ? [

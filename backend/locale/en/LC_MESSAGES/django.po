@@ -19600,3 +19600,87 @@ msgstr "the bank will probably ask for a new approval (TAN)"
 
 msgid "Umsätze abrufen: {name}"
 msgstr "Fetch transactions: {name}"
+
+msgid "gemischt"
+msgstr "mixed"
+
+msgid "Kurzname"
+msgstr "Short name"
+
+msgid "Sportart"
+msgstr "Sport"
+
+msgid "Altersklasse"
+msgstr "Age group"
+
+msgid "Geschlecht"
+msgstr "Gender"
+
+msgid "Liga oder Spielklasse"
+msgstr "League or division"
+
+msgid "Jahrgang von"
+msgstr "Birth year from"
+
+msgid "Jahrgang bis"
+msgstr "Birth year to"
+
+msgid "Mannschaft der Vorsaison"
+msgstr "Team of the previous season"
+
+msgid "Spieler"
+msgstr "Player"
+
+msgid "Trainer"
+msgstr "Coach"
+
+msgid "Co-Trainer"
+msgstr "Assistant coach"
+
+msgid "Betreuer"
+msgstr "Team manager"
+
+msgid "Rückennummer"
+msgstr "Shirt number"
+
+msgid "Position"
+msgstr "Position"
+
+msgid "Bitte ein Jahr wie 2014 angeben."
+msgstr "Please enter a year such as 2014."
+
+msgid "Unbekannte Abteilung."
+msgstr "Unknown department."
+
+msgid "Der letzte Jahrgang liegt vor dem ersten."
+msgstr "The last birth year is before the first."
+
+msgid "Bitte Trainingsgruppen auswählen."
+msgstr "Please choose training groups."
+
+msgid "Unbekannte Trainingsgruppe."
+msgstr "Unknown training group."
+
+msgid "Die Mannschaft wurde inzwischen geändert. Bitte neu laden."
+msgstr "The team has been changed in the meantime. Please reload."
+
+msgid "Bitte ein aktuelles Mitglied wählen."
+msgstr "Please choose a current member."
+
+msgid "Dieses Mitglied steht schon im Kader."
+msgstr "This member is already in the squad."
+
+msgid "Bitte Mannschaften auswählen."
+msgstr "Please choose teams."
+
+msgid "Unbekannte Auswahl."
+msgstr "Unknown choice."
+
+msgid "Mannschaften je Saison mit Kader, Trainern und Trainingszeiten; Trainer pflegen ihren Kader im Mitgliederbereich"
+msgstr "Teams per season with squad, coaches and training times; coaches maintain their squad in the member area"
+
+msgid "Mannschaften und Kader sehen"
+msgstr "View teams and squads"
+
+msgid "Mannschaften anlegen, Kader pflegen und die nächste Saison vorbereiten"
+msgstr "Create teams, maintain squads and prepare the next season"

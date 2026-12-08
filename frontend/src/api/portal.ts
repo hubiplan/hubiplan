@@ -86,6 +86,8 @@ export interface PortalEntry {
   tabs_enabled?: boolean
   /** offener Betrag auf dem Verzehrkonto */
   tabs_balance?: string | null
+  /** Menüpunkt „Mannschaften“: steht in einem Kader */
+  teams_enabled?: boolean
   /** Auslagen erstatten (Modul) und offene Rückfragen der Kasse */
   expenses_enabled?: boolean
   expenses_questions?: number

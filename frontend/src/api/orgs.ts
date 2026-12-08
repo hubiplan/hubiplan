@@ -970,6 +970,8 @@ export const PERM = {
   ordersEdit: 'orders.edit',
   tabsView: 'tabs.view',
   tabsEdit: 'tabs.edit',
+  teamsView: 'teams.view',
+  teamsEdit: 'teams.edit',
   expensesView: 'expenses.view',
   expensesEdit: 'expenses.edit',
   obligationsView: 'obligations.view',

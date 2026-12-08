@@ -20,6 +20,7 @@ from organizations.imprint import ensure as ensure_imprint
 from organizations.terms import department_terms
 from organizations.theme import effective_theme
 from tabs.services import balance as tab_balance
+from teams.services import teams_of
 
 from . import cancellation, services
 from .access import _portal_access
@@ -87,6 +88,15 @@ def _orders_open(club, access) -> int:
     from orders.services import open_count
 
     return open_count(club, access.membership_id)
+
+
+def _teams_enabled(club, access) -> bool:
+    """Menüpunkt „Mannschaften“: Modul an und das Mitglied steht in einem Kader."""
+    if "teams" not in (club.enabled_modules or []) or not access.membership_id:
+        return False
+    if access.contact_person_id is not None:
+        return False
+    return teams_of([access.membership_id]).exists()
 
 
 def _tab_balance(club, access) -> str | None:
@@ -158,6 +168,8 @@ def portal_summary(access: PortalAccess) -> dict:
             # Verzehrkonto: Menüpunkt und offener Betrag
             "tabs_enabled": "tabs" in (club.enabled_modules or []) and bool(access.membership_id),
             "tabs_balance": _tab_balance(club, access),
+            # Mannschaften: Menüpunkt, wenn das Mitglied in einem Kader steht
+            "teams_enabled": _teams_enabled(club, access),
             "meetings_enabled": "meetings" in (club.enabled_modules or []),
             # Auslagen erstatten: Menüpunkt und offene Rückfragen der Kasse
             "expenses_enabled": _expenses_enabled(access),

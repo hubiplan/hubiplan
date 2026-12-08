@@ -133,6 +133,7 @@
       "surveys_open": 0,
       "tabs_balance": "3.50",
       "tabs_enabled": true,
+      "teams_enabled": false,
       "terms": {
        "Akk": "Das Korps",
        "Beim": "Beim Korps",
@@ -6225,6 +6226,7 @@
       "surveys_open": 1,
       "tabs_balance": "0.00",
       "tabs_enabled": true,
+      "teams_enabled": false,
       "terms": {
        "Akk": "Das Korps",
        "Beim": "Beim Korps",
