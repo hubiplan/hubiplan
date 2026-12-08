@@ -27,6 +27,14 @@ HUBIplan then links the accounts whose IBAN the bank lists for this access.
 
 HUBIplan fetches from the last fetch onwards, the first time the last 90 days. Transactions that have already been imported, also from a file, are not added twice.
 
+## Reminder to fetch
+
+HUBIplan does not fetch by itself because it does not know your PIN. So that no fetch is forgotten, choose after how many days under **Remind me if nothing was fetched** when you click **Edit** on the bank access. When the time comes, a note with the date of the last fetch appears under “To do”.
+
+Banks usually ask for a new approval for fetching every 90 days. HUBIplan remembers your last approval and shows it with the bank access. If it was almost 90 days ago, the reminder says so, so that you keep your TAN device or your bank’s app at hand.
+
+If the bank refused a login, this also appears under “To do”, even without a reminder set.
+
 ## Your PIN
 
 Your PIN is entered anew for every fetch. HUBIplan does not store it. If the bank rejects the sign-in, HUBIplan asks before the next attempt; after two rejections the access is paused for 24 hours so that the bank does not block it.

@@ -80,11 +80,11 @@ class _AppClient(Client):
         key = ADMIN_KEYS.get(self.token)
         if key is not None and "HTTP_X_HUBIPLAN_SIGNATURE" not in extra:
             import secrets
-            import time
             from urllib.parse import urlsplit
 
             from cryptography.hazmat.primitives import hashes
             from cryptography.hazmat.primitives.asymmetric import ec
+            from django.utils import timezone
 
             from devices import devicekey
 
@@ -97,7 +97,8 @@ class _AppClient(Client):
                 query = urlencode(extra["query_params"], doseq=True)
             headers = {k.lower(): v for k, v in (extra.get("headers") or {}).items()}
             full = parts.path + (f"?{query}" if query else "")
-            ts = str(int(time.time()))
+            # Uhr des Servers: Tests, die sie stellen (test_app_form), signieren passend
+            ts = str(int(timezone.now().timestamp()))
             nonce = secrets.token_urlsafe(16)
             message = devicekey.admin_message(
                 method,

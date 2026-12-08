@@ -130,6 +130,10 @@ export interface BankAccess {
   retry_needs_confirm: boolean
   /** Zahlungsaufträge reicht eine andere Person ein als die, die sie erstellt hat */
   four_eyes: boolean
+  /** Erinnerung unter „Zu erledigen“ nach so vielen Tagen ohne Abruf; 0 = aus */
+  remind_days: number
+  /** letzte Freigabe (TAN) beim Einrichten oder Abrufen */
+  tan_at: string | null
 }
 
 export interface BankAccessInput {
@@ -139,6 +143,7 @@ export interface BankAccessInput {
   login?: string
   customer_id?: string
   four_eyes?: boolean
+  remind_days?: number
 }
 
 export interface BankAccessList {

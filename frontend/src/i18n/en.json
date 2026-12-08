@@ -11891,5 +11891,16 @@
   "Abteilungen": "Departments",
   "Fachverband (Code)": "Sports association (code)",
   "Fachverband für {n}": "Sports association for {n}",
-  "Stichtag der Meldung": "Report cut-off date"
+  "Stichtag der Meldung": "Report cut-off date",
+  "letzte Freigabe am {date}": "last approval on {date}",
+  "Erinnerung nach {n} Tag": {
+    "one": "reminder after {n} day",
+    "other": "reminder after {n} days"
+  },
+  "Erinnern, wenn nicht abgerufen wurde": "Remind me if nothing was fetched",
+  "Unter „Zu erledigen“ erscheint dann ein Hinweis. Verlangt die Bank beim nächsten Abruf wohl wieder eine Freigabe (TAN), sagt er das mit.": "A note then appears under “To do”. If the bank will probably ask for a new approval (TAN) on the next fetch, the note says so.",
+  "nach {n} Tag": {
+    "one": "after {n} day",
+    "other": "after {n} days"
+  }
 }

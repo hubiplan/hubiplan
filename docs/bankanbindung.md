@@ -118,6 +118,16 @@ Umsatz schon aus einer hochgeladenen Datei stammt und der Abruf ihn in einem and
 liefert: Gleich ist dann ein Umsatz mit gleichem Tag, Betrag und gleicher Richtung, wenn die
 End-to-End-Referenz übereinstimmt oder, ohne Referenz, der Verwendungszweck.
 
+**Erinnerung:** Weil HUBIplan ohne PIN nicht selbst abruft, lässt sich je Zugang unter
+„Bearbeiten“ eine Erinnerung nach 7, 14 oder 30 Tagen ohne Abruf einstellen (Feld
+`remind_days`, 0 = aus, Vorgabe aus; ändern verlangt wie jede Änderung am Zugang den zweiten
+Faktor). Maßgeblich ist der älteste Stand „abgerufen bis“ der verbundenen Konten. Fällige
+Erinnerungen stehen unter „Zu erledigen“ (`finance/open_tasks.py`, Art `bank_fetch_due`, Recht
+`finance.edit`). HUBIplan merkt sich außerdem, wann Einrichten oder Abruf zuletzt eine
+Freigabe brauchten (`tan_at`). Banken verlangen sie für den Abruf nach PSD2 meist alle 90 Tage;
+ab dem 83. Tag nennt die Erinnerung das, damit das TAN-Gerät bereitliegt. Hat die Bank eine
+Anmeldung abgelehnt, erscheint unabhängig davon „Bankzugang prüfen“ (`bank_login_refused`).
+
 ## Lastschriftlauf einreichen
 
 Unter **Finanzen › Lastschriften** steht an einem offenen Lauf **Bei der Bank einreichen**, wenn

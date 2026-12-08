@@ -15,7 +15,12 @@ from members import open_tasks
 from members.open_tasks import STATEMENT_GRACE_DAYS
 from organizations.models import Organization
 
-from . import grants
+from . import bank_fetch, grants
+
+# Banken verlangen für den Abruf meist alle 90 Tage eine neue Freigabe (PSD2); eine Woche
+# vorher sagt die Erinnerung das an
+TAN_DAYS = 90
+TAN_WARN_DAYS = 7
 
 
 def bookkeeping_tasks(org: Organization, perms: set[str]) -> list[dict]:
@@ -96,6 +101,68 @@ def bookkeeping_tasks(org: Organization, perms: set[str]) -> list[dict]:
     return items
 
 
+def bank_tasks(org: Organization, perms: set[str], today: datetime.date | None = None) -> list:
+    """Bankanbindung: Zugänge, deren Anmeldung die Bank abgelehnt hat, und Zugänge mit
+    Erinnerung, bei denen länger als eingestellt nicht abgerufen wurde."""
+    from finance.models import BankAccess
+
+    if FINANCE_EDIT not in perms or not bank_fetch.enabled(org):
+        return []
+    today = today or timezone.localdate()
+    short = lambda day: date_format(day, "SHORT_DATE_FORMAT", use_l10n=True)  # noqa: E731
+    items: list[dict] = []
+    for access in BankAccess.objects.filter(organization=org, ready=True).order_by("name", "pk"):
+        base = {
+            "area": "finance",
+            "kind_label": gettext("Bankanbindung"),
+            "link": "/finanzen/kontoauszuege",
+            "ref": access.pk,
+        }
+        if access.failures or (access.locked_until and access.locked_until > timezone.now()):
+            items.append(
+                {
+                    **base,
+                    "kind": "bank_login_refused",
+                    "title": gettext("Bankzugang prüfen: {name}").format(name=access.name),
+                    "detail": gettext("Die Bank hat die letzte Anmeldung abgelehnt."),
+                    "created_at": access.last_success or access.created_at,
+                    "highlight": True,
+                }
+            )
+            continue
+        if not access.remind_days:
+            continue
+        fetched = [a.bank_fetched_until for a in bank_fetch.linked_accounts(access)]
+        if not fetched:
+            continue
+        if None in fetched:
+            last = None
+            since = timezone.localdate(access.last_success or access.created_at)
+        else:
+            last = since = min(fetched)
+        if (today - since).days < access.remind_days:
+            continue
+        detail = (
+            gettext("letzter Abruf am {date}").format(date=short(last))
+            if last
+            else gettext("noch nicht abgerufen")
+        )
+        tan_from = timezone.localdate(access.tan_at) if access.tan_at else None
+        if tan_from is None or (today - tan_from).days >= TAN_DAYS - TAN_WARN_DAYS:
+            detail += " · " + gettext("die Bank verlangt dabei wohl wieder eine Freigabe (TAN)")
+        items.append(
+            {
+                **base,
+                "kind": "bank_fetch_due",
+                "title": gettext("Umsätze abrufen: {name}").format(name=access.name),
+                "detail": detail,
+                "created_at": since,
+            }
+        )
+    return items
+
+
 def register() -> None:
     open_tasks.register("finance", 62, "finance", bookkeeping_tasks)
     open_tasks.register("grants", 63, "finance", grants.tasks)
+    open_tasks.register("bank", 64, "finance", bank_tasks)

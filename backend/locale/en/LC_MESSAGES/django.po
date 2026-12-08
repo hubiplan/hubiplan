@@ -19579,3 +19579,24 @@ msgstr "Membership report to the state sports federation"
 
 msgid "Die Bestandsmeldung ist nicht eingeschaltet."
 msgstr "The membership report is not switched on."
+
+msgid "Bankanbindung"
+msgstr "Bank connection"
+
+msgid "Bankzugang prüfen: {name}"
+msgstr "Check bank access: {name}"
+
+msgid "Die Bank hat die letzte Anmeldung abgelehnt."
+msgstr "The bank refused the last login."
+
+msgid "letzter Abruf am {date}"
+msgstr "last fetched on {date}"
+
+msgid "noch nicht abgerufen"
+msgstr "not fetched yet"
+
+msgid "die Bank verlangt dabei wohl wieder eine Freigabe (TAN)"
+msgstr "the bank will probably ask for a new approval (TAN)"
+
+msgid "Umsätze abrufen: {name}"
+msgstr "Fetch transactions: {name}"

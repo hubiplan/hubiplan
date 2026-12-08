@@ -27,6 +27,14 @@ HUBIplan verbindet danach die Konten, deren IBAN die Bank zu diesem Zugang nennt
 
 Abgerufen wird seit dem letzten Abruf, beim ersten Mal die letzten 90 Tage. Umsätze, die schon eingelesen sind, auch aus einer Datei, kommen nicht doppelt.
 
+## An den Abruf erinnern
+
+HUBIplan ruft nicht von selbst ab, weil es deine PIN nicht kennt. Damit kein Abruf vergessen wird, wähle beim Bankzugang unter **Bearbeiten** bei **Erinnern, wenn nicht abgerufen wurde** nach wie vielen Tagen. Ist es so weit, steht unter „Zu erledigen“ ein Hinweis mit dem Tag des letzten Abrufs.
+
+Banken verlangen für den Abruf meist alle 90 Tage eine neue Freigabe. HUBIplan merkt sich deine letzte Freigabe und zeigt sie beim Bankzugang an. Ist sie bald 90 Tage her, sagt die Erinnerung das mit, damit du dein TAN-Gerät oder die App deiner Bank bereithältst.
+
+Hat die Bank eine Anmeldung abgelehnt, steht das ebenfalls unter „Zu erledigen“, auch ohne eingestellte Erinnerung.
+
 ## Deine PIN
 
 Deine PIN gibst du bei jedem Abruf neu ein. HUBIplan speichert sie nicht. Lehnt die Bank die Anmeldung ab, fragt HUBIplan vor dem nächsten Versuch nach; nach zwei Ablehnungen ruht der Zugang 24 Stunden, damit die Bank ihn nicht sperrt.
