@@ -179,6 +179,13 @@ class BankAccess(models.Model):
     four_eyes = models.BooleanField(
         "Aufträge nur durch eine zweite Person", default=False, db_default=False
     )
+    # Erinnerung unter „Zu erledigen“, wenn so viele Tage nicht abgerufen wurde; 0 = aus
+    remind_days = models.PositiveSmallIntegerField(
+        "Erinnern nach Tagen ohne Abruf", default=0, db_default=0
+    )
+    # Letzte Freigabe (TAN) beim Einrichten oder Abrufen: Banken verlangen sie für den Abruf
+    # meist alle 90 Tage neu (PSD2); HUBIplan sagt es vorher an
+    tan_at = models.DateTimeField("letzte Freigabe für den Abruf", null=True, blank=True)
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
     )

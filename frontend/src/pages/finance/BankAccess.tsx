@@ -124,6 +124,19 @@ export function BankAccessCard({
                   ) : (
                     t('bereit')
                   )}
+                  {access.ready && (access.tan_at || access.remind_days > 0) && (
+                    <div className="muted small">
+                      {access.tan_at &&
+                        t('letzte Freigabe am {date}', { date: formatDate(access.tan_at) })}
+                      {access.tan_at && access.remind_days > 0 && ' · '}
+                      {access.remind_days > 0 &&
+                        tn(
+                          'Erinnerung nach {n} Tag',
+                          'Erinnerung nach {n} Tagen',
+                          access.remind_days,
+                        )}
+                    </div>
+                  )}
                 </td>
                 <td className="actions">
                   <span className="button-row">
@@ -217,6 +230,7 @@ function AccessForm({
   const [login, setLogin] = useState('')
   const [customer, setCustomer] = useState('')
   const [fourEyes, setFourEyes] = useState(access?.four_eyes ?? false)
+  const [remindDays, setRemindDays] = useState(access?.remind_days ?? 0)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [fields, setFields] = useState<Record<string, string>>({})
@@ -254,6 +268,7 @@ function AccessForm({
       bank_code: bankCode.trim(),
       url: url.trim(),
       four_eyes: fourEyes,
+      remind_days: remindDays,
     }
     // Beim Bearbeiten bleibt der Anmeldename, solange das Feld leer ist
     if (!access || login.trim()) data.login = login.trim()
@@ -351,6 +366,23 @@ function AccessForm({
           checked={fourEyes}
           onChange={setFourEyes}
         />
+        <SelectField
+          label={t('Erinnern, wenn nicht abgerufen wurde')}
+          value={String(remindDays)}
+          onChange={(e) => setRemindDays(Number(e.target.value))}
+          error={fields.remind_days}
+          hint={t(
+            'Unter „Zu erledigen“ erscheint dann ein Hinweis. Verlangt die Bank beim nächsten Abruf wohl wieder eine Freigabe (TAN), sagt er das mit.',
+          )}
+        >
+          {[...new Set([0, 7, 14, 30, remindDays])]
+            .sort((a, b) => a - b)
+            .map((days) => (
+              <option key={days} value={days}>
+                {days === 0 ? t('nie') : tn('nach {n} Tag', 'nach {n} Tagen', days)}
+              </option>
+            ))}
+        </SelectField>
         {access?.ready && (
           <p className="muted small">
             {t(

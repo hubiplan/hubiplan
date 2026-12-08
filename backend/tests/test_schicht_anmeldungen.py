@@ -187,6 +187,7 @@ def test_jede_quelle_der_offenen_aufgaben_ist_angemeldet():
 
     assert set(open_tasks._sources) == {
         "admission",
+        "bank",
         "billing",
         "billing.incoming",
         "bookings",

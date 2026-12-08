@@ -71,6 +71,8 @@ class BankAccessSerializer(serializers.ModelSerializer):
             "paused_until",
             "retry_needs_confirm",
             "four_eyes",
+            "remind_days",
+            "tan_at",
         ]
         read_only_fields = [
             "id",
@@ -81,7 +83,9 @@ class BankAccessSerializer(serializers.ModelSerializer):
             "ready",
             "ibans",
             "last_success",
+            "tan_at",
         ]
+        extra_kwargs = {"remind_days": {"max_value": 365}}
 
     def get_accounts(self, obj) -> list[dict]:
         return [
@@ -167,7 +171,7 @@ class BankAccessViewSet(FinanceMixin, viewsets.ModelViewSet):
             if field in serializer.validated_data
             and serializer.validated_data[field] != getattr(before, field)
         }
-        four_eyes_before = before.four_eyes
+        four_eyes_before, remind_before = before.four_eyes, before.remind_days
         access = serializer.save()
         if access.four_eyes != four_eyes_before:
             record(
@@ -176,6 +180,14 @@ class BankAccessViewSet(FinanceMixin, viewsets.ModelViewSet):
                 "update",
                 access,
                 {"Aufträge nur durch eine zweite Person": [four_eyes_before, access.four_eyes]},
+            )
+        if access.remind_days != remind_before:
+            record(
+                self.org,
+                self.request.user,
+                "update",
+                access,
+                {"Erinnern nach Tagen ohne Abruf": [remind_before, access.remind_days]},
             )
         if changed:
             # Andere Bank oder anderer Anmeldename: Sitzungsstand und Konten gelten nicht mehr

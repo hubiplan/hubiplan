@@ -162,13 +162,19 @@ def _note_failure(access: BankAccess, exc: BankError) -> None:
     access.failures, access.locked_until = fresh.failures, fresh.locked_until
 
 
-def _note_success(access: BankAccess, state: str | None) -> None:
+def _note_success(access: BankAccess, state: str | None, *, released: bool = False) -> None:
+    """Erfolg bei der Bank. ``released``: Einrichten oder Abruf ging erst nach einer Freigabe
+    (TAN) durch; daran misst die Erinnerung, wann die Bank wieder eine verlangt."""
     access.failures = 0
     access.locked_until = None
     access.last_success = timezone.now()
+    fields = ["failures", "locked_until", "last_success", "state"]
     if state:
         access.state = state
-    access.save(update_fields=["failures", "locked_until", "last_success", "state"])
+    if released:
+        access.tan_at = access.last_success
+        fields.append("tan_at")
+    access.save(update_fields=fields)
 
 
 def fetch_job(access: BankAccess, today: datetime.date | None = None) -> dict:
@@ -361,7 +367,8 @@ def _after_step(org, access: BankAccess, task: BankTask, user, step) -> dict:
             "media": result.get("media", []),
             "mechanism": result.get("mechanism", ""),
         }
-    _note_success(access, step.state)
+    released = task.status == BankTask.Status.TAN and task.kind != BankTask.Kind.ORDER
+    _note_success(access, step.state, released=released)
     if task.kind == BankTask.Kind.SETUP:
         answer = _setup_done(org, access, user, result)
     elif task.kind == BankTask.Kind.ORDER:
