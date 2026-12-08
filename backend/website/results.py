@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hmac
 
+from access.modules import module_on
 from competitions import services
 from competitions.awards import trophy_holders
 from competitions.models import AwardGrant, Competition, Series, Starter, Trophy
@@ -29,11 +30,7 @@ POLL_SECONDS = 15
 
 
 def enabled(site) -> bool:
-    return (
-        not site.is_unit
-        and MODULE in (site.org.enabled_modules or [])
-        and site.site.block_on("results")
-    )
+    return not site.is_unit and module_on(site.org, MODULE) and site.site.block_on("results")
 
 
 def _published(site):

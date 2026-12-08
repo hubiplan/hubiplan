@@ -12,6 +12,7 @@ from django.utils import timezone
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import module_on
 from core.tenancy import tenant_context
 from memberaccess.access import _portal_access
 
@@ -41,7 +42,7 @@ class PortalEntriesView(APIView):
     def get(self, request, access_id: int):
         access = _portal_access(request.user, access_id)
         club = access.organization
-        if MODULE not in (club.enabled_modules or []):
+        if not module_on(club, MODULE):
             return Response([])
         since = timezone.localdate() - datetime.timedelta(days=PAST_DAYS)
         out = []

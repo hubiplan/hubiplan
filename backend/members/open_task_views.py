@@ -7,6 +7,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
+from access.modules import module_on
 from organizations.setup_status import setup_tasks
 
 from .open_tasks import member_tasks, source_tasks
@@ -18,7 +19,7 @@ class OpenTasksView(OrgScopedMixin, APIView):
 
     def get(self, request, org_id: int):
         org, perms = self.org, self.org_permissions
-        keeps = org.keeps_members and "members" in (org.enabled_modules or [])
+        keeps = org.keeps_members and module_on(org, "members")
         # Bereich je Quelle: Die Finanzen-Übersicht zeigt nur „finance“ (Menüprüfung 2, N-03).
         # Die Fachmodule melden ihre Quellen in ``open_tasks.register`` an.
         found = [

@@ -1,4 +1,5 @@
 import { EquipmentPage } from '../music/EquipmentPage.tsx'
+import { deptModuleOn } from '../../api/portal.ts'
 import { Link, Route, Routes, useSearchParams } from 'react-router-dom'
 import { materialApi } from '../../api/materials.ts'
 import type { StockKind } from '../../api/materials.ts'
@@ -28,8 +29,8 @@ export function MaterialsPage({ kind = 'material' }: { kind?: StockKind }) {
     active
       ? active.modules.includes(module)
       : module === 'material'
-        ? !!activeDept?.material_enabled
-        : !!activeDept?.infrastructure_enabled
+        ? deptModuleOn(activeDept, 'material')
+        : deptModuleOn(activeDept, 'infrastructure')
   const area = kind === 'facility' ? 'infrastructure' : 'material'
   if (!has(area) || !permissions.includes(`${area}.view`)) return <NoAccessPage reason="right" />
   const prefix = active ? `/api/orgs/${active.id}/` : `/api/depts/${activeDept!.id}/`

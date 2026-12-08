@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from django.core.exceptions import ObjectDoesNotExist
 
+from access.modules import module_on
 from core.tenancy import tenant_context
 from members.listing import filter_members, member_queryset
 from members.models import Membership
@@ -103,7 +104,7 @@ def portal_issuers(club) -> list[Organization]:
             own_workspace=True,
             is_active=True,
         ).order_by("sort_order", "name")
-        if "billing" in (u.enabled_modules or [])
+        if module_on(u, "billing")
     ]
-    issuers = [club] if "billing" in (club.enabled_modules or []) else []
+    issuers = [club] if module_on(club, "billing") else []
     return issuers + units

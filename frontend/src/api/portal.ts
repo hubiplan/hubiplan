@@ -21,18 +21,8 @@ export interface DeptSummary {
   date_precision?: DatePrecision
   permissions: string[]
   theme: EffectiveTheme
-  events_enabled?: boolean
-  material_enabled?: boolean
-  infrastructure_enabled?: boolean
-  meetings_enabled?: boolean
-  helpers_enabled?: boolean
-  surveys_enabled?: boolean
-  pinboard_enabled?: boolean
-  training_enabled?: boolean
-  bookings_enabled?: boolean
-  expenses_enabled?: boolean
   imprint_key?: string
-  /** eingeschaltete Module */
+  /** für diese Untereinheit wirksame Module (ohne ausgeblendete) */
   modules?: string[]
   /** Anordnung des Menüs: die des Vereins */
   menu_layout?: MenuLayout | null
@@ -52,7 +42,7 @@ export interface OutboxSettings {
 
 export interface PortalEntry {
   id: number
-  /** eingeschaltete Module */
+  /** für diese Untereinheit wirksame Module (ohne ausgeblendete) */
   modules?: string[]
   club_id: number
   club_name: string
@@ -408,4 +398,12 @@ export async function redeemLoginLink(
   }>('POST', `/api/public/login-link/${token}/`)
   if (status === 200) return { ok: true, user: body }
   return { ok: false, message: body.detail ?? 'Der Link ist ungültig oder abgelaufen.' }
+}
+
+/** Ist das Modul in dieser Untereinheit wirksam? Einzige Quelle ist `modules`. */
+export function deptModuleOn(
+  dept: DeptSummary | null | undefined,
+  id: string,
+): dept is DeptSummary {
+  return !!dept?.modules?.includes(id)
 }

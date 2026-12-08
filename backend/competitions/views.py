@@ -77,7 +77,7 @@ class _Mixin(OrgScopedMixin):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if MODULE not in (self.org.enabled_modules or []):
+        if not module_on(self.org, MODULE):
             raise NotFound(gettext("Das Modul Wettbewerbe ist nicht freigeschaltet."))
         perms = self.org_permissions
         # Lesen: Wettbewerbe oder Ergebnisse lesen; Ändern: Wettbewerbe bearbeiten bzw.

@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from django.utils.translation import gettext as _
 
+from access.modules import active_modules
+
 from . import home
 from .models import DEFAULT_HOME_OFF, HOME_SECTIONS
 
@@ -50,7 +52,7 @@ def clean(kind: str, sections, website, for_all: bool = False) -> list[dict]:
 
 def suggested(org) -> str:
     """Startvorlage, die zu den eingeschalteten Modulen passt."""
-    modules = set(org.enabled_modules or [])
+    modules = active_modules(org)
     if "music" in modules:
         return "music"
     if "shooting" in modules:

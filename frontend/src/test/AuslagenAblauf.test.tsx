@@ -12,7 +12,7 @@ vi.mock('../components/dialog.ts', async (importOriginal) => ({
   promptDialog: dialog.prompt,
 }))
 const scope = vi.hoisted(() => ({
-  activeDept: { id: 5, expenses_enabled: true, permissions: ['expenses.view', 'expenses.edit'] },
+  activeDept: { id: 5, modules: ['expenses'], permissions: ['expenses.view', 'expenses.edit'] },
 }))
 vi.mock('../org/OrgContext.tsx', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../org/OrgContext.tsx')>()),
@@ -30,7 +30,7 @@ beforeEach(() => {
   dialog.prompt.mockReset()
   scope.activeDept = {
     id: 5,
-    expenses_enabled: true,
+    modules: ['expenses'],
     permissions: ['expenses.view', 'expenses.edit'],
   }
 })
@@ -327,7 +327,7 @@ describe('Auslagen in der Untereinheit', () => {
   })
 
   it('ohne Recht oder ohne Modul kein Zugriff und kein Abruf', () => {
-    scope.activeDept = { id: 5, expenses_enabled: true, permissions: [] }
+    scope.activeDept = { id: 5, modules: ['expenses'], permissions: [] }
     const api = dept(() => claim())
     openDept()
     expect(screen.getByText('Kein Zugriff')).toBeInTheDocument()

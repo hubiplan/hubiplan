@@ -4,6 +4,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework import serializers
 
+from access.modules import module_on
 from events.recurrence import is_rule_start, occurrences
 from organizations import facts
 
@@ -353,7 +354,7 @@ def item_data(item, user, scope, *, detail=False):
             }
         )
     if detail:
-        if "music" in scope.org.enabled_modules and "music.view" in scope.permissions:
+        if module_on(scope.org, "music") and "music.view" in scope.permissions:
             equipment = getattr(item, "music_equipment", None)
             if equipment:
                 loan = equipment.loans.filter(returned_at=None).first()

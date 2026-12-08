@@ -9,6 +9,7 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 
 from access.api_base import AuditMixin, OrgScopedMixin, revalidate
+from access.modules import module_on
 from billing.models import BusinessPartner
 from events import services
 
@@ -133,17 +134,14 @@ class MusicViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if "music" not in self.org.enabled_modules:
+        if not module_on(self.org, "music"):
             raise NotFound()
 
     def get_queryset(self):
         qs = self.serializer_class.Meta.model.objects.filter(organization=self.org).order_by("pk")
         # Kalenderfreigaben gelten auch für alle Besetzungsdaten.
         if qs.model in (Performance, Position, Assignment):
-            if (
-                "events.view" not in self.org_permissions
-                or "events" not in self.org.enabled_modules
-            ):
+            if "events.view" not in self.org_permissions or not module_on(self.org, "events"):
                 return qs.none()
             events = (
                 services.org_viewer(self.request.user, self.org, self.org_permissions)
@@ -187,7 +185,7 @@ class MusicViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
     @action(detail=False, methods=["get"])
     def choices(self, request, org_id):
         events = []
-        if "events.view" in self.org_permissions and "events" in self.org.enabled_modules:
+        if "events.view" in self.org_permissions and module_on(self.org, "events"):
             events = list(
                 services.org_viewer(request.user, self.org, self.org_permissions)
                 .events()

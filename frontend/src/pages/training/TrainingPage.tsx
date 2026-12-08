@@ -1,6 +1,7 @@
 // Training und Anwesenheit in der Verwaltung (Verein und Untereinheit), mit Schießsport auch das
 // Schießbuch (Lückenliste 20.11.2026, B1; docs/training.md).
 import { useState } from 'react'
+import { deptModuleOn } from '../../api/portal.ts'
 import { saveBlob } from '../../api/client.ts'
 import { PERM } from '../../api/orgs.ts'
 import { trainingApi, trainingBase } from '../../api/training.ts'
@@ -42,7 +43,9 @@ export function timeLabel(s: TrainingSession) {
 export function TrainingPage() {
   const { active, activeDept } = useOrg()
   const permissions = active?.permissions ?? activeDept?.permissions ?? []
-  const enabled = active ? active.modules.includes('training') : !!activeDept?.training_enabled
+  const enabled = active
+    ? active.modules.includes('training')
+    : deptModuleOn(activeDept, 'training')
   if (
     !enabled ||
     !(permissions.includes(PERM.trainingView) || permissions.includes(PERM.trainingEdit))

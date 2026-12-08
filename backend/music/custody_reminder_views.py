@@ -8,6 +8,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
+from access.modules import module_on
 
 from .custody_reminders import PreferenceInput, synchronize
 from .models import MusicReminderPreference
@@ -20,7 +21,7 @@ class CustodyReminderView(OrgScopedMixin, APIView):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if "music" not in (self.org.enabled_modules or []):
+        if not module_on(self.org, "music"):
             raise NotFound()
         if not {"music.view", "todos.view"} <= self.org_permissions:
             raise PermissionDenied()

@@ -13,6 +13,7 @@ from django.db.models import F, Q
 from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 
+from access.modules import module_on
 from core.i18n import date_text, user_language
 from core.tenancy import rls_bypass
 from organizations.addresses import base_url
@@ -43,7 +44,7 @@ def due(today: datetime.date) -> list[Obligation]:
             o
             for o in rows
             if o.due_date - datetime.timedelta(days=o.remind_days) <= today
-            and MODULE in (o.organization.enabled_modules or [])
+            and module_on(o.organization, MODULE)
         ]
 
 

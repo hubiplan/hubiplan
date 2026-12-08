@@ -27,6 +27,7 @@ from django.db.models import Sum
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from access.modules import module_on
 from core.tenancy import unit_context
 from organizations.models import Organization
 
@@ -88,7 +89,7 @@ def tax_units(root: Organization) -> list[Organization]:
     return [
         u
         for u in candidates.order_by("sort_order", "name")
-        if u.pk != root.pk and "finance" in (u.enabled_modules or []) and tax_root(u).pk == root.pk
+        if u.pk != root.pk and module_on(u, "finance") and tax_root(u).pk == root.pk
     ]
 
 

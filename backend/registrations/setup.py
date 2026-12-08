@@ -14,6 +14,7 @@ from rest_framework import serializers
 from rest_framework.exceptions import PermissionDenied
 
 from access.catalog import BILLING_EDIT
+from access.modules import module_on
 from events.models import Event
 from organizations.models import Organization
 
@@ -143,7 +144,7 @@ def save_setup(org, perms, user, event, setup, v: dict):
         ex.wipe_health(setup)
     # Mehr Plätze oder Warteliste: wer wartet, rückt nach
     services.move_up(setup, user)
-    if created and event.project_id is None and "finance" in (org.enabled_modules or []):
+    if created and event.project_id is None and module_on(org, "finance"):
         # Finanz-Veranstaltung vorschlagen: Einnahmen landen in der Auswertung
         from finance.models import Project
 

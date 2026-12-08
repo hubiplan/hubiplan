@@ -12,6 +12,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.catalog import BILLING_EDIT, BILLING_VIEW
+from access.modules import module_on
 from events.recurrence import occurrences
 from materials import services as material_services
 from materials.access import members
@@ -604,7 +605,7 @@ class InvoiceView(Base):
         manage = access.can_manage(self.scope, booking.item)
         if not manage or BILLING_EDIT not in self.scope.permissions:
             raise PermissionDenied()
-        if "billing" not in (self.scope.org.enabled_modules or []):
+        if not module_on(self.scope.org, "billing"):
             raise PermissionDenied()
         expected(booking, request.data.get("version"))
         form = InvoiceInput(data=request.data)

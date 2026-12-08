@@ -5,6 +5,8 @@ from __future__ import annotations
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
+from access.modules import module_on
+
 from . import rechnungen, services
 from .models import (
     Booking,
@@ -58,7 +60,7 @@ def closing_checks(org, year: int, start, last) -> dict:
             else 0
         ),
     }
-    if "billing" in (org.enabled_modules or []):
+    if module_on(org, "billing"):
         checks["open_invoices"] = Invoice.objects.filter(
             organization=org,
             status=Invoice.Status.OPEN,

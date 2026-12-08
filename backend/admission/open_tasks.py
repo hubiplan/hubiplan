@@ -5,6 +5,7 @@ from __future__ import annotations
 from django.utils.translation import gettext
 
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
+from access.modules import module_on
 from members import open_tasks
 
 LIMIT = 10
@@ -67,7 +68,7 @@ def application_tasks(user, org, perms: set[str]) -> list[dict]:
 
 
 def _if_members(user, org, perms: set[str]) -> list[dict]:
-    if "members" in (org.enabled_modules or []):
+    if module_on(org, "members"):
         return application_tasks(user, org, perms)
     return []
 

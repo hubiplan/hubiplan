@@ -15,7 +15,7 @@ from urllib.parse import urlparse
 from django.conf import settings
 from django.utils import timezone
 
-from access.modules import EXTRA_BY_ID, extra_on
+from access.modules import EXTRA_BY_ID, active_modules, extra_on
 from core.tenancy import rls_bypass
 
 from . import facts
@@ -79,7 +79,7 @@ def _platform_name() -> str:
 def _facts(org: Organization) -> dict:
     """Was die Einheit eingeschaltet hat (ohne Mitgliederdaten)."""
 
-    modules = set(org.enabled_modules or [])
+    modules = active_modules(org)
     with rls_bypass():
         sepa = "billing" in modules and extra_on(org, EXTRA_BY_ID["sepa"])
         reported = facts.ask("members.reports_types", org)

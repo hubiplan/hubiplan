@@ -19,6 +19,7 @@ from django.utils import timezone
 from django.utils.translation import gettext, gettext_noop
 from rest_framework.exceptions import ValidationError
 
+from access.modules import module_on as modul_an
 from members.models import Membership, today
 
 from . import extras as ex
@@ -29,7 +30,7 @@ MODULE = "registrations"
 
 
 def module_on(org) -> bool:
-    return MODULE in (org.enabled_modules or [])
+    return modul_an(org, MODULE)
 
 
 def setup_of(event) -> RegistrationSetup | None:

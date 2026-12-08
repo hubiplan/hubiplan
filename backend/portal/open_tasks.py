@@ -8,6 +8,7 @@ from access.catalog import (
     MEMBERS_EDIT,
     ROLES_EDIT,
 )
+from access.modules import module_on
 from core.i18n import date_text
 from members import open_tasks
 from members.open_tasks import LIMIT, person_name
@@ -84,7 +85,7 @@ def account_tasks(org: Organization, perms: set[str]) -> list[dict]:
 
 def _requests_if_members(org: Organization, perms: set[str]) -> list[dict]:
     # wie die übrigen Mitgliederaufgaben nur, wo der Verein Mitglieder führt
-    if org.keeps_members and "members" in (org.enabled_modules or []):
+    if org.keeps_members and module_on(org, "members"):
         return request_tasks(org, perms)
     return []
 

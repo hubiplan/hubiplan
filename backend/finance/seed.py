@@ -13,6 +13,7 @@ from decimal import Decimal
 
 from django.utils import timezone
 
+from access.modules import modules_on
 from members.models import Membership
 from members.personsearch import name_ids
 from organizations.models import Department, Organization
@@ -384,7 +385,7 @@ def seed_finance(orgs: dict[str, Organization], today: datetime.date | None = No
         club.tax_areas_enabled = True
         club.save(update_fields=["tax_areas_enabled"])
     # Demo zeigt steuerliche Bereiche und Zuwendungsbestätigungen
-    if club.tax_areas_enabled and not {"tax", "donations"} <= set(club.enabled_modules or []):
+    if club.tax_areas_enabled and not modules_on(club, "tax", "donations"):
         club.enabled_modules = sorted({*(club.enabled_modules or []), "tax", "donations"})
         club.save(update_fields=["enabled_modules"])
     rnd = random.Random(1855)  # noqa: S311 – nur Testdaten

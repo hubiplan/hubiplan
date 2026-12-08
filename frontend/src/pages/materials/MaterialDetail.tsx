@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { deptModuleOn } from '../../api/portal.ts'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { api } from '../../api/client.ts'
 import { materialApi } from '../../api/materials.ts'
@@ -42,7 +43,7 @@ export function MaterialDetail({
   // Belegung ist ein eigenes Modul (module-neustruktur, M2a)
   const bookingsOn = activeOrg
     ? activeOrg.modules.includes('bookings')
-    : activeUnit?.bookings_enabled !== false
+    : deptModuleOn(activeUnit, 'bookings')
   const navigate = useNavigate()
   const [editing, setEditing] = useState(false)
   const [failure, setFailure] = useState<string | null>(null)

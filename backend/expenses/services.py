@@ -24,6 +24,7 @@ from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from access.modules import module_on
 from finance import belegerkennung
 
 from .models import (
@@ -66,7 +67,7 @@ FINAL = (S.PAID, S.REJECTED, S.WITHDRAWN, S.WAIVED)
 
 
 def enabled(org) -> bool:
-    return MODULE in (org.enabled_modules or []) and "finance" in (org.enabled_modules or [])
+    return module_on(org, MODULE) and module_on(org, "finance")
 
 
 def settings_for(org, *, lock: bool = False) -> ExpenseSettings:
@@ -975,7 +976,7 @@ def waiver_possible(claim: ExpenseClaim) -> bool:
         and claim.membership_id is not None
         and bool(cfg.waiver_basis)
         and cfg.waiver_basis_date is not None
-        and "donations" in (org.enabled_modules or [])
+        and module_on(org, "donations")
         and not claim.transfers.filter(released=False).exists()
     )
 

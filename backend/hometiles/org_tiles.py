@@ -10,7 +10,7 @@ from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext, ngettext
 
-from access.modules import module_on
+from access.modules import active_modules, module_on
 from billing import workhours
 from billing.models import Invoice
 from bookings import access
@@ -214,7 +214,7 @@ def _figures(ctx: OrgContext) -> Content:
 
 def _bookings_scope(ctx: OrgContext):
 
-    if not ctx.club_like or not access.MODULES & set(ctx.org.enabled_modules or []):
+    if not ctx.club_like or not access.MODULES & active_modules(ctx.org):
         return None
     scope = Scope(ctx.org, None, ctx.perms)
     return scope if access.kinds(scope) else None

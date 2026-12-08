@@ -11,6 +11,7 @@ from django.utils.translation import gettext
 from access.catalog import (
     EVENTS_EDIT,
 )
+from access.modules import module_on
 from members import open_tasks
 from members.open_tasks import EVENT_DAYS, LIMIT
 from organizations.models import Organization
@@ -21,7 +22,7 @@ def event_tasks(org: Organization, perms: set[str]) -> list[dict]:
 
     from events.models import Event, EventResponse
 
-    if EVENTS_EDIT not in perms or "events" not in (org.enabled_modules or []):
+    if EVENTS_EDIT not in perms or not module_on(org, "events"):
         return []
     now = timezone.now()
     events = (

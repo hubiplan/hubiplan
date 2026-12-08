@@ -11,6 +11,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
+from access.modules import module_on
 from audit.log import record
 from core.i18n import language_of
 from core.tenancy import tenant_context
@@ -148,7 +149,7 @@ class UniformImageView(OrgScopedMixin, APIView):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if "music" not in self.org.enabled_modules:
+        if not module_on(self.org, "music"):
             raise NotFound()
 
     def uniform(self, pk, lock=False):
@@ -196,7 +197,7 @@ class OwnUniformImage(APIView):
     def get(self, request, access_id, pk):
 
         access = _portal_access(request.user, access_id)
-        if "music" not in access.organization.enabled_modules:
+        if not module_on(access.organization, "music"):
             raise NotFound()
         with tenant_context(access.organization_id, request.user.pk):
             assigned = Assignment.objects.filter(

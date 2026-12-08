@@ -3,6 +3,7 @@
 // Unter „Anpassen“ wählt jede Person aus dem Katalog alles, was ihre Rechte erlauben, und legt
 // die Reihenfolge fest. Gespeichert wird je Arbeitsbereich (scope) nur die Liste der Schlüssel.
 import { PERM } from '../../api/orgs.ts'
+import { deptModuleOn } from '../../api/portal.ts'
 import type { OrgSummary } from '../../api/orgs.ts'
 import type { DeptSummary } from '../../api/portal.ts'
 import { canWriteCirculars } from '../../pages/circulars/access.ts'
@@ -313,7 +314,7 @@ export function deptActions(dept: DeptSummary): QuickAction[] {
 export function deptCatalog(dept: DeptSummary): CatalogAction[] {
   const group = t('Untereinheit')
   return [
-    ...(dept.events_enabled && dept.permissions.includes(PERM.eventsEdit)
+    ...(deptModuleOn(dept, 'events') && dept.permissions.includes(PERM.eventsEdit)
       ? [{ group, key: 'einheit-termin', to: '/termine?neu=1', label: t('Termin der Einheit') }]
       : []),
     { group, key: 'einheit-mitglieder', to: '/abteilung', label: t('Mitglieder ansehen') },

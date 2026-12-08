@@ -20,6 +20,7 @@ from django.shortcuts import get_object_or_404
 from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 
+from access.modules import module_on
 from finance.models import Account, Category
 
 from . import access, punchcards
@@ -69,7 +70,7 @@ class CardBase(Base):
                 for a in Account.objects.filter(organization=org, is_active=True).order_by("name")
             ],
             "can_edit": self.scope.can_edit,
-            "can_invoice": "billing.edit" in perms and "billing" in (org.enabled_modules or []),
+            "can_invoice": "billing.edit" in perms and module_on(org, "billing"),
             "can_cash": "finance.edit" in perms,
         }
 

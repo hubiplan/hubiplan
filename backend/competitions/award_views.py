@@ -19,6 +19,7 @@ from rest_framework.views import APIView
 
 from access.api_base import AuditMixin, OrgScopedMixin
 from access.catalog import COMPETITIONS_EDIT, MEMBERS_EDIT, MEMBERS_VIEW, RESULTS_EDIT
+from access.modules import module_on
 from audit.log import diff, record, snapshot
 from core.tenancy import tenant_context
 from core.webslug import take_from_attrs
@@ -385,7 +386,7 @@ class MemberHistoryView(OrgScopedMixin, APIView):
     read_permission = MEMBERS_VIEW
 
     def get(self, request, org_id: int, membership_id: int):
-        if MODULE not in (self.org.enabled_modules or []):
+        if not module_on(self.org, MODULE):
             raise NotFound(gettext("Das Modul Wettbewerbe ist nicht freigeschaltet."))
         m = get_object_or_404(Membership, pk=membership_id, organization=self.org)
         ids = list(
@@ -406,7 +407,7 @@ class PortalResultsView(APIView):
 
         access = _portal_access(request.user, access_id)
         club = access.organization
-        if MODULE not in (club.enabled_modules or []):
+        if not module_on(club, MODULE):
             return Response({"starts": [], "grants": []})
         with tenant_context(club.pk, request.user.pk):
             ids = list(

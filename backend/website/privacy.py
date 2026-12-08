@@ -107,7 +107,7 @@ def facts(website: Website) -> dict:
         or website.block_on("honorary"),
         "contact": website.block_on("contact"),
         # Wettbewerbsergebnisse (nur mit Modul Wettbewerbe)
-        "results": website.block_on("results") and "competitions" in (org.enabled_modules or []),
+        "results": website.block_on("results") and module_on(org, "competitions"),
         "function_mail": has_function_mail,
         "social": social,
         "pages": has_pages,
@@ -116,7 +116,7 @@ def facts(website: Website) -> dict:
         # damit bestehende Texte nicht als veraltet gelten
         **(
             {"results": True}
-            if website.block_on("results") and "competitions" in (org.enabled_modules or [])
+            if website.block_on("results") and module_on(org, "competitions")
             else {}
         ),
         # Mitgliederlisten, Gedenken, Anschrift und Instrument (Ralf 05.11.); nur wenn

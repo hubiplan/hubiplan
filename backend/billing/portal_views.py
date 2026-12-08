@@ -11,6 +11,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.catalog import BILLING_VIEW
+from access.modules import module_on
 from core.tenancy import tenant_context
 from memberaccess.access import _portal_access
 from memberaccess.views import DepartmentScopedMixin
@@ -25,7 +26,7 @@ VISIBLE = (Invoice.Status.OPEN, Invoice.Status.PAID, Invoice.Status.CANCELLED)
 
 
 def _billing_on(club) -> bool:
-    return "billing" in (club.enabled_modules or [])
+    return module_on(club, "billing")
 
 
 def _can_see_invoices(access, user) -> bool:

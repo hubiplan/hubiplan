@@ -32,6 +32,7 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 
+from access.modules import module_on
 from accounts.mfa import decrypt, encrypt
 from core.tenancy import rls_bypass, unit_context
 from events import external
@@ -332,7 +333,7 @@ def sync_all() -> int:
         )
     total = 0
     for team in teams:
-        if "teams" not in (team.organization.enabled_modules or []):
+        if not module_on(team.organization, "teams"):
             continue
         try:
             result = sync(team)

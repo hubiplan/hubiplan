@@ -6,6 +6,7 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers
 
+from access.modules import module_on
 from audit.log import record
 from events import recurrence, services
 
@@ -21,7 +22,7 @@ from .serializers import ScopedSerializer
 
 
 def visible_events(view):
-    if "events" not in view.org.enabled_modules or "events.view" not in view.org_permissions:
+    if not module_on(view.org, "events") or "events.view" not in view.org_permissions:
         from events.models import Event
 
         return Event.objects.none()

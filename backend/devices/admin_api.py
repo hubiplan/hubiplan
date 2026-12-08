@@ -31,6 +31,7 @@ from access.catalog import (
     PHOTOS_EDIT,
     RESULTS_EDIT,
 )
+from access.modules import active_modules, module_on
 from access.permissions import organizations_for
 from audit.log import current_via
 from core import change_context as tracking
@@ -100,7 +101,7 @@ def admin_units(user) -> list[dict]:
                     # Rechte als Bereiche mit Stufen (neue Codes gelten)
                     "stufen": True,
                     # Eingeschaltete Module (neu, z. B. Bereich „Wettbewerbe“ nur mit Modul)
-                    "modules": sorted(org.enabled_modules or []),
+                    "modules": sorted(active_modules(org)),
                     # Neu: Hauptmenüpunkte der Einheit mit ihren Menüpunkten (Menü frei
                     # anordnen); die Apps gruppieren ihre Verwaltung danach, ältere lesen es nicht
                     "menu_groups": menu_layout.groups(org, lang=getattr(user, "language", "de")),
@@ -122,9 +123,9 @@ def admin_departments(user) -> list[dict]:
                     "name": ctx.department.display_name or ctx.department.name,
                     "club_id": ctx.club.pk,
                     "club_name": ctx.club.name,
-                    "events": "events" in (ctx.club.enabled_modules or []),
+                    "events": module_on(ctx.club, "events"),
                     # Neu: Module des Vereins (Belegung, Versammlungen in der Untereinheit)
-                    "modules": sorted(ctx.club.enabled_modules or []),
+                    "modules": sorted(active_modules(ctx.club)),
                     "permissions": own,
                     "stufen": True,
                 }

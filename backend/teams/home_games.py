@@ -18,6 +18,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 
+from access.modules import module_on
 from bookings import services as bookings
 from bookings.models import Booking
 from bookings.rules import rules_of
@@ -30,7 +31,7 @@ ACTIVE = (Booking.Status.REQUESTED, Booking.Status.CONFIRMED)
 
 
 def available(org) -> bool:
-    return MODULE in (org.enabled_modules or [])
+    return module_on(org, MODULE)
 
 
 def venues(org):

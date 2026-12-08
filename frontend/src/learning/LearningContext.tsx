@@ -5,6 +5,7 @@
 // Mitgliederbereich und auf öffentlichen Seiten fehlt der Provider: dann zeigen
 // die Bausteine nichts (Begriffe nur als Wort).
 import { PERM } from '../api/orgs.ts'
+import { deptModuleOn } from '../api/portal.ts'
 import {
   createContext,
   useCallback,
@@ -229,7 +230,7 @@ export function LearningProvider({ children, off }: { children: ReactNode; off?:
   const isPlatform = org?.active?.type === 'platform'
   // In einer Untereinheit gelten deren freigeschaltete Bereiche (UI-Audit NUI-08)
   const dept = org?.active ? null : (org?.activeDept ?? null)
-  const deptEvents = !!dept?.events_enabled
+  const deptEvents = deptModuleOn(dept, 'events')
   const deptBilling = !!dept?.permissions.includes(PERM.billingView)
   const hasFeature = useCallback(
     (feature: Feature | undefined) => {

@@ -25,6 +25,7 @@ from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import active_modules, module_on
 from core.tenancy import scope_of, set_rls, user_view
 from materials.models import MaterialItem
 from memberaccess.access import _portal_access
@@ -44,14 +45,14 @@ def portal_access(user, access_id):
     if not access.membership.current_period():
         raise NotFound()
     # Ohne Modul „Belegung“ auch keine eigenen Buchungen (Sicherheitsprüfung 29.11.2026, M-06)
-    if "bookings" not in (access.organization.enabled_modules or []):
+    if not module_on(access.organization, "bookings"):
         raise NotFound()
     return access
 
 
 def portal_items(org):
 
-    modules = set(org.enabled_modules or [])
+    modules = active_modules(org)
     if "bookings" not in modules:
         return MaterialItem.objects.none()
     kinds = [kind for kind, module in AREAS.items() if module in modules]

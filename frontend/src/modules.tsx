@@ -1,6 +1,7 @@
 // Module der linken Navigation. Welche erscheinen, hängt von der aktiven
 // Organisation ab: freigeschaltete Module und Berechtigungen der Rolle.
 import type { ReactNode } from 'react'
+import { deptModuleOn } from './api/portal.ts'
 import { PERM } from './api/orgs.ts'
 import type { OrgSummary } from './api/orgs.ts'
 import type { DeptSummary, PortalEntry } from './api/portal.ts'
@@ -99,14 +100,14 @@ function entriesVisible(org: OrgSummary | null): boolean {
 /** Welche Teile von Material & Räume die Person sieht (Organisation oder Abteilung). */
 function stockAccess(org: OrgSummary | null, ws: Workspace) {
   const perms = org ? org.permissions : (ws.dept?.permissions ?? [])
-  const materialOn = org ? org.modules.includes('material') : !!ws.dept?.material_enabled
+  const materialOn = org ? org.modules.includes('material') : deptModuleOn(ws.dept, 'material')
   const facilityOn = org
     ? org.modules.includes('infrastructure')
-    : !!ws.dept?.infrastructure_enabled
+    : deptModuleOn(ws.dept, 'infrastructure')
   const material = materialOn && perms.includes(PERM.materialView)
   const facility = facilityOn && perms.includes(PERM.infrastructureView)
   // Belegung ist ein eigenes Modul (module-neustruktur, M2a)
-  const bookingsOn = org ? org.modules.includes('bookings') : ws.dept?.bookings_enabled !== false
+  const bookingsOn = org ? org.modules.includes('bookings') : deptModuleOn(ws.dept, 'bookings')
   const bookingsAllowed =
     bookingsOn && (org ? org.type === 'club' || org.type === 'federation' : !!ws.dept)
   const bookings =
@@ -235,7 +236,7 @@ export const modules: AppModule[] = [
           org.modules.includes('events') &&
           org.permissions.includes(PERM.eventsView)
         : !!(
-            (ws.dept?.events_enabled && ws.dept.permissions.includes(PERM.eventsView)) ||
+            (deptModuleOn(ws.dept, 'events') && ws.dept.permissions.includes(PERM.eventsView)) ||
             ws.portal?.events_enabled
           ),
     // Kalender und Einrichtung im Menü wie bei den anderen Modulen (Ralf 22.11.)
@@ -256,7 +257,7 @@ export const modules: AppModule[] = [
         ? (org.type === 'club' || org.type === 'federation') &&
           org.modules.includes('meetings') &&
           org.permissions.includes(PERM.meetingsView)
-        : !!(ws.dept?.meetings_enabled && ws.dept.permissions.includes(PERM.meetingsView)),
+        : !!(deptModuleOn(ws.dept, 'meetings') && ws.dept.permissions.includes(PERM.meetingsView)),
   },
   // Training und Anwesenheit, mit Schießsport auch Schießbuch (Lückenliste 20.11., B1)
   {
@@ -273,7 +274,7 @@ export const modules: AppModule[] = [
           (org.permissions.includes(PERM.trainingView) ||
             org.permissions.includes(PERM.trainingEdit))
         : !!(
-            ws.dept?.training_enabled &&
+            deptModuleOn(ws.dept, 'training') &&
             (ws.dept.permissions.includes(PERM.trainingView) ||
               ws.dept.permissions.includes(PERM.trainingEdit))
           ),
@@ -308,7 +309,7 @@ export const modules: AppModule[] = [
         ? (org.type === 'club' || org.type === 'federation') &&
           org.modules.includes('helpers') &&
           org.permissions.includes(PERM.helpersView)
-        : !!(ws.dept?.helpers_enabled && ws.dept.permissions.includes(PERM.helpersView)),
+        : !!(deptModuleOn(ws.dept, 'helpers') && ws.dept.permissions.includes(PERM.helpersView)),
   },
   {
     id: 'aufgaben',
@@ -478,7 +479,7 @@ export const modules: AppModule[] = [
         ? org.type === 'club' &&
           org.modules.includes('surveys') &&
           org.permissions.includes(PERM.surveysView)
-        : !!(ws.dept?.surveys_enabled && ws.dept.permissions.includes(PERM.surveysView)),
+        : !!(deptModuleOn(ws.dept, 'surveys') && ws.dept.permissions.includes(PERM.surveysView)),
   },
   // Pinnwand: kurze Neuigkeiten an die Mitglieder (Lückenliste 20.11., A3)
   {
@@ -495,7 +496,7 @@ export const modules: AppModule[] = [
           (org.permissions.includes(PERM.pinboardView) ||
             org.permissions.includes(PERM.pinboardEdit))
         : !!(
-            ws.dept?.pinboard_enabled &&
+            deptModuleOn(ws.dept, 'pinboard') &&
             (ws.dept.permissions.includes(PERM.pinboardView) ||
               ws.dept.permissions.includes(PERM.pinboardEdit))
           ),
@@ -541,7 +542,8 @@ export const modules: AppModule[] = [
     path: '/auslagen',
     icon: icon('M4 4h12l4 4v12H4zM8 12h8M8 16h5M12 6v4'),
     visible: (org, ws) =>
-      !org && !!(ws.dept?.expenses_enabled && ws.dept.permissions.includes(PERM.expensesView)),
+      !org &&
+      !!(deptModuleOn(ws.dept, 'expenses') && ws.dept.permissions.includes(PERM.expensesView)),
   },
   {
     id: 'finanzen',

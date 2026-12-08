@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 from rest_framework.exceptions import NotFound, PermissionDenied
 
+from access.modules import module_on
 from access.permissions import permissions_in
 from core.tenancy import scope_of, set_rls
 from organizations.models import Organization
@@ -29,7 +30,7 @@ class Scope:
 
     @property
     def training_on(self) -> bool:
-        return "training" in (self.org.enabled_modules or [])
+        return module_on(self.org, "training")
 
 
 def scope_for(user, org_id) -> Scope:
@@ -40,7 +41,7 @@ def scope_for(user, org_id) -> Scope:
     # Fremde Einheit: immer 404, bevor der Modulzustand etwas verrät
     if not scope.permissions:
         raise NotFound()
-    if MODULE not in (org.enabled_modules or []):
+    if not module_on(org, MODULE):
         raise NotFound()
     if VIEW not in scope.permissions and EDIT not in scope.permissions:
         raise PermissionDenied()

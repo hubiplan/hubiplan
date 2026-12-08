@@ -11,6 +11,7 @@ from access.catalog import (
     BILLING_VIEW,
     FINANCE_EDIT,
 )
+from access.modules import module_on
 from members import open_tasks
 from organizations.models import Organization
 
@@ -22,7 +23,7 @@ def billing_tasks(org: Organization, perms: set[str]) -> list[dict]:
     from billing import sepa, services
     from billing.models import DebitRun, Invoice
 
-    if BILLING_VIEW not in perms or "billing" not in (org.enabled_modules or []):
+    if BILLING_VIEW not in perms or not module_on(org, "billing"):
         return []
     today = timezone.localdate()
     short = lambda day: date_format(day, "SHORT_DATE_FORMAT", use_l10n=True)  # noqa: E731
@@ -125,7 +126,7 @@ def incoming_tasks(org: Organization, perms: set[str]) -> list[dict]:
     """Eingegangene Rechnungen, die noch geprüft werden müssen (Menüprüfung 2, N-03)."""
     from billing.models import IncomingInvoice
 
-    if FINANCE_EDIT not in perms or "finance" not in (org.enabled_modules or []):
+    if FINANCE_EDIT not in perms or not module_on(org, "finance"):
         return []
     pending = IncomingInvoice.objects.filter(organization=org, status="review")
     n = pending.count()

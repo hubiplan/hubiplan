@@ -9,6 +9,7 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers
 
+from access.modules import module_on
 from access.permissions import permissions_in
 from audit.log import record
 from core.i18n import language_of
@@ -32,7 +33,7 @@ def task_link(todo, scope):
         scope.org.pk != todo.organization_id
         or scope.department_id
         or "music.view" not in scope.permissions
-        or "music" not in scope.org.enabled_modules
+        or not module_on(scope.org, "music")
     ):
         return ""
     link = MusicReminderTask.objects.filter(organization=scope.org, todo=todo).first()
@@ -44,7 +45,7 @@ def task_link(todo, scope):
             if ScoreLoan.objects.filter(organization=scope.org, pk=link.source).exists()
             else ""
         )
-    if "material.view" not in scope.permissions or "material" not in scope.org.enabled_modules:
+    if "material.view" not in scope.permissions or not module_on(scope.org, "material"):
         return ""
     if link.kind == "equipment":
         exists = EquipmentLoan.objects.filter(
@@ -77,7 +78,7 @@ def sources(pref, permissions):
     if (
         pref.equipment
         and "material.view" in permissions
-        and "material" in pref.organization.enabled_modules
+        and module_on(pref.organization, "material")
     ):
         for row in EquipmentLoan.objects.filter(
             organization=pref.organization,
@@ -130,7 +131,7 @@ def synchronize(pk):
     perms = permissions_in(pref.user, pref.organization) if pref.user.is_active else set()
     enabled = (
         pref.enabled
-        and "music" in (pref.organization.enabled_modules or [])
+        and module_on(pref.organization, "music")
         and {"music.view", "todos.view", "todos.edit"} <= perms
     )
     with language_of(pref.organization):

@@ -1,6 +1,7 @@
 // Umfragen und Meinungsbilder: anlegen, starten, Ergebnis, Export (Verein und Untereinheit).
 // Konzept: konzepte/umfragen-meinungsbilder.md.
 import { useRowSort } from '../../components/RowSort.tsx'
+import { deptModuleOn } from '../../api/portal.ts'
 import { useState } from 'react'
 import { PERM } from '../../api/orgs.ts'
 import { surveyApi } from '../../api/surveys.ts'
@@ -22,7 +23,7 @@ import { SurveyDetail } from './SurveyDetail.tsx'
 export function SurveysPage() {
   const { active, activeDept } = useOrg()
   const permissions = active?.permissions ?? activeDept?.permissions ?? []
-  const enabled = active ? active.modules.includes('surveys') : !!activeDept?.surveys_enabled
+  const enabled = active ? active.modules.includes('surveys') : deptModuleOn(activeDept, 'surveys')
   if (!enabled || !permissions.includes(PERM.surveysView)) {
     return <NoAccessPage reason="right" />
   }

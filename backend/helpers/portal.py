@@ -18,6 +18,7 @@ from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import module_on
 from circulars.recipients import club_base
 from core.tenancy import scope_of, set_rls, user_view
 from memberaccess.access import _portal_access
@@ -31,7 +32,7 @@ def portal_access(user, access_id):
     with user_view(user.pk):
         access = _portal_access(user, access_id)
     set_rls(access.organization_id, user.pk, scope_id=scope_of(access.organization_id))
-    if "helpers" not in (access.organization.enabled_modules or []):
+    if not module_on(access.organization, "helpers"):
         raise NotFound()
     if not access.membership.current_period():
         raise NotFound()

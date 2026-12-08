@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { deptModuleOn } from '../../api/portal.ts'
 import { Link, useSearchParams } from 'react-router-dom'
 import { bookingApi } from '../../api/bookings.ts'
 import type { BookableItem, Booking, Occurrence } from '../../api/bookings.ts'
@@ -32,8 +33,8 @@ export function BookingsPage() {
   const modules = active
     ? active.modules
     : [
-        ...(activeDept?.material_enabled ? ['material'] : []),
-        ...(activeDept?.infrastructure_enabled ? ['infrastructure'] : []),
+        ...(deptModuleOn(activeDept, 'material') ? ['material'] : []),
+        ...(deptModuleOn(activeDept, 'infrastructure') ? ['infrastructure'] : []),
       ]
   const allowed =
     (modules.includes('material') &&

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { deptModuleOn } from '../api/portal.ts'
 import { useOrg } from '../org/OrgContext.tsx'
 import { t } from '../i18n/index.ts'
 import { materialApi } from '../api/materials.ts'
@@ -49,7 +50,9 @@ function useMaterialScope(
 ): { prefix: string; query: URLSearchParams } | null {
   const { active, activeDept } = useOrg()
   const permissions = active?.permissions ?? activeDept?.permissions ?? []
-  const enabled = active ? active.modules.includes('material') : activeDept?.material_enabled
+  const enabled = active
+    ? active.modules.includes('material')
+    : deptModuleOn(activeDept, 'material')
   const prefix = active ? `/api/orgs/${active.id}/` : `/api/depts/${activeDept?.id}/`
   if (
     !enabled ||

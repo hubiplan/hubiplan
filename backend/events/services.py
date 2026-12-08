@@ -22,6 +22,7 @@ from access.catalog import (
     FINANCE_VIEW,
 )
 from access.models import RoleAssignment
+from access.modules import module_on as modul_an
 from organizations.models import Department, Organization
 from organizations.tree import Node, UnitTree, with_ancestors
 
@@ -51,7 +52,7 @@ def register_visibility(extra) -> None:
 
 
 def module_on(org: Organization | None) -> bool:
-    return bool(org) and MODULE in (org.enabled_modules or [])
+    return bool(org) and modul_an(org, MODULE)
 
 
 def federation_of(org: Organization) -> Organization | None:
@@ -312,7 +313,7 @@ class Viewer:
 def org_viewer(user, org: Organization, perms: set[str]) -> Viewer:
     manage = EVENTS_EDIT in perms
     finance = ""
-    if "finance" in (org.enabled_modules or []):
+    if modul_an(org, "finance"):
         finance = "edit" if FINANCE_EDIT in perms else "view" if FINANCE_VIEW in perms else ""
     return Viewer(
         org,

@@ -16,6 +16,7 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers
 
+from access.modules import module_on
 from billing import sepa
 from billing.company_portal import read_invite
 from billing.models import FeeRate
@@ -59,7 +60,7 @@ def _text(value, language: str) -> str:
 def sepa_state(form: ApplicationForm) -> tuple[str, dict]:
     """Lastschrift im Formular: eingestellt und beim Verein wirklich möglich."""
     org = form.organization
-    if form.sepa == ApplicationForm.Sepa.OFF or "billing" not in (org.enabled_modules or []):
+    if form.sepa == ApplicationForm.Sepa.OFF or not module_on(org, "billing"):
         return "off", {}
 
     cfg = settings_for(org)
@@ -74,7 +75,7 @@ def sepa_state(form: ApplicationForm) -> tuple[str, dict]:
 
 def fee_of(org, member_type) -> str | None:
 
-    if "billing" not in (org.enabled_modules or []):
+    if not module_on(org, "billing"):
         return None
     rate = FeeRate.objects.filter(member_type=member_type).first()
     return f"{rate.amount:.2f}".replace(".", ",") if rate else None
@@ -209,7 +210,7 @@ def custom_entries(form: ApplicationForm) -> list:
 def invite_of(form: ApplicationForm, token: str):
     """Firma und gemeldete Person aus dem Link „Mitarbeiter melden“ (Konzept Familien, H5):
     ``(Firma, {email, first_name, last_name})``, sonst None."""
-    if not token or "billing" not in (form.organization.enabled_modules or []):
+    if not token or not module_on(form.organization, "billing"):
         return None
 
     return read_invite(form.organization, token)

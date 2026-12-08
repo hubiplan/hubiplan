@@ -23,6 +23,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import module_on
 from core.tenancy import scope_of, set_rls, user_view
 from memberaccess.access import _portal_access
 
@@ -36,7 +37,7 @@ def portal_access(user, access_id):
     with user_view(user.pk):
         found = _portal_access(user, access_id)
     set_rls(found.organization_id, user.pk, scope_id=scope_of(found.organization_id))
-    if access.MODULE not in (found.organization.enabled_modules or []):
+    if not module_on(found.organization, access.MODULE):
         raise NotFound()
     if found.membership_id is None:
         raise NotFound()
@@ -66,7 +67,7 @@ def team_view(team: Team, membership_id, *, guardian: bool = False) -> dict:
 
 def my_teams(membership, *, guardian: bool = False) -> list[dict]:
     """Mannschaften des Mitglieds (leer ohne Modul)."""
-    if access.MODULE not in (membership.organization.enabled_modules or []):
+    if not module_on(membership.organization, access.MODULE):
         return []
     return [
         {

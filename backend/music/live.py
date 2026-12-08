@@ -20,6 +20,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import AuditMixin, OrgScopedMixin
+from access.modules import module_on
 from access.permissions import permissions_in
 from core.tenancy import tenant_context
 from memberaccess.access import _portal_access
@@ -184,7 +185,7 @@ class MusicLeaderViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if "music" not in self.org.enabled_modules:
+        if not module_on(self.org, "music"):
             raise NotFound()
 
     def get_queryset(self):

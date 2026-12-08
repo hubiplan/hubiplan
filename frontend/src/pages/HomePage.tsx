@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { deptModuleOn } from '../api/portal.ts'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext.tsx'
 import { useOrg } from '../org/OrgContext.tsx'
@@ -93,7 +94,7 @@ export function HomePage() {
                   />
                 ),
               })
-            if (activeDept.events_enabled)
+            if (deptModuleOn(activeDept, 'events'))
               list.push({
                 key: BLOCK.upcoming,
                 label: t('Nächste Termine'),

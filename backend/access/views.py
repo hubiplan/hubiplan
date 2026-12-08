@@ -545,7 +545,7 @@ def _bank_access_enabled(org) -> bool:
 
 def _sepa_enabled(org: Organization) -> bool:
     """SEPA-Lastschrift eingeschaltet (Einstellung unter Finanzen)."""
-    if org.type == Organization.Type.PLATFORM or "billing" not in (org.enabled_modules or []):
+    if org.type == Organization.Type.PLATFORM or not module_on(org, "billing"):
         return False
 
     from .modules import EXTRA_BY_ID, extra_on

@@ -5,6 +5,7 @@ from __future__ import annotations
 from django.utils.translation import gettext
 from rest_framework import serializers
 
+from access.modules import module_on
 from events import services
 
 from .availability import ensure_performance
@@ -151,10 +152,7 @@ class ScopedSerializer(serializers.ModelSerializer):
                     )
             event = value("event")
             view = self.context["view"]
-            if (
-                "events" not in view.org.enabled_modules
-                or "events.view" not in view.org_permissions
-            ):
+            if not module_on(view.org, "events") or "events.view" not in view.org_permissions:
                 raise serializers.ValidationError(
                     gettext("Für Auftritte ist Kalenderleserecht erforderlich.")
                 )
@@ -209,7 +207,7 @@ def performance_visible(view, performance) -> bool:
         .filter(pk=performance.event_id)
         .exists()
         and "events.view" in view.org_permissions
-        and "events" in view.org.enabled_modules
+        and module_on(view.org, "events")
     )
 
 

@@ -16,6 +16,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
+from access.modules import modules_on
 from audit.log import record
 from core import idempotency
 from core.tenancy import rls_bypass, tenant_context
@@ -41,7 +42,7 @@ class GuestAccessView(NoStore, OrgScopedMixin, APIView):
     write_permission = "music.edit"
 
     def row(self, pk, lock=False):
-        if not {"music", "events"} <= set(self.org.enabled_modules):
+        if not modules_on(self.org, "music", "events"):
             raise NotFound()
         row = get_object_or_404(
             Assignment.objects.select_related(

@@ -6,6 +6,7 @@ Angemeldet in ``apps.py`` bei ``organizations.setup_status``.
 from __future__ import annotations
 
 from access.catalog import MEMBERS_VIEW
+from access.modules import module_on
 from customfields.models import FieldDefinition
 from organizations.setup_status import counted
 
@@ -13,7 +14,7 @@ from organizations.setup_status import counted
 def points(org, perms: set[str]) -> dict[str, dict]:
     from members.models import HonoraryTitle, MemberType
 
-    if MEMBERS_VIEW not in perms or "members" not in (org.enabled_modules or []):
+    if MEMBERS_VIEW not in perms or not module_on(org, "members"):
         return {}
     points = {
         "/mitglieder/einrichtung/zusatzfelder": counted(
@@ -24,7 +25,7 @@ def points(org, perms: set[str]) -> dict[str, dict]:
         points["/mitglieder/einrichtung/mitgliedsarten"] = counted(
             True, MemberType.objects.filter(organization=org).count()
         )
-    if "awards" in (org.enabled_modules or []):
+    if module_on(org, "awards"):
         points["/mitglieder/einrichtung/ehrungen"] = counted(
             False, HonoraryTitle.objects.filter(organization=org).count()
         )

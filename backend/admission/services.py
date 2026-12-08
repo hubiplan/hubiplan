@@ -20,6 +20,7 @@ from rest_framework.exceptions import ValidationError
 
 from access.catalog import MEMBERS_EDIT
 from access.models import RoleAssignment
+from access.modules import module_on
 from audit.log import record
 from core.ratelimit import too_many
 from core.tenancy import rls_bypass, tenant_context
@@ -797,7 +798,7 @@ def _accept_family(app: Application, main, main_data: dict, user) -> None:
 
     org = app.organization
     d = app.data or {}
-    billing = "billing" in (org.enabled_modules or [])
+    billing = module_on(org, "billing")
     household = Household.objects.create(
         organization=org,
         kind=Household.Kind.FAMILY,

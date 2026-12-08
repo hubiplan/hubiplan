@@ -10,6 +10,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import module_on
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import rls_bypass
 from members.models import Membership
@@ -43,7 +44,7 @@ class PublicSurveyView(APIView):
             if (
                 survey is None
                 or not survey.organization.is_active
-                or "surveys" not in (survey.organization.enabled_modules or [])
+                or not module_on(survey.organization, "surveys")
                 or survey.status == Survey.Status.DRAFT
                 or (survey.closes_at and survey.closes_at + GRACE < timezone.now())
                 or not services.is_eligible(survey, membership_id)
