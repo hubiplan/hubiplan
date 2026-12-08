@@ -250,6 +250,7 @@ MODULE_MODELS = (
     "teams.Match",
     "teams.MatchReply",
     "teams.MatchSquad",
+    "teams.MatchChange",
     # Kassenprüfung nach den Versammlungen (Verknüpfung zum Bericht der Kassenprüfer)
     "finance.CashAudit",
     "finance.CashAuditSample",

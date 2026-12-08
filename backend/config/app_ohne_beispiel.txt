@@ -328,9 +328,12 @@
 /api/portal/<zugang>/tabs/.limit
 /api/portal/<zugang>/tabs/.open[].invoice
 /api/portal/<zugang>/teams/.teams[].department
+/api/portal/<zugang>/teams/.teams[].feed.synced_at
 /api/portal/<zugang>/teams/.teams[].previous
 /api/portal/<zugang>/teams/.teams[].training_groups[]
 /api/portal/<zugang>/teams/.teams[].trainings[]
+/api/portal/<zugang>/teams/<id>/matches/.matches[].changes[]
+/api/portal/<zugang>/teams/matches/<id>/.changes[]
 /api/portal/<zugang>/todos/.items[].attachments[].deleted_at
 /api/portal/<zugang>/todos/.items[].attachments[].document
 /api/portal/<zugang>/todos/<id>/.attachments[].deleted_at

@@ -12007,5 +12007,18 @@
   "{n} Spiel wartet auf deine Zusage": {
     "one": "{n} match is waiting for your answer",
     "other": "{n} matches are waiting for your answer"
-  }
+  },
+  "Aus dem Spielplan des Verbands: Anpfiff, Ort und Absage kommen von dort.": "From the association fixture list: kick-off, venue and cancellation come from there.",
+  "Die übernommenen Spiele bleiben.": "Matches already imported remain.",
+  "Kalenderlink des Verbands": "Association calendar link",
+  "Kalenderlink entfernen": "Remove calendar link",
+  "Portal": "Portal",
+  "Spielplan abrufen": "Fetch fixture list",
+  "Spielplan vom Verband": "Fixture list from the association",
+  "Spielplan vom Verband, noch nicht abgerufen.": "Fixture list from the association, not fetched yet.",
+  "Spielplan vom Verband, zuletzt abgerufen am {datum}.": "Fixture list from the association, last fetched on {datum}.",
+  "Viele Verbandsportale bieten je Mannschaft einen Kalender zum Abonnieren an (iCal). HUBIplan holt daraus die Spiele und übernimmt Verlegungen und Absagen.": "Many association portals offer a calendar subscription (iCal) per team. HUBIplan takes the matches from it and applies rescheduling and cancellations.",
+  "hinterlegt, zum Ändern neuen Link eintragen": "saved; enter a new link to change it",
+  "{neu} neu, {geaendert} geändert, {weg} nicht mehr im Spielplan.": "{neu} new, {geaendert} changed, {weg} no longer in the fixture list.",
+  "Änderungen durch den Verband": "Changes by the association"
 }

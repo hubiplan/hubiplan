@@ -173,6 +173,24 @@ function MatchFacts({ match, choices }: { match: Match; choices: MatchChoices })
         </p>
       )}
       {match.note && <p className="muted">{match.note}</p>}
+      {match.from_feed && (
+        <p className="muted small">
+          {t('Aus dem Spielplan des Verbands: Anpfiff, Ort und Absage kommen von dort.')}
+        </p>
+      )}
+      {(match.changes ?? []).length > 0 && (
+        <details>
+          <summary>{t('Änderungen durch den Verband')}</summary>
+          <ul className="plain-list">
+            {(match.changes ?? []).map((c, i) => (
+              <li key={i}>
+                {formatDateTime(c.at)}: {c.label}
+                {(c.before || c.after) && ` (${[c.before, c.after].filter(Boolean).join(' → ')})`}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   )
 }

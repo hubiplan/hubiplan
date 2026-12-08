@@ -19837,3 +19837,51 @@ msgid "{n} Spiel wartet auf deine Zusage"
 msgid_plural "{n} Spiele warten auf deine Zusage"
 msgstr[0] "{n} match is waiting for your answer"
 msgstr[1] "{n} matches are waiting for your answer"
+
+#: teams
+msgid "Bitte einen Kalenderlink mit https:// angeben."
+msgstr "Please enter a calendar link starting with https://."
+
+#: teams
+msgid "Es ist kein Kalenderlink hinterlegt."
+msgstr "No calendar link is saved."
+
+#: teams
+msgid "Ort geändert"
+msgstr "Venue changed"
+
+#: teams
+msgid "Spiel"
+msgstr "Match"
+
+#: teams
+msgid "anderer Kalender"
+msgstr "other calendar"
+
+#: teams
+msgid "automatisch erkennen"
+msgstr "detect automatically"
+
+#: teams
+msgid "fussball.de / DFBnet"
+msgstr "fussball.de / DFBnet"
+
+#: teams
+msgid "handball.net"
+msgstr "handball.net"
+
+#: teams
+msgid "neu im Spielplan"
+msgstr "new in fixture list"
+
+#: teams
+msgid "nicht mehr im Spielplan"
+msgstr "no longer in fixture list"
+
+#: teams
+msgid "nuLiga"
+msgstr "nuLiga"
+
+#: teams
+msgid "wieder angesetzt"
+msgstr "rescheduled again"

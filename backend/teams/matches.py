@@ -506,6 +506,8 @@ def match_data(match: Match, *, staff: bool, membership_id: int | None = None) -
         "asked_at": match.asked_at,
         "squad_sent_at": match.squad_sent_at,
         "open": can_reply(match),
+        # Aus dem Kalender des Verbands: Anpfiff, Ort und Absage kommen von dort
+        "from_feed": bool(match.remote_key),
     }
     kader = list(match.team.members.select_related("membership__person").order_by("pk"))
     replies = {r.membership_id: r for r in match.replies.all()}
@@ -551,6 +553,16 @@ def match_data(match: Match, *, staff: bool, membership_id: int | None = None) -
         data["pass_missing"] = sorted(
             pass_missing(match, [row.membership_id for row in kader if row.role not in STAFF])
         )
+        data["changes"] = [
+            {
+                "kind": c.kind,
+                "label": c.get_kind_display(),
+                "before": c.before,
+                "after": c.after,
+                "at": c.at,
+            }
+            for c in match.changes.all()[:20]
+        ]
     return data
 
 

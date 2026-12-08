@@ -53,6 +53,10 @@ export function TeamForm({
   const [minPlayers, setMinPlayers] = useState(team?.min_players ? String(team.min_players) : '')
   const [minutes, setMinutes] = useState(String(team?.match_minutes ?? 120))
   const [passKind, setPassKind] = useState(team?.pass_kind ? String(team.pass_kind) : '')
+  // Kalenderlink: der Server gibt ihn nie zurück; leer lassen behält den hinterlegten
+  const [feedUrl, setFeedUrl] = useState('')
+  const [feedRemove, setFeedRemove] = useState(false)
+  const [feedPortal, setFeedPortal] = useState(team?.feed.portal ?? 'auto')
   const [fields, setFields] = useState<Record<string, string>>({})
   const [problem, setProblem] = useState('')
   const [busy, setBusy] = useState(false)
@@ -82,7 +86,10 @@ export function TeamForm({
       min_players: year(minPlayers),
       match_minutes: year(minutes),
       pass_kind: passKind ? Number(passKind) : null,
+      feed_portal: feedPortal,
     }
+    if (feedUrl.trim()) input.feed_url = feedUrl.trim()
+    else if (feedRemove) input.feed_url = ''
     try {
       const saved = team
         ? await teamsApi.update(orgId, team.id, { ...input, version: team.version })
@@ -289,6 +296,43 @@ export function TeamForm({
               </SelectField>
             )}
           </div>
+        </fieldset>
+        <fieldset className="stack-sm">
+          <legend>{t('Spielplan vom Verband')}</legend>
+          <Field
+            label={t('Kalenderlink des Verbands')}
+            value={feedUrl}
+            onChange={(e) => setFeedUrl(e.target.value)}
+            error={fields.feed_url}
+            inputMode="url"
+            maxLength={1000}
+            placeholder={
+              team?.feed.set ? t('hinterlegt, zum Ändern neuen Link eintragen') : 'https://…'
+            }
+            hint={t(
+              'Viele Verbandsportale bieten je Mannschaft einen Kalender zum Abonnieren an (iCal). HUBIplan holt daraus die Spiele und übernimmt Verlegungen und Absagen.',
+            )}
+          />
+          <SelectField
+            label={t('Portal')}
+            value={feedPortal}
+            onChange={(e) => setFeedPortal(e.target.value)}
+            error={fields.feed_portal}
+          >
+            {data.feed_portals.map((p) => (
+              <option key={p.value} value={p.value}>
+                {p.label}
+              </option>
+            ))}
+          </SelectField>
+          {team?.feed.set && (
+            <Checkbox
+              label={t('Kalenderlink entfernen')}
+              hint={t('Die übernommenen Spiele bleiben.')}
+              checked={feedRemove}
+              onChange={setFeedRemove}
+            />
+          )}
         </fieldset>
         {problem && <Alert kind="error">{problem}</Alert>}
         <div className="button-row">

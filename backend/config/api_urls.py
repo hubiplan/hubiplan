@@ -1420,6 +1420,7 @@ urlpatterns = [
         "portal/<int:access_id>/teams/<int:pk>/matches/import/",
         teams_portal.MatchImportView.as_view(),
     ),
+    path("portal/<int:access_id>/teams/<int:pk>/feed/", teams_portal.FeedSyncView.as_view()),
     path(
         "portal/<int:access_id>/teams/matches/<int:match>/",
         teams_portal.MatchDetailView.as_view(),

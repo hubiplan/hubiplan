@@ -18,6 +18,13 @@ Stufe 2 (Spiele und Zusagen):
 - ``MatchReply``: Zu- oder Absage einer Kaderperson, auch durch Erziehungsberechtigte oder den
   Trainer.
 - ``MatchSquad``: Nominierung und Aufstellung für das Spiel.
+
+Stufe 3 (Verbandsabgleich):
+
+- ``Team.feed_url``: Kalenderlink des Verbands (iCal, verschlüsselt). Der Abruf legt Spiele an
+  und übernimmt Verlegungen und Absagen (``teams/feed.py``).
+- ``MatchChange``: Verlauf am Spiel, was der Abruf geändert hat (Zeit, Ort, Absage, neu, im
+  Spielplan nicht mehr enthalten).
 """
 
 from django.conf import settings
@@ -88,6 +95,22 @@ class Team(models.Model):
         related_name="+",
         verbose_name=_("Spielberechtigung"),
     )
+
+    # Verbandsabgleich: Kalenderlink (verschlüsselt, accounts.mfa.encrypt, Zweck „kalender“),
+    # Portal für den Leser, letzter Abruf und letzter Fehler
+    class Portal(models.TextChoices):
+        AUTO = "auto", _("automatisch erkennen")
+        FUSSBALL = "fussball", _("fussball.de / DFBnet")
+        HANDBALL = "handball", _("handball.net")
+        NULIGA = "nuliga", _("nuLiga")
+        OTHER = "other", _("anderer Kalender")
+
+    feed_url = models.TextField(blank=True, default="", db_default="")
+    feed_portal = models.CharField(
+        max_length=10, choices=Portal.choices, default=Portal.AUTO, db_default="auto"
+    )
+    feed_synced_at = models.DateTimeField(null=True, blank=True)
+    feed_error = models.CharField(max_length=300, blank=True, default="", db_default="")
     previous = models.ForeignKey(
         "self",
         null=True,
@@ -103,6 +126,9 @@ class Team(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    # Nicht ins Protokoll: verschlüsselter Link und Stand des Abrufs
+    derived_fields = ("feed_url", "feed_synced_at", "feed_error")
 
     class Meta:
         ordering = ["-season_start", "position", "name", "pk"]
@@ -195,6 +221,8 @@ class Match(models.Model):
     meeting_point = models.CharField(_("Treffpunkt"), max_length=200, blank=True)
     status = models.CharField(max_length=9, choices=Status.choices, default=Status.SCHEDULED)
     note = models.CharField(_("Hinweis"), max_length=500, blank=True)
+    # Schlüssel des Termins im Kalender des Verbands; leer bei Spielen von Hand
+    remote_key = models.CharField(max_length=40, blank=True, default="", db_default="")
     # Abfrage an den Kader verschickt, Erinnerung verschickt, Aufstellung bekanntgegeben
     asked_at = models.DateTimeField(null=True, blank=True)
     reminded_at = models.DateTimeField(null=True, blank=True)
@@ -208,10 +236,40 @@ class Match(models.Model):
 
     class Meta:
         ordering = ["event__starts_at", "pk"]
-        indexes = [models.Index(fields=["organization", "team"])]
+        indexes = [
+            models.Index(fields=["organization", "team"]),
+            models.Index(fields=["team", "remote_key"]),
+        ]
 
     def __str__(self):
         return f"match {self.pk}"
+
+
+class MatchChange(models.Model):
+    """Was der Abruf des Verbandskalenders an einem Spiel geändert hat."""
+
+    class Kind(models.TextChoices):
+        NEW = "new", _("neu im Spielplan")
+        TIME = "time", _("verlegt")
+        PLACE = "place", _("Ort geändert")
+        CANCEL = "cancel", _("abgesagt")
+        RESTORE = "restore", _("wieder angesetzt")
+        GONE = "gone", _("nicht mehr im Spielplan")
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    match = models.ForeignKey(Match, on_delete=models.CASCADE, related_name="changes")
+    kind = models.CharField(max_length=7, choices=Kind.choices)
+    before = models.CharField(max_length=200, blank=True)
+    after = models.CharField(max_length=200, blank=True)
+    at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-at", "-pk"]
+
+    def __str__(self):
+        return f"match change {self.pk}"
 
 
 class MatchReply(models.Model):

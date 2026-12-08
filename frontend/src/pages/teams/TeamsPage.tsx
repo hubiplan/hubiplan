@@ -239,6 +239,7 @@ function TeamDetail({
       reply: (id, input) => teamsApi.reply(orgId, id, input),
       squad: (id, rows) => teamsApi.setSquad(orgId, id, rows),
       publish: (id) => teamsApi.publishSquad(orgId, id),
+      syncFeed: () => teamsApi.syncFeed(orgId, teamId),
     }),
     [orgId, teamId],
   )
@@ -305,7 +306,12 @@ function TeamDetail({
         }}
       />
       <h3>{t('Spiele')}</h3>
-      <TeamMatches actions={matchActions} canManage={data.can_edit} />
+      <TeamMatches
+        actions={matchActions}
+        canManage={data.can_edit}
+        feed={current.feed}
+        onFeedSynced={() => void team.reload()}
+      />
       {problem && <Alert kind="error">{problem}</Alert>}
       {data.can_edit && (
         <div className="button-row">
