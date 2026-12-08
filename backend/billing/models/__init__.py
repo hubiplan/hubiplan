@@ -15,7 +15,6 @@ from partners.models import partner_document_path  # noqa: F401 (ältere Migrati
 from .debit import DebitItem, DebitRun, Mandate
 from .dunning import Dunning, DunningLevel, dunning_pdf_path
 from .households import HouseholdFeeRule, HouseholdPayer
-from .incoming import IncomingInvoice, IncomingMail, IncomingMailbox, IncomingValidation
 from .invoices import (
     Invoice,
     InvoiceAdvance,
@@ -53,10 +52,6 @@ __all__ = [
     "FeeRun",
     "HouseholdFeeRule",
     "HouseholdPayer",
-    "IncomingInvoice",
-    "IncomingMail",
-    "IncomingMailbox",
-    "IncomingValidation",
     "Invoice",
     "InvoiceAdvance",
     "InvoiceArtifact",

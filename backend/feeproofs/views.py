@@ -32,11 +32,11 @@ from rest_framework.views import APIView
 from access.api_base import OrgScopedMixin
 from access.catalog import BILLING_EDIT, MEMBERS_EDIT, MEMBERS_VIEW
 from audit.log import diff, record, snapshot
-from billing.incoming_mail import mailbox_address
 from core.ratelimit import TooMany, client_ip, too_many
 from core.tenancy import rls_bypass, scope_of, set_rls, user_view
 from core.versioning import lock_and_check
 from core.virenscan import ensure_released
+from incoming.mail import mailbox_address
 from memberaccess.access import _portal_access as find
 from members.models import Membership, MemberType, today
 from organizations.imprint import ensure as ensure_imprint

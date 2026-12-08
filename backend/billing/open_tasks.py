@@ -12,6 +12,7 @@ from access.catalog import (
     FINANCE_EDIT,
 )
 from access.modules import module_on
+from incoming.models import IncomingInvoice
 from members import open_tasks
 from organizations.models import Organization
 
@@ -124,8 +125,6 @@ def billing_tasks(org: Organization, perms: set[str]) -> list[dict]:
 
 def incoming_tasks(org: Organization, perms: set[str]) -> list[dict]:
     """Eingegangene Rechnungen, die noch geprüft werden müssen (Menüprüfung 2, N-03)."""
-    from billing.models import IncomingInvoice
-
     if FINANCE_EDIT not in perms or not module_on(org, "finance"):
         return []
     pending = IncomingInvoice.objects.filter(organization=org, status="review")

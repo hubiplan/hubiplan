@@ -10,7 +10,6 @@ import uuid
 import pytest
 from django.utils import timezone
 
-from partners.models import BusinessPartner
 from core.tenancy import tenant_context
 from events.models import Event
 from finance.models import Project
@@ -25,6 +24,7 @@ from music.models import (
     Uniform,
 )
 from music.performance_tasks import fingerprint
+from partners.models import BusinessPartner
 from tests.vorrat.music import JSON, KONZERT, c, club, music  # noqa: F401
 
 from .factories import make_member, make_user

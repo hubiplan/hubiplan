@@ -6,12 +6,12 @@ from pathlib import Path
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 
-from billing import einvoice_validator
-from billing.incoming_check import check_org
-from billing.incoming_partner import known_sender
-from partners.models import BusinessPartner, PartnerContact
 from core.tenancy import tenant_context
+from finance import einvoice_validator
 from finance.models import Booking
+from incoming.check import check_org
+from incoming.partner import known_sender
+from partners.models import BusinessPartner, PartnerContact
 from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db

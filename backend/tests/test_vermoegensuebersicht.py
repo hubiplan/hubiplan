@@ -5,10 +5,11 @@ from decimal import Decimal
 
 import pytest
 
-from billing.models import IncomingInvoice, Invoice, Payment
+from billing.models import Invoice, Payment
 from core.tenancy import tenant_context
 from finance import net_assets, report
 from finance.models import Account, Booking, Category, FixedAsset, Reserve, ReserveMovement
+from incoming.models import IncomingInvoice
 
 from .factories import make_member
 

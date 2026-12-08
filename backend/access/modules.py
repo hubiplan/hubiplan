@@ -376,7 +376,7 @@ MODULES: tuple[Module, ...] = (
         "finance",
         gettext_noop("Kassenbuch, Konten, Belege, Abschluss"),
         default=True,
-        apps=("finance",),
+        apps=("finance", "incoming"),
     ),
     Module(
         "tax",

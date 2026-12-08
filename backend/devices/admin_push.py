@@ -47,7 +47,7 @@ class Source:
 
 # Modell („app.Modell“) → Anlass. Die Arten heißen wie unter „Zu erledigen“ (open_tasks).
 SOURCES: dict[str, Source] = {
-    "billing.IncomingInvoice": Source(
+    "incoming.IncomingInvoice": Source(
         "incoming_review",
         FINANCE_EDIT,
         gettext_noop("Neue Eingangsrechnung"),

@@ -111,6 +111,8 @@ FACHMODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
             "todos",
             # Stammdaten wie Orte, ohne eigenes Modul; Kasse, Rechnungen und Musik verweisen darauf
             "partners",
+            # Rechnungseingang: Kreditorenseite der Kasse, Partner als Rechnungssteller
+            "incoming",
             "cards",
             "billing",
             # bezahlt Rechnungen beim Anbieter des Vereins und bucht die Zahlung

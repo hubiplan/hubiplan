@@ -1,8 +1,8 @@
 """Eine eingehende Rechnung in den Rechnungseingang übernehmen.
 
-Gemeinsamer Weg für das Hochladen (einvoice_views.py) und das Rechnungspostfach
-(incoming_mail.py): Original speichern, XML auslesen, Dublettenschutz je Verein über den
-SHA-256 der Datei, KoSIT-Prüfung im Hintergrund (incoming_check.py).
+Gemeinsamer Weg für das Hochladen (views.py) und das Rechnungspostfach
+(mail.py): Original speichern, XML auslesen, Dublettenschutz je Verein über den
+SHA-256 der Datei, KoSIT-Prüfung im Hintergrund (check.py).
 
 Gewöhnliche Rechnungen (PDF ohne eingebettete Rechnungsdaten, Foto oder Scan) werden nur beim
 Hochladen angenommen (``plain=True``). Sie haben keine technische Prüfung; Rechnungssteller,
@@ -19,11 +19,11 @@ from django.utils.translation import gettext
 
 from audit.log import record
 from core import filecheck
-from finance import belegerkennung, einvoice, services
+from finance import belegerkennung, einvoice, einvoice_validator, services
 from finance.models import Receipt
 from finance.services import lock_bank_sources
 
-from . import einvoice_validator, incoming_check
+from . import check as incoming_check
 from .models import IncomingInvoice
 
 # Größte Datei, die das Hochladen und das Postfach annehmen
@@ -154,6 +154,14 @@ def store(
     return item, True
 
 
+def _as_drf(exc) -> Exception:
+    from rest_framework import serializers
+
+    if hasattr(exc, "message_dict"):
+        return serializers.ValidationError(exc.message_dict)
+    return serializers.ValidationError({"detail": " ".join(exc.messages)})
+
+
 def link_booking(org, user, item, booking) -> None:
     """Freigegebene Eingangsrechnung einer vorhandenen Buchung zuordnen (einmalig).
 
@@ -162,8 +170,6 @@ def link_booking(org, user, item, booking) -> None:
 
     from django.core.exceptions import ValidationError as DjangoValidationError
     from rest_framework import serializers
-
-    from .sending import _as_drf
 
     if item.booking_id or item.status != "approved":
         raise serializers.ValidationError(

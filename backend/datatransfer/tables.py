@@ -82,8 +82,8 @@ MODULE_MODELS = (
     "billing.InvoiceArtifact",
     "billing.InvoiceHybridArtifact",
     "billing.InvoiceDelivery",
-    "billing.IncomingInvoice",
-    "billing.IncomingValidation",
+    "incoming.IncomingInvoice",
+    "incoming.IncomingValidation",
     "billing.InvoiceLine",
     "billing.Payment",
     "billing.InvoiceAdvance",
@@ -439,15 +439,21 @@ DEPARTMENT_IMPORT_PERMISSIONS = {
 
 # Umgezogene Modelle: ältere Exportdateien nennen sie noch mit dem früheren Bereich
 MOVED_TABLES = {
-    f"billing.{name}": f"partners.{name}"
-    for name in (
-        "businesspartner",
-        "partnercontact",
-        "partnerfield",
-        "partnerfieldvalue",
-        "partneragreement",
-        "partnerdocument",
-    )
+    **{
+        f"billing.{name}": f"partners.{name}"
+        for name in (
+            "businesspartner",
+            "partnercontact",
+            "partnerfield",
+            "partnerfieldvalue",
+            "partneragreement",
+            "partnerdocument",
+        )
+    },
+    **{
+        f"billing.{name}": f"incoming.{name}"
+        for name in ("incominginvoice", "incomingvalidation", "incomingmail", "incomingmailbox")
+    },
 }
 
 
@@ -581,7 +587,7 @@ SECRET_FIELDS = {
         "central_attachment_ids",
     },
     # Herkunft aus dem Rechnungspostfach (#374) bleibt auf der alten Instanz
-    "billing.incominginvoice": {"mail"},
+    "incoming.incominginvoice": {"mail"},
     # Freigaben gelten nur für die lokale Kopplung, nie für importierte Nummern.
     "competitions.starter": {"result_coupling"},
     "events.externalcalendar": {
@@ -697,8 +703,8 @@ def check_file(name: str, obj, content: bytes, path: str, field_name: str = "") 
 
     if name in {
         "billing.invoiceartifact",
-        "billing.incominginvoice",
-        "billing.incomingvalidation",
+        "incoming.incominginvoice",
+        "incoming.incomingvalidation",
         "billing.invoicehybridartifact",
     }:
         import hashlib
@@ -724,7 +730,7 @@ def check_file(name: str, obj, content: bytes, path: str, field_name: str = "") 
             return
         # Ungültige Eingänge bleiben absichtlich als unveränderte, private Originale
         # erhalten. Reports und ausgegebene Rechnungen müssen sich sicher lesen lassen.
-        if name == "billing.incominginvoice" and field_name in {"original", "xml"}:
+        if name == "incoming.incominginvoice" and field_name in {"original", "xml"}:
             return
         try:
             ElementTree.fromstring(content, forbid_dtd=True)

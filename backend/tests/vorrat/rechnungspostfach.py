@@ -5,9 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from billing import einvoice_validator, incoming_mail
-from billing.models import IncomingInvoice, IncomingMail
 from core.tenancy import tenant_context
+from finance import einvoice_validator
+from incoming import mail as incoming_mail
+from incoming.models import IncomingInvoice, IncomingMail
 from tests.vorrat.m9_billing import club  # noqa: F401
 
 XML = (Path(__file__).parent.parent / "data" / "einvoice-en16931.xml").read_bytes()

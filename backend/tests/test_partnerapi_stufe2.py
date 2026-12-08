@@ -18,7 +18,6 @@ from django.core.cache import cache
 from django.test import Client
 from django.utils import timezone
 
-from partners.models import BusinessPartner
 from core import safehttp
 from core.tenancy import rls_bypass, tenant_context
 from members.models import (
@@ -32,6 +31,7 @@ from members.models import (
 from organizations.models import Department
 from partnerapi import webhooks
 from partnerapi.models import ApiAccess, ReadLog, RecordRef, WebhookDelivery
+from partners.models import BusinessPartner
 from qualifications.models import Qualification, QualificationType
 
 from .factories import give_role, make_member, make_user

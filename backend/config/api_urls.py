@@ -16,14 +16,11 @@ from accounts import (
     step_up_views,
 )
 from admission import urls as admission_urls
-from partners import agreements as partner_agreements
 from billing import company_portal_views as billing_company_portal_views
 from billing import dunning_views as billing_dunning_views
 from billing import einvoice_views
-from partners import field_views as partner_field_views, files as partner_files
 from billing import feerun_views as billing_feerun_views
 from billing import household_views as billing_household_views
-from partners import views as partner_views_views
 from billing import portal_views as billing_portal_views
 from billing import rate_views as billing_rate_views
 from billing import received_views as billing_received_views
@@ -78,6 +75,7 @@ from finance import views as finance_views
 from helpers import portal as helper_portal
 from hometiles import views as hometiles_views
 from honors import urls as honors_urls
+from incoming import views as incoming_views
 from letterhead import views as letterhead_views
 from mcpserver import urls as mcp_urls
 from meetings import portal as meeting_portal
@@ -149,6 +147,10 @@ from organizations.platform_public_views import (
 )
 from outbox import views as outbox_views
 from partnerapi import urls as partner_urls
+from partners import agreements as partner_agreements
+from partners import field_views as partner_field_views
+from partners import files as partner_files
+from partners import views as partner_views_views
 from peering import urls as peering_urls
 from pinboard import portal as pinboard_portal
 from portal import accounts_view
@@ -297,7 +299,7 @@ org_router.register(
     "billing/electronic", einvoice_views.ElectronicInvoiceViewSet, basename="billing-electronic"
 )
 org_router.register(
-    "finance/incoming", einvoice_views.IncomingInvoiceViewSet, basename="finance-incoming"
+    "finance/incoming", incoming_views.IncomingInvoiceViewSet, basename="finance-incoming"
 )
 org_router.register(
     "billing/dunning-levels",

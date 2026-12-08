@@ -10,7 +10,6 @@ from rest_framework.routers import SimpleRouter
 
 from access.module_gate import gate_names, needs_module
 from admission import views as admission_views
-from partners import views as partner_views_views
 from billing import rate_views as billing_rate_views
 from billing import views as billing_views
 from bookings import views as booking_views
@@ -36,6 +35,7 @@ from members import type_views as members_type_views
 from members import views as member_views
 from obligations import views as obligation_views
 from organizations import department_views as organizations_department_views
+from partners import views as partner_views_views
 from portal import views as portal_views
 from qualifications import views as qualification_views
 from registrations import views as registration_views

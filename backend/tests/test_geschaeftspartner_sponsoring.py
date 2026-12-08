@@ -3,8 +3,8 @@ Dankesbrief und Einwilligung für die Webseite."""
 
 import pytest
 
-from partners.models import PartnerAgreement
 from core.tenancy import tenant_context
+from partners.models import PartnerAgreement
 from tests.vorrat.geschaeftspartner import JSON, base, c, club, create  # noqa: F401
 from tests.vorrat.geschaeftspartner_sponsoring import (
     with_todos,  # noqa: F401

@@ -4,8 +4,9 @@
 from __future__ import annotations
 
 from finance import services as finance_services
+from incoming.models import IncomingInvoice
 
-from .models import DebitRun, Dunning, IncomingInvoice, Invoice
+from .models import DebitRun, Dunning, Invoice
 
 
 def records(unit) -> list:

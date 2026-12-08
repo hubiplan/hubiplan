@@ -1,4 +1,7 @@
-"""Abrechnung: Rechnungseingang (Postfach, eingegangene Rechnungen, Prüfung)."""
+"""Rechnungseingang: Postfach, eingegangene Rechnungen, Prüfung (Kreditorenseite der Kasse).
+
+Die Tabellen heißen weiter ``billing_*`` (der Bereich zog aus „Beiträge und Rechnungen“ um).
+"""
 
 from __future__ import annotations
 
@@ -14,7 +17,9 @@ from core.encfields import (
 from core.privatefiles import PrivateFileField, private_storage
 from partners.models import BusinessPartner
 
-from .invoices import electronic_file_path
+
+def electronic_file_path(instance, filename):
+    return f"erechnungen/{instance.organization_id}/{instance.pk}/{filename}"
 
 
 class IncomingMailbox(models.Model):
@@ -29,6 +34,9 @@ class IncomingMailbox(models.Model):
     )
     tag = models.CharField(max_length=20, unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "billing_incomingmailbox"
 
     def __str__(self):
         return gettext("Rechnungspostfach")
@@ -62,6 +70,7 @@ class IncomingMail(models.Model):
     dismissed_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
+        db_table = "billing_incomingmail"
         ordering = ["-received_at", "-pk"]
         indexes = [models.Index(fields=["organization", "message_hash"])]
 
@@ -134,6 +143,7 @@ class IncomingInvoice(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
+        db_table = "billing_incominginvoice"
         ordering = ["-created_at", "-pk"]
         constraints = [
             models.UniqueConstraint(
@@ -155,6 +165,9 @@ class IncomingValidation(models.Model):
         storage=private_storage, upload_to=electronic_file_path, blank=True
     )
     created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "billing_incomingvalidation"
 
     def __str__(self):
         return f"Prüfung {self.incoming_id} / {self.pk}"

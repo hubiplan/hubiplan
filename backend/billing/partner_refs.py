@@ -1,8 +1,9 @@
 """Rechnungen und Rechnungseingang verweisen auf Geschäftspartner (``partners``)."""
 
+from incoming.models import IncomingInvoice
 from partners import services as partners
 
-from .models import IncomingInvoice, Invoice
+from .models import Invoice
 
 
 def register() -> None:

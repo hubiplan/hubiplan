@@ -6,12 +6,12 @@ from unittest import mock
 import pytest
 from django.utils import timezone
 
-from billing import incoming_mail
-from billing.incoming_mail import Result
-from partners.models import BusinessPartner
-from billing.models import IncomingInvoice, IncomingMail, IncomingMailbox
 from core import virenscan
 from core.tenancy import rls_bypass, set_rls, tenant_context
+from incoming import mail as incoming_mail
+from incoming.mail import Result
+from incoming.models import IncomingInvoice, IncomingMail, IncomingMailbox
+from partners.models import BusinessPartner
 from tests.vorrat.e_rechnung import simple_pdf, zugferd_pdf
 from tests.vorrat.m9_billing import JSON, c, club  # noqa: F401
 from tests.vorrat.rechnungspostfach import (
@@ -211,7 +211,7 @@ class TestAbholen:
             ),
         }
         imap = self._imap(bodies)
-        with mock.patch("billing.incoming_mail.imaplib.IMAP4_SSL", return_value=imap):
+        with mock.patch("incoming.mail.imaplib.IMAP4_SSL", return_value=imap):
             assert incoming_mail.fetch() == 2
         imap.uid.assert_any_call("copy", b"7", '"INBOX.Verarbeitet"')
         imap.uid.assert_any_call("store", b"7", "+FLAGS", "(\\Deleted)")
@@ -224,7 +224,7 @@ class TestAbholen:
 
     def test_ohne_ordner_nur_gelesen(self, club):
         imap = self._imap({b"7": mail(address(club), [xml_part()])}, copy_ok=False)
-        with mock.patch("billing.incoming_mail.imaplib.IMAP4_SSL", return_value=imap):
+        with mock.patch("incoming.mail.imaplib.IMAP4_SSL", return_value=imap):
             assert incoming_mail.fetch() == 1
         imap.create.assert_called_once()
         imap.expunge.assert_not_called()
@@ -233,7 +233,7 @@ class TestAbholen:
     def test_scanner_aus_mail_bleibt_ungelesen(self, club):
         imap = self._imap({b"7": mail(address(club), [xml_part()])})
         with (
-            mock.patch("billing.incoming_mail.imaplib.IMAP4_SSL", return_value=imap),
+            mock.patch("incoming.mail.imaplib.IMAP4_SSL", return_value=imap),
             mock.patch.object(virenscan, "inbound_ok", side_effect=virenscan.ScanUnavailable()),
         ):
             assert incoming_mail.fetch() == 0
@@ -245,7 +245,7 @@ class TestAbholen:
         imap = self._imap({b"7": raw})
         with (
             mock.patch.object(incoming_mail, "MAX_RAW_BYTES", 100),
-            mock.patch("billing.incoming_mail.imaplib.IMAP4_SSL", return_value=imap),
+            mock.patch("incoming.mail.imaplib.IMAP4_SSL", return_value=imap),
         ):
             assert incoming_mail.fetch() == 1
         [entry] = mails(club)

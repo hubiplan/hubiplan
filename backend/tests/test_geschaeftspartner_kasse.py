@@ -5,11 +5,11 @@ from decimal import Decimal
 
 import pytest
 
-from partners.models import BusinessPartner
 from core.tenancy import tenant_context
 from finance import artist_fees
 from finance.bank_import import partners_by_iban
 from finance.models import Booking
+from partners.models import BusinessPartner
 from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db

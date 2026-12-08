@@ -8,9 +8,9 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from openpyxl import Workbook, load_workbook
 
 from access.catalog import codes_for
-from partners.models import BusinessPartner, PartnerContact
 from billing.models import Invoice
 from core.tenancy import tenant_context
+from partners.models import BusinessPartner, PartnerContact
 from tests.vorrat.geschaeftspartner import (
     JSON,
     base,  # noqa: F401

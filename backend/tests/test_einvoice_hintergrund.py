@@ -11,11 +11,13 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import connections
 from django.utils import timezone
 
-from billing import einvoice_validator, incoming_check, tasks
-from billing.incoming_check import LOCK_KEY, check_all, check_org, purge_rejected
-from billing.models import IncomingInvoice, IncomingValidation
 from core.tenancy import tenant_context
+from finance import einvoice_validator
 from finance.models import YearClosing
+from incoming import check as incoming_check
+from incoming import tasks
+from incoming.check import LOCK_KEY, check_all, check_org, purge_rejected
+from incoming.models import IncomingInvoice, IncomingValidation
 from tests.vorrat.m9_billing import JSON, c, club  # noqa: F401
 
 pytestmark = pytest.mark.django_db

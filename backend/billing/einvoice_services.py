@@ -8,9 +8,10 @@ from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
 from django.utils.translation import gettext
 
+from finance import einvoice_validator
 from finance.einvoice import _root, parse_xml, render
 
-from . import einvoice_validator, einvoice_xml
+from . import einvoice_xml
 from .models import InvoiceArtifact, InvoiceLine
 
 

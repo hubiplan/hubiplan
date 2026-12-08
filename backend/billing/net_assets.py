@@ -9,8 +9,9 @@ from django.db.models import Sum
 from django.utils import timezone
 
 from finance import net_assets
+from incoming.models import IncomingInvoice
 
-from .models import IncomingInvoice, Invoice, Payment
+from .models import Invoice, Payment
 
 ZERO = Decimal("0.00")
 

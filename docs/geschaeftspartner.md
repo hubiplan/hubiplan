@@ -98,7 +98,7 @@ Umzug aus `billing` geblieben, damit Apps und Exportdateien weiter passen.
 - `IncomingInvoice.partner` (SET_NULL) wird nur von Hand gesetzt: `POST …/finance/incoming/<id>/partner/`
   mit `{partner}` (oder `null`) bzw. `…/create-partner/` legt aus Rechnungssteller, USt-IdNr.,
   IBAN und Absender einen Lieferanten an.
-- Vorschlag (`suggested_partner`, `billing/incoming_partner.py`): USt-IdNr. → IBAN → Absender
+- Vorschlag (`suggested_partner`, `incoming/partner.py`): USt-IdNr. → IBAN → Absender
   der Mail → Domain des Absenders (ohne Freemail-Anbieter) → Name. Der Abgleich läuft im
   Speicher, weil die Felder verschlüsselt sind.
 - `iban_changed`: IBAN der Rechnung ≠ gespeicherte IBAN (des zugeordneten oder vorgeschlagenen

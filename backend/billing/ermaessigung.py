@@ -10,6 +10,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from incoming import mail as incoming_mail
+
 
 class OhneErmaessigung:
     """Ohne angemeldete Nachweise: keine Ermäßigung, nichts zu zählen."""
@@ -25,9 +27,6 @@ class OhneErmaessigung:
 
 # ``context(org, membership_ids, year, on)`` lädt Ermäßigungen und Nachweise für einen Lauf
 _context: Callable[..., Any] = OhneErmaessigung
-# Eingehende Mail an eine persönliche Adresse: ``handler(msg, addresses)`` gibt ``None`` zurück,
-# wenn die Mail nicht dazugehört, sonst das Ergebnis der Verarbeitung
-_mail_handlers: dict[str, Callable[[Any, list[str]], Any]] = {}
 
 
 def register_context(context: Callable[..., Any]) -> None:
@@ -36,16 +35,9 @@ def register_context(context: Callable[..., Any]) -> None:
 
 
 def register_mail_handler(name: str, handler: Callable[[Any, list[str]], Any]) -> None:
-    _mail_handlers[name] = handler
+    """Antworten an persönliche Adressen nimmt das Rechnungspostfach an (incoming/mail.py)."""
+    incoming_mail.register_handler(name, handler)
 
 
 def context(org, membership_ids, year: int, on):
     return _context(org, membership_ids, year, on)
-
-
-def handle_mail(msg, addresses: list[str]):
-    for handler in _mail_handlers.values():
-        handled = handler(msg, addresses)
-        if handled is not None:
-            return handled
-    return None

@@ -81,6 +81,7 @@ INSTALLED_APPS = [
     "feeproofs",
     "places",
     "partners",
+    "incoming",
     "pinboard",
     "training",
     "orders",
