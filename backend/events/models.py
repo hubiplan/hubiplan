@@ -70,6 +70,9 @@ class Event(Versioned):
         PUBLIC = "public", gettext_lazy("nach außen öffentlich")
         MEMBERS = "members", gettext_lazy("Mitglieder")
         BOARD = "board", gettext_lazy("nur Vorstand")
+        # Spiele einer Mannschaft (Modul „Mannschaften“): Kader, Erziehungsberechtigte und
+        # wer Mannschaften sehen darf
+        TEAM = "team", gettext_lazy("nur Mannschaft")
 
     class Repeat(models.TextChoices):
         NONE = "none", gettext_lazy("einmalig")
@@ -174,6 +177,11 @@ class Event(Versioned):
     # Videolink, der nicht von HUBIplan stammt (z. B. aus der Einladung: Talk, Teams, Zoom);
     # einen eigenen Talk-Raum legt HUBIplan getrennt davon an
     video_url = models.URLField("Videolink", max_length=500, blank=True, default="", db_default="")
+    # Termin gehört zu einem anderen Bereich (z. B. „teams“ für Spiele einer Mannschaft):
+    # geändert wird er nur dort, nie im Kalender
+    managed_by = models.CharField(
+        max_length=20, blank=True, default="", db_default="", editable=False
+    )
     # Zeit oder Ort nach dem Anlegen geändert: im Kalender markiert
     changed_at = models.DateTimeField("Zeit oder Ort geändert am", null=True, blank=True)
     # Zu- und Absagen (Meilenstein 13): nur einmalige Termine eines Vereins oder Zugs

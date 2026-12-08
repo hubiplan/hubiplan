@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import match_views, views
 
 urlpatterns = [
     path("", views.TeamListView.as_view()),
@@ -9,4 +9,10 @@ urlpatterns = [
     path("<int:pk>/candidates/", views.CandidatesView.as_view()),
     path("<int:pk>/members/", views.MembersView.as_view()),
     path("<int:pk>/members/<int:member>/", views.MemberView.as_view()),
+    path("<int:pk>/matches/", match_views.MatchListView.as_view()),
+    path("<int:pk>/matches/import/", match_views.MatchImportView.as_view()),
+    path("matches/<int:match>/", match_views.MatchDetailView.as_view()),
+    path("matches/<int:match>/replies/", match_views.MatchReplyView.as_view()),
+    path("matches/<int:match>/squad/", match_views.MatchSquadView.as_view()),
+    path("matches/<int:match>/squad/publish/", match_views.MatchPublishView.as_view()),
 ]

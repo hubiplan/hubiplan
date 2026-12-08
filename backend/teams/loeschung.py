@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from members import loeschung
 
-from .models import TeamMember
+from .models import MatchReply, MatchSquad, TeamMember
 
 
 def purge(entry: loeschung.Loeschung) -> None:
-    """Mannschaften: Kaderplätze löschen."""
+    """Mannschaften: Kaderplätze, Zu- und Absagen und Nominierungen löschen."""
+    MatchReply.objects.filter(membership=entry.membership).delete()
+    MatchSquad.objects.filter(membership=entry.membership).delete()
     TeamMember.objects.filter(membership=entry.membership).delete()
 
 

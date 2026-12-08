@@ -12,3 +12,9 @@ class TeamsConfig(AppConfig):
 
         auskunft.register()
         loeschung.register()
+        # Termine „nur Mannschaft“ im Kalender des Kaders
+        from events.services import register_visibility
+
+        from .matches import visible
+
+        register_visibility(visible)

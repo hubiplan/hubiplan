@@ -28,6 +28,35 @@ Coaches, assistant coaches and team managers also maintain their team's squad th
 “My area › Teams”, without needing a right in the administration. Players see their team, the
 training times and the names in the squad there.
 
+## Matches
+
+Under **Matches** you find the team's upcoming and played matches. With **New match** you enter
+the opponent, kick-off, home or away, venue and meeting point. With
+**Matches from a spreadsheet** you take over a fixture list as a table (CSV) with the columns
+date, time, opponent, home/away, location, address, kind and match number; date and opponent are
+required.
+
+Each match is an entry in the calendar. Only the squad, the parents or guardians of children in
+the squad and people allowed to see teams see it; with “Matches visible to all members” on the
+team, all members see it. The entry can only be changed on the match, not in the calendar. When a
+match is rescheduled or cancelled, HUBIplan tells the squad.
+
+## Replies
+
+At “Ask days before”, HUBIplan asks the squad by app or email whether they are coming. For
+children, the parents or guardians reply with their own access. Two days before the match,
+HUBIplan reminds every player who has not replied. In the match you see the replies with their
+notes and can enter a reply yourself, for example after a phone call. With “Minimum players”, a
+traffic light shows whether there are enough.
+
+## Selection and line-up
+
+In the match, under **Selection and line-up**, you pick the players, each as selected or
+substitute, the starting line-up, shirt number and position, and click **Apply line-up**. Only
+with **Announce line-up** does the squad see it and get a message. If a player licence is chosen
+on the team, for example the qualification “Player licence”, players without a valid entry get a
+note. They can still be selected.
+
 ## Prepare next season
 
 **Prepare next season** creates the next season's teams from the chosen teams, with coaches, team

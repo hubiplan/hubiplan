@@ -88,6 +88,8 @@ export interface PortalEntry {
   tabs_balance?: string | null
   /** Menüpunkt „Mannschaften“: steht in einem Kader */
   teams_enabled?: boolean
+  /** Spiele mit laufender Abfrage ohne eigene Antwort */
+  teams_open?: number
   /** Auslagen erstatten (Modul) und offene Rückfragen der Kasse */
   expenses_enabled?: boolean
   expenses_questions?: number

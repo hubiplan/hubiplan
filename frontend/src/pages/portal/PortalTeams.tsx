@@ -6,6 +6,8 @@ import type { MemberInput, PortalTeam } from '../../api/teams.ts'
 import { formatDate, useLoad } from '../../components/forms.ts'
 import { EmptyState, LoadError, Loading } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
+import { TeamMatches } from '../teams/TeamMatches.tsx'
+import type { MatchActions } from '../teams/matchText.ts'
 import { TeamRoster } from '../teams/TeamRoster.tsx'
 import { trainingText } from '../teams/teamText.ts'
 
@@ -53,6 +55,20 @@ function PortalTeamCard({
     }),
     [accessId, team.id],
   )
+  const matchActions = useMemo<MatchActions>(
+    () => ({
+      list: (past) => portalTeamsApi.matches(accessId, team.id, past),
+      create: (input) => portalTeamsApi.createMatch(accessId, team.id, input),
+      importText: (text) => portalTeamsApi.importMatches(accessId, team.id, text),
+      get: (id) => portalTeamsApi.match(accessId, id),
+      update: (id, input) => portalTeamsApi.updateMatch(accessId, id, input),
+      remove: (id) => portalTeamsApi.removeMatch(accessId, id),
+      reply: (id, input) => portalTeamsApi.reply(accessId, id, input),
+      squad: (id, rows) => portalTeamsApi.setSquad(accessId, id, rows),
+      publish: (id) => portalTeamsApi.publishSquad(accessId, id),
+    }),
+    [accessId, team.id],
+  )
   const facts = [team.league, team.age_group].filter(Boolean)
   return (
     <section className="card stack-sm">
@@ -76,6 +92,12 @@ function PortalTeamCard({
           </ul>
         </div>
       )}
+      <h3>{t('Spiele')}</h3>
+      <TeamMatches
+        actions={matchActions}
+        canManage={team.can_manage}
+        ownMembership={team.members.find((m) => m.me)?.membership}
+      />
       <h3>{t('Kader')}</h3>
       <TeamRoster
         members={team.members}

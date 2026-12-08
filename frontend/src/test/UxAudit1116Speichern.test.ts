@@ -82,6 +82,7 @@ const WITH_BUTTON: Record<string, string> = {
   'pages/portal/PortalPage.tsx': 'Mitgliederbereich (Änderungsmeldung an den Vorstand)',
   'pages/surveys/SurveyEditor.tsx': 'Umfrage (Fragen ändern laufende Antworten)',
   'pages/training/PunchCardTypes.tsx': 'Kartenart mit Preis, Einheiten und Geltung',
+  'pages/teams/MatchForm.tsx': 'Spiel (Zeit und Ort gehen als Nachricht an den Kader)',
   'pages/teams/TeamForm.tsx': 'Mannschaft (Saison und Jahrgänge prüft der Server zusammen)',
   'pages/teams/TeamRoster.tsx': 'kleiner Dialog (Rolle, Nummer, Position im Kader)',
   'pages/tabs/TabItems.tsx':

@@ -437,6 +437,14 @@ CELERY_BEAT_SCHEDULE = {
         "task": "events.tasks.send_event_reminders",
         "schedule": 60 * 60,  # stündlich
     },
+    "spiele-abfragen": {
+        "task": "teams.tasks.send_match_requests",
+        "schedule": 60 * 60,  # stündlich
+    },
+    "spiele-bemerkungen-loeschen": {
+        "task": "teams.tasks.purge_reply_notes",
+        "schedule": taeglich(4, 5),
+    },
     "rueckgaengig-aufraeumen": {
         "task": "changes.tasks.purge_old_changes",
         "schedule": taeglich(3, 30),

@@ -435,6 +435,7 @@ def fuelle(club, vorstand: Client, mitglied: Client, access) -> None:
     _wettbewerbe(club, access)
     _musik(club, access)
     _fahrten(club, access)
+    _mannschaft(club, access)
     assert not fehler, "\n".join(fehler)
 
 
@@ -849,6 +850,93 @@ def _fahrten(club, access) -> None:
             place="Nordstadt",
             note="Mit Rollstuhl",
         )
+
+
+def _mannschaft(club, access) -> None:
+    """Das Prüfmitglied trainiert eine Mannschaft: ein Spiel in drei Tagen mit Treffpunkt,
+    laufender Abfrage, Zu- und Absagen, bekanntgegebener Aufstellung und einem Spieler ohne
+    Spielberechtigung (Modul „teams“)."""
+    from core.tenancy import rls_bypass
+    from members.models import Membership
+    from qualifications.models import QualificationType
+    from teams import matches
+    from teams.models import MatchReply, MatchSquad, Team, TeamMember
+
+    with rls_bypass():
+        club.enabled_modules = sorted({*club.enabled_modules, "teams"})
+        club.save(update_fields=["enabled_modules"])
+        andere = list(
+            Membership.objects.filter(organization=club).exclude(pk=access.membership_id)[:3]
+        )
+        if len(andere) < 3:
+            return
+        heute = timezone.localdate()
+        pass_kind = QualificationType.objects.create(organization=club, name="Spielerpass")
+        team = Team.objects.create(
+            organization=club,
+            name="Luftgewehr Jugend",
+            short_name="LG J",
+            sport="Sportschießen",
+            league="Kreisliga",
+            season_start=heute - datetime.timedelta(days=60),
+            season_end=heute + datetime.timedelta(days=300),
+            min_players=3,
+            pass_kind=pass_kind,
+            birth_year_from=2008,
+            birth_year_to=2012,
+        )
+        TeamMember.objects.create(
+            organization=club, team=team, membership=access.membership, role="coach"
+        )
+        for nr, m in enumerate(andere, start=1):
+            TeamMember.objects.create(
+                organization=club, team=team, membership=m, number=str(nr), position="Stand"
+            )
+        tag = heute + datetime.timedelta(days=3)
+        spiel = matches.create_match(
+            team,
+            None,
+            {
+                "opponent": "SV Beispielhausen",
+                "venue": "away",
+                "kind": "league",
+                "number": "R3-12",
+                "starts_at": f"{tag.isoformat()}T18:00",
+                "location": "Schützenhaus Beispielhausen",
+                "address": "Am Stand 1, 12345 Beispielhausen",
+                "meeting_at": "17:00",
+                "meeting_point": "Parkplatz am Vereinsheim",
+                "note": "Ausweis mitbringen",
+            },
+        )
+        spiel.asked_at = timezone.now()
+        spiel.save(update_fields=["asked_at"])
+        MatchReply.objects.create(
+            organization=club, match=spiel, membership=andere[0], answer="yes", note="komme später"
+        )
+        MatchReply.objects.create(
+            organization=club, match=spiel, membership=andere[1], answer="no", by="guardian"
+        )
+        MatchReply.objects.create(
+            organization=club,
+            match=spiel,
+            membership=access.membership,
+            answer="yes",
+            note="fahre selbst",
+        )
+        MatchSquad.objects.create(
+            organization=club,
+            match=spiel,
+            membership=andere[0],
+            starting=True,
+            number="1",
+            position="Stand",
+        )
+        MatchSquad.objects.create(
+            organization=club, match=spiel, membership=andere[2], status="reserve"
+        )
+        spiel.squad_sent_at = timezone.now()
+        spiel.save(update_fields=["squad_sent_at"])
 
 
 def _musik(club, access) -> None:

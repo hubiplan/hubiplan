@@ -65,6 +65,7 @@ LISTEN = (
     "pinboard/",
     "orders/",
     "tabs/",
+    "teams/",
     "surveys/",
     "helpers/",
     "circulars/",
@@ -171,6 +172,13 @@ def abrufe(access, client: Client) -> list[tuple[str, str, object]]:
             muster + "events/<id>/rides/",
             f"{basis}events/{termin['event_id']}/rides/?date={tag}",
         )
+    # Spiele je Mannschaft und ein Spiel einzeln (Modul „teams“)
+    for team in (listen.get("teams/") or {}).get("teams", [])[:JE_LISTE]:
+        spiele = hole(muster + "teams/<id>/matches/", f"{basis}teams/{team['id']}/matches/") or {
+            "matches": []
+        }
+        for spiel in spiele["matches"][:1]:
+            hole(muster + "teams/matches/<id>/", f"{basis}teams/matches/{spiel['id']}/")
     # Stand des Notenpults je Mappe und Termin (Ziel wie ``folder-3``)
     mappen = listen.get("music/folders/") or {}
     for ziel in [m["key"] for m in mappen.get("folders", [])] + [

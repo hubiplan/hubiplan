@@ -19,6 +19,7 @@ from circulars.recipients import club_base
 from members.models import Gender, Membership
 from members.personsearch import ordered
 from organizations.models import Department
+from qualifications.models import QualificationType
 from training.models import TrainingGroup
 
 from .models import STAFF, Team, TeamMember, TeamTraining
@@ -60,6 +61,14 @@ def _year(value, field: str) -> int | None:
     return year
 
 
+# Zahlen der Mannschaft: (kleinster, größter Wert, Vorgabe; None = darf leer bleiben)
+NUMBER_FIELDS = {
+    "ask_days": (1, 60, 10),
+    "min_players": (1, 99, None),
+    "match_minutes": (15, 720, 120),
+}
+
+
 def clean_team(org, data, *, partial=False) -> dict:
     out: dict = {}
     for key, limit in TEXT_FIELDS.items():
@@ -81,6 +90,36 @@ def clean_team(org, data, *, partial=False) -> dict:
     for key in ("birth_year_from", "birth_year_to"):
         if not partial or key in data:
             out[key] = _year(data.get(key), key)
+    if not partial or "matches_public" in data:
+        out["matches_public"] = bool(data.get("matches_public"))
+    for key, (low, high, default) in NUMBER_FIELDS.items():
+        if not partial or key in data:
+            raw = data.get(key)
+            if raw in (None, ""):
+                if default is None:
+                    out[key] = None
+                    continue
+                raw = default
+            try:
+                value = int(raw)
+            except (TypeError, ValueError):
+                raise ValidationError({key: _("Bitte eine Zahl angeben.")}) from None
+            if not low <= value <= high:
+                raise ValidationError(
+                    {key: _("Bitte eine Zahl von {a} bis {b} angeben.").format(a=low, b=high)}
+                )
+            out[key] = value
+    if not partial or "pass_kind" in data:
+        raw = data.get("pass_kind")
+        if raw in (None, ""):
+            out["pass_kind"] = None
+        else:
+            kind = QualificationType.objects.filter(
+                organization=org, pk=raw if str(raw).isdigit() else 0
+            ).first()
+            if kind is None:
+                raise ValidationError({"pass_kind": _("Unbekannte Qualifikation.")})
+            out["pass_kind"] = kind
     if not partial or "department" in data:
         raw = data.get("department")
         if raw in (None, ""):
@@ -143,6 +182,7 @@ def update_team(team: Team, user, data) -> Team:
         exc.status_code = 409
         raise exc
     before = snapshot(team)
+    public_before = team.matches_public
     for key, value in clean_team(team.organization, data, partial=True).items():
         setattr(team, key, value)
     _check(team)
@@ -156,11 +196,20 @@ def update_team(team: Team, user, data) -> Team:
         changes["Trainingsgruppen"] = [groups_before, groups_after]
     if changes:
         record(team.organization, user, "update", team, changes)
+    if team.matches_public != public_before:
+        from .matches import sync_visibility
+
+        sync_visibility(team)
     return team
 
 
+@transaction.atomic
 def delete_team(team: Team, user) -> None:
+    from .matches import delete_events
+
     record(team.organization, user, "delete", team, {"Mannschaft": [team.name, None]})
+    # Die Termine der Spiele gehen mit (am Termin hängt das Spiel, nicht umgekehrt)
+    delete_events(team)
     team.delete()
 
 
@@ -328,6 +377,11 @@ def team_data(team: Team, *, detail: bool = False) -> dict:
         "birth_year_from": team.birth_year_from,
         "birth_year_to": team.birth_year_to,
         "previous": team.previous_id,
+        "matches_public": team.matches_public,
+        "ask_days": team.ask_days,
+        "min_players": team.min_players,
+        "match_minutes": team.match_minutes,
+        "pass_kind": team.pass_kind_id,
         "players_count": players,
         "coaches": sorted(coaches, key=str.lower),
         "training_groups": list(team.trainings.values_list("group_id", flat=True)),
@@ -406,6 +460,11 @@ def next_season(org, user, data) -> list[Team]:
             age_group=old.age_group,
             gender=old.gender,
             league=old.league,
+            matches_public=old.matches_public,
+            ask_days=old.ask_days,
+            min_players=old.min_players,
+            match_minutes=old.match_minutes,
+            pass_kind_id=old.pass_kind_id,
             season_start=start or _shift(old.season_start),
             season_end=end or _shift(old.season_end),
             birth_year_from=old.birth_year_from + 1 if old.birth_year_from else None,

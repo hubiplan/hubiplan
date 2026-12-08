@@ -2927,6 +2927,11 @@ button.tab.active {
   background: #efe8f7;
   color: #5b3d84;
 }
+/* Spiele „nur Mannschaft“ (Modul Mannschaften) */
+.badge-team {
+  background: var(--color-brand-soft);
+  color: var(--color-link);
+}
 .badge-cancelled {
   background: var(--color-error-bg);
   color: var(--color-error);

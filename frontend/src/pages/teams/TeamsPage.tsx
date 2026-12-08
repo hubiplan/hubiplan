@@ -16,6 +16,8 @@ import { useOrg } from '../../org/OrgContext.tsx'
 import { NoAccessPage } from '../NoticePages.tsx'
 import { NextSeasonDialog } from './NextSeasonDialog.tsx'
 import { TeamForm } from './TeamForm.tsx'
+import { TeamMatches } from './TeamMatches.tsx'
+import type { MatchActions } from './matchText.ts'
 import { TeamRoster } from './TeamRoster.tsx'
 import { trainingText } from './teamText.ts'
 
@@ -226,6 +228,20 @@ function TeamDetail({
     }),
     [orgId, teamId],
   )
+  const matchActions = useMemo<MatchActions>(
+    () => ({
+      list: (past) => teamsApi.matches(orgId, teamId, past),
+      create: (input) => teamsApi.createMatch(orgId, teamId, input),
+      importText: (text) => teamsApi.importMatches(orgId, teamId, text),
+      get: (id) => teamsApi.match(orgId, id),
+      update: (id, input) => teamsApi.updateMatch(orgId, id, input),
+      remove: (id) => teamsApi.removeMatch(orgId, id),
+      reply: (id, input) => teamsApi.reply(orgId, id, input),
+      squad: (id, rows) => teamsApi.setSquad(orgId, id, rows),
+      publish: (id) => teamsApi.publishSquad(orgId, id),
+    }),
+    [orgId, teamId],
+  )
   if (team.error) return <LoadError message={team.error} onRetry={team.reload} />
   if (!team.data) return <Loading />
   const current = team.data
@@ -288,6 +304,8 @@ function TeamDetail({
           onChanged()
         }}
       />
+      <h3>{t('Spiele')}</h3>
+      <TeamMatches actions={matchActions} canManage={data.can_edit} />
       {problem && <Alert kind="error">{problem}</Alert>}
       {data.can_edit && (
         <div className="button-row">

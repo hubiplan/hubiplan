@@ -5,21 +5,31 @@
 - Trainer, Co-Trainer und Betreuer pflegen den Kader ihrer Mannschaft ohne Rollenrecht:
   ``teams/<id>/candidates/?q=``, ``teams/<id>/members/`` (POST),
   ``teams/<id>/members/<Platz>/`` (PATCH, DELETE).
+- Spiele: ``teams/<id>/matches/`` (kommende, ``?vergangen=1`` gespielte; POST und
+  ``…/matches/import/`` für Trainer), ``teams/matches/<Spiel>/`` (PATCH, DELETE für Trainer),
+  ``teams/matches/<Spiel>/reply/`` (eigene Zu- oder Absage; Trainer auch für andere mit
+  ``membership``), ``teams/matches/<Spiel>/squad/`` (PUT) und ``…/squad/publish/`` (POST).
+
+Erziehungsberechtigte sehen über den Zugang des Kindes dessen Mannschaften und Spiele und sagen
+für das Kind zu oder ab; den Kader pflegen sie nie.
 """
 
 from __future__ import annotations
 
 from django.db import transaction
 from django.shortcuts import get_object_or_404
-from rest_framework.exceptions import NotFound, PermissionDenied
+from django.utils.translation import gettext as _
+from rest_framework.exceptions import NotFound, PermissionDenied, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.tenancy import scope_of, set_rls, user_view
 from memberaccess.access import _portal_access
 
-from . import access, services
-from .models import Team, TeamMember
+from . import access, matches, services
+from .models import Match, MatchReply, Team, TeamMember
+
+MAX_TEXT = 200_000
 
 
 def portal_access(user, access_id):
@@ -28,15 +38,17 @@ def portal_access(user, access_id):
     set_rls(found.organization_id, user.pk, scope_id=scope_of(found.organization_id))
     if access.MODULE not in (found.organization.enabled_modules or []):
         raise NotFound()
-    if found.membership_id is None or found.contact_person_id is not None:
+    if found.membership_id is None:
+        raise NotFound()
+    if found.contact_person_id is not None and not found.contact_person.is_guardian:
         raise NotFound()
     if not found.membership.current_period():
         raise NotFound()
     return found
 
 
-def team_view(team: Team, membership_id) -> dict:
-    staff = services.is_staff(team, membership_id)
+def team_view(team: Team, membership_id, *, guardian: bool = False) -> dict:
+    staff = not guardian and services.is_staff(team, membership_id)
     data = services.team_data(team)
     data["members"] = [
         {**row, "me": row["membership"] == membership_id}
@@ -50,11 +62,20 @@ def team_view(team: Team, membership_id) -> dict:
     return data
 
 
-def my_teams(membership) -> list[dict]:
+def my_teams(membership, *, guardian: bool = False) -> list[dict]:
     """Mannschaften des Mitglieds (leer ohne Modul)."""
     if access.MODULE not in (membership.organization.enabled_modules or []):
         return []
-    return [team_view(t, membership.pk) for t in services.teams_of([membership.pk])]
+    return [
+        {
+            **team_view(t, membership.pk, guardian=guardian),
+            "next_matches": [
+                matches.match_data(m, staff=False, membership_id=membership.pk)
+                for m in matches.matches_of(t, upcoming=True)[:3]
+            ],
+        }
+        for t in services.teams_of([membership.pk])
+    ]
 
 
 class Base(APIView):
@@ -63,6 +84,7 @@ class Base(APIView):
         self.access = portal_access(request.user, kwargs["access_id"])
         self.org = self.access.organization
         self.membership = self.access.membership
+        self.guardian = self.access.contact_person_id is not None
 
     def finalize_response(self, request, response, *args, **kwargs):
         response = super().finalize_response(request, response, *args, **kwargs)
@@ -73,14 +95,47 @@ class Base(APIView):
         team = services.teams_of([self.membership.pk]).filter(pk=pk).first()
         if team is None:
             raise NotFound()
-        if not services.is_staff(team, self.membership.pk):
+        if self.guardian or not services.is_staff(team, self.membership.pk):
             raise PermissionDenied()
         return team
+
+    def own(self, pk) -> Team:
+        team = services.teams_of([self.membership.pk]).filter(pk=pk).first()
+        if team is None:
+            raise NotFound()
+        return team
+
+    def match(self, pk) -> Match:
+        """Spiel einer Mannschaft, in deren Kader das Mitglied steht (auch vergangene Saison)."""
+        found = (
+            Match.objects.select_related("event", "team")
+            .prefetch_related("replies", "squad")
+            .filter(pk=pk, team__members__membership_id=self.membership.pk)
+            .first()
+        )
+        if found is None:
+            raise NotFound()
+        return found
+
+    def staff(self, match: Match) -> bool:
+        return not self.guardian and services.is_staff(match.team, self.membership.pk)
+
+    def match_out(self, match: Match) -> dict:
+        found = self.match(match.pk)
+        data = matches.match_data(found, staff=self.staff(found), membership_id=self.membership.pk)
+        data["can_manage"] = self.staff(found)
+        return data
 
 
 class TeamsView(Base):
     def get(self, request, **kwargs):
-        return Response({"teams": my_teams(self.membership)})
+        return Response(
+            {
+                "teams": my_teams(self.membership, guardian=self.guardian),
+                "guardian": self.guardian,
+                **matches.choices(),
+            }
+        )
 
 
 class CandidatesView(Base):
@@ -119,3 +174,95 @@ class MemberView(Base):
             raise PermissionDenied()
         services.remove_member(row, request.user)
         return Response(team_view(team, self.membership.pk))
+
+
+class MatchListView(Base):
+    def get(self, request, pk, **kwargs):
+        team = self.own(pk)
+        past = request.query_params.get("vergangen") == "1"
+        rows = matches.matches_of(team, upcoming=not past)
+        if past:
+            rows = rows.reverse()
+        staff = not self.guardian and services.is_staff(team, self.membership.pk)
+        return Response(
+            {
+                "matches": [
+                    matches.match_data(m, staff=staff, membership_id=self.membership.pk)
+                    for m in rows[:100]
+                ],
+                "can_manage": staff,
+                **matches.choices(),
+            }
+        )
+
+    def post(self, request, pk, **kwargs):
+        team = self.managed(pk)
+        match = matches.create_match(team, request.user, request.data)
+        return Response(self.match_out(match), status=201)
+
+
+class MatchImportView(Base):
+    def post(self, request, pk, **kwargs):
+        team = self.managed(pk)
+        text = str(request.data.get("text") or "")
+        if len(text) > MAX_TEXT:
+            raise ValidationError({"file": _("Die Tabelle ist zu groß.")})
+        created = matches.import_matches(team, request.user, text)
+        return Response({"created": len(created)}, status=201)
+
+
+class MatchDetailView(Base):
+    def get(self, request, match, **kwargs):
+        return Response(self.match_out(self.match(match)))
+
+    def patch(self, request, match, **kwargs):
+        found = self.match(match)
+        if not self.staff(found):
+            raise PermissionDenied()
+        matches.update_match(found, request.user, request.data)
+        return Response(self.match_out(found))
+
+    def delete(self, request, match, **kwargs):
+        found = self.match(match)
+        if not self.staff(found):
+            raise PermissionDenied()
+        matches.delete_match(found, request.user)
+        return Response(status=204)
+
+
+class MatchReplyView(Base):
+    def post(self, request, match, **kwargs):
+        found = self.match(match)
+        target = request.data.get("membership")
+        if target not in (None, "") and str(target) != str(self.membership.pk):
+            # Trainer tragen Antworten für andere ein (etwa nach einem Anruf)
+            if not self.staff(found):
+                raise PermissionDenied()
+            try:
+                membership_id = int(target)
+            except (TypeError, ValueError):
+                raise ValidationError({"membership": _("Bitte ein Mitglied wählen.")}) from None
+            by = MatchReply.By.STAFF
+        else:
+            membership_id = self.membership.pk
+            by = MatchReply.By.GUARDIAN if self.guardian else MatchReply.By.SELF
+        matches.set_reply(found, membership_id, request.data, by=by)
+        return Response(self.match_out(found))
+
+
+class MatchSquadView(Base):
+    def put(self, request, match, **kwargs):
+        found = self.match(match)
+        if not self.staff(found):
+            raise PermissionDenied()
+        matches.set_squad(found, request.user, request.data.get("squad"))
+        return Response(self.match_out(found))
+
+
+class MatchPublishView(Base):
+    def post(self, request, match, **kwargs):
+        found = self.match(match)
+        if not self.staff(found):
+            raise PermissionDenied()
+        matches.publish_squad(found, request.user)
+        return Response(self.match_out(found))

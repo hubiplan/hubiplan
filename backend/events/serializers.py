@@ -105,6 +105,12 @@ class EventWriteSerializer(ModelCleanMixin, serializers.ModelSerializer):
             raise serializers.ValidationError(gettext("Der Videolink muss mit https:// beginnen."))
         return value
 
+    def validate_visibility(self, value):
+        # „nur Mannschaft“ setzt nur das Spiel einer Mannschaft (teams/matches.py)
+        if value == Event.Visibility.TEAM:
+            raise serializers.ValidationError(gettext("Unbekannte Sichtbarkeit."))
+        return value
+
     def validate_category(self, value):
         if value is not None and value.organization_id != self.context["org"].pk:
             raise serializers.ValidationError(gettext("Unbekannte Kategorie."))

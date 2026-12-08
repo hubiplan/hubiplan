@@ -9,9 +9,19 @@ Stufe 1 (Grundlage):
   Rückennummer und Position.
 - ``TeamTraining``: Trainingsgruppen (Modul „Training und Anwesenheit“), in denen die Mannschaft
   trainiert; Anwesenheit und Übungsleiterstunden laufen dort weiter.
+
+Stufe 2 (Spiele und Zusagen):
+
+- ``Match``: ein Spiel mit genau einem Termin (``events.Event``, Sichtbarkeit „nur Mannschaft“
+  oder auf Wunsch der Mannschaft „Mitglieder“). Kalender, Abo, Apps und Fahrgemeinschaften
+  laufen über den Termin; geändert wird das Spiel nur hier.
+- ``MatchReply``: Zu- oder Absage einer Kaderperson, auch durch Erziehungsberechtigte oder den
+  Trainer.
+- ``MatchSquad``: Nominierung und Aufstellung für das Spiel.
 """
 
 from django.conf import settings
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -47,6 +57,37 @@ class Team(models.Model):
     # Jahrgänge der Spieler (Jugend); daraus folgt beim Saisonwechsel das Aufrücken
     birth_year_from = models.PositiveSmallIntegerField(_("Jahrgang von"), null=True, blank=True)
     birth_year_to = models.PositiveSmallIntegerField(_("Jahrgang bis"), null=True, blank=True)
+    # Spiele: für alle Mitglieder sichtbar (sonst nur für den Kader), Abfrage so viele Tage
+    # vorher, Mindestzahl für die Ampel, Spieldauer für den Termin, Spielberechtigung
+    matches_public = models.BooleanField(
+        _("Spiele für alle Mitglieder sichtbar"), default=False, db_default=False
+    )
+    ask_days = models.PositiveSmallIntegerField(
+        _("Abfrage Tage vorher"),
+        default=10,
+        db_default=10,
+        validators=[MinValueValidator(1), MaxValueValidator(60)],
+    )
+    min_players = models.PositiveSmallIntegerField(
+        _("Mindestzahl Spieler"),
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(1), MaxValueValidator(99)],
+    )
+    match_minutes = models.PositiveSmallIntegerField(
+        _("Dauer eines Spiels (Minuten)"),
+        default=120,
+        db_default=120,
+        validators=[MinValueValidator(15), MaxValueValidator(720)],
+    )
+    pass_kind = models.ForeignKey(
+        "qualifications.QualificationType",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name=_("Spielberechtigung"),
+    )
     previous = models.ForeignKey(
         "self",
         null=True,
@@ -118,3 +159,115 @@ class TeamTraining(models.Model):
 
     def __str__(self):
         return f"team training {self.pk}"
+
+
+class Match(models.Model):
+    class Venue(models.TextChoices):
+        HOME = "home", _("Heimspiel")
+        AWAY = "away", _("Auswärtsspiel")
+        NEUTRAL = "neutral", _("neutraler Ort")
+
+    class Kind(models.TextChoices):
+        LEAGUE = "league", _("Liga")
+        CUP = "cup", _("Pokal")
+        FRIENDLY = "friendly", _("Freundschaftsspiel")
+        TOURNAMENT = "tournament", _("Turnier")
+
+    class Status(models.TextChoices):
+        SCHEDULED = "scheduled", _("angesetzt")
+        POSTPONED = "postponed", _("verlegt")
+        CANCELLED = "cancelled", _("abgesagt")
+        PLAYED = "played", _("gespielt")
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="matches")
+    # Genau ein Termin; mit dem Spiel verschwindet er (teams/matches.py)
+    event = models.OneToOneField(
+        "events.Event", on_delete=models.CASCADE, related_name="team_match"
+    )
+    opponent = models.CharField(_("Gegner"), max_length=100)
+    venue = models.CharField(max_length=7, choices=Venue.choices, default=Venue.HOME)
+    kind = models.CharField(max_length=10, choices=Kind.choices, default=Kind.LEAGUE)
+    number = models.CharField(_("Spielnummer"), max_length=30, blank=True)
+    meeting_at = models.DateTimeField(_("Treffpunkt um"), null=True, blank=True)
+    meeting_point = models.CharField(_("Treffpunkt"), max_length=200, blank=True)
+    status = models.CharField(max_length=9, choices=Status.choices, default=Status.SCHEDULED)
+    note = models.CharField(_("Hinweis"), max_length=500, blank=True)
+    # Abfrage an den Kader verschickt, Erinnerung verschickt, Aufstellung bekanntgegeben
+    asked_at = models.DateTimeField(null=True, blank=True)
+    reminded_at = models.DateTimeField(null=True, blank=True)
+    squad_sent_at = models.DateTimeField(null=True, blank=True)
+    version = models.PositiveIntegerField(default=1)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["event__starts_at", "pk"]
+        indexes = [models.Index(fields=["organization", "team"])]
+
+    def __str__(self):
+        return f"match {self.pk}"
+
+
+class MatchReply(models.Model):
+    class Answer(models.TextChoices):
+        YES = "yes", _("Zusage")
+        NO = "no", _("Absage")
+        MAYBE = "maybe", _("vielleicht")
+
+    class By(models.TextChoices):
+        SELF = "self", _("selbst")
+        GUARDIAN = "guardian", _("Erziehungsberechtigte")
+        STAFF = "staff", _("Trainer oder Betreuer")
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    match = models.ForeignKey(Match, on_delete=models.CASCADE, related_name="replies")
+    membership = models.ForeignKey("members.Membership", on_delete=models.CASCADE, related_name="+")
+    answer = models.CharField(max_length=5, choices=Answer.choices)
+    # Freiwillig, freier Text, ohne Gesundheitsangaben; nach Saisonende gelöscht
+    note = models.CharField(_("Bemerkung"), max_length=200, blank=True)
+    by = models.CharField(max_length=8, choices=By.choices, default=By.SELF)
+    answered_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["match", "pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["match", "membership"], name="teams_reply_once")
+        ]
+        indexes = [models.Index(fields=["organization", "membership"])]
+
+    def __str__(self):
+        return f"match reply {self.pk}"
+
+
+class MatchSquad(models.Model):
+    class Status(models.TextChoices):
+        NOMINATED = "nominated", _("nominiert")
+        RESERVE = "reserve", _("Ersatz")
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    match = models.ForeignKey(Match, on_delete=models.CASCADE, related_name="squad")
+    membership = models.ForeignKey("members.Membership", on_delete=models.CASCADE, related_name="+")
+    status = models.CharField(max_length=9, choices=Status.choices, default=Status.NOMINATED)
+    starting = models.BooleanField(_("Startaufstellung"), default=False)
+    number = models.CharField(_("Rückennummer"), max_length=3, blank=True)
+    position = models.CharField(_("Position"), max_length=40, blank=True)
+
+    class Meta:
+        ordering = ["match", "pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["match", "membership"], name="teams_squad_once")
+        ]
+        indexes = [models.Index(fields=["organization", "membership"])]
+
+    def __str__(self):
+        return f"match squad {self.pk}"

@@ -36,7 +36,11 @@ class ExternalCalendarSerializer(serializers.Serializer):
     token = serializers.CharField(max_length=2000, required=False, allow_blank=True)
     secret = serializers.CharField(max_length=500, required=False, allow_blank=True)
     category = serializers.IntegerField(required=False, allow_null=True)
-    visibility = serializers.ChoiceField(choices=Event.Visibility.choices, required=False)
+    # „nur Mannschaft“ gibt es nur für Spiele (Modul „Mannschaften“)
+    visibility = serializers.ChoiceField(
+        choices=[c for c in Event.Visibility.choices if c[0] != Event.Visibility.TEAM],
+        required=False,
+    )
     share_down = serializers.BooleanField(required=False)
     is_active = serializers.BooleanField(required=False)
 

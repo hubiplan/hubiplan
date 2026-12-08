@@ -2,7 +2,7 @@
 key: page.portal_teams
 titel: My area › Teams
 routen: [/mein-bereich/mannschaften]
-stichworte: [Team, Squad, Training, Coach]
+stichworte: [Match, Reply, Line-up, Team, Squad, Training, Coach]
 ---
 
 Here you see your teams of the current and the coming season with the training times and the
@@ -11,3 +11,13 @@ names in the squad.
 If you are a coach, assistant coach or team manager of a team, you maintain its squad here:
 search for a member and click **Add to squad**, use **Edit** to change role, shirt number and position, and
 **Remove** to take someone out of the squad. You do not remove yourself; the club does that.
+
+## Matches
+
+Under **Matches** you find your team's upcoming matches. A click opens the match with kick-off,
+meeting point and venue. There you reply with **Accept**, **Maybe** or **Decline**, if you like with a
+short note. Health details do not belong there. Parents and guardians reply for their child the
+same way. You see the line-up as soon as the coach announces it.
+
+Coaches, assistant coaches and team managers create matches here, enter replies for others, pick
+the line-up and announce it, as described in the help on teams.

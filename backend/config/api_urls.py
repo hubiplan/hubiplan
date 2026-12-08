@@ -1415,6 +1415,27 @@ urlpatterns = [
         teams_portal.CandidatesView.as_view(),
     ),
     path("portal/<int:access_id>/teams/<int:pk>/members/", teams_portal.MembersView.as_view()),
+    path("portal/<int:access_id>/teams/<int:pk>/matches/", teams_portal.MatchListView.as_view()),
+    path(
+        "portal/<int:access_id>/teams/<int:pk>/matches/import/",
+        teams_portal.MatchImportView.as_view(),
+    ),
+    path(
+        "portal/<int:access_id>/teams/matches/<int:match>/",
+        teams_portal.MatchDetailView.as_view(),
+    ),
+    path(
+        "portal/<int:access_id>/teams/matches/<int:match>/reply/",
+        teams_portal.MatchReplyView.as_view(),
+    ),
+    path(
+        "portal/<int:access_id>/teams/matches/<int:match>/squad/",
+        teams_portal.MatchSquadView.as_view(),
+    ),
+    path(
+        "portal/<int:access_id>/teams/matches/<int:match>/squad/publish/",
+        teams_portal.MatchPublishView.as_view(),
+    ),
     path(
         "portal/<int:access_id>/teams/<int:pk>/members/<int:member>/",
         teams_portal.MemberView.as_view(),
