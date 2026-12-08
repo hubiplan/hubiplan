@@ -7,7 +7,9 @@ import type {
   MatchInput,
   MatchList,
   ReplyInput,
+  ResultInput,
   SquadInput,
+  TeamStats,
 } from '../../api/teams.ts'
 import { t } from '../../i18n/index.ts'
 
@@ -23,6 +25,10 @@ export interface MatchActions {
   publish: (id: number) => Promise<Match>
   /** Kalenderlink des Verbands jetzt abrufen */
   syncFeed: () => Promise<FeedResult>
+  /** Ergebnis eintragen oder (clear) entfernen */
+  result: (id: number, data: ResultInput) => Promise<Match>
+  /** Saisonstatistik der Mannschaft */
+  stats: () => Promise<TeamStats>
 }
 
 export function lightLabel(light: Match['summary']['light']): string {

@@ -25,6 +25,14 @@ Stufe 3 (Verbandsabgleich):
   und übernimmt Verlegungen und Absagen (``teams/feed.py``).
 - ``MatchChange``: Verlauf am Spiel, was der Abruf geändert hat (Zeit, Ort, Absage, neu, im
   Spielplan nicht mehr enthalten).
+
+Stufe 4 (Ergebnisse):
+
+- ``Match.score_own``/``score_opponent``: Endstand; bei Satzsportarten die gewonnenen Sätze, die
+  einzelnen Sätze stehen in ``sets``. Wie gezählt wird, steuert die Sportart der Mannschaft
+  (``Team.score_mode``, „automatisch“ nach ``sport``; ``teams/results.py``).
+- ``MatchScorer``: Torschützen eines Spiels (freiwillig, nur bei Toren oder Punkten).
+- ``Team.website``: Mannschaft und ihre Spiele dürfen auf der Webseite stehen (ohne Namen).
 """
 
 from django.conf import settings
@@ -105,6 +113,16 @@ class Team(models.Model):
         NULIGA = "nuliga", _("nuLiga")
         OTHER = "other", _("anderer Kalender")
 
+    class ScoreMode(models.TextChoices):
+        AUTO = "auto", _("nach Sportart")
+        GOALS = "goals", _("Tore oder Punkte")
+        SETS = "sets", _("Sätze")
+        PLAIN = "plain", _("nur Endstand")
+
+    score_mode = models.CharField(
+        max_length=5, choices=ScoreMode.choices, default=ScoreMode.AUTO, db_default="auto"
+    )
+    website = models.BooleanField(_("Auf der Webseite zeigen"), default=False, db_default=False)
     feed_url = models.TextField(blank=True, default="", db_default="")
     feed_portal = models.CharField(
         max_length=10, choices=Portal.choices, default=Portal.AUTO, db_default="auto"
@@ -221,6 +239,12 @@ class Match(models.Model):
     meeting_point = models.CharField(_("Treffpunkt"), max_length=200, blank=True)
     status = models.CharField(max_length=9, choices=Status.choices, default=Status.SCHEDULED)
     note = models.CharField(_("Hinweis"), max_length=500, blank=True)
+    # Ergebnis: Endstand (bei Sätzen gewonnene Sätze), einzelne Sätze [[eigen, Gegner], …],
+    # Zusatz wie „n. V.“ oder „kampflos“
+    score_own = models.PositiveSmallIntegerField(null=True, blank=True)
+    score_opponent = models.PositiveSmallIntegerField(null=True, blank=True)
+    sets = models.JSONField(default=list, blank=True, db_default=[])
+    result_note = models.CharField(max_length=40, blank=True, default="", db_default="")
     # Schlüssel des Termins im Kalender des Verbands; leer bei Spielen von Hand
     remote_key = models.CharField(max_length=40, blank=True, default="", db_default="")
     # Abfrage an den Kader verschickt, Erinnerung verschickt, Aufstellung bekanntgegeben
@@ -329,3 +353,25 @@ class MatchSquad(models.Model):
 
     def __str__(self):
         return f"match squad {self.pk}"
+
+
+class MatchScorer(models.Model):
+    """Torschütze eines Spiels mit Zahl der Tore (oder Punkte)."""
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    match = models.ForeignKey(Match, on_delete=models.CASCADE, related_name="scorers")
+    membership = models.ForeignKey("members.Membership", on_delete=models.CASCADE, related_name="+")
+    goals = models.PositiveSmallIntegerField(
+        default=1, validators=[MinValueValidator(1), MaxValueValidator(99)]
+    )
+
+    class Meta:
+        ordering = ["-goals", "pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["match", "membership"], name="teams_scorer_unique")
+        ]
+
+    def __str__(self):
+        return f"match scorer {self.pk}"

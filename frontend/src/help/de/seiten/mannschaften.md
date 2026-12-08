@@ -75,6 +75,24 @@ eine Nachricht. Ist an der Mannschaft eine Spielberechtigung gewählt, etwa die 
 „Spielerpass“, steht bei Spielern ohne gültigen Eintrag ein Hinweis. Nominieren lassen sie sich
 trotzdem.
 
+## Ergebnisse und Statistik
+
+Nach dem Anpfiff trägst du im Spiel mit **Ergebnis eintragen** das Ergebnis ein, die eigene
+Mannschaft zuerst. Wie gezählt wird, legt **Ergebnisse** an der Mannschaft fest. „nach Sportart“
+heißt: Sätze bei Volleyball, Tischtennis, Badminton und Tennis, Tore oder Punkte bei Fußball,
+Handball, Hockey und Basketball, sonst nur der Endstand. Bei Sätzen gibst du je Satz die Punkte
+ein, die Zahl der gewonnenen Sätze rechnet HUBIplan selbst. Bei Toren oder Punkten wählst du auf
+Wunsch die **Torschützen** aus dem Kader. Ein Zusatz wie „n. V.“ steht hinter dem Ergebnis.
+
+Unter **Gespielte Spiele** zeigt die **Saisonstatistik** Siege, Unentschieden, Niederlagen, das
+Torverhältnis und je Spieler Einsätze und Tore. Als Einsatz zählt die Nominierung.
+
+## Auf der Webseite
+
+Mit **Auf der Webseite zeigen** an der Mannschaft kommt sie für die Abschnitte **Mannschaft** und
+**Spiele am Wochenende** der Webseite in Frage. Dort stehen Liga, Trainingszeiten, Spiele und
+Ergebnisse, aber keine Namen von Spielern, Trainern oder Torschützen.
+
 ## Nächste Saison vorbereiten
 
 Mit **Nächste Saison vorbereiten** entstehen aus den gewählten Mannschaften die der nächsten

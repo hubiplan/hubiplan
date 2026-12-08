@@ -4,7 +4,7 @@
 import { useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/client.ts'
 import { teamsApi } from '../../api/teams.ts'
-import type { Team, TeamInput, TeamOverview } from '../../api/teams.ts'
+import type { ScoreMode, Team, TeamInput, TeamOverview } from '../../api/teams.ts'
 import { Modal } from '../../components/Modal.tsx'
 import { errorMessage, formatDate } from '../../components/forms.ts'
 import { Alert, Checkbox, Field, SelectField } from '../../components/ui.tsx'
@@ -53,6 +53,8 @@ export function TeamForm({
   const [minPlayers, setMinPlayers] = useState(team?.min_players ? String(team.min_players) : '')
   const [minutes, setMinutes] = useState(String(team?.match_minutes ?? 120))
   const [passKind, setPassKind] = useState(team?.pass_kind ? String(team.pass_kind) : '')
+  const [scoreMode, setScoreMode] = useState<ScoreMode>(team?.score_mode ?? 'auto')
+  const [website, setWebsite] = useState(team?.website ?? false)
   // Kalenderlink: der Server gibt ihn nie zurück; leer lassen behält den hinterlegten
   const [feedUrl, setFeedUrl] = useState('')
   const [feedRemove, setFeedRemove] = useState(false)
@@ -87,6 +89,8 @@ export function TeamForm({
       match_minutes: year(minutes),
       pass_kind: passKind ? Number(passKind) : null,
       feed_portal: feedPortal,
+      score_mode: scoreMode,
+      website,
     }
     if (feedUrl.trim()) input.feed_url = feedUrl.trim()
     else if (feedRemove) input.feed_url = ''
@@ -296,6 +300,29 @@ export function TeamForm({
               </SelectField>
             )}
           </div>
+          <SelectField
+            label={t('Ergebnisse')}
+            value={scoreMode}
+            onChange={(e) => setScoreMode(e.target.value as ScoreMode)}
+            error={fields.score_mode}
+            hint={t(
+              'Nach Sportart: Sätze bei Volleyball, Tischtennis, Badminton und Tennis, Tore oder Punkte mit Torschützen bei Fußball, Handball, Hockey und Basketball, sonst nur der Endstand.',
+            )}
+          >
+            {data.score_modes.map((m) => (
+              <option key={m.value} value={m.value}>
+                {m.label}
+              </option>
+            ))}
+          </SelectField>
+          <Checkbox
+            label={t('Auf der Webseite zeigen')}
+            hint={t(
+              'für die Abschnitte „Mannschaft“ und „Spiele am Wochenende“, ohne Namen von Spielern',
+            )}
+            checked={website}
+            onChange={setWebsite}
+          />
         </fieldset>
         <fieldset className="stack-sm">
           <legend>{t('Spielplan vom Verband')}</legend>

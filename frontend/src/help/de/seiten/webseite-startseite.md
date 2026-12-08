@@ -68,6 +68,8 @@ Mit **Abschnitt hinzufügen** kommen eigene Abschnitte dazu, die du beliebig oft
 - **Download-Liste** (bis zu zehn veröffentlichte Dateien aus Webseite › Dokumente)
 - **Würdenträger einer Untereinheit**
 - **Ergebnisse eines Wettbewerbs** (Sieger und Stand eines gewählten, veröffentlichten Wettbewerbs)
+- **Mannschaft** (Liga, Trainingszeiten, nächste Spiele und letzte Ergebnisse einer Mannschaft mit „Auf der Webseite zeigen“, ohne Namen)
+- **Spiele am Wochenende** (alle Spiele dieser Mannschaften von Freitag bis Sonntag, mit Ergebnis; ohne Spiele verborgen)
 - **Galerie-Übersicht** (die ersten Alben der Galerie)
 - **Neueste Beiträge** (aus Instagram und Facebook)
 - **Mitgliederbereich und App** (Knopf zur Anmeldung, auf Wunsch mit QR-Code und Link zur App)

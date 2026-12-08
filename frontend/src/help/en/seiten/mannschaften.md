@@ -73,6 +73,24 @@ with **Announce line-up** does the squad see it and get a message. If a player l
 on the team, for example the qualification “Player licence”, players without a valid entry get a
 note. They can still be selected.
 
+## Results and statistics
+
+After kick-off, **Enter result** in the match records the result, own team first. **Results** on
+the team sets how it is counted. “by sport” means sets for volleyball, table tennis, badminton
+and tennis, goals or points for football, handball, hockey and basketball, otherwise just the
+final score. For sets you enter the points of each set, and HUBIplan counts the sets won. For
+goals or points you can pick the **Scorers** from the squad. An addition such as “a.e.t.”
+appears after the result.
+
+Under **Played matches**, the **Season statistics** show wins, draws, losses, the goal difference
+and, for each player, appearances and goals. A selection counts as an appearance.
+
+## On the website
+
+**Show on the website** on the team makes it available for the website sections **Team** and
+**Matches this weekend**. They show league, training times, matches and results, but no names of
+players, coaches or scorers.
+
 ## Prepare next season
 
 **Prepare next season** creates the next season's teams from the chosen teams, with coaches, team

@@ -258,6 +258,8 @@ export type HomeKind =
   | 'downloads'
   | 'unit_honors'
   | 'competition'
+  | 'team'
+  | 'matches'
   | 'albums'
   | 'posts'
   | 'app'
@@ -344,6 +346,8 @@ export interface HomeSectionData {
   unit?: number | null
   /** Ergebnisse eines Wettbewerbs */
   competition?: number | null
+  /** Mannschaft (Spielbetrieb) */
+  team?: number | null
   /** Neueste Beiträge */
   channel?: 'all' | 'own' | 'instagram' | 'facebook'
   /** Mitgliederbereich und App */
@@ -433,6 +437,8 @@ export interface HomeChoices {
   /** Würdenträger einer Untereinheit, Ergebnisse eines Wettbewerbs, Zahlen aus HUBIplan */
   units?: { id: number; name: string }[]
   competitions?: { id: number; title: string; date: string }[]
+  /** Mannschaften mit „Auf der Webseite zeigen“ */
+  teams?: { id: number; name: string; league: string }[]
   live_facts?: Record<string, string>
 }
 

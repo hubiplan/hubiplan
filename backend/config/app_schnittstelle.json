@@ -3916,6 +3916,9 @@
         "role": "text"
        }
       ],
+      "result": "null",
+      "score_mode": "text",
+      "scorers": [],
       "squad": [
        {
         "membership": "zahl",
@@ -3956,13 +3959,16 @@
       "value": "text"
      }
     ],
+    "score_mode": "text",
+    "score_mode_effective": "text",
     "season_end": "text",
     "season_start": "text",
     "short_name": "text",
     "sport": "text",
     "training_groups": [],
     "trainings": [],
-    "version": "zahl"
+    "version": "zahl",
+    "website": "bool"
    }
   ],
   "venues": [
@@ -4021,6 +4027,9 @@
       "role": "text"
      }
     ],
+    "result": "null",
+    "score_mode": "text",
+    "scorers": [],
     "squad": [
      {
       "membership": "zahl",
@@ -4106,6 +4115,9 @@
     "role": "text"
    }
   ],
+  "result": "null",
+  "score_mode": "text",
+  "scorers": [],
   "squad": [
    {
     "membership": "zahl",

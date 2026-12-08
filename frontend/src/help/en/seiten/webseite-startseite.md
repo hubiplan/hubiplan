@@ -67,6 +67,8 @@ Under **Home page** you build the home page from sections and see every change s
 - **Download list** (up to ten published files from Website › Documents)
 - **Title holders of a unit**
 - **Results of a competition** (winners and standings of a chosen, published competition)
+- **Team** (league, training times, next matches and latest results of a team with “Show on the website”, without names)
+- **Matches this weekend** (all matches of these teams from Friday to Sunday, with results; hidden without matches)
 - **Gallery overview** (the first albums of the gallery)
 - **Latest posts** (from Instagram and Facebook)
 - **Members' area and app** (button to sign in, optionally with a QR code and a link to the app)

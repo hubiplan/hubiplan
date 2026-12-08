@@ -431,6 +431,62 @@ def ergebnisse(website: Website) -> None:
     Prize.objects.create(organization=club, competition=vogel, name="Rumpf")
 
 
+def mannschaften(website: Website) -> None:
+    """Eine Mannschaft für die Webseite (Spielbetrieb Stufe 4) mit Trainingszeit, einem
+    vergangenen und einem kommenden Spiel und einem Spiel mit Ergebnis am laufenden oder
+    nächsten Wochenende (Samstag 15 Uhr), damit „Spiele am Wochenende“ an jedem Tag etwas zeigt."""
+    from teams import matches, public
+    from teams.models import Match, Team, TeamTraining
+    from training.models import TrainingGroup
+
+    club = website.organization
+    _module(club, "teams", "training")
+    heute = timezone.localdate()
+    team = Team.objects.create(
+        organization=club,
+        name="Prüfmannschaft",
+        sport="Fußball",
+        league="Prüfliga",
+        age_group="Herren",
+        season_start=heute - datetime.timedelta(days=100),
+        season_end=heute + datetime.timedelta(days=200),
+        website=True,
+    )
+    gruppe = TrainingGroup.objects.create(
+        organization=club,
+        name="Prüftraining",
+        weekday=2,
+        starts_at=datetime.time(19),
+        ends_at=datetime.time(21),
+        location="Prüfplatz",
+        season_start=team.season_start,
+        season_end=team.season_end,
+    )
+    TeamTraining.objects.create(organization=club, team=team, group=gruppe)
+    samstag = public.weekend(heute)[0] + datetime.timedelta(days=1)
+    spiele = (
+        (heute - datetime.timedelta(days=10), "SV Prüfdorf", "home", "cup", 1, 1),
+        (samstag, "TuS Beispielfeld", "away", "league", 2, 1),
+        (heute + datetime.timedelta(days=10), "FC Musterhausen", "home", "league", None, None),
+    )
+    for tag, gegner, wo, art, eigen, fremd in spiele:
+        spiel = matches.create_match(
+            team,
+            None,
+            {
+                "opponent": gegner,
+                "venue": wo,
+                "kind": art,
+                "starts_at": f"{tag.isoformat()}T15:00",
+                "location": "Prüfplatz",
+            },
+        )
+        if eigen is not None:
+            Match.objects.filter(pk=spiel.pk).update(
+                score_own=eigen, score_opponent=fremd, status=Match.Status.PLAYED
+            )
+
+
 def inhalte(website: Website) -> None:
     """Beiträge (eigene und aus den Kanälen), Dokumente, verschachtelte Alben, Gedenkseite
     und Repertoire."""
@@ -650,6 +706,7 @@ def _daten_je_art(website: Website) -> dict[str, dict]:
     from competitions.models import Competition
     from events.models import Event, EventCategory
     from places.models import Place
+    from teams.models import Team
     from website import home
 
     club = website.organization
@@ -789,6 +846,11 @@ def _daten_je_art(website: Website) -> dict[str, dict]:
             ).pk,
             "days": None,
         },
+        "team": {
+            "title": "Unsere Mannschaft",
+            "team": Team.objects.get(organization=club, name="Prüfmannschaft").pk,
+        },
+        "matches": {"title": "Spiele am Wochenende"},
         "albums": {"title": "Galerie", "count": 4, "days": None},
         "posts": {"title": "Neues", "count": 3, "channel": "all", "days": None},
         "app": {"title": "App", "text": "Für Mitglieder.", "qr": True, "store": True},
@@ -962,6 +1024,7 @@ def fuelle(website: Website) -> Website:
     termine(website)
     chronik(website)
     ergebnisse(website)
+    mannschaften(website)
     inhalte(website)
     mitmachen(website)
     spenden(website)

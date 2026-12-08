@@ -191,6 +191,36 @@ export function SectionContentClub({ data, section, setData }: SectionContentPro
           />
         </>
       )
+    case 'team':
+      return (
+        <>
+          <SelectField
+            label={t('Mannschaft')}
+            value={d.team ?? ''}
+            hint={t('Nur Mannschaften mit „Auf der Webseite zeigen“.')}
+            onChange={(e) => setData({ team: e.target.value ? Number(e.target.value) : null })}
+          >
+            <option value="">{t('Bitte wählen')}</option>
+            {(choices?.teams ?? []).map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.league ? `${m.name} (${m.league})` : m.name}
+              </option>
+            ))}
+          </SelectField>
+          {titleField()}
+        </>
+      )
+    case 'matches':
+      return (
+        <>
+          {titleField()}
+          <p className="muted small">
+            {t(
+              'Zeigt alle Spiele der Mannschaften mit „Auf der Webseite zeigen“ von Freitag bis Sonntag. Ohne Spiele bleibt der Abschnitt verborgen.',
+            )}
+          </p>
+        </>
+      )
     case 'albums':
       return (
         <>

@@ -6,6 +6,8 @@
 - ``matches/<Spiel>/``: Spiel mit Antworten und Aufstellung; PATCH, DELETE
 - ``matches/<Spiel>/replies/``: POST trägt eine Antwort für eine Kaderperson ein
 - ``<Mannschaft>/feed/``: POST ruft den Kalenderlink des Verbands jetzt ab
+- ``<Mannschaft>/stats/``: Saisonbilanz mit Torschützen und Einsätzen
+- ``matches/<Spiel>/result/``: PUT trägt das Ergebnis ein (``clear`` nimmt es zurück)
 - ``matches/<Spiel>/squad/``: PUT ersetzt Nominierung und Aufstellung;
   ``matches/<Spiel>/squad/publish/``: POST gibt sie dem Kader bekannt
 
@@ -19,7 +21,7 @@ from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
-from . import access, feed, matches
+from . import access, feed, matches, results
 from .models import Match, MatchReply
 from .views import Base
 
@@ -110,3 +112,15 @@ class MatchPublishView(Base):
         access.require_edit(self.scope)
         matches.publish_squad(match_of(self.org, match), request.user)
         return Response(matches.match_data(match_of(self.org, match), staff=True))
+
+
+class MatchResultView(Base):
+    def put(self, request, match, **kwargs):
+        access.require_edit(self.scope)
+        results.set_result(match_of(self.org, match), request.user, request.data)
+        return Response(matches.match_data(match_of(self.org, match), staff=True))
+
+
+class StatsView(Base):
+    def get(self, request, pk, **kwargs):
+        return Response(results.stats(self.team(pk)))

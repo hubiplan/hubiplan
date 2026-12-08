@@ -81,6 +81,9 @@ class TeamListView(Base):
                 "feed_portals": [
                     {"value": v, "label": str(label)} for v, label in Team.Portal.choices
                 ],
+                "score_modes": [
+                    {"value": v, "label": str(label)} for v, label in Team.ScoreMode.choices
+                ],
                 "can_edit": self.scope.can_edit,
                 "training_on": self.scope.training_on,
             }

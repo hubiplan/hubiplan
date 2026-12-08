@@ -23,12 +23,11 @@ export const gruppen: (ModuleGroup[])[] = [
      "requires_any": []
     },
     {
-     "default": false,
-     "description": "Ausweise mit QR-Code, Prüfseite und Wallet",
-     "id": "cards",
-     "label": "Mitgliedsausweise",
+     "default": true,
+     "description": "Mitglieder melden sich an und sehen ihre Daten, Termine und Rechnungen",
+     "id": "portal",
+     "label": "Mitgliederbereich",
      "org_types": [
-      "federation",
       "club"
      ],
      "requires": [
@@ -37,11 +36,12 @@ export const gruppen: (ModuleGroup[])[] = [
      "requires_any": []
     },
     {
-     "default": true,
-     "description": "Mitglieder melden sich an und sehen ihre Daten, Termine und Rechnungen",
-     "id": "portal",
-     "label": "Mitgliederbereich",
+     "default": false,
+     "description": "Ausweise mit QR-Code, Prüfseite und Wallet",
+     "id": "cards",
+     "label": "Mitgliedsausweise",
      "org_types": [
+      "federation",
       "club"
      ],
      "requires": [
@@ -92,8 +92,8 @@ export const gruppen: (ModuleGroup[])[] = [
    ]
   },
   {
-   "id": "life",
-   "label": "Vereinsleben",
+   "id": "planning",
+   "label": "Planung",
    "modules": [
     {
      "default": true,
@@ -155,6 +155,20 @@ export const gruppen: (ModuleGroup[])[] = [
     },
     {
      "default": false,
+     "description": "Mitglieder bieten zu Terminen Mitfahrten an, fahren mit oder suchen eine Mitfahrt; im Mitgliederbereich und in der App",
+     "id": "rides",
+     "label": "Fahrgemeinschaften",
+     "org_types": [
+      "club"
+     ],
+     "requires": [
+      "events",
+      "portal"
+     ],
+     "requires_any": []
+    },
+    {
+     "default": false,
      "description": "Übungsabende und Trainings mit Anwesenheit, Einchecken per QR-Code und Auswertung; mit Schießsport auch Schießbuch und Schießnachweis nach § 14 WaffG",
      "id": "training",
      "label": "Training und Anwesenheit",
@@ -168,14 +182,30 @@ export const gruppen: (ModuleGroup[])[] = [
     },
     {
      "default": false,
-     "description": "Zeitleiste der Vereinsgeschichte mit Kapiteln, Bildern und Excel-Import",
-     "id": "chronicle",
-     "label": "Chronik",
+     "description": "Mannschaften je Saison mit Kader, Trainern und Trainingszeiten; Trainer pflegen ihren Kader im Mitgliederbereich",
+     "id": "teams",
+     "label": "Mannschaften",
      "org_types": [
-      "federation",
       "club"
      ],
-     "requires": [],
+     "requires": [
+      "members",
+      "events"
+     ],
+     "requires_any": []
+    },
+    {
+     "default": false,
+     "description": "Zehner- und Punktekarten für Training und Schießstand: Verkauf per Rechnung oder bar, Stempel von selbst bei der Anwesenheit, Guthaben im Mitgliederbereich",
+     "id": "punchcards",
+     "label": "Punktekarten",
+     "org_types": [
+      "club"
+     ],
+     "requires": [
+      "training",
+      "billing"
+     ],
      "requires_any": []
     },
     {
@@ -190,45 +220,63 @@ export const gruppen: (ModuleGroup[])[] = [
      ],
      "requires": [],
      "requires_any": []
-    }
-   ]
-  },
-  {
-   "id": "music",
-   "label": "Musik",
-   "modules": [
-    {
-     "default": false,
-     "description": "Auftritte, Musiker, Proben, Notenausgabe und Besetzung",
-     "id": "music",
-     "label": "Musik",
-     "org_types": [
-      "federation",
-      "club"
-     ],
-     "requires": [
-      "events",
-      "scores"
-     ],
-     "requires_any": []
     },
     {
-     "default": false,
-     "description": "Notenbestand mit Stücken, Arrangements, Stimmen und Notendateien",
-     "id": "scores",
-     "label": "Notenarchiv",
+     "default": true,
+     "description": "Wiederkehrende Pflichten des Vereins mit Erinnerung, zum Beispiel Freistellungsbescheid, Kassenprüfung und Anmeldungen zum Vereinsregister",
+     "id": "obligations",
+     "label": "Fristenkalender",
      "org_types": [
       "federation",
       "club"
      ],
      "requires": [],
      "requires_any": []
+    },
+    {
+     "default": false,
+     "description": "Materialbestand, Standorte und Ausleihe",
+     "id": "material",
+     "label": "Material",
+     "org_types": [
+      "federation",
+      "club"
+     ],
+     "requires": [],
+     "requires_any": []
+    },
+    {
+     "default": false,
+     "description": "Vereinsheim, Schießstand, Plätze und ihre Bereiche",
+     "id": "infrastructure",
+     "label": "Räume und Anlagen",
+     "org_types": [
+      "federation",
+      "club"
+     ],
+     "requires": [],
+     "requires_any": []
+    },
+    {
+     "default": false,
+     "description": "Buchungskalender und Anfragen für Material, Räume und Anlagen",
+     "id": "bookings",
+     "label": "Belegung",
+     "org_types": [
+      "federation",
+      "club"
+     ],
+     "requires": [],
+     "requires_any": [
+      "material",
+      "infrastructure"
+     ]
     }
    ]
   },
   {
-   "id": "competitions",
-   "label": "Wettbewerbe",
+   "id": "life",
+   "label": "Vereinsleben",
    "modules": [
     {
      "default": false,
@@ -279,6 +327,70 @@ export const gruppen: (ModuleGroup[])[] = [
      ],
      "requires": [],
      "requires_any": []
+    },
+    {
+     "default": false,
+     "description": "Notenbestand mit Stücken, Arrangements, Stimmen und Notendateien",
+     "id": "scores",
+     "label": "Notenarchiv",
+     "org_types": [
+      "federation",
+      "club"
+     ],
+     "requires": [],
+     "requires_any": []
+    },
+    {
+     "default": false,
+     "description": "Auftritte, Musiker, Proben, Notenausgabe und Besetzung",
+     "id": "music",
+     "label": "Musik",
+     "org_types": [
+      "federation",
+      "club"
+     ],
+     "requires": [
+      "events",
+      "scores"
+     ],
+     "requires_any": []
+    },
+    {
+     "default": false,
+     "description": "Zeitleiste der Vereinsgeschichte mit Kapiteln, Bildern und Excel-Import",
+     "id": "chronicle",
+     "label": "Chronik",
+     "org_types": [
+      "federation",
+      "club"
+     ],
+     "requires": [],
+     "requires_any": []
+    },
+    {
+     "default": true,
+     "description": "Sammelbestellungen wie Vereinskleidung oder Festschrift, auch reine Größenabfragen",
+     "id": "orders",
+     "label": "Bestellungen",
+     "org_types": [
+      "club"
+     ],
+     "requires": [],
+     "requires_any": []
+    },
+    {
+     "default": false,
+     "description": "Strichliste für Getränke und Speisen im Vereinsheim und auf Festen, abgerechnet per Rechnung oder Lastschrift; kein Barverkauf",
+     "id": "tabs",
+     "label": "Verzehrkonto",
+     "org_types": [
+      "club"
+     ],
+     "requires": [
+      "members",
+      "billing"
+     ],
+     "requires_any": []
     }
    ]
   },
@@ -300,9 +412,9 @@ export const gruppen: (ModuleGroup[])[] = [
     },
     {
      "default": true,
-     "description": "Umfragen und Meinungsbilder: Termin finden, Essenswahl, wer fährt mit, auf Wunsch anonym",
-     "id": "surveys",
-     "label": "Umfragen",
+     "description": "Kurze Neuigkeiten mit Foto im Mitgliederbereich und in der App, auf Wunsch mit Push",
+     "id": "pinboard",
+     "label": "Pinnwand",
      "org_types": [
       "club"
      ],
@@ -311,9 +423,9 @@ export const gruppen: (ModuleGroup[])[] = [
     },
     {
      "default": true,
-     "description": "Kurze Neuigkeiten mit Foto im Mitgliederbereich und in der App, auf Wunsch mit Push",
-     "id": "pinboard",
-     "label": "Pinnwand",
+     "description": "Umfragen und Meinungsbilder: Termin finden, Essenswahl, wer fährt mit, auf Wunsch anonym",
+     "id": "surveys",
+     "label": "Umfragen",
      "org_types": [
       "club"
      ],
@@ -328,6 +440,25 @@ export const gruppen: (ModuleGroup[])[] = [
      "org_types": [
       "federation",
       "club"
+     ],
+     "requires": [],
+     "requires_any": []
+    }
+   ]
+  },
+  {
+   "id": "website",
+   "label": "Webseite",
+   "modules": [
+    {
+     "default": false,
+     "description": "Inhalte und Einrichtung der Vereinswebseite",
+     "id": "website",
+     "label": "Webseite",
+     "org_types": [
+      "federation",
+      "club",
+      "unit"
      ],
      "requires": [],
      "requires_any": []
@@ -346,58 +477,18 @@ export const gruppen: (ModuleGroup[])[] = [
       "website"
      ],
      "requires_any": []
-    },
-    {
-     "default": false,
-     "description": "Inhalte und Einrichtung der Vereinswebseite",
-     "id": "website",
-     "label": "Webseite",
-     "org_types": [
-      "federation",
-      "club",
-      "unit"
-     ],
-     "requires": [],
-     "requires_any": []
     }
    ]
   },
   {
-   "id": "admin",
-   "label": "Verwaltung",
+   "id": "finance",
+   "label": "Finanzen",
    "modules": [
     {
      "default": true,
      "description": "Kassenbuch, Konten, Belege, Abschluss",
      "id": "finance",
      "label": "Kasse",
-     "org_types": [
-      "federation",
-      "club",
-      "unit"
-     ],
-     "requires": [],
-     "requires_any": []
-    },
-    {
-     "default": false,
-     "description": "Mitglieder melden selbst bezahlte Ausgaben mit Foto des Belegs, die Kasse prüft, gibt frei und zahlt aus",
-     "id": "expenses",
-     "label": "Auslagen erstatten",
-     "org_types": [
-      "club"
-     ],
-     "requires": [
-      "finance",
-      "portal"
-     ],
-     "requires_any": []
-    },
-    {
-     "default": true,
-     "description": "Beitragsläufe, Rechnungen, Mahnungen, Lastschrift",
-     "id": "billing",
-     "label": "Beiträge und Rechnungen",
      "org_types": [
       "federation",
       "club",
@@ -438,66 +529,51 @@ export const gruppen: (ModuleGroup[])[] = [
     },
     {
      "default": false,
-     "description": "Materialbestand, Standorte und Ausleihe",
-     "id": "material",
-     "label": "Material",
+     "description": "Anträge, Bescheide und Fristen für Zuschüsse; Auszahlungen und Ausgaben aus dem Kassenbuch ergeben den Verwendungsnachweis",
+     "id": "grants",
+     "label": "Zuschüsse und Fördermittel",
      "org_types": [
-      "federation",
-      "club"
+      "club",
+      "federation"
      ],
-     "requires": [],
-     "requires_any": []
-    },
-    {
-     "default": true,
-     "description": "Sammelbestellungen wie Vereinskleidung oder Festschrift, auch reine Größenabfragen",
-     "id": "orders",
-     "label": "Bestellungen",
-     "org_types": [
-      "club"
+     "requires": [
+      "finance"
      ],
-     "requires": [],
      "requires_any": []
     },
     {
      "default": false,
-     "description": "Vereinsheim, Schießstand, Plätze und ihre Bereiche",
-     "id": "infrastructure",
-     "label": "Räume und Anlagen",
+     "description": "Mitglieder melden selbst bezahlte Ausgaben mit Foto des Belegs, die Kasse prüft, gibt frei und zahlt aus",
+     "id": "expenses",
+     "label": "Auslagen erstatten",
      "org_types": [
-      "federation",
       "club"
      ],
-     "requires": [],
+     "requires": [
+      "finance",
+      "portal"
+     ],
      "requires_any": []
-    },
-    {
-     "default": false,
-     "description": "Buchungskalender und Anfragen für Material, Räume und Anlagen",
-     "id": "bookings",
-     "label": "Belegung",
-     "org_types": [
-      "federation",
-      "club"
-     ],
-     "requires": [],
-     "requires_any": [
-      "material",
-      "infrastructure"
-     ]
     },
     {
      "default": true,
-     "description": "Wiederkehrende Pflichten des Vereins mit Erinnerung, zum Beispiel Freistellungsbescheid, Kassenprüfung und Anmeldungen zum Vereinsregister",
-     "id": "obligations",
-     "label": "Fristenkalender",
+     "description": "Beitragsläufe, Rechnungen, Mahnungen, Lastschrift",
+     "id": "billing",
+     "label": "Beiträge und Rechnungen",
      "org_types": [
       "federation",
-      "club"
+      "club",
+      "unit"
      ],
      "requires": [],
      "requires_any": []
-    },
+    }
+   ]
+  },
+  {
+   "id": "connections",
+   "label": "Anbindungen",
+   "modules": [
     {
      "default": false,
      "description": "KI-Assistenten mit HUBIplan verbinden, die Webseite als Entwurf bearbeiten (nur mit dem Zusatzrecht und Zwei-Faktor-Anmeldung)",
@@ -542,6 +618,11 @@ export const verein: (OrgModules)[] = [
       "enabled": true,
       "extras": [
        {
+        "id": "lsb_report",
+        "label": "Bestandsmeldung an den Landessportbund",
+        "on": false
+       },
+       {
         "id": "photo_approval",
         "label": "Hochgeladene Mitgliederfotos erst nach Freigabe anzeigen",
         "on": false
@@ -554,23 +635,12 @@ export const verein: (OrgModules)[] = [
        "cards",
        "portal",
        "qualifications",
+       "tabs",
+       "teams",
        "training"
       ],
       "released": true,
       "requires": [],
-      "requires_any": []
-     },
-     {
-      "description": "Ausweise mit QR-Code, Prüfseite und Wallet",
-      "enabled": true,
-      "extras": [],
-      "id": "cards",
-      "label": "Mitgliedsausweise",
-      "needed_by": [],
-      "released": true,
-      "requires": [
-       "members"
-      ],
       "requires_any": []
      },
      {
@@ -586,8 +656,22 @@ export const verein: (OrgModules)[] = [
       "id": "portal",
       "label": "Mitgliederbereich",
       "needed_by": [
-       "expenses"
+       "expenses",
+       "rides"
       ],
+      "released": true,
+      "requires": [
+       "members"
+      ],
+      "requires_any": []
+     },
+     {
+      "description": "Ausweise mit QR-Code, Prüfseite und Wallet",
+      "enabled": true,
+      "extras": [],
+      "id": "cards",
+      "label": "Mitgliedsausweise",
+      "needed_by": [],
       "released": true,
       "requires": [
        "members"
@@ -634,8 +718,8 @@ export const verein: (OrgModules)[] = [
     ]
    },
    {
-    "id": "life",
-    "label": "Vereinsleben",
+    "id": "planning",
+    "label": "Planung",
     "modules": [
      {
       "description": "Kalender mit Zu- und Absagen, Kalender-Abo und fremden Kalendern",
@@ -647,7 +731,9 @@ export const verein: (OrgModules)[] = [
        "helpers",
        "meetings",
        "music",
-       "registrations"
+       "registrations",
+       "rides",
+       "teams"
       ],
       "released": true,
       "requires": [],
@@ -694,12 +780,28 @@ export const verein: (OrgModules)[] = [
       "requires_any": []
      },
      {
+      "description": "Mitglieder bieten zu Terminen Mitfahrten an, fahren mit oder suchen eine Mitfahrt; im Mitgliederbereich und in der App",
+      "enabled": true,
+      "extras": [],
+      "id": "rides",
+      "label": "Fahrgemeinschaften",
+      "needed_by": [],
+      "released": true,
+      "requires": [
+       "events",
+       "portal"
+      ],
+      "requires_any": []
+     },
+     {
       "description": "Übungsabende und Trainings mit Anwesenheit, Einchecken per QR-Code und Auswertung; mit Schießsport auch Schießbuch und Schießnachweis nach § 14 WaffG",
       "enabled": true,
       "extras": [],
       "id": "training",
       "label": "Training und Anwesenheit",
-      "needed_by": [],
+      "needed_by": [
+       "punchcards"
+      ],
       "released": true,
       "requires": [
        "members"
@@ -707,14 +809,31 @@ export const verein: (OrgModules)[] = [
       "requires_any": []
      },
      {
-      "description": "Zeitleiste der Vereinsgeschichte mit Kapiteln, Bildern und Excel-Import",
+      "description": "Mannschaften je Saison mit Kader, Trainern und Trainingszeiten; Trainer pflegen ihren Kader im Mitgliederbereich",
       "enabled": true,
       "extras": [],
-      "id": "chronicle",
-      "label": "Chronik",
+      "id": "teams",
+      "label": "Mannschaften",
       "needed_by": [],
       "released": true,
-      "requires": [],
+      "requires": [
+       "members",
+       "events"
+      ],
+      "requires_any": []
+     },
+     {
+      "description": "Zehner- und Punktekarten für Training und Schießstand: Verkauf per Rechnung oder bar, Stempel von selbst bei der Anwesenheit, Guthaben im Mitgliederbereich",
+      "enabled": true,
+      "extras": [],
+      "id": "punchcards",
+      "label": "Punktekarten",
+      "needed_by": [],
+      "released": true,
+      "requires": [
+       "training",
+       "billing"
+      ],
       "requires_any": []
      },
      {
@@ -727,45 +846,63 @@ export const verein: (OrgModules)[] = [
       "released": true,
       "requires": [],
       "requires_any": []
-     }
-    ]
-   },
-   {
-    "id": "music",
-    "label": "Musik",
-    "modules": [
+     },
      {
-      "description": "Auftritte, Musiker, Proben, Notenausgabe und Besetzung",
+      "description": "Wiederkehrende Pflichten des Vereins mit Erinnerung, zum Beispiel Freistellungsbescheid, Kassenprüfung und Anmeldungen zum Vereinsregister",
       "enabled": true,
       "extras": [],
-      "id": "music",
-      "label": "Musik",
+      "id": "obligations",
+      "label": "Fristenkalender",
       "needed_by": [],
       "released": true,
-      "requires": [
-       "events",
-       "scores"
-      ],
+      "requires": [],
       "requires_any": []
      },
      {
-      "description": "Notenbestand mit Stücken, Arrangements, Stimmen und Notendateien",
+      "description": "Materialbestand, Standorte und Ausleihe",
       "enabled": true,
       "extras": [],
-      "id": "scores",
-      "label": "Notenarchiv",
+      "id": "material",
+      "label": "Material",
       "needed_by": [
-       "music"
+       "bookings"
       ],
       "released": true,
       "requires": [],
       "requires_any": []
+     },
+     {
+      "description": "Vereinsheim, Schießstand, Plätze und ihre Bereiche",
+      "enabled": true,
+      "extras": [],
+      "id": "infrastructure",
+      "label": "Räume und Anlagen",
+      "needed_by": [
+       "bookings"
+      ],
+      "released": true,
+      "requires": [],
+      "requires_any": []
+     },
+     {
+      "description": "Buchungskalender und Anfragen für Material, Räume und Anlagen",
+      "enabled": true,
+      "extras": [],
+      "id": "bookings",
+      "label": "Belegung",
+      "needed_by": [],
+      "released": true,
+      "requires": [],
+      "requires_any": [
+       "material",
+       "infrastructure"
+      ]
      }
     ]
    },
    {
-    "id": "competitions",
-    "label": "Wettbewerbe",
+    "id": "life",
+    "label": "Vereinsleben",
     "modules": [
      {
       "description": "Wettbewerbe mit Wertungen, Ranglisten, Wanderpokalen und Urkunden",
@@ -814,6 +951,69 @@ export const verein: (OrgModules)[] = [
       "released": true,
       "requires": [],
       "requires_any": []
+     },
+     {
+      "description": "Notenbestand mit Stücken, Arrangements, Stimmen und Notendateien",
+      "enabled": true,
+      "extras": [],
+      "id": "scores",
+      "label": "Notenarchiv",
+      "needed_by": [
+       "music"
+      ],
+      "released": true,
+      "requires": [],
+      "requires_any": []
+     },
+     {
+      "description": "Auftritte, Musiker, Proben, Notenausgabe und Besetzung",
+      "enabled": true,
+      "extras": [],
+      "id": "music",
+      "label": "Musik",
+      "needed_by": [],
+      "released": true,
+      "requires": [
+       "events",
+       "scores"
+      ],
+      "requires_any": []
+     },
+     {
+      "description": "Zeitleiste der Vereinsgeschichte mit Kapiteln, Bildern und Excel-Import",
+      "enabled": true,
+      "extras": [],
+      "id": "chronicle",
+      "label": "Chronik",
+      "needed_by": [],
+      "released": true,
+      "requires": [],
+      "requires_any": []
+     },
+     {
+      "description": "Sammelbestellungen wie Vereinskleidung oder Festschrift, auch reine Größenabfragen",
+      "enabled": true,
+      "extras": [],
+      "id": "orders",
+      "label": "Bestellungen",
+      "needed_by": [],
+      "released": true,
+      "requires": [],
+      "requires_any": []
+     },
+     {
+      "description": "Strichliste für Getränke und Speisen im Vereinsheim und auf Festen, abgerechnet per Rechnung oder Lastschrift; kein Barverkauf",
+      "enabled": true,
+      "extras": [],
+      "id": "tabs",
+      "label": "Verzehrkonto",
+      "needed_by": [],
+      "released": true,
+      "requires": [
+       "members",
+       "billing"
+      ],
+      "requires_any": []
      }
     ]
    },
@@ -833,22 +1033,22 @@ export const verein: (OrgModules)[] = [
       "requires_any": []
      },
      {
-      "description": "Umfragen und Meinungsbilder: Termin finden, Essenswahl, wer fährt mit, auf Wunsch anonym",
+      "description": "Kurze Neuigkeiten mit Foto im Mitgliederbereich und in der App, auf Wunsch mit Push",
       "enabled": true,
       "extras": [],
-      "id": "surveys",
-      "label": "Umfragen",
+      "id": "pinboard",
+      "label": "Pinnwand",
       "needed_by": [],
       "released": true,
       "requires": [],
       "requires_any": []
      },
      {
-      "description": "Kurze Neuigkeiten mit Foto im Mitgliederbereich und in der App, auf Wunsch mit Push",
+      "description": "Umfragen und Meinungsbilder: Termin finden, Essenswahl, wer fährt mit, auf Wunsch anonym",
       "enabled": true,
       "extras": [],
-      "id": "pinboard",
-      "label": "Pinnwand",
+      "id": "surveys",
+      "label": "Umfragen",
       "needed_by": [],
       "released": true,
       "requires": [],
@@ -861,6 +1061,26 @@ export const verein: (OrgModules)[] = [
       "id": "docs",
       "label": "Dokumente",
       "needed_by": [],
+      "released": true,
+      "requires": [],
+      "requires_any": []
+     }
+    ]
+   },
+   {
+    "id": "website",
+    "label": "Webseite",
+    "modules": [
+     {
+      "description": "Inhalte und Einrichtung der Vereinswebseite",
+      "enabled": true,
+      "extras": [],
+      "id": "website",
+      "label": "Webseite",
+      "needed_by": [
+       "mcp",
+       "social"
+      ],
       "released": true,
       "requires": [],
       "requires_any": []
@@ -877,26 +1097,12 @@ export const verein: (OrgModules)[] = [
        "website"
       ],
       "requires_any": []
-     },
-     {
-      "description": "Inhalte und Einrichtung der Vereinswebseite",
-      "enabled": true,
-      "extras": [],
-      "id": "website",
-      "label": "Webseite",
-      "needed_by": [
-       "mcp",
-       "social"
-      ],
-      "released": true,
-      "requires": [],
-      "requires_any": []
      }
     ]
    },
    {
-    "id": "admin",
-    "label": "Verwaltung",
+    "id": "finance",
+    "label": "Finanzen",
     "modules": [
      {
       "description": "Kassenbuch, Konten, Belege, Abschluss",
@@ -918,40 +1124,8 @@ export const verein: (OrgModules)[] = [
       "needed_by": [
        "donations",
        "expenses",
+       "grants",
        "tax"
-      ],
-      "released": true,
-      "requires": [],
-      "requires_any": []
-     },
-     {
-      "description": "Mitglieder melden selbst bezahlte Ausgaben mit Foto des Belegs, die Kasse prüft, gibt frei und zahlt aus",
-      "enabled": true,
-      "extras": [],
-      "id": "expenses",
-      "label": "Auslagen erstatten",
-      "needed_by": [],
-      "released": true,
-      "requires": [
-       "finance",
-       "portal"
-      ],
-      "requires_any": []
-     },
-     {
-      "description": "Beitragsläufe, Rechnungen, Mahnungen, Lastschrift",
-      "enabled": true,
-      "extras": [
-       {
-        "id": "sepa",
-        "label": "SEPA-Lastschrift",
-        "on": true
-       }
-      ],
-      "id": "billing",
-      "label": "Beiträge und Rechnungen",
-      "needed_by": [
-       "registrations"
       ],
       "released": true,
       "requires": [],
@@ -995,67 +1169,59 @@ export const verein: (OrgModules)[] = [
       "requires_any": []
      },
      {
-      "description": "Materialbestand, Standorte und Ausleihe",
+      "description": "Anträge, Bescheide und Fristen für Zuschüsse; Auszahlungen und Ausgaben aus dem Kassenbuch ergeben den Verwendungsnachweis",
       "enabled": true,
       "extras": [],
-      "id": "material",
-      "label": "Material",
+      "id": "grants",
+      "label": "Zuschüsse und Fördermittel",
+      "needed_by": [],
+      "released": true,
+      "requires": [
+       "finance"
+      ],
+      "requires_any": []
+     },
+     {
+      "description": "Mitglieder melden selbst bezahlte Ausgaben mit Foto des Belegs, die Kasse prüft, gibt frei und zahlt aus",
+      "enabled": true,
+      "extras": [],
+      "id": "expenses",
+      "label": "Auslagen erstatten",
+      "needed_by": [],
+      "released": true,
+      "requires": [
+       "finance",
+       "portal"
+      ],
+      "requires_any": []
+     },
+     {
+      "description": "Beitragsläufe, Rechnungen, Mahnungen, Lastschrift",
+      "enabled": true,
+      "extras": [
+       {
+        "id": "sepa",
+        "label": "SEPA-Lastschrift",
+        "on": true
+       }
+      ],
+      "id": "billing",
+      "label": "Beiträge und Rechnungen",
       "needed_by": [
-       "bookings"
+       "punchcards",
+       "registrations",
+       "tabs"
       ],
       "released": true,
       "requires": [],
       "requires_any": []
-     },
-     {
-      "description": "Sammelbestellungen wie Vereinskleidung oder Festschrift, auch reine Größenabfragen",
-      "enabled": true,
-      "extras": [],
-      "id": "orders",
-      "label": "Bestellungen",
-      "needed_by": [],
-      "released": true,
-      "requires": [],
-      "requires_any": []
-     },
-     {
-      "description": "Vereinsheim, Schießstand, Plätze und ihre Bereiche",
-      "enabled": true,
-      "extras": [],
-      "id": "infrastructure",
-      "label": "Räume und Anlagen",
-      "needed_by": [
-       "bookings"
-      ],
-      "released": true,
-      "requires": [],
-      "requires_any": []
-     },
-     {
-      "description": "Buchungskalender und Anfragen für Material, Räume und Anlagen",
-      "enabled": true,
-      "extras": [],
-      "id": "bookings",
-      "label": "Belegung",
-      "needed_by": [],
-      "released": true,
-      "requires": [],
-      "requires_any": [
-       "material",
-       "infrastructure"
-      ]
-     },
-     {
-      "description": "Wiederkehrende Pflichten des Vereins mit Erinnerung, zum Beispiel Freistellungsbescheid, Kassenprüfung und Anmeldungen zum Vereinsregister",
-      "enabled": true,
-      "extras": [],
-      "id": "obligations",
-      "label": "Fristenkalender",
-      "needed_by": [],
-      "released": true,
-      "requires": [],
-      "requires_any": []
-     },
+     }
+    ]
+   },
+   {
+    "id": "connections",
+    "label": "Anbindungen",
+    "modules": [
      {
       "description": "KI-Assistenten mit HUBIplan verbinden, die Webseite als Entwurf bearbeiten (nur mit dem Zusatzrecht und Zwei-Faktor-Anmeldung)",
       "enabled": true,
@@ -1111,9 +1277,9 @@ export const vorlagen: (ModuleTemplate[])[] = [
    "units": {
     "gender": "f",
     "label": "Abteilung",
-    "label_en": "Abteilung",
+    "label_en": "Department",
     "plural": "Abteilungen",
-    "plural_en": "Abteilungen"
+    "plural_en": "Departments"
    },
    "units_in_menu": true
   },
@@ -1149,9 +1315,9 @@ export const vorlagen: (ModuleTemplate[])[] = [
    "units": {
     "gender": "m",
     "label": "Zug",
-    "label_en": "Zug",
+    "label_en": "Company",
     "plural": "Züge",
-    "plural_en": "Züge"
+    "plural_en": "Companies"
    },
    "units_in_menu": true
   },
@@ -1183,9 +1349,9 @@ export const vorlagen: (ModuleTemplate[])[] = [
    "units": {
     "gender": "n",
     "label": "Register",
-    "label_en": "Register",
+    "label_en": "Section",
     "plural": "Register",
-    "plural_en": "Register"
+    "plural_en": "Section"
    },
    "units_in_menu": true
   },
@@ -1214,9 +1380,9 @@ export const vorlagen: (ModuleTemplate[])[] = [
    "units": {
     "gender": "f",
     "label": "Stimme",
-    "label_en": "Stimme",
+    "label_en": "Voice",
     "plural": "Stimmen",
-    "plural_en": "Stimmen"
+    "plural_en": "Voices"
    },
    "units_in_menu": true
   },
@@ -1249,9 +1415,9 @@ export const vorlagen: (ModuleTemplate[])[] = [
    "units": {
     "gender": "f",
     "label": "Abteilung",
-    "label_en": "Abteilung",
+    "label_en": "Department",
     "plural": "Abteilungen",
-    "plural_en": "Abteilungen"
+    "plural_en": "Departments"
    },
    "units_in_menu": true
   },

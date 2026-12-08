@@ -19885,3 +19885,42 @@ msgstr "nuLiga"
 #: teams
 msgid "wieder angesetzt"
 msgstr "rescheduled again"
+
+msgid "Auf der Webseite zeigen"
+msgstr "Show on the website"
+
+msgid "Bitte die Sätze angeben (höchstens sieben)."
+msgstr "Please enter the sets (at most seven)."
+
+msgid "Das Spiel hat noch nicht begonnen."
+msgstr "The match has not started yet."
+
+msgid "Das Spiel ist abgesagt."
+msgstr "The match is cancelled."
+
+msgid "Ein Satz endet nicht unentschieden."
+msgstr "A set cannot end in a draw."
+
+msgid "Mehr Tore als im Ergebnis."
+msgstr "More goals than in the result."
+
+msgid "Sätze"
+msgstr "Sets"
+
+msgid "Tore oder Punkte"
+msgstr "Goals or points"
+
+msgid "Torschützen gibt es nur bei Toren oder Punkten."
+msgstr "Scorers only exist for goals or points."
+
+msgid "Torschützen kommen aus dem Kader."
+msgstr "Scorers must come from the squad."
+
+msgid "Ungültige Torschützen."
+msgstr "Invalid scorers."
+
+msgid "nach Sportart"
+msgstr "by sport"
+
+msgid "nur Endstand"
+msgstr "final score only"

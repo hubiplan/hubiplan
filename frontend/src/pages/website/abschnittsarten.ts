@@ -246,6 +246,19 @@ export const ARTEN: Record<HomeKind, Abschnittsart> = {
     neu: () => ({ title: '', competition: null }),
     formular: 'verein',
   },
+  team: {
+    name: () => t('Mannschaft'),
+    hinweis: () =>
+      t('Liga, Trainingszeiten, nächste Spiele und letzte Ergebnisse einer Mannschaft'),
+    neu: () => ({ title: '', team: null }),
+    formular: 'verein',
+  },
+  matches: {
+    name: () => t('Spiele am Wochenende'),
+    hinweis: () => t('alle Spiele der Mannschaften von Freitag bis Sonntag, mit Ergebnis'),
+    neu: () => ({ title: '' }),
+    formular: 'verein',
+  },
   albums: {
     name: () => t('Galerie-Übersicht'),
     hinweis: () => t('die ersten Alben der Galerie als Kacheln'),
