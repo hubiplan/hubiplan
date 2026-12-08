@@ -12,6 +12,7 @@ import datetime
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from access.modules import active_modules
 from events.ical import _escape, _fold, _utc
 from materials.models import MaterialItem
 
@@ -25,7 +26,7 @@ DAYS_AHEAD = 180
 def items(site):
     """Objekte, deren Belegung die Webseite zeigen darf."""
 
-    modules = set(site.area.enabled_modules or [])
+    modules = active_modules(site.area)
     if "bookings" not in modules:
         return MaterialItem.objects.none()
     kinds = [kind for kind, module in AREAS.items() if module in modules]

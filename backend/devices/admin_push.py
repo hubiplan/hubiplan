@@ -20,6 +20,7 @@ from django.utils.translation import gettext, gettext_noop
 
 from access.catalog import FINANCE_EDIT, MEMBERS_EDIT, PHOTOS_EDIT
 from access.models import RoleAssignment
+from access.modules import module_on
 from access.permissions import own_permissions_in
 from accounts.mfa_policy import gate
 from accounts.models import User
@@ -150,7 +151,7 @@ def notify(org_id: int, kind: str, by_user_id: int | None = None) -> int:
         return 0
     with rls_bypass():
         org = Organization.objects.filter(pk=org_id, is_active=True).first()
-    if org is None or (source.module and source.module not in (org.enabled_modules or [])):
+    if org is None or (source.module and not module_on(org, source.module)):
         return 0
     reached = 0
     for user in recipients(org, source):

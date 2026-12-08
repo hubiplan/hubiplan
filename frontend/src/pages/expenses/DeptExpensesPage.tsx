@@ -1,6 +1,7 @@
 // Untereinheit › Auslagen: die Leitung bestätigt Auslagen ihrer Untereinheit sachlich, bevor
 // die Kasse freigibt (docs/auslagen.md, Stufe A4).
 import { useState } from 'react'
+import { deptModuleOn } from '../../api/portal.ts'
 import { deptExpenseApi } from '../../api/expenses.ts'
 import { PERM } from '../../api/orgs.ts'
 import { PageHeader } from '../../components/PageHeader.tsx'
@@ -16,7 +17,7 @@ import { NoAccessPage } from '../NoticePages.tsx'
 
 export function DeptExpensesPage() {
   const { activeDept } = useOrg()
-  if (!activeDept?.expenses_enabled || !activeDept.permissions.includes(PERM.expensesView))
+  if (!deptModuleOn(activeDept, 'expenses') || !activeDept.permissions.includes(PERM.expensesView))
     return <NoAccessPage reason="right" />
   return (
     <section>

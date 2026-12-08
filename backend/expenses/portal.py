@@ -15,6 +15,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import module_on
 from core import idempotency
 from core.files import delete_on_commit
 from core.tenancy import scope_of, set_rls, user_view
@@ -80,7 +81,7 @@ def options(access) -> dict:
         "km_rate": str(cfg.km_rate),
         "advances_enabled": cfg.advances_enabled,
         "waiver_enabled": bool(cfg.waiver_basis and cfg.waiver_basis_date)
-        and "donations" in (org.enabled_modules or []),
+        and module_on(org, "donations"),
         "payee": services.suggested_payee(org, membership),
         "departments": [
             {"id": d.pk, "name": d.name}

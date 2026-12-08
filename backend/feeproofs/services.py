@@ -30,6 +30,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from django.utils.translation import gettext
 
+from access.modules import module_on as modul_an
 from core.i18n import date_text
 
 from .models import DiscountAssignment, FeeProof, ProofDiscount
@@ -54,7 +55,7 @@ def module_on(org) -> bool:
     return (
         org.type in (Organization.Type.CLUB, Organization.Type.FEDERATION)
         and org.keeps_members
-        and "billing" in (org.enabled_modules or [])
+        and modul_an(org, "billing")
     )
 
 

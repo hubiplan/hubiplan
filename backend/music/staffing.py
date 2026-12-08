@@ -11,6 +11,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin, revalidate
+from access.modules import module_on
 from audit.log import record
 from core import idempotency
 
@@ -199,7 +200,7 @@ class StaffingView(OrgScopedMixin, APIView):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if "music" not in self.org.enabled_modules:
+        if not module_on(self.org, "music"):
             raise NotFound()
 
     def performance(self, pk, lock=False):

@@ -17,6 +17,7 @@ from django.utils import timezone
 from django.utils.translation import gettext, gettext_noop
 from rest_framework.exceptions import ValidationError
 
+from access.modules import module_on
 from audit.log import diff, record, snapshot
 from billing import services as billing
 from billing.models import Invoice, InvoiceLine
@@ -36,7 +37,7 @@ SOON_DAYS = 30
 
 
 def enabled(org) -> bool:
-    return MODULE in (org.enabled_modules or [])
+    return module_on(org, MODULE)
 
 
 def today() -> datetime.date:

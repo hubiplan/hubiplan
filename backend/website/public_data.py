@@ -9,6 +9,7 @@ from django.db.models import Q
 from django.http import Http404
 from django.utils import timezone
 
+from access.modules import module_on
 from events import attachments
 from events import services as events
 from events.models import Event
@@ -127,7 +128,7 @@ def _site_events(site: SiteView, unit_slug: str | None):
 
 
 def _performance_kind(event) -> str | None:
-    if "music" not in (event.organization.enabled_modules or []):
+    if not module_on(event.organization, "music"):
         return None
     try:
         performance = event.performance

@@ -754,6 +754,30 @@ def module_on(org, module_id: str) -> bool:
     return module_id in (org.enabled_modules or [])
 
 
+def modules_on(org, *module_ids: str) -> bool:
+    """Sind alle genannten Module für diese Einheit eingeschaltet?"""
+    return all(module_on(org, m) for m in module_ids)
+
+
+def active_modules(org) -> set[str]:
+    """Alle für diese Einheit wirksamen Module (mit Vererbung und Ausblendung bei
+    Untereinheiten). Andere Bereiche lesen ``enabled_modules`` nie selbst."""
+    if org is None:
+        return set()
+    own = set(org.enabled_modules or [])
+    if getattr(org, "type", None) != "unit":
+        return own & set(MODULE_IDS)
+    owner = org.organization
+    club = set(owner.enabled_modules or []) if owner is not None else set()
+    hidden = unit_hidden(org)
+    # Wie module_on, aber die Kette der übergeordneten Untereinheiten nur einmal gelesen
+    return {
+        m
+        for m in MODULE_IDS
+        if m in club and (m in own if m in UNIT_OWN_MODULES else m not in hidden)
+    }
+
+
 def unit_hidden(unit) -> set[str]:
     """Module, die der Verein für diese Untereinheit oder eine darüber ausgeblendet hat."""
     hidden = set(unit.unit_hidden_modules or [])

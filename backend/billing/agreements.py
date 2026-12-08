@@ -31,6 +31,7 @@ from access.catalog import (
     WEBSITE_EDIT,
     WEBSITE_VIEW,
 )
+from access.modules import module_on
 from audit.log import record
 from letterhead.data import letter_data
 from letterhead.pdf import LetterDocument, text_styles
@@ -155,7 +156,7 @@ def sync_reminder(agreement: PartnerAgreement, user) -> None:
         if due is None or todo.due_date == due:
             return
         todo = None
-    enabled = "todos" in (agreement.organization.enabled_modules or [])
+    enabled = module_on(agreement.organization, "todos")
     if due is None or not enabled:
         if todo:
             todo.deleted_at = timezone.now()

@@ -10,6 +10,7 @@
 from django.shortcuts import get_object_or_404
 from rest_framework.exceptions import NotFound, PermissionDenied
 
+from access.modules import active_modules, module_on
 from access.permissions import permissions_in
 from core.tenancy import scope_of, set_rls
 from materials.access import AREAS
@@ -31,9 +32,7 @@ def scope_for(user, org_id=None, dept_id=None):
     else:
         org = get_object_or_404(Organization, pk=org_id, type__in=["club", "federation"])
         scope = Scope(org, None, permissions_in(user, org))
-    if "bookings" not in (scope.org.enabled_modules or []) or not MODULES & set(
-        scope.org.enabled_modules or []
-    ):
+    if not module_on(scope.org, "bookings") or not MODULES & active_modules(scope.org):
         raise NotFound()
     if not kinds(scope):
         raise PermissionDenied()
@@ -47,14 +46,14 @@ def scope_for(user, org_id=None, dept_id=None):
 
 
 def _module(scope, kind):
-    return AREAS[kind][0] in (scope.org.enabled_modules or [])
+    return module_on(scope.org, AREAS[kind][0])
 
 
 def kinds(scope) -> set[str]:
     """Bestandsarten, deren Buchungskalender diese Person sehen darf."""
     result = set()
     for kind, (module, area) in AREAS.items():
-        if module not in (scope.org.enabled_modules or []):
+        if not module_on(scope.org, module):
             continue
         if {f"{area}.view", "bookings.view"} & scope.permissions:
             result.add(kind)

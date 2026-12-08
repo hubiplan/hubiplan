@@ -10,6 +10,8 @@ from django.core.cache import cache
 from django.db import transaction
 from django.utils import timezone
 
+from access.modules import module_on
+
 from .models import PreviewLink, PublicationConsent, Website, hash_token
 
 MODULE = "website"
@@ -24,7 +26,7 @@ SESSION_MAX_AGE = 8 * 60 * 60
 
 
 def module_enabled(org) -> bool:
-    return bool(org) and MODULE in (org.enabled_modules or [])
+    return bool(org) and module_on(org, MODULE)
 
 
 def is_unit_site(org) -> bool:

@@ -9,6 +9,7 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import module_on
 from core.tenancy import tenant_context
 from documents import services as documents
 from documents.models import Document
@@ -34,7 +35,7 @@ from .scores import voice
 
 
 def own_musician(access):
-    if "music" not in access.organization.enabled_modules:
+    if not module_on(access.organization, "music"):
         return None
     if not access.membership.current_period() or access.membership.purged_at:
         return None
@@ -44,7 +45,7 @@ def own_musician(access):
 
 
 def practice_rows(musician, include_availability=False):
-    if "events" not in musician.organization.enabled_modules:
+    if not module_on(musician.organization, "events"):
         return []
     invitations = list(
         musician.rehearsalinvitation_set.filter(active=True).prefetch_related("responses")
@@ -105,7 +106,7 @@ def member_departments(access):
 
 def visible_folders(access, musician, departments=None):
     """Feste Notenmappen (Marschbuch, Repertoire) für diesen Musiker."""
-    if not musician or "scores" not in access.organization.enabled_modules:
+    if not musician or not module_on(access.organization, "scores"):
         return ScoreFolder.objects.none()
     if departments is None:
         departments = member_departments(access)
@@ -135,7 +136,7 @@ def accessible_scores(access, musician, rehearsals=None):
         organization=access.organization, folder__in=folders, deleted_at=None
     )
     arrangements = set()
-    if "events" in access.organization.enabled_modules:
+    if module_on(access.organization, "events"):
         arrangements.update(
             musician.assignment_set.exclude(status="declined")
             .filter(performance__event__is_cancelled=False)
@@ -222,7 +223,7 @@ class OwnPractice(APIView):
         access = _portal_access(request.user, access_id)
         with tenant_context(access.organization_id, request.user.pk):
             musician = own_musician(access)
-            if not musician or "events" not in access.organization.enabled_modules:
+            if not musician or not module_on(access.organization, "events"):
                 raise NotFound()
             pk = serializers.IntegerField(min_value=1).run_validation(request.data.get("id"))
             invite = get_object_or_404(

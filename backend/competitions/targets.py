@@ -22,6 +22,7 @@ import math
 from dataclasses import asdict, dataclass
 from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 
+from access.modules import module_on
 from core.tenancy import rls_bypass
 from materials.models import MaterialItem
 
@@ -205,7 +206,7 @@ def available_facilities(org) -> list[str] | None:
     value = org.shooting_facilities
     if value != FROM_INFRASTRUCTURE:
         return value
-    if "infrastructure" not in (org.enabled_modules or []):
+    if not module_on(org, "infrastructure"):
         return None
 
     with rls_bypass():

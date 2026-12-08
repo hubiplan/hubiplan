@@ -24,7 +24,6 @@ from accounts import step_up
 from accounts.models import User
 from audit.log import diff, record, snapshot
 from core.versioning import lock_and_check
-from expenses.services import enabled
 from memberaccess.models import PortalAccess
 from memberaccess.views import DepartmentScopedMixin
 from members import services as member_services
@@ -51,11 +50,6 @@ from . import services
 from .changes import dept_member_detail
 
 
-def _club_expenses(club) -> bool:
-
-    return enabled(club)
-
-
 def department_summary(ctx: services.DepartmentContext) -> dict:
     club = ctx.club
     return {
@@ -72,17 +66,8 @@ def department_summary(ctx: services.DepartmentContext) -> dict:
         "date_precision": ctx.department.effective_date_precision,
         "permissions": sorted(ctx.permissions),
         "theme": effective_theme(ctx.department.ancestors()),
-        "events_enabled": "events" in (club.enabled_modules or []),
-        "material_enabled": "material" in (club.enabled_modules or []),
-        "infrastructure_enabled": "infrastructure" in (club.enabled_modules or []),
-        "meetings_enabled": "meetings" in (club.enabled_modules or []),
-        "helpers_enabled": "helpers" in (club.enabled_modules or []),
-        "surveys_enabled": "surveys" in (club.enabled_modules or []),
-        "pinboard_enabled": "pinboard" in (club.enabled_modules or []),
-        "training_enabled": "training" in (club.enabled_modules or []),
-        "bookings_enabled": "bookings" in (club.enabled_modules or []),
-        "expenses_enabled": _club_expenses(club),
-        # Für diese Untereinheit wirksame Module (Teilmenge des Vereins, eigene Kasse usw.)
+        # Für diese Untereinheit wirksame Module (Teilmenge des Vereins ohne die für sie
+        # ausgeblendeten, eigene Kasse usw.); einzige Angabe dazu, keine Einzelfelder je Modul
         "modules": [m for m in MODULE_IDS if module_on(ctx.department, m)],
         "imprint_key": ensure_imprint(ctx.department).public_key,
         # Anordnung des Menüs: die des Vereins (konzepte/menue-frei-anordnen.md, MF-5)

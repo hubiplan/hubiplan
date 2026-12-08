@@ -7,6 +7,7 @@ import datetime
 
 from django.utils.translation import gettext as _
 
+from access.modules import module_on as modul_an
 from core.i18n import date_text
 
 from .models import Qualification, QualificationType
@@ -21,7 +22,7 @@ EXPIRED = "expired"
 
 
 def module_on(org) -> bool:
-    return org is not None and MODULE in (org.enabled_modules or [])
+    return org is not None and modul_an(org, MODULE)
 
 
 def add_months(day: datetime.date, months: int) -> datetime.date:

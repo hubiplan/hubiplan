@@ -11,6 +11,8 @@ import datetime
 
 from django.utils import timezone
 
+from access.modules import module_on
+
 from .models import Match, Team
 from .results import outcome
 from .results import text as result_text
@@ -23,7 +25,7 @@ MAX_WEEKEND = 40
 
 def teams(org):
     """Mannschaften, die eine Webseite zeigen darf."""
-    if "teams" not in (org.enabled_modules or []):
+    if not module_on(org, "teams"):
         return Team.objects.none()
     return Team.objects.filter(organization=org, website=True, season_end__gte=today())
 

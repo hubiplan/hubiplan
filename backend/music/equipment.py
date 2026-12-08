@@ -10,6 +10,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
+from access.modules import modules_on
 from audit.log import record
 from core import idempotency
 from materials import access, services
@@ -84,7 +85,7 @@ class EquipmentView(OrgScopedMixin, APIView):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if not {"music", "material"} <= set(self.org.enabled_modules):
+        if not modules_on(self.org, "music", "material"):
             raise NotFound()
         write = request.method not in ["GET", "HEAD", "OPTIONS"]
         if ("material.edit" if write else "material.view") not in self.org_permissions:

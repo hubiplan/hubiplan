@@ -12,6 +12,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import AuditMixin, OrgScopedMixin
+from access.modules import module_on, modules_on
 from audit.log import record
 from billing.einvoice_views import ElectronicInvoiceViewSet
 from billing.models import Invoice
@@ -69,7 +70,7 @@ class FeeTemplateViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if not {"music", "finance"} <= set(self.org.enabled_modules):
+        if not modules_on(self.org, "music", "finance"):
             raise NotFound()
         if "music.view" not in self.org_permissions:
             raise PermissionDenied()
@@ -197,7 +198,7 @@ class SettlementView(OrgScopedMixin, APIView):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if not {"music", "finance", "events"} <= set(self.org.enabled_modules):
+        if not modules_on(self.org, "music", "finance", "events"):
             raise NotFound()
         if not {"music.view", "events.view"} <= self.org_permissions:
             raise PermissionDenied()
@@ -251,10 +252,7 @@ class SettlementView(OrgScopedMixin, APIView):
             data.is_valid(raise_exception=True)
             actions.set_agreement(self.org, request.user, account, data.validated_data)
         elif action == "replace_invoice":
-            if (
-                "billing" not in self.org.enabled_modules
-                or "billing.edit" not in self.org_permissions
-            ):
+            if not module_on(self.org, "billing") or "billing.edit" not in self.org_permissions:
                 raise PermissionDenied()
             actions.replace_invoice(self.org, request.user, account)
         elif action == "batch_claims":
@@ -295,7 +293,7 @@ class SettlementView(OrgScopedMixin, APIView):
 class PerformanceInvoiceView(SettlementView):
     @transaction.atomic
     def post(self, request, org_id, pk):
-        if "billing" not in self.org.enabled_modules or "billing.edit" not in self.org_permissions:
+        if not module_on(self.org, "billing") or "billing.edit" not in self.org_permissions:
             raise PermissionDenied()
         claim = idempotency.claim(request, f"music.invoice.{pk}", required=True)
         lock_bank_sources(self.org)

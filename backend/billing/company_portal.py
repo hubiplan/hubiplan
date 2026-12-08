@@ -27,6 +27,7 @@ from django.utils.translation import gettext
 from rest_framework import serializers
 from rest_framework.exceptions import NotFound, PermissionDenied
 
+from access.modules import module_on
 from core.i18n import date_text, language_of_org
 from core.names import clean_person_name
 from core.tenancy import tenant_context
@@ -55,7 +56,7 @@ def company_households(access):
 
 
 def has_company(access) -> bool:
-    if "billing" not in (access.organization.enabled_modules or []):
+    if not module_on(access.organization, "billing"):
         return False
     return company_households(access).exists()
 

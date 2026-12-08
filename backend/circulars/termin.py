@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from access.modules import module_on
 from events import anschluesse
 
 from .from_event import can_circulate
@@ -9,7 +10,7 @@ from .from_event import can_circulate
 
 def circular_links(event, viewer) -> dict:
     """Rundschreiben zu diesem Termin und ob man eines schreiben darf (Bearbeitende)."""
-    if "circulars" not in (viewer.org.enabled_modules or []):
+    if not module_on(viewer.org, "circulars"):
         return {}
     allowed = "circulars.edit" in viewer.perms and viewer.owns(event) and can_circulate(event)
     rows = event.circulars.filter(organization=viewer.org, department=viewer.department).order_by(

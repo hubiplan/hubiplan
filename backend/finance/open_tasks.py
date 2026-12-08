@@ -11,6 +11,7 @@ from django.utils.translation import gettext, ngettext
 from access.catalog import (
     FINANCE_EDIT,
 )
+from access.modules import module_on
 from members import open_tasks
 from members.open_tasks import STATEMENT_GRACE_DAYS
 from organizations.models import Organization
@@ -30,7 +31,7 @@ def bookkeeping_tasks(org: Organization, perms: set[str]) -> list[dict]:
 
     from finance.models import Account, BankStatement, Booking, Receipt
 
-    if FINANCE_EDIT not in perms or "finance" not in (org.enabled_modules or []):
+    if FINANCE_EDIT not in perms or not module_on(org, "finance"):
         return []
     today = timezone.localdate()
     short = lambda day: date_format(day, "SHORT_DATE_FORMAT", use_l10n=True)  # noqa: E731

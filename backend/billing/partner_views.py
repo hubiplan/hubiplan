@@ -14,6 +14,7 @@ from rest_framework.response import Response
 
 from access.api_base import AuditMixin
 from access.catalog import FINANCE_EDIT, FINANCE_VIEW, PARTNERS_EDIT, PARTNERS_VIEW
+from access.modules import module_on
 from audit.log import record
 from core.tabellen import ReadError, _check_zip
 from finance.models import Booking
@@ -133,7 +134,7 @@ class PartnerViewSet(PartnerAccess, AuditMixin, viewsets.ModelViewSet):
     @action(detail=True, methods=["get"])
     def turnover(self, request, org_id, pk):
         """Einnahmen und Ausgaben je Geschäftsjahr mit diesem Partner (P2, nur Kasse)."""
-        if not ("finance" in self.org.enabled_modules and FINANCE_VIEW in self.org_permissions):
+        if not (module_on(self.org, "finance") and FINANCE_VIEW in self.org_permissions):
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
         from django.db.models import Count, Sum
 
@@ -195,7 +196,7 @@ class PartnerViewSet(PartnerAccess, AuditMixin, viewsets.ModelViewSet):
 
         GET listet Vorschläge, POST ``{name, kind?, roles?}`` legt den Partner an und verknüpft
         Buchungen und Bankzeilen mit genau diesem Freitext. Nichts geschieht von selbst."""
-        if not ("finance" in self.org.enabled_modules and FINANCE_VIEW in self.org_permissions):
+        if not (module_on(self.org, "finance") and FINANCE_VIEW in self.org_permissions):
             raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
         if request.method == "GET":
             return Response(partner_adoption.suggestions(self.org))

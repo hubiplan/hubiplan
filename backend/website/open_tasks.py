@@ -7,6 +7,7 @@ from django.utils.translation import gettext, ngettext
 from access.catalog import (
     WEBSITE_EDIT,
 )
+from access.modules import module_on
 from members import open_tasks
 from organizations.models import Organization
 
@@ -15,7 +16,7 @@ def website_tasks(org: Organization, perms: set[str]) -> list[dict]:
     """Zurückgehaltene Nachrichten aus dem Kontaktformular (Menüprüfung M-13)."""
     from website.contact_models import HeldMessage
 
-    if WEBSITE_EDIT not in perms or "website" not in (org.enabled_modules or []):
+    if WEBSITE_EDIT not in perms or not module_on(org, "website"):
         return []
     held = HeldMessage.objects.filter(organization=org)
     n = held.count()

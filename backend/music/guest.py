@@ -9,6 +9,7 @@ from django.utils.translation import gettext
 from rest_framework import serializers
 from rest_framework.throttling import SimpleRateThrottle
 
+from access.modules import modules_on
 from core.i18n import language_of
 from organizations.addresses import base_url
 from outbox import mail
@@ -42,7 +43,7 @@ def eligible(row):
     return (
         row.musician.active
         and not row.musician.membership_id
-        and {"music", "events"} <= set(row.organization.enabled_modules)
+        and modules_on(row.organization, "music", "events")
     )
 
 

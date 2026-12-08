@@ -1,6 +1,7 @@
 from django.shortcuts import get_object_or_404
 from rest_framework.exceptions import NotFound, PermissionDenied
 
+from access.modules import module_on
 from access.permissions import permissions_in
 from core.tenancy import scope_of, set_rls
 from organizations.models import Organization
@@ -22,7 +23,7 @@ def scope_for(user, org_id=None, dept_id=None, *, write=False, kind="material"):
         org = get_object_or_404(Organization, pk=org_id, type__in=["club", "federation"])
         scope = Scope(org, None, permissions_in(user, org))
     module, area = AREAS[kind]
-    if module not in (scope.org.enabled_modules or []):
+    if not module_on(scope.org, module):
         raise NotFound()
     if (f"{area}.edit" if write else f"{area}.view") not in scope.permissions:
         raise PermissionDenied()
@@ -53,7 +54,7 @@ def items(scope, *, trash=False, kind=None):
 
 
 def facilities_enabled(scope):
-    return "infrastructure" in (scope.org.enabled_modules or [])
+    return module_on(scope.org, "infrastructure")
 
 
 def facilities(scope):
@@ -67,7 +68,7 @@ def facilities(scope):
 
 def can_view(scope, kind):
     module, area = AREAS[kind]
-    return module in (scope.org.enabled_modules or []) and f"{area}.view" in scope.permissions
+    return module_on(scope.org, module) and f"{area}.view" in scope.permissions
 
 
 def members(scope):

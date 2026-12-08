@@ -16,6 +16,7 @@ from rest_framework.response import Response
 
 from access.api_base import AuditMixin, OrgScopedMixin, revalidate
 from access.catalog import FINANCE_EDIT, FINANCE_VIEW
+from access.modules import module_on
 from audit.log import diff, record, snapshot
 from members.personsearch import name_ids
 from organizations.models import Organization
@@ -69,7 +70,7 @@ class FinanceMixin(OrgScopedMixin):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if "finance" not in (self.org.enabled_modules or []):
+        if not module_on(self.org, "finance"):
             raise NotFound(gettext("Die Kasse ist für diese Organisation nicht freigeschaltet."))
 
     def get_serializer_context(self):

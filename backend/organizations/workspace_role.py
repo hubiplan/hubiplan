@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from access.catalog import ROLES_EDIT, WEBCONTENT_EDIT, WEBSITE_EDIT, board_codes
 from access.models import Role
+from access.modules import module_on
 from core.tenancy import tenant_context
 
 from .models import Department
@@ -24,7 +25,7 @@ def ensure_workspace_role(unit: Department) -> None:
                 if c.split(".")[0] not in ("webcontent", "website")
             ]
             Role.objects.create(organization=unit, name=DEFAULT_BOARD_ROLE, permissions=perms)
-        if "website" in (unit.enabled_modules or []):
+        if module_on(unit, "website"):
             # Eigene Webseite: wer Rollen verwaltet, darf auch die Webseite pflegen
             for role in Role.objects.filter(organization=unit):
                 perms = set(role.permissions or [])

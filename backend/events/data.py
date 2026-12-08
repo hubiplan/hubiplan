@@ -6,6 +6,8 @@ from django.db import transaction
 from django.urls import reverse
 from django.utils.translation import gettext
 
+from access.modules import active_modules
+
 from . import (
     anschluesse,
     attachments,
@@ -229,7 +231,7 @@ def event_data(event: Event, viewer: services.Viewer, base: str) -> dict:
 
 def related_data(event: Event, viewer: services.Viewer) -> dict:
     """Was am Termin hängt: Versammlung, Dienstpläne, Belegungen (je nach Modul und Recht)."""
-    modules = set(viewer.org.enabled_modules or [])
+    modules = active_modules(viewer.org)
     perms = viewer.perms
     data: dict = {}
     if "bookings" in modules and perms & {"bookings.view", "bookings.edit"}:

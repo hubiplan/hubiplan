@@ -12,6 +12,7 @@ import datetime
 from django.utils import timezone
 
 from access.models import Role, RoleAssignment
+from access.modules import modules_on
 from honors.models import Companion, Dignity, Reign
 from members.models import Membership
 from organizations.models import Department, DepartmentRole, SocialLink
@@ -108,7 +109,7 @@ QUEENS = ["Maria", "Anna", "Gertrud", "Elisabeth", "Hildegard", "Margarete", "He
 def seed_website(orgs) -> None:
     club = orgs["club"]
     # Demoverein mit Webseite, Würden (Königsliste) und Chronik
-    if not {"website", "honors", "chronicle"} <= set(club.enabled_modules or []):
+    if not modules_on(club, "website", "honors", "chronicle"):
         club.enabled_modules = sorted(
             {*(club.enabled_modules or []), "website", "honors", "chronicle"}
         )

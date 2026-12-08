@@ -17,6 +17,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import modules_on
 from audit.log import record
 from core import idempotency
 from core.tenancy import rls_bypass, tenant_context
@@ -52,7 +53,7 @@ def active(access):
         and row.active
         and row.musician.active
         and not row.musician.membership_id
-        and {"music", "events"} <= set(row.organization.enabled_modules)
+        and modules_on(row.organization, "music", "events")
     )
 
 
@@ -69,7 +70,7 @@ def metadata(view, row, access):
 
 class RehearsalGuestAccessView(GuestAccessView):
     def row(self, pk, lock=False):
-        if not {"music", "events"} <= set(self.org.enabled_modules):
+        if not modules_on(self.org, "music", "events"):
             raise NotFound()
         rows = RehearsalInvitation.objects.select_related(
             "rehearsal__event", "musician", "organization"

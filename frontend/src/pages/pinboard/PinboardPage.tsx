@@ -1,5 +1,6 @@
 // Pinnwand in der Verwaltung (Verein und Untereinheit): kurze Beiträge an die Mitglieder.
 import { Why } from '../../learning/Aids.tsx'
+import { deptModuleOn } from '../../api/portal.ts'
 import { PERM } from '../../api/orgs.ts'
 import { pinboardApi } from '../../api/pinboard.ts'
 import { PageHeader } from '../../components/PageHeader.tsx'
@@ -13,7 +14,9 @@ import { PinboardList } from './Pinboard.tsx'
 export function PinboardPage() {
   const { active, activeDept } = useOrg()
   const permissions = active?.permissions ?? activeDept?.permissions ?? []
-  const enabled = active ? active.modules.includes('pinboard') : !!activeDept?.pinboard_enabled
+  const enabled = active
+    ? active.modules.includes('pinboard')
+    : deptModuleOn(activeDept, 'pinboard')
   if (
     !enabled ||
     !(permissions.includes(PERM.pinboardView) || permissions.includes(PERM.pinboardEdit))

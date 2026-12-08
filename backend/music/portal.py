@@ -7,6 +7,7 @@ from rest_framework import serializers
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import module_on
 from audit.log import record
 from core.tenancy import tenant_context
 from memberaccess.access import _portal_access
@@ -43,7 +44,7 @@ def own_conflicts(access, row):
 class OwnAssignments(APIView):
     def rows(self, request, access_id):
         access = _portal_access(request.user, access_id)
-        if "music" not in access.organization.enabled_modules:
+        if not module_on(access.organization, "music"):
             return access, Assignment.objects.none()
         return access, Assignment.objects.filter(
             organization=access.organization,

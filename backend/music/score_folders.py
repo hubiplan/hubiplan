@@ -16,6 +16,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import module_on
 from access.permissions import permissions_in
 from core.tenancy import tenant_context
 from documents.models import DocumentVersion
@@ -271,7 +272,7 @@ def folder_data(access, musician, user=None):
             }
         )
     events = []
-    if "events" in access.organization.enabled_modules:
+    if module_on(access.organization, "events"):
         since = timezone.now() - KEEP_AFTER
         for a in (
             musician.assignment_set.exclude(status="declined")

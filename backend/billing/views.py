@@ -23,6 +23,7 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from access.catalog import BILLING_EDIT, BILLING_VIEW
+from access.modules import module_on
 from audit.log import diff, record, snapshot
 from core import idempotency
 from core.versioning import check_request, lock_and_check
@@ -69,7 +70,7 @@ class BillingMixin(OrgScopedMixin):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if "billing" not in (self.org.enabled_modules or []):
+        if not module_on(self.org, "billing"):
             raise NotFound(gettext("Beiträge und Rechnungen sind hier nicht freigeschaltet."))
 
     @property

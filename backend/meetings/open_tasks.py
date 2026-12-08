@@ -11,6 +11,7 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.translation import gettext, ngettext
 
+from access.modules import module_on
 from members import open_tasks
 
 from .access import EDIT, MODULE
@@ -25,7 +26,7 @@ def _short(day: datetime.date) -> str:
 
 
 def meeting_tasks(org, perms: set[str]) -> list[dict]:
-    if EDIT not in perms or MODULE not in (org.enabled_modules or []):
+    if EDIT not in perms or not module_on(org, MODULE):
         return []
     if org.type not in ("club", "federation"):
         return []

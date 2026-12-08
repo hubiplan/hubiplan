@@ -17,7 +17,7 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin, revalidate
 from access.catalog import MUSIC_VIEW, SCORES_EDIT, SCORES_VIEW
-from access.modules import module_on
+from access.modules import module_on, modules_on
 from core.csvsafe import safe_csv_cell
 
 from .models import Performance
@@ -106,7 +106,7 @@ class ProgramView(OrgScopedMixin, APIView):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if "music" not in self.org.enabled_modules or "events" not in self.org.enabled_modules:
+        if not modules_on(self.org, "music", "events"):
             raise NotFound()
         if "events.view" not in self.org_permissions:
             raise PermissionDenied()

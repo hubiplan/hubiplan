@@ -20,6 +20,7 @@ from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from access.catalog import FINANCE_EDIT
+from access.modules import module_on
 from audit.log import record
 from core import idempotency
 from core.tenancy import scope_of, set_rls
@@ -342,7 +343,7 @@ class SettingsView(ExpenseMixin, APIView):
             {
                 **settings_data(cfg),
                 "can_edit": self.can_pay,
-                "donations_enabled": "donations" in (self.org.enabled_modules or []),
+                "donations_enabled": module_on(self.org, "donations"),
                 "departments": [
                     {"id": d.pk, "name": d.name}
                     for d in Department.objects.filter(organization=self.org, is_active=True)

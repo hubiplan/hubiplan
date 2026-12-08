@@ -14,6 +14,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import module_on
 from accounts.mfa_policy import has_mfa
 from accounts.passkeys import usable_here
 from admission.open_tasks import application_tasks
@@ -185,12 +186,12 @@ class AdminTasksView(AdminScopedMixin, APIView):
     def get(self, request, org_id: int):
         org, perms = self.org, self.org_permissions
         items: list[dict] = []
-        if org.keeps_members and "members" in (org.enabled_modules or []):
+        if org.keeps_members and module_on(org, "members"):
             items += request_tasks(org, perms)
             items += member_tasks(org, perms)
         items += event_tasks(org, perms)
         # Beitrittsanträge und Belegungsanfragen (neu; ältere Apps zeigen sie als Text)
-        if "members" in (org.enabled_modules or []):
+        if module_on(org, "members"):
             items += application_tasks(request.user, org, perms)
         items += booking_tasks(org, perms)
         # Rechnungseingang: auch in Einheiten, die nur das Kassenbuch nutzen

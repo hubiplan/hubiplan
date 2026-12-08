@@ -15,6 +15,7 @@ from access.catalog import (
     RESULTS_EDIT,
     RESULTS_VIEW,
 )
+from access.modules import module_on
 from core.tenancy import tenant_context
 from memberaccess.access import _portal_access
 from members.models import Membership
@@ -78,7 +79,7 @@ class MemberStatisticsView(OrgScopedMixin, APIView):
     read_permission = MEMBERS_VIEW
 
     def get(self, request, org_id, membership_id):
-        if MODULE not in (self.org.enabled_modules or []):
+        if not module_on(self.org, MODULE):
             raise NotFound(gettext("Das Modul Wettbewerbe ist nicht freigeschaltet."))
         membership = get_object_or_404(
             Membership, organization=self.org, pk=membership_id, purged_at__isnull=True
@@ -96,7 +97,7 @@ class PortalStatisticsView(APIView):
 
         access = _portal_access(request.user, access_id)
         org = access.organization
-        if MODULE not in (org.enabled_modules or []):
+        if not module_on(org, MODULE):
             raise NotFound(gettext("Das Modul Wettbewerbe ist nicht freigeschaltet."))
         with tenant_context(org.pk, request.user.pk):
             data = competition_statistics(

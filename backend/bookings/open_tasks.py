@@ -6,6 +6,7 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.translation import gettext
 
+from access.modules import active_modules
 from members import open_tasks
 from members.open_tasks import LIMIT
 from organizations.models import Organization
@@ -17,9 +18,7 @@ def booking_tasks(org: Organization, perms: set[str]) -> list[dict]:
     from bookings import access
     from bookings.models import Booking
 
-    if org.type not in ("club", "federation") or not access.MODULES & set(
-        org.enabled_modules or []
-    ):
+    if org.type not in ("club", "federation") or not access.MODULES & active_modules(org):
         return []
     scope = Scope(org, None, perms)
     if not access.kinds(scope):

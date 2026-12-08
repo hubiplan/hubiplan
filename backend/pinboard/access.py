@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 from rest_framework.exceptions import NotFound, PermissionDenied
 
+from access.modules import module_on
 from access.permissions import permissions_in
 from core.tenancy import scope_of, set_rls
 from organizations.models import Organization
@@ -44,7 +45,7 @@ def scope_for(user, org_id=None, dept_id=None) -> Scope:
     # Fremde Einheit: immer 404, bevor der Modulzustand etwas verrät
     if not scope.permissions:
         raise NotFound()
-    if MODULE not in (scope.org.enabled_modules or []):
+    if not module_on(scope.org, MODULE):
         raise NotFound()
     if VIEW not in scope.permissions and EDIT not in scope.permissions:
         raise PermissionDenied()

@@ -7,6 +7,7 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.translation import gettext
 
+from access.modules import module_on
 from members import open_tasks
 
 from .access import EDIT, MODULE, VIEW
@@ -14,7 +15,7 @@ from .services import due_soon, holds_role
 
 
 def obligation_tasks(user, org, perms: set[str]) -> list[dict]:
-    if VIEW not in perms or MODULE not in (org.enabled_modules or []):
+    if VIEW not in perms or not module_on(org, MODULE):
         return []
     if org.type not in ("club", "federation"):
         return []

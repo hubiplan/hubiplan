@@ -12,6 +12,8 @@ from dataclasses import dataclass
 
 from django.utils.translation import gettext, gettext_noop
 
+from access.modules import active_modules
+
 
 @dataclass(frozen=True)
 class Activity:
@@ -316,5 +318,5 @@ DEFAULT_TOMS = gettext_noop(
 
 
 def suggestions(org) -> list[Activity]:
-    modules = set(org.enabled_modules or [])
+    modules = active_modules(org)
     return [a for a in ACTIVITIES if not a.module or a.module in modules]

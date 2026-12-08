@@ -15,6 +15,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
+from access.modules import module_on
 from audit.log import record
 from core import idempotency
 from organizations.models import Organization
@@ -223,7 +224,7 @@ class CatalogueImportView(OrgScopedMixin, APIView):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if "scores" not in self.org.enabled_modules:
+        if not module_on(self.org, "scores"):
             raise NotFound()
 
     def get(self, request, org_id):

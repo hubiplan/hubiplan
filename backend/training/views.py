@@ -31,6 +31,7 @@ from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import module_on
 from audit.log import diff, record, snapshot
 from events.models import Event
 from events.recurrence import occurrences
@@ -75,7 +76,7 @@ XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 def event_suggestions(org, department_id, existing: set) -> list[dict]:
     """Einzeltermine aus dem Kalender der Einheit (zwei Wochen zurück und voraus)."""
-    if "events" not in (org.enabled_modules or []):
+    if not module_on(org, "events"):
         return []
 
     now = timezone.now()

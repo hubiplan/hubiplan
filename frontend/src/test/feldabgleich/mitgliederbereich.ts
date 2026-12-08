@@ -59,21 +59,14 @@ export const kontexte: (Contexts)[] = [
   "app": true,
   "departments": [
    {
-    "bookings_enabled": true,
     "club_display_name": "SV Musterstadt",
     "club_id": 162,
     "club_name": "Schützenverein Musterstadt 1823 e.V.",
     "date_precision": "day",
     "display_name": "Jäger",
-    "events_enabled": true,
-    "expenses_enabled": true,
-    "helpers_enabled": true,
     "id": 167,
     "imprint_key": "1kIa-yaX",
-    "infrastructure_enabled": true,
     "label": "Korps",
-    "material_enabled": true,
-    "meetings_enabled": true,
     "menu_layout": null,
     "modules": [
      "members",
@@ -132,8 +125,6 @@ export const kontexte: (Contexts)[] = [
      "members.edit",
      "members.view"
     ],
-    "pinboard_enabled": true,
-    "surveys_enabled": true,
     "terms": {
      "Akk": "Das Korps",
      "Beim": "Beim Korps",
@@ -377,25 +368,17 @@ export const kontexte: (Contexts)[] = [
      "palette_roles": {},
      "palette_roles_in_app": false,
      "primary": "#14365d"
-    },
-    "training_enabled": true
+    }
    },
    {
-    "bookings_enabled": true,
     "club_display_name": "SV Musterstadt",
     "club_id": 162,
     "club_name": "Schützenverein Musterstadt 1823 e.V.",
     "date_precision": "day",
     "display_name": "Jägerzug Edelweiß",
-    "events_enabled": true,
-    "expenses_enabled": true,
-    "helpers_enabled": true,
     "id": 171,
     "imprint_key": "_ZxEE3if",
-    "infrastructure_enabled": true,
     "label": "Zug",
-    "material_enabled": true,
-    "meetings_enabled": true,
     "menu_layout": null,
     "modules": [
      "members",
@@ -454,8 +437,6 @@ export const kontexte: (Contexts)[] = [
      "members.edit",
      "members.view"
     ],
-    "pinboard_enabled": true,
-    "surveys_enabled": true,
     "terms": {
      "Akk": "Den Zug",
      "Beim": "Beim Zug",
@@ -699,25 +680,17 @@ export const kontexte: (Contexts)[] = [
      "palette_roles": {},
      "palette_roles_in_app": false,
      "primary": "#14365d"
-    },
-    "training_enabled": true
+    }
    },
    {
-    "bookings_enabled": true,
     "club_display_name": "SV Musterstadt",
     "club_id": 162,
     "club_name": "Schützenverein Musterstadt 1823 e.V.",
     "date_precision": "day",
     "display_name": "Jägerzug Grünröcke",
-    "events_enabled": true,
-    "expenses_enabled": true,
-    "helpers_enabled": true,
     "id": 168,
     "imprint_key": "ZgJGmc7Q",
-    "infrastructure_enabled": true,
     "label": "Zug",
-    "material_enabled": true,
-    "meetings_enabled": true,
     "menu_layout": null,
     "modules": [
      "members",
@@ -776,8 +749,6 @@ export const kontexte: (Contexts)[] = [
      "members.edit",
      "members.view"
     ],
-    "pinboard_enabled": true,
-    "surveys_enabled": true,
     "terms": {
      "Akk": "Den Zug",
      "Beim": "Beim Zug",
@@ -1021,25 +992,17 @@ export const kontexte: (Contexts)[] = [
      "palette_roles": {},
      "palette_roles_in_app": false,
      "primary": "#14365d"
-    },
-    "training_enabled": true
+    }
    },
    {
-    "bookings_enabled": true,
     "club_display_name": "SV Musterstadt",
     "club_id": 162,
     "club_name": "Schützenverein Musterstadt 1823 e.V.",
     "date_precision": "day",
     "display_name": "Jägerzug Hörnerklang",
-    "events_enabled": true,
-    "expenses_enabled": true,
-    "helpers_enabled": true,
     "id": 170,
     "imprint_key": "e7GbC0uu",
-    "infrastructure_enabled": true,
     "label": "Zug",
-    "material_enabled": true,
-    "meetings_enabled": true,
     "menu_layout": null,
     "modules": [
      "members",
@@ -1098,8 +1061,6 @@ export const kontexte: (Contexts)[] = [
      "members.edit",
      "members.view"
     ],
-    "pinboard_enabled": true,
-    "surveys_enabled": true,
     "terms": {
      "Akk": "Den Zug",
      "Beim": "Beim Zug",
@@ -1343,25 +1304,17 @@ export const kontexte: (Contexts)[] = [
      "palette_roles": {},
      "palette_roles_in_app": false,
      "primary": "#14365d"
-    },
-    "training_enabled": true
+    }
    },
    {
-    "bookings_enabled": true,
     "club_display_name": "SV Musterstadt",
     "club_id": 162,
     "club_name": "Schützenverein Musterstadt 1823 e.V.",
     "date_precision": "day",
     "display_name": "Jägerzug Waldeslust",
-    "events_enabled": true,
-    "expenses_enabled": true,
-    "helpers_enabled": true,
     "id": 169,
     "imprint_key": "UjNlxXH9",
-    "infrastructure_enabled": true,
     "label": "Zug",
-    "material_enabled": true,
-    "meetings_enabled": true,
     "menu_layout": null,
     "modules": [
      "members",
@@ -1420,8 +1373,6 @@ export const kontexte: (Contexts)[] = [
      "members.edit",
      "members.view"
     ],
-    "pinboard_enabled": true,
-    "surveys_enabled": true,
     "terms": {
      "Akk": "Den Zug",
      "Beim": "Beim Zug",
@@ -1665,13 +1616,11 @@ export const kontexte: (Contexts)[] = [
      "palette_roles": {},
      "palette_roles_in_app": false,
      "primary": "#14365d"
-    },
-    "training_enabled": true
+    }
    }
   ],
   "portal": [
    {
-    "bookings_enabled": true,
     "cards_enabled": true,
     "circulars_enabled": true,
     "club_display_name": "SV Musterstadt",
@@ -1682,17 +1631,13 @@ export const kontexte: (Contexts)[] = [
     "date_precision": "day",
     "docs_enabled": true,
     "entries_enabled": true,
-    "events_enabled": true,
-    "expenses_enabled": true,
     "expenses_questions": 0,
     "fee_proofs_due": 2,
     "fee_proofs_enabled": true,
     "first_name": "Mia",
-    "helpers_enabled": true,
     "id": 73,
     "imprint_key": "EKxMKMui",
     "last_name": "Erdachtberg",
-    "meetings_enabled": true,
     "member_kind": "person",
     "member_name": "Mia Erdachtberg",
     "modules": [
@@ -1742,10 +1687,8 @@ export const kontexte: (Contexts)[] = [
     "musician": true,
     "orders_enabled": true,
     "orders_open": 0,
-    "pinboard_enabled": true,
     "pinboard_new": 5,
     "shooting_log_enabled": true,
-    "surveys_enabled": true,
     "surveys_open": 0,
     "tabs_balance": "0.00",
     "tabs_enabled": true,
@@ -1996,8 +1939,7 @@ export const kontexte: (Contexts)[] = [
      "primary": "#14365d"
     },
     "todos_enabled": true,
-    "training_checkin": 0,
-    "training_enabled": true
+    "training_checkin": 0
    }
   ]
  }

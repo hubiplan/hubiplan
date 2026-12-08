@@ -10,6 +10,8 @@ from django.utils.translation import gettext
 from rest_framework import serializers
 from rest_framework.pagination import PageNumberPagination
 
+from access.modules import module_on
+
 from .availability import Availability, performance_interval
 from .models import MusicianClaim, PerformanceAccount, ScoreLoan
 from .scores import program_data
@@ -77,7 +79,7 @@ def result(view, request):
         .annotate(open=Sum(F("quantity") - F("returned")))
     ):
         loans[row["part_id"]][row["musician_id"]] = row["open"]
-    finance = "finance" in view.org.enabled_modules and "finance.view" in view.org_permissions
+    finance = module_on(view.org, "finance") and "finance.view" in view.org_permissions
     accounts, claims = {}, defaultdict(list)
     if finance:
         accounts = {

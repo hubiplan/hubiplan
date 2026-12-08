@@ -24,6 +24,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
+from access.modules import module_on
 from audit.log import diff, record, snapshot
 from billing.models import Invoice, Mandate
 from billing.sepa import masked_iban
@@ -99,7 +100,7 @@ class MemberPreviewView(_MemberMixin, APIView):
         Geburtsdatum, Organisationen ohne Altersstufe)."""
 
         birth = membership.person.birth_date
-        if "billing" not in (self.org.enabled_modules or []) or (
+        if not module_on(self.org, "billing") or (
             birth is None and not membership.person.is_organization
         ):
             return None

@@ -6,13 +6,14 @@ Angemeldet in ``apps.py`` bei ``organizations.setup_status``.
 from __future__ import annotations
 
 from access.catalog import FINANCE_VIEW
+from access.modules import active_modules
 from organizations.setup_status import counted, point
 
 
 def points(org, perms: set[str]) -> dict[str, dict]:
     from finance.models import Account, Category, DonationSettings
 
-    modules = set(org.enabled_modules or [])
+    modules = active_modules(org)
     points: dict[str, dict] = {}
     finance = FINANCE_VIEW in perms and "finance" in modules
     if finance:

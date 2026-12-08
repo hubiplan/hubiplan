@@ -9,6 +9,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import active_modules, module_on
 from core.tenancy import tenant_context
 from memberaccess.models import PortalAccess
 from members.models import (
@@ -46,7 +47,7 @@ def _has_company(access) -> bool:
 
 
 def _is_musician(club, membership_id) -> bool:
-    if "music" not in (club.enabled_modules or []):
+    if not module_on(club, "music"):
         return False
     from music.models import Musician
 
@@ -57,18 +58,18 @@ def _is_musician(club, membership_id) -> bool:
 
 def _training(access) -> dict:
     club = access.organization
-    on = "training" in (club.enabled_modules or []) and access.membership_id is not None
+    on = module_on(club, "training") and access.membership_id is not None
     out = {"training_enabled": on, "shooting_log_enabled": False, "training_checkin": 0}
     if on and access.contact_person_id is None:
         from training.portal import open_checkins
 
-        out["shooting_log_enabled"] = "shooting" in (club.enabled_modules or [])
+        out["shooting_log_enabled"] = module_on(club, "shooting")
         out["training_checkin"] = len(open_checkins(club))
     return out
 
 
 def _open_surveys(club, membership_id) -> int:
-    if "surveys" not in (club.enabled_modules or []):
+    if not module_on(club, "surveys"):
         return 0
     from surveys.services import has_open
 
@@ -76,7 +77,7 @@ def _open_surveys(club, membership_id) -> int:
 
 
 def _pinboard_new(club, access) -> int:
-    if "pinboard" not in (club.enabled_modules or []) or not access.membership_id:
+    if not module_on(club, "pinboard") or not access.membership_id:
         return 0
     from pinboard.services import new_count
 
@@ -84,7 +85,7 @@ def _pinboard_new(club, access) -> int:
 
 
 def _orders_open(club, access) -> int:
-    if "orders" not in (club.enabled_modules or []) or not access.membership_id:
+    if not module_on(club, "orders") or not access.membership_id:
         return 0
     from orders.services import open_count
 
@@ -93,7 +94,7 @@ def _orders_open(club, access) -> int:
 
 def _teams_enabled(club, access) -> bool:
     """Menüpunkt „Mannschaften“: Modul an und das Mitglied steht in einem Kader."""
-    if "teams" not in (club.enabled_modules or []) or not access.membership_id:
+    if not module_on(club, "teams") or not access.membership_id:
         return False
     # Erziehungsberechtigte sehen die Mannschaften des Kindes, andere Ansprechpartner nichts
     if access.contact_person_id is not None and not access.contact_person.is_guardian:
@@ -110,7 +111,7 @@ def _teams_open(club, access) -> int:
 
 def _tab_balance(club, access) -> str | None:
     """Offener Betrag auf dem Verzehrkonto (None ohne Modul oder Mitgliedschaft)."""
-    if "tabs" not in (club.enabled_modules or []) or not access.membership_id:
+    if not module_on(club, "tabs") or not access.membership_id:
         return None
     return str(tab_balance(club, access.membership_id))
 
@@ -158,45 +159,45 @@ def portal_summary(access: PortalAccess) -> dict:
             "member_name": person.display_name,
             "date_precision": club.date_precision,
             "theme": effective_theme(club.ancestors()),
-            "events_enabled": "events" in (club.enabled_modules or []),
-            "entries_enabled": "entries" in (club.enabled_modules or []),
-            "competitions_enabled": "competitions" in (club.enabled_modules or []),
+            "events_enabled": module_on(club, "events"),
+            "entries_enabled": module_on(club, "entries"),
+            "competitions_enabled": module_on(club, "competitions"),
             "bookings_enabled": _bookings_enabled(club),
-            "helpers_enabled": "helpers" in (club.enabled_modules or []),
-            "surveys_enabled": "surveys" in (club.enabled_modules or []),
+            "helpers_enabled": module_on(club, "helpers"),
+            "surveys_enabled": module_on(club, "surveys"),
             # Offene, noch nicht beantwortete Umfragen (Hinweis im Mitgliederbereich und in der App)
             "surveys_open": _open_surveys(club, access.membership_id),
             # Pinnwand: Menüpunkt und Zahl neuer Beiträge seit dem letzten Lesen
-            "pinboard_enabled": "pinboard" in (club.enabled_modules or []),
+            "pinboard_enabled": module_on(club, "pinboard"),
             "pinboard_new": _pinboard_new(club, access),
             # Training: Menüpunkt, Schießbuch (mit Schießsport) und offenes Einchecken
             **_training(access),
             # Sammelbestellungen: Menüpunkt und offene ohne eigene Bestellung
-            "orders_enabled": "orders" in (club.enabled_modules or []),
+            "orders_enabled": module_on(club, "orders"),
             "orders_open": _orders_open(club, access),
             # Verzehrkonto: Menüpunkt und offener Betrag
-            "tabs_enabled": "tabs" in (club.enabled_modules or []) and bool(access.membership_id),
+            "tabs_enabled": module_on(club, "tabs") and bool(access.membership_id),
             "tabs_balance": _tab_balance(club, access),
             # Mannschaften: Menüpunkt, wenn das Mitglied in einem Kader steht
             "teams_enabled": _teams_enabled(club, access),
             "teams_open": _teams_open(club, access),
-            "meetings_enabled": "meetings" in (club.enabled_modules or []),
+            "meetings_enabled": module_on(club, "meetings"),
             # Auslagen erstatten: Menüpunkt und offene Rückfragen der Kasse
             "expenses_enabled": _expenses_enabled(access),
             "expenses_questions": _expense_questions(access),
             # Beitragsnachweise: Menüpunkt und Jahre, für die noch ein Nachweis fehlt
             **_fee_proofs(access),
-            "todos_enabled": "todos" in (club.enabled_modules or []),
-            "docs_enabled": "docs" in (club.enabled_modules or []),
-            "circulars_enabled": "circulars" in (club.enabled_modules or []),
-            "cards_enabled": "cards" in (club.enabled_modules or []),
+            "todos_enabled": module_on(club, "todos"),
+            "docs_enabled": module_on(club, "docs"),
+            "circulars_enabled": module_on(club, "circulars"),
+            "cards_enabled": module_on(club, "cards"),
             # Ansprechpartner einer Firma, die für Mitarbeiter zahlt (H5)
             "company": _has_company(access),
             # Musiker sehen in Mein Bereich den Punkt „Musik“ (Menüprüfung 2, N-09)
             "musician": _is_musician(club, access.membership_id),
             # Alle eingeschalteten Module (Modulverzeichnis); die Schalter oben bleiben für
             # ältere App-Stände
-            "modules": sorted(club.enabled_modules or []),
+            "modules": sorted(active_modules(club)),
             "terms": department_terms(club),
             "imprint_key": ensure_imprint(club).public_key,
         }

@@ -18,6 +18,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
+from access.modules import module_on
 from core.berichte import xlsx_cell
 from core.logobox import logo_size
 from customfields.definitions import definitions_for
@@ -206,7 +207,7 @@ def member_columns(org: Organization) -> list[Column]:
                 (lambda pk: lambda r: ", ".join(r.get("reigns", {}).get(pk, [])))(dignity.pk),
             )
         )
-    if "competitions" in (org.enabled_modules or []):
+    if module_on(org, "competitions"):
         # Titel und Wanderpokale aus den Wettbewerben („Vereinsmeister: 2019, 2023“)
         cols.append(Column("competition_titles", "Wettbewerbstitel", lambda r: r.get("titles", "")))
     return cols
@@ -339,7 +340,7 @@ def member_data(org: Organization, filters: dict) -> list[dict]:
         values.setdefault(fv.person_id, {})[fv.definition_id] = fv.value
     reigns = reigns_by_person(org, person_ids.values())
     titles = {}
-    if "competitions" in (org.enabled_modules or []):
+    if module_on(org, "competitions"):
         titles = _titles(org, list(person_ids.keys()))
     org_ids = [r["id"] for r in rows if r.get("kind") == "organization"]
     contacts = contact_rows(org, org_ids) if org_ids else {}

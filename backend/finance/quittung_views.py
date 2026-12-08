@@ -20,6 +20,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import revalidate
+from access.modules import module_on
 from accounts.models import StoredSignature
 from audit.log import current_via, record
 from core import idempotency
@@ -488,7 +489,7 @@ class CashReceiptViewSet(
         """Entwurf zur Barzahlung einer Rechnung: ``{account, amount?}`` (ohne Betrag: Rest)."""
         Invoice = rechnungen.invoice_model()
 
-        if "billing" not in (self.org.enabled_modules or []):
+        if not module_on(self.org, "billing"):
             raise serializers.ValidationError(gettext("Beiträge sind nicht freigeschaltet."))
         invoice = get_object_or_404(Invoice, organization=self.org, pk=invoice_id)
         data = request.data if isinstance(request.data, dict) else {}

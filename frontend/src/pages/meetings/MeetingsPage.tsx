@@ -1,6 +1,7 @@
 // Versammlungen und Sitzungen (konzepte/versammlungen.md, Schritte V1–V7): Übersicht,
 // Anlegen mit Termin, Tagesordnung, Einladung, Anwesenheit, Protokoll, Arten, Beschlussbuch.
 import { useEffect, useState } from 'react'
+import { deptModuleOn } from '../../api/portal.ts'
 import { useSearchParams } from 'react-router-dom'
 import { meetingApi } from '../../api/meetings.ts'
 import type { Meeting, MeetingKind } from '../../api/meetings.ts'
@@ -24,7 +25,9 @@ import { useRowSort } from '../../components/RowSort.tsx'
 export function MeetingsPage() {
   const { active, activeDept } = useOrg()
   const permissions = active?.permissions ?? activeDept?.permissions ?? []
-  const enabled = active ? active.modules.includes('meetings') : !!activeDept?.meetings_enabled
+  const enabled = active
+    ? active.modules.includes('meetings')
+    : deptModuleOn(activeDept, 'meetings')
   if (!enabled || !permissions.includes(PERM.meetingsView)) {
     return <NoAccessPage reason="right" />
   }

@@ -12,6 +12,7 @@ from django.http import Http404
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import module_on
 from competitions.views import MODULE
 from core.tenancy import rls_bypass
 from memberaccess.access import _portal_access
@@ -27,7 +28,7 @@ def _site(request, access_id: int):
     """Webseite des Vereins zum Zugang, wenn sie Ergebnisse zeigt, sonst ``None``."""
     access = _portal_access(request.user, access_id)
     club = access.organization
-    if MODULE not in (club.enabled_modules or []):
+    if not module_on(club, MODULE):
         return None
     website = getattr(club, "site", None)
     if website is None:

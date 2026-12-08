@@ -13,6 +13,7 @@ from django.utils.translation import gettext, ngettext
 from rest_framework.exceptions import ValidationError
 
 from access.catalog import ENTRIES_EDIT, effective
+from access.modules import module_on
 from competitions.models import Competition, Placing, Score, Scoring, Starter, Team, TeamMember
 from core import i18n
 from customfields.models import FieldDefinition, FieldValue
@@ -746,7 +747,7 @@ def mark_changed(entry: Entry) -> None:
 
 
 def competitions_enabled(org) -> bool:
-    return "competitions" in (org.enabled_modules or [])
+    return module_on(org, "competitions")
 
 
 @transaction.atomic

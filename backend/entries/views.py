@@ -30,6 +30,7 @@ from access.catalog import (
     EVENTS_EDIT,
     MEMBERS_VIEW,
 )
+from access.modules import active_modules
 from audit.log import diff, record, snapshot
 from competitions.event_views import event_info
 from core.tenancy import scope_of, set_rls
@@ -86,7 +87,7 @@ class _Mixin(OrgScopedMixin):
             return
         super().initial(request, *args, **kwargs)
         # Meldungen abgeben (entries) oder Ausschreibungen verwalten (calls)
-        if not {MODULE, "calls"} & set(self.org.enabled_modules or []):
+        if not {MODULE, "calls"} & active_modules(self.org):
             raise NotFound(gettext("Das Modul Meldungen ist nicht freigeschaltet."))
         if request.method in ("GET", "HEAD", "OPTIONS"):
             # Nur lesen (Bereiche Meldungen/Ausschreibungen, Stufe lesen): beim Lesen gelten
@@ -110,7 +111,7 @@ class _Mixin(OrgScopedMixin):
         if ctx is None:
             raise NotFound()
         # Untereinheiten melden auf Ausschreibungen ihres Vereins
-        if not {MODULE, "calls"} & set(ctx.club.enabled_modules or []):
+        if not {MODULE, "calls"} & active_modules(ctx.club):
             raise NotFound(gettext("Das Modul Meldungen ist nicht freigeschaltet."))
         reading = request.method in ("GET", "HEAD", "OPTIONS")
         if ENTRIES_EDIT not in ctx.permissions and not (

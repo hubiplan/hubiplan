@@ -23,6 +23,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.modules import module_on
 from access.permissions import permissions_in
 from audit.log import diff, record, snapshot
 from core import idempotency
@@ -41,7 +42,7 @@ def portal_access(user, access_id):
     with user_view(user.pk):
         found = _portal_access(user, access_id)
     set_rls(found.organization_id, user.pk, scope_id=scope_of(found.organization_id))
-    if access.MODULE not in (found.organization.enabled_modules or []):
+    if not module_on(found.organization, access.MODULE):
         raise NotFound()
     if found.contact_person_id is not None or found.membership_id is None:
         raise NotFound()

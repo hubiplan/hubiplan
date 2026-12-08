@@ -14,6 +14,7 @@ from django.db.models.functions import Greatest
 from django.utils import timezone
 
 from access.catalog import BILLING_VIEW, LOGINS_VIEW
+from access.modules import module_on
 from accounts.mfa_policy import has_mfa
 
 from .models import Membership
@@ -27,7 +28,7 @@ def member_summary(membership: Membership, org, permissions: set[str]) -> dict:
 
 
 def _invoices(membership: Membership, org, permissions: set[str]) -> dict | None:
-    if "billing" not in (org.enabled_modules or []) or BILLING_VIEW not in permissions:
+    if not module_on(org, "billing") or BILLING_VIEW not in permissions:
         return None
     # Nur Rechnungen an das Mitglied selbst; Sammelrechnungen einer Untereinheit zahlt diese.
     # Über die Rückrichtung, damit die Mitgliederverwaltung ``billing`` nicht importiert.
