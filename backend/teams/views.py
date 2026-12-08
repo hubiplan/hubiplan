@@ -78,6 +78,9 @@ class TeamListView(Base):
                         organization=self.org, is_archived=False
                     ).order_by("sort_order", "name")
                 ],
+                "feed_portals": [
+                    {"value": v, "label": str(label)} for v, label in Team.Portal.choices
+                ],
                 "can_edit": self.scope.can_edit,
                 "training_on": self.scope.training_on,
             }

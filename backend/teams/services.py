@@ -92,6 +92,11 @@ def clean_team(org, data, *, partial=False) -> dict:
             out[key] = _year(data.get(key), key)
     if not partial or "matches_public" in data:
         out["matches_public"] = bool(data.get("matches_public"))
+    if not partial or "feed_portal" in data:
+        portal = str(data.get("feed_portal") or Team.Portal.AUTO)
+        if portal not in Team.Portal.values:
+            raise ValidationError({"feed_portal": _("Unbekannte Angabe.")})
+        out["feed_portal"] = portal
     for key, (low, high, default) in NUMBER_FIELDS.items():
         if not partial or key in data:
             raw = data.get(key)
@@ -168,10 +173,23 @@ def _set_groups(team: Team, raw) -> None:
 def create_team(org, user, data) -> Team:
     team = Team(organization=org, created_by=user, **clean_team(org, data))
     _check(team)
+    if data.get("feed_url"):
+        _set_feed(team, data.get("feed_url"))
     team.save()
     _set_groups(team, data.get("training_groups"))
     record(org, user, "create", team, diff({}, snapshot(team)))
     return team
+
+
+def _set_feed(team: Team, raw) -> bool:
+    """Kalenderlink des Verbands setzen oder (leer) entfernen; zurück: ob er sich ändert."""
+    from .feed import check_url, set_url, url_of
+
+    url = check_url(raw)
+    if url == url_of(team):
+        return False
+    set_url(team, url)
+    return True
 
 
 @transaction.atomic
@@ -186,6 +204,7 @@ def update_team(team: Team, user, data) -> Team:
     for key, value in clean_team(team.organization, data, partial=True).items():
         setattr(team, key, value)
     _check(team)
+    feed_changed = "feed_url" in data and _set_feed(team, data.get("feed_url"))
     team.version += 1
     team.save()
     groups_before = sorted(team.trainings.values_list("group_id", flat=True))
@@ -194,6 +213,9 @@ def update_team(team: Team, user, data) -> Team:
     groups_after = sorted(team.trainings.values_list("group_id", flat=True))
     if groups_after != groups_before:
         changes["Trainingsgruppen"] = [groups_before, groups_after]
+    if feed_changed:
+        # Der Link selbst kommt nicht ins Protokoll (kann einen Zugang enthalten)
+        changes["Kalenderlink"] = ["…", "…"]
     if changes:
         record(team.organization, user, "update", team, changes)
     if team.matches_public != public_before:
@@ -382,6 +404,13 @@ def team_data(team: Team, *, detail: bool = False) -> dict:
         "min_players": team.min_players,
         "match_minutes": team.match_minutes,
         "pass_kind": team.pass_kind_id,
+        # Kalenderlink nie zurückgeben (kann einen Zugang enthalten), nur ob einer da ist
+        "feed": {
+            "set": bool(team.feed_url),
+            "portal": team.feed_portal,
+            "synced_at": team.feed_synced_at,
+            "error": team.feed_error,
+        },
         "players_count": players,
         "coaches": sorted(coaches, key=str.lower),
         "training_groups": list(team.trainings.values_list("group_id", flat=True)),

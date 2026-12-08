@@ -26,7 +26,7 @@ from rest_framework.views import APIView
 from core.tenancy import scope_of, set_rls, user_view
 from memberaccess.access import _portal_access
 
-from . import access, matches, services
+from . import access, feed, matches, services
 from .models import Match, MatchReply, Team, TeamMember
 
 MAX_TEXT = 200_000
@@ -209,6 +209,11 @@ class MatchImportView(Base):
             raise ValidationError({"file": _("Die Tabelle ist zu groß.")})
         created = matches.import_matches(team, request.user, text)
         return Response({"created": len(created)}, status=201)
+
+
+class FeedSyncView(Base):
+    def post(self, request, pk, **kwargs):
+        return Response(feed.sync_now(self.managed(pk)))
 
 
 class MatchDetailView(Base):

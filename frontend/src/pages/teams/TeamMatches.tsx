@@ -2,7 +2,7 @@
 // Spiele aus einer Tabelle (CSV). Gemeinsam für die Verwaltung und den Mitgliederbereich; die
 // Aufrufe an den Server kommen von außen. Ein Klick öffnet das Spiel (MatchDetail).
 import { useState, type FormEvent } from 'react'
-import type { MatchChoices } from '../../api/teams.ts'
+import type { FeedResult, MatchChoices, TeamFeed } from '../../api/teams.ts'
 import { EmptyList } from '../../components/EmptyList.tsx'
 import { Modal } from '../../components/Modal.tsx'
 import { Segmented } from '../../components/PageHeader.tsx'
@@ -19,10 +19,15 @@ export function TeamMatches({
   actions,
   canManage,
   ownMembership,
+  feed,
+  onFeedSynced,
   reloadKey = 0,
 }: {
   actions: MatchActions
   canManage: boolean
+  /** Kalenderlink des Verbands (Stand des Abrufs) */
+  feed?: TeamFeed
+  onFeedSynced?: () => void
   /** Mitgliederbereich: eigene Mitgliedschaft (für die eigene Zu- oder Absage) */
   ownMembership?: number
   reloadKey?: number
@@ -31,6 +36,9 @@ export function TeamMatches({
   const [creating, setCreating] = useState(false)
   const [importing, setImporting] = useState(false)
   const [openId, setOpenId] = useState<number | null>(null)
+  const [synced, setSynced] = useState<FeedResult | null>(null)
+  const [syncing, setSyncing] = useState(false)
+  const [syncProblem, setSyncProblem] = useState('')
   const list = useLoad(() => actions.list(past), [actions, past, reloadKey])
   const rows = list.data?.matches ?? []
   const search = useRowSearch(
@@ -47,8 +55,45 @@ export function TeamMatches({
   if (!list.data) return <Loading small />
   const choices: MatchChoices = list.data
 
+  async function syncFeed() {
+    setSyncing(true)
+    setSyncProblem('')
+    setSynced(null)
+    try {
+      setSynced(await actions.syncFeed())
+      await list.reload()
+      onFeedSynced?.()
+    } catch (err) {
+      setSyncProblem(errorMessage(err))
+    } finally {
+      setSyncing(false)
+    }
+  }
+
   return (
     <div className="stack-sm">
+      {feed?.set && (
+        <div className="stack-sm">
+          <p className="muted small">
+            {feed.synced_at
+              ? t('Spielplan vom Verband, zuletzt abgerufen am {datum}.', {
+                  datum: formatDateTime(feed.synced_at),
+                })
+              : t('Spielplan vom Verband, noch nicht abgerufen.')}
+          </p>
+          {feed.error && !synced && <Alert kind="error">{feed.error}</Alert>}
+          {syncProblem && <Alert kind="error">{syncProblem}</Alert>}
+          {synced && (
+            <Alert kind="success">
+              {t('{neu} neu, {geaendert} geändert, {weg} nicht mehr im Spielplan.', {
+                neu: synced.created,
+                geaendert: synced.changed,
+                weg: synced.gone,
+              })}
+            </Alert>
+          )}
+        </div>
+      )}
       <Segmented
         label={t('Spiele')}
         options={[
@@ -120,6 +165,16 @@ export function TeamMatches({
           <button type="button" className="button button-ghost" onClick={() => setImporting(true)}>
             {t('Spiele aus Tabelle')}
           </button>
+          {feed?.set && (
+            <button
+              type="button"
+              className="button button-ghost"
+              disabled={syncing}
+              onClick={() => void syncFeed()}
+            >
+              {t('Spielplan abrufen')}
+            </button>
+          )}
         </div>
       )}
       {creating && (

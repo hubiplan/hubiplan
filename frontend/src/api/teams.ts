@@ -54,9 +54,32 @@ export interface Team {
   match_minutes: number
   /** Qualifikation, die als Spielberechtigung gilt */
   pass_kind: number | null
+  /** Kalenderlink des Verbands: nur ob einer hinterlegt ist, nie der Link selbst */
+  feed: TeamFeed
   version: number
   members?: TeamMemberRow[]
   trainings?: TeamTraining[]
+}
+
+export interface TeamFeed {
+  set: boolean
+  portal: string
+  synced_at: string | null
+  error: string
+}
+
+export interface FeedResult {
+  created: number
+  changed: number
+  gone: number
+}
+
+export interface MatchChange {
+  kind: 'new' | 'time' | 'place' | 'cancel' | 'restore' | 'gone'
+  label: string
+  before: string
+  after: string
+  at: string
 }
 
 export interface Choice {
@@ -73,6 +96,7 @@ export interface TeamOverview {
   genders: Choice[]
   roles: Choice[]
   pass_kinds: { id: number; name: string }[]
+  feed_portals: Choice[]
   can_edit: boolean
   training_on: boolean
 }
@@ -95,6 +119,9 @@ export interface TeamInput {
   min_players?: number | null
   match_minutes?: number | null
   pass_kind?: number | null
+  /** neuer Kalenderlink; leer entfernt ihn */
+  feed_url?: string
+  feed_portal?: string
   version?: number
 }
 
@@ -177,6 +204,10 @@ export interface Match {
   pass_missing?: number[]
   /** Mitgliederbereich: Trainer der Mannschaft */
   can_manage?: boolean
+  /** aus dem Kalender des Verbands (Anpfiff, Ort und Absage kommen von dort) */
+  from_feed: boolean
+  /** Verwaltung und Trainer: was der Abruf geändert hat */
+  changes?: MatchChange[]
 }
 
 export interface MatchChoices {
@@ -258,6 +289,7 @@ export const teamsApi = {
     api.put<Match>(`${base(org)}matches/${id}/squad/`, { squad }),
   publishSquad: (org: number, id: number) =>
     api.post<Match>(`${base(org)}matches/${id}/squad/publish/`, {}),
+  syncFeed: (org: number, team: number) => api.post<FeedResult>(`${base(org)}${team}/feed/`, {}),
 }
 
 // --- Mitgliederbereich ---
@@ -304,4 +336,6 @@ export const portalTeamsApi = {
     api.put<Match>(`${portalBase(access)}matches/${id}/squad/`, { squad }),
   publishSquad: (access: number, id: number) =>
     api.post<Match>(`${portalBase(access)}matches/${id}/squad/publish/`, {}),
+  syncFeed: (access: number, team: number) =>
+    api.post<FeedResult>(`${portalBase(access)}${team}/feed/`, {}),
 }

@@ -1,10 +1,10 @@
-"""Hintergrund-Jobs der Mannschaften: Abfrage und Erinnerung zu Spielen."""
+"""Hintergrund-Jobs der Mannschaften: Abfrage und Erinnerung zu Spielen, Verbandsabgleich."""
 
 from celery import shared_task
 
 from core.tenancy import rls_bypass
 
-from . import notify
+from . import feed, notify
 
 
 @shared_task
@@ -31,3 +31,9 @@ def purge_reply_notes() -> int:
             .exclude(note="")
             .update(note="")
         )
+
+
+@shared_task
+def sync_feeds() -> int:
+    """Alle sechs Stunden: Spielpläne aus den Kalenderlinks der Verbände abrufen."""
+    return feed.sync_all()

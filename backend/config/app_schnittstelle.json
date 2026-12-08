@@ -3860,6 +3860,12 @@
      "text"
     ],
     "department": "null",
+    "feed": {
+     "error": "text",
+     "portal": "text",
+     "set": "bool",
+     "synced_at": "null"
+    },
     "gender": "text",
     "gender_label": "text",
     "id": "zahl",
@@ -3887,6 +3893,7 @@
       "asked_at": "text",
       "ends_at": "text",
       "event": "zahl",
+      "from_feed": "bool",
       "id": "zahl",
       "kind": "text",
       "location": "text",
@@ -3983,8 +3990,10 @@
    {
     "address": "text",
     "asked_at": "text",
+    "changes": [],
     "ends_at": "text",
     "event": "zahl",
+    "from_feed": "bool",
     "id": "zahl",
     "kind": "text",
     "location": "text",
@@ -4066,8 +4075,10 @@
   "address": "text",
   "asked_at": "text",
   "can_manage": "bool",
+  "changes": [],
   "ends_at": "text",
   "event": "zahl",
+  "from_feed": "bool",
   "id": "zahl",
   "kind": "text",
   "location": "text",

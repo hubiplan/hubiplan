@@ -66,6 +66,7 @@ function PortalTeamCard({
       reply: (id, input) => portalTeamsApi.reply(accessId, id, input),
       squad: (id, rows) => portalTeamsApi.setSquad(accessId, id, rows),
       publish: (id) => portalTeamsApi.publishSquad(accessId, id),
+      syncFeed: () => portalTeamsApi.syncFeed(accessId, team.id),
     }),
     [accessId, team.id],
   )
@@ -96,6 +97,7 @@ function PortalTeamCard({
       <TeamMatches
         actions={matchActions}
         canManage={team.can_manage}
+        feed={team.feed}
         ownMembership={team.members.find((m) => m.me)?.membership}
       />
       <h3>{t('Kader')}</h3>

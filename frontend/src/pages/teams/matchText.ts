@@ -2,6 +2,7 @@
 // Zusagen und Beschriftungen aus den Auswahllisten des Servers.
 import type {
   Choice,
+  FeedResult,
   Match,
   MatchInput,
   MatchList,
@@ -20,6 +21,8 @@ export interface MatchActions {
   reply: (id: number, data: ReplyInput) => Promise<Match>
   squad: (id: number, rows: SquadInput) => Promise<Match>
   publish: (id: number) => Promise<Match>
+  /** Kalenderlink des Verbands jetzt abrufen */
+  syncFeed: () => Promise<FeedResult>
 }
 
 export function lightLabel(light: Match['summary']['light']): string {

@@ -5,7 +5,7 @@ modul: teams
 rechte: [teams.view, teams.edit]
 routen: [/mannschaften]
 stichworte:
-  [Mannschaft, Team, Kader, Saison, Trainer, Spieler, Spiel, Zusage, Aufstellung, Jahrgang]
+  [Mannschaft, Kader, Saison, Trainer, Spieler, Spiel, Zusage, Aufstellung, Spielplan, Verband]
 ---
 
 Unter **Mannschaften** führst du die Mannschaften des Vereins je Saison, etwa „1. Herren“ oder
@@ -41,6 +41,22 @@ Jedes Spiel steht als Termin im Kalender. Den Termin sehen nur der Kader, die
 Erziehungsberechtigten der Kinder im Kader und wer Mannschaften sehen darf; mit „Spiele für alle
 Mitglieder sichtbar“ an der Mannschaft sehen ihn alle Mitglieder. Ändern lässt sich der Termin
 nur am Spiel, nicht im Kalender. Ein verlegtes oder abgesagtes Spiel meldet HUBIplan dem Kader.
+
+## Spielplan vom Verband
+
+Viele Verbandsportale bieten je Mannschaft einen Kalender zum Abonnieren an, etwa fussball.de,
+handball.net oder nuLiga. Trag den Link unter **Bearbeiten** bei „Kalenderlink des Verbands“ ein.
+HUBIplan ruft den Spielplan alle sechs Stunden ab; mit **Spielplan abrufen** geht es sofort.
+
+Aus jedem Kalendereintrag mit Uhrzeit wird ein Spiel. Gegner, Heim oder auswärts, Pokal oder
+Turnier und die Spielnummer liest HUBIplan aus dem Eintrag. Erkennt es den eigenen Verein nicht,
+steht der ganze Titel als Gegner da; dann einmal von Hand berichtigen. Bei späteren Abrufen
+übernimmt HUBIplan nur Anpfiff, Ort und Absage vom Verband; Treffpunkt und Hinweise bleiben.
+Verlegungen und Absagen meldet HUBIplan dem Kader und zeigt sie am Spiel unter „Änderungen durch
+den Verband“. Fehlt ein Spiel später im Spielplan, bleibt es stehen und bekommt den Hinweis
+„nicht mehr im Spielplan“.
+
+Den Link zeigt HUBIplan nach dem Speichern nicht mehr an, weil er einen Zugang enthalten kann.
 
 ## Zu- und Absagen
 

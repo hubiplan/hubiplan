@@ -41,6 +41,22 @@ the squad and people allowed to see teams see it; with “Matches visible to all
 team, all members see it. The entry can only be changed on the match, not in the calendar. When a
 match is rescheduled or cancelled, HUBIplan tells the squad.
 
+## Fixture list from the association
+
+Many association portals offer a calendar subscription per team, for example fussball.de,
+handball.net or nuLiga. Enter the link under **Edit** at “Association calendar link”. HUBIplan
+fetches the fixture list every six hours; **Fetch fixture list** does it right away.
+
+Every calendar entry with a time becomes a match. HUBIplan reads the opponent, home or away, cup
+or tournament and the match number from the entry. If it does not recognise your own club, the
+whole title becomes the opponent; correct it once by hand. On later fetches HUBIplan only takes
+kick-off, venue and cancellation from the association; meeting point and notes stay. HUBIplan
+tells the squad about rescheduling and cancellations and lists them on the match under “Changes
+by the association”. If a match later disappears from the fixture list, it stays and is marked
+“no longer in fixture list”.
+
+After saving, HUBIplan no longer shows the link because it may contain access data.
+
 ## Replies
 
 At “Ask days before”, HUBIplan asks the squad by app or email whether they are coming. For

@@ -5,6 +5,7 @@
 - ``<Mannschaft>/matches/import/``: POST mit ``text`` (Tabelle als CSV) legt mehrere an
 - ``matches/<Spiel>/``: Spiel mit Antworten und Aufstellung; PATCH, DELETE
 - ``matches/<Spiel>/replies/``: POST trägt eine Antwort für eine Kaderperson ein
+- ``<Mannschaft>/feed/``: POST ruft den Kalenderlink des Verbands jetzt ab
 - ``matches/<Spiel>/squad/``: PUT ersetzt Nominierung und Aufstellung;
   ``matches/<Spiel>/squad/publish/``: POST gibt sie dem Kader bekannt
 
@@ -18,7 +19,7 @@ from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
-from . import access, matches
+from . import access, feed, matches
 from .models import Match, MatchReply
 from .views import Base
 
@@ -62,6 +63,12 @@ class MatchImportView(Base):
             raise ValidationError({"file": _("Die Tabelle ist zu groß.")})
         created = matches.import_matches(self.team(pk), request.user, text)
         return Response({"created": len(created)}, status=201)
+
+
+class FeedSyncView(Base):
+    def post(self, request, pk, **kwargs):
+        access.require_edit(self.scope)
+        return Response(feed.sync_now(self.team(pk)))
 
 
 class MatchDetailView(Base):
