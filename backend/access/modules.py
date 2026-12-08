@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from django.apps import apps as django_apps
 from django.utils.translation import gettext, gettext_noop
 
 ALL_TYPES = ("federation", "club", "unit")
@@ -520,7 +521,43 @@ EXTRAS: tuple[Extra, ...] = (
     ),
     Extra("reserves", gettext_noop("Rücklagen führen"), "tax", "reserves_enabled"),
     Extra("sepa", gettext_noop("SEPA-Lastschrift"), "billing", "sepa_enabled", store="billing"),
+    Extra(
+        "vat",
+        gettext_noop("Umsatzsteuer auf Rechnungen ausweisen"),
+        "billing",
+        "vat_enabled",
+        store="billing",
+    ),
+    Extra(
+        "member_cancellation",
+        gettext_noop("Kündigung durch das Mitglied im Mitgliederbereich"),
+        "portal",
+        "member_cancellation_enabled",
+    ),
+    Extra(
+        "mileage",
+        gettext_noop("Fahrtkosten erstatten"),
+        "expenses",
+        "mileage_enabled",
+        store="expenses",
+    ),
+    Extra(
+        "advances",
+        gettext_noop("Vorschüsse"),
+        "expenses",
+        "advances_enabled",
+        store="expenses",
+    ),
+    Extra(
+        "expense_links",
+        gettext_noop("Einreichen über einen persönlichen Link (ohne Zugang)"),
+        "expenses",
+        "links_enabled",
+        store="expenses",
+    ),
 )
+# Bewusst keine Zusatzfunktionen: Zu- und Absagen (rsvp_enabled) gelten je Termin; Online-Bezahlung
+# (onlinepay ``active``) braucht vorher einen eingerichteten Anbieter und bleibt auf ihrer Seite.
 EXTRA_BY_ID: dict[str, Extra] = {e.id: e for e in EXTRAS}
 
 
@@ -585,6 +622,29 @@ def set_extra(org, extra: Extra, on: bool) -> bool:
     setattr(target, extra.field, on)
     target.save(update_fields=[extra.field])
     return True
+
+
+def module_counts(org, module_ids) -> dict[str, int]:
+    """Wie viele Einträge der Einheit liegen in den Bereichen dieser Module (T9)?
+
+    Gezählt werden die Tabellen der Code-Bereiche (``apps``) mit Feld ``organization``, ohne
+    Einstellungen. Die Zahl dient der Vorschau beim Ausschalten: Die Daten bleiben erhalten.
+    Module ohne eigenen Bereich fehlen in der Antwort."""
+    counts: dict[str, int] = {}
+    for module_id in module_ids:
+        module = MODULE_BY_ID.get(module_id)
+        if module is None or not module.apps:
+            continue
+        total = 0
+        for label in module.apps:
+            for model in django_apps.get_app_config(label).get_models():
+                if model.__name__.endswith(("Settings", "Config")):
+                    continue
+                if not any(f.name == "organization" for f in model._meta.concrete_fields):
+                    continue
+                total += model._default_manager.filter(organization=org).count()
+        counts[module_id] = total
+    return counts
 
 
 @dataclass(frozen=True)

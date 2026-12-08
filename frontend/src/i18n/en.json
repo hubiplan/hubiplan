@@ -7517,6 +7517,10 @@
   "„{x}“ wird ausgeschaltet. Die Daten bleiben erhalten, öffentliche Teile gehen offline.": "“{x}” will be switched off. The data is kept; public parts go offline.",
   "Mit eingeschaltet: {x}.": "Also switched on: {x}.",
   "Mit ausgeschaltet: {x}.": "Also switched off: {x}.",
+  "{x}: {n} Eintrag bleibt gespeichert.": {
+    "one": "{x}: {n} entry is kept.",
+    "other": "{x}: {n} entries are kept."
+  },
   "Schalte ein, was euer Verein nutzt; ausgeschaltete Module verschwinden aus dem Menü, ihre Daten bleiben erhalten. Welche Module zur Wahl stehen, gibt die Plattform-Verwaltung frei.": "Switch on what you use; switched-off modules disappear from the menu and their data is kept. The platform administration releases which modules are available.",
   "braucht {x}": "needs {x}",
   "von der Plattform nicht freigegeben": "not released by the platform",

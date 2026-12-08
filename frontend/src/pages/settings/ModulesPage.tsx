@@ -7,7 +7,7 @@ import { errorMessage, useLoad } from '../../components/forms.ts'
 import { confirmDialog } from '../../components/dialog.ts'
 import { Alert, Checkbox, LoadError, Loading } from '../../components/ui.tsx'
 import { useActiveOrg, useOrg } from '../../org/OrgContext.tsx'
-import { t } from '../../i18n/index.ts'
+import { t, tn } from '../../i18n/index.ts'
 import { NoAccessPage } from '../NoticePages.tsx'
 
 export function ModulesPage() {
@@ -59,6 +59,19 @@ export function ModulesPage() {
           ...(extraOff.length
             ? [t('Mit ausgeschaltet: {x}.', { x: extraOff.map(name).join(', ') })]
             : []),
+          ...Object.entries(preview.kept ?? {})
+            .filter(([, n]) => n > 0)
+            .map(([id, n]) =>
+              tn(
+                '{x}: {n} Eintrag bleibt gespeichert.',
+                '{x}: {n} Einträge bleiben gespeichert.',
+                n,
+                {
+                  x: name(id),
+                  n,
+                },
+              ),
+            ),
         ]
         if (
           !(await confirmDialog({

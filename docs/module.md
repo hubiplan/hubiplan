@@ -9,11 +9,16 @@ abschaltbar sind und welche eine neue Einheit bekommt.
   aus). Leer heißt für eine Fassung: wie eingeschaltet (`released_of`).
 - Die Einheit schaltet unter Einstellungen › Module (`/api/orgs/<id>/modules/`, Recht
   `settings.*`, `apply_enabled`) innerhalb der Freigabe ein und aus; `dry_run` zeigt vorher,
-  was mit ein- oder ausgeschaltet wird.
+  was mit ein- oder ausgeschaltet wird, und in `kept` je ausgeschaltetem Modul die Zahl der
+  Einträge, die erhalten bleiben (`module_counts`: Tabellen der Code-Bereiche mit Feld
+  `organization`, ohne Einstellungen).
 - **Zusatzfunktionen** (`EXTRAS`: Schalter eines Moduls ohne eigene Seiten, etwa Zählprotokoll,
-  DATEV, Rücklagen, SEPA, Wallet, Bankanbindung) stehen in derselben Antwort unter `extras` und werden mit
+  DATEV, Rücklagen, SEPA, Umsatzsteuer, Wallet, Bankanbindung, Kündigung im Mitgliederbereich,
+  Fahrtkosten, Vorschüsse, persönlicher Auslagenlink) stehen in derselben Antwort unter `extras` und werden mit
   `PATCH {extras: {id: bool}}` geschaltet, nur bei eingeschaltetem Modul. Es sind dieselben
-  Felder wie in den Einrichtungsseiten der Module.
+  Felder wie in den Einrichtungsseiten der Module. Jeder Schalter, der für die ganze Einheit
+  gilt, gehört hierher; bewusst nicht: Zu- und Absagen (je Termin) und Online-Bezahlung (braucht
+  einen eingerichteten Anbieter).
 - **Eingeschaltet** steht in `Organization.enabled_modules`. Abfragen im Code nutzen die
   Kennung aus dem Verzeichnis, für Untereinheiten `module_on(org, id)` (sie erben die Module
   ihres Vereins; Kasse, Rechnungen und Webseite führen sie selbst).
@@ -34,8 +39,20 @@ abschaltbar sind und welche eine neue Einheit bekommt.
   Rolle gespeichert.
 - **Pfade ohne eigenes Rollenrecht** (Mitgliederbereich, Ehrungen, Würden, Social Media) bindet
   `access/module_gate.py` (`gate`, `gate_names`, `needs_module`) an das Modul; sonst 404.
-- **Mitgliederbereich:** Modul `portal` und Schalter `member_portal_enabled` hält
-  `Organization.save` gleich (der Schalter bleibt eine Fassung lang für ältere Stände).
+- **Mitgliederbereich:** Es entscheidet nur das Modul `portal` (`module_on(org, "portal")`).
+  `member_portal_enabled` ist ein Spiegel, den `Organization.save` gleich hält (Exportdateien,
+  Rückweg); `tests/test_modulnamen.py` lässt ihn nur dort lesen.
+- **Code-Bereiche** (`apps` je Modul, `MODULE_OF_APP`): Ein Django-Bereich, der ganz einem
+  Modul gehört, steht dort. `tests/test_modul_bereiche.py` prüft: Bereiche gibt es und gehören
+  nur einem Modul; wer im Code auf einem Bereich aufbaut (`FACHMODULE_BAUT_AUF`), setzt dessen
+  Modul voraus (Ausnahmen mit Grund in `OHNE_VORAUSSETZUNG`). `tests/test_modul_aus_routen.py`
+  prüft, dass die GET-Pfade eines Moduls ohne das Modul nicht antworten. Ohne `apps` bleiben
+  Module, deren Code in einem gemeinsamen Bereich liegt.
+- **Kennungen, die leicht verwechselt werden:** `awards` ist „Ehrungen & Jubiläen“ (Code in
+  `members`, Ehrungen am Mitglied), nicht die Wanderpokale und Auszeichnungen im Wettbewerb
+  (`competitions/awards.py`, Modul `competitions`). `docs` liegt im Bereich `documents`,
+  `material` und `infrastructure` im Bereich `materials`, `mcp` in `mcpserver`, `api` in
+  `partnerapi`.
 - **Voraussetzungen** (`requires`, `requires_any`) nimmt das Backend beim Speichern mit
   (`with_requirements`).
 - **Chronik:** eigener Menüpunkt „Chronik“ (`/chronik`, Recht `chronicle.*`). Gespeichert wird

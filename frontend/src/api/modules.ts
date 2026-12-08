@@ -34,6 +34,8 @@ export interface OrgModule {
 export interface OrgModules {
   groups: { id: string; label: string; modules: OrgModule[] }[]
   changes?: { on: string[]; off: string[] }
+  /** Vorschau: Einträge je ausgeschaltetem Modul, die erhalten bleiben */
+  kept?: Record<string, number>
 }
 
 /** Vorlage beim Anlegen einer Einheit (wird nicht gespeichert) */

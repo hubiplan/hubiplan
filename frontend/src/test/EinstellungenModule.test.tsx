@@ -147,3 +147,36 @@ it('schaltet Zusatzfunktionen eingeschalteter Module', async () => {
   const saves = calls.filter((c) => c.key === `PATCH ${M}`)
   expect(JSON.parse(String(saves[0].init?.body))).toEqual({ extras: { cash_counts: true } })
 })
+
+it('zeigt vor dem Ausschalten, wie viele Einträge erhalten bleiben', async () => {
+  fakeApi({
+    [SESSION]: loggedIn,
+    'GET /api/me/organizations/': () => ({
+      status: 200,
+      body: [testOrg({ permissions: ['settings.view', 'settings.edit'] })],
+    }),
+    [`GET ${M}`]: () => ({ status: 200, body: { groups: groups(true) } }),
+    [`PATCH ${M}`]: (init) => {
+      const body = JSON.parse(String(init?.body))
+      return {
+        status: 200,
+        body: body.dry_run
+          ? { changes: { on: [], off: ['music'] }, kept: { music: 12 } }
+          : { changes: { on: [], off: ['music'] }, groups: groups(false) },
+      }
+    },
+  })
+  render(
+    <MemoryRouter initialEntries={['/einstellungen/module']}>
+      <AuthProvider>
+        <OrgProvider>
+          <App />
+        </OrgProvider>
+      </AuthProvider>
+    </MemoryRouter>,
+  )
+  const user = userEvent.setup()
+  await user.click(await screen.findByRole('checkbox', { name: /^Musik/ }))
+  const dialog = await screen.findByRole('alertdialog')
+  expect(within(dialog).getByText(/Musik: 12 Einträge bleiben gespeichert/)).toBeInTheDocument()
+})
