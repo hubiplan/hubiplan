@@ -19924,3 +19924,9 @@ msgstr "by sport"
 
 msgid "nur Endstand"
 msgstr "final score only"
+
+msgid "Heimspielstätte"
+msgstr "Home venue"
+
+msgid "Diese Anlage lässt sich nicht buchen."
+msgstr "This facility cannot be booked."

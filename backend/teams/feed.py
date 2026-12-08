@@ -36,7 +36,7 @@ from accounts.mfa import decrypt, encrypt
 from core.tenancy import rls_bypass, unit_context
 from events import external
 
-from . import matches, notify
+from . import home_games, matches, notify
 from .models import Match, MatchChange, Team
 
 log = logging.getLogger(__name__)
@@ -242,6 +242,7 @@ def _update(match: Match, item: external.Item) -> bool:
     event.save()
     match.version += 1
     match.save()
+    home_games.sync(match)
     if match.asked_at and event.starts_at > timezone.now():
         notify.later(match, "cancel" if "cancel" in kinds else "change")
     return True

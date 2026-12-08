@@ -22,6 +22,7 @@ from organizations.models import Department
 from qualifications.models import QualificationType
 from training.models import TrainingGroup
 
+from . import home_games
 from .models import STAFF, Team, TeamMember, TeamTraining
 
 # Eine Saison dauert höchstens so viele Tage
@@ -132,6 +133,8 @@ def clean_team(org, data, *, partial=False) -> dict:
             if kind is None:
                 raise ValidationError({"pass_kind": _("Unbekannte Qualifikation.")})
             out["pass_kind"] = kind
+    if not partial or "home_venue" in data:
+        out["home_venue"] = home_games.check_venue(org, data.get("home_venue"))
     if not partial or "department" in data:
         raw = data.get("department")
         if raw in (None, ""):
@@ -214,6 +217,7 @@ def update_team(team: Team, user, data) -> Team:
         raise exc
     before = snapshot(team)
     public_before = team.matches_public
+    venue_before = team.home_venue_id
     for key, value in clean_team(team.organization, data, partial=True).items():
         setattr(team, key, value)
     _check(team)
@@ -235,6 +239,8 @@ def update_team(team: Team, user, data) -> Team:
         from .matches import sync_visibility
 
         sync_visibility(team)
+    if team.home_venue_id != venue_before:
+        home_games.resync_team(team, user, drop=venue_before)
     return team
 
 
@@ -421,6 +427,8 @@ def team_data(team: Team, *, detail: bool = False) -> dict:
         "score_mode": team.score_mode,
         "score_mode_effective": _score_mode(team),
         "website": team.website,
+        # Halle oder Platz der Heimspiele (Buchung je Heimspiel, Modul „Belegung“)
+        "home_venue": team.home_venue_id,
         # Kalenderlink nie zurückgeben (kann einen Zugang enthalten), nur ob einer da ist
         "feed": {
             "set": bool(team.feed_url),

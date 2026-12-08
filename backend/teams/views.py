@@ -21,7 +21,7 @@ from organizations.models import Department
 from qualifications.models import QualificationType
 from training.models import TrainingGroup
 
-from . import access, services
+from . import access, home_games, services
 from .models import Team, TeamMember
 
 
@@ -84,8 +84,10 @@ class TeamListView(Base):
                 "score_modes": [
                     {"value": v, "label": str(label)} for v, label in Team.ScoreMode.choices
                 ],
+                "venues": home_games.venue_choices(self.org),
                 "can_edit": self.scope.can_edit,
                 "training_on": self.scope.training_on,
+                "bookings_on": home_games.available(self.org),
             }
         )
 

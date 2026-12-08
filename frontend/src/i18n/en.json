@@ -12068,5 +12068,10 @@
   "{n} Einsatz": {
     "one": "{n} appearance",
     "other": "{n} appearances"
-  }
+  },
+  "Heimspielstätte": "Home venue",
+  "Jedes kommende Heimspiel bucht diese Halle oder diesen Platz.": "Every upcoming home match books this hall or pitch.",
+  "{anlage} ist für das Spiel gebucht.": "{anlage} is booked for the match.",
+  "{anlage}: Buchung noch nicht bestätigt, bitte in der Belegung klären.": "{anlage}: booking not confirmed yet, please sort it out under Bookings.",
+  "{anlage}: Buchung storniert.": "{anlage}: booking cancelled."
 }

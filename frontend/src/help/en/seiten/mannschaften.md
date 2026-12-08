@@ -41,6 +41,19 @@ the squad and people allowed to see teams see it; with “Matches visible to all
 team, all members see it. The entry can only be changed on the match, not in the calendar. When a
 match is rescheduled or cancelled, HUBIplan tells the squad.
 
+## Hall or pitch for home matches
+
+With the Bookings module you choose a “Home venue” under **Edit**, that is the hall or pitch of
+the home matches. You can pick facilities whose booking calendar is switched on. Every upcoming
+home match then books this facility for the match time, including matches from the
+association's fixture list. If a match has no location, the home venue is shown there.
+
+If the match is rescheduled, the booking moves with it. If it is cancelled, deleted or turned
+into an away match, the booking is cancelled. If the facility is already taken at that time or
+needs approval, the match shows “booking not confirmed yet”; this is sorted out under
+**Bookings**. Other bookings for the same entry, such as the clubhouse for the party afterwards,
+stay as they are.
+
 ## Fixture list from the association
 
 Many association portals offer a calendar subscription per team, for example fussball.de,
