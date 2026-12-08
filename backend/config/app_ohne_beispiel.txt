@@ -327,6 +327,10 @@
 /api/portal/<zugang>/surveys/.surveys[].results.questions[].values.no.names[]
 /api/portal/<zugang>/tabs/.limit
 /api/portal/<zugang>/tabs/.open[].invoice
+/api/portal/<zugang>/teams/.teams[].department
+/api/portal/<zugang>/teams/.teams[].previous
+/api/portal/<zugang>/teams/.teams[].training_groups[]
+/api/portal/<zugang>/teams/.teams[].trainings[]
 /api/portal/<zugang>/todos/.items[].attachments[].deleted_at
 /api/portal/<zugang>/todos/.items[].attachments[].document
 /api/portal/<zugang>/todos/<id>/.attachments[].deleted_at

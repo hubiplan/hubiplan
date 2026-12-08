@@ -19684,3 +19684,156 @@ msgstr "View teams and squads"
 
 msgid "Mannschaften anlegen, Kader pflegen und die nächste Saison vorbereiten"
 msgstr "Create teams, maintain squads and prepare the next season"
+
+msgid "Bitte Datum und Uhrzeit angeben."
+msgstr "Please enter date and time."
+
+msgid "Bitte eine Uhrzeit wie 13:30 angeben."
+msgstr "Please enter a time such as 13:30."
+
+msgid "Bitte den Gegner angeben."
+msgstr "Please enter the opponent."
+
+msgid "Der Treffpunkt liegt nach dem Anpfiff."
+msgstr "The meeting time is after kick-off."
+
+msgid "Die Tabelle ist leer."
+msgstr "The table is empty."
+
+msgid "Es fehlen die Spalten „Datum“ und „Gegner“."
+msgstr "The columns “Datum” (date) and “Gegner” (opponent) are missing."
+
+msgid "Höchstens {n} Spiele auf einmal."
+msgstr "At most {n} matches at once."
+
+msgid "Zeile {n}: Datum oder Uhrzeit unlesbar."
+msgstr "Line {n}: date or time cannot be read."
+
+msgid "Zeile {n}: {fehler}"
+msgstr "Line {n}: {fehler}"
+
+msgid "Für dieses Spiel gibt es keine Antwort mehr."
+msgstr "Replies for this match are closed."
+
+msgid "Nur der Kader antwortet."
+msgstr "Only the squad replies."
+
+msgid "Ungültige Aufstellung."
+msgstr "Invalid line-up."
+
+msgid "Nominiert wird nur aus dem Kader."
+msgstr "Only squad members can be selected."
+
+msgid "Bitte zuerst nominieren."
+msgstr "Please select players first."
+
+msgid "Spiel: bitte zu- oder absagen"
+msgstr "Match: please reply"
+
+msgid "Erinnerung: bitte zu- oder absagen"
+msgstr "Reminder: please reply"
+
+msgid "Aufstellung bekanntgegeben"
+msgstr "Line-up announced"
+
+msgid "Spiel geändert"
+msgstr "Match changed"
+
+msgid "Spiel abgesagt"
+msgstr "Match cancelled"
+
+msgid "Treffpunkt {zeit}{ort}"
+msgstr "Meet at {zeit}{ort}"
+
+msgid "Antworten und Einzelheiten im Mitgliederbereich unter „Mannschaften“."
+msgstr "Replies and details in the member area under “Teams”."
+
+msgid "Die Tabelle ist zu groß."
+msgstr "The table is too large."
+
+msgid "Spiele für alle Mitglieder sichtbar"
+msgstr "Matches visible to all members"
+
+msgid "Abfrage Tage vorher"
+msgstr "Ask days before"
+
+msgid "Mindestzahl Spieler"
+msgstr "Minimum players"
+
+msgid "Dauer eines Spiels (Minuten)"
+msgstr "Match duration (minutes)"
+
+msgid "Spielberechtigung"
+msgstr "Player licence"
+
+msgid "Heimspiel"
+msgstr "Home match"
+
+msgid "Auswärtsspiel"
+msgstr "Away match"
+
+msgid "neutraler Ort"
+msgstr "neutral venue"
+
+msgid "Liga"
+msgstr "League"
+
+msgid "Pokal"
+msgstr "Cup"
+
+msgid "Freundschaftsspiel"
+msgstr "Friendly"
+
+msgid "Turnier"
+msgstr "Tournament"
+
+msgid "angesetzt"
+msgstr "scheduled"
+
+msgid "verlegt"
+msgstr "rescheduled"
+
+msgid "gespielt"
+msgstr "played"
+
+msgid "Gegner"
+msgstr "Opponent"
+
+msgid "Spielnummer"
+msgstr "Match number"
+
+msgid "Treffpunkt um"
+msgstr "Meet at"
+
+msgid "vielleicht"
+msgstr "maybe"
+
+msgid "selbst"
+msgstr "self"
+
+msgid "Trainer oder Betreuer"
+msgstr "coach or team manager"
+
+msgid "nominiert"
+msgstr "selected"
+
+msgid "Ersatz"
+msgstr "substitute"
+
+msgid "Startaufstellung"
+msgstr "Starting line-up"
+
+msgid "Bitte eine Zahl von {a} bis {b} angeben."
+msgstr "Please enter a number from {a} to {b}."
+
+msgid "nur Mannschaft"
+msgstr "team only"
+
+msgid "Unbekannte Sichtbarkeit."
+msgstr "Unknown visibility."
+
+#: portal start
+msgid "{n} Spiel wartet auf deine Zusage"
+msgid_plural "{n} Spiele warten auf deine Zusage"
+msgstr[0] "{n} match is waiting for your answer"
+msgstr[1] "{n} matches are waiting for your answer"

@@ -144,7 +144,13 @@ export function portalSections(entry: PortalEntry | null): PortalSection[] {
             label: t('Mannschaften'),
             tile: {
               title: t('Mannschaften'),
-              text: t('Kader und Trainingszeiten deiner Mannschaften'),
+              text: entry.teams_open
+                ? tn(
+                    '{n} Spiel wartet auf deine Zusage',
+                    '{n} Spiele warten auf deine Zusage',
+                    entry.teams_open,
+                  )
+                : t('Spiele, Kader und Trainingszeiten deiner Mannschaften'),
             },
           },
         ]

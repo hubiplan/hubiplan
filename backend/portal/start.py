@@ -140,6 +140,14 @@ def _todo(access, open_rsvps: int) -> list[dict]:
         ),
     )
     add(
+        "teams",
+        "teams",
+        lambda: member_views._teams_open(club, access),
+        lambda n: ngettext(
+            "{n} Spiel wartet auf deine Zusage", "{n} Spiele warten auf deine Zusage", n
+        ),
+    )
+    add(
         "pinboard",
         "pinboard",
         lambda: member_views._pinboard_new(club, access),

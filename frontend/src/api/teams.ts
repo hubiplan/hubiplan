@@ -46,6 +46,14 @@ export interface Team {
   players_count: number
   coaches: string[]
   training_groups: number[]
+  /** Spiele für alle Mitglieder sichtbar (sonst nur Kader) */
+  matches_public: boolean
+  /** Abfrage an den Kader so viele Tage vor dem Spiel */
+  ask_days: number
+  min_players: number | null
+  match_minutes: number
+  /** Qualifikation, die als Spielberechtigung gilt */
+  pass_kind: number | null
   version: number
   members?: TeamMemberRow[]
   trainings?: TeamTraining[]
@@ -64,6 +72,7 @@ export interface TeamOverview {
   training_groups: (TeamTraining & { season_end: string })[]
   genders: Choice[]
   roles: Choice[]
+  pass_kinds: { id: number; name: string }[]
   can_edit: boolean
   training_on: boolean
 }
@@ -81,6 +90,11 @@ export interface TeamInput {
   birth_year_from?: number | null
   birth_year_to?: number | null
   training_groups?: number[]
+  matches_public?: boolean
+  ask_days?: number | null
+  min_players?: number | null
+  match_minutes?: number | null
+  pass_kind?: number | null
   version?: number
 }
 
@@ -97,6 +111,108 @@ export interface Candidate {
   birth_year: number | null
   in_team: boolean
 }
+
+export type MatchAnswer = 'yes' | 'no' | 'maybe'
+export type MatchStatus = 'scheduled' | 'postponed' | 'cancelled' | 'played'
+
+export interface MatchSummary {
+  yes: number
+  maybe: number
+  no: number
+  open: number
+  players: number
+  min_players: number | null
+  /** Ampel gegen die Mindestzahl: green, yellow, red oder leer ohne Mindestzahl */
+  light: '' | 'green' | 'yellow' | 'red'
+}
+
+export interface MatchReplyRow {
+  membership: number
+  name: string
+  role: TeamRole
+  answer: '' | MatchAnswer
+  /** nur Verwaltung und Trainer */
+  note?: string
+  by?: 'self' | 'guardian' | 'staff'
+}
+
+export interface MatchSquadRow {
+  membership: number
+  name: string
+  status: 'nominated' | 'reserve'
+  starting: boolean
+  number: string
+  position: string
+}
+
+export interface Match {
+  id: number
+  team: { id: number; name: string }
+  title: string
+  opponent: string
+  venue: 'home' | 'away' | 'neutral'
+  kind: 'league' | 'cup' | 'friendly' | 'tournament'
+  number: string
+  status: MatchStatus
+  starts_at: string
+  ends_at: string
+  location: string
+  address: string
+  /** „HH:MM“ am Spieltag */
+  meeting_at: string | null
+  meeting_point: string
+  note: string
+  event: number
+  version: number
+  summary: MatchSummary
+  asked_at: string | null
+  squad_sent_at: string | null
+  /** Zu- und Absagen noch möglich */
+  open: boolean
+  replies: MatchReplyRow[]
+  squad: MatchSquadRow[]
+  /** Mitgliederbereich: eigene Antwort (auch für das Kind) */
+  my_reply?: { answer: MatchAnswer; note: string; by: string } | null
+  /** Verwaltung und Trainer: Kaderpersonen ohne gültige Spielberechtigung */
+  pass_missing?: number[]
+  /** Mitgliederbereich: Trainer der Mannschaft */
+  can_manage?: boolean
+}
+
+export interface MatchChoices {
+  venues: Choice[]
+  kinds: Choice[]
+  statuses: Choice[]
+  answers: Choice[]
+  squad_statuses: Choice[]
+}
+
+export interface MatchList extends MatchChoices {
+  matches: Match[]
+}
+
+export interface MatchInput {
+  opponent?: string
+  venue?: string
+  kind?: string
+  number?: string
+  status?: string
+  starts_at?: string
+  location?: string
+  address?: string
+  meeting_at?: string
+  meeting_point?: string
+  note?: string
+  version?: number
+}
+
+export interface ReplyInput {
+  answer: '' | MatchAnswer
+  note?: string
+  membership?: number
+}
+
+export type SquadInput = Omit<MatchSquadRow, 'name'>[]
 
 export type NextSeasonPlayers = 'keep' | 'birth_year' | 'none'
 
@@ -126,6 +242,22 @@ export const teamsApi = {
       season_end?: string
     },
   ) => api.post<{ teams: Team[] }>(`${base(org)}next-season/`, data),
+  matches: (org: number, team: number, past = false) =>
+    api.get<MatchList>(`${base(org)}${team}/matches/${past ? '?vergangen=1' : ''}`),
+  createMatch: (org: number, team: number, data: MatchInput) =>
+    api.post<Match>(`${base(org)}${team}/matches/`, data),
+  importMatches: (org: number, team: number, text: string) =>
+    api.post<{ created: number }>(`${base(org)}${team}/matches/import/`, { text }),
+  match: (org: number, id: number) => api.get<Match>(`${base(org)}matches/${id}/`),
+  updateMatch: (org: number, id: number, data: MatchInput) =>
+    api.patch<Match>(`${base(org)}matches/${id}/`, data),
+  removeMatch: (org: number, id: number) => api.del(`${base(org)}matches/${id}/`),
+  reply: (org: number, id: number, data: ReplyInput) =>
+    api.post<Match>(`${base(org)}matches/${id}/replies/`, data),
+  setSquad: (org: number, id: number, squad: SquadInput) =>
+    api.put<Match>(`${base(org)}matches/${id}/squad/`, { squad }),
+  publishSquad: (org: number, id: number) =>
+    api.post<Match>(`${base(org)}matches/${id}/squad/publish/`, {}),
 }
 
 // --- Mitgliederbereich ---
@@ -136,12 +268,14 @@ export interface PortalTeam extends Team {
   /** Trainer, Co-Trainer und Betreuer pflegen den Kader */
   can_manage: boolean
   roles: Choice[]
+  next_matches: Match[]
 }
 
 const portalBase = (access: number) => `/portal/${access}/teams/`
 
 export const portalTeamsApi = {
-  list: (access: number) => api.get<{ teams: PortalTeam[] }>(portalBase(access)),
+  list: (access: number) =>
+    api.get<{ teams: PortalTeam[]; guardian: boolean } & MatchChoices>(portalBase(access)),
   candidates: (access: number, id: number, q: string) =>
     api.get<{ members: Candidate[] }>(
       `${portalBase(access)}${id}/candidates/?q=${encodeURIComponent(q)}`,
@@ -152,4 +286,22 @@ export const portalTeamsApi = {
     api.patch<PortalTeam>(`${portalBase(access)}${id}/members/${member}/`, data),
   removeMember: (access: number, id: number, member: number) =>
     api.delWith<PortalTeam>(`${portalBase(access)}${id}/members/${member}/`, {}),
+  matches: (access: number, team: number, past = false) =>
+    api.get<MatchList & { can_manage: boolean }>(
+      `${portalBase(access)}${team}/matches/${past ? '?vergangen=1' : ''}`,
+    ),
+  createMatch: (access: number, team: number, data: MatchInput) =>
+    api.post<Match>(`${portalBase(access)}${team}/matches/`, data),
+  importMatches: (access: number, team: number, text: string) =>
+    api.post<{ created: number }>(`${portalBase(access)}${team}/matches/import/`, { text }),
+  match: (access: number, id: number) => api.get<Match>(`${portalBase(access)}matches/${id}/`),
+  updateMatch: (access: number, id: number, data: MatchInput) =>
+    api.patch<Match>(`${portalBase(access)}matches/${id}/`, data),
+  removeMatch: (access: number, id: number) => api.del(`${portalBase(access)}matches/${id}/`),
+  reply: (access: number, id: number, data: ReplyInput) =>
+    api.post<Match>(`${portalBase(access)}matches/${id}/reply/`, data),
+  setSquad: (access: number, id: number, squad: SquadInput) =>
+    api.put<Match>(`${portalBase(access)}matches/${id}/squad/`, { squad }),
+  publishSquad: (access: number, id: number) =>
+    api.post<Match>(`${portalBase(access)}matches/${id}/squad/publish/`, {}),
 }

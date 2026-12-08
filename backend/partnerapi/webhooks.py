@@ -204,7 +204,8 @@ def _object_ref(access, event, kind, object_id, visibility, department_id) -> st
             known = refs.existing(access.organization, refs.MEMBER, object_id)
             return str(known) if known else ""
         return str(refs.public_ids(access.organization, refs.MEMBER, [object_id])[object_id])
-    if visibility == "board":
+    # „nur Vorstand“ und „nur Mannschaft“ gehen nie hinaus
+    if visibility not in ("public", "members"):
         return ""
     if visibility == "members" and sc.EVENTS_MEMBERS not in granted:
         return ""

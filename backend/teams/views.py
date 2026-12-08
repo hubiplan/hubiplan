@@ -18,6 +18,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from organizations.models import Department
+from qualifications.models import QualificationType
 from training.models import TrainingGroup
 
 from . import access, services
@@ -70,6 +71,12 @@ class TeamListView(Base):
                 "genders": [{"value": v, "label": str(label)} for v, label in Team.Gender.choices],
                 "roles": [
                     {"value": v, "label": str(label)} for v, label in TeamMember.Role.choices
+                ],
+                "pass_kinds": [
+                    {"id": q.pk, "name": q.name}
+                    for q in QualificationType.objects.filter(
+                        organization=self.org, is_archived=False
+                    ).order_by("sort_order", "name")
                 ],
                 "can_edit": self.scope.can_edit,
                 "training_on": self.scope.training_on,

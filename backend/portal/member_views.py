@@ -20,6 +20,7 @@ from organizations.imprint import ensure as ensure_imprint
 from organizations.terms import department_terms
 from organizations.theme import effective_theme
 from tabs.services import balance as tab_balance
+from teams.matches import open_matches
 from teams.services import teams_of
 
 from . import cancellation, services
@@ -94,9 +95,17 @@ def _teams_enabled(club, access) -> bool:
     """Menüpunkt „Mannschaften“: Modul an und das Mitglied steht in einem Kader."""
     if "teams" not in (club.enabled_modules or []) or not access.membership_id:
         return False
-    if access.contact_person_id is not None:
+    # Erziehungsberechtigte sehen die Mannschaften des Kindes, andere Ansprechpartner nichts
+    if access.contact_person_id is not None and not access.contact_person.is_guardian:
         return False
     return teams_of([access.membership_id]).exists()
+
+
+def _teams_open(club, access) -> int:
+    """Spiele mit laufender Abfrage, auf die das Mitglied noch nicht geantwortet hat."""
+    if not _teams_enabled(club, access):
+        return 0
+    return len(open_matches(access.membership_id))
 
 
 def _tab_balance(club, access) -> str | None:
@@ -170,6 +179,7 @@ def portal_summary(access: PortalAccess) -> dict:
             "tabs_balance": _tab_balance(club, access),
             # Mannschaften: Menüpunkt, wenn das Mitglied in einem Kader steht
             "teams_enabled": _teams_enabled(club, access),
+            "teams_open": _teams_open(club, access),
             "meetings_enabled": "meetings" in (club.enabled_modules or []),
             # Auslagen erstatten: Menüpunkt und offene Rückfragen der Kasse
             "expenses_enabled": _expenses_enabled(access),

@@ -40,6 +40,16 @@ DEFAULT_CATEGORIES = (
 )
 
 
+# Weitere Sichtbarkeiten aus Bereichen, die auf dem Kalender aufbauen (z. B. Spiele „nur
+# Mannschaft“ für den Kader): je eine Funktion Viewer → Q, angemeldet in ``AppConfig.ready``
+_EXTRA_VISIBLE: list = []
+
+
+def register_visibility(extra) -> None:
+    if extra not in _EXTRA_VISIBLE:
+        _EXTRA_VISIBLE.append(extra)
+
+
 def module_on(org: Organization | None) -> bool:
     return bool(org) and MODULE in (org.enabled_modules or [])
 
@@ -245,6 +255,8 @@ class Viewer:
                 department__isnull=True,
                 visibility__in=SHARED,
             ) & up("organization")
+        for extra in _EXTRA_VISIBLE:
+            q |= extra(self)
         if fed is not None:
             q |= _shared_of(fed) & down("organization")
         # Verbund: übermittelte Termine der fernen Einheit darüber (sie hat schon
@@ -270,12 +282,13 @@ class Viewer:
         return event.department_id == self.department.pk
 
     def can_edit(self, event: Event) -> bool:
-        # Termine aus dem Verbund pflegt ihre Heimat-Instanz
+        # Termine aus dem Verbund pflegt ihre Heimat-Instanz, Spiele die Mannschaft
         return (
             self.can_manage
             and self.kind in ("org", "department")
             and self.owns(event)
             and not event.remote_uid
+            and not event.managed_by
         )
 
     def response_scope(self, event: Event) -> str | int | None:

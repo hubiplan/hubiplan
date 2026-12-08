@@ -1,5 +1,6 @@
 // Mannschaft anlegen oder ändern: Bezeichnung, Sportart, Altersklasse, Liga, Saison, Jahrgänge,
-// Abteilung und Trainingsgruppen.
+// Abteilung und Trainingsgruppen; für Spiele Sichtbarkeit, Abfrage, Mindestzahl, Spieldauer und
+// Spielberechtigung.
 import { useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/client.ts'
 import { teamsApi } from '../../api/teams.ts'
@@ -47,6 +48,11 @@ export function TeamForm({
   )
   const [toYear, setToYear] = useState(team?.birth_year_to ? String(team.birth_year_to) : '')
   const [groups, setGroups] = useState<number[]>(team?.training_groups ?? [])
+  const [matchesPublic, setMatchesPublic] = useState(team?.matches_public ?? false)
+  const [askDays, setAskDays] = useState(String(team?.ask_days ?? 10))
+  const [minPlayers, setMinPlayers] = useState(team?.min_players ? String(team.min_players) : '')
+  const [minutes, setMinutes] = useState(String(team?.match_minutes ?? 120))
+  const [passKind, setPassKind] = useState(team?.pass_kind ? String(team.pass_kind) : '')
   const [fields, setFields] = useState<Record<string, string>>({})
   const [problem, setProblem] = useState('')
   const [busy, setBusy] = useState(false)
@@ -71,6 +77,11 @@ export function TeamForm({
       birth_year_from: year(fromYear),
       birth_year_to: year(toYear),
       training_groups: groups,
+      matches_public: matchesPublic,
+      ask_days: year(askDays),
+      min_players: year(minPlayers),
+      match_minutes: year(minutes),
+      pass_kind: passKind ? Number(passKind) : null,
     }
     try {
       const saved = team
@@ -224,6 +235,61 @@ export function TeamForm({
             {fields.training_groups && <p className="field-error">{fields.training_groups}</p>}
           </fieldset>
         )}
+        <fieldset className="stack-sm">
+          <legend>{t('Spiele')}</legend>
+          <Checkbox
+            label={t('Spiele für alle Mitglieder sichtbar')}
+            hint={t('sonst nur für den Kader')}
+            checked={matchesPublic}
+            onChange={setMatchesPublic}
+          />
+          <div className="grid-2">
+            <Field
+              label={t('Abfrage Tage vorher')}
+              value={askDays}
+              onChange={(e) => setAskDays(e.target.value)}
+              error={fields.ask_days}
+              inputMode="numeric"
+              maxLength={2}
+              hint={t('So viele Tage vor dem Spiel fragt HUBIplan den Kader nach Zu- und Absagen.')}
+            />
+            <Field
+              label={t('Mindestzahl Spieler')}
+              value={minPlayers}
+              onChange={(e) => setMinPlayers(e.target.value)}
+              error={fields.min_players}
+              inputMode="numeric"
+              maxLength={2}
+              hint={t('Für die Ampel bei den Zusagen.')}
+            />
+          </div>
+          <div className="grid-2">
+            <Field
+              label={t('Dauer eines Spiels (Minuten)')}
+              value={minutes}
+              onChange={(e) => setMinutes(e.target.value)}
+              error={fields.match_minutes}
+              inputMode="numeric"
+              maxLength={3}
+            />
+            {data.pass_kinds.length > 0 && (
+              <SelectField
+                label={t('Spielberechtigung')}
+                value={passKind}
+                onChange={(e) => setPassKind(e.target.value)}
+                error={fields.pass_kind}
+                hint={t('Qualifikation, die bei der Nominierung geprüft wird.')}
+              >
+                <option value="">{t('keine')}</option>
+                {data.pass_kinds.map((q) => (
+                  <option key={q.id} value={q.id}>
+                    {q.name}
+                  </option>
+                ))}
+              </SelectField>
+            )}
+          </div>
+        </fieldset>
         {problem && <Alert kind="error">{problem}</Alert>}
         <div className="button-row">
           <button type="submit" className="button button-primary" disabled={busy}>

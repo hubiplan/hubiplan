@@ -7,8 +7,10 @@ class TeamsConfig(AppConfig):
     verbose_name = "Mannschaften"
 
     def ready(self):
-        # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen)
-        from . import auskunft, loeschung
+        # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, Termine „nur Mannschaft“
+        # im Kalender des Kaders)
+        from . import auskunft, loeschung, matches
 
         auskunft.register()
         loeschung.register()
+        matches.register()

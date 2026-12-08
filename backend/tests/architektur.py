@@ -166,6 +166,7 @@ FACHMODULE_BAUT_AUF = {
     ("onlinepay", "billing"): "Online-Bezahlung begleicht Rechnungen",
     ("tabs", "billing"): "das Verzehrkonto wird per Rechnung abgerechnet",
     ("teams", "training"): "eine Mannschaft trainiert in Trainingsgruppen",
+    ("teams", "events"): "ein Spiel ist ein Termin",
     ("circulars", "events"): "Rundschreiben laden zu Terminen ein",
     ("meetings", "events"): "eine Versammlung ist ein Termin",
     ("memberaccess", "members"): "ein Zugang gehört zu einer Mitgliedschaft",

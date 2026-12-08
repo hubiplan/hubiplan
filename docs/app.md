@@ -539,6 +539,19 @@ höchstens 200 Treffer. Rechte wie im Browser (`partners.view`, `finance.view` o
   `limit` oder `null`, `open` mit den offenen Strichen `day`, `name`, `price`, `quantity`,
   `total`, `event_title`, und `invoices` mit `number`, `date`, `subject`, `total`).
   `tabs_enabled` und `tabs_balance` (offener Betrag) stehen in `portal`.
+- Mannschaften (Modul `teams`, siehe [mannschaften.md](mannschaften.md)) im Mitgliederbereich,
+  auch mit dem Geräteschlüssel und für Erziehungsberechtigte über den Zugang des Kindes:
+  `GET /api/portal/<Zugang>/teams/` (`teams` mit Kader, Trainingszeiten, `can_manage` und
+  `next_matches`, dazu `guardian` und die Auswahllisten `venues`, `kinds`, `statuses`,
+  `answers`, `squad_statuses`), `GET …/teams/<id>/matches/` (`?vergangen=1` gespielte),
+  `GET …/teams/matches/<Spiel>/` (Anpfiff, Ort, Treffpunkt, `summary` mit Ampel `light`,
+  `replies`, `squad` erst nach der Bekanntgabe, `my_reply`, `open`), `POST …/reply/` mit
+  `answer` (`yes`, `no`, `maybe` oder leer zum Zurücknehmen) und `note`. Trainer
+  (`can_manage`) legen Spiele an (`POST …/teams/<id>/matches/`), ändern sie (`PATCH`), tragen
+  mit `membership` Antworten für andere ein, setzen die Aufstellung (`PUT …/squad/` mit `squad`)
+  und geben sie bekannt (`POST …/squad/publish/`); sie sehen `pass_missing`. `teams_enabled`
+  und `teams_open` (Spiele mit laufender Abfrage ohne eigene Antwort) stehen in `portal`.
+  Abfrage, Erinnerung, Aufstellung und Verlegung kommen als Push vom Typ `info`.
 - Auslagen (Modul `expenses`, siehe [auslagen.md](auslagen.md)) im Mitgliederbereich, auch mit
   dem Geräteschlüssel: `GET /api/portal/<Zugang>/expenses/` (`claims`, `options` mit
   vorbelegter Bankverbindung), `POST …/expenses/` mehrteilig mit `Idempotency-Key` (Felder,

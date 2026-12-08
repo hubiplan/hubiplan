@@ -4,7 +4,8 @@ titel: Mannschaften
 modul: teams
 rechte: [teams.view, teams.edit]
 routen: [/mannschaften]
-stichworte: [Mannschaft, Team, Kader, Saison, Trainer, Spieler, Rückennummer, Jugend, Jahrgang]
+stichworte:
+  [Mannschaft, Team, Kader, Saison, Trainer, Spieler, Spiel, Zusage, Aufstellung, Jahrgang]
 ---
 
 Unter **Mannschaften** führst du die Mannschaften des Vereins je Saison, etwa „1. Herren“ oder
@@ -28,6 +29,35 @@ Ein Mitglied kann in mehreren Mannschaften stehen.
 Trainer, Co-Trainer und Betreuer pflegen den Kader ihrer Mannschaft auch selbst unter „Mein
 Bereich › Mannschaften“, ohne dafür ein Recht in der Verwaltung zu brauchen. Spieler sehen dort
 ihre Mannschaft, die Trainingszeiten und die Namen im Kader.
+
+## Spiele
+
+Unter **Spiele** stehen die kommenden und die gespielten Spiele der Mannschaft. Mit
+**Neues Spiel** trägst du Gegner, Anpfiff, Heim oder auswärts, Spielort und Treffpunkt ein. Mit
+**Spiele aus Tabelle** übernimmst du einen Spielplan als Tabelle (CSV) mit den Spalten Datum,
+Uhrzeit, Gegner, Heim/Auswärts, Ort, Anschrift, Art und Spielnummer; nötig sind Datum und Gegner.
+
+Jedes Spiel steht als Termin im Kalender. Den Termin sehen nur der Kader, die
+Erziehungsberechtigten der Kinder im Kader und wer Mannschaften sehen darf; mit „Spiele für alle
+Mitglieder sichtbar“ an der Mannschaft sehen ihn alle Mitglieder. Ändern lässt sich der Termin
+nur am Spiel, nicht im Kalender. Ein verlegtes oder abgesagtes Spiel meldet HUBIplan dem Kader.
+
+## Zu- und Absagen
+
+Zu „Abfrage Tage vorher“ fragt HUBIplan den Kader per App oder E-Mail, ob er kommt. Für Kinder
+antworten die Erziehungsberechtigten mit ihrem Zugang. Zwei Tage vor dem Spiel erinnert HUBIplan
+alle Spieler, die noch nicht geantwortet haben. Im Spiel siehst du die Antworten mit Bemerkung
+und kannst eine Antwort selbst eintragen, etwa nach einem Anruf. Mit einer „Mindestzahl
+Spieler“ zeigt eine Ampel, ob die Zusagen reichen.
+
+## Nominierung und Aufstellung
+
+Im Spiel wählst du unter **Nominierung und Aufstellung** die Spieler, je als nominiert oder
+Ersatz, die Startaufstellung, Rückennummer und Position, und klickst auf
+**Aufstellung übernehmen**. Erst mit **Aufstellung bekanntgeben** sieht der Kader sie und bekommt
+eine Nachricht. Ist an der Mannschaft eine Spielberechtigung gewählt, etwa die Qualifikation
+„Spielerpass“, steht bei Spielern ohne gültigen Eintrag ein Hinweis. Nominieren lassen sie sich
+trotzdem.
 
 ## Nächste Saison vorbereiten
 
