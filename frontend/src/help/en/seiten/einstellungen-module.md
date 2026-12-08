@@ -7,7 +7,7 @@ siehe: [guide.module_toggle]
 stichworte: [Modul, Funktion, einschalten, ausschalten, Menü, Freigabe, Zusatzfunktion]
 ---
 
-Here you switch on yourselves what your club uses. A switched-off module disappears from the menu; its data and the rights of roles are kept and come back when you switch it on again. Public parts go offline in the meantime.
+Here you switch on yourselves what your club uses. A switched-off module disappears from the menu; its data and the rights of roles are kept and come back when you switch it on again. Public parts go offline in the meantime. Before switching off, HUBIplan shows how many entries of a module are kept.
 
 You can only choose from the modules the platform administration has released; others do not appear here at all. A switched-on module the platform no longer releases stays visible, marked “not released by the platform”, so you can switch it off. If a module needs another one, that one is switched on as well; if you switch off a requirement, the dependent modules go too. Before every change a confirmation shows what changes.
 

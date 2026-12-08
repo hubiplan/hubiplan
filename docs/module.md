@@ -9,7 +9,9 @@ abschaltbar sind und welche eine neue Einheit bekommt.
   aus). Leer heißt für eine Fassung: wie eingeschaltet (`released_of`).
 - Die Einheit schaltet unter Einstellungen › Module (`/api/orgs/<id>/modules/`, Recht
   `settings.*`, `apply_enabled`) innerhalb der Freigabe ein und aus; `dry_run` zeigt vorher,
-  was mit ein- oder ausgeschaltet wird.
+  was mit ein- oder ausgeschaltet wird, und in `kept` je ausgeschaltetem Modul die Zahl der
+  Einträge, die erhalten bleiben (`module_counts`: Tabellen der Code-Bereiche mit Feld
+  `organization`, ohne Einstellungen).
 - **Zusatzfunktionen** (`EXTRAS`: Schalter eines Moduls ohne eigene Seiten, etwa Zählprotokoll,
   DATEV, Rücklagen, SEPA, Umsatzsteuer, Wallet, Bankanbindung, Kündigung im Mitgliederbereich,
   Fahrtkosten, Vorschüsse, persönlicher Auslagenlink) stehen in derselben Antwort unter `extras` und werden mit

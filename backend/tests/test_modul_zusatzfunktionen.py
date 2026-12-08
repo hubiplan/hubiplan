@@ -82,3 +82,35 @@ def test_alle_schalter_der_einheit_stehen_im_verzeichnis(orgs, board_a, api):
     assert BillingSettings.objects.get(organization=org).vat_enabled
     cfg = ExpenseSettings.objects.get(organization=org)
     assert cfg.advances_enabled and not cfg.mileage_enabled
+
+
+def test_vorschau_zaehlt_eintraege_beim_ausschalten(orgs, board_a, api):
+    """T9: Vor dem Ausschalten zeigt die Vorschau, wie viele Einträge erhalten bleiben."""
+    from events.models import Event
+
+    org = orgs["a"]
+    org.enabled_modules = ["members", "events", "todos"]
+    org.released_modules = list(org.enabled_modules)
+    org.save()
+    Event.objects.create(
+        organization=org,
+        title="Probe",
+        starts_at="2027-03-01T18:00:00Z",
+        ends_at="2027-03-01T20:00:00Z",
+    )
+    Event.objects.create(
+        organization=org,
+        title="Fest",
+        starts_at="2027-06-01T12:00:00Z",
+        ends_at="2027-06-01T22:00:00Z",
+    )
+    c = api(board_a)
+    resp = c.patch(
+        f"/api/orgs/{org.pk}/modules/", {"enabled": ["members", "todos"], "dry_run": True}, JSON
+    )
+    assert resp.status_code == 200, resp.content
+    data = resp.json()
+    assert "events" in data["changes"]["off"]
+    assert data["kept"]["events"] == 2
+    org.refresh_from_db()
+    assert "events" in org.enabled_modules

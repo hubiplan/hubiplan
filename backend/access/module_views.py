@@ -25,6 +25,7 @@ from .modules import (
     apply_enabled,
     extra_available,
     extra_on,
+    module_counts,
     released_of,
     set_extra,
 )
@@ -98,7 +99,8 @@ class OrgModulesView(OrgScopedMixin, APIView):
         changes = {"on": sorted(after - before), "off": sorted(before - after)}
         if request.data.get("dry_run"):
             org.refresh_from_db()
-            return Response({"changes": changes})
+            # Vorschau: wie viele Einträge die ausgeschalteten Module haben (bleiben erhalten)
+            return Response({"changes": changes, "kept": module_counts(org, changes["off"])})
         if after != before:
             record(
                 org,

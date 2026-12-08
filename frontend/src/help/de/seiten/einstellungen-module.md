@@ -7,7 +7,7 @@ siehe: [guide.module_toggle]
 stichworte: [Modul, Funktion, einschalten, ausschalten, Menü, Freigabe, Zusatzfunktion]
 ---
 
-Hier schaltest du selbst ein, was euer Verein nutzt. Ein ausgeschaltetes Modul verschwindet aus dem Menü; seine Daten und die Rechte der Rollen bleiben erhalten und sind nach dem Wiedereinschalten wieder da. Öffentliche Teile gehen solange offline.
+Hier schaltest du selbst ein, was euer Verein nutzt. Ein ausgeschaltetes Modul verschwindet aus dem Menü; seine Daten und die Rechte der Rollen bleiben erhalten und sind nach dem Wiedereinschalten wieder da. Öffentliche Teile gehen solange offline. Vor dem Ausschalten zeigt HUBIplan, wie viele Einträge eines Moduls gespeichert bleiben.
 
 Zur Wahl stehen nur die Module, die die Plattform-Verwaltung freigegeben hat; andere erscheinen hier gar nicht. Ein eingeschaltetes Modul, das die Plattform nicht mehr freigibt, bleibt mit „von der Plattform nicht freigegeben“ sichtbar, damit du es ausschalten kannst. Braucht ein Modul ein anderes, wird dieses mit eingeschaltet; schaltest du eine Voraussetzung aus, gehen die abhängigen Module mit. Vor jeder Änderung zeigt eine Rückfrage, was sich ändert.
 
