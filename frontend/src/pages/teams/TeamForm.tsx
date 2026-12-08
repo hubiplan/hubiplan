@@ -55,6 +55,10 @@ export function TeamForm({
   const [passKind, setPassKind] = useState(team?.pass_kind ? String(team.pass_kind) : '')
   const [scoreMode, setScoreMode] = useState<ScoreMode>(team?.score_mode ?? 'auto')
   const [website, setWebsite] = useState(team?.website ?? false)
+  // Nur eine noch buchbare Anlage vorbelegen (gelöschte oder abgeschaltete fallen weg)
+  const [venue, setVenue] = useState(
+    data.venues.some((v) => v.id === team?.home_venue) ? String(team?.home_venue) : '',
+  )
   // Kalenderlink: der Server gibt ihn nie zurück; leer lassen behält den hinterlegten
   const [feedUrl, setFeedUrl] = useState('')
   const [feedRemove, setFeedRemove] = useState(false)
@@ -91,6 +95,8 @@ export function TeamForm({
       feed_portal: feedPortal,
       score_mode: scoreMode,
       website,
+      // Ohne Modul Belegung bleibt die hinterlegte Heimspielstätte, wie sie ist
+      ...(data.bookings_on ? { home_venue: venue ? Number(venue) : null } : {}),
     }
     if (feedUrl.trim()) input.feed_url = feedUrl.trim()
     else if (feedRemove) input.feed_url = ''
@@ -295,6 +301,22 @@ export function TeamForm({
                 {data.pass_kinds.map((q) => (
                   <option key={q.id} value={q.id}>
                     {q.name}
+                  </option>
+                ))}
+              </SelectField>
+            )}
+            {data.venues.length > 0 && (
+              <SelectField
+                label={t('Heimspielstätte')}
+                value={venue}
+                onChange={(e) => setVenue(e.target.value)}
+                error={fields.home_venue}
+                hint={t('Jedes kommende Heimspiel bucht diese Halle oder diesen Platz.')}
+              >
+                <option value="">{t('keine')}</option>
+                {data.venues.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {v.name}
                   </option>
                 ))}
               </SelectField>

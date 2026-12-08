@@ -62,6 +62,8 @@ export interface Team {
   score_mode_effective: Exclude<ScoreMode, 'auto'>
   /** Auf der Webseite zeigen (Abschnitte „Mannschaft“ und „Spiele am Wochenende“) */
   website: boolean
+  /** Verwaltung: Halle oder Platz der Heimspiele (jedes Heimspiel bucht sie) */
+  home_venue?: number | null
   version: number
   members?: TeamMemberRow[]
   trainings?: TeamTraining[]
@@ -145,8 +147,11 @@ export interface TeamOverview {
   pass_kinds: { id: number; name: string }[]
   feed_portals: Choice[]
   score_modes: Choice[]
+  /** Anlagen mit Buchungskalender als Heimspielstätte (nur mit Modul Belegung) */
+  venues: { id: number; name: string }[]
   can_edit: boolean
   training_on: boolean
+  bookings_on: boolean
 }
 
 export interface TeamInput {
@@ -169,6 +174,7 @@ export interface TeamInput {
   pass_kind?: number | null
   score_mode?: ScoreMode
   website?: boolean
+  home_venue?: number | null
   /** neuer Kalenderlink; leer entfernt ihn */
   feed_url?: string
   feed_portal?: string
@@ -263,6 +269,16 @@ export interface Match {
   scorers: MatchScorer[]
   /** Ergebnisart der Mannschaft (nach Sportart aufgelöst) */
   score_mode: Exclude<ScoreMode, 'auto'>
+  /** Verwaltung: Buchung der Heimspielstätte (nur Heimspiele mit Heimspielstätte) */
+  booking?: MatchBooking | null
+}
+
+export interface MatchBooking {
+  id: number
+  /** Bezeichnung der Halle oder des Platzes */
+  item: string
+  /** gebucht, noch zu klären (belegt oder Freigabe offen), storniert */
+  state: 'booked' | 'pending' | 'cancelled'
 }
 
 export interface MatchChoices {

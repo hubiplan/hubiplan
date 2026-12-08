@@ -45,7 +45,7 @@ class MatchListView(Base):
             rows = rows.reverse()
         return Response(
             {
-                "matches": [matches.match_data(m, staff=True) for m in rows[:200]],
+                "matches": [matches.match_data(m, staff=True, booking=True) for m in rows[:200]],
                 **matches.choices(),
                 "can_edit": self.scope.can_edit,
             }
@@ -54,7 +54,9 @@ class MatchListView(Base):
     def post(self, request, pk, **kwargs):
         access.require_edit(self.scope)
         match = matches.create_match(self.team(pk), request.user, request.data)
-        return Response(matches.match_data(match_of(self.org, match.pk), staff=True), status=201)
+        return Response(
+            matches.match_data(match_of(self.org, match.pk), staff=True, booking=True), status=201
+        )
 
 
 class MatchImportView(Base):
@@ -75,12 +77,12 @@ class FeedSyncView(Base):
 
 class MatchDetailView(Base):
     def get(self, request, match, **kwargs):
-        return Response(matches.match_data(match_of(self.org, match), staff=True))
+        return Response(matches.match_data(match_of(self.org, match), staff=True, booking=True))
 
     def patch(self, request, match, **kwargs):
         access.require_edit(self.scope)
         matches.update_match(match_of(self.org, match), request.user, request.data)
-        return Response(matches.match_data(match_of(self.org, match), staff=True))
+        return Response(matches.match_data(match_of(self.org, match), staff=True, booking=True))
 
     def delete(self, request, match, **kwargs):
         access.require_edit(self.scope)
@@ -97,28 +99,28 @@ class MatchReplyView(Base):
         except (TypeError, ValueError):
             raise ValidationError({"membership": _("Bitte ein Mitglied wählen.")}) from None
         matches.set_reply(found, membership_id, request.data, by=MatchReply.By.STAFF)
-        return Response(matches.match_data(match_of(self.org, match), staff=True))
+        return Response(matches.match_data(match_of(self.org, match), staff=True, booking=True))
 
 
 class MatchSquadView(Base):
     def put(self, request, match, **kwargs):
         access.require_edit(self.scope)
         matches.set_squad(match_of(self.org, match), request.user, request.data.get("squad"))
-        return Response(matches.match_data(match_of(self.org, match), staff=True))
+        return Response(matches.match_data(match_of(self.org, match), staff=True, booking=True))
 
 
 class MatchPublishView(Base):
     def post(self, request, match, **kwargs):
         access.require_edit(self.scope)
         matches.publish_squad(match_of(self.org, match), request.user)
-        return Response(matches.match_data(match_of(self.org, match), staff=True))
+        return Response(matches.match_data(match_of(self.org, match), staff=True, booking=True))
 
 
 class MatchResultView(Base):
     def put(self, request, match, **kwargs):
         access.require_edit(self.scope)
         results.set_result(match_of(self.org, match), request.user, request.data)
-        return Response(matches.match_data(match_of(self.org, match), staff=True))
+        return Response(matches.match_data(match_of(self.org, match), staff=True, booking=True))
 
 
 class StatsView(Base):

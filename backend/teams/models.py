@@ -33,6 +33,11 @@ Stufe 4 (Ergebnisse):
   (``Team.score_mode``, „automatisch“ nach ``sport``; ``teams/results.py``).
 - ``MatchScorer``: Torschützen eines Spiels (freiwillig, nur bei Toren oder Punkten).
 - ``Team.website``: Mannschaft und ihre Spiele dürfen auf der Webseite stehen (ohne Namen).
+
+Heimspiele (Modul „Belegung“):
+
+- ``Team.home_venue``: Halle oder Platz der Heimspiele. Jedes kommende Heimspiel belegt sie mit
+  einer Buchung am Termin des Spiels (``teams/home_games.py``).
 """
 
 from django.conf import settings
@@ -123,6 +128,15 @@ class Team(models.Model):
         max_length=5, choices=ScoreMode.choices, default=ScoreMode.AUTO, db_default="auto"
     )
     website = models.BooleanField(_("Auf der Webseite zeigen"), default=False, db_default=False)
+    # Halle oder Platz der Heimspiele (Infrastruktur mit Buchungskalender)
+    home_venue = models.ForeignKey(
+        "materials.MaterialItem",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name=_("Heimspielstätte"),
+    )
     feed_url = models.TextField(blank=True, default="", db_default="")
     feed_portal = models.CharField(
         max_length=10, choices=Portal.choices, default=Portal.AUTO, db_default="auto"

@@ -57,6 +57,20 @@ Spiele kommen von Hand oder aus einer Tabelle (CSV, Semikolon oder Komma, Kopfze
 Uhrzeit, Gegner, Heim/Auswärts, Ort, Anschrift, Art, Spielnummer; höchstens 200 Zeilen, Fehler
 mit Zeilennummer, alles oder nichts).
 
+## Heimspiele buchen (`teams/home_games.py`)
+
+`Team.home_venue` ist eine Anlage (`MaterialItem`, `kind="facility"`) mit eingeschaltetem
+Buchungskalender; wählbar nur mit Modul `bookings`, der Wächter `teams_scope_guard` prüft den
+Verein. Jedes kommende Heimspiel bekommt eine `bookings.Booking` dieser Anlage mit `event` =
+Termin des Spiels. Zeiten und Absage folgen dem Termin über `bookings.signals.event_saved`;
+`home_games.sync` legt die Buchung nach Anlegen, Ändern und Verbandsabruf an oder storniert sie
+(Auswärtsspiel, abgesagt, andere Heimspielstätte), `release` vor dem Löschen eines Spiels oder
+der Mannschaft. Braucht die Anlage eine Freigabe, ist die Buchung eine Anfrage; ist sie belegt,
+bleibt sie unbestätigt mit `needs_review` (wie bei verlegten Terminen). Angefasst werden nur
+Buchungen der Heimspielstätte. Vergangene Spiele bleiben unverändert. Die Verwaltung sieht am
+Spiel `booking` (`booked`, `pending`, `cancelled`); Mitgliederbereich und Apps bekommen weder
+`home_venue` noch `booking`.
+
 ## Zu- und Absagen, Nachrichten (`teams/notify.py`)
 
 - Antworten nur Kaderpersonen, bis zum Anpfiff und nicht bei abgesagten Spielen. Wer über den

@@ -23,7 +23,7 @@ from events.models import Event
 from events.services import register_visibility
 from qualifications.models import Qualification
 
-from . import results
+from . import home_games, results
 from .models import STAFF, Match, MatchReply, MatchSquad, Team, TeamMember
 from .services import person_name
 
@@ -167,10 +167,13 @@ def create_match(team: Team, user, data) -> Match:
     )
     match = Match(organization=team.organization, team=team, created_by=user)
     _apply(match, event, data, partial=False)
+    if match.venue == Match.Venue.HOME and not event.location and team.home_venue_id:
+        event.location = team.home_venue.title[:200]
     event.save()
     match.event = event
     match.save()
     record(team.organization, user, "create", match, {"Spiel": [None, event.title]})
+    home_games.sync(match, user)
     return match
 
 
@@ -180,7 +183,7 @@ def update_match(match: Match, user, data) -> Match:
     if "version" in data and str(data["version"]) != str(match.version):
         raise Conflict()
     event = match.event
-    before = snapshot(match) | {"title": event.title, "starts_at": event.starts_at}
+    before = snapshot(match) | {"title": event.title, "starts_at": _when(event.starts_at)}
     changed = _apply(match, event, data, partial=True)
     if changed & {"time", "place"}:
         event.changed_at = timezone.now()
@@ -188,10 +191,11 @@ def update_match(match: Match, user, data) -> Match:
     event.save()
     match.version += 1
     match.save()
-    after = snapshot(match) | {"title": event.title, "starts_at": event.starts_at}
+    after = snapshot(match) | {"title": event.title, "starts_at": _when(event.starts_at)}
     changes = diff(before, after)
     if changes:
         record(match.organization, user, "update", match, changes)
+    home_games.sync(match, user)
     if changed and match.asked_at and event.starts_at > timezone.now():
         from . import notify
 
@@ -202,12 +206,14 @@ def update_match(match: Match, user, data) -> Match:
 @transaction.atomic
 def delete_match(match: Match, user) -> None:
     record(match.organization, user, "delete", match, {"Spiel": [match.event.title, None]})
+    home_games.release(match)
     event = match.event
     match.delete()
     event.delete()
 
 
 def delete_events(team: Team) -> None:
+    home_games.release_team(team)
     Event.objects.filter(team_match__team=team).delete()
 
 
@@ -478,10 +484,13 @@ def _when(moment) -> str | None:
     return timezone.localtime(moment).isoformat(timespec="minutes") if moment else None
 
 
-def match_data(match: Match, *, staff: bool, membership_id: int | None = None) -> dict:
+def match_data(
+    match: Match, *, staff: bool, membership_id: int | None = None, booking: bool = False
+) -> dict:
     """Ein Spiel. ``staff``: Verwaltung oder Trainer (alle Antworten mit Bemerkung, Aufstellung
     vor der Bekanntgabe, Hinweise zur Spielberechtigung); sonst sieht der Kader Namen und
-    Antworten ohne Bemerkung und die Aufstellung erst nach der Bekanntgabe."""
+    Antworten ohne Bemerkung und die Aufstellung erst nach der Bekanntgabe. ``booking``: in der
+    Verwaltung auch der Stand der Buchung von Halle oder Platz (Heimspiel)."""
     event = match.event
     data = {
         "id": match.pk,
@@ -567,6 +576,8 @@ def match_data(match: Match, *, staff: bool, membership_id: int | None = None) -
             }
             for c in match.changes.all()[:20]
         ]
+    if booking:
+        data["booking"] = home_games.booking_data(match)
     return data
 
 

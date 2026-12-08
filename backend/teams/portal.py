@@ -50,6 +50,8 @@ def portal_access(user, access_id):
 def team_view(team: Team, membership_id, *, guardian: bool = False) -> dict:
     staff = not guardian and services.is_staff(team, membership_id)
     data = services.team_data(team)
+    # Heimspielstätte ist eine Angabe der Verwaltung (Buchung), nicht für Kader und Apps
+    data.pop("home_venue", None)
     data["members"] = [
         {**row, "me": row["membership"] == membership_id}
         for row in services.member_rows(team, private=staff)

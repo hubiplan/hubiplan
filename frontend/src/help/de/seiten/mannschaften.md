@@ -5,7 +5,20 @@ modul: teams
 rechte: [teams.view, teams.edit]
 routen: [/mannschaften]
 stichworte:
-  [Mannschaft, Kader, Saison, Trainer, Spieler, Spiel, Zusage, Aufstellung, Spielplan, Verband]
+  [
+    Mannschaft,
+    Kader,
+    Saison,
+    Trainer,
+    Spieler,
+    Spiel,
+    Zusage,
+    Aufstellung,
+    Spielplan,
+    Verband,
+    Heimspiel,
+    Halle,
+  ]
 ---
 
 Unter **Mannschaften** führst du die Mannschaften des Vereins je Saison, etwa „1. Herren“ oder
@@ -41,6 +54,19 @@ Jedes Spiel steht als Termin im Kalender. Den Termin sehen nur der Kader, die
 Erziehungsberechtigten der Kinder im Kader und wer Mannschaften sehen darf; mit „Spiele für alle
 Mitglieder sichtbar“ an der Mannschaft sehen ihn alle Mitglieder. Ändern lässt sich der Termin
 nur am Spiel, nicht im Kalender. Ein verlegtes oder abgesagtes Spiel meldet HUBIplan dem Kader.
+
+## Halle oder Platz für Heimspiele
+
+Mit dem Modul Belegung wählst du unter **Bearbeiten** eine „Heimspielstätte“, also die Halle oder
+den Platz der Heimspiele. Zur Auswahl stehen Anlagen, bei denen der Buchungskalender eingeschaltet
+ist. Jedes kommende Heimspiel bucht diese Anlage dann für die Spielzeit, auch Spiele aus dem
+Spielplan des Verbands. Ist am Spiel kein Ort eingetragen, steht dort die Heimspielstätte.
+
+Wird das Spiel verlegt, zieht die Buchung mit. Wird es abgesagt, gelöscht oder zum
+Auswärtsspiel, wird die Buchung storniert. Ist die Anlage zur Spielzeit schon belegt oder braucht
+sie eine Freigabe, steht am Spiel „Buchung noch nicht bestätigt“; geklärt wird das unter
+**Belegung**. Andere Buchungen am selben Termin, etwa das Vereinsheim für die Feier danach,
+bleiben unberührt.
 
 ## Spielplan vom Verband
 

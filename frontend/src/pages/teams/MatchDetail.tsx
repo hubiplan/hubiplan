@@ -179,6 +179,17 @@ function MatchFacts({ match, choices }: { match: Match; choices: MatchChoices })
         </p>
       )}
       {match.note && <p className="muted">{match.note}</p>}
+      {match.booking && (
+        <p className={match.booking.state === 'pending' ? 'small' : 'muted small'}>
+          {match.booking.state === 'booked'
+            ? t('{anlage} ist für das Spiel gebucht.', { anlage: match.booking.item })
+            : match.booking.state === 'pending'
+              ? t('{anlage}: Buchung noch nicht bestätigt, bitte in der Belegung klären.', {
+                  anlage: match.booking.item,
+                })
+              : t('{anlage}: Buchung storniert.', { anlage: match.booking.item })}
+        </p>
+      )}
       {match.from_feed && (
         <p className="muted small">
           {t('Aus dem Spielplan des Verbands: Anpfiff, Ort und Absage kommen von dort.')}
