@@ -520,7 +520,43 @@ EXTRAS: tuple[Extra, ...] = (
     ),
     Extra("reserves", gettext_noop("Rücklagen führen"), "tax", "reserves_enabled"),
     Extra("sepa", gettext_noop("SEPA-Lastschrift"), "billing", "sepa_enabled", store="billing"),
+    Extra(
+        "vat",
+        gettext_noop("Umsatzsteuer auf Rechnungen ausweisen"),
+        "billing",
+        "vat_enabled",
+        store="billing",
+    ),
+    Extra(
+        "member_cancellation",
+        gettext_noop("Kündigung durch das Mitglied im Mitgliederbereich"),
+        "portal",
+        "member_cancellation_enabled",
+    ),
+    Extra(
+        "mileage",
+        gettext_noop("Fahrtkosten erstatten"),
+        "expenses",
+        "mileage_enabled",
+        store="expenses",
+    ),
+    Extra(
+        "advances",
+        gettext_noop("Vorschüsse"),
+        "expenses",
+        "advances_enabled",
+        store="expenses",
+    ),
+    Extra(
+        "expense_links",
+        gettext_noop("Einreichen über einen persönlichen Link (ohne Zugang)"),
+        "expenses",
+        "links_enabled",
+        store="expenses",
+    ),
 )
+# Bewusst keine Zusatzfunktionen: Zu- und Absagen (rsvp_enabled) gelten je Termin; Online-Bezahlung
+# (onlinepay ``active``) braucht vorher einen eingerichteten Anbieter und bleibt auf ihrer Seite.
 EXTRA_BY_ID: dict[str, Extra] = {e.id: e for e in EXTRAS}
 
 

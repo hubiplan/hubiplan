@@ -32,3 +32,22 @@ class ExpensesConfig(AppConfig):
 
         # Storno der Auszahlung: Auslage wieder freigegeben (docs/auslagen.md)
         finance_services.register_on_cancelled("expenses", booking_cancelled)
+        from access import modules
+
+        # Zusatzfunktionen Fahrtkosten, Vorschüsse, persönlicher Link (access/modules.py EXTRAS)
+        modules.register_store("expenses", target=_settings, is_on=_setting_on)
+
+
+def _settings(org):
+    from .services import settings_for
+
+    return settings_for(org)
+
+
+def _setting_on(org, field: str) -> bool:
+    from .models import ExpenseSettings
+
+    row = ExpenseSettings.objects.filter(organization=org).values_list(field, flat=True).first()
+    if row is None:
+        return bool(ExpenseSettings._meta.get_field(field).default)
+    return bool(row)

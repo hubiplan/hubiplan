@@ -19930,3 +19930,18 @@ msgstr "Home venue"
 
 msgid "Diese Anlage lässt sich nicht buchen."
 msgstr "This facility cannot be booked."
+
+msgid "Umsatzsteuer auf Rechnungen ausweisen"
+msgstr "Show VAT on invoices"
+
+msgid "Kündigung durch das Mitglied im Mitgliederbereich"
+msgstr "Members can cancel their membership in the member area"
+
+msgid "Fahrtkosten erstatten"
+msgstr "Reimburse travel costs"
+
+msgid "Vorschüsse"
+msgstr "Advances"
+
+msgid "Einreichen über einen persönlichen Link (ohne Zugang)"
+msgstr "Submit via a personal link (without an account)"
