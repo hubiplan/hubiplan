@@ -19,6 +19,7 @@ from rest_framework.views import APIView
 from access.api_base import OrgScopedMixin
 from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
 from access.models import Role
+from access.modules import module_on
 from audit.log import record
 from billing.sepa import masked_iban
 from core.virenscan import ensure_released
@@ -327,7 +328,7 @@ class ApplicationDetailView(_Mixin, APIView):
                     ),
                     None,
                 ),
-                "portal_available": bool(getattr(self.org, "member_portal_enabled", False)),
+                "portal_available": module_on(self.org, "portal"),
             }
         )
         return data

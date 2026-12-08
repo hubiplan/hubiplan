@@ -112,3 +112,29 @@ def test_enabled_modules_nur_im_modulverzeichnis():
     )
     fehlt = [rel for rel in DARF_ENABLED_MODULES if not (BACKEND / rel).is_file()]
     assert not fehlt, f"Ausnahmen ohne Datei: {fehlt}"
+
+
+# Der Mitgliederbereich hat nur einen Schalter: das Modul „portal“. Das Feld
+# member_portal_enabled ist ein Spiegel (Organization.save hält es gleich) für Exportdateien,
+# ältere Stände und den Rückweg; gelesen wird es nur hier.
+DARF_PORTAL_FELD = {
+    "organizations/models/organization.py": "Spiegel des Moduls „portal“",
+    "organizations/serializers.py": "Einstellungsformular schreibt über den Spiegel",
+    "datatransfer/dump.py": "Exportdateien",
+    "demodaten/kapelle.py": "Demodaten",
+    "demodaten/korps.py": "Demodaten",
+}
+
+
+def test_mitgliederbereich_nur_ueber_das_modul():
+    fremd = []
+    for path in _files(BACKEND, (".py",)):
+        rel = str(path.relative_to(BACKEND))
+        if rel in DARF_PORTAL_FELD or rel.startswith("tests/") or "/migrations/" in rel:
+            continue
+        if "member_portal_enabled" in path.read_text(encoding="utf-8"):
+            fremd.append(rel)
+    assert not fremd, (
+        'Diese Dateien lesen member_portal_enabled; bitte module_on(org, "portal"): '
+        f"{sorted(fremd)}"
+    )

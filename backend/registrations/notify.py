@@ -11,6 +11,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
 
+from access.modules import module_on
 from core.i18n import date_text, datetime_text, language_of_org, org_language
 from core.tenancy import rls_bypass
 from outbox import mail
@@ -50,7 +51,7 @@ def _portal_hint(reg: Registration) -> list[str]:
             "",
             _("Deine Anmeldung ansehen oder abmelden: {url}").format(url=link_url(reg)),
         ]
-    if reg.membership_id is None or not getattr(org, "member_portal_enabled", False):
+    if reg.membership_id is None or not module_on(org, "portal"):
         return []
     from organizations.addresses import base_url
 

@@ -10,7 +10,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext
 
-from access.modules import modules_on
+from access.modules import module_on, modules_on
 from core.i18n import language_of, user_language
 from core.tenancy import rls_bypass, tenant_context
 from memberaccess.models import PortalAccess
@@ -77,7 +77,7 @@ def recipient(row):
         not musician.active
         or not musician.membership_id
         or row.status == "declined"
-        or not org.member_portal_enabled
+        or not module_on(org, "portal")
         or not modules_on(org, "music", "events")
         or not musician.membership.current_period()
     ):

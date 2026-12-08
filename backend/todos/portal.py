@@ -6,6 +6,7 @@ from django.utils.translation import gettext
 from rest_framework import serializers
 from rest_framework.exceptions import NotFound
 
+from access.modules import module_on
 from core.tenancy import rls_bypass, scope_of, set_rls, tenant_context, user_view
 from memberaccess.models import PortalAccess
 
@@ -161,7 +162,7 @@ class MemberChange(serializers.Serializer):
 
 def choices(scope):
     org = scope.org
-    if not org.member_portal_enabled:
+    if not module_on(org, "portal"):
         return []
     from members.models import today
 
@@ -349,7 +350,7 @@ def publish(todo, user, org, scope, data: dict) -> None:
         if aid in {r["access_id"] for r in recipients}:
             raise serializers.ValidationError(gettext("Dieser Empfänger ist bereits ausgewählt."))
         recipients.append({"access_id": aid, "can_complete": row.get("can_complete", True)})
-    if data["active"] and not org.member_portal_enabled:
+    if data["active"] and not module_on(org, "portal"):
         raise PermissionDenied()
     pub, _ = TodoPortalPublication.objects.update_or_create(
         todo=todo,
