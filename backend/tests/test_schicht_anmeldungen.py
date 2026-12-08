@@ -49,6 +49,7 @@ def test_jeder_teil_der_auskunft_ist_angemeldet():
         "registrations",
         "surveys",
         "tabs",
+        "teams",
         "training",
         "website",
     }
@@ -156,6 +157,7 @@ def test_jeder_loeschschritt_der_fachmodule_ist_angemeldet():
         "registrations",
         "surveys",
         "tabs",
+        "teams",
         "training",
     }
     assert set(loeschung._trace_steps) == {
