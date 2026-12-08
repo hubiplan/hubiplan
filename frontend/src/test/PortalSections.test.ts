@@ -9,9 +9,7 @@ describe('Mein Bereich aus einer Liste (Menüprüfung M-07)', () => {
   it('nimmt freigeschaltete Punkte in die Seitenleiste auf', () => {
     const labels = portalNav(
       entry({
-        bookings_enabled: true,
-        entries_enabled: true,
-        competitions_enabled: true,
+        kann: ['todos', 'cards', 'bookings', 'entries', 'results', 'circulars'],
         musician: true,
       }),
     ).map((s) => s.label)
@@ -29,7 +27,7 @@ describe('Mein Bereich aus einer Liste (Menüprüfung M-07)', () => {
   })
 
   it('Kontomenü und Kacheln nutzen dasselbe Wort', () => {
-    const sections = portalSections(entry({ events_enabled: true }))
+    const sections = portalSections(entry({ kann: ['todos', 'cards', 'events', 'circulars'] }))
     expect(sections.flatMap((s) => (s.account ? [s.account] : []))).toEqual([
       'Übersicht',
       'Mein Ausweis',

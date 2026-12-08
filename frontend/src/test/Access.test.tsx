@@ -31,6 +31,7 @@ const portalEntry = {
   first_name: 'Erika',
   last_name: 'Muster',
   theme,
+  kann: ['cards', 'circulars', 'invoices', 'todos'],
 }
 
 const portalDetail = {

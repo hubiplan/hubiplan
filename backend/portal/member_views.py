@@ -140,6 +140,47 @@ def _fee_proofs(access) -> dict:
     return {"fee_proofs_enabled": enabled, "fee_proofs_due": due}
 
 
+def _kann(access, club) -> list[str]:
+    """Was diese Person in diesem Zugang sieht: Bereiche des Mitgliederbereichs und der App.
+
+    Der Server entscheidet, die Oberflächen zeigen nur an (Prüfung der Modularisierung
+    08.12.2026, T3): Modul an und die Regel für die Person (Mitgliedschaft, Ansprechpartner,
+    Kader, Musikerprofil …). Ein neuer Bereich kommt hier dazu, nicht als eigenes Feld."""
+    mods = active_modules(club)
+    member = access.membership_id is not None
+    person = access.contact_person_id is None
+    musician = _is_musician(club, access.membership_id)
+    training = _training(access)
+    regeln = {
+        "events": "events" in mods,
+        "results": "competitions" in mods,
+        "entries": "entries" in mods,
+        "bookings": _bookings_enabled(club),
+        "helpers": "helpers" in mods,
+        "rides": "rides" in mods and member,
+        "todos": "todos" in mods,
+        "cards": "cards" in mods,
+        "invoices": "billing" in mods,
+        "meetings": "meetings" in mods,
+        "pinboard": "pinboard" in mods,
+        "surveys": "surveys" in mods,
+        "orders": "orders" in mods,
+        "tabs": "tabs" in mods and member,
+        "punchcards": "punchcards" in mods and member and person,
+        "teams": _teams_enabled(club, access),
+        "training": training["training_enabled"] and person,
+        "shooting_log": training["shooting_log_enabled"],
+        "expenses": _expenses_enabled(access),
+        "fee_proofs": _fee_proofs(access)["fee_proofs_enabled"],
+        "docs": "docs" in mods,
+        "circulars": "circulars" in mods,
+        "absences": musician,
+        "scores": musician and {"music", "scores"} <= mods,
+        "company": _has_company(access),
+    }
+    return sorted(name for name, on in regeln.items() if on)
+
+
 def portal_summary(access: PortalAccess) -> dict:
     club = access.organization
     with tenant_context(club.pk, access.user_id):
@@ -195,9 +236,11 @@ def portal_summary(access: PortalAccess) -> dict:
             "company": _has_company(access),
             # Musiker sehen in Mein Bereich den Punkt „Musik“ (Menüprüfung 2, N-09)
             "musician": _is_musician(club, access.membership_id),
-            # Alle eingeschalteten Module (Modulverzeichnis); die Schalter oben bleiben für
-            # ältere App-Stände
+            # Alle eingeschalteten Module (Modulverzeichnis)
             "modules": sorted(active_modules(club)),
+            # Was die Person hier sieht; die Schalter …_enabled oben bleiben nur für App-Stände
+            # vor „kann“ und entfallen mit der übernächsten Fassung
+            "kann": _kann(access, club),
             "terms": department_terms(club),
             "imprint_key": ensure_imprint(club).public_key,
         }

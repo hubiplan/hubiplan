@@ -326,7 +326,7 @@ describe('Mitglied: nächster Termin oben', () => {
               club_name: 'TV Beispielhausen',
               first_name: 'Erika',
               last_name: 'Muster',
-              events_enabled: true,
+              kann: ['events'],
               theme: testOrg().theme,
             },
           ],

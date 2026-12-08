@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { portalKann } from '../api/portal.ts'
 import { deptModuleOn } from '../api/portal.ts'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext.tsx'
@@ -322,7 +323,7 @@ function MemberHomePage() {
         blocks={() => {
           const list: HomeBlock[] = []
           // S-04: der nächste Termin mit Zu-/Absage ganz oben, auch am Handy (W-19)
-          if (entry.events_enabled)
+          if (portalKann(entry, 'events'))
             list.push({
               key: BLOCK.nextEvent,
               label: t('Nächster Termin'),
