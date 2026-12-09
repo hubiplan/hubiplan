@@ -141,7 +141,7 @@ export const liste: (ObligationList)[] = [
     "due_date": "2027-01-01",
     "interval_months": 12,
     "key": "data_protection",
-    "note": "Verzeichnis der Verarbeitungstätigkeiten, Datenschutzhinweise, Einwilligungen für Fotos und die Zugriffsrechte im Vorstand einmal im Jahr durchsehen (Art. 30 DSGVO).",
+    "note": "Verzeichnis der Verarbeitungstätigkeiten, Datenschutzhinweise, Einwilligungen für Fotos und die Zugriffsrechte im Vorstand einmal im Jahr durchsehen (Art. 30 DSGVO) und das Datenschutzkonzept unter Einstellungen › DSGVO neu freigeben.",
     "registered_only": false,
     "remind_days": 30,
     "title": "Datenschutz prüfen",

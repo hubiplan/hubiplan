@@ -7,6 +7,9 @@ class TrainingConfig(AppConfig):
     verbose_name = "Training und Anwesenheit"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, offene Aufgaben)
         from . import auskunft, loeschung
 

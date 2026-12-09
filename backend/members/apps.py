@@ -7,6 +7,9 @@ class MembersConfig(AppConfig):
     verbose_name = "Mitglieder"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         from organizations import setup_status
 
         from . import setup

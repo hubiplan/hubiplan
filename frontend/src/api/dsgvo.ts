@@ -112,3 +112,76 @@ export const dsgvoApi = {
   removeBreach: (base: string, id: number) => api.del(`${base}breaches/${id}/`),
   breachPdfUrl: (base: string, id: number) => `${base}breaches/${id}/?als=pdf`,
 }
+
+export type MeasureState = 'ok' | 'hint' | 'info'
+
+export interface Measure {
+  label: string
+  value: string
+  state: MeasureState
+}
+
+export interface DeletionRow {
+  key: string
+  id: number | null
+  title: string
+  retention: string
+  automatic: boolean
+  jobs: { name: string; last_success_at: string | null; overdue: boolean }[]
+}
+
+export interface PrivacyConcept {
+  measures: { operator: Measure[]; club: Measure[]; text: string }
+  deletion: DeletionRow[]
+  rights: {
+    areas: { id: string; label: string }[]
+    roles: { id: number; name: string; holders: number; levels: Record<string, 'view' | 'edit'> }[]
+  }
+  approval: ConceptApproval
+  pledge: PledgeOverview
+}
+
+export interface PledgeOverview {
+  roles: { id: number; name: string; required: boolean }[]
+  confirmed: number
+  required: number
+  settings_version: number
+  can_edit: boolean
+}
+
+export interface PledgeState {
+  text: string
+  required: boolean
+  confirmed_at: string | null
+}
+
+export interface ConceptVersion {
+  id: number
+  number: number
+  approved_at: string
+  approved_by: string
+  checksum: string
+}
+
+export interface ConceptApproval {
+  latest: ConceptVersion | null
+  changed: boolean
+  represents: boolean
+  has_mfa: boolean
+  can_approve: boolean
+  versions: ConceptVersion[]
+}
+
+export const conceptApi = {
+  concept: (base: string) => api.get<PrivacyConcept>(`${base}concept/`),
+  pdfUrl: (base: string) => `${base}concept/?als=pdf`,
+  approve: (base: string) => api.post<ConceptVersion>(`${base}concept/versions/`, {}),
+  versionPdfUrl: (base: string, id: number) => `${base}concept/versions/${id}/`,
+  pledge: (base: string) => api.get<PledgeState>(`${base}pledge/`),
+  confirmPledge: (base: string) => api.post<PledgeState>(`${base}pledge/`, {}),
+  savePledgeRoles: (base: string, offRoles: number[], version: number) =>
+    api.put<{ pledge_off_roles: number[]; version: number }>(`${base}settings/`, {
+      pledge_off_roles: offRoles,
+      version,
+    }),
+}

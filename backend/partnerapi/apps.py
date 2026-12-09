@@ -7,6 +7,9 @@ class PartnerApiConfig(AppConfig):
     verbose_name = "API für andere Programme"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         from . import signals
 
         signals.connect()

@@ -42,6 +42,77 @@ const breach = {
   version: 1,
 }
 
+const concept = {
+  measures: {
+    operator: [{ label: 'Verschlüsselte Übertragung', value: 'HTTPS', state: 'ok' }],
+    club: [
+      {
+        label: 'Zwei-Faktor-Anmeldung',
+        value: 'Pflicht für jede Rolle; eingerichtet bei 1 von 3',
+        state: 'hint',
+      },
+    ],
+    text: 'Ausdrucke im verschlossenen Schrank',
+  },
+  deletion: [
+    {
+      key: 'members',
+      id: null,
+      title: 'Mitgliederverwaltung',
+      retention: '36 Monate nach Austritt',
+      automatic: true,
+      jobs: [{ name: 'loeschfrist', last_success_at: '2099-01-10T03:00:00Z', overdue: false }],
+    },
+    {
+      key: '',
+      id: 9,
+      title: 'Eigene Tätigkeit',
+      retention: 'nach Zweck',
+      automatic: false,
+      jobs: [],
+    },
+  ],
+  rights: {
+    areas: [{ id: 'members', label: 'Mitglieder' }],
+    roles: [
+      { id: 1, name: 'Vorsitz', holders: 1, levels: { members: 'edit' } },
+      { id: 2, name: 'Kassierer', holders: 2, levels: {} },
+    ],
+  },
+  pledge: {
+    roles: [
+      { id: 1, name: 'Vorsitz', required: true },
+      { id: 2, name: 'Kassierer', required: false },
+    ],
+    confirmed: 1,
+    required: 2,
+    settings_version: 1,
+    can_edit: true,
+  },
+  approval: {
+    latest: {
+      id: 3,
+      number: 1,
+      approved_at: '2099-01-05T10:00:00Z',
+      approved_by: 'Erika Muster',
+      checksum: 'ab',
+    },
+    changed: true,
+    represents: true,
+    has_mfa: true,
+    can_approve: true,
+    versions: [
+      {
+        id: 3,
+        number: 1,
+        approved_at: '2099-01-05T10:00:00Z',
+        approved_by: 'Erika Muster',
+        checksum: 'ab',
+      },
+    ],
+  },
+}
+
 function show(permissions: string[], path = '/dsgvo') {
   const edit = permissions.includes('privacy.edit')
   const overview = {
@@ -96,6 +167,23 @@ function show(permissions: string[], path = '/dsgvo') {
     'POST /api/orgs/7/privacy/breaches/': (init?: RequestInit) => ({
       status: 201,
       body: { ...breach, id: 6, ...JSON.parse(String(init?.body ?? '{}')) },
+    }),
+    'GET /api/orgs/7/privacy/concept/': () => ({ status: 200, body: concept }),
+    'POST /api/orgs/7/privacy/concept/versions/': () => ({
+      status: 201,
+      body: { ...concept.approval.latest, id: 4, number: 2 },
+    }),
+    'GET /api/orgs/7/privacy/pledge/': () => ({
+      status: 200,
+      body: { text: 'Ich verpflichte mich …', required: true, confirmed_at: null },
+    }),
+    'POST /api/orgs/7/privacy/pledge/': () => ({
+      status: 201,
+      body: {
+        text: 'Ich verpflichte mich …',
+        required: true,
+        confirmed_at: '2099-01-10T10:00:00Z',
+      },
     }),
     'PATCH /api/orgs/7/privacy/breaches/5/': () => ({
       status: 200,
@@ -178,5 +266,58 @@ describe('Datenschutz-Werkzeuge', () => {
     await screen.findByText('Liste an falschen Verteiler')
     expect(screen.queryByRole('button', { name: 'Datenpanne erfassen' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Löschen' })).not.toBeInTheDocument()
+  })
+
+  it('zeigt Maßnahmen, Löschkonzept und Berechtigungen', async () => {
+    show(['privacy.view'], '/dsgvo/konzept')
+    expect(await screen.findByText(/eingerichtet bei 1 von 3/)).toBeInTheDocument()
+    expect(screen.getByText('bitte prüfen')).toBeInTheDocument()
+    expect(screen.getByText('Ausdrucke im verschlossenen Schrank')).toBeInTheDocument()
+    const deletion = screen.getByRole('list', { name: 'Löschkonzept' })
+    expect(within(deletion).getByText(/automatisch, zuletzt/)).toBeInTheDocument()
+    expect(within(deletion).getByText('von Hand')).toBeInTheDocument()
+    const rights = screen.getByRole('list', { name: 'Berechtigungen' })
+    expect(within(rights).getByText('bearbeiten: Mitglieder')).toBeInTheDocument()
+    expect(within(rights).getByText('2 Inhaber')).toBeInTheDocument()
+  })
+
+  it('gibt das Datenschutzkonzept frei', async () => {
+    const api = show(['privacy.view'], '/dsgvo/konzept')
+    expect(await screen.findByText('seitdem geändert')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Entwurf als PDF' })).toHaveAttribute(
+      'href',
+      '/api/orgs/7/privacy/concept/?als=pdf',
+    )
+    expect(screen.getByRole('link', { name: 'Fassung 1' })).toHaveAttribute(
+      'href',
+      '/api/orgs/7/privacy/concept/versions/3/',
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Freigeben' }))
+    const dialog = await screen.findByRole('alertdialog')
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Freigeben' }))
+    await waitFor(() =>
+      expect(api.some((c) => c.key === 'POST /api/orgs/7/privacy/concept/versions/')).toBe(true),
+    )
+  })
+
+  it('stellt die Verpflichtung je Rolle um', async () => {
+    const api = show(['privacy.view', 'privacy.edit'], '/dsgvo/konzept')
+    expect(await screen.findByText('Bestätigt von 1 von 2')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Kassierer' }))
+    await waitFor(() =>
+      expect(api.some((c) => c.key === 'PUT /api/orgs/7/privacy/settings/')).toBe(true),
+    )
+    const body = JSON.parse(
+      String(api.find((c) => c.key === 'PUT /api/orgs/7/privacy/settings/')!.init?.body),
+    )
+    expect(body.pledge_off_roles).toEqual([])
+  })
+
+  it('bestätigt die Verpflichtung auf Vertraulichkeit ohne Datenschutzrecht', async () => {
+    const api = show(['members.view'], '/vertraulichkeit')
+    expect(await screen.findByText('Ich verpflichte mich …')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Verpflichtung bestätigen' }))
+    expect(await screen.findByText(/Bestätigt am/)).toBeInTheDocument()
+    expect(api.some((c) => c.key === 'POST /api/orgs/7/privacy/pledge/')).toBe(true)
   })
 })

@@ -7,6 +7,9 @@ class BookingsConfig(AppConfig):
     verbose_name = "Buchungen"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         from . import auskunft, loeschung, material, open_tasks
 
         auskunft.register()

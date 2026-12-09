@@ -6,6 +6,9 @@ class MaterialsConfig(AppConfig):
     name = "materials"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         from documents import speicher
 
         speicher.register_usage("materials", "materials.MaterialPhoto")

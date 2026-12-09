@@ -7,6 +7,9 @@ class BillingConfig(AppConfig):
     verbose_name = "Beiträge und Rechnungen"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         from documents import speicher
 
         speicher.register_usage("billing", "partners.PartnerDocument")

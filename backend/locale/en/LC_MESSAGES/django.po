@@ -11885,8 +11885,8 @@ msgstr "Many federations and regional sports associations collect membership fig
 msgid "Datenschutz prüfen"
 msgstr "Review data protection"
 
-msgid "Verzeichnis der Verarbeitungstätigkeiten, Datenschutzhinweise, Einwilligungen für Fotos und die Zugriffsrechte im Vorstand einmal im Jahr durchsehen (Art. 30 DSGVO)."
-msgstr "Go through the record of processing activities, privacy notices, consents for photos and the access rights within the board once a year (Art. 30 GDPR)."
+msgid "Verzeichnis der Verarbeitungstätigkeiten, Datenschutzhinweise, Einwilligungen für Fotos und die Zugriffsrechte im Vorstand einmal im Jahr durchsehen (Art. 30 DSGVO) und das Datenschutzkonzept unter Einstellungen › DSGVO neu freigeben."
+msgstr "Go through the record of processing activities, privacy notices, consents for photos and the access rights within the board once a year (Art. 30 GDPR) and approve the data protection concept again under Settings › GDPR."
 
 msgid "Nächste Frist"
 msgstr "Next deadline"
@@ -20382,3 +20382,195 @@ msgstr "possible, please check the transfer mechanism: {names}"
 
 msgid "{name} (Sitz {seat}; Datenschutzangaben: {url})"
 msgstr "{name} (based in {seat}; privacy information: {url})"
+
+msgid "{name} (Sitz {seat})"
+msgstr "{name} (based in {seat})"
+
+msgid "Hochgeladene Dateien werden auf Schadsoftware geprüft"
+msgstr "Uploaded files are checked for malware"
+
+msgid "Verschlüsselte Übertragung"
+msgstr "Encrypted transfer"
+
+msgid "Trennung der Vereine"
+msgstr "Separation of clubs"
+
+msgid "Zeilenschutz in der Datenbank (jede Abfrage nur für den eigenen Verein)"
+msgstr "Row-level security in the database (every query only for the own club)"
+
+msgid "Verschlüsselte Speicherung"
+msgstr "Encrypted storage"
+
+msgid "Hintergrundaufgaben (Löschläufe, Prüfungen)"
+msgstr "Background jobs (erasure runs, checks)"
+
+msgid "Änderungen mit Bearbeiter und Zeitpunkt, als prüfbare Kette gespeichert"
+msgstr "Changes with editor and time, stored as a verifiable chain"
+
+msgid "Zugang nur mit persönlichem Konto"
+msgstr "Access only with a personal account"
+
+msgid "Zwei-Faktor-Anmeldung"
+msgstr "Two-factor sign-in"
+
+msgid "Rechte je Rolle"
+msgstr "Permissions per role"
+
+msgid "Löschfrist für ehemalige Mitglieder"
+msgstr "Erasure period for former members"
+
+msgid "HTTPS"
+msgstr "HTTPS"
+
+msgid "Adresse ohne HTTPS"
+msgstr "Address without HTTPS"
+
+msgid "Virenprüfung"
+msgstr "Virus scan"
+
+msgid "nicht eingerichtet"
+msgstr "not set up"
+
+msgid "Letzte vollständige Sicherung {date}; aufbewahrt {days} Tage"
+msgstr "Last full backup {date}; kept for {days} days"
+
+msgid "Sicherung"
+msgstr "Backup"
+
+msgid "alle laufen nach Plan"
+msgstr "all running on schedule"
+
+msgid "Freigabe hochgeladener Mitgliederfotos"
+msgstr "Approval of uploaded member photos"
+
+msgid "Besonders schützenswerte Felder und Dateien verschlüsselt; Schlüssel {where}"
+msgstr "Particularly sensitive fields and files encrypted; key {where}"
+
+msgid "{n} Konten mit einer Rolle"
+msgstr "{n} accounts with a role"
+
+msgid "Pflicht für jede Rolle; eingerichtet bei {m} von {n}"
+msgstr "Required for every role; set up by {m} of {n}"
+
+msgid "{n} Rollen, Rechte je Bereich (kein Zugriff, lesen, bearbeiten)"
+msgstr "{n} roles, permissions per area (no access, view, edit)"
+
+msgid "{months} Monate nach dem Ende der Mitgliedschaft"
+msgstr "{months} months after the membership ends"
+
+msgid "eingeschaltet"
+msgstr "on"
+
+msgid "ausgeschaltet"
+msgstr "off"
+
+msgid "in einem externen Schlüsselspeicher"
+msgstr "in an external key store"
+
+msgid "als Datei auf demselben Server"
+msgstr "as a file on the same server"
+
+msgid "Kein Stand der Sicherung gemeldet; aufbewahrt {days} Tage"
+msgstr "No backup status reported; kept for {days} days"
+
+msgid "überfällig: {names}"
+msgstr "overdue: {names}"
+
+msgid "Datenschutzkonzept"
+msgstr "Data protection concept"
+
+msgid "Fassung {number}, freigegeben am {date} von {name}"
+msgstr "Version {number}, approved on {date} by {name}"
+
+msgid "Entwurf, nicht freigegeben"
+msgstr "Draft, not approved"
+
+msgid "Erstellt von HUBIplan aus den Einstellungen und dem gemessenen Stand des Vereins. Eine Arbeitshilfe, keine Rechtsberatung: Der Verein prüft die Angaben und ergänzt, was HUBIplan nicht kennen kann."
+msgstr "Created by HUBIplan from the club's settings and measured state. A working aid, not legal advice: the club checks the details and adds what HUBIplan cannot know."
+
+msgid "1. Verzeichnis von Verarbeitungstätigkeiten (Art. 30 DSGVO)"
+msgstr "1. Record of processing activities (Art. 30 GDPR)"
+
+msgid "2. Technische und organisatorische Maßnahmen (Art. 32 DSGVO)"
+msgstr "2. Technical and organisational measures (Art. 32 GDPR)"
+
+msgid "Betrieb der Plattform"
+msgstr "Running the platform"
+
+msgid "Im Verein"
+msgstr "In the club"
+
+msgid "Ergänzt vom Verein"
+msgstr "Added by the club"
+
+msgid "3. Löschkonzept"
+msgstr "3. Deletion plan"
+
+msgid "4. Auftragsverarbeiter (Art. 28 DSGVO)"
+msgstr "4. Processors (Art. 28 GDPR)"
+
+msgid "5. Berechtigungen je Rolle"
+msgstr "5. Permissions per role"
+
+msgid "bitte prüfen"
+msgstr "please check"
+
+msgid "automatisch, zuletzt {date}"
+msgstr "automatic, last on {date}"
+
+msgid "automatisch, noch nicht gelaufen"
+msgstr "automatic, not run yet"
+
+msgid "bearbeiten: {areas}"
+msgstr "edit: {areas}"
+
+msgid "lesen: {areas}"
+msgstr "view: {areas}"
+
+msgid "{n} Inhaber"
+msgstr "{n} holders"
+
+msgid "keine Bereiche"
+msgstr "no areas"
+
+msgid "Noch keine Rollen angelegt."
+msgstr "No roles created yet."
+
+msgid "Freigeben dürfen nur Personen, die den Verein nach § 26 BGB vertreten."
+msgstr "Only persons who represent the club under § 26 BGB may approve."
+
+msgid "Für die Freigabe braucht dein Konto die Zwei-Faktor-Anmeldung."
+msgstr "Your account needs two-factor sign-in to approve."
+
+msgid "Freigabe"
+msgstr "Approval"
+
+msgid "Datenschutzkonzept Fassung {number}"
+msgstr "Data protection concept version {number}"
+
+msgid "Noch keine Fassung freigegeben"
+msgstr "No version approved yet"
+
+msgid "Geändert seit Fassung {number}"
+msgstr "Changed since version {number}"
+
+msgid "Datenschutzkonzept freigeben"
+msgstr "Approve data protection concept"
+
+msgid "Ich verpflichte mich, personenbezogene Daten, die ich im Rahmen meiner Aufgaben im Verein sehe oder bearbeite, vertraulich zu behandeln und nur für die Zwecke des Vereins zu verwenden. Ich gebe sie nicht unbefugt weiter, auch nicht an andere Vereinsmitglieder, und speichere sie nicht außerhalb der dafür vorgesehenen Wege. Diese Verpflichtung gilt auch nach dem Ende meiner Tätigkeit fort. Mir ist bekannt, dass Verstöße gegen den Datenschutz Folgen für mich und für den Verein haben können."
+msgstr "I undertake to treat personal data that I see or process in the course of my tasks in the club confidentially and to use it only for the purposes of the club. I do not pass it on without authorisation, not even to other club members, and do not store it outside the channels intended for it. This pledge continues to apply after my activity ends. I am aware that breaches of data protection can have consequences for me and for the club."
+
+msgid "Verpflichtung auf Vertraulichkeit"
+msgstr "Confidentiality pledge"
+
+msgid "bestätigt von {m} von {n}"
+msgstr "confirmed by {m} of {n}"
+
+msgid "für keine Rolle verlangt"
+msgstr "not required for any role"
+
+msgid "Verpflichtung auf Vertraulichkeit bestätigen"
+msgstr "Confirm confidentiality pledge"
+
+msgid "Einmal für deine Aufgaben im Verein"
+msgstr "Once for your tasks in the club"

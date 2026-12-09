@@ -7,15 +7,22 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework import serializers
-from rest_framework.exceptions import APIException, ValidationError
+from rest_framework.exceptions import APIException, NotFound, PermissionDenied, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.models import Role
+from access.permissions import permissions_in
+from accounts import step_up
+from accounts.mfa_policy import has_mfa
 from audit.log import record
+from core import datenschutz
+from core.tenancy import scope_of, set_rls
+from finance.views import _file_response
+from organizations.models import Organization
 
-from . import access, report, services
-from .catalog import BY_KEY
-from .models import DataBreach, PrivacySettings, ProcessingActivity
+from . import access, fassungen, konzept, report, services, vertraulichkeit
+from .models import ConceptVersion, DataBreach, PrivacySettings, ProcessingActivity
 
 MAX_ACTIVITIES = 100
 MAX_BREACHES = 500
@@ -57,6 +64,9 @@ def breach_data(b: DataBreach, now) -> dict:
 
 class SettingsInput(serializers.Serializer):
     version = serializers.IntegerField(min_value=1, required=False)
+    pledge_off_roles = serializers.ListField(
+        child=serializers.IntegerField(min_value=1), max_length=500, required=False
+    )
     dpo_name = serializers.CharField(max_length=200, required=False, allow_blank=True)
     dpo_contact = serializers.CharField(max_length=300, required=False, allow_blank=True)
     hoster = serializers.CharField(max_length=300, required=False, allow_blank=True)
@@ -114,8 +124,6 @@ class OverviewView(Base):
     def get(self, request, **kwargs):
         settings = services.settings_for(self.org)
         if request.query_params.get("als") == "pdf":
-            from finance.views import _file_response
-
             return _file_response(
                 report.register_pdf(self.org, settings),
                 _("Verarbeitungsverzeichnis"),
@@ -144,6 +152,134 @@ class OverviewView(Base):
         )
 
 
+class ConceptView(Base):
+    """GET Bausteine des Datenschutzkonzepts: gemessene Maßnahmen (Betreiber und Verein),
+    Löschkonzept mit dem letzten Lauf der Löschjobs, Rechte je Rolle und Stand der Freigabe.
+    ``?als=pdf``: Gesamt-PDF als Entwurf."""
+
+    def get(self, request, **kwargs):
+        if request.query_params.get("als") == "pdf":
+            return _file_response(
+                report.concept_pdf(self.org),
+                _("Datenschutzkonzept"),
+                "pdf",
+                request.query_params.get("download") == "1",
+            )
+        settings = services.settings_for(self.org)
+        rows = services.activities(self.org, settings, with_hidden=False)
+        jobs = konzept.jobs_status()
+        by_key = {a.key: a for a in datenschutz.activities()}
+        return Response(
+            {
+                "measures": {
+                    "operator": konzept.operator_measures(jobs),
+                    "club": konzept.club_measures(self.org),
+                    "text": settings.toms,
+                },
+                "deletion": konzept.deletion_plan(rows, by_key, jobs),
+                "rights": konzept.rights_matrix(self.org),
+                "approval": approval_state(request.user, self.org),
+                "pledge": pledge_state(self.org, settings, self.scope.can_edit),
+            }
+        )
+
+
+def pledge_state(org, settings, can_edit: bool) -> dict:
+    confirmed, required = vertraulichkeit.counts(org)
+    return {
+        "roles": vertraulichkeit.roles(org),
+        "confirmed": confirmed,
+        "required": required,
+        "settings_version": settings.version,
+        "can_edit": can_edit,
+    }
+
+
+def approval_state(user, org) -> dict:
+    last = fassungen.latest(org)
+    represents = fassungen.represents(user, org)
+    return {
+        "latest": fassungen.version_data(last) if last else None,
+        "changed": bool(last) and last.fingerprint != fassungen.fingerprint(org, fresh=True),
+        "represents": represents,
+        "has_mfa": has_mfa(user),
+        "can_approve": represents and has_mfa(user),
+        "versions": [
+            fassungen.version_data(v)
+            for v in ConceptVersion.objects.filter(organization=org).defer("pdf")
+        ],
+    }
+
+
+class ConceptVersionListView(Base):
+    """POST Datenschutzkonzept freigeben: nur Vertreter nach § 26 BGB mit Zwei-Faktor-Anmeldung
+    und frischer Bestätigung (Fachfragen F2 und F10)."""
+
+    def post(self, request, **kwargs):
+        if not fassungen.represents(request.user, self.org):
+            raise PermissionDenied(
+                _("Freigeben dürfen nur Personen, die den Verein nach § 26 BGB vertreten.")
+            )
+        if not has_mfa(request.user):
+            raise PermissionDenied(
+                _("Für die Freigabe braucht dein Konto die Zwei-Faktor-Anmeldung.")
+            )
+        step_up.require(request)
+        version = fassungen.approve(self.org, request.user)
+        record(
+            self.org,
+            request.user,
+            "create",
+            version,
+            {_("Freigabe"): [None, f"{version.number} · SHA-256 {version.checksum}"]},
+        )
+        return Response(fassungen.version_data(version), status=201)
+
+
+class ConceptVersionDetailView(Base):
+    """GET das bei der Freigabe abgelegte PDF einer Fassung."""
+
+    def get(self, request, pk, **kwargs):
+        v = get_object_or_404(ConceptVersion, pk=pk, organization=self.org)
+        return _file_response(
+            bytes(v.pdf),
+            _("Datenschutzkonzept Fassung {number}").format(number=v.number),
+            "pdf",
+            request.query_params.get("download") == "1",
+        )
+
+
+class PledgeView(APIView):
+    """GET/POST Verpflichtung auf Vertraulichkeit des angemeldeten Kontos. Für alle mit einer
+    Rolle im Verein, auch ohne Recht auf die Datenschutz-Werkzeuge."""
+
+    def initial(self, request, *args, **kwargs):
+        super().initial(request, *args, **kwargs)
+        org = Organization.objects.filter(
+            pk=kwargs.get("org_id"), type__in=["club", "federation"]
+        ).first()
+        if org is None or not permissions_in(request.user, org):
+            raise NotFound()
+        set_rls(org.pk, request.user.pk, scope_id=scope_of(org.pk))
+        if not vertraulichkeit.has_role(request.user, org):
+            raise NotFound()
+        self.org = org
+
+    def get(self, request, **kwargs):
+        return Response(vertraulichkeit.state(request.user, self.org))
+
+    def post(self, request, **kwargs):
+        pledge = vertraulichkeit.confirm(request.user, self.org)
+        record(
+            self.org,
+            request.user,
+            "create",
+            pledge,
+            {_("Verpflichtung auf Vertraulichkeit"): [None, _("bestätigt")]},
+        )
+        return Response(vertraulichkeit.state(request.user, self.org), status=201)
+
+
 class SettingsView(Base):
     @transaction.atomic
     def put(self, request, **kwargs):
@@ -159,8 +295,11 @@ class SettingsView(Base):
             raise conflict()
         else:
             obj.version += 1
+        if "pledge_off_roles" in data:
+            known = set(Role.objects.filter(organization=self.org).values_list("pk", flat=True))
+            data["pledge_off_roles"] = sorted(set(data["pledge_off_roles"]) & known)
         for field, value in data.items():
-            setattr(obj, field, value.strip())
+            setattr(obj, field, value.strip() if isinstance(value, str) else value)
         obj.updated_by = request.user
         obj.save()
         record(self.org, request.user, "update", obj, {_("Datenschutz"): [None, ", ".join(data)]})
@@ -175,7 +314,8 @@ class HideView(Base):
         ser = HideInput(data=request.data)
         ser.is_valid(raise_exception=True)
         key, hidden = ser.validated_data["key"], ser.validated_data["hidden"]
-        if key not in BY_KEY:
+        activity = datenschutz.activity(key)
+        if activity is None:
             raise ValidationError({"key": _("Unbekannter Vorschlag.")})
         obj = PrivacySettings.objects.select_for_update().filter(organization=self.org).first()
         obj = obj or services.settings_for(self.org)
@@ -184,7 +324,7 @@ class HideView(Base):
         obj.hidden_keys = sorted(keys)
         obj.updated_by = request.user
         obj.save()
-        title = _(BY_KEY[key].title)
+        title = _(activity.title)
         record(
             self.org,
             request.user,
@@ -305,8 +445,6 @@ class BreachDetailView(Base):
     def get(self, request, pk, **kwargs):
         b = get_object_or_404(DataBreach.objects.filter(organization=self.org), pk=pk)
         if request.query_params.get("als") == "pdf":
-            from finance.views import _file_response
-
             return _file_response(
                 report.breach_pdf(self.org, b),
                 _("Datenpanne-{n}").format(n=b.pk),

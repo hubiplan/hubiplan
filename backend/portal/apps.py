@@ -7,6 +7,9 @@ class PortalConfig(AppConfig):
     verbose_name = "Zugänge für Mitglieder und Abteilungen"
 
     def ready(self) -> None:
+        from . import datenschutz
+
+        datenschutz.register()
         from . import aufnahme, auskunft, loeschung, open_tasks
 
         aufnahme.register()

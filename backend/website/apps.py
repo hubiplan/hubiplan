@@ -7,6 +7,9 @@ class WebsiteConfig(AppConfig):
     verbose_name = "Webseite"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         from . import auskunft, loeschung, open_tasks, termin
 
         auskunft.register()

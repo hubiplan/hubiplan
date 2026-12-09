@@ -8,6 +8,8 @@ class PrivacyConfig(AppConfig):
 
     def ready(self):
         # Offene Aufgaben dieses Bereichs unter „Zu erledigen“
-        from . import open_tasks
+        from . import auskunft, open_tasks
 
         open_tasks.register()
+        # Bestätigte Verpflichtung auf Vertraulichkeit gehört zur Auskunft über das Konto
+        auskunft.register()

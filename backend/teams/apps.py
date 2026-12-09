@@ -7,6 +7,9 @@ class TeamsConfig(AppConfig):
     verbose_name = "Mannschaften"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, Termine „nur Mannschaft“
         # im Kalender des Kaders)
         from . import auskunft, loeschung, matches

@@ -9,6 +9,9 @@ class DevicesConfig(AppConfig):
     verbose_name = "Geräte (App)"
 
     def ready(self) -> None:
+        from . import datenschutz
+
+        datenschutz.register()
         from . import auskunft
 
         auskunft.register()

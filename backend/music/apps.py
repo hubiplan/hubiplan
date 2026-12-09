@@ -5,6 +5,9 @@ class MusicConfig(AppConfig):
     name = "music"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         from . import auskunft, finance_export, loeschung, retention
 
         auskunft.register()
