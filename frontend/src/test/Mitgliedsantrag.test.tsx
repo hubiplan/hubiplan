@@ -123,7 +123,16 @@ describe('Mitgliedsantrag', () => {
         { id: 3, label: 'Aktiv', text: '', fee: '36,00', organizations: false },
         { id: 4, label: 'Aktiv, ermäßigt', text: '', fee: '18,00', organizations: false },
       ],
-      discounts: [{ id: 9, name: 'Studierende', member_type: null, kinds: [], not_for: [4] }],
+      discounts: [
+        {
+          id: 9,
+          name: 'Studierende',
+          member_type: null,
+          kinds: [],
+          not_for: [4],
+          fees: { '3': '18,00' },
+        },
+      ],
     }
     fakeApi({
       [SESSION]: loggedOut,
@@ -134,6 +143,10 @@ describe('Mitgliedsantrag', () => {
     await waitFor(() => expect(document.title).toContain('TV Beispielhausen'))
     fireEvent.click(screen.getByRole('radio', { name: /^Aktiv ·/ }))
     expect(screen.getByRole('radio', { name: 'keine Ermäßigung' })).toBeInTheDocument()
+    // Der ermäßigte Beitrag steht gleich an der Ermäßigung
+    expect(
+      screen.getByRole('radio', { name: /^Studierende · 18,00 € im Jahr/ }),
+    ).toBeInTheDocument()
     fireEvent.click(screen.getByRole('radio', { name: /^Aktiv, ermäßigt/ }))
     expect(screen.queryByRole('radio', { name: 'keine Ermäßigung' })).not.toBeInTheDocument()
     expect(screen.queryByText('Ermäßigter Beitrag')).not.toBeInTheDocument()

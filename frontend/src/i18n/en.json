@@ -12094,5 +12094,6 @@
   "Wartung am": "Maintenance on",
   "Frühere Ausgaben und Wartungen": "Earlier issues and maintenance",
   "Ausgabe an {name}": "Issued to {name}",
-  "Wartung eingetragen": "Maintenance recorded"
+  "Wartung eingetragen": "Maintenance recorded",
+  "Ermäßigt als „{name}“ mit Nachweis; ohne Nachweis gilt der normale Beitrag von {x} €.": "Reduced as “{name}” with proof; without proof the normal fee of €{x} applies."
 }

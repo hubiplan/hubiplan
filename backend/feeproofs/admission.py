@@ -34,6 +34,10 @@ def offered(org, member_type_id: int | None = None) -> list[ProofDiscount]:
     return [d for d in rows if d.member_type_id in (None, member_type_id) or member_type_id is None]
 
 
+def _euro(amount: Decimal) -> str:
+    return f"{amount:.2f}".replace(".", ",")
+
+
 def lowers(discount: ProofDiscount, yearly: Decimal | None) -> bool:
     """Senkt die Ermäßigung diesen Jahresbeitrag? Ohne bekannten Beitrag: ja."""
     return yearly is None or services.reduced(discount, yearly) < yearly
@@ -50,6 +54,12 @@ def choices(org, fees: dict[int, Decimal | None] | None = None) -> list[dict]:
             "member_type": d.member_type_id,
             "kinds": list(d.kinds or []),
             "not_for": [pk for pk, yearly in fees.items() if not lowers(d, yearly)],
+            # ermäßigter Jahresbeitrag je Art, damit das Formular ihn gleich zeigt (Ralf 09.12.)
+            "fees": {
+                str(pk): _euro(services.reduced(d, yearly))
+                for pk, yearly in fees.items()
+                if yearly is not None and lowers(d, yearly)
+            },
         }
         for d in offered(org)
     ]

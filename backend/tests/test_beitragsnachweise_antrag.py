@@ -25,6 +25,8 @@ def test_antrag_mit_ermaessigung_und_nachweis(club):
         )
     offered = schema(club["key"])["discounts"]
     assert [d["name"] for d in offered] == ["Studierende"]
+    # 50 % von 36 €: der ermäßigte Beitrag steht gleich im Formular (Ralf 09.12.)
+    assert offered[0]["fees"] == {str(club["aktiv"].pk): "18,00"}
     app, token = submit_and_confirm(club, discount=rabatt.pk)
     status = Client().get(f"/api/public/join/application/{token}/").json()
     assert status["fee_proof"]["name"] == "Studierende" and status["fee_proof"]["can_upload"]

@@ -74,6 +74,8 @@ export interface JoinSchema {
     kinds: string[]
     /** Mitgliedsarten, deren Beitrag die Ermäßigung nicht senkt (dort nicht anbieten) */
     not_for?: number[]
+    /** ermäßigter Jahresbeitrag je Mitgliedsart (Schlüssel: id der Art), z. B. „30,00“ */
+    fees?: Record<string, string>
   }[]
   challenge?: { token: string; salt: string; difficulty: number }
   key?: string
