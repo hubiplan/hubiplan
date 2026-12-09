@@ -6,11 +6,14 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ApiError } from '../../api/client.ts'
 import { euro } from '../../api/finance.ts'
 import { solveChallenge } from '../../api/admission.ts'
+import { portalPayApi } from '../../api/onlinepay.ts'
 import { publicRegistrationApi } from '../../api/registrations.ts'
 import type {
   Price,
   PublicEvent,
   PublicMine,
+  PublicPay,
+  PublicPayCheck,
   PublicRegistrationForm,
 } from '../../api/registrations.ts'
 import { errorMessage } from '../../components/forms.ts'
@@ -474,10 +477,61 @@ export function PublicRegistrationConfirmPage() {
 }
 
 /** Eigene Anmeldung über den Link aus der Mail: Stand, Rechnung, abmelden */
+/** Rückmeldung nach der Rückkehr von der Bezahlseite des Anbieters. */
+function PayResult({ result }: { result: PublicPayCheck }) {
+  if (result.status === 'paid')
+    return <Alert kind="success">{t('Danke, die Zahlung ist angekommen.')}</Alert>
+  if (result.status === 'open')
+    return (
+      <Alert kind="info">
+        {t('Die Zahlung ist noch nicht bestätigt. Das kann ein paar Minuten dauern.')}
+      </Alert>
+    )
+  if (result.status === 'cancelled')
+    return <Alert kind="info">{t('Die Zahlung wurde abgebrochen.')}</Alert>
+  if (!result.status) return null
+  return <Alert kind="error">{t('Die Zahlung hat nicht geklappt.')}</Alert>
+}
+
+/** „Jetzt online bezahlen“ für Gäste, wenn der Verein einen Anbieter eingerichtet hat. */
+function GuestPayButton({ token, pay }: { token: string; pay: PublicPay }) {
+  const [busy, setBusy] = useState(false)
+  const [problem, setProblem] = useState<string | null>(null)
+  return (
+    <div className="small">
+      <button
+        type="button"
+        className="btn btn-primary"
+        disabled={busy}
+        onClick={async () => {
+          setBusy(true)
+          setProblem(null)
+          try {
+            const started = await publicRegistrationApi.pay(token, pay.invoice)
+            portalPayApi.go(started.url)
+          } catch (err) {
+            setProblem(errorMessage(err))
+            setBusy(false)
+          }
+        }}
+      >
+        {t('Jetzt online bezahlen ({amount})', { amount: euro(pay.amount) })}
+      </button>
+      <div className="muted">
+        {t('über {provider}', { provider: pay.provider_label })}
+        {pay.test_mode && ` · ${t('Testbetrieb')}`}
+      </div>
+      {problem && <Alert kind="error">{problem}</Alert>}
+    </div>
+  )
+}
+
 export function PublicMyRegistrationPage() {
   const token = useParams().token ?? ''
-  const [search] = useSearchParams()
+  const [search, setSearch] = useSearchParams()
   const fresh = search.get('neu') === '1'
+  const paidInvoice = Number(search.get('bezahlt'))
+  const [payResult, setPayResult] = useState<PublicPayCheck | null>(null)
   const [data, setData] = useState<PublicMine | null>(null)
   const [invalid, setInvalid] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -486,8 +540,15 @@ export function PublicMyRegistrationPage() {
 
   useEffect(() => {
     let alive = true
-    publicRegistrationApi
-      .mine(token)
+    // Zurück von der Bezahlseite: Stand abfragen, danach den Hinweis aus der Adresse nehmen
+    const load: Promise<PublicMine> =
+      paidInvoice > 0
+        ? publicRegistrationApi.payCheck(token, paidInvoice).then((r) => {
+            if (alive) setPayResult(r)
+            return r
+          })
+        : publicRegistrationApi.mine(token)
+    load
       .then((d) => alive && setData(d))
       .catch((err) => {
         if (!alive) return
@@ -497,7 +558,13 @@ export function PublicMyRegistrationPage() {
     return () => {
       alive = false
     }
-  }, [token])
+  }, [token, paidInvoice])
+  useEffect(() => {
+    if (!payResult) return
+    const next = new URLSearchParams(search)
+    next.delete('bezahlt')
+    setSearch(next, { replace: true })
+  }, [payResult, search, setSearch])
 
   if (invalid)
     return (
@@ -531,6 +598,7 @@ export function PublicMyRegistrationPage() {
           {t('Du stehst auf der Warteliste. Die Bestätigung kommt per E-Mail.')}
         </Alert>
       )}
+      {payResult && <PayResult result={payResult} />}
       {notice && <Alert kind="success">{notice}</Alert>}
       {error && <Alert kind="error">{error}</Alert>}
       <h2>{t('Anmeldung {number}', { number: reg.number })}</h2>
@@ -571,6 +639,12 @@ export function PublicMyRegistrationPage() {
       )}
       {Number(reg.cancel_fee) > 0 && (
         <p className="small">{t('Stornogebühr {fee}', { fee: euro(reg.cancel_fee) })}</p>
+      )}
+      {data.pay?.available && !data.pay.open && <GuestPayButton token={token} pay={data.pay} />}
+      {data.pay?.available && data.pay.open && (
+        <p className="muted small">
+          {t('Eine Zahlung ist unterwegs. Sobald der Anbieter sie bestätigt, steht sie hier.')}
+        </p>
       )}
       {reg.has_tickets && (
         <p>

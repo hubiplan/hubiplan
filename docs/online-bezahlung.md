@@ -51,6 +51,22 @@ erstattet beim Anbieter). Nennt der Anbieter die Gebühr und ist eine Kategorie 
 eine eigene Ausgabe auf demselben Konto. Die Auszahlung des Anbieters ans Bankkonto ist eine
 Umbuchung.
 
+## Gäste einer öffentlichen Anmeldung
+
+Wer sich über das öffentliche Formular angemeldet hat (ohne Mitgliederbereich), bezahlt über den
+Link „Anmeldung ansehen“ (`registrations/guest_pay.py`). Bezahlt werden kann nur eine Rechnung der
+Anmeldung (Teilnahmegebühr oder eigene Stornogebühr); der Ablauf ist derselbe wie im
+Mitgliederbereich (`kind=invoice`, `created_by` leer).
+
+- `GET /api/public/registration/mine/<Link>/` enthält `pay` (`invoice`, `number` und die Angaben
+  wie `…/pay/` im Mitgliederbereich) oder `null` (kein Anbieter, nichts offen, Warteliste).
+- `POST …/mine/<Link>/pay/` mit `invoice`: Bezahlvorgang, Antwort `url`; höchstens 10 je Stunde
+  und Anmeldung.
+- `POST …/mine/<Link>/pay/check/` mit `invoice`: Stand beim Anbieter (`status`, `outstanding`)
+  und die Anmeldung wie `mine`. Rückkehr auf `/meine-anmeldung/<Link>?bezahlt=<Rechnung>`.
+
+Die Anmeldebestätigung nennt die Möglichkeit, wenn sie besteht.
+
 ## Spenden über die Webseite
 
 `ProviderConfig.donations` mit `donation_category` (Einnahme) schaltet die öffentliche Spendenseite

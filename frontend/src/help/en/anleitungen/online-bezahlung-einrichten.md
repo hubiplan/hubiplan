@@ -14,4 +14,4 @@ stichworte: [pay online, PayPal, Stripe, Mollie, credit card, donation, donation
 5. Switch on **Offer online payment in the members' area**.
 6. For donations, choose the **Category for donations** under **Donations via the website** and switch on **Accept donations via the website**.
 
-Members then pay open invoices with **Pay online now**; HUBIplan marks the invoice as paid and books the amount and the fee. The donation appeal on the website shows the button to the donation page on its own. You book the payout from the provider to your bank account as a transfer.
+Members then pay open invoices with **Pay online now**, guests of a public registration via the “view registration” link in their confirmation; HUBIplan marks the invoice as paid and books the amount and the fee. The donation appeal on the website shows the button to the donation page on its own. You book the payout from the provider to your bank account as a transfer.

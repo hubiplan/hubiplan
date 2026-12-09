@@ -1553,6 +1553,16 @@ urlpatterns = [
         name="public-registration-cancel",
     ),
     path(
+        "public/registration/mine/<str:token>/pay/",
+        registration_public.MinePayView.as_view(),
+        name="public-registration-pay",
+    ),
+    path(
+        "public/registration/mine/<str:token>/pay/check/",
+        registration_public.MinePayCheckView.as_view(),
+        name="public-registration-pay-check",
+    ),
+    path(
         "public/scan/<str:token>/cash/",
         registration_public.ScanCashView.as_view(),
         name="public-registration-scan-cash",

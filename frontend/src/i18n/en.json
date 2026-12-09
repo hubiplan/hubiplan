@@ -12133,5 +12133,7 @@
   "Staffel": "Graduated",
   "Betrag je Mitglied": "Amount per member",
   "eigener Jahresbeitrag": "own annual fee",
-  "Änderungen und Kündigungen": "Changes and cancellations"
+  "Änderungen und Kündigungen": "Changes and cancellations",
+  "Jetzt online bezahlen ({amount})": "Pay online now ({amount})",
+  "Eine Zahlung ist unterwegs. Sobald der Anbieter sie bestätigt, steht sie hier.": "A payment is on its way. As soon as the provider confirms it, it will show here."
 }

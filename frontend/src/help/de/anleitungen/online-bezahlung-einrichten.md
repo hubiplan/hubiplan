@@ -14,4 +14,4 @@ stichworte: [online bezahlen, PayPal, Stripe, Mollie, Kreditkarte, Spende, Spend
 5. Schalte **Online-Bezahlung im Mitgliederbereich anbieten** ein.
 6. Für Spenden wählst du unter **Spenden über die Webseite** die **Kategorie für Spenden** und schaltest **Spenden über die Webseite annehmen** ein.
 
-Mitglieder bezahlen offene Rechnungen dann mit **Jetzt online bezahlen**; HUBIplan setzt die Rechnung auf bezahlt und bucht Betrag und Gebühr. Der Spendenaufruf auf der Webseite zeigt von selbst den Knopf zur Spendenseite. Die Auszahlung vom Anbieter auf euer Bankkonto buchst du als Umbuchung.
+Mitglieder bezahlen offene Rechnungen dann mit **Jetzt online bezahlen**, Gäste einer öffentlichen Anmeldung über den Link „Anmeldung ansehen“ aus ihrer Bestätigung; HUBIplan setzt die Rechnung auf bezahlt und bucht Betrag und Gebühr. Der Spendenaufruf auf der Webseite zeigt von selbst den Knopf zur Spendenseite. Die Auszahlung vom Anbieter auf euer Bankkonto buchst du als Umbuchung.
