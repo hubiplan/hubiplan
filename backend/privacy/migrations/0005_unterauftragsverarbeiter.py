@@ -10,6 +10,6 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="privacysettings",
             name="subprocessors",
-            field=models.TextField(blank=True, db_default=""),
+            field=models.TextField(blank=True, default="", db_default=""),
         ),
     ]
