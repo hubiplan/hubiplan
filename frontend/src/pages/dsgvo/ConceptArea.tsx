@@ -44,6 +44,7 @@ function ApprovalCard({
   const latest = approval.latest
   const approve = async () => {
     const yes = await confirmDialog({
+      danger: false,
       message: t(
         'Datenschutzkonzept freigeben? Das PDF wird mit deinem Namen und dem heutigen Datum abgelegt und lässt sich danach nicht mehr ändern.',
       ),
