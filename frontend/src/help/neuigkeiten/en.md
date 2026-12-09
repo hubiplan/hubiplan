@@ -47,7 +47,7 @@ December 2026:
 - **Membership report to the state sports federation** as a file via the DOSB interface, switched on with the Members module.
 - **Online membership application** and **fee proofs** are additional functions of their modules.
 - **Complete GDPR record**: every module has a processing activity, the periods follow the values set, and connected services such as Stripe, PayPal, wallet or social media appear among the recipients, with a note on third countries; payment services, wallet and push also appear in the generated privacy notice for members. Car pools are erased with the member data.
-- **Measures and deletion plan**: a new tab under Administration › GDPR shows the measured safeguards (encryption, backups, two-factor sign-in of the board), the period and last erasure run for each activity, and which role may view or edit which area.
+- **Measures and deletion plan**: a new tab under Settings › GDPR shows the measured safeguards (encryption, backups, two-factor sign-in of the board), the period and last erasure run for each activity, and which role may view or edit which area.
 - **Approve the data protection concept**: everything together is available as one PDF. Whoever represents the club approves it with two-factor sign-in; every version stays available with a checksum for three years. If the details change afterwards, “To do” reminds you to approve again.
 
 #### Website

@@ -117,7 +117,7 @@ export function ModulesPage() {
       </p>
       <p className="muted small">
         {t(
-          'Jedes Modul bringt seinen Eintrag im Verzeichnis der Verarbeitungstätigkeiten mit (Verwaltung › DSGVO). Ist das Datenschutzkonzept schon freigegeben, erinnert „Zu erledigen“ danach an eine neue Freigabe.',
+          'Jedes Modul bringt seinen Eintrag im Verzeichnis der Verarbeitungstätigkeiten mit (Einstellungen › DSGVO). Ist das Datenschutzkonzept schon freigegeben, erinnert „Zu erledigen“ danach an eine neue Freigabe.',
         )}
       </p>
       {message && <Alert kind={message.kind}>{message.text}</Alert>}
