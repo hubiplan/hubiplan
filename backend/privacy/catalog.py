@@ -4,15 +4,26 @@ Je eingeschaltetem Modul eine Tätigkeit mit Zweck, Rechtsgrundlage, Betroffenen
 Empfängern und Löschfrist. Fristen und Rechtsgrundlagen folgen docs/aufbewahrung.md; wer dort
 etwas ändert, passt den Katalog mit an. ``module`` leer: gilt für jeden Verein. Ein Vorschlag,
 keine Rechtsberatung.
+
+Jedes Modul aus ``access/modules.py`` steht hier mit mindestens einer Tätigkeit oder in
+``COVERED_BY`` (``tests/test_datenschutz_katalog.py``). Empfänger und Drittländer aus
+angebundenen Diensten (Online-Bezahlung, Wallet, Social Media …) ergänzt ``connections.py``.
+Fristen, die der Betrieb einstellt, stehen als Platzhalter im Text (``{months}`` usw.) und
+werden mit den eingestellten Werten gefüllt.
 """
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 
+from django.conf import settings
 from django.utils.translation import gettext, gettext_noop
 
 from access.modules import active_modules
+from organizations.models import PlatformSettings
+
+from . import connections
 
 
 @dataclass(frozen=True)
@@ -27,7 +38,14 @@ class Activity:
     recipients: str
     retention: str
 
-    def data(self) -> dict:
+    def data(self, facts: dict | None = None, extra: list | None = None) -> dict:
+        """``facts``: eingestellte Fristen (``retention_facts``); ``extra``: angebundene Dienste
+        dieser Tätigkeit (``connections.for_activity``)."""
+
+        recipients = gettext(self.recipients)
+        names = [c.recipient_text() for c in extra or []]
+        if names:
+            recipients = "; ".join([recipients, *names])
         return {
             "key": self.key,
             "module": self.module,
@@ -36,10 +54,20 @@ class Activity:
             "legal_basis": gettext(self.legal_basis),
             "subjects": gettext(self.subjects),
             "categories": gettext(self.categories),
-            "recipients": gettext(self.recipients),
-            "third_country": gettext("keine"),
-            "retention": gettext(self.retention),
+            "recipients": recipients,
+            "third_country": connections.third_country_text(extra or []),
+            "retention": gettext(self.retention).format(**(facts or retention_facts())),
         }
+
+
+def retention_facts() -> dict:
+    """Fristen, die Plattform und Betrieb einstellen, für die Platzhalter der Löschfristen."""
+
+    return {
+        "months": PlatformSettings.load().deletion_period_months,
+        "outbox_days": getattr(settings, "OUTBOX_RETENTION_DAYS", 30),
+        "backup_days": os.environ.get("BACKUP_KEEP_DAYS", "30"),
+    }
 
 
 MEMBERS_SUBJECTS = gettext_noop("Mitglieder, ehemalige Mitglieder, Erziehungsberechtigte")
@@ -62,7 +90,7 @@ ACTIVITIES: tuple[Activity, ...] = (
             "die Satzung eine Meldung vorsieht"
         ),
         gettext_noop(
-            "Nach Ende der Mitgliedschaft und Ablauf der Löschfrist (Standard 24 Monate) gelöscht; "
+            "Nach Ende der Mitgliedschaft und Ablauf der Löschfrist ({months} Monate) gelöscht; "
             "Name, Geburtsjahr und Mitgliedszeiten bleiben für die Vereinsgeschichte"
         ),
     ),
@@ -207,7 +235,7 @@ ACTIVITIES: tuple[Activity, ...] = (
         gettext_noop("Name, Anschrift, Mailadresse, Geburtstag und Jubiläum bei Glückwünschen"),
         gettext_noop("Mail-Dienst der Instanz"),
         gettext_noop(
-            "Mailtexte im Postausgang nach 30 Tagen geleert; Empfängerdaten mit den "
+            "Mailtexte im Postausgang nach {outbox_days} Tagen geleert; Empfängerdaten mit den "
             "Mitgliedsdaten gelöscht"
         ),
     ),
@@ -301,12 +329,284 @@ ACTIVITIES: tuple[Activity, ...] = (
         gettext_noop("Geänderte Werte, Bearbeiter, Zeitpunkt; Sicherungskopien aller Daten"),
         gettext_noop("Betreiber der HUBIplan-Instanz (Hosting)"),
         gettext_noop(
-            "Inhalte zu einer Person mit deren Löschung geleert; Sicherungen nach 30 Tagen"
+            "Inhalte zu einer Person mit deren Löschung geleert; Sicherungen nach {backup_days} "
+            "Tagen"
+        ),
+    ),
+    Activity(
+        "cards",
+        "cards",
+        gettext_noop("Mitgliedsausweise"),
+        gettext_noop("Digitaler Ausweis mit QR-Code und Prüfseite, auf Wunsch in der Wallet"),
+        gettext_noop("Art. 6 Abs. 1 lit. b DSGVO"),
+        gettext_noop("Mitglieder"),
+        gettext_noop("Name, Mitgliedsnummer, Foto, Gültigkeit, Kennung im QR-Code"),
+        gettext_noop("Wer den QR-Code prüft, sieht Name, Foto und Gültigkeit"),
+        gettext_noop(
+            "Nach dem Löschen der Mitgliedsdaten ungültig; die Prüfseite zeigt dann nichts mehr"
+        ),
+    ),
+    Activity(
+        "awards",
+        "awards",
+        gettext_noop("Ehrungen und Jubiläen"),
+        gettext_noop("Ehrungen am Mitglied, Jubiläen und Mitgliedsdauer"),
+        gettext_noop("Art. 6 Abs. 1 lit. b und f DSGVO (Vereinsgeschichte)"),
+        gettext_noop("Mitglieder und ehemalige Mitglieder"),
+        gettext_noop("Name, Ehrung, Datum, Mitgliedszeiten"),
+        gettext_noop("Übergeordneter Verband bei Ehrungen des Verbands"),
+        gettext_noop("Dauerhaft als Vereinsgeschichte; auf Widerspruch gelöscht"),
+    ),
+    Activity(
+        "workhours",
+        "workhours",
+        gettext_noop("Arbeitsstunden"),
+        gettext_noop("Pflichtstunden je Mitgliedsart und Ersatzbeitrag für fehlende Stunden"),
+        gettext_noop("Art. 6 Abs. 1 lit. b DSGVO (Satzung, Beitragsordnung)"),
+        gettext_noop("Mitglieder"),
+        gettext_noop("Name, Soll- und geleistete Stunden, Ersatzbeitrag"),
+        NOBODY,
+        gettext_noop("Stunden wie die Helferdienste; Ersatzbeiträge als Rechnung wie Belege"),
+    ),
+    Activity(
+        "rides",
+        "rides",
+        gettext_noop("Fahrgemeinschaften"),
+        gettext_noop("Mitfahrten zu Terminen anbieten und finden"),
+        gettext_noop("Art. 6 Abs. 1 lit. b DSGVO"),
+        gettext_noop("Mitglieder"),
+        gettext_noop("Name, freie Plätze, Treffpunkt und Abfahrt, Mitfahrende, Gesuche"),
+        gettext_noop("Mitglieder, die den Termin sehen"),
+        gettext_noop("Mit den Mitgliedsdaten gelöscht"),
+    ),
+    Activity(
+        "todos",
+        "todos",
+        gettext_noop("Aufgaben"),
+        gettext_noop("Eigene und geteilte Aufgaben der Funktionsträger mit Frist und Erinnerung"),
+        gettext_noop("Art. 6 Abs. 1 lit. b und f DSGVO"),
+        gettext_noop("Funktionsträger; in Aufgaben genannte Personen"),
+        gettext_noop("Titel, Beschreibung, Zuständige, Fristen, Anhänge"),
+        NOBODY,
+        gettext_noop(
+            "Gelöschte Aufgaben nach 30 Tagen endgültig entfernt; persönliche Aufgaben mit "
+            "dem Benutzerkonto"
+        ),
+    ),
+    Activity(
+        "teams",
+        "teams",
+        gettext_noop("Mannschaften"),
+        gettext_noop("Kader, Trainer und Trainingszeiten je Saison, Zu- und Absagen"),
+        gettext_noop("Art. 6 Abs. 1 lit. b DSGVO"),
+        gettext_noop("Spielerinnen und Spieler, Trainer, Betreuer"),
+        gettext_noop("Name, Rolle in der Mannschaft, Zu- und Absagen mit Bemerkung"),
+        gettext_noop("Trainer und Betreuer der Mannschaft"),
+        gettext_noop(
+            "Bemerkungen zu Zu- und Absagen nach Saisonende gelöscht; mit den Mitgliedsdaten "
+            "entfernt"
+        ),
+    ),
+    Activity(
+        "punchcards",
+        "punchcards",
+        gettext_noop("Punktekarten"),
+        gettext_noop("Zehner- und Punktekarten verkaufen und bei der Anwesenheit abstempeln"),
+        gettext_noop("Art. 6 Abs. 1 lit. b und c DSGVO, § 147 AO"),
+        gettext_noop("Mitglieder"),
+        gettext_noop("Name, Karte, Stempel, Guthaben, Zahlung"),
+        NOBODY,
+        gettext_noop("Mit den Mitgliedsdaten gelöscht; verkaufte Karten als Rechnung wie Belege"),
+    ),
+    Activity(
+        "material",
+        "material",
+        gettext_noop("Material und Ausleihe"),
+        gettext_noop("Materialbestand verwalten und an Mitglieder oder Gäste ausleihen"),
+        gettext_noop("Art. 6 Abs. 1 lit. b und f DSGVO"),
+        gettext_noop("Mitglieder und Gäste, die etwas ausleihen"),
+        gettext_noop("Name, Gegenstand, Ausgabe, Rückgabefrist, Standort beim Mitglied"),
+        NOBODY,
+        gettext_noop(
+            "Keine feste Frist für Ausleihen; gelöschtes Material nach 30 Tagen endgültig entfernt"
+        ),
+    ),
+    Activity(
+        "bookings",
+        "bookings",
+        gettext_noop("Belegung von Räumen, Anlagen und Material"),
+        gettext_noop("Buchungen und Anfragen, auf Wunsch mit Rechnung"),
+        gettext_noop("Art. 6 Abs. 1 lit. b DSGVO"),
+        gettext_noop("Mitglieder und Anfragende"),
+        gettext_noop("Name, Kontaktdaten, Zeitraum, Notiz, Rechnung"),
+        NOBODY,
+        gettext_noop("Notizen mit den Mitgliedsdaten geleert; Rechnungen wie Belege"),
+    ),
+    Activity(
+        "shooting",
+        "shooting",
+        gettext_noop("Schießsport"),
+        gettext_noop(
+            "Schießbuch und Schießnachweis für das waffenrechtliche Bedürfnis, Schießscheiben "
+            "mit Trefferbild, Vogelschießen"
+        ),
+        gettext_noop("Art. 6 Abs. 1 lit. b und c DSGVO, § 14 WaffG"),
+        gettext_noop("Sportschützen"),
+        gettext_noop(
+            "Name, Schießtermine, Disziplin, Waffenart, Kaliber, Ergebnisse, Scheibenfotos"
+        ),
+        gettext_noop("Waffenbehörde (Bestätigung auf Antrag des Mitglieds)"),
+        gettext_noop("Schießbuch nach zehn Jahren gelöscht, mit den Mitgliedsdaten früher"),
+    ),
+    Activity(
+        "performances",
+        "performances",
+        gettext_noop("Auftritte"),
+        gettext_noop("Anfrage, Vertrag, Besetzung, Abrechnung und Auszahlung von Auftritten"),
+        gettext_noop("Art. 6 Abs. 1 lit. b und c DSGVO, § 147 AO"),
+        gettext_noop("Mitwirkende, Ansprechpartner der Veranstalter"),
+        gettext_noop("Name, Besetzung, Gage, Auszahlung, Kontakt des Veranstalters"),
+        gettext_noop("Veranstalter des Auftritts; Kreditinstitut des Vereins bei Auszahlungen"),
+        gettext_noop("Abrechnung und Auszahlung wie Belege; Mitwirkende mit den Mitgliedsdaten"),
+    ),
+    Activity(
+        "music",
+        "music",
+        gettext_noop("Musik"),
+        gettext_noop("Musiker und Register, Proben, Abwesenheiten, Noten- und Instrumentenausgabe"),
+        gettext_noop("Art. 6 Abs. 1 lit. b DSGVO"),
+        gettext_noop("Musikerinnen und Musiker, auch Gäste"),
+        gettext_noop("Name, Kontakt, Instrument, Abwesenheiten, ausgegebene Noten und Instrumente"),
+        NOBODY,
+        gettext_noop("Name und Kontakt der Musiker mit den Mitgliedsdaten geleert"),
+    ),
+    Activity(
+        "entries",
+        "entries",
+        gettext_noop("Ausschreibungen und Meldungen"),
+        gettext_noop("Meldungen von Mannschaften und Teilnehmenden an Veranstalter"),
+        gettext_noop("Art. 6 Abs. 1 lit. b DSGVO"),
+        gettext_noop("Gemeldete Mitglieder"),
+        gettext_noop("Name, Mannschaft, Aufgabe, Angaben der Ausschreibung"),
+        gettext_noop("Veranstalter, an die gemeldet wird"),
+        gettext_noop("Nach einem Jahr auf Name, Mannschaft und Aufgabe gekürzt"),
+    ),
+    Activity(
+        "chronicle",
+        "chronicle",
+        gettext_noop("Chronik"),
+        gettext_noop("Zeitleiste der Vereinsgeschichte, auch auf der Webseite"),
+        gettext_noop("Art. 6 Abs. 1 lit. f DSGVO (Vereinsgeschichte)"),
+        gettext_noop("In der Chronik genannte oder abgebildete Personen"),
+        gettext_noop("Namen in Einträgen, Bilder"),
+        gettext_noop("Öffentlichkeit, soweit auf der Webseite veröffentlicht"),
+        gettext_noop("Dauerhaft; jährliche Durchsicht, Namen auf Widerspruch entfernt"),
+    ),
+    Activity(
+        "orders",
+        "orders",
+        gettext_noop("Sammelbestellungen"),
+        gettext_noop("Sammelbestellungen und Größenabfragen, Abrechnung per Rechnung"),
+        gettext_noop("Art. 6 Abs. 1 lit. b DSGVO"),
+        gettext_noop("Bestellende Mitglieder"),
+        gettext_noop("Name, Artikel, Größe, Menge, Betrag"),
+        NOBODY,
+        gettext_noop(
+            "Zwei Jahre nach der Bestellfrist gelöscht, mit den Mitgliedsdaten früher; "
+            "Rechnungen wie Belege"
+        ),
+    ),
+    Activity(
+        "tabs",
+        "tabs",
+        gettext_noop("Verzehrkonto"),
+        gettext_noop("Strichliste für Getränke und Speisen, abgerechnet per Rechnung"),
+        gettext_noop("Art. 6 Abs. 1 lit. b und c DSGVO, § 147 AO"),
+        gettext_noop("Mitglieder"),
+        gettext_noop("Name, Striche mit Datum, Abrechnung"),
+        NOBODY,
+        gettext_noop("Striche mit den Mitgliedsdaten gelöscht; Rechnungen wie Belege"),
+    ),
+    Activity(
+        "pinboard",
+        "pinboard",
+        gettext_noop("Pinnwand"),
+        gettext_noop("Kurze Neuigkeiten mit Foto im Mitgliederbereich und in der App"),
+        gettext_noop("Art. 6 Abs. 1 lit. b und f DSGVO"),
+        gettext_noop("Mitglieder, Verfasser, Abgebildete"),
+        gettext_noop("Text, Foto, Verfasser, gelesen von"),
+        gettext_noop("Mitglieder mit Zugang"),
+        gettext_noop(
+            "30 Tage nach dem Ende der Anzeige gelöscht, Beiträge ohne Ende nach einem Jahr"
+        ),
+    ),
+    Activity(
+        "surveys",
+        "surveys",
+        gettext_noop("Umfragen"),
+        gettext_noop("Umfragen und Meinungsbilder, auf Wunsch anonym"),
+        gettext_noop("Art. 6 Abs. 1 lit. b DSGVO"),
+        gettext_noop("Teilnehmende Mitglieder"),
+        gettext_noop("Antworten, bei nicht anonymen Umfragen mit Name"),
+        NOBODY,
+        gettext_noop(
+            "Antworten nach der eingestellten Frist gelöscht, das Ergebnis bleibt als Zahl"
+        ),
+    ),
+    Activity(
+        "docs",
+        "docs",
+        gettext_noop("Dokumente"),
+        gettext_noop("Ablage von Vereinsunterlagen mit Freigaben"),
+        gettext_noop("Art. 6 Abs. 1 lit. b, c und f DSGVO je nach Unterlage"),
+        gettext_noop("In Unterlagen genannte Personen"),
+        gettext_noop("Inhalt der abgelegten Dateien"),
+        gettext_noop("Personen und Rollen, für die ein Ordner freigegeben ist"),
+        gettext_noop("Keine feste Frist; der Papierkorb wird nach 30 Tagen geleert"),
+    ),
+    Activity(
+        "social",
+        "social",
+        gettext_noop("Beiträge aus Social Media"),
+        gettext_noop("Beiträge aus Instagram und Facebook auf der Webseite zeigen"),
+        gettext_noop("Art. 6 Abs. 1 lit. f DSGVO"),
+        gettext_noop("Abgebildete und Kommentierende"),
+        gettext_noop("Text, Bilder, Namen und Kommentare der Beiträge"),
+        gettext_noop("Öffentlichkeit (Webseite)"),
+        gettext_noop(
+            "Im Kanal Gelöschtes beim nächsten Abgleich entfernt; alles beim Trennen des Kanals"
+        ),
+    ),
+    Activity(
+        "mcp",
+        "mcp",
+        gettext_noop("KI-Assistenten"),
+        gettext_noop(
+            "Funktionsträger lassen einen KI-Assistenten Inhalte wie die Webseite als Entwurf "
+            "bearbeiten"
+        ),
+        gettext_noop("Art. 6 Abs. 1 lit. f DSGVO"),
+        gettext_noop("Funktionsträger; in den Inhalten genannte Personen"),
+        gettext_noop("Inhalte, die die freigegebenen Werkzeuge lesen oder ändern"),
+        gettext_noop("Anbieter des KI-Assistenten, den die Person verbindet"),
+        gettext_noop(
+            "Freigaben enden nach 30 Tagen, ungenutzt nach 14; beim Anbieter nach dessen "
+            "Bedingungen"
         ),
     ),
 )
 
 BY_KEY = {a.key: a for a in ACTIVITIES}
+
+# Module ohne eigene Tätigkeit, mit dem Grund (nur für Entwickler, ``test_datenschutz_katalog``)
+COVERED_BY = {
+    "portal": "Benutzerkonten und Mitgliederverwaltung",
+    "infrastructure": "Räume und Anlagen ohne Personen; Buchungen unter Belegung",
+    "scores": "Notenbestand ohne Daten über Personen",
+    "obligations": "Pflichten des Vereins ohne Personen",
+    "tax": "Buchführung und Kasse",
+    "grants": "Buchführung und Kasse",
+}
 
 DEFAULT_TOMS = gettext_noop(
     "Zugang nur mit persönlichem Konto, Zwei-Faktor-Anmeldung für Funktionsträger; Rechte je "

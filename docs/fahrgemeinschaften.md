@@ -47,3 +47,9 @@ Alle Antworten sind die Übersicht eines Tages: `date`, `offers` (`id`, `driver_
 | `DELETE …/rides/search/?date=` | Gesuch zurücknehmen |
 
 Ohne Modul antworten alle Aufrufe mit 404.
+
+## Löschen
+
+Werden die Daten eines Mitglieds gelöscht (Löschfrist oder Widerruf), entfallen seine Angebote
+mit Treffpunkt und Mitfahrenden, seine Mitfahrten und Gesuche (`events/loeschung.py`, siehe
+[aufbewahrung.md](aufbewahrung.md)).

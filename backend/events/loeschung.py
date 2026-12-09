@@ -4,12 +4,16 @@ from __future__ import annotations
 
 from members import loeschung
 
-from .models import EventResponse
+from .models import EventResponse, Ride, RidePassenger, RideRequest
 
 
 def traces(entry: loeschung.Loeschung) -> None:
-    """Bemerkungen der Rückmeldungen leeren."""
+    """Bemerkungen der Rückmeldungen leeren; Fahrgemeinschaften (Angebote mit Treffpunkt,
+    Mitfahrten, Gesuche) des Mitglieds löschen."""
     EventResponse.objects.filter(membership=entry.membership).update(note="")
+    RidePassenger.objects.filter(membership=entry.membership).delete()
+    RideRequest.objects.filter(membership=entry.membership).delete()
+    Ride.objects.filter(driver=entry.membership).delete()
 
 
 def register() -> None:
