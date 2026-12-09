@@ -12135,5 +12135,13 @@
   "eigener Jahresbeitrag": "own annual fee",
   "Änderungen und Kündigungen": "Changes and cancellations",
   "Jetzt online bezahlen ({amount})": "Pay online now ({amount})",
-  "Eine Zahlung ist unterwegs. Sobald der Anbieter sie bestätigt, steht sie hier.": "A payment is on its way. As soon as the provider confirms it, it will show here."
+  "Eine Zahlung ist unterwegs. Sobald der Anbieter sie bestätigt, steht sie hier.": "A payment is on its way. As soon as the provider confirms it, it will show here.",
+  "Der Kurs hat keine Kurstage.": "The course has no course days.",
+  "{n} Kurstage vom {start} bis {end}.": "{n} course days from {start} to {end}.",
+  "Kurstag": "Course day",
+  "Anwesenheit gibt es erst am Kurstag.": "Attendance can only be recorded on the course day.",
+  "{n} von {total} Kurstagen": "{n} of {total} course days",
+  "Anwesenheit im Kurs": "Course attendance",
+  "Anwesenheit im Kurs: {title}": "Course attendance: {title}",
+  "Kurs mit {n} Terminen, eine Anmeldung für alle": "Course with {n} sessions, one registration for all"
 }

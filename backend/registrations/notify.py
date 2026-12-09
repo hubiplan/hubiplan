@@ -16,7 +16,7 @@ from core.i18n import date_text, datetime_text, language_of_org, org_language
 from core.tenancy import rls_bypass
 from outbox import mail
 
-from . import guest_pay
+from . import course, guest_pay
 from .models import Registration
 
 logger = logging.getLogger(__name__)
@@ -83,6 +83,8 @@ def persons_lines(reg: Registration) -> list[str]:
 def event_lines(reg: Registration) -> list[str]:
     event = reg.setup.event
     lines = [event.title, datetime_text(event.starts_at)]
+    if event.is_series:
+        lines.append(course.days_text(event))
     place = ", ".join(x for x in (event.location, event.address) if x)
     if place:
         lines.append(place)

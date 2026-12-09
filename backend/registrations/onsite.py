@@ -2,7 +2,8 @@
 und Qualifikationen für Teilnehmende eintragen.
 
 „Teilgenommen“ heißt: beim Einlass abgehakt. Hat der Verein den Einlass nicht genutzt
-(niemand abgehakt), gelten alle Personen verbindlicher Anmeldungen.
+(niemand abgehakt), gelten alle Personen verbindlicher Anmeldungen. Bei einem Kurs
+(Terminserie) zählt die Anwesenheit an den Kurstagen, sobald sie geführt wird.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from . import course
 from .models import Participant, Registration
 
 
@@ -34,6 +36,8 @@ def active(setup) -> list[Participant]:
 def present(setup) -> tuple[list[Participant], bool]:
     """(Teilnehmende, ob nach Einlass gefiltert)."""
     rows = active(setup)
+    if course.is_course(setup) and any(p.attended for p in rows):
+        return [p for p in rows if p.attended], True
     if any(p.checked_in_at for p in rows):
         return [p for p in rows if p.checked_in_at], True
     return rows, False
@@ -257,6 +261,10 @@ def certificates_pdf(setup, user=None) -> bytes:
     rows, _filtered = present(setup)
     today = timezone.localdate()
     place = _place(event)
+    # Kurs mit geführter Anwesenheit: Zahl der Kurstage nennen
+    course_days = (
+        course.days(event) if course.is_course(setup) and any(p.attended for p in rows) else []
+    )
     story: list = []
     for i, p in enumerate(rows):
         info = [(_("Datum"), date_text(today))]
@@ -266,10 +274,24 @@ def certificates_pdf(setup, user=None) -> bytes:
         born = (
             _(", geboren am {date},").format(date=date_text(p.birth_date)) if p.birth_date else ""
         )
-        text = _(
-            "Hiermit bestätigen wir, dass {name}{born} {when} an der Veranstaltung "
-            "„{title}“ teilgenommen hat."
-        ).format(name=p.name, born=born, when=when_text(event), title=event.title)
+        if course_days:
+            text = _(
+                "Hiermit bestätigen wir, dass {name}{born} vom {start} bis {end} am Kurs "
+                "„{title}“ teilgenommen hat: an {n} von {total} Kurstagen."
+            ).format(
+                name=p.name,
+                born=born,
+                start=date_text(course_days[0]),
+                end=date_text(course_days[-1]),
+                title=event.title,
+                n=course.present_count(p, course_days),
+                total=len(course_days),
+            )
+        else:
+            text = _(
+                "Hiermit bestätigen wir, dass {name}{born} {when} an der Veranstaltung "
+                "„{title}“ teilgenommen hat."
+            ).format(name=p.name, born=born, when=when_text(event), title=event.title)
         story.append(Paragraph(escape(text), st["body"]))
         if place:
             story.append(Paragraph(escape(_("Ort: {place}").format(place=place)), st["body"]))
@@ -327,6 +349,8 @@ def add_qualification(setup, kind, user, acquired_on: datetime.date | None = Non
     from qualifications.models import Qualification
 
     org = setup.organization
+    if acquired_on is None and course.is_course(setup):
+        acquired_on = (course.days(setup.event) or [_days(setup.event)[1]])[-1]
     acquired_on = acquired_on or _days(setup.event)[1]
     rows, filtered = present(setup)
     members = [p for p in rows if p.membership_id and p.membership.organization_id == org.pk]

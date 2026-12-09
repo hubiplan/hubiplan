@@ -824,6 +824,7 @@
 "^api/orgs/([0-9]+)/events/([0-9]+)/registration/checkin/$",
 "^api/orgs/([0-9]+)/events/([0-9]+)/registration/club/$",
 "^api/orgs/([0-9]+)/events/([0-9]+)/registration/club/([0-9]+)/cancel/$",
+"^api/orgs/([0-9]+)/events/([0-9]+)/registration/course/$",
 "^api/orgs/([0-9]+)/events/([0-9]+)/registration/export/$",
 "^api/orgs/([0-9]+)/events/([0-9]+)/registration/list/$",
 "^api/orgs/([0-9]+)/events/([0-9]+)/registration/materials/$",

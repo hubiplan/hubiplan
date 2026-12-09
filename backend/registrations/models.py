@@ -453,6 +453,8 @@ class Participant(models.Model):
     )
     # Eingelassen über einen Scan-Link (Bezeichnung zur Zeit des Scans)
     checked_in_via = models.CharField(max_length=100, blank=True, db_default="", default="")
+    # Kurs (Anmeldung an einer Terminserie): Kurstage, an denen die Person da war (ISO-Daten)
+    attended = models.JSONField(_("anwesend an"), default=list, blank=True, db_default=[])
 
     class Meta:
         verbose_name = "Teilnehmende"

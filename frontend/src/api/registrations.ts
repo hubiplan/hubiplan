@@ -400,6 +400,25 @@ export interface QualificationResult {
   checked_in_only: boolean
 }
 
+/** Kurs (Anmeldung an einer Terminserie): Kurstage und Anwesenheit */
+export interface CourseList {
+  course: boolean
+  date_today: string
+  days: string[]
+  /** Vorschlag: heute oder der letzte vergangene Kurstag */
+  today: string | null
+  can_edit: boolean
+  participants: {
+    id: number
+    name: string
+    registration: string
+    price_name: string
+    member: boolean
+    attended: string[]
+    count: number
+  }[]
+}
+
 export interface CheckInList {
   event_id: number
   title: string
@@ -604,6 +623,10 @@ export const registrationApi = {
   /** Eintrittskarten einer Anmeldung als PDF (Verwaltung und Mitgliederbereich) */
   ticketsUrl: (base: CalendarBase, eventId: number, regId: number) =>
     `${url(base, eventId)}${regId}/tickets/`,
+  course: (base: CalendarBase, eventId: number) =>
+    api.get<CourseList>(`${url(base, eventId)}course/`),
+  setCourseDay: (base: CalendarBase, eventId: number, data: { day: string; present: number[] }) =>
+    api.put<CourseList>(`${url(base, eventId)}course/`, data),
   checkIns: (base: CalendarBase, eventId: number) =>
     api.get<CheckInList>(`${url(base, eventId)}checkin/`),
   checkIn: (
@@ -718,6 +741,8 @@ export interface PublicEvent {
   directions?: string
   description?: string
   programme?: string
+  /** Kurs (Terminserie): alle Kurstage als ISO-Daten */
+  course_days?: string[]
 }
 
 export interface PublicRegistrationForm {

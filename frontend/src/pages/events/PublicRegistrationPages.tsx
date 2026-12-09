@@ -68,6 +68,20 @@ function EventFacts({ event }: { event: PublicEvent }) {
           </>
         )}
       </p>
+      {event.course_days && event.course_days.length > 1 && (
+        <details>
+          <summary>
+            {t('Kurs mit {n} Terminen, eine Anmeldung für alle', {
+              n: event.course_days.length,
+            })}
+          </summary>
+          <ul className="plain-list small">
+            {event.course_days.map((d) => (
+              <li key={d}>{formatDay(d)}</li>
+            ))}
+          </ul>
+        </details>
+      )}
       {event.description && <p className="event-description">{event.description}</p>}
       {event.programme && (
         <details>

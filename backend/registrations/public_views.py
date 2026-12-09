@@ -114,6 +114,7 @@ def mine_payload(reg: Registration) -> dict:
             "all_day": event.all_day,
             "location": event.location,
             "address": event.address,
+            "course_days": public.course_days(setup),
         },
         "offer": offer,
         "registration": data,

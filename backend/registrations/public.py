@@ -29,8 +29,8 @@ from core.tenancy import rls_bypass
 from events.models import Event
 from organizations.addresses import base_url
 
+from . import course, services
 from . import extras as ex
-from . import services
 from .models import PendingRegistration, PriceOption, Registration, RegistrationSetup
 
 CONFIRM_HOURS = 24
@@ -158,10 +158,19 @@ def schema(setup: RegistrationSetup, request=None) -> dict:
             "directions": event.directions,
             "description": event.description,
             "programme": event.programme,
+            # Kurs (Terminserie): alle Kurstage
+            "course_days": course_days(setup),
         },
         "offer": offer,
         "cancel_text": cancel_text(setup),
     }
+
+
+def course_days(setup: RegistrationSetup) -> list[str]:
+    """Kurstage als ISO-Daten, leer bei einem einzelnen Termin."""
+    if not course.is_course(setup):
+        return []
+    return [d.isoformat() for d in course.days(setup.event)]
 
 
 def privacy_text(org) -> str:

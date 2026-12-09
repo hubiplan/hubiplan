@@ -20580,3 +20580,24 @@ msgstr "Confirm confidentiality pledge"
 
 msgid "Einmal für deine Aufgaben im Verein"
 msgstr "Once for your tasks in the club"
+
+msgid "{n} Kurstage: {days}"
+msgstr "{n} course days: {days}"
+
+msgid "Dieser Tag gehört nicht zum Kurs."
+msgstr "This day is not part of the course."
+
+msgid "Anwesenheit gibt es erst am Kurstag."
+msgstr "Attendance can only be recorded on the course day."
+
+msgid "Unbekannte Teilnehmende."
+msgstr "Unknown participants."
+
+msgid "Anwesenheit {day}"
+msgstr "Attendance {day}"
+
+msgid "anwesend an"
+msgstr "attended on"
+
+msgid "Hiermit bestätigen wir, dass {name}{born} vom {start} bis {end} am Kurs „{title}“ teilgenommen hat: an {n} von {total} Kurstagen."
+msgstr "We hereby confirm that {name}{born} took part in the course “{title}” from {start} to {end}: on {n} of {total} course days."
