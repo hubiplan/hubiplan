@@ -99,6 +99,8 @@ export interface OrgSummary {
   parent_display_name?: string | null
   /** Verein gehört zu einem Dachverband (dann gibt es Rundschreiben › Empfangen) */
   has_federation?: boolean
+  /** Wechselanfragen möglich: Dachverband (auch gekoppelt) oder frühere Anfragen */
+  transfers_enabled?: boolean
   permissions: string[]
   modules: string[]
   department_label: string

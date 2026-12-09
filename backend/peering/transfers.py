@@ -459,3 +459,25 @@ def transfer_data(rt: RemoteTransfer) -> dict:
         "decided_at": rt.decided_at,
         "member_id": rt.membership_id,
     }
+
+
+def transfers_possible(org) -> bool:
+    """Kann der Verein Wechselanfragen bekommen oder stellen (Reiter „Wechselanfragen“)?
+
+    Nur mit einem Dachverband (auf dieser Instanz oder gekoppelt) gibt es Parallelvereine,
+    zwischen denen ein Mitglied wechseln kann. Ohne Dachverband bleibt der Reiter sichtbar,
+    solange es frühere Anfragen gibt, damit sie nachlesbar bleiben."""
+    from django.db.models import Q
+
+    from core.tenancy import rls_bypass
+
+    from .services import open_parent_coupling
+
+    if org.type != "club":
+        return org.type == "federation"
+    if org.federation is not None:
+        return True
+    with rls_bypass():
+        if open_parent_coupling(org) is not None:
+            return True
+        return TransferRequest.objects.filter(Q(from_org=org) | Q(to_org=org)).exists()

@@ -60,7 +60,11 @@ export function memberSections(org: OrgSummary | null): NavItem[] {
     { to: '/mitglieder/entwicklung', label: t('Entwicklung') },
     ...extras(org),
     { to: '/mitglieder/aemter', label: t('Ämter') },
-    { to: '/mitglieder/anfragen', label: t('Änderungen und Wechsel') },
+    {
+      // Ohne Dachverband leitet die Seite auf die Datenänderungen weiter
+      to: '/mitglieder/anfragen',
+      label: transfersVisible(org) ? t('Änderungen und Wechsel') : t('Änderungen und Kündigungen'),
+    },
     ...(canEdit ? [{ to: '/mitglieder/import', label: t('Import') }] : []),
     { to: '/mitglieder/einrichtung', label: t('Einrichtung') },
   ]
@@ -85,9 +89,16 @@ function extras(org: OrgSummary): NavItem[] {
   ]
 }
 
-export function requestTabs(): NavItem[] {
+/** Wechselanfragen gibt es nur mit Dachverband: Ohne ihn gibt es keine Parallelvereine,
+ *  zwischen denen ein Mitglied wechseln könnte (ältere Server ohne Angabe: wie bisher). */
+export function transfersVisible(org: OrgSummary): boolean {
+  return org.transfers_enabled !== false
+}
+
+/** Reiter unter „Änderungen und Wechsel“ */
+export function requestTabs(org: OrgSummary): NavItem[] {
   return [
-    { to: '/mitglieder/anfragen', label: t('Wechselanfragen') },
+    ...(transfersVisible(org) ? [{ to: '/mitglieder/anfragen', label: t('Wechselanfragen') }] : []),
     { to: '/mitglieder/anfragen/aenderungen', label: t('Datenänderungen') },
     { to: '/mitglieder/anfragen/kuendigungen', label: t('Kündigungen') },
   ]

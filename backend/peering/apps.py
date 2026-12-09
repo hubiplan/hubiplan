@@ -60,6 +60,10 @@ class PeeringConfig(AppConfig):
                 transfer_decided=transfers.decided,
             )
         )
+        from access import modules as access_modules
+
+        # Reiter Mitglieder › Änderungen und Wechsel › Wechselanfragen nur mit Dachverband
+        access_modules.register_org_flag("transfers_enabled", transfers.transfers_possible)
         from todos import verbund as todos_verbund
 
         from . import transport
