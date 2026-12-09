@@ -166,11 +166,12 @@ MODULES: tuple[Module, ...] = (
     ),
     Module(
         "training",
-        gettext_noop("Training und Anwesenheit"),
+        gettext_noop("Übungsbetrieb"),
         "planning",
         gettext_noop(
-            "Übungsabende und Trainings mit Anwesenheit, Einchecken per QR-Code und Auswertung; "
-            "mit Schießsport auch Schießbuch und Schießnachweis nach § 14 WaffG"
+            "Training, Übungsabende und Proben mit Anwesenheit, Einchecken per QR-Code und einer "
+            "Auswertung für alle Sparten; mit Schießsport auch Schießbuch und Schießnachweis nach "
+            "§ 14 WaffG"
         ),
         requires=("members",),
         org_types=("club",),

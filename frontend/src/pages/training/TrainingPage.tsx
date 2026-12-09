@@ -150,6 +150,7 @@ function Sessions({ base }: { base: string }) {
                       ends_at: e.ends_at ?? '',
                       title: e.title,
                       location: e.location,
+                      kind: e.kind,
                     })
                   }
                 >

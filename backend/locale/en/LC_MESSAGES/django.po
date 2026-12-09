@@ -8281,8 +8281,8 @@ msgid "Training {gen}"
 msgstr "Training {gen}"
 
 #: training
-msgid "Übungsabende und Trainings mit Anwesenheit, Einchecken per QR-Code und Auswertung; mit Schießsport auch Schießbuch und Schießnachweis nach § 14 WaffG"
-msgstr "Practice evenings and training sessions with attendance, check-in by QR code and report; with sport shooting also a shooting log and shooting record under § 14 WaffG"
+msgid "Training, Übungsabende und Proben mit Anwesenheit, Einchecken per QR-Code und einer Auswertung für alle Sparten; mit Schießsport auch Schießbuch und Schießnachweis nach § 14 WaffG"
+msgstr "Training, practice evenings and rehearsals with attendance, check-in by QR code and one report for all sections; with sport shooting also a shooting log and shooting record under § 14 WaffG"
 
 #: training
 msgid "Anwesenheit bei Übungsabenden und Trainings für Übungsleiterabrechnung und Zuschüsse; bei Sportschützen das Schießbuch als Nachweis für das waffenrechtliche Bedürfnis (§ 14 WaffG)"
@@ -19991,3 +19991,9 @@ msgstr "Work hours"
 
 msgid "Diesen Ort gibt es nicht."
 msgstr "This place does not exist."
+
+msgid "Übungsbetrieb"
+msgstr "Practice and rehearsals"
+
+msgid "Probe"
+msgstr "Rehearsal"

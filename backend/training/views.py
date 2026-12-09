@@ -37,6 +37,7 @@ from events.models import Event
 from events.recurrence import occurrences
 from events.services import scoped_event
 from members.models import Membership
+from music.models import Rehearsal
 from organizations.models import Department
 
 from . import access, report, services
@@ -81,6 +82,12 @@ def event_suggestions(org, department_id, existing: set) -> list[dict]:
 
     now = timezone.now()
     events = Event.objects.filter(organization=org, department_id=department_id)
+    # Proben der Musik werden Übungstermine der Art „Probe“ (Übungsbetrieb)
+    rehearsals = set(
+        Rehearsal.objects.filter(organization=org, event__in=events).values_list(
+            "event_id", flat=True
+        )
+    )
     out = []
     for occ in occurrences(
         events, now - datetime.timedelta(days=14), now + datetime.timedelta(days=14)
@@ -99,6 +106,11 @@ def event_suggestions(org, department_id, existing: set) -> list[dict]:
                 "ends_at": None if occ.event.all_day or ends is None else ends.strftime("%H:%M"),
                 "title": occ.event.title,
                 "location": occ.event.location,
+                "kind": (
+                    TrainingSession.Kind.REHEARSAL
+                    if occ.event.pk in rehearsals
+                    else TrainingSession.Kind.PRACTICE
+                ),
             }
         )
     return sorted(out, key=lambda r: (r["date"], r["starts_at"] or ""))[:40]

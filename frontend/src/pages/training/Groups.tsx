@@ -209,6 +209,7 @@ function GroupFields({
       >
         <option value="training">{t('Training')}</option>
         <option value="practice">{t('Übungsabend')}</option>
+        <option value="rehearsal">{t('Probe')}</option>
         <option value="other">{t('Sonstiges')}</option>
       </SelectField>
       <SelectField

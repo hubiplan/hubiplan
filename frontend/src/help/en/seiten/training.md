@@ -30,15 +30,17 @@ stichworte: [
   ]
 ---
 
-Under **Training** you record who attended practice evenings and training sessions. A list belongs
-to the club or to a sub-unit such as the youth section or a division; the attendance list then
-only shows that sub-unit's members.
+Under **Training** you record who attended practice evenings, training sessions and rehearsals
+(module “Practice and rehearsals”). A list belongs to the club or to a sub-unit such as the youth
+section, a division or the band; the attendance list then only shows that sub-unit's members. So
+one report counts all sections alike.
 
 ## Creating a session
 
 **New training session** creates a practice evening or training session with date, time, place and leader.
 If a matching event is in the calendar, **Take over from the calendar** copies its details with
-one click. HUBIplan calculates the hours from start and end, for example for coach expenses.
+one click; a music rehearsal comes with the type **Rehearsal**. HUBIplan calculates the hours
+from start and end, for example for coach expenses.
 
 ## Recording attendance
 
