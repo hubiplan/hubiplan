@@ -9,7 +9,14 @@ from __future__ import annotations
 from django.utils.translation import gettext_noop
 
 from access.modules import module_on
-from core.datenschutz import Activity, Connection, register_activity, register_connection
+from core.datenschutz import (
+    Activity,
+    Connection,
+    Risk,
+    register_activity,
+    register_connection,
+    register_risk,
+)
 
 from .social_models import SocialFeed
 
@@ -78,6 +85,18 @@ CONNECTIONS = (
 )
 
 
+RISKS = (
+    Risk(
+        "publication",
+        "website",
+        gettext_noop("Veröffentlichung von Personendaten im Internet"),
+        gettext_noop("Namen, Fotos und Chronik auf der Webseite sind weltweit abrufbar"),
+        lambda org: True,
+    ),
+)
+
+
 def register() -> None:
     register_activity(*ACTIVITIES)
     register_connection(*CONNECTIONS)
+    register_risk(*RISKS)

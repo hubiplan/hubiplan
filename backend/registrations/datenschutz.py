@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from django.utils.translation import gettext_noop
 
-from core.datenschutz import NOBODY, Activity, register_activity
+from core.datenschutz import NOBODY, Activity, Risk, register_activity, register_risk
 
 ACTIVITIES = (
     Activity(
@@ -27,5 +27,23 @@ ACTIVITIES = (
 )
 
 
+RISKS = (
+    Risk(
+        "health",
+        "registrations",
+        gettext_noop("Gesundheitsdaten bei Anmeldungen (Allergien, Unverträglichkeiten)"),
+        gettext_noop("Besondere Kategorie personenbezogener Daten nach Art. 9 DSGVO"),
+        lambda org: _health_questions(org),
+    ),
+)
+
+
+def _health_questions(org) -> bool:
+    from .models import Question
+
+    return Question.objects.filter(organization=org, kind=Question.Kind.HEALTH).exists()
+
+
 def register() -> None:
     register_activity(*ACTIVITIES)
+    register_risk(*RISKS)

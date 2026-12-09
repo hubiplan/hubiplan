@@ -25,6 +25,7 @@ from organizations.views import IsPlatformAdmin
 from . import (
     access,
     betreiber,
+    dsfa,
     fassungen,
     konzept,
     report,
@@ -191,6 +192,10 @@ class ConceptView(Base):
                 "rights": konzept.rights_matrix(self.org),
                 "approval": approval_state(request.user, self.org),
                 "pledge": pledge_state(self.org, settings, self.scope.can_edit),
+                "checks": {
+                    "dsfa": dsfa.precheck(self.org),
+                    "dpo": dsfa.dpo_hint(self.org, settings),
+                },
             }
         )
 

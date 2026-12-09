@@ -51,6 +51,7 @@ Dezember 2026:
 - **Datenschutzkonzept freigeben**: Alles zusammen gibt es als PDF. Wer den Verein vertritt, gibt es mit Zwei-Faktor-Anmeldung frei; jede Fassung bleibt drei Jahre mit Prüfsumme abrufbar. Ändern sich danach die Angaben, erinnert „Zu erledigen“ an eine neue Freigabe.
 - **Verpflichtung auf Vertraulichkeit**: Wer eine Rolle hat, bestätigt sie einmal über „Zu erledigen“. Der Verein schaltet sie je Rolle ab und sieht bei den Maßnahmen, wie viele bestätigt haben.
 - **Betreiber als Auftragsverarbeiter**: Unter Plattform › Datenschutz trägt der Betreiber Unterauftragsverarbeiter und eigene Maßnahmen ein und erstellt das Verzeichnis nach Art. 30 Abs. 2 DSGVO. Jeder Verein bekommt unter DSGVO › Auftragsverarbeiter ein Vertragsmuster mit seinen Angaben als PDF.
+- **Vorprüfung Folgenabschätzung**: Der Reiter „Maßnahmen und Löschkonzept“ nennt Anzeichen für ein hohes Risiko (Gesundheitsdaten, Führungszeugnisse, Kinder, Webseite, KI) und ob nach § 38 BDSG ein Datenschutzbeauftragter nötig sein kann. Die Entscheidung bleibt beim Verein.
 
 #### Webseite
 

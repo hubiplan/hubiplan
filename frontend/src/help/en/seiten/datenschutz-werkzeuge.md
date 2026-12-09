@@ -17,6 +17,7 @@ stichworte:
     Reporting obligation,
     Supervisory authority,
     TOM,
+    Impact assessment,
     Confidentiality,
     Approval,
     Deletion plan,
@@ -70,6 +71,12 @@ After the concept has been approved for the first time, the request appears unde
 button is **Confirm pledge**. This works without the right to the data protection tools. On the
 **Measures and deletion plan** tab you see how many have confirmed and switch the pledge off per
 role, for example for roles without access to personal data.
+
+Preliminary check: On the same tab HUBIplan lists signs of a high risk, such as health data in
+registrations, inspection of certificates of conduct, data of children, the website or AI
+assistants. Whether a data protection impact assessment is needed is for the club to decide.
+Below, you see whether a data protection officer may be required under § 38 BDSG; HUBIplan
+counts the accounts with a role for this.
 
 ## Processors and data breaches
 

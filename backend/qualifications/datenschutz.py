@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from django.utils.translation import gettext_noop
 
-from core.datenschutz import Activity, register_activity
+from core.datenschutz import Activity, Risk, register_activity, register_risk
 
 ACTIVITIES = (
     Activity(
@@ -27,5 +27,28 @@ ACTIVITIES = (
 )
 
 
+RISKS = (
+    Risk(
+        "conduct",
+        "qualifications",
+        gettext_noop("Einsicht in Führungszeugnisse"),
+        gettext_noop(
+            "Daten über Straftaten (Art. 10 DSGVO); HUBIplan speichert nur Tatsache und Datum "
+            "der Einsicht"
+        ),
+        lambda org: _inspections(org),
+    ),
+)
+
+
+def _inspections(org) -> bool:
+    from .models import QualificationType
+
+    return QualificationType.objects.filter(
+        organization=org, inspection_only=True, is_archived=False
+    ).exists()
+
+
 def register() -> None:
     register_activity(*ACTIVITIES)
+    register_risk(*RISKS)

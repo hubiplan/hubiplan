@@ -17,6 +17,7 @@ stichworte:
     Meldepflicht,
     Aufsichtsbehörde,
     TOM,
+    Folgenabschätzung,
     Vertraulichkeit,
     Freigabe,
     Löschkonzept,
@@ -73,6 +74,12 @@ Vertraulichkeit. Nach der ersten Freigabe des Konzepts steht die Bitte unter **Z
 Knopf heißt **Verpflichtung bestätigen**. Das geht auch ohne Recht auf die Datenschutz-Werkzeuge. Im
 Reiter **Maßnahmen und Löschkonzept** siehst du, wie viele bestätigt haben, und schaltest die
 Verpflichtung je Rolle ab, etwa für Rollen ohne Zugriff auf Personendaten.
+
+Vorprüfung: Im selben Reiter nennt HUBIplan Anzeichen für ein hohes Risiko, etwa Gesundheitsdaten
+bei Anmeldungen, Einsicht in Führungszeugnisse, Daten von Kindern, die Webseite oder
+KI-Assistenten. Ob eine Datenschutz-Folgenabschätzung nötig ist, entscheidet der Verein. Darunter
+steht, ob nach § 38 BDSG eine oder ein Datenschutzbeauftragter nötig sein kann; HUBIplan zählt
+dafür die Konten mit einer Rolle.
 
 ## Auftragsverarbeiter und Datenpannen
 

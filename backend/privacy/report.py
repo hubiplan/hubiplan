@@ -15,7 +15,7 @@ from reportlab.platypus import KeepTogether, Paragraph, Spacer, Table
 from core import berichte, datenschutz
 from organizations.theme import effective_theme
 
-from . import konzept, services
+from . import dsfa, konzept, services
 
 
 def _styles() -> dict:
@@ -232,8 +232,40 @@ def concept_pdf(org, approval: dict | None = None) -> bytes:
         Paragraph(_text("\n".join(_processor_lines(org, settings)) or _("keine")), st["normal"]),
         _h2(_("5. Berechtigungen je Rolle"), st),
         _rights(konzept.rights_matrix(org), st, primary),
+        _h2(_("6. Hinweise"), st),
+        *_checks(org, settings, st, primary),
     ]
     return berichte.build_pdf(org, title, story)
+
+
+def _checks(org, settings, st, primary) -> list:
+    pre = dsfa.precheck(org)
+    rows = [
+        (
+            i["label"],
+            (_("trifft zu") if i["found"] else _("nicht erkannt")) + " – " + i["note"],
+        )
+        for i in pre["items"]
+    ]
+    dpo = dsfa.dpo_hint(org, settings)
+    return [
+        Paragraph(
+            f"<b>{escape(_('Vorprüfung zur Datenschutz-Folgenabschätzung (Art. 35 DSGVO)'))}</b>",
+            st["h3"],
+        ),
+        Paragraph(
+            escape(
+                _(
+                    "Anzeichen für ein hohes Risiko, die HUBIplan erkennt. Ob eine "
+                    "Folgenabschätzung nötig ist, entscheidet der Verein."
+                )
+            ),
+            st["small"],
+        ),
+        _fields(rows, st, primary) if rows else Paragraph(escape(_("keine")), st["normal"]),
+        Paragraph(f"<b>{escape(dpo['label'])}</b>", st["h3"]),
+        Paragraph(escape(dpo["value"]), st["normal"]),
+    ]
 
 
 def _activities_by_key() -> dict:

@@ -75,6 +75,31 @@ _connections: dict[str, Connection] = {}
 _no_data: dict[str, str] = {}
 
 
+@dataclass(frozen=True)
+class Risk:
+    """Anzeichen für ein hohes Risiko (Vorprüfung zur Datenschutz-Folgenabschätzung,
+    Art. 35 DSGVO). ``found(org)`` sagt, ob der Verein es nutzt; ``module`` leer: immer
+    prüfen. Eine Vorprüfung, keine Entscheidung (Fachfrage F5 im Konzept)."""
+
+    key: str
+    module: str
+    label: str
+    note: str
+    found: Callable[[object], bool]
+
+
+_risks: dict[str, Risk] = {}
+
+
+def register_risk(*items: Risk) -> None:
+    for r in items:
+        _risks[r.key] = r
+
+
+def risks() -> list[Risk]:
+    return list(_risks.values())
+
+
 def register_activity(*items: Activity) -> None:
     for a in items:
         _activities[a.key] = a

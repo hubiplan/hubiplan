@@ -20685,3 +20685,57 @@ msgstr "under Art. 30(2) GDPR"
 
 msgid "Kategorien von Verarbeitungen"
 msgstr "Categories of processing"
+
+msgid "benannt: {name}"
+msgstr "appointed: {name}"
+
+msgid "{n} Konten mit einer Rolle; ab {limit} Personen, die ständig mit den Daten arbeiten, ist eine Benennung Pflicht (§ 38 BDSG)"
+msgstr "{n} accounts with a role; from {limit} persons constantly working with the data, an appointment is mandatory (§ 38 BDSG)"
+
+msgid "{n} Konten mit einer Rolle; Pflicht erst ab {limit} Personen, die ständig mit den Daten arbeiten (§ 38 BDSG)"
+msgstr "{n} accounts with a role; mandatory only from {limit} persons constantly working with the data (§ 38 BDSG)"
+
+msgid "6. Hinweise"
+msgstr "6. Notes"
+
+msgid "Anzeichen für ein hohes Risiko, die HUBIplan erkennt. Ob eine Folgenabschätzung nötig ist, entscheidet der Verein."
+msgstr "Signs of a high risk that HUBIplan detects. Whether an impact assessment is needed is for the club to decide."
+
+msgid "trifft zu"
+msgstr "applies"
+
+msgid "nicht erkannt"
+msgstr "not detected"
+
+msgid "Vorprüfung zur Datenschutz-Folgenabschätzung (Art. 35 DSGVO)"
+msgstr "Preliminary check for a data protection impact assessment (Art. 35 GDPR)"
+
+msgid "Gesundheitsdaten bei Anmeldungen (Allergien, Unverträglichkeiten)"
+msgstr "Health data in registrations (allergies, intolerances)"
+
+msgid "Besondere Kategorie personenbezogener Daten nach Art. 9 DSGVO"
+msgstr "Special category of personal data under Art. 9 GDPR"
+
+msgid "Einsicht in Führungszeugnisse"
+msgstr "Inspection of certificates of conduct"
+
+msgid "Daten über Straftaten (Art. 10 DSGVO); HUBIplan speichert nur Tatsache und Datum der Einsicht"
+msgstr "Data relating to criminal offences (Art. 10 GDPR); HUBIplan stores only the fact and date of inspection"
+
+msgid "Daten von Kindern und Jugendlichen"
+msgstr "Data of children and young people"
+
+msgid "Besonders schutzbedürftige Betroffene (Erwägungsgrund 38 DSGVO)"
+msgstr "Particularly vulnerable data subjects (Recital 38 GDPR)"
+
+msgid "Veröffentlichung von Personendaten im Internet"
+msgstr "Publication of personal data on the internet"
+
+msgid "Namen, Fotos und Chronik auf der Webseite sind weltweit abrufbar"
+msgstr "Names, photos and chronicle on the website can be accessed worldwide"
+
+msgid "KI-Assistenten mit Zugriff auf Vereinsdaten"
+msgstr "AI assistants with access to club data"
+
+msgid "Neue Technologie; Anbieter oft außerhalb der EU"
+msgstr "New technology; providers often outside the EU"

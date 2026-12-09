@@ -140,6 +140,10 @@ export interface PrivacyConcept {
   }
   approval: ConceptApproval
   pledge: PledgeOverview
+  checks: {
+    dsfa: { items: { key: string; label: string; note: string; found: boolean }[]; found: number }
+    dpo: Measure
+  }
 }
 
 export interface PledgeOverview {
