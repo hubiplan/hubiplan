@@ -69,9 +69,9 @@ Jahre abrufbar, die jüngste immer. Ändern sich danach die Angaben, etwa durch 
 steht unter **Zu erledigen** die Bitte um eine neue Freigabe.
 
 Vertraulichkeit: Wer im Verein eine Rolle hat, bestätigt einmal die Verpflichtung auf
-Vertraulichkeit; die Bitte steht dann unter **Zu erledigen**, der Knopf heißt
-**Verpflichtung bestätigen**. Das geht auch ohne Recht auf die Datenschutz-Werkzeuge. Im Reiter
-**Maßnahmen und Löschkonzept** siehst du, wie viele bestätigt haben, und schaltest die
+Vertraulichkeit. Nach der ersten Freigabe des Konzepts steht die Bitte unter **Zu erledigen**, der
+Knopf heißt **Verpflichtung bestätigen**. Das geht auch ohne Recht auf die Datenschutz-Werkzeuge. Im
+Reiter **Maßnahmen und Löschkonzept** siehst du, wie viele bestätigt haben, und schaltest die
 Verpflichtung je Rolle ab, etwa für Rollen ohne Zugriff auf Personendaten.
 
 ## Auftragsverarbeiter und Datenpannen
