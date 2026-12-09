@@ -200,7 +200,9 @@ VERWALTUNG_LISTEN = (
     "departments/",
     "change-requests/",
     "birthdays/?von={von}&bis={bis}",
-    "jubilees/?von={von}&bis={bis}",
+    # Jubiläen über ein Jahr: Die Demodaten haben feste Eintrittstage, in 45 Tagen liegt nicht
+    # immer eines (die Form hinge sonst vom Datum ab)
+    "jubilees/?von={von}&bis={jahr}",
     "honorary-titles/",
     "qualifications/",
     "obligations/",
@@ -377,7 +379,15 @@ def untereinheit() -> list[tuple[str, str, object]]:
     for pfad in UNTEREINHEIT_LISTEN:
         listen[pfad.split("?")[0]] = hole(muster + pfad, basis + pfad.format(**zeit))
     for liste, schluessel, adressen in UNTEREINHEIT_EINZELN:
-        for nummer_ in _nummern(listen.get(liste), schluessel)[:JE_LISTE]:
+        nummern = _nummern(listen.get(liste), schluessel)
+        if liste == "events/" and listen.get(liste):
+            # Wie in der Einheit Termine mit Rückmeldung zuerst; sonst hängt die Auswahl vom
+            # Datum ab (der monatliche Zugabend am 20. liegt mal vor, mal nach dem Korpsabend)
+            mit = _nummern(
+                {"items": [t for t in listen[liste]["items"] if t.get("rsvp_enabled")]}, "items"
+            )
+            nummern = [*mit, *(n for n in nummern if n not in mit)]
+        for nummer_ in nummern[:JE_LISTE]:
             for einzeln in adressen:
                 hole(muster + einzeln, basis + einzeln.replace("<id>", str(nummer_)))
     return out
