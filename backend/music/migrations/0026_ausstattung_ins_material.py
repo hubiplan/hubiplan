@@ -94,7 +94,7 @@ def _drop_old_keys(apps, schema_editor):
                    WHERE contype = 'f' AND conrelid IN (
                      'music_equipmentloan'::regclass, 'music_equipmentmaintenance'::regclass)
           LOOP
-            EXECUTE format('ALTER TABLE %s DROP CONSTRAINT %I', c.tab, c.conname);
+            EXECUTE format('ALTER TABLE %%s DROP CONSTRAINT %%I', c.tab, c.conname);
           END LOOP;
         END $$;
         """
