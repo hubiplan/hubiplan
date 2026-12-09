@@ -113,7 +113,10 @@ MODULES: tuple[Module, ...] = (
         "honors",
         gettext_noop("Würden"),
         "members",
-        gettext_noop("Würden wie König oder Prinz, Regentschaften und Königsliste"),
+        gettext_noop(
+            "Würden wie König oder Prinz, Regentschaften und Königsliste; den König aus dem "
+            "Vogelschießen oder einem Wettbewerb übernehmen"
+        ),
         org_types=("federation", "club"),
         apps=("honors",),
     ),
