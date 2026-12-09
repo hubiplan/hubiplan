@@ -13,6 +13,7 @@ import { errorMessage, formatDate, useLoad } from '../../components/forms.ts'
 import { Alert, Checkbox, Field, LoadError, Loading, SelectField } from '../../components/ui.tsx'
 import { formatEuro } from '../../i18n/format.ts'
 import { t } from '../../i18n/index.ts'
+import { Why } from '../../learning/Aids.tsx'
 import { CardTypes } from './PunchCardTypes.tsx'
 
 export function PunchCards({ orgId }: { orgId: number }) {
@@ -144,6 +145,7 @@ function SellCard({
   return (
     <section className="card stack-sm">
       <h2>{t('Karte verkaufen')}</h2>
+      <Why k="punchcard_income" />
       <form className="stack-sm" onSubmit={(e) => void submit(e)}>
         <SelectField label={t('Kartenart')} value={type} onChange={(e) => setType(e.target.value)}>
           {types.map((ct) => (

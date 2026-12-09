@@ -645,6 +645,14 @@
     "section": "Einstellungen → Konten"
    },
    {
+    "key": "accrual",
+    "kind": "term",
+    "name": "Rechnungsabgrenzung",
+    "text": "Zahlung im alten Jahr, die zum neuen gehört. Aktiv heißt im Voraus bezahlt, passiv im Voraus eingenommen; so zählt beides im richtigen Jahr.",
+    "example": "Beispiel: Im Dezember zahlt der Verein 1.200 € Versicherung für das nächste Jahr: 1.200 € aktive Rechnungsabgrenzung.",
+    "section": "Kasse und Abschluss"
+   },
+   {
     "key": "active_passive",
     "kind": "term",
     "name": "aktiv / passiv",
@@ -827,6 +835,14 @@
     "text": "Differenz von Einnahmen und Ausgaben, etwa je Kategorie. Positiv heißt: mehr eingenommen als ausgegeben.",
     "example": "Beispiel: Kategorie Sommerfest: Einnahmen 3.100,00 €, Ausgaben 2.700,00 €, Saldo 400,00 €.",
     "section": "Kasse und Abschluss"
+   },
+   {
+    "key": "balance_sheet_when",
+    "kind": "decision",
+    "name": "Braucht der Verein eine Bilanz?",
+    "text": "Eine Bilanz muss der Verein erst aufstellen, wenn das Finanzamt ihn dazu auffordert, etwa ab 800.000 € Umsatz oder 80.000 € Gewinn im wirtschaftlichen Geschäftsbetrieb (§ 141 AO). Sonst reichen Einnahmen-Überschuss-Rechnung und Vermögensübersicht für die Rechenschaft des Vorstands (§ 27 Abs. 3, § 666 BGB). Eine Bilanz zeigt aber klarer, was dem Verein gehört und was er schuldet, etwa für Bank oder Geldgeber.",
+    "example": "",
+    "section": "Finanzen → Auswertung → Bilanz"
    },
    {
     "key": "bank_file",
@@ -1741,6 +1757,14 @@
     "section": "Beiträge und Rechnungen"
    },
    {
+    "key": "fints_tan_renewal",
+    "kind": "decision",
+    "name": "Warum fragt die Bank immer wieder nach einer TAN?",
+    "text": "Banken prüfen beim Online-Zugriff regelmäßig neu, dass wirklich du zugreifst; beim Abruf von Umsätzen verzichten sie darauf meist für 90 Tage. Danach braucht der nächste Abruf wieder eine TAN. Halte dann TAN-Gerät oder Banking-App bereit, sonst bleibt der automatische Abruf stehen.",
+    "example": "",
+    "section": "Finanzen → Einrichten → Bankkonten → Bankzugang"
+   },
+   {
     "key": "fiscal_year",
     "kind": "decision",
     "name": "Kalenderjahr oder abweichendes Geschäftsjahr?",
@@ -1795,6 +1819,14 @@
     "text": "Zusätzliche Tage nach der Frist, in denen ein Nachweis noch als rechtzeitig gilt. Erst danach berechnet HUBIplan den normalen Beitrag.",
     "example": "Beispiel: Frist 31. Januar, 14 Tage Kulanz: Ein Nachweis vom 10. Februar zählt noch.",
     "section": "Beiträge und Rechnungen"
+   },
+   {
+    "key": "grant_assign",
+    "kind": "decision",
+    "name": "Warum jede Ausgabe dem Zuschuss zuordnen?",
+    "text": "Ein Zuschuss ist an seinen Zweck gebunden; wird er nicht dafür verwendet, kann der Geldgeber den Bescheid widerrufen und das Geld samt Zinsen zurückfordern (§ 49 Abs. 3 Nr. 1, § 49a VwVfG). Ordnest du jede Ausgabe gleich beim Buchen zu, entsteht der Verwendungsnachweis fast von selbst. Später zusammensuchen kostet Zeit, und oft fehlen dann Belege.",
+    "example": "",
+    "section": "Finanzen → Zuschüsse"
    },
    {
     "key": "greetings_approval",
@@ -2109,6 +2141,22 @@
     "section": "Rollen → Amtszeiten"
    },
    {
+    "key": "online_donation_receipt",
+    "kind": "decision",
+    "name": "Brauchen Online-Spender eine Zuwendungsbestätigung?",
+    "text": "Für Spenden über die Webseite gelten dieselben Regeln wie für Überweisungen. Über 300 € braucht der Spender eine Zuwendungsbestätigung, bis 300 € genügt meist der Zahlungsnachweis mit einem Beleg des Vereins (§ 50 Abs. 1 und 4 EStDV). Mit dem Modul Zuwendungsbestätigungen erfasst HUBIplan jede Spende gleich als Zuwendung.",
+    "example": "",
+    "section": "Finanzen → Einrichten → Rechnungen → Spenden über die Webseite"
+   },
+   {
+    "key": "online_payment_account",
+    "kind": "decision",
+    "name": "Eigenes Konto für den Zahlungsanbieter?",
+    "text": "Das Geld liegt zuerst beim Anbieter und kommt gesammelt aufs Bankkonto; ein eigenes Konto ohne IBAN zeigt diesen Bestand wie eine zweite Kasse. Jede Einnahme und Ausgabe wird einzeln aufgezeichnet (§ 146 Abs. 1 AO), deshalb ist die Gebühr eine eigene Ausgabe und kürzt nicht die Einnahme. Die Auszahlung aufs Bankkonto buchst du dann als Umbuchung.",
+    "example": "",
+    "section": "Finanzen → Einrichten → Rechnungen → Online-Bezahlung"
+   },
+   {
     "key": "open_till",
     "kind": "term",
     "name": "offene Ladenkasse",
@@ -2285,6 +2333,22 @@
     "section": "Finanzen → Veranstaltungen"
    },
    {
+    "key": "provision",
+    "kind": "term",
+    "name": "Rückstellung",
+    "text": "Betrag für Kosten, die zum abgelaufenen Jahr gehören, aber erst später bezahlt werden. In der Bilanz mindert sie das Ergebnis des alten Jahres.",
+    "example": "Beispiel: Die Rechnung für die Hallenmiete im Dezember über 450 € kommt erst im Februar: 450 € Rückstellung zum 31. Dezember.",
+    "section": "Kasse und Abschluss"
+   },
+   {
+    "key": "punchcard_income",
+    "kind": "decision",
+    "name": "In welchem Jahr zählt der Verkauf einer Punktekarte?",
+    "text": "In der Einnahmen-Überschuss-Rechnung zählt eine Einnahme im Jahr, in dem das Geld eingeht (§ 11 Abs. 1 EStG), auch wenn die Einheiten erst später genutzt werden. Verkaufst du viele Karten im Dezember, steigen die Einnahmen dieses Jahres. In einer Bilanz gehört der noch nicht genutzte Teil als passive Rechnungsabgrenzung ins nächste Jahr.",
+    "example": "",
+    "section": "Training → Karte verkaufen"
+   },
+   {
     "key": "purpose_operation",
     "kind": "term",
     "name": "Zweckbetrieb",
@@ -2307,6 +2371,14 @@
     "text": "Nachweis zu einer Buchung, z. B. Rechnung, Quittung oder Kontoauszug. Buchungsbelege sind acht Jahre aufzubewahren (§ 147 Abs. 1 Nr. 4, Abs. 3 AO).",
     "example": "Beispiel: Buchung 2026-0117 „Getränke Fest“ 412,30 € mit der eingescannten Rechnung des Getränkehändlers.",
     "section": "Kasse und Abschluss"
+   },
+   {
+    "key": "receipt_recognition",
+    "kind": "decision",
+    "name": "Erkannte Angaben einfach übernehmen?",
+    "text": "Die Belegerkennung spart Tipparbeit, liest aber gerade bei Fotos manchmal falsch, etwa eine 7 als 1 im Betrag. Maßgeblich ist der Beleg selbst, deshalb vergleichst du Betrag, Datum und Lieferant vor dem Speichern. Die Datei hängt HUBIplan als Beleg an die Buchung.",
+    "example": "",
+    "section": "Finanzen → Kassenbuch → Buchung mit Beleg"
    },
    {
     "key": "receipt_vat",
@@ -2525,12 +2597,28 @@
     "section": "Umfragen"
    },
    {
+    "key": "tabs_vat",
+    "kind": "decision",
+    "name": "Welche Umsatzsteuer für Getränke und Speisen?",
+    "text": "Getränke kosten 19 % Umsatzsteuer, Speisen seit 2026 auch beim Verzehr vor Ort 7 % (§ 12 UStG). Ist der Verein Kleinunternehmer, weist er keine Umsatzsteuer aus (§ 19 UStG). Im Zweifel klärt das die Steuerberatung.",
+    "example": "",
+    "section": "Verzehrkonto → Artikel"
+   },
+   {
     "key": "tax_areas",
     "kind": "decision",
     "name": "Kategorien steuerlichen Bereichen zuordnen?",
     "text": "Gemeinnützige Vereine trennen ideellen Bereich, Vermögensverwaltung, Zweckbetrieb und wirtschaftlichen Geschäftsbetrieb, weil nur Letzterer steuerpflichtig sein kann (§§ 14, 64, 65 AO). Bleiben die Einnahmen aus Verkauf, Festen und Werbung einschließlich Umsatzsteuer bis 50.000 € im Jahr, fallen darauf keine Körperschaft- und Gewerbesteuer an. Liegen alle wirtschaftlichen Einnahmen samt Zweckbetrieben unter dieser Grenze, entfällt meist auch die Prüfung, ob ein Zweckbetrieb vorliegt (§ 64 Abs. 3 AO); schalte die Zuordnung ein, bevor der Verein sie erreicht.",
     "example": "",
     "section": "Finanzen → Einrichtung → Kategorien"
+   },
+   {
+    "key": "team_matches_visible",
+    "kind": "decision",
+    "name": "Spiele für alle Mitglieder sichtbar machen?",
+    "text": "Sichtbare Spiele helfen Fans, Eltern und Fahrgemeinschaften. Bei Kindermannschaften verraten sie aber, wann und wo Kinder unterwegs sind; zeige Daten nur denen, die sie brauchen (Art. 5 Abs. 1 lit. c DSGVO). Für Jugendmannschaften reicht meist der Kader mit den Eltern.",
+    "example": "",
+    "section": "Mannschaften → Bearbeiten → Spiele"
    },
    {
     "key": "term_of_office",
@@ -2715,6 +2803,14 @@
     "text": "Ein eingebetteter Instagram- oder Facebook-Beitrag schickt beim Seitenaufruf Daten an Meta; dafür bräuchte die Seite eine Einwilligung (§ 25 TDDDG), und der Verein wäre mitverantwortlich (EuGH, C-40/17). HUBIplan holt die Beiträge deshalb alle 30 Minuten selbst ab und zeigt sie ohne Verbindung zu Meta. Der Preis: Neue Beiträge erscheinen mit etwas Verzögerung, und jede Einheit braucht eine eigene Meta-App.",
     "example": "",
     "section": "Webseite → Social Media"
+   },
+   {
+    "key": "workhours_substitute",
+    "kind": "decision",
+    "name": "Ersatzbeitrag für fehlende Arbeitsstunden?",
+    "text": "Pflichtstunden und Ersatzbeitrag brauchen wie jeder Beitrag eine Grundlage in Satzung oder Beitragsordnung (§ 58 Nr. 2 BGB). Der Ersatzbeitrag ist eine Pflichtzahlung und keine Spende; dafür gibt es keine Zuwendungsbestätigung (AEAO zu § 52 Nr. 1.3.1.7). Er bringt verlässlich Hilfe oder Geld, kann aber Mitglieder mit wenig Zeit abschrecken.",
+    "example": "",
+    "section": "Mitglieder → Einrichtung → Arbeitsstunden"
    }
   ],
   "en": [
@@ -2725,6 +2821,14 @@
     "text": "Only those who need it for their office should have access to member data (Art. 5(1)(f), Art. 32 GDPR). Go through the list after every election and end the roles of people who no longer hold office. Without a role, an account only keeps its own member area.",
     "example": "",
     "section": "Settings → accounts"
+   },
+   {
+    "key": "accrual",
+    "kind": "term",
+    "name": "Accruals (Rechnungsabgrenzung)",
+    "text": "A payment in the old year that belongs to the new one. Prepaid means paid in advance, deferred means received in advance; this way both count in the right year.",
+    "example": "Example: in December the club pays €1,200 insurance for the next year: €1,200 prepaid expenses.",
+    "section": "Treasury and closing"
    },
    {
     "key": "active_passive",
@@ -2909,6 +3013,14 @@
     "text": "Difference between income and expenses, for example per category. Positive means: more taken in than spent.",
     "example": "Example: category summer party: income €3,100.00, expenses €2,700.00, balance €400.00.",
     "section": "Treasury and closing"
+   },
+   {
+    "key": "balance_sheet_when",
+    "kind": "decision",
+    "name": "Does the club need a balance sheet?",
+    "text": "The club only has to draw up a balance sheet once the tax office asks it to, for example above €800,000 turnover or €80,000 profit in its business operations (§ 141 AO). Otherwise a cash-basis account and a statement of assets are enough for the board’s accountability (§ 27 Abs. 3, § 666 BGB). A balance sheet does show more clearly what the club owns and owes, for example for a bank or a funder.",
+    "example": "",
+    "section": "Finances → Evaluation → Balance sheet"
    },
    {
     "key": "bank_file",
@@ -3823,6 +3935,14 @@
     "section": "Fees and invoices"
    },
    {
+    "key": "fints_tan_renewal",
+    "kind": "decision",
+    "name": "Why does the bank keep asking for a TAN?",
+    "text": "Banks regularly check again that it really is you accessing the account online; for fetching transactions they usually skip this for 90 days. After that, the next fetch needs a TAN again. Have your TAN device or banking app ready then, otherwise the automatic fetch stops.",
+    "example": "",
+    "section": "Finances → Set up → Bank accounts → Bank access"
+   },
+   {
     "key": "fiscal_year",
     "kind": "decision",
     "name": "Calendar year or different financial year?",
@@ -3877,6 +3997,14 @@
     "text": "Additional days after the deadline in which a proof still counts as on time. Only after that does HUBIplan bill the regular fee.",
     "example": "Example: deadline 31 January, 14 days’ grace: a proof dated 10 February still counts.",
     "section": "Fees and invoices"
+   },
+   {
+    "key": "grant_assign",
+    "kind": "decision",
+    "name": "Why assign every expense to the grant?",
+    "text": "A grant is tied to its purpose; if it is not used for it, the funder can revoke the decision and reclaim the money with interest (§ 49 Abs. 3 Nr. 1, § 49a VwVfG). If you assign every expense when you book it, the proof of use almost writes itself. Collecting it later takes time, and receipts are often missing.",
+    "example": "",
+    "section": "Finances → Grants"
    },
    {
     "key": "greetings_approval",
@@ -4191,6 +4319,22 @@
     "section": "Roles → terms of office"
    },
    {
+    "key": "online_donation_receipt",
+    "kind": "decision",
+    "name": "Do online donors need a donation receipt?",
+    "text": "Donations via the website follow the same rules as bank transfers. Above €300 the donor needs a donation receipt; up to €300 proof of payment together with a document from the club is usually enough (§ 50 Abs. 1 und 4 EStDV). With the donation receipts module, HUBIplan records every donation as a donation right away.",
+    "example": "",
+    "section": "Finances → Set up → Invoices → Donations via the website"
+   },
+   {
+    "key": "online_payment_account",
+    "kind": "decision",
+    "name": "A separate account for the payment provider?",
+    "text": "The money first sits with the provider and reaches the bank account in batches; a separate account without an IBAN shows this balance like a second cash box. Every income and expense is recorded individually (§ 146 Abs. 1 AO), so the fee is a separate expense and does not reduce the income. You then book the payout to the bank account as a transfer.",
+    "example": "",
+    "section": "Finances → Set up → Invoices → Online payment"
+   },
+   {
     "key": "open_till",
     "kind": "term",
     "name": "Open till (offene Ladenkasse)",
@@ -4367,6 +4511,22 @@
     "section": "Finance → events"
    },
    {
+    "key": "provision",
+    "kind": "term",
+    "name": "Provision (Rückstellung)",
+    "text": "Amount for costs that belong to the past year but are paid later. In the balance sheet it reduces the result of the old year.",
+    "example": "Example: the €450 invoice for the December hall rent only arrives in February: €450 provision as at 31 December.",
+    "section": "Treasury and closing"
+   },
+   {
+    "key": "punchcard_income",
+    "kind": "decision",
+    "name": "In which year does the sale of a punch card count?",
+    "text": "In a cash-basis account, income counts in the year the money comes in (§ 11 Abs. 1 EStG), even if the units are used later. If you sell many cards in December, this year’s income goes up. In a balance sheet, the unused part goes into the next year as deferred income.",
+    "example": "",
+    "section": "Training → Sell card"
+   },
+   {
     "key": "purpose_operation",
     "kind": "term",
     "name": "Special-purpose operation (Zweckbetrieb)",
@@ -4389,6 +4549,14 @@
     "text": "Evidence for an entry, e.g. invoice, receipt or bank statement. Accounting documents must be kept for eight years (§ 147(1) no. 4, (3) AO).",
     "example": "Example: entry 2026-0117 “Festival drinks” €412.30 with the scanned invoice from the drinks supplier.",
     "section": "Treasury and closing"
+   },
+   {
+    "key": "receipt_recognition",
+    "kind": "decision",
+    "name": "Simply take over the recognised details?",
+    "text": "Receipt recognition saves typing but sometimes misreads, especially on photos, for example a 7 as a 1 in the amount. The receipt itself is what counts, so compare amount, date and supplier before saving. HUBIplan attaches the file to the booking as the receipt.",
+    "example": "",
+    "section": "Finances → Cash book → Booking with receipt"
    },
    {
     "key": "receipt_vat",
@@ -4607,12 +4775,28 @@
     "section": "Surveys"
    },
    {
+    "key": "tabs_vat",
+    "kind": "decision",
+    "name": "Which VAT for drinks and food?",
+    "text": "Drinks carry 19% VAT; since 2026 food carries 7%, also when eaten on site (§ 12 UStG). If the club is a small business, it does not charge VAT (§ 19 UStG). If in doubt, ask your tax adviser.",
+    "example": "",
+    "section": "Tab → Items"
+   },
+   {
     "key": "tax_areas",
     "kind": "decision",
     "name": "Assign categories to tax areas?",
     "text": "Non-profit clubs separate the non-profit sphere, asset management, special-purpose operations and commercial operations, because only the last can be taxable (§§ 14, 64, 65 AO). If income from sales, festivals and advertising stays at or below €50,000 a year including VAT, no corporation or trade tax is due on it. If all commercial income including special-purpose operations stays below this limit, the club usually no longer has to check whether a special-purpose operation exists (§ 64(3) AO); switch the assignment on before the club reaches it.",
     "example": "",
     "section": "Finance → Setup → Categories"
+   },
+   {
+    "key": "team_matches_visible",
+    "kind": "decision",
+    "name": "Make matches visible to all members?",
+    "text": "Visible matches help fans, parents and car pools. For children’s teams, however, they reveal when and where children are out; show data only to those who need it (Art. 5 Abs. 1 lit. c DSGVO). For youth teams, the squad with the parents is usually enough.",
+    "example": "",
+    "section": "Teams → Edit → Matches"
    },
    {
     "key": "term_of_office",
@@ -4797,6 +4981,14 @@
     "text": "An embedded Instagram or Facebook post sends data to Meta when the page is opened; for this the page would need consent (§ 25 TDDDG), and the club would be jointly responsible (CJEU, C-40/17). HUBIplan therefore fetches the posts itself every 30 minutes and shows them without a connection to Meta. The price: new posts appear with some delay, and each unit needs its own Meta app.",
     "example": "",
     "section": "Website → Social media"
+   },
+   {
+    "key": "workhours_substitute",
+    "kind": "decision",
+    "name": "A substitute fee for missing work hours?",
+    "text": "Like any fee, required hours and a substitute fee need a basis in the statutes or fee rules (§ 58 Nr. 2 BGB). The substitute fee is a compulsory payment, not a donation; there is no donation receipt for it (AEAO zu § 52 Nr. 1.3.1.7). It reliably brings help or money, but can put off members with little time.",
+    "example": "",
+    "section": "Members → Setup → Work hours"
    }
   ]
  }

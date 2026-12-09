@@ -2,7 +2,7 @@
 // Geschäftsjahres, abgeleitet aus Kasse, Rechnungen, Anlagen und Rücklagen
 // (backend/finance/balance_sheet.py). Rückstellungen und Abgrenzungen als Abschlussposten.
 import { useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 import { euro, financeApi, parseAmount } from '../../api/finance.ts'
 import type { BalanceSheet, StatementLine, YearEndKind } from '../../api/finance.ts'
 import { PERM } from '../../api/orgs.ts'
@@ -13,6 +13,7 @@ import { useRowSearch } from '../../components/RowSearch.tsx'
 import { useRowSort } from '../../components/RowSort.tsx'
 import { Alert, Field, Loading, SelectField } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
+import { Term, Why } from '../../learning/Aids.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 
 export function BalanceSheetPage() {
@@ -51,6 +52,7 @@ export function BalanceSheetPage() {
           'Die Bilanz entsteht aus dem Kassenbuch, den offenen Rechnungen, dem Anlagenverzeichnis und den Rücklagen. Rückstellungen und Abgrenzungen trägst du unten als Abschlussposten ein. Eine zweite Buchführung ist nicht nötig.',
         )}
       </p>
+      <Why k="balance_sheet_when" />
       {d.warnings.map((w) => (
         <Alert key={w.kind} kind="info">
           {w.text}
@@ -72,7 +74,7 @@ function Row({
   strong,
   note,
 }: {
-  label: string
+  label: ReactNode
   value: string
   strong?: boolean
   note?: string
@@ -111,7 +113,10 @@ function Aktiva({ d }: { d: BalanceSheet }) {
           ))}
           <Row label={t('Kasse und Bank')} value={a.cash} strong />
           {a.prepaid !== '0.00' && (
-            <Row label={t('Aktive Rechnungsabgrenzung')} value={a.prepaid} />
+            <Row
+              label={<Term k="accrual">{t('Aktive Rechnungsabgrenzung')}</Term>}
+              value={a.prepaid}
+            />
           )}
           <Row label={t('Summe Aktiva')} value={a.total} strong />
         </tbody>
@@ -133,7 +138,9 @@ function Passiva({ d }: { d: BalanceSheet }) {
           ))}
           <Row label={t('Jahresergebnis')} value={p.result} />
           <Row label={t('Eigenkapital')} value={p.equity} strong />
-          {p.provisions !== '0.00' && <Row label={t('Rückstellungen')} value={p.provisions} />}
+          {p.provisions !== '0.00' && (
+            <Row label={<Term k="provision">{t('Rückstellungen')}</Term>} value={p.provisions} />
+          )}
           <Row
             label={t('Verbindlichkeiten')}
             value={p.liabilities}

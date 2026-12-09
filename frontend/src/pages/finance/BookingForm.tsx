@@ -385,12 +385,15 @@ export function BookingForm({
               </Alert>
             )}
             {einvoice?.recognized && (
-              <Alert kind="info">
-                {t(
-                  'Vom Beleg erkannt: {what}. Bitte alle Angaben prüfen, die Texterkennung kann sich irren. Die Datei wird beim Buchen als Beleg angehängt.',
-                  { what: recognizedSummary(einvoice.recognized) },
-                )}
-              </Alert>
+              <>
+                <Alert kind="info">
+                  {t(
+                    'Vom Beleg erkannt: {what}. Bitte alle Angaben prüfen, die Texterkennung kann sich irren. Die Datei wird beim Buchen als Beleg angehängt.',
+                    { what: recognizedSummary(einvoice.recognized) },
+                  )}
+                </Alert>
+                <Why k="receipt_recognition" />
+              </>
             )}
             {einvoiceError && <Alert kind="error">{einvoiceError}</Alert>}
             <p className="muted small">

@@ -9,6 +9,7 @@ import { Modal } from '../../components/Modal.tsx'
 import { errorMessage, formatDate } from '../../components/forms.ts'
 import { Alert, Checkbox, Field, SelectField } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
+import { Why } from '../../learning/Aids.tsx'
 import { trainingText } from './teamText.ts'
 
 /** Vorschlag für eine neue Saison: 1. Juli bis 30. Juni, ab Juli die kommende */
@@ -260,6 +261,7 @@ export function TeamForm({
             checked={matchesPublic}
             onChange={setMatchesPublic}
           />
+          <Why k="team_matches_visible" />
           <div className="grid-2">
             <Field
               label={t('Abfrage Tage vorher')}
