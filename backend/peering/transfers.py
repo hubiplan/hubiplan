@@ -22,9 +22,11 @@ import uuid
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from core.tenancy import rls_bypass
 from members import services as member_services
 from members import workflows
 from members.models import ExitReason, FederationMember, Membership, MemberType, TransferRequest
@@ -467,10 +469,6 @@ def transfers_possible(org) -> bool:
     Nur mit einem Dachverband (auf dieser Instanz oder gekoppelt) gibt es Parallelvereine,
     zwischen denen ein Mitglied wechseln kann. Ohne Dachverband bleibt der Reiter sichtbar,
     solange es frühere Anfragen gibt, damit sie nachlesbar bleiben."""
-    from django.db.models import Q
-
-    from core.tenancy import rls_bypass
-
     from .services import open_parent_coupling
 
     if org.type != "club":
