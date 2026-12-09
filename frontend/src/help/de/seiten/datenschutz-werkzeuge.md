@@ -78,7 +78,9 @@ Verpflichtung je Rolle ab, etwa für Rollen ohne Zugriff auf Personendaten.
 
 Auftragsverarbeiter: Hier stehen alle Geschäftspartner mit der Rolle **Auftragsverarbeiter** und
 ob ein gültiger **Auftragsverarbeitungsvertrag** hinterlegt ist. Partner und Verträge pflegst du
-unter [Geschäftspartner](/geschaeftspartner); ein Vertrag gilt bis zu seinem Enddatum.
+unter [Geschäftspartner](/geschaeftspartner); ein Vertrag gilt bis zu seinem Enddatum. Der Betreiber der
+Plattform steht immer dabei; **Vertragsmuster als PDF** erstellt einen Vertrag zur
+Auftragsverarbeitung mit den Angaben des Vereins und des Betreibers.
 
 Datenpannen: **Datenpanne erfassen** dokumentiert, was passiert ist, welche Daten und Personen
 betroffen sind, wie hoch du das Risiko einschätzt und was du unternommen hast. Ab dem Zeitpunkt,

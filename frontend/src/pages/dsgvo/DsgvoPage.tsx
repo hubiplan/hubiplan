@@ -4,7 +4,7 @@
 import { EditAt } from '../../components/EditInPlace.tsx'
 import { useEffect, useRef, useState } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
-import { dsgvoApi, dsgvoBase } from '../../api/dsgvo.ts'
+import { dsgvoApi, dsgvoBase, operatorPrivacyApi } from '../../api/dsgvo.ts'
 import type { Breach, BreachInput, BreachRisk } from '../../api/dsgvo.ts'
 import { PERM } from '../../api/orgs.ts'
 import { PageHeader } from '../../components/PageHeader.tsx'
@@ -88,12 +88,20 @@ function ProcessorsArea({ base: url }: { base: string }) {
         </Alert>
       )}
       <ul className="item-list">
-        {data.settings.hoster && (
+        {(data.settings.hoster || data.operator.name) && (
           <li className="item-row">
             <div className="item-row-info">
-              <strong>{data.settings.hoster}</strong>
+              <strong>{data.settings.hoster || data.operator.name}</strong>
               <div className="muted small">{t('Betreiber der HUBIplan-Instanz')}</div>
             </div>
+            <a
+              className="button button-ghost"
+              href={operatorPrivacyApi.clubAvvUrl(url)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t('Vertragsmuster als PDF')}
+            </a>
           </li>
         )}
         {data.processors.map((p) => (
@@ -117,7 +125,7 @@ function ProcessorsArea({ base: url }: { base: string }) {
           </li>
         ))}
       </ul>
-      {data.processors.length === 0 && !data.settings.hoster && (
+      {data.processors.length === 0 && !data.settings.hoster && !data.operator.name && (
         <p>{t('Noch keine Auftragsverarbeiter eingetragen.')}</p>
       )}
       {data.can_partners && (

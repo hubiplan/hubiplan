@@ -8,6 +8,7 @@ const PLATFORM_TABS = [
   { to: '/plattform/module', label: t('Module') },
   { to: '/plattform/einstellungen', label: t('Einstellungen') },
   { to: '/plattform/impressum', label: t('Impressum') },
+  { to: '/plattform/datenschutz', label: t('Datenschutz') },
   { to: '/plattform/postfach', label: t('Postfach') },
   { to: '/plattform/datenuebernahme', label: t('Datenübernahme') },
   { to: '/plattform/version', label: t('Version') },

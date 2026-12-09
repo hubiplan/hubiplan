@@ -160,6 +160,7 @@ from portal import member_views as portal_member_views
 from portal import photo_views as portal_photo_views
 from portal import start as portal_start
 from portal import views as portal_views
+from privacy import views as privacy_views
 from qualifications import views as qualification_views
 from registrations import public_views as registration_public
 from registrations import views as registration_views
@@ -1888,6 +1889,11 @@ urlpatterns = [
         "platform/settings/",
         organizations_platform_views.PlatformSettingsView.as_view(),
         name="platform-settings",
+    ),
+    path(
+        "platform/privacy/",
+        privacy_views.PlatformPrivacyView.as_view(),
+        name="platform-privacy",
     ),
     path(
         "platform/icon/",

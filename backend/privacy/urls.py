@@ -6,6 +6,7 @@ urlpatterns = [
     path("", views.OverviewView.as_view()),
     path("settings/", views.SettingsView.as_view()),
     path("pledge/", views.PledgeView.as_view()),
+    path("avv/", views.AvvView.as_view()),
     path("concept/", views.ConceptView.as_view()),
     path("concept/versions/", views.ConceptVersionListView.as_view()),
     path("concept/versions/<int:pk>/", views.ConceptVersionDetailView.as_view()),

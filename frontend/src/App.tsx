@@ -126,6 +126,10 @@ const ObligationsPage = lazyPage(
   'ObligationsPage',
 )
 const DsgvoPage = lazyPage(() => import('./pages/dsgvo/DsgvoPage.tsx'), 'DsgvoPage')
+const PlatformPrivacyPage = lazyPage(
+  () => import('./pages/platform/PlatformPrivacyPage.tsx'),
+  'PlatformPrivacyPage',
+)
 const PledgePage = lazyPage(() => import('./pages/dsgvo/PledgePage.tsx'), 'PledgePage')
 const WebsitePage = lazyPage(() => import('./pages/website/WebsitePage.tsx'), 'WebsitePage')
 const EventsPage = lazyPage(() => import('./pages/events/EventsPage.tsx'), 'EventsPage')
@@ -750,6 +754,7 @@ export default function App() {
             <Route path="module" element={<PlatformModulesPage />} />
             <Route path="einstellungen" element={<PlatformSettingsPage />} />
             <Route path="impressum" element={<PlatformImprintPage />} />
+            <Route path="datenschutz" element={<PlatformPrivacyPage />} />
             <Route path="postfach" element={<PlatformMailPage />} />
             <Route path="datenuebernahme" element={<PlatformTransferPage />} />
             <Route path="version" element={<PlatformVersionPage />} />

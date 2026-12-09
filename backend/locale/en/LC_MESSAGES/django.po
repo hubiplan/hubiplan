@@ -20574,3 +20574,114 @@ msgstr "Confirm confidentiality pledge"
 
 msgid "Einmal für deine Aufgaben im Verein"
 msgstr "Once for your tasks in the club"
+
+msgid "[Name und Anschrift des Betreibers]"
+msgstr "[Name and address of the operator]"
+
+msgid "[bitte eintragen]"
+msgstr "[please enter]"
+
+msgid "Verzeichnis als Auftragsverarbeiter"
+msgstr "Record as processor"
+
+msgid "Vertrag zur Auftragsverarbeitung"
+msgstr "Data processing agreement"
+
+msgid "1. Gegenstand und Dauer"
+msgstr "1. Subject matter and duration"
+
+msgid "Der Auftragnehmer betreibt für den Auftraggeber die Vereinsverwaltung {product} und verarbeitet dabei personenbezogene Daten im Auftrag. Der Vertrag gilt, solange der Auftraggeber die Instanz nutzt, und endet mit dem Ende der Nutzung."
+msgstr "The processor runs the club management software {product} for the controller and processes personal data on its behalf. The agreement applies as long as the controller uses the instance and ends when the use ends."
+
+msgid "2. Art, Zweck, Daten und Betroffene"
+msgstr "2. Nature, purpose, data and data subjects"
+
+msgid "Art und Zweck: Bereitstellung, Speicherung, Sicherung und Versand im Rahmen der Funktionen, die der Auftraggeber einschaltet. Welche Daten und Betroffenen das sind, ergibt sich aus den Verarbeitungstätigkeiten in Anlage 1 und dem Verzeichnis des Auftraggebers."
+msgstr "Nature and purpose: provision, storage, backup and sending within the functions the controller enables. Which data and data subjects are concerned follows from the processing activities in Annex 1 and the controller's record."
+
+msgid "3. Weisungen"
+msgstr "3. Instructions"
+
+msgid "Der Auftragnehmer verarbeitet die Daten nur auf dokumentierte Weisung des Auftraggebers (Art. 28 Abs. 3 lit. a DSGVO). Weisungen sind insbesondere die Einstellungen und Handlungen des Auftraggebers in der Anwendung. Hält der Auftragnehmer eine Weisung für rechtswidrig, teilt er das unverzüglich mit."
+msgstr "The processor processes the data only on documented instructions from the controller (Art. 28(3)(a) GDPR). Instructions are in particular the controller's settings and actions in the application. If the processor considers an instruction unlawful, it informs the controller without delay."
+
+msgid "4. Vertraulichkeit"
+msgstr "4. Confidentiality"
+
+msgid "Personen, die beim Auftragnehmer Zugang zu den Daten haben, sind zur Vertraulichkeit verpflichtet oder unterliegen einer gesetzlichen Verschwiegenheitspflicht (lit. b)."
+msgstr "Persons at the processor who have access to the data are committed to confidentiality or are under a statutory obligation of confidentiality (point b)."
+
+msgid "5. Sicherheit der Verarbeitung"
+msgstr "5. Security of processing"
+
+msgid "Der Auftragnehmer trifft die technischen und organisatorischen Maßnahmen nach Art. 32 DSGVO, die in Anlage 2 beschrieben sind (lit. c). Er darf sie dem Stand der Technik anpassen, solange das Schutzniveau nicht sinkt."
+msgstr "The processor takes the technical and organisational measures under Art. 32 GDPR described in Annex 2 (point c). It may adapt them to the state of the art as long as the level of protection does not decrease."
+
+msgid "6. Unterauftragsverarbeiter"
+msgstr "6. Sub-processors"
+
+msgid "Der Auftraggeber genehmigt die Unterauftragsverarbeiter in Anlage 3 (lit. d). Über beabsichtigte Änderungen informiert der Auftragnehmer vorab; der Auftraggeber kann aus wichtigem Grund widersprechen. Unterauftragsverarbeiter werden vertraglich in gleicher Weise verpflichtet."
+msgstr "The controller authorises the sub-processors in Annex 3 (point d). The processor informs the controller in advance of intended changes; the controller may object for good cause. Sub-processors are bound by contract in the same way."
+
+msgid "7. Unterstützung des Auftraggebers"
+msgstr "7. Assistance to the controller"
+
+msgid "Der Auftragnehmer unterstützt den Auftraggeber bei Anträgen Betroffener (lit. e), bei Sicherheit, Meldungen von Datenpannen, Datenschutz-Folgenabschätzung und Konsultation (Art. 32 bis 36 DSGVO, lit. f). Eine Verletzung des Schutzes personenbezogener Daten meldet er unverzüglich."
+msgstr "The processor assists the controller with data subject requests (point e) and with security, breach notifications, data protection impact assessments and prior consultation (Art. 32 to 36 GDPR, point f). It reports a personal data breach without delay."
+
+msgid "8. Löschung und Rückgabe"
+msgstr "8. Deletion and return"
+
+msgid "Nach dem Ende des Vertrags löscht der Auftragnehmer die Daten des Auftraggebers, nachdem dieser Gelegenheit zum Export hatte (lit. g). Sicherungskopien werden nach {backup_days} Tagen überschrieben, soweit keine gesetzliche Pflicht zur Aufbewahrung besteht."
+msgstr "After the end of the agreement the processor deletes the controller's data once the controller has had the opportunity to export it (point g). Backups are overwritten after {backup_days} days unless there is a statutory retention obligation."
+
+msgid "9. Nachweise und Kontrollen"
+msgstr "9. Evidence and audits"
+
+msgid "Der Auftragnehmer stellt die Informationen bereit, die zum Nachweis dieser Pflichten nötig sind, und ermöglicht Überprüfungen durch den Auftraggeber oder einen von ihm beauftragten Prüfer (lit. h), nach Absprache und in angemessenem Umfang."
+msgstr "The processor makes available the information necessary to demonstrate these obligations and allows audits by the controller or an auditor mandated by it (point h), by arrangement and to a reasonable extent."
+
+msgid "Verantwortliche und Kategorien von Verarbeitungen"
+msgstr "Controllers and categories of processing"
+
+msgid "Unterauftragsverarbeiter"
+msgstr "Sub-processors"
+
+msgid "Auftraggeber (Verantwortlicher)"
+msgstr "Client (controller)"
+
+msgid "Auftragnehmer (Auftragsverarbeiter)"
+msgstr "Contractor (processor)"
+
+msgid "Anlage 1: Verarbeitungstätigkeiten"
+msgstr "Annex 1: Processing activities"
+
+msgid "Anlage 2: Technische und organisatorische Maßnahmen"
+msgstr "Annex 2: Technical and organisational measures"
+
+msgid "Anlage 3: Unterauftragsverarbeiter"
+msgstr "Annex 3: Sub-processors"
+
+msgid "nach Art. 28 Abs. 3 DSGVO"
+msgstr "under Art. 28(3) GDPR"
+
+msgid "Muster aus HUBIplan, keine Rechtsberatung. Beide Seiten prüfen den Text, passen ihn an und unterschreiben ihn."
+msgstr "Template from HUBIplan, not legal advice. Both parties check the text, adapt it and sign it."
+
+msgid "Noch keine Vereine angelegt."
+msgstr "No clubs created yet."
+
+msgid "Für den Auftraggeber"
+msgstr "For the client"
+
+msgid "Für den Auftragnehmer"
+msgstr "For the contractor"
+
+msgid "Ergänzt vom Betreiber"
+msgstr "Added by the operator"
+
+msgid "nach Art. 30 Abs. 2 DSGVO"
+msgstr "under Art. 30(2) GDPR"
+
+msgid "Kategorien von Verarbeitungen"
+msgstr "Categories of processing"

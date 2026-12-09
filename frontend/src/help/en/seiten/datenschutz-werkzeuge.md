@@ -75,7 +75,9 @@ role, for example for roles without access to personal data.
 
 Processors: This lists all business partners with the role **Processor** and whether a valid
 **Data processing agreement** is on file. You maintain partners and agreements under
-[Business partners](/geschaeftspartner); an agreement is valid until its end date.
+[Business partners](/geschaeftspartner); an agreement is valid until its end date. The platform
+operator is always listed; **Contract template as PDF** creates a data processing agreement
+with the details of the club and the operator.
 
 Data breaches: **Record a data breach** documents what happened, which data and persons are
 concerned, how high you rate the risk and what you did about it. From the time the breach was
