@@ -21,6 +21,7 @@ from core.tenancy import rls_bypass
 from . import facts
 from . import imprint as service
 from .models import Department, Imprint, Organization, PlatformSettings
+from .platform_public import instance_name
 
 
 def _join(items: list[str]) -> str:
@@ -70,10 +71,20 @@ def _today() -> str:
     return timezone.localdate().strftime("%d.%m.%Y")
 
 
-def _platform_name() -> str:
+OPERATOR_PLACEHOLDER = "[Name und Anschrift des Betreibers]"
+
+
+def _operator() -> str:
+    """Betreiber der Instanz (Auftragsverarbeiter) mit Anschrift, aus Plattform › Impressum.
+
+    Nie der Name der Instanz: Der ist ein Produktname (White Label, z. B. „Musterplan“) und
+    keine verantwortliche Stelle. Ohne eingetragenen Namen bleibt ein Platzhalter stehen.
+    """
     platform = Organization.platform()
     imprint = service.ensure(platform)
-    return imprint.name or platform.name
+    if not imprint.name.strip():
+        return OPERATOR_PLACEHOLDER
+    return _address(service.details(platform, imprint))
 
 
 def _facts(org: Organization) -> dict:
@@ -289,15 +300,9 @@ def unit_privacy(org: Organization) -> str:
             )
     if f["sepa"]:
         recipients.append("unsere Bank und Ihre Bank für den Lastschrifteinzug")
-    operator = _platform_name()
-    operator = (
-        "der Betreiber von HUBIplan"
-        if operator == "HUBIplan"
-        else f"{operator} als Betreiber von HUBIplan"
-    )
     recipients.append(
-        f"{operator}, der die Daten in unserem Auftrag speichert "
-        "(Auftragsverarbeitung nach Art. 28 DSGVO)"
+        f"der Betreiber der Vereinsverwaltung {instance_name()} ({_operator()}), der die Daten "
+        "in unserem Auftrag speichert (Auftragsverarbeitung nach Art. 28 DSGVO)"
     )
     recipients.append("Kassenprüfer und Behörden, soweit gesetzlich vorgeschrieben")
 
@@ -381,11 +386,12 @@ def platform_privacy() -> str:
         ),
         _section(
             "2. Wofür diese Website da ist",
-            "Über HUBIplan verwalten Vereine, Verbände und ihre Untereinheiten (im Folgenden "
-            "Einheiten) ihre Mitglieder, Beiträge, Termine und Dokumente. Für die Daten, die "
-            "eine Einheit hier über ihre Mitglieder führt, ist die Einheit selbst verantwortlich. "
-            "Ihre Datenschutzhinweise sind in ihren Mails und auf ihren Seiten verlinkt. Der "
-            "Betreiber verarbeitet diese Daten nur in ihrem Auftrag (Art. 28 DSGVO).",
+            f"Über {instance_name()} verwalten Vereine, Verbände und ihre Untereinheiten "
+            "(im Folgenden Einheiten) ihre Mitglieder, Beiträge, Termine und Dokumente. Für "
+            "die Daten, die eine Einheit hier über ihre Mitglieder führt, ist die Einheit "
+            "selbst verantwortlich. Ihre Datenschutzhinweise sind in ihren Mails und auf ihren "
+            "Seiten verlinkt. Der Betreiber verarbeitet diese Daten nur in ihrem Auftrag "
+            "(Art. 28 DSGVO).",
         ),
         _section(
             "3. Aufruf der Website",
