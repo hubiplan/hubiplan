@@ -21,7 +21,7 @@ ALL = f"webseite.lesen {MUSIC}"
 
 @pytest.fixture
 def musikwart(club):  # noqa: F811
-    club.enabled_modules = [*club.enabled_modules, "music"]
+    club.enabled_modules = [*club.enabled_modules, "music", "performances"]
     club.save()
     user = make_user("ki-musik@example.org", first_name="Max", last_name="Muster")
     give_role(

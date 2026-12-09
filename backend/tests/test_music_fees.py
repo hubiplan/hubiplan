@@ -167,6 +167,6 @@ def test_template_scopes_and_negative_amount(c, api, club, settlement, orgs):
     assert post(api(user), url, name="Nicht erlaubt", fee="10", allowance="0").status_code == 403
     with as_app_role(), tenant_context(orgs["b"].pk):
         assert not FeeTemplate.objects.filter(pk=source).exists()
-    club.enabled_modules.remove("music")
+    club.enabled_modules = [m for m in club.enabled_modules if m not in ("music", "performances")]
     club.save()
     assert c.get(url).status_code == 404

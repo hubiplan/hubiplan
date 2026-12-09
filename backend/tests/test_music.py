@@ -88,7 +88,7 @@ def test_performance_workflow(c, club, music):
 
 def test_module_off(c, club, music):
     base, _ = music
-    club.enabled_modules.remove("music")
+    club.enabled_modules = [m for m in club.enabled_modules if m not in ("music", "performances")]
     club.save()
     assert c.get(f"{base}/musicians/").status_code == 404
 

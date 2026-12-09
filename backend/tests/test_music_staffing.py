@@ -263,7 +263,7 @@ def test_rights_module_and_foreign_templates(api, c, club, orgs, staffing):
         staffing[1].event.visibility = "board"
         staffing[1].event.save()
     assert client.get(endpoint(staffing)).status_code == 404
-    club.enabled_modules.remove("music")
+    club.enabled_modules = [m for m in club.enabled_modules if m not in ("music", "performances")]
     club.save()
     assert c.get(base + "/ensemble-templates/").status_code == 404
     assert c.get(endpoint(staffing)).status_code == 404
