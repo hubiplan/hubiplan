@@ -756,6 +756,26 @@ export interface PublicMine {
   cancel_text: string
   /** nur nach dem Bestätigen: Schlüssel für den Link „Anmeldung ansehen“ */
   token?: string | null
+  /** Rechnung der Anmeldung online bezahlen (nur mit eingerichtetem Anbieter) */
+  pay?: PublicPay | null
+}
+
+export interface PublicPay {
+  invoice: number
+  number: string
+  available: boolean
+  provider_label: string
+  test_mode: boolean
+  amount: string
+  /** es gibt schon einen offenen Bezahlvorgang */
+  open: boolean
+}
+
+export interface PublicPayCheck extends PublicMine {
+  status: 'open' | 'paid' | 'failed' | 'cancelled' | 'expired' | ''
+  status_label: string
+  invoice_status: string
+  outstanding: string
 }
 
 const pub = (path: string) => `/api/public/registration/${path}`
@@ -782,4 +802,11 @@ export const publicRegistrationApi = {
       `${pub(`mine/${encodeURIComponent(token)}`)}/cancel/`,
       participants.length ? { participants } : {},
     ),
+  /** Bezahlvorgang anlegen; Antwort mit der Adresse der Bezahlseite */
+  pay: (token: string, invoice: number) =>
+    api.post<{ url: string }>(`${pub(`mine/${encodeURIComponent(token)}`)}/pay/`, { invoice }),
+  payCheck: (token: string, invoice: number) =>
+    api.post<PublicPayCheck>(`${pub(`mine/${encodeURIComponent(token)}`)}/pay/check/`, {
+      invoice,
+    }),
 }

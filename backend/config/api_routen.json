@@ -1701,6 +1701,8 @@
 "^api/public/registration/confirm/([^/]+)/$",
 "^api/public/registration/mine/([^/]+)/$",
 "^api/public/registration/mine/([^/]+)/cancel/$",
+"^api/public/registration/mine/([^/]+)/pay/$",
+"^api/public/registration/mine/([^/]+)/pay/check/$",
 "^api/public/registration/mine/([^/]+)/tickets/$",
 "^api/public/rsvp/([^/]+)/$",
 "^api/public/rsvp/([^/]+)/attachments/([0-9]+)/$",

@@ -2,7 +2,8 @@
 // Anmeldung (Daten erfunden).
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { portalPayApi } from '../api/onlinepay.ts'
 import App from '../App.tsx'
 import { AuthProvider } from '../auth/AuthContext.tsx'
 import { OrgProvider } from '../org/OrgContext.tsx'
@@ -183,6 +184,53 @@ describe('Öffentliche Anmeldung', () => {
         true,
       ),
     )
+  })
+
+  it('Gast bezahlt online über den Link und sieht danach den Stand', async () => {
+    const pay = {
+      invoice: 3,
+      number: '2099-0042',
+      available: true,
+      provider_label: 'Mollie',
+      test_mode: true,
+      amount: '40.00',
+      open: false,
+    }
+    const go = vi.spyOn(portalPayApi, 'go').mockImplementation(() => {})
+    const calls = fakeApi({
+      [SESSION]: loggedOut,
+      'GET /api/public/registration/mine/link/': () => ({ status: 200, body: { ...mine, pay } }),
+      'POST /api/public/registration/mine/link/pay/': () => ({
+        status: 201,
+        body: { url: 'https://www.mollie.com/checkout/test1' },
+      }),
+    })
+    renderAt('/meine-anmeldung/link')
+    fireEvent.click(await screen.findByRole('button', { name: /Jetzt online bezahlen/ }))
+    await waitFor(() => expect(go).toHaveBeenCalledWith('https://www.mollie.com/checkout/test1'))
+    const start = calls.find((c) => c.key === 'POST /api/public/registration/mine/link/pay/')
+    expect(JSON.parse(String(start?.init?.body))).toEqual({ invoice: 3 })
+    go.mockRestore()
+  })
+
+  it('Rückkehr von der Bezahlseite fragt den Stand ab', async () => {
+    fakeApi({
+      [SESSION]: loggedOut,
+      'POST /api/public/registration/mine/link/pay/check/': () => ({
+        status: 200,
+        body: {
+          ...mine,
+          pay: null,
+          status: 'paid',
+          status_label: 'bezahlt',
+          invoice_status: 'paid',
+          outstanding: '0.00',
+        },
+      }),
+    })
+    renderAt('/meine-anmeldung/link?bezahlt=3')
+    expect(await screen.findByText('Danke, die Zahlung ist angekommen.')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Jetzt online bezahlen/ })).toBeNull()
   })
 
   it('Unbekannter Link', async () => {

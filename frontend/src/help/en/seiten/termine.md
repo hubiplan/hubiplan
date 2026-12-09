@@ -100,7 +100,7 @@ You may only ask about allergies and intolerances if there is food (**with cater
 
 For events with the visibility “public”, **Public registration** › **Non-members can register too (form with link)** lets people without a membership register as well. After saving, the link to the form appears with the registrations, with **Copy link** for passing it on, for example on the website, in an invitation or on a poster. The form shows the event, the programme, the rates for guests, free places, the cancellation rule and the terms of participation.
 
-Whoever submits it first receives an email with a confirmation link that is valid for 24 hours; only then is the registration binding, the place taken and the invoice on its way. HUBIplan deletes unconfirmed registrations after 24 hours. The confirmation contains a link with which the person can view their registration and cancel according to the event's rules. A puzzle solved in the background and a limit per hour keep spam out. As with guests, the details are anonymised six months after the event.
+Whoever submits it first receives an email with a confirmation link that is valid for 24 hours; only then is the registration binding, the place taken and the invoice on its way. HUBIplan deletes unconfirmed registrations after 24 hours. The confirmation contains a link with which the person can view their registration and cancel according to the event's rules. If online payment is set up, they pay the invoice there with **Pay online now**, without the members' area; HUBIplan marks the invoice as paid and books the amount and the fee. A puzzle solved in the background and a limit per hour keep spam out. As with guests, the details are anonymised six months after the event.
 
 ## Registration on the club website
 
