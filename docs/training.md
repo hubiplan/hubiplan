@@ -36,7 +36,8 @@ Mitgliederbereich unter Training.
 - **Übungsleiterstunden** (`leader_hours`, `GET …/training/leader-hours/?von=&bis=`): je Person
   Trainings, Stunden und Betrag (Stunden × Satz der Gruppe), dazu der Übungsleiterfreibetrag des
   Jahres aus `finance.allowances`. Grundlage sind nur `SessionLeader`, nicht der freie Text.
-  Auszahlung bleibt eine Buchung in der Kasse.
+  Mit **Auszahlung anlegen** werden daraus Aufwandsvergütungen in den Auslagen (Sammelauszahlung,
+  siehe [auslagen.md](auslagen.md)); nur im Verein und mit `expenses.edit`.
 - Die neuen Felder (`group`, `group_name`, `cancelled`, `leaders`, `in_group`) liefert nur die
   Verwaltung; Mitgliederbereich und App-Schnittstelle bleiben unverändert.
 - RLS auf allen drei Tabellen; der Trigger `training_group_guard` prüft, dass Gruppe, Training

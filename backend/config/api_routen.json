@@ -851,6 +851,7 @@
 "^api/orgs/([0-9]+)/expenses/([0-9]+)/([^/]+)/$",
 "^api/orgs/([0-9]+)/expenses/([0-9]+)/files/$",
 "^api/orgs/([0-9]+)/expenses/([0-9]+)/files/([0-9]+)/$",
+"^api/orgs/([0-9]+)/expenses/allowances/$",
 "^api/orgs/([0-9]+)/expenses/links/$",
 "^api/orgs/([0-9]+)/expenses/links/([0-9]+)/$",
 "^api/orgs/([0-9]+)/expenses/options/$",

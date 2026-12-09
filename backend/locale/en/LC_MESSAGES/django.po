@@ -20601,3 +20601,27 @@ msgstr "attended on"
 
 msgid "Hiermit bestätigen wir, dass {name}{born} vom {start} bis {end} am Kurs „{title}“ teilgenommen hat: an {n} von {total} Kurstagen."
 msgstr "We hereby confirm that {name}{born} took part in the course “{title}” from {start} to {end}: on {n} of {total} course days."
+
+msgid "Aufwandsvergütung"
+msgstr "Allowance"
+
+msgid "Bitte mindestens eine Person wählen."
+msgstr "Please choose at least one person."
+
+msgid "Bitte höchstens 200 Personen auf einmal."
+msgstr "Please choose at most 200 people at once."
+
+msgid "Jede Person nur einmal."
+msgstr "Each person only once."
+
+msgid "Jede Person braucht einen Betrag größer als 0."
+msgstr "Each person needs an amount greater than 0."
+
+msgid "Das Modul Auslagen ist nicht eingeschaltet."
+msgstr "The expenses module is not switched on."
+
+msgid "Bitte die Art der Vergütung wählen."
+msgstr "Please choose the type of allowance."
+
+msgid "Mit {amount} € wären es {total} € im Jahr {year}, mehr als der Freibetrag von {limit} €."
+msgstr "With €{amount} the total for {year} would be €{total}, more than the tax-free allowance of €{limit}."

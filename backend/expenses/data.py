@@ -9,6 +9,8 @@ from contextlib import contextmanager
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
+from finance.models import Booking
+
 from . import services
 from .models import ExpenseClaim, ExpenseSettings
 
@@ -143,6 +145,10 @@ def claim_data(
         )
     else:
         row["payee"] = None
+    if claim.allowance:
+        # Nur bei Aufwandsvergütungen: Übungsleiterfreibetrag oder Ehrenamtspauschale
+        row["allowance"] = claim.allowance
+        row["allowance_label"] = str(Booking.Allowance(claim.allowance).label)
     if claim.booking_id:
         row["booking"] = claim.booking_id
         row["booking_number"] = claim.booking.display_number

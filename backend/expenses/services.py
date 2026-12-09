@@ -259,7 +259,8 @@ def apply_changes(claim: ExpenseClaim, data: dict, *, treasury: bool = False) ->
     cfg = settings_for(org)
     if "kind" in data and claim.status == S.DRAFT:
         kind = data["kind"]
-        if kind not in ExpenseClaim.Kind.values:
+        # Aufwandsvergütungen legt nur die Kasse über ``allowance_claims`` an
+        if kind not in ExpenseClaim.Kind.values or kind == ExpenseClaim.Kind.ALLOWANCE:
             raise ValidationError({"kind": gettext("Unbekannte Art.")})
         if kind == ExpenseClaim.Kind.MILEAGE and not cfg.mileage_enabled:
             raise ValidationError({"kind": gettext("Fahrtkosten sind nicht eingeschaltet.")})
@@ -755,6 +756,8 @@ def booking_text(claim: ExpenseClaim) -> str:
         prefix = gettext("Vorschuss")
     elif claim.kind == ExpenseClaim.Kind.MILEAGE:
         prefix = gettext("Fahrtkosten")
+    elif claim.kind == ExpenseClaim.Kind.ALLOWANCE:
+        prefix = gettext("Aufwandsvergütung")
     else:
         prefix = gettext("Auslage")
     return f"{prefix} {claim.number} {claim.purpose}".strip()[:200]
@@ -854,6 +857,8 @@ def pay(
                 department=claim.department,
                 vat_rate=category.vat_rate,
                 split_of=head,
+                # Aufwandsvergütung: zählt gegen den Freibetrag der Person
+                allowance=claim.allowance if claim.kind == ExpenseClaim.Kind.ALLOWANCE else "",
                 created_by=user,
             )
             head = head or booking
@@ -998,6 +1003,8 @@ def waive(claim: ExpenseClaim, user) -> ExpenseClaim:
         kind=Donation.Kind.MONEY,
         amount=claim.payout_amount,
         waiver=True,
+        # Verzicht auf eine Pauschale zählt wie eine Auszahlung gegen den Freibetrag
+        allowance=claim.allowance if claim.kind == ExpenseClaim.Kind.ALLOWANCE else "",
         membership=claim.membership,
         donor_name=name,
         donor_address=address,

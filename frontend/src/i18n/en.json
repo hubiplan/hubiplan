@@ -12143,5 +12143,17 @@
   "{n} von {total} Kurstagen": "{n} of {total} course days",
   "Anwesenheit im Kurs": "Course attendance",
   "Anwesenheit im Kurs: {title}": "Course attendance: {title}",
-  "Kurs mit {n} Terminen, eine Anmeldung für alle": "Course with {n} sessions, one registration for all"
+  "Kurs mit {n} Terminen, eine Anmeldung für alle": "Course with {n} sessions, one registration for all",
+  "Wer im Zeitraum wie viele Trainings geleitet hat, mit Stunden und, wenn die Gruppe einen Satz hat, dem Betrag. Ausgefallene Trainings zählen nicht. Mit „Auszahlung anlegen“ entsteht daraus je Person eine Aufwandsvergütung in den Auslagen.": "Who led how many sessions in the period, with hours and, if the group has a rate, the amount. Cancelled sessions do not count. “Create payout” turns this into one allowance per person in Expenses.",
+  "Auszahlung anlegen": "Create payout",
+  "Übungsleitervergütung auszahlen": "Pay coach allowances",
+  "Übungsleitervergütung {von} bis {bis}": "Coach allowance {von} to {bis}",
+  "{n} Aufwandsvergütungen angelegt. Freigeben muss sie eine andere Person.": "{n} allowances created. Another person must approve them.",
+  "Zu den Auslagen": "Go to expenses",
+  "Art der Vergütung": "Type of allowance",
+  "{name} auszahlen": "Pay {name}",
+  "Betrag für {name}": "Amount for {name}",
+  "{n} Personen, zusammen {sum}.": "{n} people, {sum} in total.",
+  "Aufwandsvergütung": "Allowance",
+  "Für jede gewählte Person entsteht eine Aufwandsvergütung in den Auslagen. Nach der Freigabe zahlst du sie bar, einzeln oder gesammelt per Überweisung aus; die Bankverbindung kommt aus dem SEPA-Mandat. Die Auszahlung zählt gegen den Freibetrag der Person.": "Each selected person gets an allowance in Expenses. Once approved, you pay it in cash, by single transfer or in a batch transfer; the bank details come from the SEPA mandate. The payout counts towards the person's tax-free allowance."
 }

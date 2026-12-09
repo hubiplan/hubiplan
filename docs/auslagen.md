@@ -60,6 +60,23 @@ Nicht gebaut: Überweisungen direkt über FinTS (braucht die FinTS-Anbindung, si
 FinTS) und Belegerkennung auf dem Server (Betrag und Datum aus dem Foto). Die Beträge tippt das
 Mitglied selbst ein.
 
+## Aufwandsvergütungen (Übungsleiter- und Ehrenamtspauschale)
+
+Die Kasse legt Pauschalen für mehrere Personen auf einmal an (`expenses/allowance_claims.py`),
+in der Oberfläche unter Training › Übungsleiterstunden mit **Auszahlung anlegen**:
+`POST /api/orgs/<Verein>/expenses/allowances/` mit `allowance` (`trainer` oder `volunteer`),
+`category`, `purpose`, `date` und `rows` (`membership`, `amount`, höchstens 200).
+
+- Je Person eine eingereichte Auslage der Art `allowance` mit Quelle „von der Kasse erfasst“; die
+  Bankverbindung kommt aus dem gültigen SEPA-Mandat, sonst bar.
+- Freigeben muss eine andere Person (wer anlegt, zählt als Antragsteller; Vier-Augen-Regel).
+- Die Auszahlung bucht mit `Booking.allowance`, ein Verzicht setzt `Donation.allowance`; beides
+  zählt in der Übersicht der Pauschalen gegen den Freibetrag des Kalenderjahres.
+- Die Antwort nennt je Person einen Hinweis, wenn ausgezahlte, offene und neue Beträge den
+  Freibetrag überschreiten würden. Angelegt wird trotzdem (Mini-Job oder Lohnabrechnung klärt die
+  Kasse).
+- Über das Formular der Mitglieder lässt sich die Art nicht wählen.
+
 ## Schnittstelle
 
 Verein (`/api/orgs/<id>/`):

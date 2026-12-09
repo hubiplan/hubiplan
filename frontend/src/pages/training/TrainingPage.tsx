@@ -55,8 +55,17 @@ export function TrainingPage() {
   const base = trainingBase(active?.id ?? null, active ? null : activeDept!.id)
   const shooting = !!active && active.modules.includes('shooting')
   const cards = !!active && active.modules.includes('punchcards')
+  const payout =
+    !!active && active.modules.includes('expenses') && permissions.includes(PERM.expensesEdit)
   return (
-    <Training key={base} base={base} orgId={active?.id ?? null} shooting={shooting} cards={cards} />
+    <Training
+      key={base}
+      base={base}
+      orgId={active?.id ?? null}
+      shooting={shooting}
+      cards={cards}
+      payout={payout}
+    />
   )
 }
 
@@ -65,11 +74,13 @@ function Training({
   orgId,
   shooting,
   cards,
+  payout,
 }: {
   base: string
   orgId: number | null
   shooting: boolean
   cards: boolean
+  payout: boolean
 }) {
   const [view, setView] = useState<View>('sessions')
   const views: { id: View; label: string }[] = [
@@ -103,7 +114,7 @@ function Training({
       {view === 'sessions' && <Sessions base={base} />}
       {view === 'groups' && <Groups base={base} />}
       {view === 'report' && <Report base={base} />}
-      {view === 'hours' && <LeaderHoursView base={base} />}
+      {view === 'hours' && <LeaderHoursView base={base} payoutOrg={payout ? orgId : null} />}
       {view === 'shooting' && orgId && <ShootingLog orgId={orgId} />}
       {view === 'cards' && orgId && <PunchCards orgId={orgId} />}
     </div>

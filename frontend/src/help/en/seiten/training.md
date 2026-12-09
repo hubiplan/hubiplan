@@ -71,8 +71,14 @@ a group, its sessions stay with their attendance.
 
 **Trainer hours** shows for a period who led how many sessions, with hours and, if the group has a
 rate, the amount. You set who led a session under **Trainers for the hours** in the session; the
-free "Instructor" field does not count. The annual trainer allowance is shown for comparison. Payment
-is made from the cash book as an expense allowance, as usual.
+free "Instructor" field does not count. The annual trainer allowance is shown for comparison.
+
+**Create payout** (only with the right "Review expense claims" and the Expenses module switched on)
+turns this into a batch payout: choose the type of allowance (trainer allowance or volunteer
+allowance), category and purpose, check people and amounts, then **Create**. Each person gets an
+allowance under Finance › Expenses. Another person approves it; then you pay it in cash, by single
+transfer or by batch transfer, with the bank details from the SEPA mandate. The payout counts
+towards the person's tax-free allowance, and HUBIplan points out when an amount exceeds it.
 
 ## Punch cards
 
