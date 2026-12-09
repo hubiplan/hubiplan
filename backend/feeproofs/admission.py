@@ -5,11 +5,16 @@ der Seite seines Antrags hoch (Link aus der Bestätigungsmail) oder reicht ihn n
 Aufnahme bleiben dann ``late_join_days`` Tage (Vorgabe 4 Wochen), und die Erinnerungen laufen
 wie bei allen. Bei der Aufnahme wird die Ermäßigung ab dem Eintrittstag zugeordnet; hochgeladene
 Nachweise werden zu Nachweisen für das Beitragsjahr des Eintritts.
+
+Eine Ermäßigung erscheint nur bei Mitgliedsarten, deren Beitrag sie wirklich senkt: Bei einer
+schon ermäßigten Art (z. B. „Privatperson, ermäßigt“ zu 30 €) wäre „keine Ermäßigung“ neben
+„Studierende“ widersprüchlich (Ralf 09.12.).
 """
 
 from __future__ import annotations
 
 import hashlib
+from decimal import Decimal
 
 from django.core.files.base import ContentFile
 from django.utils.translation import gettext
@@ -29,14 +34,30 @@ def offered(org, member_type_id: int | None = None) -> list[ProofDiscount]:
     return [d for d in rows if d.member_type_id in (None, member_type_id) or member_type_id is None]
 
 
-def choices(org) -> list[dict]:
+def lowers(discount: ProofDiscount, yearly: Decimal | None) -> bool:
+    """Senkt die Ermäßigung diesen Jahresbeitrag? Ohne bekannten Beitrag: ja."""
+    return yearly is None or services.reduced(discount, yearly) < yearly
+
+
+def choices(org, fees: dict[int, Decimal | None] | None = None) -> list[dict]:
+    """Ermäßigungen fürs Formular. ``fees``: Jahresbeitrag je angebotener Mitgliedsart;
+    ``not_for`` nennt die Arten, deren Beitrag die Ermäßigung nicht senkt."""
+    fees = fees or {}
     return [
-        {"id": d.pk, "name": d.name, "member_type": d.member_type_id, "kinds": list(d.kinds or [])}
+        {
+            "id": d.pk,
+            "name": d.name,
+            "member_type": d.member_type_id,
+            "kinds": list(d.kinds or []),
+            "not_for": [pk for pk, yearly in fees.items() if not lowers(d, yearly)],
+        }
         for d in offered(org)
     ]
 
 
-def clean(org, value, member_type, kind: str, errors: dict) -> int | None:
+def clean(
+    org, value, member_type, kind: str, errors: dict, yearly: Decimal | None = None
+) -> int | None:
     if not value:
         return None
     if kind != "person":
@@ -48,7 +69,7 @@ def clean(org, value, member_type, kind: str, errors: dict) -> int | None:
         errors["discount"] = gettext("Unbekannte Ermäßigung.")
         return None
     member_type_id = getattr(member_type, "pk", None)
-    if not any(d.pk == pk for d in offered(org, member_type_id)):
+    if not any(d.pk == pk and lowers(d, yearly) for d in offered(org, member_type_id)):
         errors["discount"] = gettext("Diese Ermäßigung passt nicht zur Mitgliedsart.")
         return None
     return pk

@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime
 import re
 from dataclasses import dataclass, field
+from decimal import Decimal
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils import timezone
@@ -73,12 +74,16 @@ def sepa_state(form: ApplicationForm) -> tuple[str, dict]:
     }
 
 
-def fee_of(org, member_type) -> str | None:
-
-    if not module_on(org, "billing"):
+def yearly_fee(org, member_type) -> Decimal | None:
+    if member_type is None or not module_on(org, "billing"):
         return None
     rate = FeeRate.objects.filter(member_type=member_type).first()
-    return f"{rate.amount:.2f}".replace(".", ",") if rate else None
+    return rate.amount if rate else None
+
+
+def fee_of(org, member_type) -> str | None:
+    amount = yearly_fee(org, member_type)
+    return f"{amount:.2f}".replace(".", ",") if amount is not None else None
 
 
 def statute_docs(org, request=None) -> dict:
@@ -187,6 +192,14 @@ def type_entries(form: ApplicationForm, language: str) -> list[dict]:
     return result
 
 
+def type_fees(form) -> dict[int, Decimal | None]:
+    """Jahresbeitrag je angebotener Mitgliedsart (für die passenden Ermäßigungen)."""
+    org = form.organization
+    ids = [e.get("id") for e in form.types or []]
+    known = MemberType.objects.filter(organization=org, is_archived=False, pk__in=ids)
+    return {mt.pk: yearly_fee(org, mt) for mt in known}
+
+
 def units_of(org):
 
     return list(
@@ -275,7 +288,7 @@ def schema(form: ApplicationForm, language: str, request=None, unit_hint: str = 
         # Vorbelegung aus dem verschlüsselten Link, nicht aus der Adresse (S-01)
         "invite": invite[1] if invite else None,
         # Ermäßigung mit Nachweis (feeproofs/admission.py)
-        "discounts": proof_admission.choices(org),
+        "discounts": proof_admission.choices(org, type_fees(form)),
     }
 
 
@@ -607,8 +620,9 @@ def _pruefe_unterschrift(a: _Antrag) -> None:
 
 
 def _pruefe_ermaessigung(a: _Antrag) -> None:
+    org = a.form.organization
     discount = proof_admission.clean(
-        a.form.organization, a.v.get("discount"), a.member_type, a.kind, a.errors
+        org, a.v.get("discount"), a.member_type, a.kind, a.errors, yearly_fee(org, a.member_type)
     )
     if discount:
         a.data["discount"] = discount

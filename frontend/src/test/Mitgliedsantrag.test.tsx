@@ -116,6 +116,29 @@ describe('Mitgliedsantrag', () => {
     expect(await screen.findByLabelText(/^Vorname/)).toHaveValue('')
   })
 
+  it('Vereinsname nur im Kopf, Ermäßigung nicht bei schon ermäßigter Art', async () => {
+    const zweiArten: JoinSchema = {
+      ...schema,
+      types: [
+        { id: 3, label: 'Aktiv', text: '', fee: '36,00', organizations: false },
+        { id: 4, label: 'Aktiv, ermäßigt', text: '', fee: '18,00', organizations: false },
+      ],
+      discounts: [{ id: 9, name: 'Studierende', member_type: null, kinds: [], not_for: [4] }],
+    }
+    fakeApi({
+      [SESSION]: loggedOut,
+      'GET /api/public/join/kiosk/tok/?lang=de': () => ({ status: 200, body: zweiArten }),
+    })
+    renderAt('/mitglied-werden/stand/tok')
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(/^Mitglied werden$/)
+    await waitFor(() => expect(document.title).toContain('TV Beispielhausen'))
+    fireEvent.click(screen.getByRole('radio', { name: /^Aktiv ·/ }))
+    expect(screen.getByRole('radio', { name: 'keine Ermäßigung' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('radio', { name: /^Aktiv, ermäßigt/ }))
+    expect(screen.queryByRole('radio', { name: 'keine Ermäßigung' })).not.toBeInTheDocument()
+    expect(screen.queryByText('Ermäßigter Beitrag')).not.toBeInTheDocument()
+  })
+
   it('Minderjährige brauchen Erziehungsberechtigte und deren Bestätigung', async () => {
     fakeApi({
       [SESSION]: loggedOut,

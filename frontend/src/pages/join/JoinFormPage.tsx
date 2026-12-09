@@ -9,6 +9,7 @@ import { joinApi, solveChallenge } from '../../api/admission.ts'
 import type { FamilyMember, Guardian, JoinSchema, JoinSubmission } from '../../api/admission.ts'
 import { errorMessage } from '../../components/forms.ts'
 import { Logo } from '../../components/Logo.tsx'
+import { usePageTitle } from '../../components/pageTitle.ts'
 import { Alert, Loading } from '../../components/ui.tsx'
 import { lang, t } from '../../i18n/index.ts'
 import { LanguageSwitch } from '../../i18n/LanguageControls.tsx'
@@ -35,6 +36,9 @@ export function JoinFormPage({ kiosk = false }: { kiosk?: boolean }) {
   // Link „Mitarbeiter melden“ einer Firma (Haushalte und Firmen H5)
   const companyToken = kiosk ? '' : (search.get('firma') ?? '')
   const [schema, setSchema] = useState<JoinSchema | null>(null)
+  // Der Kopf zeigt den Vereinsnamen schon neben dem Logo, die Überschrift nur noch
+  // „Mitglied werden“; im Browser-Tab bleibt der Name (Ralf 09.12.).
+  usePageTitle(schema ? `${t('Mitglied werden')} · ${schema.organization}` : null)
   const [invalid, setInvalid] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
@@ -90,8 +94,12 @@ export function JoinFormPage({ kiosk = false }: { kiosk?: boolean }) {
   }, [step, done])
 
   const type = schema?.types.find((x) => String(x.id) === values.member_type) ?? null
+  // Nur Ermäßigungen, die den Beitrag der gewählten Art wirklich senken: bei einer schon
+  // ermäßigten Art kein „keine Ermäßigung / Studierende“ (Ralf 09.12.)
   const discounts = (schema?.discounts ?? []).filter(
-    (d) => d.member_type === null || !type || d.member_type === type.id,
+    (d) =>
+      (d.member_type === null || !type || d.member_type === type.id) &&
+      !(type && d.not_for?.includes(type.id)),
   )
   const person = values.kind === 'person'
   const age = ageOn(values.birth_date)
@@ -409,7 +417,7 @@ export function JoinFormPage({ kiosk = false }: { kiosk?: boolean }) {
           <Logo name={s.organization} logoUrl={s.logo_url ?? null} />
         </div>
         <h1 ref={heading} tabIndex={-1}>
-          {t('Mitglied werden')} · {s.organization}
+          {t('Mitglied werden')}
         </h1>
         {kiosk && s.kiosk && <p className="muted small">{t('Stand: {x}', { x: s.kiosk })}</p>}
         <ol className="join-steps" aria-label={t('Schritte')}>
