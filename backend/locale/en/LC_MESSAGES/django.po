@@ -20382,3 +20382,6 @@ msgstr "possible, please check the transfer mechanism: {names}"
 
 msgid "{name} (Sitz {seat}; Datenschutzangaben: {url})"
 msgstr "{name} (based in {seat}; privacy information: {url})"
+
+msgid "{name} (Sitz {seat})"
+msgstr "{name} (based in {seat})"

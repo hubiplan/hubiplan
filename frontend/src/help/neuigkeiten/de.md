@@ -46,7 +46,7 @@ Dezember 2026:
 - **Arbeitsstunden** als eigenes Modul mit Pflichtstunden je Mitgliedsart und Ersatzbeitrag im Beitragslauf.
 - **Bestandsmeldung an den Landessportbund** als Datei über die DOSB-Schnittstelle, eingeschaltet beim Modul Mitglieder.
 - **Online-Aufnahmeantrag** und **Beitragsnachweise** sind Zusatzfunktionen ihrer Module.
-- **DSGVO-Verzeichnis vollständig**: Jedes Modul hat eine Verarbeitungstätigkeit, die Fristen folgen den eingestellten Werten, und angebundene Dienste wie Stripe, PayPal, Wallet oder Social Media stehen bei den Empfängern, mit Hinweis auf Drittländer. Fahrgemeinschaften gehen mit den Mitgliedsdaten.
+- **DSGVO-Verzeichnis vollständig**: Jedes Modul hat eine Verarbeitungstätigkeit, die Fristen folgen den eingestellten Werten, und angebundene Dienste wie Stripe, PayPal, Wallet oder Social Media stehen bei den Empfängern, mit Hinweis auf Drittländer; Bezahldienste, Wallet und Push nennen auch die erzeugten Datenschutzhinweise für Mitglieder. Fahrgemeinschaften gehen mit den Mitgliedsdaten.
 
 #### Webseite
 

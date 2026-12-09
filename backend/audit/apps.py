@@ -5,3 +5,8 @@ class AuditConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "audit"
     verbose_name = "Änderungsprotokoll"
+
+    def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()

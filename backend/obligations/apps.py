@@ -7,6 +7,9 @@ class ObligationsConfig(AppConfig):
     verbose_name = "Fristenkalender"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         # Offene Aufgaben dieses Bereichs unter „Zu erledigen“
         from . import open_tasks
 

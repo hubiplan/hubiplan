@@ -46,7 +46,7 @@ December 2026:
 - **Work hours** as a module of its own, with required hours per membership type and a substitute fee in the fee run.
 - **Membership report to the state sports federation** as a file via the DOSB interface, switched on with the Members module.
 - **Online membership application** and **fee proofs** are additional functions of their modules.
-- **Complete GDPR record**: every module has a processing activity, the periods follow the values set, and connected services such as Stripe, PayPal, wallet or social media appear among the recipients, with a note on third countries. Car pools are erased with the member data.
+- **Complete GDPR record**: every module has a processing activity, the periods follow the values set, and connected services such as Stripe, PayPal, wallet or social media appear among the recipients, with a note on third countries; payment services, wallet and push also appear in the generated privacy notice for members. Car pools are erased with the member data.
 
 #### Website
 

@@ -7,6 +7,9 @@ class HelpersConfig(AppConfig):
     verbose_name = "Helferdienste"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, offene Aufgaben)
         from . import auskunft, loeschung, open_tasks, ortsangaben, termin, workhours
 

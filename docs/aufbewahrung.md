@@ -58,13 +58,19 @@ f = berechtigtes Interesse, a = Einwilligung (DSGVO).
 
 Verwaltung › DSGVO erstellt daraus das Verzeichnis nach Art. 30 DSGVO: je eingeschaltetem Modul
 eine Tätigkeit mit Zweck, Rechtsgrundlage und Löschfrist (`backend/privacy/catalog.py`). Wer hier
-eine Frist ändert, passt den Katalog im selben PR mit an. Jedes Modul braucht dort eine Tätigkeit
-oder einen Grund in `COVERED_BY` (`tests/test_datenschutz_katalog.py`). Fristen, die Plattform oder
-Betrieb einstellen (Löschfrist, `OUTBOX_RETENTION_DAYS`, `BACKUP_KEEP_DAYS`), stehen als Platzhalter
-im Text und werden mit den eingestellten Werten gefüllt. Angebundene Dienste (Online-Bezahlung,
-Wallet, Social Media, KI-Assistenten, Bankabruf, Nextcloud, Push) ergänzt
-`backend/privacy/connections.py` bei den Empfängern; Anbieter mit Sitz oder Konzern außerhalb der
-EU stehen unter „Übermittlung in Drittländer“ mit der Bitte, den Übermittlungsweg zu prüfen. Dort stehen auch Auftragsverarbeiter
+eine Frist ändert, passt den Steckbrief im selben PR mit an.
+
+**Steckbriefe:** Jedes Fachmodul beschreibt seine Verarbeitung in seiner `datenschutz.py` und
+meldet sie in `apps.py` an (`core/datenschutz.py`): Tätigkeiten (`Activity`) und angebundene
+Dienste (`Connection`, z. B. Stripe in `onlinepay`, Wallet in `cards`, Meta in `website`, Push in
+`devices`). Ein Modul ohne eigene Personendaten meldet `register_no_data` mit Grund;
+`tests/test_datenschutz_katalog.py` verlangt für jedes Modul das eine oder andere. Fristen, die
+Plattform oder Betrieb einstellen (Löschfrist, `OUTBOX_RETENTION_DAYS`, `BACKUP_KEEP_DAYS`),
+stehen als Platzhalter im Text und werden mit den eingestellten Werten gefüllt. Eingeschaltete
+Dienste erscheinen im Verzeichnis bei den Empfängern und, für Mitglieder relevant (Bezahlung,
+Ausweis, Konto), in den Datenschutzhinweisen für Mitglieder; Anbieter mit Sitz oder Konzern
+außerhalb der EU mit der Bitte, die Garantie für die Übermittlung zu prüfen. HUBIplan beurteilt
+sie nicht. Dort stehen auch Auftragsverarbeiter
 (Geschäftspartner mit der Rolle „Auftragsverarbeiter“) und das Protokoll von Datenpannen mit der
 72-Stunden-Frist (Art. 33 DSGVO); Beschreibung und Maßnahmen einer Panne sind verschlüsselt.
 

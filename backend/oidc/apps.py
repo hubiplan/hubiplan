@@ -7,6 +7,9 @@ class OidcConfig(AppConfig):
     verbose_name = "Anmeldung für andere Dienste (OpenID Connect)"
 
     def ready(self) -> None:
+        from . import datenschutz
+
+        datenschutz.register()
         from . import auskunft
 
         auskunft.register()

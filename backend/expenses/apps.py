@@ -9,6 +9,9 @@ class ExpensesConfig(AppConfig):
     verbose_name = "Auslagen erstatten"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, offene Aufgaben, Aufbewahrung)
         from . import (
             auskunft,

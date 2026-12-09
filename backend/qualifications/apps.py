@@ -7,6 +7,9 @@ class QualificationsConfig(AppConfig):
     verbose_name = "Qualifikationen"
 
     def ready(self) -> None:
+        from . import datenschutz
+
+        datenschutz.register()
         from . import auskunft, loeschung, open_tasks
 
         auskunft.register()

@@ -12,9 +12,9 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import record
+from core import datenschutz
 
 from . import access, report, services
-from .catalog import BY_KEY
 from .models import DataBreach, PrivacySettings, ProcessingActivity
 
 MAX_ACTIVITIES = 100
@@ -175,7 +175,8 @@ class HideView(Base):
         ser = HideInput(data=request.data)
         ser.is_valid(raise_exception=True)
         key, hidden = ser.validated_data["key"], ser.validated_data["hidden"]
-        if key not in BY_KEY:
+        activity = datenschutz.activity(key)
+        if activity is None:
             raise ValidationError({"key": _("Unbekannter Vorschlag.")})
         obj = PrivacySettings.objects.select_for_update().filter(organization=self.org).first()
         obj = obj or services.settings_for(self.org)
@@ -184,7 +185,7 @@ class HideView(Base):
         obj.hidden_keys = sorted(keys)
         obj.updated_by = request.user
         obj.save()
-        title = _(BY_KEY[key].title)
+        title = _(activity.title)
         record(
             self.org,
             request.user,

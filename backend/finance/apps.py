@@ -7,6 +7,9 @@ class FinanceConfig(AppConfig):
     verbose_name = "Kasse"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         from . import auskunft, open_tasks
 
         auskunft.register()

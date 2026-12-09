@@ -7,6 +7,9 @@ class TabsConfig(AppConfig):
     verbose_name = "Verzehrkonto"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen)
         from . import auskunft, loeschung
 

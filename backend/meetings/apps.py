@@ -7,6 +7,9 @@ class MeetingsConfig(AppConfig):
     verbose_name = "Versammlungen"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         from . import auskunft, open_tasks, termin
 
         auskunft.register()
