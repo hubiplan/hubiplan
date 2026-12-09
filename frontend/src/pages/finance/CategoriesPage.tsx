@@ -35,10 +35,13 @@ export function CategoriesPage() {
   if (!data || !settings.data) return <Loading />
   const areas = settings.data.tax_areas_enabled ? settings.data.tax_areas : []
   const datevOn = !!settings.data.datev_enabled
-  const artistsOn = org.modules.includes('tax')
+  const taxOn = org.modules.includes('tax')
   // Umsatzsteuer-Vorgabe je Kategorie (S2): mit Modul Steuern bei Steuerpflicht
-  const vatOn = artistsOn && (!!settings.data.vat_registered || data.some((c) => !!c.vat_rate))
+  const vatOn = taxOn && (!!settings.data.vat_registered || data.some((c) => !!c.vat_rate))
   const current = data.filter((c) => c.is_active)
+  // Künstlerhonorare (Künstlersozialabgabe) sind immer Ausgaben: Spalte nur, wenn eine
+  // Kategorie Ausgaben zulässt oder schon markiert ist
+  const artistsOn = taxOn && current.some((c) => c.kind !== 'income' || !!c.artist_fees)
   const archived = data.filter((c) => !c.is_active)
 
   async function run(action: () => Promise<unknown>, success?: string) {
@@ -277,6 +280,28 @@ export function CategoriesPage() {
                     )}
                   </td>
                 )}
+                {artistsOn && (
+                  <td>
+                    {c.kind !== 'income' && (
+                      <input
+                        type="checkbox"
+                        aria-label={t('{name}: Honorare an Künstler (Künstlersozialabgabe)', {
+                          name: c.name,
+                        })}
+                        title={t('Ausgaben zählen für die Meldung an die Künstlersozialkasse')}
+                        checked={!!c.artist_fees}
+                        disabled={!canEdit}
+                        onChange={(e) =>
+                          void run(() =>
+                            financeApi.updateCategory(org.id, c.id, {
+                              artist_fees: e.target.checked,
+                            }),
+                          )
+                        }
+                      />
+                    )}
+                  </td>
+                )}
                 {vatOn && (
                   <td>
                     {canEdit ? (
@@ -303,28 +328,6 @@ export function CategoriesPage() {
                           string
                         >
                       )[c.vat_rate ?? ''] ?? '–')
-                    )}
-                  </td>
-                )}
-                {artistsOn && (
-                  <td>
-                    {c.kind !== 'income' && (
-                      <input
-                        type="checkbox"
-                        aria-label={t('{name}: Honorare an Künstler (Künstlersozialabgabe)', {
-                          name: c.name,
-                        })}
-                        title={t('Ausgaben zählen für die Meldung an die Künstlersozialkasse')}
-                        checked={!!c.artist_fees}
-                        disabled={!canEdit}
-                        onChange={(e) =>
-                          void run(() =>
-                            financeApi.updateCategory(org.id, c.id, {
-                              artist_fees: e.target.checked,
-                            }),
-                          )
-                        }
-                      />
                     )}
                   </td>
                 )}
