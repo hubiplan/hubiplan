@@ -70,13 +70,25 @@ nachlegen. In der Anwesenheitsliste stehen die Teilnehmer der Gruppe oben. Fäll
 setzt du im Training das Häkchen **Fällt aus**; es zählt dann weder in der Auswertung noch bei den
 Stunden. Wird eine Gruppe gelöscht, bleiben ihre Trainings mit der Anwesenheit erhalten.
 
+Übungsleiter einer Gruppe brauchen dafür kein Recht in der Verwaltung: In der App sehen sie unter
+Training ihre Gruppen und unter „Trainings leiten“ deren Trainings. Dort haken sie die Anwesenheit
+ab und zeigen den QR-Code zum Einchecken. Trainings anlegen oder ändern dürfen sie nur mit dem
+Recht, Training zu bearbeiten.
+
 ## Übungsleiterstunden
 
 **Übungsleiterstunden** zeigt für einen Zeitraum, wer wie viele Trainings geleitet hat, mit
 Stunden und, wenn die Gruppe einen Satz hat, dem Betrag. Wer ein Training geleitet hat, legst du
 im Training unter **Übungsleiter für die Stunden** fest; das freie Feld „Leitung“ zählt nicht.
-Zum Vergleich steht der Übungsleiterfreibetrag des Jahres dabei. Ausgezahlt wird wie gewohnt in
-der Kasse als Aufwandsvergütung.
+Zum Vergleich steht der Übungsleiterfreibetrag des Jahres dabei.
+
+Mit **Auszahlung anlegen** (nur mit dem Recht „Auslagen prüfen“ und eingeschaltetem Modul
+Auslagen) wird daraus eine Sammelauszahlung: Art der Vergütung (Übungsleiterfreibetrag oder
+Ehrenamtspauschale), Kategorie und Zweck wählen, Personen und Beträge prüfen, **Anlegen**. Für
+jede Person entsteht eine Aufwandsvergütung unter Finanzen › Auslagen. Eine andere Person gibt sie
+frei, danach zahlst du sie bar, einzeln oder per Sammelüberweisung aus; die Bankverbindung kommt
+aus dem SEPA-Mandat. Die Auszahlung zählt gegen den Freibetrag der Person, und überschreitet ein
+Betrag ihn, weist HUBIplan darauf hin.
 
 ## Punktekarten
 

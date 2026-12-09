@@ -16,6 +16,7 @@ from core.i18n import date_text, datetime_text, language_of_org, org_language
 from core.tenancy import rls_bypass
 from outbox import mail
 
+from . import course, guest_pay
 from .models import Registration
 
 logger = logging.getLogger(__name__)
@@ -47,10 +48,13 @@ def _portal_hint(reg: Registration) -> list[str]:
         # Öffentliches Formular (A4): eigener Link statt Mitgliederbereich
         from .public import link_url
 
-        return [
+        lines = [
             "",
             _("Deine Anmeldung ansehen oder abmelden: {url}").format(url=link_url(reg)),
         ]
+        if guest_pay.ready(reg):
+            lines.append(_("Dort kannst du die Rechnung auch gleich online bezahlen."))
+        return lines
     if reg.membership_id is None or not module_on(org, "portal"):
         return []
     from organizations.addresses import base_url
@@ -79,6 +83,8 @@ def persons_lines(reg: Registration) -> list[str]:
 def event_lines(reg: Registration) -> list[str]:
     event = reg.setup.event
     lines = [event.title, datetime_text(event.starts_at)]
+    if event.is_series:
+        lines.append(course.days_text(event))
     place = ", ".join(x for x in (event.location, event.address) if x)
     if place:
         lines.append(place)

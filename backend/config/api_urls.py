@@ -1024,6 +1024,11 @@ org_patterns = [
         name="event-registration-checkin",
     ),
     path(
+        "events/<int:pk>/registration/course/",
+        registration_views.CourseView.as_view(),
+        name="event-registration-course",
+    ),
+    path(
         "events/<int:pk>/registration/club/",
         registration_views.ClubRegistrationView.as_view(),
         name="event-registration-club",
@@ -1552,6 +1557,16 @@ urlpatterns = [
         "public/registration/mine/<str:token>/cancel/",
         registration_public.MineCancelView.as_view(),
         name="public-registration-cancel",
+    ),
+    path(
+        "public/registration/mine/<str:token>/pay/",
+        registration_public.MinePayView.as_view(),
+        name="public-registration-pay",
+    ),
+    path(
+        "public/registration/mine/<str:token>/pay/check/",
+        registration_public.MinePayCheckView.as_view(),
+        name="public-registration-pay-check",
     ),
     path(
         "public/scan/<str:token>/cash/",

@@ -9,11 +9,20 @@ import { PERM } from '../../api/orgs.ts'
 import { confirmDialog } from '../../components/dialog.ts'
 import { errorMessage, formatDate, formatDateTime, useLoad } from '../../components/forms.ts'
 import { PageHeader } from '../../components/PageHeader.tsx'
-import { Alert, Checkbox, EmptyState, Field, LoadError, Loading } from '../../components/ui.tsx'
+import {
+  Alert,
+  Checkbox,
+  EmptyState,
+  Field,
+  LoadError,
+  Loading,
+  Tabs,
+} from '../../components/ui.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
 import { Why } from '../../learning/Aids.tsx'
 import { PrecheckInfo } from '../feeproofs/parts.tsx'
+import { ProspectsPage } from './ProspectsPage.tsx'
 
 const FILTERS = [
   { value: 'offen', label: () => t('offen') },
@@ -47,8 +56,15 @@ export function ApplicationsPage() {
   return (
     <section>
       <PageHeader />
+      <Tabs
+        items={[
+          { to: '/mitglieder/antraege', label: t('Mitgliedsanträge') },
+          { to: '/mitglieder/antraege/interessenten', label: t('Interessenten') },
+        ]}
+      />
       <Routes>
         <Route index element={<ApplicationList />} />
+        <Route path="interessenten" element={<ProspectsPage />} />
         <Route path=":id" element={<ApplicationView />} />
       </Routes>
     </section>

@@ -296,3 +296,61 @@ class KioskLink(models.Model):
 
     def __str__(self) -> str:
         return f"Stand-Link {self.label}"
+
+
+class Prospect(models.Model):
+    """Interessent (Lückenliste 09.12.2026, Punkt 4): kommt zum Schnuppern oder Probetraining,
+    ist noch kein Mitglied und hat keinen Antrag gestellt. Der Verein trägt ihn mit Einwilligung
+    ein; die Angaben werden nach der Frist ohne Kontakt gelöscht (``prospects.purge``)."""
+
+    class Status(models.TextChoices):
+        NEW = "new", gettext_lazy("neu")
+        TRIAL = "trial", gettext_lazy("Probetraining")
+        INVITED = "invited", gettext_lazy("zum Antrag eingeladen")
+        JOINED = "joined", gettext_lazy("Mitglied geworden")
+        CLOSED = "closed", gettext_lazy("kein Interesse mehr")
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    status = models.CharField(max_length=8, choices=Status.choices, default=Status.NEW)
+    # Name, Vorname, E-Mail, Telefon, Geburtsjahr, Bemerkung (verschlüsselt)
+    data = EncryptedJSONField("Angaben", default=dict, blank=True, strict=True)
+    # Wofür sich die Person interessiert (Gruppe, Disziplin, Instrument …)
+    interest = models.CharField("Interesse", max_length=200, blank=True)
+    unit = models.ForeignKey(
+        "organizations.Department",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+    # Probetermine: [{"date", "time", "note", "done", "reminded"}]
+    trials = models.JSONField("Probetermine", default=list, blank=True)
+    # Erinnerung per E-Mail am Vortag eines Probetermins
+    remind = models.BooleanField("Erinnerung per E-Mail", default=True)
+    # Einwilligung: {"text", "at", "by"}
+    consent = models.JSONField("Einwilligung", default=dict, blank=True)
+    invited_at = models.DateTimeField("zum Antrag eingeladen am", null=True, blank=True)
+    last_contact = models.DateField("letzter Kontakt")
+    purge_after = models.DateField("löschen ab")
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    version = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        verbose_name = "Interessent"
+        verbose_name_plural = "Interessenten"
+        ordering = ["-created_at", "-pk"]
+        indexes = [models.Index(fields=["organization", "status"])]
+
+    def __str__(self) -> str:
+        return f"Interessent {self.pk}"
+
+    @property
+    def display_name(self) -> str:
+        d = self.data or {}
+        return " ".join(p for p in (d.get("first_name", ""), d.get("last_name", "")) if p)

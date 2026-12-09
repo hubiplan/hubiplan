@@ -803,7 +803,7 @@ export function circularSendChecks(c: CircularSendInput): CheckItem[] {
 // --- vor „Auszahlen und buchen“ (Auslagen) ---
 
 export interface ExpensePayInput {
-  kind: 'expense' | 'mileage' | 'advance'
+  kind: 'expense' | 'mileage' | 'advance' | 'allowance'
   fileCount: number
   /** Beträge ohne Kategorie */
   linesWithoutCategory: number

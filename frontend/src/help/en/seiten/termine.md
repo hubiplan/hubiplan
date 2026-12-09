@@ -3,7 +3,7 @@ key: page.events
 titel: Events
 modul: events
 routen: [/termine]
-stichworte: [calendar, event, accept, decline, subscription, car pool, ride]
+stichworte: [calendar, event, accept, decline, subscription, car pool, ride, course]
 ---
 
 The calendar shows the unit's events. With the right to do so, you create events, including recurring ones, and invite members who accept or decline. With the calendar subscription the events appear in your own calendar on phone or PC. Under Events › Setup you manage categories, external calendars, sharing with other units and the website link. Under “External calendars” the calendar imports other calendars’ events every hour, e.g. the federation’s from Vereinsplaner.
@@ -100,7 +100,13 @@ You may only ask about allergies and intolerances if there is food (**with cater
 
 For events with the visibility “public”, **Public registration** › **Non-members can register too (form with link)** lets people without a membership register as well. After saving, the link to the form appears with the registrations, with **Copy link** for passing it on, for example on the website, in an invitation or on a poster. The form shows the event, the programme, the rates for guests, free places, the cancellation rule and the terms of participation.
 
-Whoever submits it first receives an email with a confirmation link that is valid for 24 hours; only then is the registration binding, the place taken and the invoice on its way. HUBIplan deletes unconfirmed registrations after 24 hours. The confirmation contains a link with which the person can view their registration and cancel according to the event's rules. A puzzle solved in the background and a limit per hour keep spam out. As with guests, the details are anonymised six months after the event.
+Whoever submits it first receives an email with a confirmation link that is valid for 24 hours; only then is the registration binding, the place taken and the invoice on its way. HUBIplan deletes unconfirmed registrations after 24 hours. The confirmation contains a link with which the person can view their registration and cancel according to the event's rules. If online payment is set up, they pay the invoice there with **Pay online now**, without the members' area; HUBIplan marks the invoice as paid and books the amount and the fee. A puzzle solved in the background and a limit per hour keep spam out. As with guests, the details are anonymised six months after the event.
+
+## Courses over several sessions
+
+A course is a registration for a recurring event, for example “Yoga, Tuesdays 6 pm, ten times”: create the event as a series with an end and set up the registration as for a single event, with price, places, waiting list and, if you like, public registration for non-members. One registration covers all course days, with one invoice. Form, confirmation and calendar file list all course days; cancelled events of the series do not count.
+
+With **Course attendance** you tick off for each course day who was there; next to each name you see on how many course days the person attended. As soon as attendance is kept, **Certificates of attendance (PDF)** only covers people who attended at least once, and the certificate states the number of course days. Guests' details are anonymised only six months after the last course day.
 
 ## Registration on the club website
 

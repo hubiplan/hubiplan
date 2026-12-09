@@ -76,6 +76,9 @@ class ExpenseClaim(models.Model):
         EXPENSE = "expense", _("Auslage mit Beleg")
         MILEAGE = "mileage", _("Fahrtkosten")
         ADVANCE = "advance", _("Vorschuss")
+        # Übungsleiter- oder Ehrenamtspauschale, von der Kasse angelegt (z. B. aus den
+        # Übungsleiterstunden); die Auszahlung zählt gegen den Freibetrag der Person
+        ALLOWANCE = "allowance", _("Aufwandsvergütung")
 
     class Status(models.TextChoices):
         DRAFT = "draft", _("Entwurf")
@@ -108,6 +111,8 @@ class ExpenseClaim(models.Model):
         "organizations.Organization", on_delete=models.CASCADE, related_name="+"
     )
     kind = models.CharField(max_length=10, choices=Kind.choices, default=Kind.EXPENSE)
+    # Aufwandsvergütung: Vergütungsart wie an der Buchung (``finance.Booking.Allowance``)
+    allowance = models.CharField(max_length=10, blank=True, default="", db_default="")
     # Nummer A2026-0001, beim Einreichen vergeben
     year = models.PositiveSmallIntegerField(null=True, blank=True)
     number = models.CharField(max_length=20, blank=True)

@@ -22,6 +22,7 @@ export function amountText(value: string): string {
 export function kindLabel(kind: ExpenseKind): string {
   if (kind === 'mileage') return t('Fahrtkosten')
   if (kind === 'advance') return t('Vorschuss')
+  if (kind === 'allowance') return t('Aufwandsvergütung')
   return t('Auslage mit Beleg')
 }
 

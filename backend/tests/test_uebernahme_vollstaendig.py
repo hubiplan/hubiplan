@@ -91,6 +91,7 @@ NICHT = {
     "admission.Application": "Online-Anträge bleiben auf der alten Instanz",
     "admission.Approval": "Zustimmungen zu Online-Anträgen der alten Instanz",
     "admission.ApplicationEvent": "Verlauf der Online-Anträge der alten Instanz",
+    "admission.Prospect": "Interessenten: kurze Löschfrist, Einwilligung nur für diesen Verein",
     "materials.MaterialRevision": "Änderungsverlauf der alten Instanz (wird dort auch gelöscht)",
     "music.MusicReminderPreference": "Einstellung eines Kontos; Konten kommen nicht mit",
     "todos.TodoReminderConfig": "Erinnerung eines Kontos; Konten kommen nicht mit",

@@ -20,9 +20,11 @@ from django.utils.translation import gettext, gettext_noop
 from rest_framework.exceptions import ValidationError
 
 from access.modules import module_on as modul_an
+from events.models import Event
 from members.models import Membership, today
 
 from . import extras as ex
+from .course import OPEN_END_DAYS
 from .models import Participant, PriceOption, PriceStep, Registration, RegistrationSetup
 
 ZERO = Decimal("0.00")
@@ -1233,9 +1235,20 @@ def purge_due(now: datetime.datetime | None = None) -> int:
     limit = now - datetime.timedelta(days=GUEST_KEEP_DAYS)
     done = 0
     with rls_bypass():
-        rows = Registration.objects.filter(
-            purged_at__isnull=True, setup__event__ends_at__lt=limit
-        ).select_related("setup__event")
+        # Kurse (Terminserien): erst ein halbes Jahr nach dem letzten Kurstag; Serien ohne
+        # Ende gelten ein Jahr lang
+        rows = (
+            Registration.objects.filter(purged_at__isnull=True, setup__event__ends_at__lt=limit)
+            .filter(
+                Q(setup__event__repeat=Event.Repeat.NONE)
+                | Q(setup__event__repeat_until__lt=limit.date())
+                | Q(
+                    setup__event__repeat_until__isnull=True,
+                    setup__event__ends_at__lt=limit - datetime.timedelta(days=OPEN_END_DAYS),
+                )
+            )
+            .select_related("setup__event")
+        )
         for reg in rows.iterator():
             with transaction.atomic():
                 parts = reg.participants.filter(membership__isnull=True)

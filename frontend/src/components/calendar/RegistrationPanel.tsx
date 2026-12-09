@@ -12,6 +12,7 @@ import { answerText, asksHealth, bookingText } from './extras.ts'
 import { berlin } from './time.ts'
 import { PaidBadge } from './PaidBadge.tsx'
 import { CheckInPanel } from './CheckIn.tsx'
+import { CoursePanel } from './Course.tsx'
 import { QualificationPanel } from './AfterEvent.tsx'
 import { ScanLinksPanel } from './ScanLinks.tsx'
 import { MaterialPanel, PrintLoader } from './Material.tsx'
@@ -219,6 +220,7 @@ function BoardRegistrationCard({ base, event }: { base: CalendarBase; event: Eve
   const [cancelling, setCancelling] = useState<Registration | null>(null)
   const [replacing, setReplacing] = useState<{ reg: Registration; p: Participant } | null>(null)
   const [checkIn, setCheckIn] = useState(false)
+  const [course, setCourse] = useState(false)
   const [qualifying, setQualifying] = useState(false)
   const [scanLinks, setScanLinks] = useState(false)
   const [printing, setPrinting] = useState(false)
@@ -308,6 +310,11 @@ function BoardRegistrationCard({ base, event }: { base: CalendarBase; event: Eve
             </button>
           </>
         )}
+        {hasRegistered && event.repeat !== 'none' && (
+          <button type="button" className="button button-ghost" onClick={() => setCourse(true)}>
+            {t('Anwesenheit im Kurs')}
+          </button>
+        )}
         {hasRegistered && (
           <button type="button" className="button button-ghost" onClick={() => setCheckIn(true)}>
             {t('Einlass')}
@@ -364,6 +371,18 @@ function BoardRegistrationCard({ base, event }: { base: CalendarBase; event: Eve
           }}
         >
           <CheckInPanel base={base} eventId={event.id} />
+        </Modal>
+      )}
+      {course && (
+        <Modal
+          title={t('Anwesenheit im Kurs: {title}', { title: event.title })}
+          guard={false}
+          onClose={() => {
+            setCourse(false)
+            void reload()
+          }}
+        >
+          <CoursePanel base={base} eventId={event.id} />
         </Modal>
       )}
       {printing && (

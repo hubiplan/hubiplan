@@ -804,6 +804,17 @@ def fuelle_untereinheit(club, vorstand: Client, access) -> None:
             "own_weapon": True,
         },
     )
+    # Übungsleiter einer Gruppe (Meine Gruppen, Trainings ohne Recht leiten)
+    from training.models import TrainingGroup
+
+    gruppe = TrainingGroup.objects.filter(organization=club, name="Jugend Luftgewehr").first()
+    if gruppe is not None:
+        sende(
+            vorstand,
+            "post",
+            f"{b}training/groups/{gruppe.pk}/members/",
+            {"membership": access.membership_id, "role": "leader"},
+        )
     assert not fehler, "\n".join(fehler)
 
 

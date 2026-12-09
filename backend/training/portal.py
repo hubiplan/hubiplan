@@ -3,9 +3,11 @@
 Mitglieder sehen ihre Anwesenheit und ihr Schießbuch, checken per QR-Code ein und melden
 Schießtermine (der Vorstand bestätigt sie). Wer in der Verwaltung ``training.edit`` hat
 (Verein oder Untereinheit), führt die Anwesenheitsliste auch hier, damit das unterwegs aus der
-App geht.
+App geht. Übungsleiter einer Gruppe oder eines Trainings führen ohne dieses Recht die Anwesenheit
+ihrer eigenen Trainings (``leading.py``), legen aber keine an und ändern sie nicht.
 
-- ``training/``: eigene Anwesenheit, offenes Einchecken, Schießbuch mit Stand, Ziele zum Erfassen
+- ``training/``: eigene Anwesenheit, offenes Einchecken, Schießbuch mit Stand, Ziele zum Erfassen,
+  eigene Gruppen als Übungsleiter (``groups``)
 - ``training/<id>/checkin/``: einchecken mit dem Code vom Bildschirm
 - ``training/shooting/``: Schießtermin melden; ``training/shooting/<id>/``: Meldung zurückziehen
 - ``training/manage/``: Termine der Einheiten, in denen man erfassen darf; anlegen
@@ -32,7 +34,7 @@ from memberaccess.access import _portal_access
 from memberaccess.services import department_contexts
 from organizations.models import Department
 
-from . import access, punchcards, services
+from . import access, leading, punchcards, services
 from .models import ShootingEntry, TrainingSession
 from .views import detail_data, membership_in
 
@@ -110,6 +112,10 @@ def member_view(membership, user) -> dict:
         ],
         "shooting_enabled": access.shooting_on(org),
         "targets": targets(user, org),
+        # Gruppen, die die Person als Übungsleiter leitet (leer: keine)
+        "groups": leading.group_rows(membership),
+        # Leitet die Person Trainings (eigene Gruppe oder als Leitung eingetragen)?
+        "leads": leading.leads(membership),
         # Zehner- und Punktekarten (leer ohne Modul)
         "punch_cards": punchcards.member_cards(membership),
     }
@@ -193,16 +199,24 @@ class ManageBase(Base):
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
         self.allowed = self.editable_departments()
-        if not self.allowed:
+        self.leads = leading.leads(self.membership)
+        if not self.allowed and not self.leads:
             raise PermissionDenied()
 
-    def sessions(self):
+    def full_rights(self):
+        """Trainings der Einheiten, in denen das Konto ``training.edit`` hat."""
         from django.db.models import Q
 
         depts = [d for d in self.allowed if d is not None]
         q = Q(department_id__in=depts)
         if None in self.allowed:
             q |= Q(department__isnull=True)
+        return q
+
+    def sessions(self):
+        q = self.full_rights()
+        if self.leads:
+            q |= leading.led_sessions(self.membership)
         return TrainingSession.objects.filter(q, organization=self.org)
 
     def session(self, pk, *, lock=False):
@@ -230,6 +244,7 @@ class ManageListView(ManageBase):
             {
                 "sessions": [services.session_data(s, count=s.n) for s in rows],
                 "targets": targets(request.user, self.org),
+                "groups": leading.group_rows(self.membership),
                 "kinds": [
                     {"value": v, "label": str(lbl)} for v, lbl in TrainingSession.Kind.choices
                 ],
@@ -269,7 +284,11 @@ class ManageDetailView(ManageBase):
 
     @transaction.atomic
     def patch(self, request, pk, **kwargs):
-        session = services.update_session(self.session(pk, lock=True), request.user, request.data)
+        session = self.session(pk, lock=True)
+        # Übungsleiter ohne Recht führen nur die Anwesenheit
+        if not TrainingSession.objects.filter(self.full_rights(), pk=session.pk).exists():
+            raise PermissionDenied()
+        session = services.update_session(session, request.user, request.data)
         return Response(detail_data(session, can_edit=True))
 
 

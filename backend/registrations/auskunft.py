@@ -34,7 +34,13 @@ def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
             "angemeldet_am": r.created_at,
             "abgemeldet_am": r.cancelled_at,
             "personen": [
-                {"name": p.name, "tarif": p.price_name, "betrag": p.amount, "stand": p.status}
+                {
+                    "name": p.name,
+                    "tarif": p.price_name,
+                    "betrag": p.amount,
+                    "stand": p.status,
+                    "anwesend_an": p.attended,
+                }
                 for p in r.participants.all()
                 if own or p.membership_id == membership.pk
             ],

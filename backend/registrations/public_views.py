@@ -4,10 +4,15 @@
 - ``POST public/registration/confirm/<token>/``: E-Mail-Adresse bestätigen, verbindlich anmelden
 - ``GET public/registration/mine/<token>/``: eigene Anmeldung (Link aus der Mail)
 - ``GET/POST public/registration/mine/<token>/cancel/``: Stornogebühr ansehen · abmelden
+- ``POST public/registration/mine/<token>/pay/``: Rechnung der Anmeldung online bezahlen
+  (Adresse der Bezahlseite) · ``…/pay/check/``: Stand nach der Rückkehr
 """
 
 from __future__ import annotations
 
+from urllib.parse import urlencode
+
+from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.http import Http404
 from django.utils.translation import gettext, override
@@ -20,8 +25,9 @@ from billing.sending import _as_drf
 from core import formschutz as spam
 from core.ratelimit import too_many, visitor_ip
 from core.tenancy import unit_context
+from onlinepay.services import as_drf
 
-from . import notify, public, services
+from . import guest_pay, notify, public, services
 from .models import Registration
 from .views import _cancel_label, _quote, registration_data
 
@@ -108,10 +114,13 @@ def mine_payload(reg: Registration) -> dict:
             "all_day": event.all_day,
             "location": event.location,
             "address": event.address,
+            "course_days": public.course_days(setup),
         },
         "offer": offer,
         "registration": data,
         "cancel_text": public.cancel_text(setup),
+        # Online bezahlen ohne Mitgliederbereich (nur mit eingerichtetem Anbieter)
+        "pay": guest_pay.pay_data(reg) if reg.status != Registration.Status.WAITING else None,
     }
 
 
@@ -199,6 +208,65 @@ class MineCancelView(_Public):
                 )
             reg = _own(token) if reg.access_nonce else reg
             return Response(mine_payload(reg))
+
+
+PAY_LIMIT = 10  # Bezahlvorgänge je Stunde und Anmeldung
+
+
+class PayIn(serializers.Serializer):
+    invoice = serializers.IntegerField()
+
+
+def _pay_return(reg: Registration, invoice_id: int) -> str:
+    return f"{public.link_url(reg)}?{urlencode({'bezahlt': invoice_id})}"
+
+
+class MinePayView(_Public):
+    """POST: Bezahlvorgang für eine Rechnung der Anmeldung anlegen; Antwort mit ``url``."""
+
+    def post(self, request, token: str):
+        reg = _own(token)
+        if too_many(f"registration:pay:{reg.pk}", PAY_LIMIT, 60 * 60):
+            return Response(
+                {"detail": gettext("Zu viele Versuche. Bitte später noch einmal.")}, status=429
+            )
+        ser = PayIn(data=request.data)
+        ser.is_valid(raise_exception=True)
+        invoice_id = ser.validated_data["invoice"]
+        with override(self.language(request)), unit_context(reg.organization_id):
+            try:
+                op = guest_pay.start(reg, invoice_id, _pay_return(reg, invoice_id))
+            except ValidationError as exc:
+                raise as_drf(exc) from exc
+            record(
+                reg.organization,
+                None,
+                "create",
+                op,
+                {"invoice": op.invoice.display_number, "amount": f"{op.amount:.2f}"},
+            )
+            return Response({"url": op.checkout_url}, status=201)
+
+
+class MinePayCheckView(_Public):
+    """POST: Stand der Zahlung beim Anbieter abfragen, dazu die Anmeldung wie ``mine``."""
+
+    def post(self, request, token: str):
+        reg = _own(token)
+        if too_many(f"registration:paycheck:{reg.pk}", 60, 60 * 60):
+            return Response(
+                {"detail": gettext("Zu viele Versuche. Bitte später noch einmal.")}, status=429
+            )
+        ser = PayIn(data=request.data)
+        ser.is_valid(raise_exception=True)
+        with override(self.language(request)), unit_context(reg.organization_id):
+            try:
+                result = guest_pay.check(reg, ser.validated_data["invoice"])
+            except ValidationError as exc:
+                raise as_drf(exc) from exc
+        reg = _own(token)
+        with override(self.language(request)):
+            return Response({**result, **mine_payload(reg)})
 
 
 # --- Scanpersonal mit Link (A6) ---
