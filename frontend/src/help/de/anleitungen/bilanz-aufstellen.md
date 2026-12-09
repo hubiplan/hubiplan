@@ -4,7 +4,16 @@ titel: Bilanz und GuV zum Jahresende aufstellen
 modul: finance
 rechte: [finance.edit]
 routen: [/finanzen/auswertung/bilanz]
-stichworte: [Bilanz, GuV, Gewinn- und Verlustrechnung, Rückstellung, Rechnungsabgrenzung, Jahresabschluss, SKR]
+stichworte:
+  [
+    Bilanz,
+    GuV,
+    Gewinn- und Verlustrechnung,
+    Rückstellung,
+    Rechnungsabgrenzung,
+    Jahresabschluss,
+    SKR,
+  ]
 ---
 
 1. Richte unter [Finanzen › Einrichten › Bankkonten und Kassen](/finanzen/einrichtung/konten) die Sachkonten ein, falls noch nicht geschehen.

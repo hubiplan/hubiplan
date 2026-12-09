@@ -4,7 +4,8 @@ titel: Prepare the balance sheet and profit and loss account
 modul: finance
 rechte: [finance.edit]
 routen: [/finanzen/auswertung/bilanz]
-stichworte: [balance sheet, profit and loss, provision, accruals, annual accounts, chart of accounts]
+stichworte:
+  [balance sheet, profit and loss, provision, accruals, annual accounts, chart of accounts]
 ---
 
 1. Set up the general ledger accounts under [Finances › Set up › Bank accounts and cash boxes](/finanzen/einrichtung/konten) if you have not done so yet.

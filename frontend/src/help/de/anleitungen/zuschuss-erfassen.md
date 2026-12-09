@@ -4,7 +4,8 @@ titel: Zuschuss erfassen und nachweisen
 modul: grants
 rechte: [finance.edit]
 routen: [/finanzen/zuschuesse]
-stichworte: [Zuschuss, Fördermittel, Förderung, Stadt, Sportbund, Stiftung, Verwendungsnachweis, Frist]
+stichworte:
+  [Zuschuss, Fördermittel, Förderung, Stadt, Sportbund, Stiftung, Verwendungsnachweis, Frist]
 ---
 
 1. Öffne [Finanzen › Zuschüsse](/finanzen/zuschuesse) und klicke auf **Neuer Zuschuss**.
