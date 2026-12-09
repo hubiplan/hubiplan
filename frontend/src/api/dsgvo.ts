@@ -89,6 +89,7 @@ export interface PrivacyOverview {
   open_breaches: Breach[]
   can_edit: boolean
   can_partners: boolean
+  operator: { name: string }
 }
 
 export const dsgvoBase = (org: number) => `/api/orgs/${org}/privacy/`
@@ -139,6 +140,10 @@ export interface PrivacyConcept {
   }
   approval: ConceptApproval
   pledge: PledgeOverview
+  checks: {
+    dsfa: { items: { key: string; label: string; note: string; found: boolean }[]; found: number }
+    dpo: Measure
+  }
 }
 
 export interface PledgeOverview {
@@ -184,4 +189,39 @@ export const conceptApi = {
       pledge_off_roles: offRoles,
       version,
     }),
+}
+
+export interface OperatorPrivacy {
+  operator: {
+    name: string
+    address: string
+    representatives: string
+    contact: string
+    missing: boolean
+  }
+  settings: {
+    dpo_name: string
+    dpo_contact: string
+    toms: string
+    subprocessors: string
+    version: number
+  }
+  measures: Measure[]
+  clubs: {
+    id: number
+    name: string
+    address: string
+    representatives: string
+    activities: string[]
+    third_countries: string[]
+  }[]
+}
+
+export const operatorPrivacyApi = {
+  load: () => api.get<OperatorPrivacy>('/api/platform/privacy/'),
+  save: (data: Partial<OperatorPrivacy['settings']>) =>
+    api.put<Partial<OperatorPrivacy['settings']>>('/api/platform/privacy/', data),
+  registerPdfUrl: '/api/platform/privacy/?als=pdf',
+  avvPdfUrl: '/api/platform/privacy/?als=avv',
+  clubAvvUrl: (base: string) => `${base}avv/`,
 }

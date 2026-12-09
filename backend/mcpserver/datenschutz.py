@@ -9,7 +9,14 @@ from __future__ import annotations
 from django.utils.translation import gettext_noop
 
 from access.modules import module_on
-from core.datenschutz import Activity, Connection, register_activity, register_connection
+from core.datenschutz import (
+    Activity,
+    Connection,
+    Risk,
+    register_activity,
+    register_connection,
+    register_risk,
+)
 
 ACTIVITIES = (
     Activity(
@@ -47,6 +54,18 @@ CONNECTIONS = (
 )
 
 
+RISKS = (
+    Risk(
+        "ai",
+        "mcp",
+        gettext_noop("KI-Assistenten mit Zugriff auf Vereinsdaten"),
+        gettext_noop("Neue Technologie; Anbieter oft außerhalb der EU"),
+        lambda org: module_on(org, "mcp"),
+    ),
+)
+
+
 def register() -> None:
     register_activity(*ACTIVITIES)
     register_connection(*CONNECTIONS)
+    register_risk(*RISKS)

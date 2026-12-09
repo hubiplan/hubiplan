@@ -95,3 +95,12 @@ The reports are not authenticated. Browser extensions trigger them, and because 
 - Single entries with foreign addresses for images or fonts mostly come from extensions or translation services in the browser.
 
 **Remove** takes out an entry you have clarified, **Remove all** empties the list. If a browser reports the same violation again, it appears again. The list holds at most 500 different entries; when it is full, new ones are only recorded again after you remove some.
+
+## Data protection
+
+The operator processes the clubs' data on their behalf. On the **Privacy** tab you enter
+what HUBIplan does not know: the data protection officer, **Sub-processors** such as the data centre
+or mail delivery, and **Further measures of the operator**. Name and address come from the
+platform's legal notice. **Record as PDF** creates the record under Art. 30(2) GDPR with every club
+and its processing, **Contract template as PDF** a data processing agreement. Every club gets the
+template with its own details under GDPR on the Processors tab. A template, not legal advice.

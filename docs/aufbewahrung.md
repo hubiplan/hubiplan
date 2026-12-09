@@ -64,7 +64,9 @@ eine Frist ändert, passt den Steckbrief im selben PR mit an.
 **Steckbriefe:** Jedes Fachmodul beschreibt seine Verarbeitung in seiner `datenschutz.py` und
 meldet sie in `apps.py` an (`core/datenschutz.py`): Tätigkeiten (`Activity`) und angebundene
 Dienste (`Connection`, z. B. Stripe in `onlinepay`, Wallet in `cards`, Meta in `website`, Push in
-`devices`). Ein Modul ohne eigene Personendaten meldet `register_no_data` mit Grund;
+`devices`). Anzeichen für ein hohes Risiko (Vorprüfung zur
+Datenschutz-Folgenabschätzung, z. B. Gesundheitsdaten in `registrations`) meldet ein Modul mit
+`register_risk`. Ein Modul ohne eigene Personendaten meldet `register_no_data` mit Grund;
 `tests/test_datenschutz_katalog.py` verlangt für jedes Modul das eine oder andere. Fristen, die
 Plattform oder Betrieb einstellen (Löschfrist, `OUTBOX_RETENTION_DAYS`, `BACKUP_KEEP_DAYS`),
 stehen als Platzhalter im Text und werden mit den eingestellten Werten gefüllt. Eingeschaltete

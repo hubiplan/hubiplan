@@ -50,6 +50,8 @@ December 2026:
 - **Measures and deletion plan**: a new tab under Settings › GDPR shows the measured safeguards (encryption, backups, two-factor sign-in of the board), the period and last erasure run for each activity, and which role may view or edit which area.
 - **Approve the data protection concept**: everything together is available as one PDF. Whoever represents the club approves it with two-factor sign-in; every version stays available with a checksum for three years. If the details change afterwards, “To do” reminds you to approve again.
 - **Confidentiality pledge**: everyone with a role confirms it once via “To do”. The club switches it off per role and sees among the measures how many have confirmed.
+- **Operator as processor**: under Platform › Privacy the operator enters sub-processors and its own measures and creates the record under Art. 30(2) GDPR. Every club gets a contract template with its own details as a PDF under GDPR › Processors.
+- **Impact assessment pre-check**: the “Measures and deletion plan” tab lists signs of a high risk (health data, certificates of conduct, children, website, AI) and whether a data protection officer may be required under § 38 BDSG. The decision stays with the club.
 
 #### Website
 

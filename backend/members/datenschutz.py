@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from django.utils.translation import gettext_noop
 
-from core.datenschutz import MEMBERS_SUBJECTS, Activity, register_activity
+from core.datenschutz import MEMBERS_SUBJECTS, Activity, Risk, register_activity, register_risk
 
 ACTIVITIES = (
     Activity(
@@ -48,5 +48,23 @@ ACTIVITIES = (
 )
 
 
+RISKS = (
+    Risk(
+        "minors",
+        "members",
+        gettext_noop("Daten von Kindern und Jugendlichen"),
+        gettext_noop("Besonders schutzbedürftige Betroffene (Erwägungsgrund 38 DSGVO)"),
+        lambda org: _guardians(org),
+    ),
+)
+
+
+def _guardians(org) -> bool:
+    from .models import ContactPerson
+
+    return ContactPerson.objects.filter(organization=org, is_guardian=True).exists()
+
+
 def register() -> None:
     register_activity(*ACTIVITIES)
+    register_risk(*RISKS)

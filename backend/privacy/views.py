@@ -20,8 +20,19 @@ from core import datenschutz
 from core.tenancy import scope_of, set_rls
 from finance.views import _file_response
 from organizations.models import Organization
+from organizations.views import IsPlatformAdmin
 
-from . import access, fassungen, konzept, report, services, vertraulichkeit
+from . import (
+    access,
+    betreiber,
+    dsfa,
+    fassungen,
+    konzept,
+    report,
+    report_betreiber,
+    services,
+    vertraulichkeit,
+)
 from .models import ConceptVersion, DataBreach, PrivacySettings, ProcessingActivity
 
 MAX_ACTIVITIES = 100
@@ -148,6 +159,7 @@ class OverviewView(Base):
                 "open_breaches": [breach_data(b, now) for b in services.open_breaches(self.org)],
                 "can_edit": self.scope.can_edit,
                 "can_partners": "partners.view" in self.scope.permissions,
+                "operator": {"name": betreiber.operator()["name"]},
             }
         )
 
@@ -180,6 +192,10 @@ class ConceptView(Base):
                 "rights": konzept.rights_matrix(self.org),
                 "approval": approval_state(request.user, self.org),
                 "pledge": pledge_state(self.org, settings, self.scope.can_edit),
+                "checks": {
+                    "dsfa": dsfa.precheck(self.org),
+                    "dpo": dsfa.dpo_hint(self.org, settings),
+                },
             }
         )
 
@@ -278,6 +294,84 @@ class PledgeView(APIView):
             {_("Verpflichtung auf Vertraulichkeit"): [None, _("bestätigt")]},
         )
         return Response(vertraulichkeit.state(request.user, self.org), status=201)
+
+
+class AvvView(Base):
+    """GET Muster des Vertrags zur Auftragsverarbeitung mit dem Betreiber, als PDF."""
+
+    def get(self, request, **kwargs):
+        return _file_response(
+            report_betreiber.avv_pdf(self.org),
+            _("Vertrag zur Auftragsverarbeitung"),
+            "pdf",
+            request.query_params.get("download") == "1",
+        )
+
+
+class OperatorInput(serializers.Serializer):
+    version = serializers.IntegerField(min_value=1, required=False)
+    dpo_name = serializers.CharField(max_length=200, required=False, allow_blank=True)
+    dpo_contact = serializers.CharField(max_length=300, required=False, allow_blank=True)
+    toms = serializers.CharField(max_length=10000, required=False, allow_blank=True)
+    subprocessors = serializers.CharField(max_length=5000, required=False, allow_blank=True)
+
+
+class PlatformPrivacyView(APIView):
+    """Plattform › Datenschutz: Angaben des Betreibers, Verzeichnis als Auftragsverarbeiter
+    (``?als=pdf``) und Muster des Vertrags ohne Verein (``?als=avv``)."""
+
+    permission_classes = [IsPlatformAdmin]
+
+    def get(self, request, **kwargs):
+        als = request.query_params.get("als")
+        if als in ("pdf", "avv"):
+            pdf = (
+                report_betreiber.operator_register_pdf()
+                if als == "pdf"
+                else report_betreiber.avv_pdf()
+            )
+            name = (
+                _("Verzeichnis als Auftragsverarbeiter")
+                if als == "pdf"
+                else _("Vertrag zur Auftragsverarbeitung")
+            )
+            return _file_response(pdf, name, "pdf", request.query_params.get("download") == "1")
+        settings = betreiber.settings_for_operator()
+        return Response(
+            {
+                "operator": betreiber.operator(),
+                "settings": {
+                    "dpo_name": settings.dpo_name,
+                    "dpo_contact": settings.dpo_contact,
+                    "toms": settings.toms,
+                    "subprocessors": settings.subprocessors,
+                    "version": settings.version,
+                },
+                "measures": konzept.operator_measures(),
+                "clubs": betreiber.register(),
+            }
+        )
+
+    @transaction.atomic
+    def put(self, request, **kwargs):
+        ser = OperatorInput(data=request.data)
+        ser.is_valid(raise_exception=True)
+        data = dict(ser.validated_data)
+        version = data.pop("version", None)
+        org = betreiber.platform()
+        obj = PrivacySettings.objects.select_for_update().filter(organization=org).first()
+        if obj is None:
+            obj = betreiber.settings_for_operator()
+        elif version is not None and version != obj.version:
+            raise conflict()
+        else:
+            obj.version += 1
+        for field, value in data.items():
+            setattr(obj, field, value.strip())
+        obj.updated_by = request.user
+        obj.save()
+        record(org, request.user, "update", obj, {_("Datenschutz"): [None, ", ".join(data)]})
+        return Response({**{f: getattr(obj, f) for f in data}, "version": obj.version})
 
 
 class SettingsView(Base):

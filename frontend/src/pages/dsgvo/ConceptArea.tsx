@@ -253,6 +253,28 @@ export function ConceptArea({ base }: { base: string }) {
       </section>
       <PledgeSettings base={base} pledge={data.pledge} />
       <section className="card card-wide stack">
+        <h2>{t('Vorprüfung zur Datenschutz-Folgenabschätzung')}</h2>
+        <p className="muted small">
+          {t(
+            'Anzeichen für ein hohes Risiko, die HUBIplan am Verein erkennt. Ob eine Datenschutz-Folgenabschätzung nötig ist, entscheidet der Verein, etwa anhand der Liste der Aufsichtsbehörden (Art. 35 DSGVO).',
+          )}
+        </p>
+        <ul className="plain-list">
+          {data.checks.dsfa.items.map((i) => (
+            <li key={i.key}>
+              {i.label}{' '}
+              {i.found ? (
+                <span className="badge badge-open">{t('trifft zu')}</span>
+              ) : (
+                <span className="badge">{t('nicht erkannt')}</span>
+              )}
+              <div className="muted small">{i.note}</div>
+            </li>
+          ))}
+        </ul>
+        <MeasureList items={[data.checks.dpo]} />
+      </section>
+      <section className="card card-wide stack">
         <h2>{t('Berechtigungen')}</h2>
         <p className="muted small">
           {t(

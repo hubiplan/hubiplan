@@ -386,3 +386,33 @@ def test_verpflichtung_auf_vertraulichkeit(setup):
         .status_code
         == 403
     )
+
+
+def test_vorpruefung_folgenabschaetzung_und_datenschutzbeauftragter(setup):
+    """Stufe 6: Anzeichen für hohes Risiko aus den Modulen, keine Entscheidung; Hinweis auf
+    § 38 BDSG nach der Zahl der Konten mit Rolle."""
+    from qualifications.models import QualificationType
+
+    s = setup
+    org = s["org"]
+    org.enabled_modules = sorted({*org.enabled_modules, "qualifications", "website"})
+    org.save()
+    checks = ok(s["chef"].get(f"{s['base']}concept/"))["checks"]
+    items = {i["key"]: i for i in checks["dsfa"]["items"]}
+    assert items["conduct"]["found"] is False
+    assert items["publication"]["found"] is True
+    assert "health" not in items  # Modul Anmeldungen nicht eingeschaltet
+    with tenant_context(org.pk):
+        QualificationType.objects.create(
+            organization=org, name="Erweitertes Führungszeugnis", inspection_only=True
+        )
+    checks = ok(s["chef"].get(f"{s['base']}concept/"))["checks"]
+    items = {i["key"]: i for i in checks["dsfa"]["items"]}
+    assert items["conduct"]["found"] is True
+    assert checks["dsfa"]["found"] == 2
+    assert checks["dpo"]["state"] == "info" and "3 Konten" in checks["dpo"]["value"]
+    ok(s["chef"].put(f"{s['base']}settings/", {"dpo_name": "Dora Datenschutz"}, content_type=JSON))
+    checks = ok(s["chef"].get(f"{s['base']}concept/"))["checks"]
+    assert checks["dpo"]["state"] == "ok"
+    # Die Hinweise stehen auch im Gesamt-PDF
+    assert s["chef"].get(f"{s['base']}concept/?als=pdf").status_code == 200

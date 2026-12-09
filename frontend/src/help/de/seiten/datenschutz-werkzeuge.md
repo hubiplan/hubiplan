@@ -17,6 +17,7 @@ stichworte:
     Meldepflicht,
     Aufsichtsbehörde,
     TOM,
+    Folgenabschätzung,
     Vertraulichkeit,
     Freigabe,
     Löschkonzept,
@@ -74,11 +75,19 @@ Knopf heißt **Verpflichtung bestätigen**. Das geht auch ohne Recht auf die Dat
 Reiter **Maßnahmen und Löschkonzept** siehst du, wie viele bestätigt haben, und schaltest die
 Verpflichtung je Rolle ab, etwa für Rollen ohne Zugriff auf Personendaten.
 
+Vorprüfung: Im selben Reiter nennt HUBIplan Anzeichen für ein hohes Risiko, etwa Gesundheitsdaten
+bei Anmeldungen, Einsicht in Führungszeugnisse, Daten von Kindern, die Webseite oder
+KI-Assistenten. Ob eine Datenschutz-Folgenabschätzung nötig ist, entscheidet der Verein. Darunter
+steht, ob nach § 38 BDSG eine oder ein Datenschutzbeauftragter nötig sein kann; HUBIplan zählt
+dafür die Konten mit einer Rolle.
+
 ## Auftragsverarbeiter und Datenpannen
 
 Auftragsverarbeiter: Hier stehen alle Geschäftspartner mit der Rolle **Auftragsverarbeiter** und
 ob ein gültiger **Auftragsverarbeitungsvertrag** hinterlegt ist. Partner und Verträge pflegst du
-unter [Geschäftspartner](/geschaeftspartner); ein Vertrag gilt bis zu seinem Enddatum.
+unter [Geschäftspartner](/geschaeftspartner); ein Vertrag gilt bis zu seinem Enddatum. Der Betreiber der
+Plattform steht immer dabei; **Vertragsmuster als PDF** erstellt einen Vertrag zur
+Auftragsverarbeitung mit den Angaben des Vereins und des Betreibers.
 
 Datenpannen: **Datenpanne erfassen** dokumentiert, was passiert ist, welche Daten und Personen
 betroffen sind, wie hoch du das Risiko einschätzt und was du unternommen hast. Ab dem Zeitpunkt,

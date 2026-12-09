@@ -95,3 +95,13 @@ Die Meldungen sind nicht beglaubigt. Erweiterungen im Browser lösen sie aus, un
 - Einzelne Einträge mit fremden Adressen für Bilder oder Schriften stammen meist aus Erweiterungen oder Übersetzungsdiensten im Browser.
 
 Mit **Entfernen** nimmst du einen geklärten Eintrag heraus, mit **Alle entfernen** leerst du die Liste. Meldet ein Browser denselben Verstoß erneut, steht er wieder da. Die Liste fasst höchstens 500 verschiedene Einträge; ist sie voll, werden neue erst nach dem Entfernen wieder aufgenommen.
+
+## Datenschutz
+
+Der Betreiber verarbeitet die Daten der Vereine in ihrem Auftrag. Im Reiter **Datenschutz** trägst
+du ein, was HUBIplan nicht kennt: Datenschutzbeauftragte/r, **Unterauftragsverarbeiter** wie
+Rechenzentrum oder Mailversand und **Weitere Maßnahmen des Betreibers**. Name und Anschrift kommen
+aus dem Impressum der Plattform. **Verzeichnis als PDF** erstellt das Verzeichnis nach Art. 30
+Abs. 2 DSGVO mit jedem Verein und seinen Verarbeitungen, **Vertragsmuster als PDF** einen
+Vertrag zur Auftragsverarbeitung. Jeder Verein bekommt das Muster mit seinen Angaben unter
+DSGVO im Reiter Auftragsverarbeiter. Ein Muster, keine Rechtsberatung.

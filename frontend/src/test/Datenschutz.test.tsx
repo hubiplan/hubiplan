@@ -79,6 +79,24 @@ const concept = {
       { id: 2, name: 'Kassierer', holders: 2, levels: {} },
     ],
   },
+  checks: {
+    dsfa: {
+      items: [
+        {
+          key: 'health',
+          label: 'Gesundheitsdaten bei Anmeldungen',
+          note: 'Art. 9 DSGVO',
+          found: true,
+        },
+      ],
+      found: 1,
+    },
+    dpo: {
+      label: 'Datenschutzbeauftragte/r',
+      value: '3 Konten mit einer Rolle',
+      state: 'info',
+    },
+  },
   pledge: {
     roles: [
       { id: 1, name: 'Vorsitz', required: true },
@@ -144,6 +162,7 @@ function show(permissions: string[], path = '/dsgvo') {
     open_breaches: [breach],
     can_edit: edit,
     can_partners: true,
+    operator: { name: 'Muster-Betrieb GmbH' },
   }
   const api = fakeApi({
     'GET /_allauth/browser/v1/auth/session': () => ({
@@ -236,6 +255,10 @@ describe('Datenschutz-Werkzeuge', () => {
     const name = await screen.findByText('Muster Mailversand')
     expect(within(name.closest('li')!).getByText('Vertrag fehlt')).toBeInTheDocument()
     expect(screen.getByText('Muster-Hosting')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Vertragsmuster als PDF' })).toHaveAttribute(
+      'href',
+      '/api/orgs/7/privacy/avv/',
+    )
     expect(screen.getByText(/Bei 1 Auftragsverarbeitern fehlt/)).toBeInTheDocument()
   })
 
@@ -279,6 +302,8 @@ describe('Datenschutz-Werkzeuge', () => {
     const rights = screen.getByRole('list', { name: 'Berechtigungen' })
     expect(within(rights).getByText('bearbeiten: Mitglieder')).toBeInTheDocument()
     expect(within(rights).getByText('2 Inhaber')).toBeInTheDocument()
+    expect(screen.getByText('trifft zu')).toBeInTheDocument()
+    expect(screen.getByText('3 Konten mit einer Rolle')).toBeInTheDocument()
   })
 
   it('gibt das Datenschutzkonzept frei', async () => {

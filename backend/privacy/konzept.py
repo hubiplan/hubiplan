@@ -116,7 +116,7 @@ def operator_measures(jobs: dict[str, joblauf.Status] | None = None) -> list[dic
     return items
 
 
-def _officers(org) -> list:
+def officers(org) -> list:
     """Konten mit einer gültigen Rolle in der Einheit (ohne frühere Inhaber ohne Konto)."""
 
     rows = (
@@ -130,7 +130,7 @@ def _officers(org) -> list:
 def club_measures(org) -> list[dict]:
     """Maßnahmen des Vereins, gemessen an seinen Rollen und Einstellungen."""
 
-    users = _officers(org)
+    users = officers(org)
     with_mfa = sum(1 for u in users if has_mfa(u))
     items = [
         _item(
