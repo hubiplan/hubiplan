@@ -13,6 +13,7 @@ import { Modal } from '../../components/Modal.tsx'
 import { Alert, Checkbox, Field, LoadError, SelectField } from '../../components/ui.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t, tn } from '../../i18n/index.ts'
+import { Why } from '../../learning/Aids.tsx'
 import { PayeeCheckForm } from './PayeeCheckForm.tsx'
 
 type Kind = 'setup' | 'fetch'
@@ -68,6 +69,7 @@ export function BankAccessCard({
           'HUBIplan holt die Umsätze direkt bei der Bank (FinTS). Die PIN gibst du bei jedem Abruf neu ein; sie wird nicht gespeichert. Verlangt die Bank eine Freigabe, bestätigst du sie wie im Online-Banking.',
         )}
       </p>
+      <Why k="fints_tan_renewal" />
       {error && <Alert kind="error">{error}</Alert>}
       {accesses.length === 0 ? (
         <p className="muted">{t('Noch kein Bankzugang eingerichtet.')}</p>

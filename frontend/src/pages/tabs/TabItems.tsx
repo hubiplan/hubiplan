@@ -9,6 +9,7 @@ import { errorMessage } from '../../components/forms.ts'
 import { Alert, Checkbox, Field, SelectField } from '../../components/ui.tsx'
 import { formatEuro } from '../../i18n/format.ts'
 import { t } from '../../i18n/index.ts'
+import { Why } from '../../learning/Aids.tsx'
 
 export function TabItems({
   orgId,
@@ -247,6 +248,7 @@ function ItemDialog({
             </option>
           ))}
         </SelectField>
+        <Why k="tabs_vat" />
         <Field
           label={t('Reihenfolge')}
           type="number"

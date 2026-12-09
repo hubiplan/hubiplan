@@ -7,6 +7,7 @@ import { errorMessage, formatDateTime, useLoad } from '../../components/forms.ts
 import { Alert, Checkbox, Field, Loading, SelectField } from '../../components/ui.tsx'
 import { formatEuro } from '../../i18n/format.ts'
 import { t } from '../../i18n/index.ts'
+import { Why } from '../../learning/Aids.tsx'
 
 /** Online-Bezahlung: Anbieter wählen, eigene Zugangsdaten hinterlegen, prüfen, einschalten. */
 export function OnlinePaymentCard({ orgId }: { orgId: number }) {
@@ -155,6 +156,7 @@ function ProviderForm({
                 </option>
               ))}
             </SelectField>
+            <Why k="online_payment_account" />
             <SelectField
               label={t('Kategorie für Gebühren (optional)')}
               hint={
@@ -259,6 +261,7 @@ function DonationSettings({
   return (
     <div className="card card-wide">
       <h2>{t('Spenden über die Webseite')}</h2>
+      <Why k="online_donation_receipt" />
       <p className="muted">
         {t(
           'HUBIplan stellt eine Spendenseite bereit. Der Baustein „Spendenaufruf“ der Webseite zeigt dann den Knopf „Online spenden“. Jede bezahlte Spende wird als Einnahme gebucht und, wenn Zuwendungsbestätigungen eingeschaltet sind, als Zuwendung erfasst.',

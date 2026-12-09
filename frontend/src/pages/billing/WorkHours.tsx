@@ -11,6 +11,7 @@ import { Alert, Field, Loading, SaveStatus, SelectField } from '../../components
 import { useRowSearch } from '../../components/RowSearch.tsx'
 import { useRowSort } from '../../components/RowSort.tsx'
 import { locale, t } from '../../i18n/index.ts'
+import { Why } from '../../learning/Aids.tsx'
 
 const comma = (v: string | null) => (v ? v.replace('.', ',').replace(/,00$/, '') : '')
 const hours = (v: string) =>
@@ -26,6 +27,7 @@ export function WorkHoursCard({ orgId, canEdit }: { orgId: number; canEdit: bool
           'Pflichtstunden je Mitgliedsart und Geschäftsjahr. Geleistet zählen erledigte Helferschichten. Wer weniger geleistet hat, bekommt im ersten Beitragslauf des folgenden Geschäftsjahres den Ersatzbeitrag als eigenen Posten. Wer nur einen Teil des Jahres Mitglied war, schuldet die Stunden anteilig je angefangenem Monat.',
         )}
       </p>
+      <Why k="workhours_substitute" />
       {error && <Alert kind="error">{error}</Alert>}
       {!data && !error && <Loading />}
       {data && !data.helpers_on && (

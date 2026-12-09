@@ -41,6 +41,7 @@ export const FIRST_STEP_PACKAGES: readonly { id: string; label: () => string; ke
       'guide.fee_run',
       'guide.debit_run',
       'guide.dunning',
+      'guide.online_payment',
     ],
   },
   {
@@ -56,6 +57,8 @@ export const FIRST_STEP_PACKAGES: readonly { id: string; label: () => string; ke
       'guide.cash_audit',
       'guide.budget_plan',
       'guide.event_finance',
+      'guide.grant_track',
+      'guide.balance_sheet',
     ],
   },
   {
@@ -67,6 +70,18 @@ export const FIRST_STEP_PACKAGES: readonly { id: string; label: () => string; ke
       'guide.meeting_minutes',
       'guide.helpers_plan',
       'guide.todo_create',
+    ],
+  },
+  {
+    id: 'uebungsbetrieb',
+    label: () => t('Übungs- und Spielbetrieb'),
+    keys: [
+      'guide.training_record',
+      'guide.training_group',
+      'guide.punchcard_sell',
+      'guide.team_create',
+      'guide.team_fixtures',
+      'guide.team_match',
     ],
   },
   {
@@ -147,6 +162,7 @@ export const MEMBER_TOPICS = [
   'guide.portal_meetings',
   'guide.portal_meeting_live',
   'guide.portal_survey',
+  'guide.ride_offer',
   'guide.portal_cancel',
   'guide.app_pair',
   'guide.password',

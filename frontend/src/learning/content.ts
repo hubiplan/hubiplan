@@ -169,6 +169,14 @@ const SOURCES_DATA = {
     full: 'Waffengesetz (WaffG) vom 11. Oktober 2002 (BGBl. I S. 3970, 4592; 2003 I S. 1957), in der jeweils geltenden Fassung.',
     url: 'https://www.gesetze-im-internet.de/waffg_2002/',
   },
+  vwvfg: {
+    full: 'Verwaltungsverfahrensgesetz (VwVfG) in der Fassung der Bekanntmachung vom 23. Januar 2003 (BGBl. I S. 102), in der jeweils geltenden Fassung; für Landesbehörden gelten die gleichlautenden Landesgesetze.',
+    url: 'https://www.gesetze-im-internet.de/vwvfg/',
+  },
+  aeao: {
+    full: 'Bundesministerium der Finanzen: Anwendungserlass zur Abgabenordnung (AEAO) vom 31. Januar 2014 (BStBl. I S. 290), zu § 52, in der jeweils geltenden Fassung.',
+    url: 'https://ao.bundesfinanzministerium.de/',
+  },
 } satisfies Record<string, Source>
 
 export type SourceKey = keyof typeof SOURCES_DATA
@@ -220,6 +228,11 @@ export type Feature =
   | 'orders'
   | 'pinboard'
   | 'api'
+  | 'grants'
+  | 'tabs'
+  | 'punchcards'
+  | 'workhours'
+  | 'teams'
 
 export interface Decision {
   title: Text
@@ -1736,6 +1749,109 @@ const DECISIONS_DATA = {
     place: d('Einstellungen → Menü'),
     phase: 'setup',
   },
+  grant_assign: {
+    title: d('Warum jede Ausgabe dem Zuschuss zuordnen?'),
+    text: d(
+      'Ein Zuschuss ist an seinen Zweck gebunden; wird er nicht dafür verwendet, kann der Geldgeber den Bescheid widerrufen und das Geld samt Zinsen zurückfordern (§ 49 Abs. 3 Nr. 1, § 49a VwVfG). Ordnest du jede Ausgabe gleich beim Buchen zu, entsteht der Verwendungsnachweis fast von selbst. Später zusammensuchen kostet Zeit, und oft fehlen dann Belege.',
+    ),
+    sources: ['vwvfg'],
+    place: d('Finanzen → Zuschüsse'),
+    phase: 'closing',
+    feature: 'grants',
+  },
+  punchcard_income: {
+    title: d('In welchem Jahr zählt der Verkauf einer Punktekarte?'),
+    text: d(
+      'In der Einnahmen-Überschuss-Rechnung zählt eine Einnahme im Jahr, in dem das Geld eingeht (§ 11 Abs. 1 EStG), auch wenn die Einheiten erst später genutzt werden. Verkaufst du viele Karten im Dezember, steigen die Einnahmen dieses Jahres. In einer Bilanz gehört der noch nicht genutzte Teil als passive Rechnungsabgrenzung ins nächste Jahr.',
+    ),
+    sources: ['estg'],
+    place: d('Training → Karte verkaufen'),
+    phase: 'billing',
+    feature: 'punchcards',
+  },
+  online_payment_account: {
+    title: d('Eigenes Konto für den Zahlungsanbieter?'),
+    text: d(
+      'Das Geld liegt zuerst beim Anbieter und kommt gesammelt aufs Bankkonto; ein eigenes Konto ohne IBAN zeigt diesen Bestand wie eine zweite Kasse. Jede Einnahme und Ausgabe wird einzeln aufgezeichnet (§ 146 Abs. 1 AO), deshalb ist die Gebühr eine eigene Ausgabe und kürzt nicht die Einnahme. Die Auszahlung aufs Bankkonto buchst du dann als Umbuchung.',
+    ),
+    sources: ['ao'],
+    place: d('Finanzen → Einrichten → Rechnungen → Online-Bezahlung'),
+    phase: 'setup',
+    feature: 'billing',
+  },
+  online_donation_receipt: {
+    title: d('Brauchen Online-Spender eine Zuwendungsbestätigung?'),
+    text: d(
+      'Für Spenden über die Webseite gelten dieselben Regeln wie für Überweisungen. Über 300 € braucht der Spender eine Zuwendungsbestätigung, bis 300 € genügt meist der Zahlungsnachweis mit einem Beleg des Vereins (§ 50 Abs. 1 und 4 EStDV). Mit dem Modul Zuwendungsbestätigungen erfasst HUBIplan jede Spende gleich als Zuwendung.',
+    ),
+    sources: ['estdv'],
+    place: d('Finanzen → Einrichten → Rechnungen → Spenden über die Webseite'),
+    asOf: 2026,
+    phase: 'donations',
+    feature: 'billing',
+  },
+  balance_sheet_when: {
+    title: d('Braucht der Verein eine Bilanz?'),
+    text: d(
+      'Eine Bilanz muss der Verein erst aufstellen, wenn das Finanzamt ihn dazu auffordert, etwa ab 800.000 € Umsatz oder 80.000 € Gewinn im wirtschaftlichen Geschäftsbetrieb (§ 141 AO). Sonst reichen Einnahmen-Überschuss-Rechnung und Vermögensübersicht für die Rechenschaft des Vorstands (§ 27 Abs. 3, § 666 BGB). Eine Bilanz zeigt aber klarer, was dem Verein gehört und was er schuldet, etwa für Bank oder Geldgeber.',
+    ),
+    sources: ['ao', 'bgb'],
+    place: d('Finanzen → Auswertung → Bilanz'),
+    asOf: 2026,
+    phase: 'closing',
+    feature: 'finance',
+  },
+  tabs_vat: {
+    title: d('Welche Umsatzsteuer für Getränke und Speisen?'),
+    text: d(
+      'Getränke kosten 19 % Umsatzsteuer, Speisen seit 2026 auch beim Verzehr vor Ort 7 % (§ 12 UStG). Ist der Verein Kleinunternehmer, weist er keine Umsatzsteuer aus (§ 19 UStG). Im Zweifel klärt das die Steuerberatung.',
+    ),
+    sources: ['ustg'],
+    place: d('Verzehrkonto → Artikel'),
+    asOf: 2026,
+    phase: 'setup',
+    feature: 'tabs',
+  },
+  workhours_substitute: {
+    title: d('Ersatzbeitrag für fehlende Arbeitsstunden?'),
+    text: d(
+      'Pflichtstunden und Ersatzbeitrag brauchen wie jeder Beitrag eine Grundlage in Satzung oder Beitragsordnung (§ 58 Nr. 2 BGB). Der Ersatzbeitrag ist eine Pflichtzahlung und keine Spende; dafür gibt es keine Zuwendungsbestätigung (AEAO zu § 52 Nr. 1.3.1.7). Er bringt verlässlich Hilfe oder Geld, kann aber Mitglieder mit wenig Zeit abschrecken.',
+    ),
+    sources: ['bgb', 'aeao'],
+    place: d('Mitglieder → Einrichtung → Arbeitsstunden'),
+    phase: 'billing',
+    feature: 'workhours',
+  },
+  receipt_recognition: {
+    title: d('Erkannte Angaben einfach übernehmen?'),
+    text: d(
+      'Die Belegerkennung spart Tipparbeit, liest aber gerade bei Fotos manchmal falsch, etwa eine 7 als 1 im Betrag. Maßgeblich ist der Beleg selbst, deshalb vergleichst du Betrag, Datum und Lieferant vor dem Speichern. Die Datei hängt HUBIplan als Beleg an die Buchung.',
+    ),
+    sources: [],
+    place: d('Finanzen → Kassenbuch → Buchung mit Beleg'),
+    phase: 'closing',
+    feature: 'finance',
+  },
+  fints_tan_renewal: {
+    title: d('Warum fragt die Bank immer wieder nach einer TAN?'),
+    text: d(
+      'Banken prüfen beim Online-Zugriff regelmäßig neu, dass wirklich du zugreifst; beim Abruf von Umsätzen verzichten sie darauf meist für 90 Tage. Danach braucht der nächste Abruf wieder eine TAN. Halte dann TAN-Gerät oder Banking-App bereit, sonst bleibt der automatische Abruf stehen.',
+    ),
+    sources: [],
+    place: d('Finanzen → Einrichten → Bankkonten → Bankzugang'),
+    phase: 'closing',
+    feature: 'finance',
+  },
+  team_matches_visible: {
+    title: d('Spiele für alle Mitglieder sichtbar machen?'),
+    text: d(
+      'Sichtbare Spiele helfen Fans, Eltern und Fahrgemeinschaften. Bei Kindermannschaften verraten sie aber, wann und wo Kinder unterwegs sind; zeige Daten nur denen, die sie brauchen (Art. 5 Abs. 1 lit. c DSGVO). Für Jugendmannschaften reicht meist der Kader mit den Eltern.',
+    ),
+    sources: ['dsgvo'],
+    place: d('Mannschaften → Bearbeiten → Spiele'),
+    phase: 'privacy',
+    feature: 'teams',
+  },
 } satisfies Record<string, Decision>
 
 export type DecisionKey = keyof typeof DECISIONS_DATA
@@ -3170,6 +3286,30 @@ const TERMS_DATA = {
     sources: ['waffg'],
     section: 'competitions',
     feature: 'shooting',
+  },
+  provision: {
+    name: d('Rückstellung'),
+    meaning: d(
+      'Betrag für Kosten, die zum abgelaufenen Jahr gehören, aber erst später bezahlt werden. In der Bilanz mindert sie das Ergebnis des alten Jahres.',
+    ),
+    example: d(
+      'Beispiel: Die Rechnung für die Hallenmiete im Dezember über 450 € kommt erst im Februar: 450 € Rückstellung zum 31. Dezember.',
+    ),
+    sources: [],
+    section: 'cash',
+    feature: 'finance',
+  },
+  accrual: {
+    name: d('Rechnungsabgrenzung'),
+    meaning: d(
+      'Zahlung im alten Jahr, die zum neuen gehört. Aktiv heißt im Voraus bezahlt, passiv im Voraus eingenommen; so zählt beides im richtigen Jahr.',
+    ),
+    example: d(
+      'Beispiel: Im Dezember zahlt der Verein 1.200 € Versicherung für das nächste Jahr: 1.200 € aktive Rechnungsabgrenzung.',
+    ),
+    sources: [],
+    section: 'cash',
+    feature: 'finance',
   },
 } satisfies Record<string, TermEntry>
 

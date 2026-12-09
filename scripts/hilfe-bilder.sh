@@ -233,7 +233,7 @@ from django.utils import timezone
 
 from access.models import RoleAssignment
 from billing.models import Invoice
-from billing.models.incoming import IncomingInvoice
+from incoming.models import IncomingInvoice
 from billing.services import next_invoice_number
 from circulars.models import Circular, CircularRecipient
 from finance.models import Booking

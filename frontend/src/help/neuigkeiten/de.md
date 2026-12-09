@@ -2,6 +2,64 @@
 
 Nach dem Update auf ein neues Release zeigt HUBIplan allen, die etwas verwalten, einmal den Hinweis „HUBIplan wurde auf Version … aktualisiert“ mit dem Link „Das ist neu“. Mit „Ausblenden“ verschwindet er; er erscheint je Browser nur einmal.
 
+Dezember 2026:
+
+#### Das Wichtigste
+
+- Neue Module: **Mannschaften** mit Spielbetrieb, **Punktekarten**, **Verzehrkonto**, **Zuschüsse und Fördermittel**, **Fahrgemeinschaften** und **Arbeitsstunden**.
+- **Menü neu gegliedert**: Die neuen Bereiche Übungs- und Spielbetrieb, Ausstattung und Sparten nehmen Planung und Vereinsleben Arbeit ab.
+- **Geld online**: Mitglieder bezahlen Rechnungen online (Mollie, Stripe oder PayPal), Spenden gehen über die Webseite.
+- **Finanzen**: Bilanz und GuV, Belegerkennung, Lastschriften und Überweisungen direkt an die Bank, Umsatzsteuer-Voranmeldung als Datei für Mein ELSTER.
+- **Hilfe**: neue Anleitungen zu allen neuen Modulen.
+
+#### Übungs- und Spielbetrieb
+
+- **Mannschaften**: Kader je Saison mit Spielern, Trainern und Betreuern, Spiele mit Zu- und Absagen, Nominierung und Aufstellung, Ergebnisse je Sportart und Saisonstatistik. Den Spielplan übernimmt HUBIplan aus dem Kalender des Verbandsportals, etwa fussball.de oder nuLiga, und meldet Verlegungen dem Kader. Trainer pflegen ihre Mannschaft unter Mein Bereich › Mannschaften. Siehe die Anleitung „Mannschaft und Kader anlegen“.
+- **Heimspiele buchen Halle oder Platz**: Mit einer Heimspielstätte an der Mannschaft bucht jedes Heimspiel die Anlage in der Belegung, verlegt die Buchung mit und storniert sie bei einer Absage.
+- **Trainingsgruppen über eine Saison**: Eine Gruppe trainiert jede Woche zur selben Zeit; **Trainings anlegen** legt die ganze Saison an. **Übungsleiterstunden** zeigt je Übungsleiter Trainings, Stunden und Betrag.
+- **Punktekarten**: Zehner- und Punktekarten für Training, Kurse oder Schießstand, verkauft per Rechnung oder bar. Bei Anwesenheit oder Check-in stempelt HUBIplan von selbst; Mitglieder sehen ihre Karten im Mitgliederbereich und in der App.
+- **Proben zählen wie Training**: Das Modul Übungsbetrieb umfasst Training und Proben.
+
+#### Ausstattung und Vereinsleben
+
+- **Ausgabe und Wartung für jedes Material**: Uniform, Trikot, Instrument oder Schlüssel an ein Mitglied ausgeben, mit Rückgabefrist, Rücknahme und Wartung mit nächster Fälligkeit.
+- **Belegung sofort buchen**: Auf Wunsch buchen Mitglieder freie Zeiten gleich selbst, etwa einen Tennisplatz oder den Schießstand, mit Höchstdauer und Höchstzahl kommender Buchungen.
+- **Ein Ortsverzeichnis**: Anlagen, Termine und Heimspiele zeigen auf dieselben Orte.
+- **Verzehrkonto**: Strichliste für Getränke und Speisen im Vereinsheim oder auf Festen, gesammelt abgerechnet per Rechnung und Lastschrift. Mitglieder sehen ihr Konto im Mitgliederbereich und in der App.
+- **Fahrgemeinschaften**: An jedem Termin bieten Mitglieder eine Fahrt an, fahren mit oder suchen eine Mitfahrt, im Mitgliederbereich und in beiden Apps.
+- **Auftritte** sind ein eigenes Modul, auch für Tanzgarden, Chöre und Theatergruppen; Schießsport, Musik, Auftritte und Notenarchiv stehen unter Sparten.
+
+#### Finanzen
+
+- **Online-Bezahlung**: Jeder Verein wählt Mollie, Stripe oder PayPal mit eigenem Konto. Bezahlte Rechnungen setzt HUBIplan auf bezahlt und bucht Betrag und Gebühr.
+- **Online-Spende über die Webseite**: Der Spendenaufruf zeigt den Knopf „Online spenden“; die Spende kommt als Einnahme ins Kassenbuch.
+- **Zuschüsse und Fördermittel** mit Antrags- und Nachweisfristen unter „Zu erledigen“, Zuordnung von Auszahlungen und Ausgaben und Verwendungsnachweis als Excel.
+- **Bilanz und GuV** aus dem Kassenbuch mit Rückstellungen und Rechnungsabgrenzung, Kontenrahmen SKR 42 oder 49.
+- **Belegerkennung**: Beim Hochladen in den Rechnungseingang liest HUBIplan Rechnungssteller, Nummer, Datum und Betrag aus Foto oder PDF, auf dem eigenen Server.
+- **Bankanbindung**: Lastschriften und Überweisungen gehen direkt per FinTS an die Bank; HUBIplan schlägt die FinTS-Adresse vor und erinnert vor Ablauf der 90-Tage-Freigabe an den nächsten Abruf.
+- **PayPal-Konto** über den CSV-Export einlesen, Entgelte als eigene Ausgabe.
+- **Umsatzsteuer-Voranmeldung als Datei** für Mein ELSTER; gesendet wird in Mein ELSTER.
+- **Geschäftspartner** und **Rechnungseingang** sind eigene Module, damit auch Vereine ohne Kassenbuch sie nutzen.
+
+#### Verein und Mitglieder
+
+- **Arbeitsstunden** als eigenes Modul mit Pflichtstunden je Mitgliedsart und Ersatzbeitrag im Beitragslauf.
+- **Bestandsmeldung an den Landessportbund** als Datei über die DOSB-Schnittstelle, eingeschaltet beim Modul Mitglieder.
+- **Online-Aufnahmeantrag** und **Beitragsnachweise** sind Zusatzfunktionen ihrer Module.
+
+#### Webseite
+
+- **Festzeiten**: Für das Schützenfest oder Jubiläum ein anderes Design, eine andere Schrift oder ein eigenes Kopfbild für einen Zeitraum; danach sieht die Webseite von selbst wieder aus wie sonst.
+- **Aussehen der Abschnitte** per Klick auf ein Bild, auch mit Bild dahinter; ein Klick in die Vorschau öffnet den Abschnitt zum Bearbeiten.
+- **Eigene Designs, Vorlagen und Startvorlagen** für Schützen-, Musik-, Sport- oder allgemeine Vereine, Abschnitte nebeneinander, Sprungmarken und Symbole.
+- Neue Abschnitte **Mannschaft** und **Spiele am Wochenende**, ohne Namen von Spielern.
+
+#### Einstellungen und Bedienung
+
+- **Module selbst einschalten** unter Einstellungen › Module, mit Zusatzfunktionen darunter und Vorschau, was beim Ausschalten gespeichert bleibt.
+- **Große Bildschirme**: Akte kompakt, Hilfe neben der Seite, Tabellen und Karten nutzen die Breite.
+- Anrede überall „du“.
+
 November 2026:
 
 #### Das Wichtigste

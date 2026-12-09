@@ -13,6 +13,7 @@ import { useRowSort } from '../../components/RowSort.tsx'
 import { errorMessage, formatDate, useLoad } from '../../components/forms.ts'
 import { Alert, Loading } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
+import { Why } from '../../learning/Aids.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { GrantDialog } from './GrantDialog.tsx'
 
@@ -64,6 +65,7 @@ export function GrantsPage({ canEdit }: { canEdit: boolean }) {
           'Hier stehen Anträge auf Fördermittel, etwa von Stadt, Land, Sportbund oder Stiftung, mit Stand und Fristen. Ordne im Kassenbuch die Auszahlung des Geldgebers (Einnahme) und die bezahlten Rechnungen (Ausgaben) dem Zuschuss zu; daraus entsteht der Verwendungsnachweis.',
         )}
       </p>
+      <Why k="grant_assign" />
       {problem && <Alert kind="error">{problem}</Alert>}
       {data.length === 0 ? (
         <EmptyList
