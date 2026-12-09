@@ -8828,6 +8828,7 @@
   "Nachricht an den Verein": "Message to the club",
   "Mitgliedsart: {x}": "Membership type: {x}",
   "Beitrag: {x} € im Jahr": "Fee: €{x} per year",
+  "Ermäßigt als „{name}“ mit Nachweis; ohne Nachweis gilt der normale Beitrag von {x} €.": "Reduced as “{name}” with proof; without proof the normal fee of €{x} applies.",
   "Den Beitrag nennt dir der Verein.": "The club will tell you the fee.",
   "Wie der Beitrag gezahlt wird, erfährst du nach der Aufnahme.": "You will learn how to pay the fee after admission.",
   "Beitrag per Lastschrift zahlen": "Pay the fee by direct debit",
@@ -12094,6 +12095,5 @@
   "Wartung am": "Maintenance on",
   "Frühere Ausgaben und Wartungen": "Earlier issues and maintenance",
   "Ausgabe an {name}": "Issued to {name}",
-  "Wartung eingetragen": "Maintenance recorded",
-  "Ermäßigt als „{name}“ mit Nachweis; ohne Nachweis gilt der normale Beitrag von {x} €.": "Reduced as “{name}” with proof; without proof the normal fee of €{x} applies."
+  "Wartung eingetragen": "Maintenance recorded"
 }
