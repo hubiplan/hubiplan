@@ -117,6 +117,10 @@ def missing(owner: Organization, imprint: Imprint, data: dict | None = None) -> 
     else:
         data = data or details(owner, imprint)
         result = []
+        # Der Name der Plattform-Einheit ist der Name der Instanz (White Label), nicht der
+        # Betreiber; die Datenschutztexte der Vereine brauchen den Betreiber (Art. 28 DSGVO)
+        if owner.type == Organization.Type.PLATFORM and not imprint.name.strip():
+            result.append("Name bzw. Firma des Betreibers")
         address = data["address"]
         if not (address["street"] and address["postal_code"] and address["city"]):
             result.append("Anschrift")

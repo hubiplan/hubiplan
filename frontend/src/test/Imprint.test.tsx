@@ -88,7 +88,7 @@ describe('Impressum öffentlich', () => {
     expect(screen.getByText(/VR 1234/)).toBeInTheDocument()
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
     expect(headings.indexOf('Hubertus-Schützenverein')).toBeLessThan(
-      headings.indexOf('Betreiber der Plattform HUBIplan'),
+      headings.indexOf('Betreiber dieser Plattform'),
     )
     expect(await screen.findByText('Plattformbetrieb Muster')).toBeInTheDocument()
     // Fußzeile: je ein Link, der zur Seite der Einheit führt
