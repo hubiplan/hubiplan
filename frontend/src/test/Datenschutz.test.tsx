@@ -273,11 +273,11 @@ describe('Datenschutz-Werkzeuge', () => {
     expect(await screen.findByText(/eingerichtet bei 1 von 3/)).toBeInTheDocument()
     expect(screen.getByText('bitte prüfen')).toBeInTheDocument()
     expect(screen.getByText('Ausdrucke im verschlossenen Schrank')).toBeInTheDocument()
-    const deletion = screen.getByRole('table', { name: 'Löschkonzept' })
+    const deletion = screen.getByRole('list', { name: 'Löschkonzept' })
     expect(within(deletion).getByText(/automatisch, zuletzt/)).toBeInTheDocument()
     expect(within(deletion).getByText('von Hand')).toBeInTheDocument()
-    const rights = screen.getByRole('table', { name: 'Berechtigungen' })
-    expect(within(rights).getByText('bearbeiten')).toBeInTheDocument()
+    const rights = screen.getByRole('list', { name: 'Berechtigungen' })
+    expect(within(rights).getByText('bearbeiten: Mitglieder')).toBeInTheDocument()
     expect(within(rights).getByText('2 Inhaber')).toBeInTheDocument()
   })
 
@@ -293,7 +293,7 @@ describe('Datenschutz-Werkzeuge', () => {
       '/api/orgs/7/privacy/concept/versions/3/',
     )
     fireEvent.click(screen.getByRole('button', { name: 'Freigeben' }))
-    const dialog = await screen.findByRole('dialog')
+    const dialog = await screen.findByRole('alertdialog')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Freigeben' }))
     await waitFor(() =>
       expect(api.some((c) => c.key === 'POST /api/orgs/7/privacy/concept/versions/')).toBe(true),

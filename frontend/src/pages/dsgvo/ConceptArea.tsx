@@ -221,48 +221,35 @@ export function ConceptArea({ base }: { base: string }) {
             'Je Verarbeitungstätigkeit die Frist und, wo HUBIplan selbst löscht, der letzte erfolgreiche Lauf.',
           )}
         </p>
-        <div className="table-scroll">
-          <table className="table" aria-label={t('Löschkonzept')}>
-            <thead>
-              <tr>
-                <th>{t('Tätigkeit')}</th>
-                <th>{t('Löschfrist')}</th>
-                <th>{t('Löschung')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {deletion.map((row) => (
-                <tr key={row.key || `eigen-${row.id}`}>
-                  <td>{row.title}</td>
-                  <td className="pre-line">{row.retention}</td>
-                  <td>
-                    {row.automatic ? (
-                      <ul className="plain-list small">
-                        {row.jobs.map((j) => (
-                          <li key={j.name}>
-                            {j.last_success_at
-                              ? t('automatisch, zuletzt {date}', {
-                                  date: formatDateTime(j.last_success_at),
-                                })
-                              : t('automatisch, noch nicht gelaufen')}
-                            {j.overdue && (
-                              <>
-                                {' '}
-                                <span className="badge badge-open">{t('überfällig')}</span>
-                              </>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <span className="muted small">{t('von Hand')}</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ul className="item-list dsgvo-list" aria-label={t('Löschkonzept')}>
+          {deletion.map((row) => (
+            <li key={row.key || `eigen-${row.id}`} className="item-row">
+              <div className="item-row-info">
+                <strong>{row.title}</strong>
+                <div className="small pre-line">{row.retention}</div>
+                <div className="muted small">
+                  {row.automatic
+                    ? row.jobs.map((j) => (
+                        <div key={j.name}>
+                          {j.last_success_at
+                            ? t('automatisch, zuletzt {date}', {
+                                date: formatDateTime(j.last_success_at),
+                              })
+                            : t('automatisch, noch nicht gelaufen')}
+                          {j.overdue && (
+                            <>
+                              {' '}
+                              <span className="badge badge-open">{t('überfällig')}</span>
+                            </>
+                          )}
+                        </div>
+                      ))
+                    : t('von Hand')}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
       <PledgeSettings base={base} pledge={data.pledge} />
       <section className="card card-wide stack">
@@ -275,37 +262,34 @@ export function ConceptArea({ base }: { base: string }) {
         {rights.roles.length === 0 ? (
           <p>{t('Noch keine Rollen angelegt.')}</p>
         ) : (
-          <div className="table-scroll">
-            <table className="table dsgvo-rights" aria-label={t('Berechtigungen')}>
-              <thead>
-                <tr>
-                  <th>{t('Bereich')}</th>
-                  {rights.roles.map((r) => (
-                    <th key={r.id}>
-                      {r.name}
-                      <div className="muted small">{t('{n} Inhaber', { n: r.holders })}</div>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rights.areas.map((a) => (
-                  <tr key={a.id}>
-                    <th scope="row">{a.label}</th>
-                    {rights.roles.map((r) => (
-                      <td key={r.id}>
-                        {r.levels[a.id] === 'edit'
-                          ? t('bearbeiten')
-                          : r.levels[a.id] === 'view'
-                            ? t('lesen')
-                            : '–'}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul className="item-list dsgvo-list" aria-label={t('Berechtigungen')}>
+            {rights.roles.map((r) => {
+              const names = (level: 'view' | 'edit') =>
+                rights.areas
+                  .filter((a) => r.levels[a.id] === level)
+                  .map((a) => a.label)
+                  .join(', ')
+              return (
+                <li key={r.id} className="item-row">
+                  <div className="item-row-info">
+                    <strong>{r.name}</strong>{' '}
+                    <span className="muted small">{t('{n} Inhaber', { n: r.holders })}</span>
+                    {names('edit') && (
+                      <div className="small">
+                        {t('bearbeiten: {areas}', { areas: names('edit') })}
+                      </div>
+                    )}
+                    {names('view') && (
+                      <div className="small">{t('lesen: {areas}', { areas: names('view') })}</div>
+                    )}
+                    {!names('edit') && !names('view') && (
+                      <div className="muted small">{t('keine Bereiche')}</div>
+                    )}
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
         )}
       </section>
     </div>
