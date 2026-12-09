@@ -61,6 +61,7 @@ def test_jeder_teil_der_auskunft_ist_angemeldet():
         "ki_assistenten",
         "musik_erinnerungen",
         "nextcloud",
+        "vertraulichkeit",
     }
     assert set(auskunft._logins) == {"own", "others"}
 
