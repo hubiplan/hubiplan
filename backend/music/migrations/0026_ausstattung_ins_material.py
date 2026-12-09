@@ -26,6 +26,8 @@ def forward(apps, schema_editor):
     MaterialItem = apps.get_model("materials", "MaterialItem")
     MaterialLoan = apps.get_model("materials", "MaterialLoan")
     MaterialMaintenance = apps.get_model("materials", "MaterialMaintenance")
+    ReminderTask = apps.get_model("music", "MusicReminderTask")
+    moved = {}
     with rls_bypass():
         for row in Equipment.objects.select_related("item").order_by("pk"):
             item = row.item
@@ -55,6 +57,7 @@ def forward(apps, schema_editor):
                 )
                 # auto_now_add setzt beim Anlegen „jetzt“; den alten Zeitpunkt nachtragen
                 MaterialLoan.objects.filter(pk=created.pk).update(issued_at=loan.issued_at)
+                moved[loan.pk] = created.pk
             for entry in Maintenance.objects.filter(equipment=row).order_by("pk"):
                 created = MaterialMaintenance.objects.create(
                     organization_id=item.organization_id,
@@ -69,6 +72,14 @@ def forward(apps, schema_editor):
                 MaterialMaintenance.objects.filter(pk=created.pk).update(
                     created_at=entry.created_at
                 )
+        # Persönliche Erinnerungen an Rückgaben zeigen auf die neue Ausgabe
+        # (über einen Zwischenwert, damit sich alte und neue Nummern nicht kreuzen)
+        shift = 2**40
+        tasks = [t for t in ReminderTask.objects.filter(kind="equipment") if t.source in moved]
+        for task in tasks:
+            ReminderTask.objects.filter(pk=task.pk).update(source=moved[task.source] + shift)
+        for task in tasks:
+            ReminderTask.objects.filter(pk=task.pk).update(source=moved[task.source])
 
 
 def _drop_old_keys(apps, schema_editor):
