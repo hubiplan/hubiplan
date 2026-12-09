@@ -68,7 +68,8 @@ Inhalt
 - zahler.json, geschaeftspartner.json: Zahler eines Haushalts oder einer Firma, Geschäftspartner
 - rundschreiben.json: Rundschreiben und Briefe an die Person
 - wettbewerbe.json, meldungen.json, wuerden.json: Starts, Auszeichnungen, Meldungen, Würden
-- musik.json, material.json: Besetzung in der Musik, überlassenes Material
+- musik.json, material.json, ausgaben.json: Besetzung in der Musik, überlassenes und
+  ausgeliehenes Material
 - wechsel.json: Vereinswechsel
 - protokoll.json: Änderungen an den Daten der Person (ohne Namen der Bearbeitenden)
 - foto.*: hinterlegtes Mitgliederfoto (falls vorhanden); foto-wartet-*: noch nicht

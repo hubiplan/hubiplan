@@ -225,7 +225,14 @@ def test_zeitgesteuerte_aufgaben_lassen_den_koeder_in_ruhe(db, koeder, orgs, set
     gelaufen = 0
     for eintrag in settings.CELERY_BEAT_SCHEDULE.values():
         modul, name = eintrag["task"].rsplit(".", 1)
-        aufgabe = getattr(importlib.import_module(modul), name)
+        try:
+            aufgabe = getattr(importlib.import_module(modul), name)
+        except (ImportError, AttributeError):
+            # Umgezogene Aufgaben behalten ihren alten Namen (Warteschlange): aus Celery holen
+            from config.celery import app
+
+            app.loader.import_default_modules()
+            aufgabe = app.tasks[eintrag["task"]]
         try:
             aufgabe(*eintrag.get("args", ()), **eintrag.get("kwargs", {}))
         except Exception:  # noqa: BLE001, S112 - Aufgaben mit fremden Diensten (IMAP, Bank …)

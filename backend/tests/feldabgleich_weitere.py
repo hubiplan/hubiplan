@@ -318,6 +318,9 @@ OHNE_BEISPIEL = {
     "material": {
         # Instrument, das im Musikbereich gerade verliehen ist
         "gegenstand[].music_equipment.due_date": "Leihe im Musikbereich",
+        # Nächste Wartung: im Demoverein ist an keinem Material eine fällig eingetragen
+        "gegenstand[].maintenance_due": "keine Wartung eingetragen",
+        "liste[].items[].maintenance_due": "keine Wartung eingetragen",
     },
     "orte": {
         # Ort, den ein übergeordneter Verband führt
