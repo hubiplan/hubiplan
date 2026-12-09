@@ -20688,3 +20688,21 @@ msgstr "no longer interested"
 
 msgid "um {time} Uhr"
 msgstr "at {time}"
+
+msgid "Interessenten und Probetraining"
+msgstr "Prospects and trial sessions"
+
+msgid "Einladung und Erinnerung zum Probetraining, Angebot der Mitgliedschaft"
+msgstr "Invitation and reminder for trial sessions, offer of membership"
+
+msgid "Art. 6 Abs. 1 lit. a DSGVO (Einwilligung)"
+msgstr "Art. 6(1)(a) GDPR (consent)"
+
+msgid "Interessenten"
+msgstr "Prospects"
+
+msgid "Name, E-Mail, Telefon, Geburtsjahr, Interesse, Probetermine"
+msgstr "Name, email, phone, year of birth, interest, trial dates"
+
+msgid "Sechs Monate nach dem letzten Kontakt gelöscht, nach Abschluss nach 30 Tagen"
+msgstr "Deleted six months after the last contact, 30 days after closing"

@@ -26,6 +26,21 @@ ACTIVITIES = (
         ),
         jobs=("mitgliedsantraege-aufraeumen", "loeschfrist"),
     ),
+    Activity(
+        21,
+        "prospects",
+        "members",
+        gettext_noop("Interessenten und Probetraining"),
+        gettext_noop("Einladung und Erinnerung zum Probetraining, Angebot der Mitgliedschaft"),
+        gettext_noop("Art. 6 Abs. 1 lit. a DSGVO (Einwilligung)"),
+        gettext_noop("Interessenten"),
+        gettext_noop("Name, E-Mail, Telefon, Geburtsjahr, Interesse, Probetermine"),
+        NOBODY,
+        gettext_noop(
+            "Sechs Monate nach dem letzten Kontakt gelöscht, nach Abschluss nach 30 Tagen"
+        ),
+        jobs=("interessenten-erinnern",),
+    ),
 )
 
 
