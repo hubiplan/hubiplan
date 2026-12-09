@@ -169,7 +169,7 @@ def test_scope_validation_permissions_and_foreign_arrangement(api, c, club, orgs
         client.get(url(club, practice), {"original_start": event.starts_at.isoformat()}).status_code
         == 404
     )
-    club.enabled_modules.remove("music")
+    club.enabled_modules = [m for m in club.enabled_modules if m not in ("music", "performances")]
     club.save()
     assert change(c, club, practice).status_code == 404
 

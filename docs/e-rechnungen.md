@@ -41,6 +41,13 @@ den Eingang strukturierter Rechnungen. Ein Musikmodul ist dafür nicht erforderl
   werden. Das Original wird zusätzlich als Kassenbeleg kopiert. Der Import selbst
   erzeugt weder eine Buchung noch eine Überweisung.
 
+## Wo der Code liegt
+
+Der Rechnungseingang (Postfach, Hochladen, Prüfung, Freigabe, Buchung) ist ein eigener Bereich
+`incoming` und gehört fachlich zur Kasse (Modul Finanzen). Die Tabellen heißen weiter
+`billing_incoming*`; Adressen bleiben unter `finance/incoming`. Ausgestellte E-Rechnungen
+bleiben bei den Rechnungen (`billing`), die KoSIT-Prüfung nutzen beide (`finance/einvoice_validator.py`).
+
 ## Rechnungspostfach
 
 Lieferanten schicken E-Rechnungen meist per Mail. Ein Postfach je Server (z. B.
@@ -53,7 +60,7 @@ das Sammelpostfach zu; der Verteiler erkennt die Plus-Adresse und gibt die Mail 
 Rechnungseingang weiter (übernommen: gelöscht, sonst gelesen liegen gelassen). Nach dem
 Einrichten eine Probemail schicken.
 
-Ablauf (`billing/incoming_mail.py`, Celery-Job `erechnungen-postfach` jede Minute):
+Ablauf (`incoming/mail.py`, Celery-Job `erechnungen-postfach` jede Minute):
 
 - Zuordnung nur über die Plus-Adresse in `Delivered-To`, `X-Original-To`, `Envelope-To`, `To`
   oder `Cc` mit der Domain des Postfachs. Mails an keine bekannte Kennung bleiben gelesen im

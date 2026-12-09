@@ -15,6 +15,8 @@ description and an address.
 With editing permission, choose **Create facility**. Optionally enter the capacity,
 ownership and use, and an **Access note** such as where the key box is. Only people with
 viewing permission for facilities can see the access note.
+Under **Place** you choose the saved place from Settings › Places where the facility is
+located. Events at this place, bookings and a team's home venue then refer to the same place.
 
 For the type **Shooting range**, enter the number of lanes per discipline under
 **Shooting lanes**, for example ten 10 m air rifle lanes. In the shooting facility settings

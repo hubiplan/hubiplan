@@ -9,7 +9,7 @@ vi.mock('../org/OrgContext.tsx', () => ({
   useActiveOrg: () => ({
     id: 7,
     name: 'Musterverein',
-    modules: ['music', 'finance'],
+    modules: ['music', 'performances', 'finance'],
     permissions: ['music.view', 'finance.view'],
   }),
 }))

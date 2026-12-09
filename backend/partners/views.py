@@ -19,10 +19,11 @@ from audit.log import record
 from core.tabellen import ReadError, _check_zip
 from finance.models import Booking
 
-from . import partner_adoption, partner_fields
+from . import adoption as partner_adoption
+from . import fields as partner_fields
+from .excel import PartnerImport, export_workbook
 from .models import BusinessPartner, PartnerContact
-from .partner_excel import PartnerImport, export_workbook
-from .partners import (
+from .services import (
     PartnerAccess,
     PartnerContactSerializer,
     PartnerSerializer,
@@ -183,7 +184,7 @@ class PartnerViewSet(PartnerAccess, AuditMixin, viewsets.ModelViewSet):
     @action(detail=False, methods=["get", "post"])
     def mailing(self, request, org_id):
         """Serienbrief und E-Mail-Verteiler an eine Partnergruppe (P5)."""
-        from .partner_files import mailing_get, mailing_post
+        from .files import mailing_get, mailing_post
 
         self._require_partner_right()
         if request.method == "GET":

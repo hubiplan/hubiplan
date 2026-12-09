@@ -14,8 +14,8 @@ times.
 ## Create a team
 
 With **New team** you enter the name, sport, league or division, age group and the season. For
-youth teams you enter the birth years, for example 2014 to 2015. If the module “Training and
-attendance” is switched on, you choose the training groups in which the team trains. Attendance
+youth teams you enter the birth years, for example 2014 to 2015. If the module “Practice and
+rehearsals” is switched on, you choose the training groups in which the team trains. Attendance
 and coaching hours continue there.
 
 ## Squad

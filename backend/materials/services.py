@@ -33,9 +33,11 @@ FIELDS = (
     "facility_id",
     "belongs_to_id",
     "booking_rules",
+    "size",
+    "maintenance_due",
 )
 # Nur Infrastruktur
-FACILITY_FIELDS = ("facility_type", "ownership", "capacity", "lanes", "access_note")
+FACILITY_FIELDS = ("facility_type", "ownership", "capacity", "lanes", "access_note", "place_id")
 
 
 def fields(item):
@@ -44,6 +46,8 @@ def fields(item):
 
 def snapshot(item):
     data = {key: getattr(item, key) for key in fields(item)}
+    if data.get("maintenance_due") is not None:
+        data["maintenance_due"] = data["maintenance_due"].isoformat()
     data["deleted"] = item.deleted_at is not None
     data["events"] = list(
         item.event_links.values(
@@ -107,11 +111,13 @@ def restore_snapshot(item, data, user, scope):
     """Rückgängig validiert die heutigen Ziele, einschließlich der zu entfernenden Links."""
     if data["deleted"]:
         anschluesse.ensure_not_lent(item)
-    ids = ("member_id", "facility_id", "belongs_to_id")
+    ids = ("member_id", "facility_id", "belongs_to_id", "place_id")
     payload = {key: data[key] for key in fields(item) if key not in ids and key in data}
     payload["member"] = data["member_id"]
     payload["facility"] = data.get("facility_id")
     if item.kind == "facility":
+        if "place_id" in data:  # ältere Stände kennen den Ort noch nicht
+            payload["place"] = data["place_id"]
         if payload.get("ownership") is None:
             payload["ownership"] = ""
     else:

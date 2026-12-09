@@ -91,7 +91,9 @@ from .tables import (
     IdMap,
     check_cash_receipts,
     check_tables,
+    convert_equipment_loans,
     load_tables,
+    rename_moved_tables,
 )
 from .validation import validate_url_data, validate_urls
 
@@ -339,6 +341,8 @@ def _parse(raw: bytes) -> dict:
         "permissions_schema", 1
     ) not in (1, 2):
         raise FileProblem(gettext("Das Rechteformat der Exportdatei wird nicht unterstützt."))
+    rename_moved_tables(doc)
+    convert_equipment_loans(doc)
     return doc
 
 

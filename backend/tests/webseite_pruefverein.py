@@ -269,7 +269,7 @@ def termine(website: Website) -> None:
     from website.public import SiteView
 
     club = website.organization
-    _module(club, "music", "registrations")
+    _module(club, "music", "performances", "registrations")
     website.include_unit_events = True
     website.include_parent_events = True
     website.save()

@@ -291,8 +291,8 @@ def orte(vorstand: Client, club) -> None:
         "post",
         "places/",
         {
-            "name": "Schützenhaus",
-            "address": "Am Schützenplatz 3, 12345 Musterstadt",
+            "name": "Bürgerhaus",
+            "address": "Am Markt 3, 12345 Musterstadt",
             "directions": "Parkplätze hinter dem Haus",
             "latitude": "51.20000",
             "longitude": "6.70000",

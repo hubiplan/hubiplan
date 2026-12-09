@@ -6,7 +6,7 @@ import { MusicPage } from '../pages/music/MusicPage.tsx'
 import { fakeApi } from './fakeApi.ts'
 
 vi.mock('../org/OrgContext.tsx', () => ({
-  useActiveOrg: () => ({ id: 7, modules: ['music'], permissions: ['music.view'] }),
+  useActiveOrg: () => ({ id: 7, modules: ['music', 'performances'], permissions: ['music.view'] }),
 }))
 
 it('zählt bestätigte Musiker und offene Besetzungsplätze auch mit Absagen richtig', async () => {
@@ -56,7 +56,7 @@ it('zeigt die Musik-Unterpunkte mit echten Pfaden in der Seitenleiste', async ()
   const { musicSections } = await import('../pages/music/access.ts')
   const items = musicSections({
     id: 7,
-    modules: ['music', 'scores'],
+    modules: ['music', 'performances', 'scores'],
     permissions: ['music.view', 'scores.view'],
   } as unknown as Parameters<typeof musicSections>[0])
   expect(items.map((i) => i.to)).toEqual([

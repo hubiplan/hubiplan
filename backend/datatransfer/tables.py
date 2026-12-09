@@ -72,18 +72,18 @@ MODULE_MODELS = (
     "billing.SizeRate",
     "billing.WorkHourRule",
     "billing.FeeRun",
-    "billing.BusinessPartner",
-    "billing.PartnerField",
-    "billing.PartnerFieldValue",
-    "billing.PartnerContact",
-    "billing.PartnerAgreement",
-    "billing.PartnerDocument",
+    "partners.BusinessPartner",
+    "partners.PartnerField",
+    "partners.PartnerFieldValue",
+    "partners.PartnerContact",
+    "partners.PartnerAgreement",
+    "partners.PartnerDocument",
     "billing.Invoice",
     "billing.InvoiceArtifact",
     "billing.InvoiceHybridArtifact",
     "billing.InvoiceDelivery",
-    "billing.IncomingInvoice",
-    "billing.IncomingValidation",
+    "incoming.IncomingInvoice",
+    "incoming.IncomingValidation",
     "billing.InvoiceLine",
     "billing.Payment",
     "billing.InvoiceAdvance",
@@ -175,9 +175,9 @@ MODULE_MODELS = (
     "music.ScoreLoan",
     "music.ScoreReturn",
     "materials.MaterialItem",
+    "materials.MaterialLoan",
+    "materials.MaterialMaintenance",
     "music.Equipment",
-    "music.EquipmentLoan",
-    "music.EquipmentMaintenance",
     "materials.MaterialEventLink",
     "materials.MaterialTodoLink",
     "materials.MaterialDocumentLink",
@@ -346,6 +346,8 @@ DEPARTMENT_MODELS = {
     "materials.materialtodolink",
     "materials.materialdocumentlink",
     "materials.materialphoto",
+    "materials.materialloan",
+    "materials.materialmaintenance",
     "todos.todoseries",
     "documents.folder",
     "documents.document",
@@ -437,6 +439,131 @@ DEPARTMENT_IMPORT_PERMISSIONS = {
 }
 
 
+# Umgezogene Modelle: ältere Exportdateien nennen sie noch mit dem früheren Bereich
+MOVED_TABLES = {
+    **{
+        f"billing.{name}": f"partners.{name}"
+        for name in (
+            "businesspartner",
+            "partnercontact",
+            "partnerfield",
+            "partnerfieldvalue",
+            "partneragreement",
+            "partnerdocument",
+        )
+    },
+    **{
+        f"billing.{name}": f"incoming.{name}"
+        for name in ("incominginvoice", "incomingvalidation", "incomingmail", "incomingmailbox")
+    },
+}
+
+
+def rename_moved_tables(doc) -> None:
+    """In allen ``tables``/``workspace_tables`` der Datei frühere Namen umstellen."""
+    if isinstance(doc, list):
+        for item in doc:
+            rename_moved_tables(item)
+        return
+    if not isinstance(doc, dict):
+        return
+    for key, value in list(doc.items()):
+        if key in ("tables", "workspace_tables") and isinstance(value, dict):
+            for old, new in MOVED_TABLES.items():
+                for name in [k for k in value if k.lower() == old]:
+                    value[new] = value.pop(name)
+        elif isinstance(value, (dict, list)):
+            rename_moved_tables(value)
+
+
+def convert_equipment_loans(doc) -> None:
+    """Ältere Dateien: Ausgaben und Wartungen der Musikausstattung werden Ausgaben und
+    Wartungen des Materials (Prüfung der Modularisierung 08.12.2026, F4). Der Musiker wird zur
+    Mitgliedschaft, ein Gastmusiker zum Namen; Größe und nächste Wartung kommen ans Material."""
+    if isinstance(doc, list):
+        for entry in doc:
+            convert_equipment_loans(entry)
+        return
+    if not isinstance(doc, dict):
+        return
+    for key, value in list(doc.items()):
+        if key in ("tables", "workspace_tables") and isinstance(value, dict):
+            _convert_equipment_tables(value)
+        elif isinstance(value, (dict, list)):
+            convert_equipment_loans(value)
+
+
+def _convert_equipment_tables(tables: dict) -> None:
+    def take(name):
+        for key in [k for k in tables if k.lower() == name]:
+            return tables.pop(key) or []
+        return []
+
+    loans, maintenance = take("music.equipmentloan"), take("music.equipmentmaintenance")
+    equipment = {
+        row.get("id"): row
+        for key, rows in tables.items()
+        if key.lower() == "music.equipment"
+        for row in rows or []
+        if isinstance(row, dict)
+    }
+    if not equipment:
+        return
+    items = {
+        row.get("id"): row
+        for key, rows in tables.items()
+        if key.lower() == "materials.materialitem"
+        for row in rows or []
+        if isinstance(row, dict)
+    }
+    musicians = {
+        row.get("id"): row
+        for key, rows in tables.items()
+        if key.lower() == "music.musician"
+        for row in rows or []
+        if isinstance(row, dict)
+    }
+    for row in equipment.values():
+        item = items.get(row.get("item"))
+        size, due = row.pop("size", ""), row.pop("maintenance_due", None)
+        if item is not None:
+            item.setdefault("size", size or "")
+            item.setdefault("maintenance_due", due)
+    new_loans, new_maintenance = [], []
+    for row in loans:
+        piece = equipment.get(row.get("equipment"))
+        item = items.get(piece.get("item")) if piece else None
+        if not isinstance(row, dict) or item is None:
+            continue
+        musician = musicians.get(row.get("musician")) or {}
+        member = musician.get("membership")
+        new_loans.append(
+            {
+                **{k: v for k, v in row.items() if k not in ("equipment", "musician")},
+                "item": item["id"],
+                "department": item.get("department"),
+                "member": member,
+                "borrower_name": "" if member else (musician.get("name") or ""),
+            }
+        )
+    for row in maintenance:
+        piece = equipment.get(row.get("equipment"))
+        item = items.get(piece.get("item")) if piece else None
+        if not isinstance(row, dict) or item is None:
+            continue
+        new_maintenance.append(
+            {
+                **{k: v for k, v in row.items() if k != "equipment"},
+                "item": item["id"],
+                "department": item.get("department"),
+            }
+        )
+    if new_loans:
+        tables.setdefault("materials.MaterialLoan", []).extend(new_loans)
+    if new_maintenance:
+        tables.setdefault("materials.MaterialMaintenance", []).extend(new_maintenance)
+
+
 def department_field(model):
     """Spalte ``department`` (Verweis auf eine Abteilung) eines Modells oder None."""
     for f in model._meta.concrete_fields:
@@ -458,6 +585,8 @@ DROP_IF_MISSING = {
     "materials.materialtodolink": "todo",
     "materials.materialdocumentlink": "document",
     "materials.materialphoto": "item",
+    "materials.materialloan": "item",
+    "materials.materialmaintenance": "item",
     "todos.todoattachment": "todo",
     "members.honorarytitleaward": "person",
     "qualifications.qualification": "person",
@@ -550,7 +679,7 @@ SECRET_FIELDS = {
         "central_attachment_ids",
     },
     # Herkunft aus dem Rechnungspostfach (#374) bleibt auf der alten Instanz
-    "billing.incominginvoice": {"mail"},
+    "incoming.incominginvoice": {"mail"},
     # Freigaben gelten nur für die lokale Kopplung, nie für importierte Nummern.
     "competitions.starter": {"result_coupling"},
     "events.externalcalendar": {
@@ -666,8 +795,8 @@ def check_file(name: str, obj, content: bytes, path: str, field_name: str = "") 
 
     if name in {
         "billing.invoiceartifact",
-        "billing.incominginvoice",
-        "billing.incomingvalidation",
+        "incoming.incominginvoice",
+        "incoming.incomingvalidation",
         "billing.invoicehybridartifact",
     }:
         import hashlib
@@ -693,7 +822,7 @@ def check_file(name: str, obj, content: bytes, path: str, field_name: str = "") 
             return
         # Ungültige Eingänge bleiben absichtlich als unveränderte, private Originale
         # erhalten. Reports und ausgegebene Rechnungen müssen sich sicher lesen lassen.
-        if name == "billing.incominginvoice" and field_name in {"original", "xml"}:
+        if name == "incoming.incominginvoice" and field_name in {"original", "xml"}:
             return
         try:
             ElementTree.fromstring(content, forbid_dtd=True)
@@ -1210,6 +1339,10 @@ def dump_rows(model, org, packer, department=None) -> list[dict]:
             from materials.exports import redact_member
 
             redact_member(row, obj)
+        if label(model) == "materials.materialloan":
+            from materials.exports import redact_loan_member
+
+            redact_loan_member(row, obj)
         if label(model) == "todos.todoattachment" and obj.kind == "document":
             from todos.attachments import document_for
             from todos.exports import export_scope

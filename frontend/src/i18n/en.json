@@ -12078,5 +12078,18 @@
   "Jedes kommende Heimspiel bucht diese Halle oder diesen Platz.": "Every upcoming home match books this hall or pitch.",
   "{anlage} ist für das Spiel gebucht.": "{anlage} is booked for the match.",
   "{anlage}: Buchung noch nicht bestätigt, bitte in der Belegung klären.": "{anlage}: booking not confirmed yet, please sort it out under Bookings.",
-  "{anlage}: Buchung storniert.": "{anlage}: booking cancelled."
+  "{anlage}: Buchung storniert.": "{anlage}: booking cancelled.",
+  "Kein gespeicherter Ort": "No saved place",
+  "Termine an diesem Ort und die Belegung meinen denselben Ort.": "Events at this place and bookings refer to the same place.",
+  "Mitwirkende": "Performers",
+  "Ausgabe und Wartung": "Issue and maintenance",
+  "Ausgegeben an {name} bis {date}": "Issued to {name} until {date}",
+  "Nicht ausgegeben.": "Not issued.",
+  "Wartung eintragen": "Record maintenance",
+  "An ein Mitglied ausgeben oder einen Namen eintragen.": "Issue to a member or enter a name.",
+  "Name (ohne Mitgliedschaft)": "Name (without membership)",
+  "Wartung am": "Maintenance on",
+  "Frühere Ausgaben und Wartungen": "Earlier issues and maintenance",
+  "Ausgabe an {name}": "Issued to {name}",
+  "Wartung eingetragen": "Maintenance recorded"
 }

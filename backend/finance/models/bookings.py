@@ -68,7 +68,7 @@ class Booking(Versioned):
     counterparty = EncryptedCharField("Empfänger/Zahler", max_length=200, blank=True, strict=True)
     # Geschäftspartner (konzepte/geschaeftspartner.md, P2): freiwillig, der Freitext bleibt
     partner = models.ForeignKey(
-        "billing.BusinessPartner",
+        "partners.BusinessPartner",
         on_delete=models.SET_NULL,
         null=True,
         blank=True,

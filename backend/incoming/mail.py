@@ -46,7 +46,7 @@ from core.tenancy import rls_bypass, tenant_context
 from finance import einvoice
 from organizations.models import Organization
 
-from . import incoming_import
+from . import importer as incoming_import
 from .models import IncomingMail, IncomingMailbox
 
 logger = logging.getLogger(__name__)
@@ -197,7 +197,7 @@ def _known_sender(org, sender: str, msg: EmailMessage) -> bool:
     """Absender gehört zu einem Geschäftspartner, und der eigene Mailserver hat die Herkunft
     bestätigt (``dmarc=pass``, wie beim Verteiler). Die Zeile „Von“ allein kann jeder
     fälschen (Sicherheitsprüfung 04.12.2026, BE-H1)."""
-    from .incoming_partner import known_sender
+    from .partner import known_sender
 
     return dmarc_passed(msg) and known_sender(org, sender)
 
@@ -250,14 +250,30 @@ def _attachments(msg: EmailMessage) -> tuple[list[tuple[str, bytes]], list[dict]
     return found, skipped, virus
 
 
+# Eingehende Mail an eine persönliche Adresse (z. B. Beitragsnachweise, feeproofs/mail.py):
+# ``handler(msg, addresses)`` gibt ``None`` zurück, wenn die Mail nicht dazugehört, sonst das
+# Ergebnis der Verarbeitung. Bereiche darüber melden sich an; der Eingang kennt sie nicht.
+_handlers: dict = {}
+
+
+def register_handler(name: str, handler) -> None:
+    _handlers[name] = handler
+
+
+def handle_mail(msg, addresses: list[str]):
+    for handler in _handlers.values():
+        handled = handler(msg, addresses)
+        if handled is not None:
+            return handled
+    return None
+
+
 def process_message(raw: bytes) -> str:
     """Eine Mail verarbeiten. Gibt zurück, ob sie verschoben werden kann oder liegen bleibt."""
     msg = BytesParser(policy=policy.default).parsebytes(raw)
-    from . import ermaessigung
-
     # Antwort mit Beitragsnachweis (persönliche Adresse +nw…, feeproofs/mail.py)
     addresses = recipient_addresses(msg)
-    handled = ermaessigung.handle_mail(msg, addresses)
+    handled = handle_mail(msg, addresses)
     org_ids = find_org_ids(addresses)
     if handled is not None and not org_ids:
         return handled

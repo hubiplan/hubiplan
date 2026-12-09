@@ -25,9 +25,9 @@ from access.catalog import (
 from audit.log import record
 from core.tenancy import rls_bypass
 from finance.models import BankLine, Booking, CashReceipt, Donation
+from finance.models.base import iban_valid
 
-from .models import BusinessPartner, PartnerContact
-from .sepa import iban_valid
+from .models import BusinessPartner, PartnerAgreement, PartnerContact, PartnerDocument
 
 ORG_TYPES = ("club", "federation", "unit")
 MONEY_VIEW = {FINANCE_VIEW, BILLING_VIEW}
@@ -322,20 +322,15 @@ def register_references(*references: tuple) -> None:
 
 # Verweise, die beim Zusammenführen auf den bleibenden Partner wandern
 def _references():
-    from .models import Invoice
-
-    refs = [(Invoice, "partner"), *_registered_references, (PartnerContact, "partner")]
+    refs = [*_registered_references, (PartnerContact, "partner")]
     refs += extra_references()
     return refs
 
 
 def extra_references():
-    """Verweise aus Kasse (P2), Rechnungseingang (P3), Vereinbarungen (P4) und Dokumenten (P5)."""
-
-    from .models import IncomingInvoice, PartnerAgreement, PartnerDocument
-
+    """Verweise aus Kasse (P2), Vereinbarungen (P4) und Dokumenten (P5); Rechnungen und
+    Rechnungseingang meldet ``billing`` an (``register_references``)."""
     return [
-        (IncomingInvoice, "partner"),
         (PartnerAgreement, "partner"),
         (PartnerDocument, "partner"),
         (Booking, "partner"),

@@ -8,9 +8,10 @@ class HelpersConfig(AppConfig):
 
     def ready(self):
         # Anmeldungen bei tieferen Bereichen (Auskunft, Löschen, offene Aufgaben)
-        from . import auskunft, loeschung, open_tasks, termin, workhours
+        from . import auskunft, loeschung, open_tasks, ortsangaben, termin, workhours
 
         auskunft.register()
+        ortsangaben.register()
         loeschung.register()
         open_tasks.register()
         termin.register()

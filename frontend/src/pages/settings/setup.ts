@@ -62,14 +62,16 @@ export function setupGroups(
       ],
     })
   }
-  if (on('music') && can(PERM.musicView)) {
+  if ((on('music') || on('performances')) && can(PERM.musicView)) {
     groups.push({
       key: 'musik',
-      label: t('Musik'),
+      label: on('music') ? t('Musik') : t('Auftritte'),
       items: [
         { to: '/musik/instrumente', label: t('Instrumente') },
         { to: '/musik/vorlagen', label: t('Besetzungsvorlagen') },
-        { to: '/musik/uniformen', label: t('Uniformen und Auftrittsarten') },
+        ...(on('performances')
+          ? [{ to: '/musik/uniformen', label: t('Uniformen und Auftrittsarten') }]
+          : []),
       ],
     })
   }

@@ -1,7 +1,7 @@
 ---
 key: page.music_uniforms
 titel: Musik › Uniformen und Auftrittsarten
-modul: music
+modul: performances
 rechte: [music.view]
 routen: [/musik/uniformen]
 stichworte: [Uniform, Tracht, Checkliste, Auftrittsart, Umzug, Konzert, Zapfenstreich]

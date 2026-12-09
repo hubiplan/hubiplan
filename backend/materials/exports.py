@@ -46,3 +46,13 @@ def redact_member(row, obj):
         if obj.member_id and not access.members(scope).filter(pk=obj.member_id).exists():
             row["member"] = None
             row["location_kind"] = "unknown"
+
+
+def redact_loan_member(row, obj):
+    """Ausgabe: das Mitglied nur mit Leserecht für dieses Mitglied mitnehmen."""
+    user = _actor.get()
+    item = obj.item
+    with tenant_context(obj.organization_id, user.pk):
+        scope = access.scope_for(user, obj.organization_id, obj.department_id, kind=item.kind)
+        if obj.member_id and not access.members(scope).filter(pk=obj.member_id).exists():
+            row["member"] = None

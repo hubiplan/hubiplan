@@ -6,7 +6,7 @@ import { MusicPage } from '../pages/music/MusicPage.tsx'
 import { fakeApi } from './fakeApi.ts'
 
 vi.mock('../org/OrgContext.tsx', () => ({
-  useActiveOrg: () => ({ id: 7, modules: ['music'], permissions: ['music.view'] }),
+  useActiveOrg: () => ({ id: 7, modules: ['music', 'performances'], permissions: ['music.view'] }),
 }))
 
 const base = 'GET /api/orgs/7/music/'

@@ -8,7 +8,11 @@ import { fakeApi } from './fakeApi.ts'
 
 const context = vi.hoisted(() => ({ permissions: ['music.view', 'music.edit'] }))
 vi.mock('../org/OrgContext.tsx', () => ({
-  useActiveOrg: () => ({ id: 7, modules: ['music', 'events'], permissions: context.permissions }),
+  useActiveOrg: () => ({
+    id: 7,
+    modules: ['music', 'performances', 'events'],
+    permissions: context.permissions,
+  }),
 }))
 beforeEach(() => {
   context.permissions = ['music.view', 'music.edit']

@@ -319,10 +319,11 @@ AREAS: tuple[Area, ...] = (
     ),
     Area(
         "music",
-        gettext_noop("Musik"),
-        gettext_noop("Musiker und Auftritte lesen"),
-        gettext_noop("Musiker und Auftritte bearbeiten"),
-        module="music",
+        gettext_noop("Musik und Auftritte"),
+        gettext_noop("Musiker, Proben und Auftritte lesen"),
+        gettext_noop("Musiker, Proben und Auftritte bearbeiten"),
+        # Ein Rechtebereich für beide Module: Mitwirkende und Besetzung teilen sie sich (F4)
+        module="music|performances",
     ),
     Area(
         "scores",

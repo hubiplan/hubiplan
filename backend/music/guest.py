@@ -43,7 +43,7 @@ def eligible(row):
     return (
         row.musician.active
         and not row.musician.membership_id
-        and modules_on(row.organization, "music", "events")
+        and modules_on(row.organization, "performances", "events")
     )
 
 

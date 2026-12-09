@@ -15,6 +15,9 @@ Kennung (INF-…), eine Art, eine Kurzbeschreibung und eine Anschrift.
 Mit Bearbeitungsrecht legst du über **Infrastruktur anlegen** einen Eintrag an. Optional
 erfasst du Kapazität, Eigentum und Nutzung sowie einen **Zugangshinweis**, etwa den Ort des
 Schlüsselkastens. Den Zugangshinweis sehen nur Personen mit Leserecht auf die Infrastruktur.
+Unter **Ort** wählst du den gespeicherten Ort aus Einstellungen › Orte, an dem die Anlage
+liegt. Termine an diesem Ort, die Belegung und die Heimspielstätte einer Mannschaft meinen
+dann denselben Ort.
 
 Bei der Art **Schießstand** gibst du unter **Schießbahnen** an, wie viele Bahnen je Disziplin
 vorhanden sind, zum Beispiel zehn Bahnen Luftgewehr 10 m. In den Einstellungen zur

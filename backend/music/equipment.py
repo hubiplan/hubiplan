@@ -2,7 +2,6 @@
 
 from django.db import transaction
 from django.shortcuts import get_object_or_404
-from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers
 from rest_framework.exceptions import NotFound, PermissionDenied
@@ -13,7 +12,7 @@ from access.api_base import OrgScopedMixin
 from access.modules import modules_on
 from audit.log import record
 from core import idempotency
-from materials import access, services
+from materials import access, loans, services
 
 from . import equipment_actions as actions
 from .instrument_list import InstrumentField
@@ -25,11 +24,17 @@ def name(musician):
 
 
 def data(equipment, include_location=False):
+    """Musikausstattung: Material mit Ausgaben und Wartungen aus dem Material (F4)."""
     item = equipment.item
-    loans = list(
-        equipment.loans.select_related("musician__membership__person").order_by("-pk")[:100]
+    rows = loans.loan_rows(item, include_location)
+    musicians = dict(
+        Musician.objects.filter(
+            organization_id=equipment.organization_id,
+            membership_id__in=[r["member"] for r in rows["loans"] if r["member"]],
+        ).values_list("membership_id", "pk")
     )
-    active = next((row for row in loans if row.returned_at is None), None)
+    for row in rows["loans"]:
+        row["musician"] = musicians.get(row.pop("member"))
     return {
         "id": equipment.pk,
         "item": item.pk,
@@ -37,37 +42,10 @@ def data(equipment, include_location=False):
         "title": item.title,
         "kind": equipment.kind,
         "instrument": equipment.instrument,
-        "size": equipment.size,
         "version": item.version,
         "condition": item.condition,
         "condition_note": item.condition_note,
-        "maintenance_due": equipment.maintenance_due,
-        "maintenance_overdue": bool(
-            equipment.maintenance_due and equipment.maintenance_due <= timezone.localdate()
-        ),
-        "active_loan": active.pk if active else None,
-        "return_location": active.location_before if active and include_location else None,
-        "loans": [
-            {
-                "id": row.pk,
-                "musician": row.musician_id,
-                "name": name(row.musician),
-                "issued_at": row.issued_at,
-                "due_date": row.due_date,
-                "returned_at": row.returned_at,
-                "overdue": not row.returned_at and row.due_date < timezone.localdate(),
-                "issue_condition": row.issue_condition,
-                "return_condition": row.return_condition,
-                "note": row.note,
-                "return_note": row.return_note,
-            }
-            for row in loans
-        ],
-        "maintenance": list(
-            equipment.maintenance.order_by("-date", "-pk").values(
-                "id", "date", "next_due", "condition", "note"
-            )[:100]
-        ),
+        **rows,
     }
 
 
@@ -148,7 +126,10 @@ class EquipmentView(OrgScopedMixin, APIView):
                 if action != "register":
                     raise NotFound()
                 equipment = Equipment(organization=self.org, item=item)
-            for field, value in form.validated_data.items():
+            values = dict(form.validated_data)
+            item.size = values.pop("size")
+            item.maintenance_due = values.pop("maintenance_due")
+            for field, value in values.items():
                 setattr(equipment, field, value)
             equipment.save()
         else:

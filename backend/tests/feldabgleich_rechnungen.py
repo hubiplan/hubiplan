@@ -254,7 +254,7 @@ def fuelle(vorstand: Client, club, access) -> None:
         }
 
         def e_rechnung(daten: dict):
-            from billing import einvoice_validator
+            from finance import einvoice_validator
 
             # Die echte Prüfung (Java) ist nicht überall eingerichtet und prüft hier nichts
             # Neues; der Abgleich braucht nur die festgeschriebene Rechnung.

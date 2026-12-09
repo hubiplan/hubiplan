@@ -31,16 +31,17 @@ stichworte:
   ]
 ---
 
-Unter **Training** erfasst du, wer bei Übungsabenden und Trainings da war. Die Liste gehört zum
-Verein oder zu einer Untereinheit, etwa der Jugend oder einer Sparte; dann stehen in der
-Anwesenheitsliste nur deren Mitglieder.
+Unter **Training** erfasst du, wer bei Übungsabenden, Trainings und Proben da war (Modul
+„Übungsbetrieb“). Die Liste gehört zum Verein oder zu einer Untereinheit, etwa der Jugend, einer
+Sparte oder der Kapelle; dann stehen in der Anwesenheitsliste nur deren Mitglieder. So zählt eine
+Auswertung alle Sparten gleich.
 
 ## Training anlegen
 
 **Neues Training** legt einen Übungsabend oder ein Training mit Datum, Uhrzeit, Ort und Leitung
 an. Steht ein passender Termin im Kalender, übernimmt **Aus dem Kalender übernehmen** die Angaben
-mit einem Klick. Aus Beginn und Ende rechnet HUBIplan die Stunden, etwa für die
-Übungsleiterabrechnung.
+mit einem Klick; eine Probe der Musik kommt dabei mit der Art **Probe**. Aus Beginn und Ende
+rechnet HUBIplan die Stunden, etwa für die Übungsleiterabrechnung.
 
 ## Anwesenheit erfassen
 

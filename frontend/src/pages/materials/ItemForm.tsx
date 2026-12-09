@@ -8,6 +8,7 @@ import { t } from '../../i18n/index.ts'
 import { Why } from '../../learning/Aids.tsx'
 import { useOrg } from '../../org/OrgContext.tsx'
 import { SaveStatus } from '../../components/ui.tsx'
+import { usePlaces } from '../../components/places.ts'
 import './materials.css'
 import {
   conditionLabel,
@@ -73,13 +74,17 @@ export function ItemForm({
     location_note: item?.location_note ?? '',
     condition: item?.condition ?? 'ready',
     condition_note: item?.condition_note ?? '',
+    size: item?.size ?? '',
     facility_type: item?.facility_type ?? (parentId ? 'room' : 'building'),
     ownership: item?.ownership ?? '',
     capacity: item?.capacity ?? null,
     lanes: item?.lanes ?? [],
     access_note: item?.access_note ?? '',
+    place: item?.place ?? null,
   }
   const [values, setValues] = useState(initial)
+  // Ort der Anlage aus Einstellungen › Orte (Termine und Belegung meinen denselben Ort)
+  const { places } = usePlaces()
   const [memberName, setMemberName] = useState(item?.member_name ?? '')
   const [facilityName, setFacilityName] = useState(item?.facility_title ?? params.get('name') ?? '')
   const [belongsName, setBelongsName] = useState(item?.belongs_to_title ?? '')
@@ -93,9 +98,11 @@ export function ItemForm({
       member: v.location_kind === 'member' ? v.member : null,
       facility: v.location_kind === 'facility' ? v.facility : null,
     }
-    if (facility) delete payload.belongs_to
-    else
-      for (const key of ['facility_type', 'ownership', 'capacity', 'lanes', 'access_note'])
+    if (facility) {
+      delete payload.belongs_to
+      delete payload.size
+    } else
+      for (const key of ['facility_type', 'ownership', 'capacity', 'lanes', 'access_note', 'place'])
         delete payload[key]
     if (facility && v.facility_type !== 'range') payload.lanes = []
     return payload
@@ -267,6 +274,28 @@ export function ItemForm({
                       </option>
                     ))}
                   </select>
+                </label>
+                <label>
+                  {t('Ort')}
+                  <select
+                    value={values.place ?? ''}
+                    onChange={(e) =>
+                      setValues({
+                        ...values,
+                        place: e.target.value ? Number(e.target.value) : null,
+                      })
+                    }
+                  >
+                    <option value="">{t('Kein gespeicherter Ort')}</option>
+                    {places.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.full_name}
+                      </option>
+                    ))}
+                  </select>
+                  <small className="muted">
+                    {t('Termine an diesem Ort und die Belegung meinen denselben Ort.')}
+                  </small>
                 </label>
                 <label>
                   {t('Zugangshinweis')}
@@ -516,6 +545,16 @@ export function ItemForm({
                 onChange={(e) => setValues({ ...values, condition_note: e.target.value })}
               />
             </label>
+            {!facility && (
+              <label>
+                {t('Größe / Ausführung')}
+                <input
+                  maxLength={100}
+                  value={values.size}
+                  onChange={(e) => setValues({ ...values, size: e.target.value })}
+                />
+              </label>
+            )}
           </fieldset>
         </fieldset>
         {values.condition === 'retired' && (

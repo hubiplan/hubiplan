@@ -4,7 +4,7 @@ import type { PunchCard } from './punchcards.ts'
 
 export type WeaponClass = 'short' | 'long'
 
-export type SessionKind = 'practice' | 'training' | 'competition' | 'other'
+export type SessionKind = 'practice' | 'training' | 'competition' | 'rehearsal' | 'other'
 
 export interface TrainingSession {
   id: number
@@ -74,6 +74,8 @@ export interface EventSuggestion {
   ends_at: string | null
   title: string
   location: string
+  /** „Probe“ bei Proben der Musik, sonst Übungsabend */
+  kind: SessionKind
 }
 
 export interface TrainingOptions {

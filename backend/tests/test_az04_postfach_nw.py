@@ -11,13 +11,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from billing import incoming_mail
-from billing.incoming_mail import Result
-from billing.models import IncomingMail
 from core.tenancy import rls_bypass, tenant_context
 from feeproofs import mail as proof_mail
 from feeproofs import notify
 from feeproofs.models import FeeProof, ProofDiscount
+from incoming import mail as incoming_mail
+from incoming.mail import Result
+from incoming.models import IncomingMail
 from tests.vorrat.beitragsnachweise import (
     JAHR,
     anna_portal,  # noqa: F401

@@ -6203,11 +6203,11 @@ msgstr "Inventory number"
 msgid "Musik"
 msgstr "Music"
 
-msgid "Musiker und Auftritte lesen"
-msgstr "View musicians and performances"
+msgid "Musiker, Proben und Auftritte lesen"
+msgstr "View musicians, rehearsals and performances"
 
-msgid "Musiker und Auftritte bearbeiten"
-msgstr "Manage musicians and performances"
+msgid "Musiker, Proben und Auftritte bearbeiten"
+msgstr "Manage musicians, rehearsals and performances"
 
 msgid "Bitte Mitglied oder Gastnamen angeben."
 msgstr "Please select a member or enter a guest name."
@@ -6714,14 +6714,14 @@ msgstr "This inventory item is already linked to music equipment."
 msgid "Bitte einsatzfähiges, nicht ausgegebenes Material und eine gültige Rückgabefrist wählen."
 msgstr "Please choose usable equipment that has not been issued and a valid return deadline."
 
-msgid "Ausgegeben an Gastmusiker; Zuordnung in der Musikausstattung."
-msgstr "Issued to a guest musician; assignment in music equipment."
+msgid "Ausgegeben an {name}."
+msgstr "Issued to {name}."
 
 msgid "Bitte Wartungsdatum und nächste Fälligkeit prüfen."
 msgstr "Please check the maintenance date and next due date."
 
-msgid "Bitte die Musikausstattung vor dem Löschen zurücknehmen."
-msgstr "Please record the return of music equipment before deleting it."
+msgid "Bitte das ausgegebene Material vor dem Löschen zurücknehmen."
+msgstr "Please take back the issued material before deleting it."
 
 msgid "Bitte einen gültigen Rückgabeort wählen."
 msgstr "Please choose a valid return location."
@@ -8281,8 +8281,8 @@ msgid "Training {gen}"
 msgstr "Training {gen}"
 
 #: training
-msgid "Übungsabende und Trainings mit Anwesenheit, Einchecken per QR-Code und Auswertung; mit Schießsport auch Schießbuch und Schießnachweis nach § 14 WaffG"
-msgstr "Practice evenings and training sessions with attendance, check-in by QR code and report; with sport shooting also a shooting log and shooting record under § 14 WaffG"
+msgid "Training, Übungsabende und Proben mit Anwesenheit, Einchecken per QR-Code und einer Auswertung für alle Sparten; mit Schießsport auch Schießbuch und Schießnachweis nach § 14 WaffG"
+msgstr "Training, practice evenings and rehearsals with attendance, check-in by QR code and one report for all sections; with sport shooting also a shooting log and shooting record under § 14 WaffG"
 
 #: training
 msgid "Anwesenheit bei Übungsabenden und Trainings für Übungsleiterabrechnung und Zuschüsse; bei Sportschützen das Schießbuch als Nachweis für das waffenrechtliche Bedürfnis (§ 14 WaffG)"
@@ -9509,8 +9509,12 @@ msgstr "Honours for members, anniversaries and length of membership"
 msgid "Würden"
 msgstr "Titles"
 
-msgid "Würden wie König oder Prinz, Regentschaften und Königsliste"
-msgstr "Titles such as king or prince, reigns and list of kings"
+msgid ""
+"Würden wie König oder Prinz, Regentschaften und Königsliste; den König aus "
+"dem Vogelschießen oder einem Wettbewerb übernehmen"
+msgstr ""
+"Titles such as king or prince, reigns and list of kings; take over the "
+"king from the bird shoot or a competition"
 
 msgid "Social Media"
 msgstr "Social media"
@@ -9554,8 +9558,8 @@ msgstr "Read sheet music library"
 msgid "Notenbestand pflegen: Stücke, Arrangements, Stimmen und Notendateien"
 msgstr "Maintain sheet music library: pieces, arrangements, parts and files"
 
-msgid "Auftritte, Musiker, Proben, Notenausgabe und Besetzung"
-msgstr "Performances, musicians, rehearsals, music handout and line-up"
+msgid "Musiker und Register, Proben, Notenausgabe, Instrumente und Live-Pult"
+msgstr "Musicians and sections, rehearsals, music handout, instruments and live stand"
 
 msgid "Schießsport"
 msgstr "Shooting sports"
@@ -19988,3 +19992,39 @@ msgstr ""
 
 msgid "Arbeitsstunden"
 msgstr "Work hours"
+
+msgid "Diesen Ort gibt es nicht."
+msgstr "This place does not exist."
+
+msgid "Übungsbetrieb"
+msgstr "Practice and rehearsals"
+
+msgid "Probe"
+msgstr "Rehearsal"
+
+msgid "Auftritte"
+msgstr "Performances"
+
+msgid "Musik und Auftritte"
+msgstr "Music and performances"
+
+msgid ""
+"Auftritte mit Anfrage, Vertrag, Besetzung, Gage, Abrechnung und Auszahlung an "
+"die Mitwirkenden, für Kapellen, Tanzgarden, Spielmannszüge, Chöre und "
+"Theatergruppen"
+msgstr ""
+"Performances with enquiry, contract, line-up, fee, settlement and payout to "
+"the performers, for bands, dance troupes, marching bands, choirs and theatre "
+"groups"
+
+msgid "Bitte wählen, an wen es ausgegeben wird."
+msgstr "Please choose who receives it."
+
+msgid "Gelöschtes Mitglied"
+msgstr "Deleted member"
+
+msgid "Online-Aufnahmeantrag"
+msgstr "Online membership application"
+
+msgid "Beitragsnachweise: Ermäßigung nur mit Nachweis"
+msgstr "Fee proofs: reduction only with proof"

@@ -80,6 +80,8 @@ INSTALLED_APPS = [
     "qualifications",
     "feeproofs",
     "places",
+    "partners",
+    "incoming",
     "pinboard",
     "training",
     "orders",

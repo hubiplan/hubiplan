@@ -9,10 +9,10 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import timezone
 from PIL import Image
 
-from billing.incoming_check import purge_rejected
-from billing.models import IncomingInvoice
 from core.tenancy import tenant_context
 from finance.models import Receipt
+from incoming.check import purge_rejected
+from incoming.models import IncomingInvoice
 from tests.vorrat.m9_billing import JSON, base, c, club, setup, zug  # noqa: F401
 
 pytestmark = pytest.mark.django_db

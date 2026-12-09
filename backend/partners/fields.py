@@ -101,7 +101,7 @@ def merge(org, user, keep: BusinessPartner, other: BusinessPartner) -> int:
     ergänzt, ``other`` wird gelöscht. Gibt die Zahl der umgehängten Verweise zurück."""
     from audit.log import diff, record, snapshot
 
-    from .partners import _references
+    from .services import _references
 
     moved = 0
     merge_values(keep, other)

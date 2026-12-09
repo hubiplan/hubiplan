@@ -9,7 +9,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.modules import active_modules, module_on
+from access.modules import active_modules, any_module_on, module_on
 from core.tenancy import tenant_context
 from memberaccess.models import PortalAccess
 from members.models import (
@@ -47,7 +47,7 @@ def _has_company(access) -> bool:
 
 
 def _is_musician(club, membership_id) -> bool:
-    if not module_on(club, "music"):
+    if not any_module_on(club, "music", "performances"):
         return False
     from music.models import Musician
 

@@ -101,9 +101,28 @@ export const auswahl: (TrainingOptions)[] = [
   ],
   "events": [
    {
-    "date": "2026-12-11",
+    "date": "2026-12-08",
+    "ends_at": "21:30",
+    "event": 4,
+    "kind": "practice",
+    "location": "",
+    "starts_at": "19:30",
+    "title": "Sitzung der Korpsführer"
+   },
+   {
+    "date": "2026-12-12",
+    "ends_at": "20:00",
+    "event": 23,
+    "kind": "practice",
+    "location": "Schützenhaus Beispielhausen",
+    "starts_at": "18:00",
+    "title": "SV Beispielhausen – LG J"
+   },
+   {
+    "date": "2026-12-14",
     "ends_at": "21:00",
-    "event": 24,
+    "event": 25,
+    "kind": "practice",
     "location": "Schießstand am Schützenhaus",
     "starts_at": "19:00",
     "title": "Vergleichsschießen"
@@ -123,6 +142,10 @@ export const auswahl: (TrainingOptions)[] = [
     "value": "competition"
    },
    {
+    "label": "Probe",
+    "value": "rehearsal"
+   },
+   {
     "label": "Sonstiges",
     "value": "other"
    }
@@ -133,7 +156,7 @@ export const auswahl: (TrainingOptions)[] = [
 
 export const bericht: (TrainingReport)[] = [
  {
-  "end": "2027-06-24",
+  "end": "2027-06-27",
   "members": [
    {
     "count": 8,
@@ -478,7 +501,7 @@ export const bericht: (TrainingReport)[] = [
     "cancelled": false,
     "checkin_open": false,
     "count": 0,
-    "date": "2026-12-06",
+    "date": "2026-12-09",
     "department": null,
     "department_name": "",
     "discipline": "",
@@ -503,34 +526,6 @@ export const bericht: (TrainingReport)[] = [
     "shooting": false,
     "starts_at": "18:00",
     "title": "Jugendtraining",
-    "version": 1,
-    "weapon_class": ""
-   },
-   {
-    "caliber": "",
-    "cancelled": false,
-    "checkin_open": false,
-    "count": 0,
-    "date": "2026-12-09",
-    "department": null,
-    "department_name": "",
-    "discipline": "",
-    "ends_at": "21:00",
-    "event": 23,
-    "group": null,
-    "group_name": "",
-    "hours": 2,
-    "id": 11,
-    "kind": "practice",
-    "kind_label": "Übungsabend",
-    "leader": "",
-    "leaders": [],
-    "location": "",
-    "note": "",
-    "permit_required": true,
-    "shooting": false,
-    "starts_at": "19:00",
-    "title": "Übungsschießen",
     "version": 1,
     "weapon_class": ""
    },
@@ -567,7 +562,35 @@ export const bericht: (TrainingReport)[] = [
     "cancelled": false,
     "checkin_open": false,
     "count": 0,
-    "date": "2026-12-13",
+    "date": "2026-12-12",
+    "department": null,
+    "department_name": "",
+    "discipline": "",
+    "ends_at": "21:00",
+    "event": 24,
+    "group": null,
+    "group_name": "",
+    "hours": 2,
+    "id": 11,
+    "kind": "practice",
+    "kind_label": "Übungsabend",
+    "leader": "",
+    "leaders": [],
+    "location": "",
+    "note": "",
+    "permit_required": true,
+    "shooting": false,
+    "starts_at": "19:00",
+    "title": "Übungsschießen",
+    "version": 1,
+    "weapon_class": ""
+   },
+   {
+    "caliber": "",
+    "cancelled": false,
+    "checkin_open": false,
+    "count": 0,
+    "date": "2026-12-16",
     "department": null,
     "department_name": "",
     "discipline": "",
@@ -596,7 +619,7 @@ export const bericht: (TrainingReport)[] = [
     "weapon_class": ""
    }
   ],
-  "start": "2026-05-20",
+  "start": "2026-05-23",
   "total_attendances": 80,
   "total_hours": 25,
   "total_sessions": 13
@@ -5310,12 +5333,12 @@ export const einheit: (SessionDetail)[] = [
   "checkin_open": false,
   "checkin_possible": false,
   "count": 0,
-  "date": "2026-12-09",
+  "date": "2026-12-12",
   "department": null,
   "department_name": "",
   "discipline": "",
   "ends_at": "21:00",
-  "event": 23,
+  "event": 24,
   "group": null,
   "group_name": "",
   "hours": 2,
@@ -7675,7 +7698,7 @@ export const einheit: (SessionDetail)[] = [
   "checkin_open": false,
   "checkin_possible": true,
   "count": 0,
-  "date": "2026-12-06",
+  "date": "2026-12-09",
   "department": null,
   "department_name": "",
   "discipline": "",
@@ -7709,7 +7732,7 @@ export const einheit: (SessionDetail)[] = [
 export const liste: (SessionList)[] = [
  {
   "can_edit": true,
-  "end": "2027-06-24",
+  "end": "2027-06-27",
   "sessions": [
    {
     "caliber": "4,5 mm",
@@ -7744,12 +7767,12 @@ export const liste: (SessionList)[] = [
     "cancelled": false,
     "checkin_open": false,
     "count": 0,
-    "date": "2026-12-09",
+    "date": "2026-12-12",
     "department": null,
     "department_name": "",
     "discipline": "",
     "ends_at": "21:00",
-    "event": 23,
+    "event": 24,
     "group": null,
     "group_name": "",
     "hours": 2,
@@ -7772,7 +7795,7 @@ export const liste: (SessionList)[] = [
     "cancelled": false,
     "checkin_open": false,
     "count": 0,
-    "date": "2026-12-06",
+    "date": "2026-12-09",
     "department": null,
     "department_name": "",
     "discipline": "",
@@ -7801,7 +7824,7 @@ export const liste: (SessionList)[] = [
     "weapon_class": ""
    }
   ],
-  "start": "2026-05-20"
+  "start": "2026-05-23"
  }
 ]
 
@@ -7904,7 +7927,7 @@ export const schiessnachweis: (MemberLog)[] = [
    {
     "caliber": "4,5 mm",
     "competition": false,
-    "confirmed_at": "2026-12-06T22:33:31.097720Z",
+    "confirmed_at": "2026-12-09T00:30:25.641806Z",
     "confirmed_by": "Vera Vorstand",
     "date": "2026-12-03",
     "discipline": "Luftgewehr 10 m",
@@ -7926,7 +7949,7 @@ export const schiessnachweis: (MemberLog)[] = [
    {
     "caliber": ".22 lr",
     "competition": false,
-    "confirmed_at": "2026-12-06T22:33:30.992056Z",
+    "confirmed_at": "2026-12-09T00:30:25.499408Z",
     "confirmed_by": "Vera Vorstand",
     "date": "2026-11-12",
     "discipline": "KK-Gewehr 50 m",
@@ -7948,7 +7971,7 @@ export const schiessnachweis: (MemberLog)[] = [
    {
     "caliber": "4,5 mm",
     "competition": false,
-    "confirmed_at": "2026-12-06T22:33:30.895918Z",
+    "confirmed_at": "2026-12-09T00:30:25.369318Z",
     "confirmed_by": "Vera Vorstand",
     "date": "2026-10-22",
     "discipline": "Luftgewehr 10 m",
@@ -7970,7 +7993,7 @@ export const schiessnachweis: (MemberLog)[] = [
    {
     "caliber": ".22 lr",
     "competition": false,
-    "confirmed_at": "2026-12-06T22:33:30.878974Z",
+    "confirmed_at": "2026-12-09T00:30:25.348502Z",
     "confirmed_by": "Vera Vorstand",
     "date": "2026-10-15",
     "discipline": "KK-Gewehr 50 m",
@@ -7998,68 +8021,68 @@ export const schiessnachweis: (MemberLog)[] = [
     "external": 0,
     "gap_ok": false,
     "internal": 2,
-    "longest_gap_days": 312,
+    "longest_gap_days": 309,
     "member_12_months": true,
     "months": [
      {
       "count": 0,
-      "end": "2026-01-06",
-      "start": "2025-12-07"
+      "end": "2026-01-09",
+      "start": "2025-12-10"
      },
      {
       "count": 0,
-      "end": "2026-02-06",
-      "start": "2026-01-07"
+      "end": "2026-02-09",
+      "start": "2026-01-10"
      },
      {
       "count": 0,
-      "end": "2026-03-06",
-      "start": "2026-02-07"
+      "end": "2026-03-09",
+      "start": "2026-02-10"
      },
      {
       "count": 0,
-      "end": "2026-04-06",
-      "start": "2026-03-07"
+      "end": "2026-04-09",
+      "start": "2026-03-10"
      },
      {
       "count": 0,
-      "end": "2026-05-06",
-      "start": "2026-04-07"
+      "end": "2026-05-09",
+      "start": "2026-04-10"
      },
      {
       "count": 0,
-      "end": "2026-06-06",
-      "start": "2026-05-07"
+      "end": "2026-06-09",
+      "start": "2026-05-10"
      },
      {
       "count": 0,
-      "end": "2026-07-06",
-      "start": "2026-06-07"
+      "end": "2026-07-09",
+      "start": "2026-06-10"
      },
      {
       "count": 0,
-      "end": "2026-08-06",
-      "start": "2026-07-07"
+      "end": "2026-08-09",
+      "start": "2026-07-10"
      },
      {
       "count": 0,
-      "end": "2026-09-06",
-      "start": "2026-08-07"
+      "end": "2026-09-09",
+      "start": "2026-08-10"
      },
      {
       "count": 0,
-      "end": "2026-10-06",
-      "start": "2026-09-07"
+      "end": "2026-10-09",
+      "start": "2026-09-10"
      },
      {
       "count": 1,
-      "end": "2026-11-06",
-      "start": "2026-10-07"
+      "end": "2026-11-09",
+      "start": "2026-10-10"
      },
      {
       "count": 1,
-      "end": "2026-12-06",
-      "start": "2026-11-07"
+      "end": "2026-12-09",
+      "start": "2026-11-10"
      }
     ],
     "mostly_own_club": true,
@@ -8067,7 +8090,7 @@ export const schiessnachweis: (MemberLog)[] = [
     "ok": false
    },
    "member_since": "2020-11-01",
-   "on": "2026-12-06",
+   "on": "2026-12-09",
    "pending": 0,
    "possession": [
     {
@@ -8079,56 +8102,56 @@ export const schiessnachweis: (MemberLog)[] = [
      "quarters": [
       {
        "count": 0,
-       "end": "2025-03-06",
-       "start": "2024-12-07"
+       "end": "2025-03-09",
+       "start": "2024-12-10"
       },
       {
        "count": 0,
-       "end": "2025-06-06",
-       "start": "2025-03-07"
+       "end": "2025-06-09",
+       "start": "2025-03-10"
       },
       {
        "count": 0,
-       "end": "2025-09-06",
-       "start": "2025-06-07"
+       "end": "2025-09-09",
+       "start": "2025-06-10"
       },
       {
        "count": 0,
-       "end": "2025-12-06",
-       "start": "2025-09-07"
+       "end": "2025-12-09",
+       "start": "2025-09-10"
       },
       {
        "count": 0,
-       "end": "2026-03-06",
-       "start": "2025-12-07"
+       "end": "2026-03-09",
+       "start": "2025-12-10"
       },
       {
        "count": 0,
-       "end": "2026-06-06",
-       "start": "2026-03-07"
+       "end": "2026-06-09",
+       "start": "2026-03-10"
       },
       {
        "count": 0,
-       "end": "2026-09-06",
-       "start": "2026-06-07"
+       "end": "2026-09-09",
+       "start": "2026-06-10"
       },
       {
        "count": 0,
-       "end": "2026-12-06",
-       "start": "2026-09-07"
+       "end": "2026-12-09",
+       "start": "2026-09-10"
       }
      ],
      "weapon_class": "short",
      "years": [
       {
        "count": 0,
-       "end": "2025-12-06",
-       "start": "2024-12-07"
+       "end": "2025-12-09",
+       "start": "2024-12-10"
       },
       {
        "count": 0,
-       "end": "2026-12-06",
-       "start": "2025-12-07"
+       "end": "2026-12-09",
+       "start": "2025-12-10"
       }
      ]
     },
@@ -8141,62 +8164,62 @@ export const schiessnachweis: (MemberLog)[] = [
      "quarters": [
       {
        "count": 0,
-       "end": "2025-03-06",
-       "start": "2024-12-07"
+       "end": "2025-03-09",
+       "start": "2024-12-10"
       },
       {
        "count": 0,
-       "end": "2025-06-06",
-       "start": "2025-03-07"
+       "end": "2025-06-09",
+       "start": "2025-03-10"
       },
       {
        "count": 0,
-       "end": "2025-09-06",
-       "start": "2025-06-07"
+       "end": "2025-09-09",
+       "start": "2025-06-10"
       },
       {
        "count": 0,
-       "end": "2025-12-06",
-       "start": "2025-09-07"
+       "end": "2025-12-09",
+       "start": "2025-09-10"
       },
       {
        "count": 0,
-       "end": "2026-03-06",
-       "start": "2025-12-07"
+       "end": "2026-03-09",
+       "start": "2025-12-10"
       },
       {
        "count": 0,
-       "end": "2026-06-06",
-       "start": "2026-03-07"
+       "end": "2026-06-09",
+       "start": "2026-03-10"
       },
       {
        "count": 0,
-       "end": "2026-09-06",
-       "start": "2026-06-07"
+       "end": "2026-09-09",
+       "start": "2026-06-10"
       },
       {
        "count": 2,
-       "end": "2026-12-06",
-       "start": "2026-09-07"
+       "end": "2026-12-09",
+       "start": "2026-09-10"
       }
      ],
      "weapon_class": "long",
      "years": [
       {
        "count": 0,
-       "end": "2025-12-06",
-       "start": "2024-12-07"
+       "end": "2025-12-09",
+       "start": "2024-12-10"
       },
       {
        "count": 2,
-       "end": "2026-12-06",
-       "start": "2025-12-07"
+       "end": "2026-12-09",
+       "start": "2025-12-10"
       }
      ]
     }
    ],
-   "start_12": "2025-12-07",
-   "start_24": "2024-12-07"
+   "start_12": "2025-12-10",
+   "start_24": "2024-12-10"
   },
   "membership": 27,
   "name": "Britta Musterfeld"
@@ -8301,7 +8324,7 @@ export const schiessnachweis: (MemberLog)[] = [
     "competition": false,
     "confirmed_at": null,
     "confirmed_by": "",
-    "date": "2026-12-06",
+    "date": "2026-12-09",
     "discipline": "KK-Pistole",
     "external": true,
     "from_training": false,
@@ -8321,9 +8344,9 @@ export const schiessnachweis: (MemberLog)[] = [
    {
     "caliber": ".22 lfB",
     "competition": false,
-    "confirmed_at": "2026-12-06T22:33:41.961087Z",
+    "confirmed_at": "2026-12-09T00:30:39.554098Z",
     "confirmed_by": "Vera Vorstand",
-    "date": "2026-12-06",
+    "date": "2026-12-09",
     "discipline": "KK-Pistole",
     "external": false,
     "from_training": false,
@@ -8343,7 +8366,7 @@ export const schiessnachweis: (MemberLog)[] = [
    {
     "caliber": "4,5 mm",
     "competition": false,
-    "confirmed_at": "2026-12-06T22:33:31.086692Z",
+    "confirmed_at": "2026-12-09T00:30:25.621803Z",
     "confirmed_by": "Vera Vorstand",
     "date": "2026-12-03",
     "discipline": "Luftgewehr 10 m",
@@ -8365,7 +8388,7 @@ export const schiessnachweis: (MemberLog)[] = [
    {
     "caliber": "4,5 mm",
     "competition": false,
-    "confirmed_at": "2026-12-06T22:33:31.024066Z",
+    "confirmed_at": "2026-12-09T00:30:25.539134Z",
     "confirmed_by": "Vera Vorstand",
     "date": "2026-11-19",
     "discipline": "Luftgewehr 10 m",
@@ -8387,7 +8410,7 @@ export const schiessnachweis: (MemberLog)[] = [
    {
     "caliber": ".22 lr",
     "competition": false,
-    "confirmed_at": "2026-12-06T22:33:30.988573Z",
+    "confirmed_at": "2026-12-09T00:30:25.494581Z",
     "confirmed_by": "Vera Vorstand",
     "date": "2026-11-12",
     "discipline": "KK-Gewehr 50 m",
@@ -8409,7 +8432,7 @@ export const schiessnachweis: (MemberLog)[] = [
    {
     "caliber": "4,5 mm",
     "competition": false,
-    "confirmed_at": "2026-12-06T22:33:30.966198Z",
+    "confirmed_at": "2026-12-09T00:30:25.468792Z",
     "confirmed_by": "Vera Vorstand",
     "date": "2026-11-05",
     "discipline": "Luftgewehr 10 m",
@@ -8431,7 +8454,7 @@ export const schiessnachweis: (MemberLog)[] = [
    {
     "caliber": ".22 lr",
     "competition": false,
-    "confirmed_at": "2026-12-06T22:33:30.949071Z",
+    "confirmed_at": "2026-12-09T00:30:25.444109Z",
     "confirmed_by": "Vera Vorstand",
     "date": "2026-10-29",
     "discipline": "KK-Gewehr 50 m",
@@ -8453,7 +8476,7 @@ export const schiessnachweis: (MemberLog)[] = [
    {
     "caliber": ".22 lr",
     "competition": false,
-    "confirmed_at": "2026-12-06T22:33:30.875474Z",
+    "confirmed_at": "2026-12-09T00:30:25.343814Z",
     "confirmed_by": "Vera Vorstand",
     "date": "2026-10-15",
     "discipline": "KK-Gewehr 50 m",
@@ -8475,7 +8498,7 @@ export const schiessnachweis: (MemberLog)[] = [
    {
     "caliber": "4,5 mm",
     "competition": false,
-    "confirmed_at": "2026-12-06T22:33:30.829248Z",
+    "confirmed_at": "2026-12-09T00:30:25.286720Z",
     "confirmed_by": "Vera Vorstand",
     "date": "2026-10-08",
     "discipline": "Luftgewehr 10 m",
@@ -8503,68 +8526,68 @@ export const schiessnachweis: (MemberLog)[] = [
     "external": 0,
     "gap_ok": false,
     "internal": 4,
-    "longest_gap_days": 312,
+    "longest_gap_days": 309,
     "member_12_months": true,
     "months": [
      {
       "count": 0,
-      "end": "2026-01-06",
-      "start": "2025-12-07"
+      "end": "2026-01-09",
+      "start": "2025-12-10"
      },
      {
       "count": 0,
-      "end": "2026-02-06",
-      "start": "2026-01-07"
+      "end": "2026-02-09",
+      "start": "2026-01-10"
      },
      {
       "count": 0,
-      "end": "2026-03-06",
-      "start": "2026-02-07"
+      "end": "2026-03-09",
+      "start": "2026-02-10"
      },
      {
       "count": 0,
-      "end": "2026-04-06",
-      "start": "2026-03-07"
+      "end": "2026-04-09",
+      "start": "2026-03-10"
      },
      {
       "count": 0,
-      "end": "2026-05-06",
-      "start": "2026-04-07"
+      "end": "2026-05-09",
+      "start": "2026-04-10"
      },
      {
       "count": 0,
-      "end": "2026-06-06",
-      "start": "2026-05-07"
+      "end": "2026-06-09",
+      "start": "2026-05-10"
      },
      {
       "count": 0,
-      "end": "2026-07-06",
-      "start": "2026-06-07"
+      "end": "2026-07-09",
+      "start": "2026-06-10"
      },
      {
       "count": 0,
-      "end": "2026-08-06",
-      "start": "2026-07-07"
+      "end": "2026-08-09",
+      "start": "2026-07-10"
      },
      {
       "count": 0,
-      "end": "2026-09-06",
-      "start": "2026-08-07"
+      "end": "2026-09-09",
+      "start": "2026-08-10"
      },
      {
       "count": 0,
-      "end": "2026-10-06",
-      "start": "2026-09-07"
+      "end": "2026-10-09",
+      "start": "2026-09-10"
      },
      {
       "count": 2,
-      "end": "2026-11-06",
-      "start": "2026-10-07"
+      "end": "2026-11-09",
+      "start": "2026-10-10"
      },
      {
       "count": 2,
-      "end": "2026-12-06",
-      "start": "2026-11-07"
+      "end": "2026-12-09",
+      "start": "2026-11-10"
      }
     ],
     "mostly_own_club": true,
@@ -8572,7 +8595,7 @@ export const schiessnachweis: (MemberLog)[] = [
     "ok": false
    },
    "member_since": "2021-04-01",
-   "on": "2026-12-06",
+   "on": "2026-12-09",
    "pending": 1,
    "possession": [
     {
@@ -8584,56 +8607,56 @@ export const schiessnachweis: (MemberLog)[] = [
      "quarters": [
       {
        "count": 0,
-       "end": "2025-03-06",
-       "start": "2024-12-07"
+       "end": "2025-03-09",
+       "start": "2024-12-10"
       },
       {
        "count": 0,
-       "end": "2025-06-06",
-       "start": "2025-03-07"
+       "end": "2025-06-09",
+       "start": "2025-03-10"
       },
       {
        "count": 0,
-       "end": "2025-09-06",
-       "start": "2025-06-07"
+       "end": "2025-09-09",
+       "start": "2025-06-10"
       },
       {
        "count": 0,
-       "end": "2025-12-06",
-       "start": "2025-09-07"
+       "end": "2025-12-09",
+       "start": "2025-09-10"
       },
       {
        "count": 0,
-       "end": "2026-03-06",
-       "start": "2025-12-07"
+       "end": "2026-03-09",
+       "start": "2025-12-10"
       },
       {
        "count": 0,
-       "end": "2026-06-06",
-       "start": "2026-03-07"
+       "end": "2026-06-09",
+       "start": "2026-03-10"
       },
       {
        "count": 0,
-       "end": "2026-09-06",
-       "start": "2026-06-07"
+       "end": "2026-09-09",
+       "start": "2026-06-10"
       },
       {
        "count": 1,
-       "end": "2026-12-06",
-       "start": "2026-09-07"
+       "end": "2026-12-09",
+       "start": "2026-09-10"
       }
      ],
      "weapon_class": "short",
      "years": [
       {
        "count": 0,
-       "end": "2025-12-06",
-       "start": "2024-12-07"
+       "end": "2025-12-09",
+       "start": "2024-12-10"
       },
       {
        "count": 1,
-       "end": "2026-12-06",
-       "start": "2025-12-07"
+       "end": "2026-12-09",
+       "start": "2025-12-10"
       }
      ]
     },
@@ -8646,62 +8669,62 @@ export const schiessnachweis: (MemberLog)[] = [
      "quarters": [
       {
        "count": 0,
-       "end": "2025-03-06",
-       "start": "2024-12-07"
+       "end": "2025-03-09",
+       "start": "2024-12-10"
       },
       {
        "count": 0,
-       "end": "2025-06-06",
-       "start": "2025-03-07"
+       "end": "2025-06-09",
+       "start": "2025-03-10"
       },
       {
        "count": 0,
-       "end": "2025-09-06",
-       "start": "2025-06-07"
+       "end": "2025-09-09",
+       "start": "2025-06-10"
       },
       {
        "count": 0,
-       "end": "2025-12-06",
-       "start": "2025-09-07"
+       "end": "2025-12-09",
+       "start": "2025-09-10"
       },
       {
        "count": 0,
-       "end": "2026-03-06",
-       "start": "2025-12-07"
+       "end": "2026-03-09",
+       "start": "2025-12-10"
       },
       {
        "count": 0,
-       "end": "2026-06-06",
-       "start": "2026-03-07"
+       "end": "2026-06-09",
+       "start": "2026-03-10"
       },
       {
        "count": 0,
-       "end": "2026-09-06",
-       "start": "2026-06-07"
+       "end": "2026-09-09",
+       "start": "2026-06-10"
       },
       {
        "count": 3,
-       "end": "2026-12-06",
-       "start": "2026-09-07"
+       "end": "2026-12-09",
+       "start": "2026-09-10"
       }
      ],
      "weapon_class": "long",
      "years": [
       {
        "count": 0,
-       "end": "2025-12-06",
-       "start": "2024-12-07"
+       "end": "2025-12-09",
+       "start": "2024-12-10"
       },
       {
        "count": 3,
-       "end": "2026-12-06",
-       "start": "2025-12-07"
+       "end": "2026-12-09",
+       "start": "2025-12-10"
       }
      ]
     }
    ],
-   "start_12": "2025-12-07",
-   "start_24": "2024-12-07"
+   "start_12": "2025-12-10",
+   "start_24": "2024-12-10"
   },
   "membership": 31,
   "name": "Mia Erdachtberg"
@@ -8827,7 +8850,7 @@ export const schiessnachweise: (ShootingOverview)[] = [
    },
    {
     "count_24": 8,
-    "last": "2026-12-06",
+    "last": "2026-12-09",
     "membership": 31,
     "name": "Mia Erdachtberg",
     "pending": 1
@@ -8909,7 +8932,7 @@ export const schiessnachweise: (ShootingOverview)[] = [
     "competition": false,
     "confirmed_at": null,
     "confirmed_by": "",
-    "date": "2026-12-06",
+    "date": "2026-12-09",
     "discipline": "KK-Pistole",
     "external": true,
     "from_training": false,

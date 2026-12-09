@@ -4,8 +4,8 @@ Dokumente an der Akte und Serienbrief an Partnergruppen."""
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 
-from billing.models import PartnerDocument
 from core.tenancy import tenant_context
+from partners.models import PartnerDocument
 from tests.vorrat.geschaeftspartner import JSON, base, c, club, create  # noqa: F401
 from tests.vorrat.geschaeftspartner_sponsoring import with_todos  # noqa: F401
 from todos.models import Todo

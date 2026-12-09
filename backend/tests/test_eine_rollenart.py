@@ -258,4 +258,7 @@ def _pruefen(club, unit, membership, circular, cs, gone_cs):
     known = {m._meta.db_table for m in live.get_models(include_auto_created=True)}
     # Freigaben und Testdatum des Kassenschutzes nur in SQL (finance/0032), ohne Rechte der App
     allowed = {"django_migrations", "finance_gobd_freigabe", "finance_gobd_testdatum"}
+    # Ausgabe und Wartung der Musikausstattung sind ins Material gezogen (music/0026); die alten
+    # Tabellen bleiben eine Fassung lang für den Rückweg stehen
+    allowed |= {"music_equipmentloan", "music_equipmentmaintenance"}
     assert tables - known <= allowed, tables - known

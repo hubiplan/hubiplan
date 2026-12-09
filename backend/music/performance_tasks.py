@@ -78,7 +78,7 @@ def recipient(row):
         or not musician.membership_id
         or row.status == "declined"
         or not module_on(org, "portal")
-        or not modules_on(org, "music", "events")
+        or not modules_on(org, "performances", "events")
         or not musician.membership.current_period()
     ):
         return None

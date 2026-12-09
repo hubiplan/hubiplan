@@ -86,7 +86,7 @@ class BankLine(models.Model):
     name = EncryptedCharField("Gegenseite", max_length=200, blank=True, strict=True)
     iban = EncryptedCharField("IBAN der Gegenseite", max_length=34, blank=True)
     partner = models.ForeignKey(
-        "billing.BusinessPartner",
+        "partners.BusinessPartner",
         on_delete=models.SET_NULL,
         null=True,
         blank=True,

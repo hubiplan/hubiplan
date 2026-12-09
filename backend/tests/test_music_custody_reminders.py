@@ -6,10 +6,10 @@ import pytest
 from django.utils import timezone
 
 from core.tenancy import tenant_context
+from materials.models import MaterialItem, MaterialLoan
 from music.custody_reminders import custody_reminders, synchronize
 from music.models import (
     Equipment,
-    EquipmentLoan,
     MusicReminderPreference,
     MusicReminderTask,
     ScoreLoan,
@@ -94,12 +94,13 @@ def test_equipment_return_and_maintenance_follow_actual_source(c, club, equipmen
     identifier = register(c, equipment)
     assert issue(c, equipment).status_code == 200
     with tenant_context(club.pk):
-        Equipment.objects.filter(pk=identifier).update(maintenance_due=timezone.localdate())
+        item_id = Equipment.objects.get(pk=identifier).item_id
+        MaterialItem.objects.filter(pk=item_id).update(maintenance_due=timezone.localdate())
     pref = enable(c, club)
     with tenant_context(club.pk, pref.user_id):
         assert Todo.objects.count() == 2
-        EquipmentLoan.objects.filter(equipment_id=identifier).update(returned_at=timezone.now())
-        Equipment.objects.filter(pk=identifier).update(
+        MaterialLoan.objects.filter(item_id=item_id).update(returned_at=timezone.now())
+        MaterialItem.objects.filter(pk=item_id).update(
             maintenance_due=timezone.localdate() + datetime.timedelta(days=60)
         )
         synchronize(pref.pk)

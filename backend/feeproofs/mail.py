@@ -1,7 +1,7 @@
 """Nachweis per Antwort auf die Erinnerungsmail (über das Postfach des Rechnungseingangs).
 
 Jede Erinnerung trägt eine persönliche Antwortadresse ``<postfach>+nw<Kennung>@<domain>``. Der
-Abruf des Rechnungspostfachs (``billing/incoming_mail.py``) gibt Mails an solche Adressen
+Abruf des Rechnungspostfachs (``incoming/mail.py``) gibt Mails an solche Adressen
 hierher. Die Kennung gehört zu genau einem ``ProofLink`` und damit zu Mitglied, Ermäßigung und
 Beitragsjahr; eine Zuordnung nach Absender ist nicht nötig.
 
@@ -18,10 +18,10 @@ from email.message import EmailMessage
 
 from django.utils import timezone
 
-from billing.incoming_import import safe_name
-from billing.incoming_mail import Result, mailbox_address, spam_flagged
 from core import virenscan
 from core.tenancy import rls_bypass, tenant_context
+from incoming.importer import safe_name
+from incoming.mail import Result, mailbox_address, spam_flagged
 
 from . import services
 from .models import FeeProof, ProofLink
@@ -85,7 +85,7 @@ def process(msg: EmailMessage, addresses: list[str]) -> str | None:
     link = link_for(addresses)
     if link is None:
         if any("+nw" in a for a in addresses):
-            from billing.incoming_mail import find_org_id
+            from incoming.mail import find_org_id
 
             # Ältere Kennungen von Vereinen können mit „nw“ beginnen: Dann ist es die
             # Rechnungsadresse des Vereins, und der Rechnungseingang übernimmt die Mail.

@@ -9,7 +9,7 @@ Rechnungsnummer vor. E-Rechnungen (XRechnung, ZUGFeRD/Factur-X) werden weiter ge
 | Stelle | Was passiert |
 |---|---|
 | Kassenbuch › Neue Ausgabe › **Beleg einlesen (Foto, PDF oder E-Rechnung)** | `POST …/finance/einvoice/` liefert `recognized` und `suggestion`; das Formular füllt nur erkannte Felder, die Datei wird beim Buchen als Beleg angehängt. Nichts wird beim Lesen gespeichert. |
-| Rechnungseingang, gewöhnliche Rechnung (Foto, PDF) | `billing/incoming_import.py` legt den Vorschlag als `data["recognized"]` ab; „Angaben zur Rechnung“ ist damit vorbelegt. Beim Speichern der Angaben entfällt der Vorschlag. |
+| Rechnungseingang, gewöhnliche Rechnung (Foto, PDF) | `incoming/importer.py` legt den Vorschlag als `data["recognized"]` ab; „Angaben zur Rechnung“ ist damit vorbelegt. Beim Speichern der Angaben entfällt der Vorschlag. |
 | Auslagen (Web und Apps), Beleg hochladen | `expenses/services.add_file` speichert den Vorschlag wie die Angaben einer E-Rechnung in `ExpenseFile.einvoice` mit `recognized: true`. Die Kasse sieht „erkannt: …“ am Beleg und einen Prüfhinweis, wenn bei genau einem Beleg der erkannte Betrag von der Summe abweicht. Am Buchungsbeleg landet der Vorschlag nicht. |
 
 ## Ablauf und Grenzen

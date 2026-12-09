@@ -34,6 +34,9 @@ export interface Material {
   lanes?: { facility: string; count: number }[]
   booking_rules?: Partial<import('./bookings.ts').BookingRules>
   access_note?: string
+  /** Gespeicherter Ort der Anlage (Einstellungen › Orte) */
+  place?: number | null
+  place_name?: string
   areas?: StockRow[]
   contents?: StockRow[]
   accessories?: StockRow[]
@@ -41,6 +44,8 @@ export interface Material {
   location_note: string
   condition: 'ready' | 'limited' | 'defective' | 'retired'
   condition_note: string
+  size?: string
+  maintenance_due?: string | null
   version: number
   music_equipment?: { id: number; loaned: boolean; due_date: string | null }
   deleted_at: string | null

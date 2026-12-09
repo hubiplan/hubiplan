@@ -1,13 +1,15 @@
 ---
 key: page.music
 titel: Musik › Auftritte
-modul: music
+modul: performances
 rechte: [music.view]
 routen: [/musik]
 stichworte: [Musik, Auftritt, Besetzung, Einteilung, Gast, Gage, Abrechnung, Programm]
 ---
 
 Hier planst du Auftritte: Besetzung, Programm, Gäste und Abrechnung. Die übrigen Punkte von Musik stehen im Menü: Übersicht, Verfügbarkeiten, Musiker, Proben und Notenausgabe, Notenbestand, Instrumente und Besetzungsvorlagen. Änderungen an vorhandenen Einträgen speichern sich von selbst; Neues legst du mit **Speichern** an.
+
+Auftritte sind ein eigenes Modul. Ein Verein ohne Kapelle, etwa eine Tanzgarde oder Theatergruppe, schaltet unter [Einstellungen › Module](/einstellungen/module) nur **Auftritte** ein; der Menüpunkt heißt dann **Auftritte**, und statt Musikern stehen dort die Mitwirkenden. Proben, Notenausgabe und Notenbestand gehören zum Modul **Musik**.
 
 ## Auftritt anlegen
 

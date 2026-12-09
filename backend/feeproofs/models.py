@@ -281,6 +281,8 @@ class ProofSettings(models.Model):
     organization = models.OneToOneField(
         "organizations.Organization", on_delete=models.CASCADE, related_name="+"
     )
+    # Zusatzfunktion „Beitragsnachweise“ des Moduls Beiträge (access/modules.py EXTRAS)
+    enabled = models.BooleanField(default=True, db_default=True)
     # Nachweise mit grüner Vorprüfung ohne Menschen anerkennen
     auto_accept = models.BooleanField(default=False)
     updated_at = models.DateTimeField(auto_now=True)

@@ -1,15 +1,10 @@
 """E-Rechnungsdateien in die bestehende Aufbewahrung und Prüfexporte einbeziehen."""
 
 from finance.gobd_export import Table, _columns, _stamp
+from incoming.importer import extension
+from incoming.models import IncomingInvoice, IncomingValidation
 
-from .models import (
-    IncomingInvoice,
-    IncomingValidation,
-    InvoiceAdvance,
-    InvoiceArtifact,
-    InvoiceDelivery,
-    InvoiceHybridArtifact,
-)
+from .models import InvoiceAdvance, InvoiceArtifact, InvoiceDelivery, InvoiceHybridArtifact
 
 
 def incoming_for_period(org, start, end):
@@ -84,8 +79,6 @@ def anonymize(org, start, end):
 
 
 def export_table(org, start, end, add_file):
-    from .incoming_import import extension
-
     table = Table(
         "erechnungen.csv",
         "E-Rechnungen",

@@ -150,6 +150,6 @@ def test_range_pagination_and_module_boundary(c, club, ready):
         ).status_code
         == 400
     )
-    club.enabled_modules.remove("music")
+    club.enabled_modules = [m for m in club.enabled_modules if m not in ("music", "performances")]
     club.save()
     assert c.get(f"{base}/performances/overview/").status_code == 404

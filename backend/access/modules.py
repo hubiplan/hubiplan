@@ -113,7 +113,10 @@ MODULES: tuple[Module, ...] = (
         "honors",
         gettext_noop("Würden"),
         "members",
-        gettext_noop("Würden wie König oder Prinz, Regentschaften und Königsliste"),
+        gettext_noop(
+            "Würden wie König oder Prinz, Regentschaften und Königsliste; den König aus dem "
+            "Vogelschießen oder einem Wettbewerb übernehmen"
+        ),
         org_types=("federation", "club"),
         apps=("honors",),
     ),
@@ -166,11 +169,12 @@ MODULES: tuple[Module, ...] = (
     ),
     Module(
         "training",
-        gettext_noop("Training und Anwesenheit"),
+        gettext_noop("Übungsbetrieb"),
         "planning",
         gettext_noop(
-            "Übungsabende und Trainings mit Anwesenheit, Einchecken per QR-Code und Auswertung; "
-            "mit Schießsport auch Schießbuch und Schießnachweis nach § 14 WaffG"
+            "Training, Übungsabende und Proben mit Anwesenheit, Einchecken per QR-Code und einer "
+            "Auswertung für alle Sparten; mit Schießsport auch Schießbuch und Schießnachweis nach "
+            "§ 14 WaffG"
         ),
         requires=("members",),
         org_types=("club",),
@@ -279,10 +283,21 @@ MODULES: tuple[Module, ...] = (
         org_types=("federation", "club"),
     ),
     Module(
+        "performances",
+        gettext_noop("Auftritte"),
+        "life",
+        gettext_noop(
+            "Auftritte mit Anfrage, Vertrag, Besetzung, Gage, Abrechnung und Auszahlung an die "
+            "Mitwirkenden, für Kapellen, Tanzgarden, Spielmannszüge, Chöre und Theatergruppen"
+        ),
+        requires=("events",),
+        org_types=("federation", "club"),
+    ),
+    Module(
         "music",
         gettext_noop("Musik"),
         "life",
-        gettext_noop("Auftritte, Musiker, Proben, Notenausgabe und Besetzung"),
+        gettext_noop("Musiker und Register, Proben, Notenausgabe, Instrumente und Live-Pult"),
         requires=("events", "scores"),
         org_types=("federation", "club"),
     ),
@@ -376,7 +391,7 @@ MODULES: tuple[Module, ...] = (
         "finance",
         gettext_noop("Kassenbuch, Konten, Belege, Abschluss"),
         default=True,
-        apps=("finance",),
+        apps=("finance", "incoming"),
     ),
     Module(
         "tax",
@@ -491,6 +506,13 @@ EXTRAS: tuple[Extra, ...] = (
         "lsb_report_enabled",
     ),
     Extra(
+        "admission",
+        gettext_noop("Online-Aufnahmeantrag"),
+        "members",
+        "enabled",
+        store="admission",
+    ),
+    Extra(
         "photo_approval",
         gettext_noop("Hochgeladene Mitgliederfotos erst nach Freigabe anzeigen"),
         "members",
@@ -531,6 +553,13 @@ EXTRAS: tuple[Extra, ...] = (
     ),
     Extra("reserves", gettext_noop("Rücklagen führen"), "tax", "reserves_enabled"),
     Extra("sepa", gettext_noop("SEPA-Lastschrift"), "billing", "sepa_enabled", store="billing"),
+    Extra(
+        "fee_proofs",
+        gettext_noop("Beitragsnachweise: Ermäßigung nur mit Nachweis"),
+        "billing",
+        "enabled",
+        store="feeproofs",
+    ),
     Extra(
         "vat",
         gettext_noop("Umsatzsteuer auf Rechnungen ausweisen"),
@@ -704,7 +733,7 @@ TEMPLATES: tuple[Template, ...] = (
         "music",
         gettext_noop("Musikverein / Kapelle"),
         "club",
-        add=("music", "scores", "chronicle", "material", "tax"),
+        add=("music", "performances", "scores", "chronicle", "material", "tax"),
         units=(gettext_noop("Register"), gettext_noop("Register"), "n"),
     ),
     Template(
@@ -797,7 +826,7 @@ def templates() -> list[dict]:
 # Rundschreiben, Ausweisen, Ausschreibungen, Belegung, Ehrungen & Jubiläen, Würden,
 # Mitgliederbereich und Social Media als eigene Module; 3 = mit Chronik; 4 = mit Steuern &
 # Gemeinnützigkeit und Zuwendungsbestätigungen; 5 = mit Notenarchiv; 6 = mit Schießsport
-MODULES_SCHEMA = 7
+MODULES_SCHEMA = 8
 
 
 def upgrade_modules(
@@ -847,6 +876,9 @@ def upgrade_modules(
         # Arbeitsstunden waren ein Teil von Beiträgen und Rechnungen
         if has_work_hours and "members" in modules:
             modules.add("workhours")
+    if schema < 8 and "music" in modules:
+        # Auftritte waren ein Teil von Musik
+        modules.add("performances")
     return modules
 
 
@@ -866,6 +898,11 @@ def module_on(org, module_id: str) -> bool:
 def modules_on(org, *module_ids: str) -> bool:
     """Sind alle genannten Module für diese Einheit eingeschaltet?"""
     return all(module_on(org, m) for m in module_ids)
+
+
+def any_module_on(org, *module_ids: str) -> bool:
+    """Ist mindestens eines der genannten Module für diese Einheit eingeschaltet?"""
+    return any(module_on(org, m) for m in module_ids)
 
 
 def active_modules(org) -> set[str]:

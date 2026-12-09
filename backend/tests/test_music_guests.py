@@ -97,7 +97,9 @@ def test_live_access_boundaries(c, guest, change):
             g.musician.membership = make_member(g.org, "Muster", "Mitglied")
             g.musician.save()
         else:
-            g.org.enabled_modules.remove("music")
+            g.org.enabled_modules = [
+                m for m in g.org.enabled_modules if m not in ("music", "performances")
+            ]
             g.org.save()
     assert public(g, token).status_code == 404
     assert public(g, token, "accepted").status_code == 404

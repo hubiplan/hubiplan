@@ -63,4 +63,4 @@ def test_musik_setzt_das_notenarchiv_voraus():
 def test_aeltere_exportdatei_behaelt_den_notenbestand():
     assert "scores" in upgrade_modules(["events", "music"], 4)
     assert "scores" not in upgrade_modules(["events"], 4)
-    assert upgrade_modules(["events", "music"], 5) == {"events", "music"}
+    assert upgrade_modules(["events", "music"], 5) == {"events", "music", "performances"}

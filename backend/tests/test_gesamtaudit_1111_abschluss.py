@@ -82,8 +82,8 @@ def test_vorstand_mit_kasse_braucht_zweite_person(vorstand, kasse, fin, setup, c
 
 
 def test_text_und_partner_festgeschriebener_buchungen(vorstand, fin, setup, club):
-    from billing.models import BusinessPartner
     from core.tenancy import tenant_context
+    from partners.models import BusinessPartner
 
     with tenant_context(club.pk):
         partner = BusinessPartner.objects.create(

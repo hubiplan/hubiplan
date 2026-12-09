@@ -288,7 +288,7 @@ def test_vorpruefung_einzeln():
 
 
 def test_link_und_antwort_per_mail(club, rabatt, anna_portal, settings):  # noqa: F811
-    from billing.incoming_mail import process_message
+    from incoming.mail import process_message
 
     settings.EINVOICE_IMAP_HOST = "imap.example.org"
     settings.EINVOICE_IMAP_ADDRESS = "rechnung@example.org"

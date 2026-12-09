@@ -15,13 +15,12 @@ from django.db.models import Max
 from core.encfields import update_encrypted
 from finance import retention
 from finance.retention import ANON
+from incoming.models import IncomingInvoice, IncomingValidation
 
 from . import einvoice_retention
 from .models import (
     DebitRun,
     Dunning,
-    IncomingInvoice,
-    IncomingValidation,
     Invoice,
     InvoiceAdvance,
     InvoiceArtifact,

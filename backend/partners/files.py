@@ -25,7 +25,7 @@ from letterhead.pdf import LetterDocument, text_styles
 
 from .agreements import greeting, recipient_lines
 from .models import BusinessPartner, PartnerAgreement, PartnerDocument
-from .partners import PartnerAccess
+from .services import PartnerAccess
 
 LETTER_MAX = 5000
 LETTERS_MAX = 500

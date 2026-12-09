@@ -19,4 +19,4 @@ Der Code wechselt alle 30 Sekunden; ein weitergeschicktes Foto hilft also nieman
 
 Aus Beginn und Ende rechnet HUBIplan die Stunden, etwa für die Übungsleiterabrechnung oder einen Zuschussantrag. Gehört das Training zu einer Untereinheit, stehen in der Liste nur deren Mitglieder.
 
-Fehlt der Menüpunkt, ist das Modul „Training“ unter [Einstellungen › Module](/einstellungen/module) aus oder deiner Rolle fehlt das Recht „Training und Anwesenheit“.
+Fehlt der Menüpunkt, ist das Modul „Übungsbetrieb“ unter [Einstellungen › Module](/einstellungen/module) aus oder deiner Rolle fehlt das Recht „Training und Anwesenheit“.

@@ -261,10 +261,10 @@ def test_bezuege_der_aufgaben_sind_angemeldet():
 
 
 def test_anschluesse_am_material_sind_angemeldet():
-    # Fehlte die Musik, ließe sich ausgeliehenes Material löschen und endgültig entfernen
+    # Fehlten die Ausgaben, ließe sich ausgeliehenes Material löschen und endgültig entfernen
     from materials import anschluesse
 
-    assert set(anschluesse._lent) == {"music"}
+    assert set(anschluesse._lent) == {"loans"}
     assert anschluesse.belegung() is not None
 
 

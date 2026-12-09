@@ -140,7 +140,7 @@ def test_read_only_and_module_limits(c, api, club, music):
     assert api(user).get(url).status_code == 200
     assert upload(api(user), url, csv_file()).status_code == 403
     # Ohne Musik bleibt der Import (Modul „Notenarchiv“), ohne Notenarchiv nicht
-    club.enabled_modules.remove("music")
+    club.enabled_modules = [m for m in club.enabled_modules if m not in ("music", "performances")]
     club.save()
     assert c.get(url).status_code == 200
     club.enabled_modules.remove("scores")

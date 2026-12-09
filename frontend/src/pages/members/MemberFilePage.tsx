@@ -1,4 +1,5 @@
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { musicOrPerformancesOn } from '../music/access.ts'
 import { RecordPager } from '../../components/liste/RecordPager.tsx'
 import { isMinor, memberApi } from '../../api/members.ts'
 import { auditChanges, PERM } from '../../api/orgs.ts'
@@ -62,8 +63,7 @@ export function MemberFilePage() {
     (tmx) =>
       (tmx.id !== 'wettbewerbe' || org.modules.includes('competitions')) &&
       (tmx.id !== 'beitraege' || org.modules.includes('billing')) &&
-      (tmx.id !== 'musik' ||
-        (org.modules.includes('music') && org.permissions.includes(PERM.musicView))),
+      (tmx.id !== 'musik' || musicOrPerformancesOn(org)),
   )
   const tab: Tab = tabs.find((tmx) => tmx.id === params.get('bereich'))?.id ?? 'stammdaten'
   const canEdit = org.permissions.includes(PERM.membersEdit)

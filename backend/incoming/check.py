@@ -24,7 +24,8 @@ from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext
 
-from . import einvoice_validator
+from finance import einvoice_validator
+
 from .models import IncomingInvoice
 
 log = logging.getLogger(__name__)

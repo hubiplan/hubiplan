@@ -149,7 +149,9 @@ def test_ineligible_assignments_do_not_send(notices, condition):
     n = notices
     with tenant_context(n.org.pk):
         if condition == "disabled":
-            n.org.enabled_modules.remove("music")
+            n.org.enabled_modules = [
+                m for m in n.org.enabled_modules if m not in ("music", "performances")
+            ]
             n.org.save()
         elif condition == "inactive":
             n.musician.active = False

@@ -19,4 +19,4 @@ The code changes every 30 seconds, so a forwarded photo is no help to anyone who
 
 HUBIplan calculates the hours from start and end, for example for the coaches’ statement or a grant application. If the training belongs to a sub-unit, the list only contains its members.
 
-If the menu item is missing, the module “Training” is switched off under [Settings › Modules](/einstellungen/module) or your role lacks the permission “Training and attendance”.
+If the menu item is missing, the module “Practice and rehearsals” is switched off under [Settings › Modules](/einstellungen/module) or your role lacks the permission “Training and attendance”.

@@ -85,8 +85,8 @@ def test_einzeln_ueberspringt_zweiten_lauf():
 
 
 def test_langlaeufer_sind_gesperrt():
-    from billing.tasks import check_incoming_all
     from events.tasks import sync_external_calendars
+    from incoming.tasks import check_incoming_all
     from peering.tasks import deliver_due, sync_all
 
     for task in (check_incoming_all, sync_external_calendars, sync_all, deliver_due):
@@ -132,7 +132,7 @@ def test_postfach_zeitgrenze_markiert_mail_nicht_als_gelesen(settings):
     fake = _FakeImap()
     with (
         mock.patch("circulars.inbound.imaplib.IMAP4_SSL", return_value=fake),
-        mock.patch("billing.incoming_mail.addressed_here", return_value=False),
+        mock.patch("incoming.mail.addressed_here", return_value=False),
         mock.patch.object(inbound, "process_message", side_effect=SoftTimeLimitExceeded()),
         pytest.raises(SoftTimeLimitExceeded),
     ):

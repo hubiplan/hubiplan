@@ -10,10 +10,11 @@
 - ``Payment``: Zahlungseingang, erzeugt eine Einnahme-Buchung in der Kasse.
 """
 
+from partners.models import partner_document_path  # noqa: F401 (ältere Migrationen)
+
 from .debit import DebitItem, DebitRun, Mandate
 from .dunning import Dunning, DunningLevel, dunning_pdf_path
 from .households import HouseholdFeeRule, HouseholdPayer
-from .incoming import IncomingInvoice, IncomingMail, IncomingMailbox, IncomingValidation
 from .invoices import (
     Invoice,
     InvoiceAdvance,
@@ -25,15 +26,6 @@ from .invoices import (
     electronic_file_path,
     hybrid_file_path,
     invoice_pdf_path,
-)
-from .partners import (
-    BusinessPartner,
-    PartnerAgreement,
-    PartnerContact,
-    PartnerDocument,
-    PartnerField,
-    PartnerFieldValue,
-    partner_document_path,
 )
 from .settings import (
     PERIODS_PER_YEAR,
@@ -52,7 +44,6 @@ from .settings import (
 __all__ = [
     "AgeRate",
     "BillingSettings",
-    "BusinessPartner",
     "DebitItem",
     "DebitRun",
     "Dunning",
@@ -61,10 +52,6 @@ __all__ = [
     "FeeRun",
     "HouseholdFeeRule",
     "HouseholdPayer",
-    "IncomingInvoice",
-    "IncomingMail",
-    "IncomingMailbox",
-    "IncomingValidation",
     "Invoice",
     "InvoiceAdvance",
     "InvoiceArtifact",
@@ -74,11 +61,6 @@ __all__ = [
     "Mandate",
     "PERIODS_PER_YEAR",
     "PRO_RATA_MONTHS",
-    "PartnerAgreement",
-    "PartnerContact",
-    "PartnerDocument",
-    "PartnerField",
-    "PartnerFieldValue",
     "Payment",
     "ProRata",
     "Rhythm",
@@ -89,5 +71,4 @@ __all__ = [
     "electronic_file_path",
     "hybrid_file_path",
     "invoice_pdf_path",
-    "partner_document_path",
 ]

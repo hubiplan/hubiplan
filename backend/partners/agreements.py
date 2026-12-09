@@ -38,7 +38,7 @@ from letterhead.pdf import LetterDocument, text_styles
 from todos.models import Todo
 
 from .models import BusinessPartner, PartnerAgreement
-from .partners import PartnerAccess
+from .services import PartnerAccess
 
 THANKS_MAX = 3000
 

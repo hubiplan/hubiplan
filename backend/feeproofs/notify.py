@@ -23,9 +23,9 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
-from billing.incoming_mail import mailbox_address
 from core.i18n import date_text, language_of_org
 from core.tenancy import rls_bypass, tenant_context
+from incoming.mail import mailbox_address
 from members.models import Membership
 from members.services import email_of
 from organizations.addresses import base_url

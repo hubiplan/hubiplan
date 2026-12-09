@@ -200,7 +200,7 @@ class StaffingView(OrgScopedMixin, APIView):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if not module_on(self.org, "music"):
+        if not module_on(self.org, "performances"):
             raise NotFound()
 
     def performance(self, pk, lock=False):

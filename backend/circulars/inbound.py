@@ -45,7 +45,6 @@ from rest_framework import serializers
 from access.catalog import CIRCULARS_EDIT
 from access.models import RoleAssignment
 from access.permissions import permissions_in
-from billing import incoming_mail as invoice_mail
 from core import virenscan
 from core.einzeln import lock
 from core.files import delete_on_commit
@@ -53,6 +52,7 @@ from core.imap import size_of
 from core.mailherkunft import dmarc_failed, dmarc_passed, from_address
 from core.tenancy import rls_bypass
 from events import imip
+from incoming import mail as invoice_mail
 from memberaccess.models import PortalAccess
 from memberaccess.services import department_contexts
 from organizations import decoys

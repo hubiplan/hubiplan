@@ -1,7 +1,6 @@
 """Orte: Liste, speichern, ändern, archivieren, löschen und Vorschläge."""
 
 import datetime
-from collections import Counter
 
 from django.db import transaction
 from django.shortcuts import get_object_or_404
@@ -12,12 +11,9 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.log import diff, record, snapshot
-from competitions.models import Competition
 from core.versioning import lock_and_check
-from events.models import Event
-from helpers.models import Duty
 
-from . import access
+from . import access, usage
 from .models import Place, join_name
 
 # Vorschläge: Orte, die in dieser Zeit mindestens so oft vorkamen
@@ -134,6 +130,17 @@ def place_data(place: Place, scope: access.Scope) -> dict:
     data["own"] = own
     data["owner"] = None if own else place.organization.name
     data["can_edit"] = own and scope.can_manage
+    # Räume und Anlagen an diesem Ort (belegbar, mit Bahnen und Kapazität)
+    data["facilities"] = sorted(
+        (
+            {"id": f.pk, "title": f.title}
+            for f in place.facilities.all()
+            if f.deleted_at is None
+            and f.organization_id == scope.org.pk
+            and scope.department_id in (None, f.department_id)
+        ),
+        key=lambda f: f["title"].lower(),
+    )
     return data
 
 
@@ -148,8 +155,10 @@ class Base(APIView):
         ids = [org.pk]
         if org.parent_id and org.parent and org.parent.type == "federation":
             ids.append(org.parent_id)
-        return Place.objects.filter(organization_id__in=ids).select_related(
-            "organization", "parent"
+        return (
+            Place.objects.filter(organization_id__in=ids)
+            .select_related("organization", "parent")
+            .prefetch_related("facilities")
         )
 
     def own(self, pk: int) -> Place:
@@ -209,38 +218,9 @@ class DetailView(Base):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-def used_places(org, since: datetime.datetime) -> Counter:
-    """Wie oft Ort und Anschrift zuletzt eingetippt wurden (Termine, Wettbewerbe, Dienste)."""
-
-    seen: Counter = Counter()
-    events = (
-        Event.objects.filter(organization=org, starts_at__gte=since)
-        .exclude(location="")
-        .filter(remote_uid="")
-        .values_list("location", "address")
-    )
-    for location, address in events:
-        seen[(location.strip(), (address or "").strip())] += 1
-    comps = (
-        Competition.objects.filter(organization=org, date__gte=since.date())
-        .exclude(location="")
-        .values_list("location", flat=True)
-    )
-    for location in comps:
-        seen[(location.strip(), "")] += 1
-    duties = (
-        Duty.objects.filter(organization=org, plan__created_at__gte=since)
-        .exclude(location="")
-        .values_list("location", flat=True)
-    )
-    for location in duties:
-        seen[(location.strip(), "")] += 1
-    return seen
-
-
 def suggestions(org) -> list[dict]:
     since = timezone.now() - datetime.timedelta(days=365 * SUGGEST_YEARS)
-    seen = used_places(org, since)
+    seen = usage.used(org, since)
     # Gleicher Name mit und ohne Anschrift: einmal, mit der häufigsten Anschrift
     by_name: dict[str, dict] = {}
     for (name, address), count in seen.most_common():

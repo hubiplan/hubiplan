@@ -1,7 +1,7 @@
 ---
 key: page.music_availability
 titel: Music › Availability
-modul: music
+modul: performances
 rechte: [music.view]
 routen: [/musik/verfuegbarkeit]
 stichworte: [Absence, holiday, conflict, overlap]

@@ -70,7 +70,7 @@ class FeeTemplateViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if not modules_on(self.org, "music", "finance"):
+        if not modules_on(self.org, "performances", "finance"):
             raise NotFound()
         if "music.view" not in self.org_permissions:
             raise PermissionDenied()
@@ -198,7 +198,7 @@ class SettlementView(OrgScopedMixin, APIView):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if not modules_on(self.org, "music", "finance", "events"):
+        if not modules_on(self.org, "performances", "finance", "events"):
             raise NotFound()
         if not {"music.view", "events.view"} <= self.org_permissions:
             raise PermissionDenied()

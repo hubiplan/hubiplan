@@ -13,6 +13,6 @@ Zur Wahl stehen nur die Module, die die Plattform-Verwaltung freigegeben hat; an
 
 ## Im Einzelnen
 
-Unter einem eingeschalteten Modul stehen seine Zusatzfunktionen, etwa das Zählprotokoll in der Kasse, SEPA-Lastschrift bei Beiträgen und Rechnungen Rücklagen bei Steuern & Gemeinnützigkeit, Umsatzsteuer auf Rechnungen, Fahrtkosten und Vorschüsse bei Auslagen oder die Kündigung im Mitgliederbereich. So seht ihr an einer Stelle, was eingeschaltet ist. Es sind dieselben Schalter wie in der Einrichtung des Moduls, die ihr über das Menü des Moduls erreicht, etwa Finanzen › Einrichtung. Module, die auf einem anderen aufbauen, stehen eingerückt darunter, etwa Auslagen erstatten unter Kasse.
+Unter einem eingeschalteten Modul stehen seine Zusatzfunktionen, etwa das Zählprotokoll in der Kasse, SEPA-Lastschrift bei Beiträgen und Rechnungen Rücklagen bei Steuern & Gemeinnützigkeit, Umsatzsteuer auf Rechnungen, Fahrtkosten und Vorschüsse bei Auslagen, die Kündigung im Mitgliederbereich, der Online-Aufnahmeantrag bei Mitglieder oder die Beitragsnachweise bei Beiträgen und Rechnungen. So seht ihr an einer Stelle, was eingeschaltet ist. Es sind dieselben Schalter wie in der Einrichtung des Moduls, die ihr über das Menü des Moduls erreicht, etwa Finanzen › Einrichtung. Module, die auf einem anderen aufbauen, stehen eingerückt darunter, etwa Auslagen erstatten unter Kasse.
 
 Ändern darf, wer das Recht „Einstellungen bearbeiten“ hat.

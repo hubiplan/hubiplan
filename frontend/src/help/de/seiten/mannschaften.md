@@ -29,7 +29,7 @@ Betreuern sowie die Trainingszeiten.
 
 Mit **Neue Mannschaft** gibst du Bezeichnung, Sportart, Liga oder Spielklasse, Altersklasse und
 die Saison an. Für Jugendmannschaften trägst du die Jahrgänge ein, zum Beispiel 2014 bis 2015.
-Ist das Modul „Training und Anwesenheit“ an, wählst du die Trainingsgruppen, in denen die
+Ist das Modul „Übungsbetrieb“ an, wählst du die Trainingsgruppen, in denen die
 Mannschaft trainiert. Anwesenheit und Übungsleiterstunden laufen dort weiter.
 
 ## Kader

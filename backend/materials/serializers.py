@@ -7,6 +7,7 @@ from rest_framework import serializers
 from access.modules import module_on
 from events.recurrence import is_rule_start, occurrences
 from organizations import facts
+from places import services as places
 
 from . import access, anschluesse
 from .models import FACILITY_TYPES, OWNERSHIP
@@ -51,9 +52,14 @@ class ItemInput(serializers.Serializer):
     )
     lanes = LaneInput(many=True, required=False)
     access_note = serializers.CharField(max_length=500, allow_blank=True, required=False)
+    # Gespeicherter Ort der Anlage (Einstellungen › Orte)
+    place = serializers.IntegerField(min_value=1, allow_null=True, required=False)
     booking_rules = serializers.DictField(required=False)
+    # Ausstattung zur Ausgabe (F4): Größe oder Ausführung, nächste Wartung
+    size = serializers.CharField(max_length=100, allow_blank=True, required=False)
+    maintenance_due = serializers.DateField(allow_null=True, required=False)
 
-    FACILITY_ONLY = ("facility_type", "ownership", "capacity", "lanes", "access_note")
+    FACILITY_ONLY = ("facility_type", "ownership", "capacity", "lanes", "access_note", "place")
 
     def validate(self, data):
         item = self.context.get("item")
@@ -89,6 +95,8 @@ class ItemInput(serializers.Serializer):
         if "belongs_to" in data and data["belongs_to"]:
             raise serializers.ValidationError({"belongs_to": _("Ungültige Auswahl.")})
         data.pop("belongs_to", None)
+        if "place" in data:
+            data["place_id"] = self._ort(data.pop("place"))
         if not item:
             data.setdefault("facility_type", "other")
         facility_type = data.get("facility_type", item.facility_type if item else "other")
@@ -101,6 +109,14 @@ class ItemInput(serializers.Serializer):
                     {"lanes": _("Jede Disziplin bitte nur einmal angeben.")}
                 )
             data["lanes"] = [dict(row) for row in data["lanes"]]
+
+    def _ort(self, place_id) -> int | None:
+        if place_id is None:
+            return None
+        scope = self.context["scope"]
+        if not places.visible(scope.org.pk).filter(pk=place_id).exists():
+            raise serializers.ValidationError({"place": _("Diesen Ort gibt es nicht.")})
+        return place_id
 
     def _pruefe_material(self, data, item, scope) -> None:
         """Material: Verwendungszweck oder Termin, auf Wunsch Teil einer Infrastruktur"""
@@ -335,6 +351,8 @@ def item_data(item, user, scope, *, detail=False):
         "location_note": item.location_note,
         "condition": item.condition,
         "condition_note": item.condition_note,
+        "size": item.size,
+        "maintenance_due": item.maintenance_due,
         "version": item.version,
         "deleted_at": item.deleted_at,
         "location_review": location_review,
@@ -351,13 +369,15 @@ def item_data(item, user, scope, *, detail=False):
                 "capacity": item.capacity,
                 "lanes": item.lanes,
                 "access_note": item.access_note,
+                "place": item.place_id,
+                "place_name": item.place.full_name if item.place_id else "",
             }
         )
     if detail:
         if module_on(scope.org, "music") and "music.view" in scope.permissions:
             equipment = getattr(item, "music_equipment", None)
             if equipment:
-                loan = equipment.loans.filter(returned_at=None).first()
+                loan = item.loans.filter(returned_at=None).first()
                 data["music_equipment"] = {
                     "id": equipment.pk,
                     "loaned": bool(loan),

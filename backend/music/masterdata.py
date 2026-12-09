@@ -87,7 +87,10 @@ class PerformanceKindSerializer(ScopedSerializer):
 
 
 class NamedViewSet(MusicViewSet):
+    """Uniformen und Auftrittsarten gehören zum Modul „Auftritte“."""
+
     http_method_names = [*MusicViewSet.http_method_names, "delete"]
+    modules = ("performances",)
 
     def perform_create(self, serializer):
         try:
@@ -149,7 +152,7 @@ class UniformImageView(OrgScopedMixin, APIView):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if not module_on(self.org, "music"):
+        if not module_on(self.org, "performances"):
             raise NotFound()
 
     def uniform(self, pk, lock=False):
@@ -197,7 +200,7 @@ class OwnUniformImage(APIView):
     def get(self, request, access_id, pk):
 
         access = _portal_access(request.user, access_id)
-        if not module_on(access.organization, "music"):
+        if not module_on(access.organization, "performances"):
             raise NotFound()
         with tenant_context(access.organization_id, request.user.pk):
             assigned = Assignment.objects.filter(

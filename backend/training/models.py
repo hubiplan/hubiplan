@@ -32,6 +32,8 @@ class Kind(models.TextChoices):
     PRACTICE = "practice", _("Übungsabend")
     TRAINING = "training", _("Training")
     COMPETITION = "competition", _("Wettkampf")
+    # Übungsbetrieb (F3): Musikproben zählen wie Training für Anwesenheit und Auswertung
+    REHEARSAL = "rehearsal", _("Probe")
     OTHER = "other", _("Sonstiges")
 
 

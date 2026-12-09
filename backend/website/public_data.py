@@ -128,7 +128,7 @@ def _site_events(site: SiteView, unit_slug: str | None):
 
 
 def _performance_kind(event) -> str | None:
-    if not module_on(event.organization, "music"):
+    if not module_on(event.organization, "performances"):
         return None
     try:
         performance = event.performance

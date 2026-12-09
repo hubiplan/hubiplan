@@ -258,7 +258,7 @@ def test_self_absences_are_scoped_and_idempotent(api, c, club, staffing):
     give_role(reader, club, permissions=["music.view"], name="Abwesenheiten lesen")
     assert api(reader).get(base + "/absences/").status_code == 200
     assert api(reader).delete(f"{base}/absences/{foreign.pk}/").status_code == 403
-    club.enabled_modules.remove("music")
+    club.enabled_modules = [m for m in club.enabled_modules if m not in ("music", "performances")]
     club.save()
     assert client.get(url).json()["enabled"] is False
     assert c.get(base + "/absences/").status_code == 404

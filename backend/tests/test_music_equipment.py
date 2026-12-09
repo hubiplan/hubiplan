@@ -8,8 +8,8 @@ from django.db import connection
 from django.utils import timezone
 
 from core.tenancy import tenant_context
-from materials.models import MaterialItem
-from music.models import Equipment, EquipmentLoan, EquipmentMaintenance
+from materials.models import MaterialItem, MaterialLoan, MaterialMaintenance
+from music.models import Equipment
 from tests.vorrat.music import JSON, c, club, music  # noqa: F401
 from tests.vorrat.music_equipment import (
     equipment,  # noqa: F401
@@ -26,17 +26,17 @@ pytestmark = pytest.mark.django_db
 
 def test_inventory_guest_custody_return_maintenance_and_history(c, equipment):
     e = equipment
-    identifier = register(c, e)
+    register(c, e)
     assert issue(c, e).status_code == 200
     assert issue(c, e).status_code == 400
     with tenant_context(e.org.pk):
         item = MaterialItem.objects.get(pk=e.item["id"])
         assert item.location_kind == "unknown" and item.member_id is None and item.address == {}
-        loan = EquipmentLoan.objects.get(equipment_id=identifier)
+        loan = MaterialLoan.objects.get(item_id=e.item["id"])
         assert loan.issue_condition == "ready"
         with connection.cursor() as cursor:
             cursor.execute(
-                "SELECT location_before FROM music_equipmentloan WHERE id = %s", [loan.pk]
+                "SELECT location_before FROM materials_materialloan WHERE id = %s", [loan.pk]
             )
             raw = cursor.fetchone()[0]
             assert "enc1" in str(raw) and "Musterweg" not in str(raw)
@@ -91,8 +91,9 @@ def test_inventory_guest_custody_return_maintenance_and_history(c, equipment):
     )
     assert issue(c, e).status_code == 200
     with tenant_context(e.org.pk):
-        assert EquipmentMaintenance.objects.get(equipment_id=identifier).note == "Ventil repariert"
-        assert Equipment.objects.get(pk=identifier).maintenance_due == datetime.date(2027, 12, 1)
+        assert MaterialMaintenance.objects.get(item_id=e.item["id"]).note == "Ventil repariert"
+        item.refresh_from_db()
+        assert item.maintenance_due == datetime.date(2027, 12, 1)
 
 
 def test_member_custody_uses_inventory_member_rights(c, api, equipment):
@@ -124,7 +125,7 @@ def test_retries_and_versions(c, equipment):
     assert issue(c, e, key=key, version=version).status_code == 200
     assert post(c, e, "profile", version=version, kind="uniform").status_code == 409
     with tenant_context(e.org.pk):
-        assert EquipmentLoan.objects.filter(equipment__item_id=e.item["id"]).count() == 1
+        assert MaterialLoan.objects.filter(item_id=e.item["id"]).count() == 1
 
 
 def test_permission_module_tenant_and_deleted_scopes(c, api, equipment, orgs):
@@ -206,7 +207,9 @@ def test_inventory_trash_purges_closed_equipment_but_keeps_open_custody(c, equip
     purge_deleted.run()
     with tenant_context(e.org.pk):
         assert MaterialItem.objects.filter(pk=e.item["id"]).exists()
-        EquipmentLoan.objects.filter(equipment_id=identifier).update(returned_at=timezone.now())
+        MaterialLoan.objects.filter(item__music_equipment=identifier).update(
+            returned_at=timezone.now()
+        )
     purge_deleted.run()
     with tenant_context(e.org.pk):
         assert not MaterialItem.objects.filter(pk=e.item["id"]).exists()

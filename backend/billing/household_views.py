@@ -20,8 +20,9 @@ from audit.log import diff, record, snapshot
 from core.versioning import lock_and_check
 from members.models import Household, Membership
 from organizations.models import Organization
+from partners.models import BusinessPartner
 
-from .models import BusinessPartner, HouseholdFeeRule, HouseholdPayer, Mandate
+from .models import HouseholdFeeRule, HouseholdPayer, Mandate
 from .serializers import MandateSerializer
 from .views import BillingMixin
 

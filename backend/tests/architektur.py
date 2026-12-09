@@ -104,11 +104,18 @@ FACHMODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "Vorgänge",
         (
+            # Orte sind Grundlage: Termine, Anlagen, Heimspielstätten und Wettbewerbe zeigen
+            # darauf; was eingetippt wurde, melden diese Bereiche an (places/usage.py)
+            "places",
             "exchange",
             "events",
             "finance",
             "changes",
             "todos",
+            # Stammdaten wie Orte, ohne eigenes Modul; Kasse, Rechnungen und Musik verweisen darauf
+            "partners",
+            # Rechnungseingang: Kreditorenseite der Kasse, Partner als Rechnungssteller
+            "incoming",
             "cards",
             "billing",
             # bezahlt Rechnungen beim Anbieter des Vereins und bucht die Zahlung
@@ -135,8 +142,6 @@ FACHMODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
             # Mannschaften trainieren in Trainingsgruppen und spielen an Terminen
             "teams",
             "surveys",
-            # Orte sammeln, was Termine, Wettbewerbe und Dienste als Ort nennen
-            "places",
         ),
     ),
     # Sichten über viele Bereiche: Startseite, Webseite, Mitgliederbereich, Verbund, App,

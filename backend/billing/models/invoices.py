@@ -86,7 +86,7 @@ class Invoice(Versioned):
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT)
     recipient_kind = models.CharField(max_length=12, choices=Recipient.choices)
     partner = models.ForeignKey(
-        "billing.BusinessPartner",
+        "partners.BusinessPartner",
         on_delete=models.PROTECT,
         null=True,
         blank=True,

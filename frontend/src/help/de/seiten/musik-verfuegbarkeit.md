@@ -1,7 +1,7 @@
 ---
 key: page.music_availability
 titel: Musik › Verfügbarkeiten
-modul: music
+modul: performances
 rechte: [music.view]
 routen: [/musik/verfuegbarkeit]
 stichworte: [Abwesenheit, Urlaub, Konflikt, Terminüberschneidung]

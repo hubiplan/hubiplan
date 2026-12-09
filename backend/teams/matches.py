@@ -157,6 +157,20 @@ def _apply(match: Match, event: Event, data, *, partial: bool) -> set[str]:
     return changed
 
 
+def at_home_venue(event: Event, venue) -> None:
+    """Ort des Heimspiels: der Ort der Heimspielstätte (Name, Anschrift, Anfahrt), sonst ihr
+    Name. So zeigen Spieltermin und Belegung der Halle auf denselben Ort."""
+    place = venue.place if venue.place_id else None
+    if place is None:
+        event.location = venue.title[:200]
+        return
+    pick = place.effective()
+    event.location = pick["name"][:200]
+    event.address = pick["address"][:300]
+    event.directions = pick["directions"][:1000]
+    event.latitude, event.longitude = pick["latitude"], pick["longitude"]
+
+
 @transaction.atomic
 def create_match(team: Team, user, data) -> Match:
     event = Event(
@@ -168,7 +182,7 @@ def create_match(team: Team, user, data) -> Match:
     match = Match(organization=team.organization, team=team, created_by=user)
     _apply(match, event, data, partial=False)
     if match.venue == Match.Venue.HOME and not event.location and team.home_venue_id:
-        event.location = team.home_venue.title[:200]
+        at_home_venue(event, team.home_venue)
     event.save()
     match.event = event
     match.save()

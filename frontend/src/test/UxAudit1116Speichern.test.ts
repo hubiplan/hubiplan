@@ -58,6 +58,7 @@ const WITH_BUTTON: Record<string, string> = {
   'pages/materials/ItemForm.tsx': 'Neuanlage',
   'pages/music/AvailabilityPage.tsx': 'Rückmeldung der Verfügbarkeit',
   'pages/music/EnsembleTemplatesPage.tsx': 'Neuanlage',
+  'pages/materials/LoanCard.tsx': 'Ausgabe, Rückgabe, Wartung (folgenreich, mit Rückgabefrist)',
   'pages/music/EquipmentPage.tsx': 'Ausgabe, Rückgabe, Wartung',
   'pages/music/RowEditor.tsx': 'Neuanlage',
   'pages/music/RehearsalProgramEditor.tsx': 'Probenprogramm (Termin oder Serie)',

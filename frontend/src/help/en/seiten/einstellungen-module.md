@@ -13,6 +13,6 @@ You can only choose from the modules the platform administration has released; o
 
 ## In detail
 
-Below a switched-on module you find its add-on features, such as the cash count in the cash book, SEPA direct debit for fees and invoices, reserves for tax & charitable status, VAT on invoices, travel costs and advances for expense claims, or cancellation in the member area. So you see in one place what is switched on. They are the same switches as in the module’s setup, which you reach through the module’s menu, such as Finances › Setup. Modules that build on another one are indented below it, such as expense claims under cash book.
+Below a switched-on module you find its add-on features, such as the cash count in the cash book, SEPA direct debit for fees and invoices, reserves for tax & charitable status, VAT on invoices, travel costs and advances for expense claims, cancellation in the member area, the online membership application for members or fee proofs for fees and invoices. So you see in one place what is switched on. They are the same switches as in the module’s setup, which you reach through the module’s menu, such as Finances › Setup. Modules that build on another one are indented below it, such as expense claims under cash book.
 
 Anyone with the right to edit settings may change this.

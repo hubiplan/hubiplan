@@ -12,13 +12,18 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from audit.log import record
+from core import idempotency
 from core.csvsafe import safe_csv_cell
 from documents.responses import file_response
 from documents.services import check_budget
 from todos.access import can_edit
 
-from . import access, anschluesse, services
+from . import access, anschluesse, loans, services
 from .serializers import EventInput, ItemInput, effective_links, item_data
+
+# Ausgabe, Rücknahme und Wartung lassen sich nicht rückgängig machen (eigener Verlauf)
+NO_UNDO = ("music_", "loan_")
 
 
 class Base(APIView):
@@ -317,7 +322,7 @@ class HistoryView(Base):
                     "at": r.created_at,
                     "action": r.action,
                     "actor": str(r.actor) if r.actor else "",
-                    "can_undo": not r.action.startswith("music_")
+                    "can_undo": not r.action.startswith(NO_UNDO)
                     and r == revisions[0]
                     and bool(r.data)
                     and r.actor_id == request.user.pk,
@@ -334,7 +339,7 @@ class HistoryView(Base):
         revision = item.revisions.first()
         if (
             not revision
-            or revision.action.startswith("music_")
+            or revision.action.startswith(NO_UNDO)
             or revision.pk != request.data.get("revision")
             or revision.actor_id != request.user.pk
             or not revision.data
@@ -392,3 +397,51 @@ class DocumentView(Base):
         if not version:
             raise NotFound()
         return file_response(request, version)
+
+
+class LoanView(Base):
+    """Ausgabe an Mitglieder und Wartung eines Materials (Prüfung der Modularisierung, F4)."""
+
+    def get(self, request, pk, **kwargs):
+        item = self.item(pk)
+        area = access.AREAS[self.scope.kind][1]
+        return Response(
+            loans.loan_rows(
+                item,
+                include_location=f"{area}.edit" in self.scope.permissions,
+                names="members.view" in self.scope.permissions,
+            )
+        )
+
+    @transaction.atomic
+    def post(self, request, pk, **kwargs):
+        action = serializers.ChoiceField(choices=["issue", "return", "maintenance"]).run_validation(
+            request.data.get("action")
+        )
+        key = idempotency.claim(request, f"materials.loan.{pk}", required=True)
+        if key.done:
+            return Response(key.result)
+        item = self.item(pk, lock=True)
+        services.expected(item, request.data.get("version"))
+        before = services.snapshot(item)
+        if action == "issue":
+            row = loans.issue(
+                request.user,
+                self.scope,
+                item,
+                member_id=serializers.IntegerField(min_value=1, allow_null=True).run_validation(
+                    request.data.get("member")
+                ),
+                name=request.data.get("name", ""),
+                due_date=request.data.get("due_date"),
+                note=request.data.get("note", ""),
+            )
+        elif action == "return":
+            row = loans.take_back(request.user, self.scope, item, request.data)
+        else:
+            row = loans.maintain(request.user, item, request.data)
+        services.changed(item, request.user, before, "loan_" + action)
+        record(item.organization, request.user, "update", row, {"Ausgabe": [None, action]})
+        result = {"id": row.pk, "version": item.version}
+        key.remember(result)
+        return Response(result)

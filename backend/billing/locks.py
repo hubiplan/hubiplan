@@ -5,6 +5,7 @@ Buchungen zu freigegebenen Eingangsrechnungen bleiben, wie sie sind (GoBD). Ange
 from __future__ import annotations
 
 from changes import tracking
+from incoming.models import IncomingInvoice
 
 LOCKED_INVOICE = "Betrifft eine festgeschriebene Rechnung."
 
@@ -27,8 +28,6 @@ def invoice_line(values: dict) -> str:
 
 
 def booking(booking_id: int) -> str:
-    from .models import IncomingInvoice
-
     if IncomingInvoice._base_manager.filter(booking_id=booking_id).exists():
         return "Die Buchung ist einer freigegebenen Eingangsrechnung zugeordnet."
     return ""

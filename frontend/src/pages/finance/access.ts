@@ -85,7 +85,7 @@ export function financeAccess(org: OrgSummary | null): FinanceAccess {
     reserves: finance && !!org.reserves_enabled,
     grants: finance && org.modules.includes('grants'),
     tax: finance && org.modules.includes('tax'),
-    payouts: finance && org.modules.includes('music') && has(PERM.eventsView),
+    payouts: finance && org.modules.includes('performances') && has(PERM.eventsView),
     expenses,
     expensesEdit: expenses && has(PERM.expensesEdit),
     expensesPay: expenses && has(PERM.expensesEdit) && has(PERM.financeEdit),

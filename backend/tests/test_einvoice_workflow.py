@@ -13,17 +13,14 @@ import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import timezone
 
-from billing import einvoice_validator, einvoice_xml
-from billing.incoming_check import check_org
-from billing.models import (
-    BusinessPartner,
-    IncomingInvoice,
-    IncomingValidation,
-    Invoice,
-    InvoiceArtifact,
-)
+from billing import einvoice_xml
+from billing.models import Invoice, InvoiceArtifact
 from core.tenancy import tenant_context
+from finance import einvoice_validator
 from finance.models import Booking, Receipt, YearClosing
+from incoming.check import check_org
+from incoming.models import IncomingInvoice, IncomingValidation
+from partners.models import BusinessPartner
 from tests.vorrat.e_rechnung import zugferd_pdf
 from tests.vorrat.einvoice_workflow import (
     draft,

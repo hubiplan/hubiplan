@@ -45,3 +45,12 @@ its links; resolve open tasks and future uses first.
 If the facilities module is enabled, the location can also be **In a facility**, for example
 the clubhouse cellar. Use **Belongs to** to link an item to a facility, for example a key kept
 by a member.
+
+## Issue and maintenance
+
+Any material can be issued to a member, for example a uniform jacket, shirt, instrument or key.
+In the **Issue and maintenance** card choose **Issue**, search for the member (or, for a guest,
+just enter a name) and set the return date. The location changes to the member. **Take back**
+restores the previous location and records the condition. **Record maintenance** stores the
+date, condition, note and next due date. Size or model is kept under **Edit**. Issued material
+cannot be deleted; issues and maintenance are not undone through the history.

@@ -13,8 +13,9 @@ export const liste: (PlaceList)[] = [
     "address": "",
     "can_edit": true,
     "directions": "",
+    "facilities": [],
     "full_name": "Alte Turnhalle",
-    "id": 9,
+    "id": 12,
     "is_active": false,
     "latitude": null,
     "longitude": null,
@@ -32,23 +33,75 @@ export const liste: (PlaceList)[] = [
     "version": 2
    },
    {
-    "address": "Am Schützenplatz 3, 12345 Musterstadt",
+    "address": "Am Markt 3, 12345 Musterstadt",
     "can_edit": true,
     "directions": "Parkplätze hinter dem Haus",
-    "full_name": "Schützenhaus",
-    "id": 7,
+    "facilities": [],
+    "full_name": "Bürgerhaus",
+    "id": 10,
     "is_active": true,
     "latitude": 51.2,
     "longitude": 6.7,
+    "name": "Bürgerhaus",
+    "own": true,
+    "owner": null,
+    "parent": null,
+    "pick": {
+     "address": "Am Markt 3, 12345 Musterstadt",
+     "directions": "Parkplätze hinter dem Haus",
+     "latitude": 51.2,
+     "longitude": 6.7,
+     "name": "Bürgerhaus"
+    },
+    "version": 1
+   },
+   {
+    "address": "",
+    "can_edit": true,
+    "directions": "",
+    "facilities": [],
+    "full_name": "Bürgerhaus, Schießstand",
+    "id": 11,
+    "is_active": true,
+    "latitude": null,
+    "longitude": null,
+    "name": "Schießstand",
+    "own": true,
+    "owner": null,
+    "parent": 10,
+    "pick": {
+     "address": "Am Markt 3, 12345 Musterstadt",
+     "directions": "Parkplätze hinter dem Haus",
+     "latitude": 51.2,
+     "longitude": 6.7,
+     "name": "Bürgerhaus, Schießstand"
+    },
+    "version": 1
+   },
+   {
+    "address": "Am Schützenplatz 3, 12345 Musterstadt",
+    "can_edit": true,
+    "directions": "",
+    "facilities": [
+     {
+      "id": 25,
+      "title": "Schützenhaus"
+     }
+    ],
+    "full_name": "Schützenhaus",
+    "id": 7,
+    "is_active": true,
+    "latitude": null,
+    "longitude": null,
     "name": "Schützenhaus",
     "own": true,
     "owner": null,
     "parent": null,
     "pick": {
      "address": "Am Schützenplatz 3, 12345 Musterstadt",
-     "directions": "Parkplätze hinter dem Haus",
-     "latitude": 51.2,
-     "longitude": 6.7,
+     "directions": "",
+     "latitude": null,
+     "longitude": null,
      "name": "Schützenhaus"
     },
     "version": 1
@@ -57,21 +110,55 @@ export const liste: (PlaceList)[] = [
     "address": "",
     "can_edit": true,
     "directions": "",
-    "full_name": "Schützenhaus, Schießstand",
-    "id": 8,
+    "facilities": [
+     {
+      "id": 27,
+      "title": "Luftgewehrstand"
+     }
+    ],
+    "full_name": "Schützenhaus, Luftgewehrstand",
+    "id": 9,
     "is_active": true,
     "latitude": null,
     "longitude": null,
-    "name": "Schießstand",
+    "name": "Luftgewehrstand",
     "own": true,
     "owner": null,
     "parent": 7,
     "pick": {
      "address": "Am Schützenplatz 3, 12345 Musterstadt",
-     "directions": "Parkplätze hinter dem Haus",
-     "latitude": 51.2,
-     "longitude": 6.7,
-     "name": "Schützenhaus, Schießstand"
+     "directions": "",
+     "latitude": null,
+     "longitude": null,
+     "name": "Schützenhaus, Luftgewehrstand"
+    },
+    "version": 1
+   },
+   {
+    "address": "",
+    "can_edit": true,
+    "directions": "",
+    "facilities": [
+     {
+      "id": 26,
+      "title": "Saal"
+     }
+    ],
+    "full_name": "Schützenhaus, Saal",
+    "id": 8,
+    "is_active": true,
+    "latitude": null,
+    "longitude": null,
+    "name": "Saal",
+    "own": true,
+    "owner": null,
+    "parent": 7,
+    "pick": {
+     "address": "Am Schützenplatz 3, 12345 Musterstadt",
+     "directions": "",
+     "latitude": null,
+     "longitude": null,
+     "name": "Schützenhaus, Saal"
     },
     "version": 1
    }

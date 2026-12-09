@@ -7,6 +7,8 @@ routen: [/material/musik]
 stichworte: [Instrument, Uniform, Ausgabe, Rückgabe, Wartung, Leihe]
 ---
 
+Ausgabe und Wartung gehören zum Material: Die Musikausstattung nutzt dieselben Ausgaben und Wartungen wie die Karte **Ausgabe und Wartung** in der Materialakte und ergänzt nur Art und Instrument.
+
 Wenn zusätzlich das Materialmodul und Materialleserecht freigeschaltet sind, erscheint unter Material & Räume der Punkt **Instrumente und Uniformen**. Zum Ändern werden Musik- und Materialbearbeitungsrecht benötigt. **Material als Musikausstattung verbinden** wählt einen vorhandenen Gegenstand aus der Materialverwaltung; dort werden neue Gegenstände, Fotos, Dokumente und Aufgaben gepflegt. Inventarnummer und Zustand bleiben dieselben. Unter **Ausstattungsdaten bearbeiten** Art, Instrument, Größe/Ausführung und nächsten Wartungstermin ergänzen.
 
 ## Ausgeben und zurücknehmen
