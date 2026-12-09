@@ -4,15 +4,31 @@ import { t } from '../../i18n/index.ts'
 import { type JoinModel } from './joinModel.ts'
 
 export function JoinStepFee({ m }: { m: JoinModel }) {
-  const { s, values, set, err, type } = m
+  const { s, values, set, err, type, person, discounts } = m
+  // Gewählte Ermäßigung: gleich den ermäßigten Beitrag zeigen, nicht den allgemeinen (Ralf 09.12.)
+  const discount = person ? discounts.find((d) => String(d.id) === values.discount) : undefined
+  const reduced = type && discount?.fees?.[String(type.id)]
   return (
     <>
       {type && (
         <p>
           {t('Mitgliedsart: {x}', { x: type.label })}
-          {type.fee
-            ? ` · ${t('Beitrag: {x} € im Jahr', { x: type.fee })}`
-            : ` · ${t('Den Beitrag nennt dir der Verein.')}`}
+          {reduced && discount
+            ? ` · ${t('Beitrag: {x} € im Jahr', { x: reduced })}`
+            : type.fee
+              ? ` · ${t('Beitrag: {x} € im Jahr', { x: type.fee })}`
+              : ` · ${t('Den Beitrag nennt dir der Verein.')}`}
+        </p>
+      )}
+      {reduced && discount && type?.fee && (
+        <p className="muted small">
+          {t(
+            'Ermäßigt als „{name}“ mit Nachweis; ohne Nachweis gilt der normale Beitrag von {x} €.',
+            {
+              name: discount.name,
+              x: type.fee,
+            },
+          )}
         </p>
       )}
       {s.company && (

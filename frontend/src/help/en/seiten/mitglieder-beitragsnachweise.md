@@ -18,3 +18,7 @@ Here the board reviews proofs for reduced fees, such as certificates of enrolmen
 **Two years without proof** lists members who have not provided a proof for two fee years in a row. If they no longer meet the conditions, enter an end date for the reduction in the member record.
 
 Reminders go out automatically on 15/01 and 14 days before the deadline to everyone without a proof, and optionally a notice after the deadline. Every email contains a personal link; if the invoice mailbox is set up, members can simply reply and attach the certificate.
+
+## In the membership application
+
+In the online membership application a reduction only appears for membership types whose fee it actually lowers. Anyone who already picks a reduced membership type (e.g. €30 instead of €100) is not offered the reduction with proof there again. The application shows the reduced fee right next to the reduction and in the “Fee and payment” step. If a reduction should only apply against proof, set it up as a reduction with proof for the normal membership type instead of creating a separate reduced membership type.

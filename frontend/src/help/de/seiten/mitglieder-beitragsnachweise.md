@@ -19,3 +19,7 @@ Hier prüft der Vorstand die Nachweise für ermäßigte Beiträge, etwa Immatrik
 **Zwei Jahre ohne Nachweis** listet Mitglieder, die zwei Beitragsjahre hintereinander keinen Nachweis gebracht haben. Liegen die Voraussetzungen nicht mehr vor, trägst du in der Mitgliedsakte ein Ende der Ermäßigung ein.
 
 Erinnerungen gehen von selbst am 15.01. und 14 Tage vor der Frist an alle, die noch keinen Nachweis haben, nach der Frist auf Wunsch eine Mitteilung. Jede Mail enthält einen persönlichen Link; wer einfach antwortet und die Bescheinigung anhängt, hat eingereicht, wenn das Rechnungspostfach eingerichtet ist.
+
+## Im Mitgliedsantrag
+
+Im Online-Mitgliedsantrag erscheint eine Ermäßigung nur bei Mitgliedsarten, deren Beitrag sie wirklich senkt. Wer schon eine ermäßigte Mitgliedsart wählt (z. B. 30 € statt 100 €), bekommt die Ermäßigung mit Nachweis dort nicht noch einmal angeboten. Den ermäßigten Beitrag zeigt der Antrag gleich an der Ermäßigung und im Schritt „Beitrag und Zahlung“. Soll eine Ermäßigung nur gegen Nachweis gelten, richte sie als Ermäßigung mit Nachweis zur normalen Mitgliedsart ein, statt eine eigene ermäßigte Mitgliedsart anzulegen.

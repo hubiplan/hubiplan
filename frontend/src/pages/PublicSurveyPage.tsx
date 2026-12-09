@@ -73,9 +73,7 @@ export function PublicSurveyPage() {
         {!info && !invalid && !unavailable && <Loading />}
         {info && (
           <>
-            <p className="muted">
-              {info.club} · {t('Hallo {first_name}', { first_name: info.first_name })}
-            </p>
+            <p className="muted">{t('Hallo {first_name}', { first_name: info.first_name })}</p>
             {notice && <Alert kind="success">{notice}</Alert>}
             {error && <Alert kind="error">{error}</Alert>}
             <MemberSurveyCard

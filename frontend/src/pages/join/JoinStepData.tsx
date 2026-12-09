@@ -75,6 +75,12 @@ export function JoinStepData({ m }: { m: JoinModel }) {
               />
               <span>
                 <strong>{d.name}</strong>
+                {type && d.fees?.[String(type.id)] && (
+                  <span className="muted">
+                    {' '}
+                    · {t('{x} € im Jahr', { x: d.fees[String(type.id)] })}
+                  </span>
+                )}
                 {d.kinds.length > 0 && (
                   <span className="muted small">
                     {' '}

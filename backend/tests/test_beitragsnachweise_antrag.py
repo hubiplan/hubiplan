@@ -25,6 +25,8 @@ def test_antrag_mit_ermaessigung_und_nachweis(club):
         )
     offered = schema(club["key"])["discounts"]
     assert [d["name"] for d in offered] == ["Studierende"]
+    # 50 % von 36 €: der ermäßigte Beitrag steht gleich im Formular (Ralf 09.12.)
+    assert offered[0]["fees"] == {str(club["aktiv"].pk): "18,00"}
     app, token = submit_and_confirm(club, discount=rabatt.pk)
     status = Client().get(f"/api/public/join/application/{token}/").json()
     assert status["fee_proof"]["name"] == "Studierende" and status["fee_proof"]["can_upload"]
@@ -61,6 +63,20 @@ def test_ermaessigung_nur_passend(club):
         rabatt = ProofDiscount.objects.create(
             organization=org, name="Nur Fördernde", amount=10, member_type=club["foerder"]
         )
+    from tests.vorrat.mitgliedsantrag import submit
+
+    res = submit(club["key"], discount=rabatt.pk)
+    assert res.status_code == 400 and "discount" in res.json()
+
+
+def test_ermaessigung_nicht_bei_schon_ermaessigter_art(club):
+    """Senkt die Ermäßigung den Beitrag der Art nicht, wird sie dort nicht angeboten."""
+    org = club["org"]
+    with tenant_context(org.pk):
+        rabatt = ProofDiscount.objects.create(organization=org, name="Studierende", amount=40)
+    eintrag = schema(club["key"])["discounts"][0]
+    # Aktiv kostet 36 €: 40 € senkt nichts; Fördernd ohne Beitragssatz bleibt offen
+    assert eintrag["not_for"] == [club["aktiv"].pk]
     from tests.vorrat.mitgliedsantrag import submit
 
     res = submit(club["key"], discount=rabatt.pk)

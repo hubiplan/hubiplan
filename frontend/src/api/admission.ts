@@ -67,7 +67,16 @@ export interface JoinSchema {
   /** Gemeldete Person aus dem Link der Firma (Vorbelegung) */
   invite?: { first_name: string; last_name: string; email: string } | null
   /** Ermäßigungen mit Nachweis (docs/beitragsnachweise.md) */
-  discounts?: { id: number; name: string; member_type: number | null; kinds: string[] }[]
+  discounts?: {
+    id: number
+    name: string
+    member_type: number | null
+    kinds: string[]
+    /** Mitgliedsarten, deren Beitrag die Ermäßigung nicht senkt (dort nicht anbieten) */
+    not_for?: number[]
+    /** ermäßigter Jahresbeitrag je Mitgliedsart (Schlüssel: id der Art), z. B. „30,00“ */
+    fees?: Record<string, string>
+  }[]
   challenge?: { token: string; salt: string; difficulty: number }
   key?: string
   kiosk?: string

@@ -97,7 +97,6 @@ function Frame({
           <Logo name={organization} logoUrl={logoUrl ?? null} />
         </div>
         <h1>{title}</h1>
-        {organization && <p className="muted">{organization}</p>}
         {children}
       </div>
     </main>

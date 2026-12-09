@@ -8,6 +8,7 @@ import { donateApi, portalPayApi } from '../api/onlinepay.ts'
 import type { DonateCheck, DonateInfo } from '../api/onlinepay.ts'
 import { errorMessage } from '../components/forms.ts'
 import { Logo } from '../components/Logo.tsx'
+import { usePageTitle } from '../components/pageTitle.ts'
 import { Segmented } from '../components/PageHeader.tsx'
 import { PublicUnavailable } from '../components/PublicUnavailable.tsx'
 import { usePublicImprint } from '../components/publicImprint.ts'
@@ -21,6 +22,8 @@ export function PublicDonatePage() {
   const key = useParams().key ?? ''
   const token = useSearchParams()[0].get('vorgang') ?? ''
   const [info, setInfo] = useState<DonateInfo | null>(null)
+  // Vereinsname steht im Kopf beim Logo, nicht noch einmal in der Überschrift (Ralf 09.12.)
+  usePageTitle(info ? t('Spende an {club}', { club: info.club }) : null)
   const [invalid, setInvalid] = useState(false)
   const [unavailable, setUnavailable] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -54,7 +57,7 @@ export function PublicDonatePage() {
         <div className="login-logo">
           <Logo name={info?.club} logoUrl={null} />
         </div>
-        <h1>{info ? t('Spende an {club}', { club: info.club }) : t('Spenden')}</h1>
+        <h1>{t('Spenden')}</h1>
         {invalid && (
           <Alert kind="error">{t('Über diesen Link sind gerade keine Spenden möglich.')}</Alert>
         )}
