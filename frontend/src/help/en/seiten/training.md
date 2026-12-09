@@ -67,6 +67,11 @@ attendance list shows the group's participants first. If a session does not take
 **Cancelled** in the session; it then counts neither in the report nor in the hours. If you delete
 a group, its sessions stay with their attendance.
 
+A group's trainers do not need a right in the administration for this: in the app they see their
+groups under Training and the groups' sessions under "Lead training sessions". There they tick off
+attendance and show the QR code for check-in. Creating or changing sessions still needs the right
+to edit training.
+
 ## Trainer hours
 
 **Trainer hours** shows for a period who led how many sessions, with hours and, if the group has a

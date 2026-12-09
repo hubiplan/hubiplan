@@ -70,6 +70,11 @@ nachlegen. In der Anwesenheitsliste stehen die Teilnehmer der Gruppe oben. Fäll
 setzt du im Training das Häkchen **Fällt aus**; es zählt dann weder in der Auswertung noch bei den
 Stunden. Wird eine Gruppe gelöscht, bleiben ihre Trainings mit der Anwesenheit erhalten.
 
+Übungsleiter einer Gruppe brauchen dafür kein Recht in der Verwaltung: In der App sehen sie unter
+Training ihre Gruppen und unter „Trainings leiten“ deren Trainings. Dort haken sie die Anwesenheit
+ab und zeigen den QR-Code zum Einchecken. Trainings anlegen oder ändern dürfen sie nur mit dem
+Recht, Training zu bearbeiten.
+
 ## Übungsleiterstunden
 
 **Übungsleiterstunden** zeigt für einen Zeitraum, wer wie viele Trainings geleitet hat, mit

@@ -40,6 +40,10 @@ Mitgliederbereich unter Training.
   siehe [auslagen.md](auslagen.md)); nur im Verein und mit `expenses.edit`.
 - Die neuen Felder (`group`, `group_name`, `cancelled`, `leaders`, `in_group`) liefert nur die
   Verwaltung; Mitgliederbereich und App-Schnittstelle bleiben unverändert.
+- **Übungsleiter in der App** (`training/leading.py`): Wer in einer laufenden Gruppe Übungsleiter
+  ist oder an einem Training als Leitung steht, sieht im Mitgliederbereich `groups` („Meine
+  Gruppen“) und `leads` und führt über `…/training/manage/` Anwesenheit und Einchecken seiner
+  Trainings, auch ohne `training.edit`. Anlegen und Ändern bleiben beim Recht (403).
 - RLS auf allen drei Tabellen; der Trigger `training_group_guard` prüft, dass Gruppe, Training
   und Mitgliedschaft zur selben Organisation gehören. Datenübertragung nimmt Gruppen,
   Gruppenmitglieder und Übungsleiter mit; Vergessen eines Mitglieds löscht seine Einträge.
