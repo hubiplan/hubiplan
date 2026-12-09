@@ -17,6 +17,8 @@ stichworte:
     Reporting obligation,
     Supervisory authority,
     TOM,
+    Third country,
+    Recipients,
   ]
 ---
 
@@ -28,10 +30,16 @@ Settings › Data protection.
 Record: For every enabled module HUBIplan suggests a processing activity with purpose, legal
 basis, data subjects, data, recipients and erasure period. The periods match what HUBIplan
 actually erases. Check the details; remove what the club does not use with **Hide**. Add what the
-club processes outside HUBIplan, such as car pools or photos in a messenger group, with
-**Own activity**. **Record as PDF** creates the record for filing or for the supervisory authority.
+club processes outside HUBIplan, such as photos in a messenger group, with **Own activity**. **Record as PDF** creates the record for filing or for the supervisory authority.
 
 ## In detail
+
+Recipients and periods: Erasure periods appear in the record with the values set, such as the
+erasure period for former members. Connected services appear among the recipients by themselves:
+online payment (Mollie, Stripe, PayPal), card in the wallet, social media, AI assistants, bank
+retrieval, Nextcloud and push to the app. If a provider or its group is based outside the EU, it
+is listed under “Transfers to third countries” with a request to check the transfer mechanism;
+HUBIplan does not assess it.
 
 Controller and measures: Name, address and representatives come from the legal notice. Add the
 data protection officer if there is one, and who runs the server. The technical and

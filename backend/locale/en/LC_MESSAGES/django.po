@@ -16417,9 +16417,6 @@ msgstr "Name, address, date of birth, contact details, membership type, joining 
 msgid "Vorstand und berechtigte Funktionsträger; übergeordnete Verbände, soweit die Satzung eine Meldung vorsieht"
 msgstr "Board and authorised officers; umbrella associations where the constitution requires reporting"
 
-msgid "Nach Ende der Mitgliedschaft und Ablauf der Löschfrist (Standard 24 Monate) gelöscht; Name, Geburtsjahr und Mitgliedszeiten bleiben für die Vereinsgeschichte"
-msgstr "Erased after membership ends and the erasure period expires (24 months by default); name, year of birth and membership periods remain for the club history"
-
 msgid "Mitgliedsanträge"
 msgstr "Membership applications"
 
@@ -16597,9 +16594,6 @@ msgstr "Name, address, email address, birthday and anniversary for greetings"
 msgid "Mail-Dienst der Instanz"
 msgstr "Instance's email service"
 
-msgid "Mailtexte im Postausgang nach 30 Tagen geleert; Empfängerdaten mit den Mitgliedsdaten gelöscht"
-msgstr "Email texts in the outbox cleared after 30 days; recipient data erased with the member data"
-
 msgid "Vereinswebseite"
 msgstr "Club website"
 
@@ -16704,9 +16698,6 @@ msgstr "Art. 6(1)(c) and (f) GDPR, Art. 32 GDPR"
 
 msgid "Geänderte Werte, Bearbeiter, Zeitpunkt; Sicherungskopien aller Daten"
 msgstr "Changed values, editor, time; backup copies of all data"
-
-msgid "Inhalte zu einer Person mit deren Löschung geleert; Sicherungen nach 30 Tagen"
-msgstr "Content about a person cleared when they are erased; backups after 30 days"
 
 msgid "Betreiber der HUBIplan-Instanz"
 msgstr "Operator of the HUBIplan instance"
@@ -20037,3 +20028,357 @@ msgstr "Equipment"
 
 msgid "Sparten"
 msgstr "Divisions"
+
+msgid "Nach Ende der Mitgliedschaft und Ablauf der Löschfrist ({months} Monate) gelöscht; Name, Geburtsjahr und Mitgliedszeiten bleiben für die Vereinsgeschichte"
+msgstr "Deleted after the membership ends and the erasure period ({months} months) expires; name, year of birth and membership periods remain for the club history"
+
+msgid "Mailtexte im Postausgang nach {outbox_days} Tagen geleert; Empfängerdaten mit den Mitgliedsdaten gelöscht"
+msgstr "Mail texts in the outbox cleared after {outbox_days} days; recipient data erased with the member data"
+
+msgid "Inhalte zu einer Person mit deren Löschung geleert; Sicherungen nach {backup_days} Tagen"
+msgstr "Content about a person cleared when it is erased; backups after {backup_days} days"
+
+msgid "Digitaler Ausweis mit QR-Code und Prüfseite, auf Wunsch in der Wallet"
+msgstr "Digital membership card with QR code and verification page, in the wallet on request"
+
+msgid "Name, Mitgliedsnummer, Foto, Gültigkeit, Kennung im QR-Code"
+msgstr "Name, membership number, photo, validity, identifier in the QR code"
+
+msgid "Wer den QR-Code prüft, sieht Name, Foto und Gültigkeit"
+msgstr "Whoever checks the QR code sees name, photo and validity"
+
+msgid "Nach dem Löschen der Mitgliedsdaten ungültig; die Prüfseite zeigt dann nichts mehr"
+msgstr "Invalid once the member data is erased; the verification page then shows nothing"
+
+msgid "Ehrungen und Jubiläen"
+msgstr "Honours and anniversaries"
+
+msgid "Art. 6 Abs. 1 lit. b und f DSGVO (Vereinsgeschichte)"
+msgstr "Art. 6(1)(b) and (f) GDPR (club history)"
+
+msgid "Name, Ehrung, Datum, Mitgliedszeiten"
+msgstr "Name, honour, date, membership periods"
+
+msgid "Übergeordneter Verband bei Ehrungen des Verbands"
+msgstr "Parent association for honours of the association"
+
+msgid "Dauerhaft als Vereinsgeschichte; auf Widerspruch gelöscht"
+msgstr "Permanently as club history; erased on objection"
+
+msgid "Pflichtstunden je Mitgliedsart und Ersatzbeitrag für fehlende Stunden"
+msgstr "Required hours per membership type and substitute fee for missing hours"
+
+msgid "Art. 6 Abs. 1 lit. b DSGVO (Satzung, Beitragsordnung)"
+msgstr "Art. 6(1)(b) GDPR (statutes, fee regulations)"
+
+msgid "Name, Soll- und geleistete Stunden, Ersatzbeitrag"
+msgstr "Name, required and completed hours, substitute fee"
+
+msgid "Stunden wie die Helferdienste; Ersatzbeiträge als Rechnung wie Belege"
+msgstr "Hours like the helper shifts; substitute fees as invoices like receipts"
+
+msgid "Mitfahrten zu Terminen anbieten und finden"
+msgstr "Offer and find rides to events"
+
+msgid "Name, freie Plätze, Treffpunkt und Abfahrt, Mitfahrende, Gesuche"
+msgstr "Name, free seats, meeting point and departure, passengers, requests"
+
+msgid "Mitglieder, die den Termin sehen"
+msgstr "Members who can see the event"
+
+msgid "Eigene und geteilte Aufgaben der Funktionsträger mit Frist und Erinnerung"
+msgstr "Own and shared tasks of officers with due date and reminder"
+
+msgid "Funktionsträger; in Aufgaben genannte Personen"
+msgstr "Officers; persons named in tasks"
+
+msgid "Titel, Beschreibung, Zuständige, Fristen, Anhänge"
+msgstr "Title, description, assignees, due dates, attachments"
+
+msgid "Gelöschte Aufgaben nach 30 Tagen endgültig entfernt; persönliche Aufgaben mit dem Benutzerkonto"
+msgstr "Deleted tasks removed for good after 30 days; personal tasks with the user account"
+
+msgid "Kader, Trainer und Trainingszeiten je Saison, Zu- und Absagen"
+msgstr "Squad, coaches and training times per season, acceptances and declines"
+
+msgid "Spielerinnen und Spieler, Trainer, Betreuer"
+msgstr "Players, coaches, team staff"
+
+msgid "Name, Rolle in der Mannschaft, Zu- und Absagen mit Bemerkung"
+msgstr "Name, role in the team, acceptances and declines with remark"
+
+msgid "Trainer und Betreuer der Mannschaft"
+msgstr "Coaches and staff of the team"
+
+msgid "Bemerkungen zu Zu- und Absagen nach Saisonende gelöscht; mit den Mitgliedsdaten entfernt"
+msgstr "Remarks on acceptances and declines erased after the season ends; removed with the member data"
+
+msgid "Zehner- und Punktekarten verkaufen und bei der Anwesenheit abstempeln"
+msgstr "Sell ten-visit and punch cards and stamp them at attendance"
+
+msgid "Name, Karte, Stempel, Guthaben, Zahlung"
+msgstr "Name, card, stamps, balance, payment"
+
+msgid "Mit den Mitgliedsdaten gelöscht; verkaufte Karten als Rechnung wie Belege"
+msgstr "Erased with the member data; sold cards as invoices like receipts"
+
+msgid "Material und Ausleihe"
+msgstr "Equipment and lending"
+
+msgid "Materialbestand verwalten und an Mitglieder oder Gäste ausleihen"
+msgstr "Manage equipment and lend it to members or guests"
+
+msgid "Mitglieder und Gäste, die etwas ausleihen"
+msgstr "Members and guests who borrow something"
+
+msgid "Name, Gegenstand, Ausgabe, Rückgabefrist, Standort beim Mitglied"
+msgstr "Name, item, issue date, return date, location at the member"
+
+msgid "Keine feste Frist für Ausleihen; gelöschtes Material nach 30 Tagen endgültig entfernt"
+msgstr "No fixed period for loans; deleted equipment removed for good after 30 days"
+
+msgid "Belegung von Räumen, Anlagen und Material"
+msgstr "Bookings of rooms, facilities and equipment"
+
+msgid "Buchungen und Anfragen, auf Wunsch mit Rechnung"
+msgstr "Bookings and requests, invoiced on request"
+
+msgid "Mitglieder und Anfragende"
+msgstr "Members and enquirers"
+
+msgid "Name, Kontaktdaten, Zeitraum, Notiz, Rechnung"
+msgstr "Name, contact details, period, note, invoice"
+
+msgid "Notizen mit den Mitgliedsdaten geleert; Rechnungen wie Belege"
+msgstr "Notes cleared with the member data; invoices like receipts"
+
+msgid "Schießbuch und Schießnachweis für das waffenrechtliche Bedürfnis, Schießscheiben mit Trefferbild, Vogelschießen"
+msgstr "Shooting log and proof of shooting activity for the need under firearms law, targets with hit pattern, bird shooting"
+
+msgid "Art. 6 Abs. 1 lit. b und c DSGVO, § 14 WaffG"
+msgstr "Art. 6(1)(b) and (c) GDPR, Section 14 WaffG"
+
+msgid "Sportschützen"
+msgstr "Sport shooters"
+
+msgid "Name, Schießtermine, Disziplin, Waffenart, Kaliber, Ergebnisse, Scheibenfotos"
+msgstr "Name, shooting dates, discipline, type of firearm, calibre, results, target photos"
+
+msgid "Waffenbehörde (Bestätigung auf Antrag des Mitglieds)"
+msgstr "Firearms authority (confirmation on the member's request)"
+
+msgid "Schießbuch nach zehn Jahren gelöscht, mit den Mitgliedsdaten früher"
+msgstr "Shooting log erased after ten years, earlier with the member data"
+
+msgid "Anfrage, Vertrag, Besetzung, Abrechnung und Auszahlung von Auftritten"
+msgstr "Enquiry, contract, line-up, settlement and payout of performances"
+
+msgid "Mitwirkende, Ansprechpartner der Veranstalter"
+msgstr "Performers, contacts of the organisers"
+
+msgid "Name, Besetzung, Gage, Auszahlung, Kontakt des Veranstalters"
+msgstr "Name, line-up, fee, payout, organiser contact"
+
+msgid "Veranstalter des Auftritts; Kreditinstitut des Vereins bei Auszahlungen"
+msgstr "Organiser of the performance; the club's bank for payouts"
+
+msgid "Abrechnung und Auszahlung wie Belege; Mitwirkende mit den Mitgliedsdaten"
+msgstr "Settlement and payout like receipts; performers with the member data"
+
+msgid "Musiker und Register, Proben, Abwesenheiten, Noten- und Instrumentenausgabe"
+msgstr "Musicians and sections, rehearsals, absences, issue of sheet music and instruments"
+
+msgid "Musikerinnen und Musiker, auch Gäste"
+msgstr "Musicians, including guests"
+
+msgid "Name, Kontakt, Instrument, Abwesenheiten, ausgegebene Noten und Instrumente"
+msgstr "Name, contact, instrument, absences, sheet music and instruments issued"
+
+msgid "Name und Kontakt der Musiker mit den Mitgliedsdaten geleert"
+msgstr "Name and contact of musicians cleared with the member data"
+
+msgid "Meldungen von Mannschaften und Teilnehmenden an Veranstalter"
+msgstr "Entries of teams and participants to organisers"
+
+msgid "Gemeldete Mitglieder"
+msgstr "Members entered"
+
+msgid "Name, Mannschaft, Aufgabe, Angaben der Ausschreibung"
+msgstr "Name, team, task, details required by the call for entries"
+
+msgid "Veranstalter, an die gemeldet wird"
+msgstr "Organisers who receive the entries"
+
+msgid "Nach einem Jahr auf Name, Mannschaft und Aufgabe gekürzt"
+msgstr "Reduced to name, team and task after one year"
+
+msgid "Zeitleiste der Vereinsgeschichte, auch auf der Webseite"
+msgstr "Timeline of the club history, also on the website"
+
+msgid "In der Chronik genannte oder abgebildete Personen"
+msgstr "Persons named or shown in the chronicle"
+
+msgid "Namen in Einträgen, Bilder"
+msgstr "Names in entries, pictures"
+
+msgid "Öffentlichkeit, soweit auf der Webseite veröffentlicht"
+msgstr "The public, as far as published on the website"
+
+msgid "Dauerhaft; jährliche Durchsicht, Namen auf Widerspruch entfernt"
+msgstr "Permanently; reviewed yearly, names removed on objection"
+
+msgid "Sammelbestellungen und Größenabfragen, Abrechnung per Rechnung"
+msgstr "Group orders and size surveys, billed by invoice"
+
+msgid "Bestellende Mitglieder"
+msgstr "Members who order"
+
+msgid "Name, Artikel, Größe, Menge, Betrag"
+msgstr "Name, item, size, quantity, amount"
+
+msgid "Zwei Jahre nach der Bestellfrist gelöscht, mit den Mitgliedsdaten früher; Rechnungen wie Belege"
+msgstr "Deleted two years after the order deadline, earlier with the member data; invoices like receipts"
+
+msgid "Strichliste für Getränke und Speisen, abgerechnet per Rechnung"
+msgstr "Tally sheet for drinks and food, billed by invoice"
+
+msgid "Name, Striche mit Datum, Abrechnung"
+msgstr "Name, tallies with date, billing"
+
+msgid "Striche mit den Mitgliedsdaten gelöscht; Rechnungen wie Belege"
+msgstr "Tallies erased with the member data; invoices like receipts"
+
+msgid "Kurze Neuigkeiten mit Foto im Mitgliederbereich und in der App"
+msgstr "Short news with photo in the member area and the app"
+
+msgid "Mitglieder, Verfasser, Abgebildete"
+msgstr "Members, authors, persons shown"
+
+msgid "Text, Foto, Verfasser, gelesen von"
+msgstr "Text, photo, author, read by"
+
+msgid "Mitglieder mit Zugang"
+msgstr "Members with access"
+
+msgid "30 Tage nach dem Ende der Anzeige gelöscht, Beiträge ohne Ende nach einem Jahr"
+msgstr "Deleted 30 days after the display ends, posts without an end after one year"
+
+msgid "Umfragen und Meinungsbilder, auf Wunsch anonym"
+msgstr "Surveys and polls, anonymous on request"
+
+msgid "Teilnehmende Mitglieder"
+msgstr "Participating members"
+
+msgid "Antworten, bei nicht anonymen Umfragen mit Name"
+msgstr "Answers, with name in surveys that are not anonymous"
+
+msgid "Antworten nach der eingestellten Frist gelöscht, das Ergebnis bleibt als Zahl"
+msgstr "Answers erased after the set period, the result remains as figures"
+
+msgid "Ablage von Vereinsunterlagen mit Freigaben"
+msgstr "Filing of club documents with sharing"
+
+msgid "Art. 6 Abs. 1 lit. b, c und f DSGVO je nach Unterlage"
+msgstr "Art. 6(1)(b), (c) and (f) GDPR depending on the document"
+
+msgid "In Unterlagen genannte Personen"
+msgstr "Persons named in documents"
+
+msgid "Inhalt der abgelegten Dateien"
+msgstr "Content of the stored files"
+
+msgid "Personen und Rollen, für die ein Ordner freigegeben ist"
+msgstr "Persons and roles a folder is shared with"
+
+msgid "Keine feste Frist; der Papierkorb wird nach 30 Tagen geleert"
+msgstr "No fixed period; the recycle bin is emptied after 30 days"
+
+msgid "Beiträge aus Social Media"
+msgstr "Posts from social media"
+
+msgid "Beiträge aus Instagram und Facebook auf der Webseite zeigen"
+msgstr "Show posts from Instagram and Facebook on the website"
+
+msgid "Art. 6 Abs. 1 lit. f DSGVO"
+msgstr "Art. 6(1)(f) GDPR"
+
+msgid "Abgebildete und Kommentierende"
+msgstr "Persons shown and commenters"
+
+msgid "Text, Bilder, Namen und Kommentare der Beiträge"
+msgstr "Text, pictures, names and comments of the posts"
+
+msgid "Öffentlichkeit (Webseite)"
+msgstr "The public (website)"
+
+msgid "Im Kanal Gelöschtes beim nächsten Abgleich entfernt; alles beim Trennen des Kanals"
+msgstr "Anything deleted in the channel is removed at the next sync; everything when the channel is disconnected"
+
+msgid "Funktionsträger lassen einen KI-Assistenten Inhalte wie die Webseite als Entwurf bearbeiten"
+msgstr "Officers let an AI assistant edit content such as the website as a draft"
+
+msgid "Funktionsträger; in den Inhalten genannte Personen"
+msgstr "Officers; persons named in the content"
+
+msgid "Inhalte, die die freigegebenen Werkzeuge lesen oder ändern"
+msgstr "Content read or changed by the permitted tools"
+
+msgid "Anbieter des KI-Assistenten, den die Person verbindet"
+msgstr "Provider of the AI assistant the person connects"
+
+msgid "Freigaben enden nach 30 Tagen, ungenutzt nach 14; beim Anbieter nach dessen Bedingungen"
+msgstr "Permissions end after 30 days, unused after 14; at the provider according to its terms"
+
+msgid "Mollie B.V. (Online-Bezahlung)"
+msgstr "Mollie B.V. (online payment)"
+
+msgid "Niederlande"
+msgstr "Netherlands"
+
+msgid "Stripe (Online-Bezahlung)"
+msgstr "Stripe (online payment)"
+
+msgid "Irland, Konzern in den USA"
+msgstr "Ireland, group in the USA"
+
+msgid "PayPal (Online-Bezahlung)"
+msgstr "PayPal (online payment)"
+
+msgid "Luxemburg, Konzern in den USA"
+msgstr "Luxembourg, group in the USA"
+
+msgid "Apple und Google (Ausweis in der Wallet, auf Wunsch des Mitglieds)"
+msgstr "Apple and Google (card in the wallet, at the member's request)"
+
+msgid "Irland, Konzerne in den USA"
+msgstr "Ireland, groups in the USA"
+
+msgid "Kreditinstitut des Vereins (Kontoabruf über FinTS)"
+msgstr "The club's bank (account retrieval via FinTS)"
+
+msgid "wie das Kreditinstitut"
+msgstr "as the bank"
+
+msgid "Meta Platforms (Instagram, Facebook)"
+msgstr "Meta Platforms (Instagram, Facebook)"
+
+msgid "Anbieter des KI-Assistenten"
+msgstr "Provider of the AI assistant"
+
+msgid "je nach Anbieter, oft in den USA"
+msgstr "depending on the provider, often in the USA"
+
+msgid "Apple und Google (verschlüsseltes Wecksignal an die App, ohne Inhalte)"
+msgstr "Apple and Google (encrypted wake-up signal to the app, without content)"
+
+msgid "Nextcloud des Vereins (Anmeldung mit dem HUBIplan-Konto)"
+msgstr "The club's Nextcloud (sign-in with the HUBIplan account)"
+
+msgid "wie der Betreiber der Nextcloud"
+msgstr "as the operator of the Nextcloud"
+
+msgid "möglich, Übermittlungsweg bitte prüfen: {names}"
+msgstr "possible, please check the transfer mechanism: {names}"
+
+msgid "{name} (Sitz {seat}; Datenschutzangaben: {url})"
+msgstr "{name} (based in {seat}; privacy information: {url})"

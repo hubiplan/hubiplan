@@ -144,3 +144,39 @@ def test_auskunft_nennt_fahrten(club):
         )
         files = teil(Anfrage(membership=access.membership, org=club, org_ids=[club.pk]))
     assert "fahrgemeinschaften.json" in files
+
+
+def test_fahrten_gehen_mit_den_mitgliedsdaten(club):
+    """Treffpunkt, Mitfahrten und Gesuche bleiben nicht, wenn die Mitgliedsdaten gelöscht
+    werden (Datenschutzkonzept Stufe 1)."""
+    from events.models import Ride, RidePassenger, RideRequest
+    from members.workflows import purge_membership
+
+    _, a_access = _zugang(club, "Anna", "Fahrer")
+    _, b_access = _zugang(club, "Ben", "Mitfahrer")
+    _, c_access = _zugang(club, "Cara", "Sucht")
+    fest = _termin(club, 4)
+    tag = timezone.localdate(fest.starts_at)
+    with rls_bypass():
+        fahrt = Ride.objects.create(
+            organization=club,
+            event=fest,
+            date=tag,
+            driver=a_access.membership,
+            seats=2,
+            meeting_point="Musterweg 1",
+        )
+        RidePassenger.objects.create(organization=club, ride=fahrt, membership=b_access.membership)
+        RideRequest.objects.create(
+            organization=club, event=fest, date=tag, membership=c_access.membership
+        )
+    with tenant_context(club.pk):
+        purge_membership(b_access.membership)
+        purge_membership(c_access.membership)
+    with rls_bypass():
+        assert Ride.objects.filter(pk=fahrt.pk).exists()
+        assert not RidePassenger.objects.exists() and not RideRequest.objects.exists()
+    with tenant_context(club.pk):
+        purge_membership(a_access.membership)
+    with rls_bypass():
+        assert not Ride.objects.exists()

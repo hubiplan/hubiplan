@@ -17,6 +17,8 @@ stichworte:
     Meldepflicht,
     Aufsichtsbehörde,
     TOM,
+    Drittland,
+    Empfänger,
   ]
 ---
 
@@ -28,11 +30,18 @@ Mitglieder und Webseite stehen weiter unter Einstellungen › Datenschutz.
 Verzeichnis: HUBIplan schlägt für jedes eingeschaltete Modul eine Verarbeitungstätigkeit vor, mit
 Zweck, Rechtsgrundlage, Betroffenen, Daten, Empfängern und Löschfrist. Die Fristen entsprechen
 dem, was HUBIplan tatsächlich löscht. Prüfe die Angaben; was der Verein nicht nutzt, nimmst du mit
-**Ausblenden** heraus. Was der Verein außerhalb von HUBIplan verarbeitet, etwa Fahrgemeinschaften
-oder Fotos in einer Messenger-Gruppe, legst du mit **Eigene Tätigkeit** an.
+**Ausblenden** heraus. Was der Verein außerhalb von HUBIplan verarbeitet, etwa Fotos in einer
+Messenger-Gruppe, legst du mit **Eigene Tätigkeit** an.
 **Verzeichnis als PDF** erstellt das Verzeichnis zum Ablegen oder für die Aufsichtsbehörde.
 
 ## Im Einzelnen
+
+Empfänger und Fristen: Löschfristen stehen mit den eingestellten Werten im Verzeichnis, etwa der
+Löschfrist für ehemalige Mitglieder. Angebundene Dienste stehen von selbst bei den Empfängern:
+Online-Bezahlung (Mollie, Stripe, PayPal), Ausweis in der Wallet, Social Media, KI-Assistenten,
+Bankabruf, Nextcloud und Push an die App. Hat ein Anbieter seinen Sitz oder Konzern außerhalb der
+EU, steht er unter „Übermittlung in Drittländer“ mit der Bitte, den Übermittlungsweg zu prüfen; das
+beurteilt HUBIplan nicht.
 
 Verantwortlicher und Maßnahmen: Name, Anschrift und Vertretung kommen aus dem Impressum. Dazu
 trägst du gegebenenfalls die oder den Datenschutzbeauftragten ein und wer den Server betreibt.
