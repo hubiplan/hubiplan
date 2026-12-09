@@ -50,6 +50,9 @@ GROUPS: tuple[Group, ...] = (
     # ein Modul vor denen, die darauf aufbauen; die Oberfläche rückt diese darunter ein.
     Group("members", gettext_noop("Mitglieder")),
     Group("planning", gettext_noop("Planung")),
+    Group("practice", gettext_noop("Übungs- und Spielbetrieb")),
+    Group("equipment", gettext_noop("Ausstattung")),
+    Group("branches", gettext_noop("Sparten")),
     Group("life", gettext_noop("Vereinsleben")),
     Group("communication", gettext_noop("Kommunikation")),
     Group("website", gettext_noop("Webseite")),
@@ -168,42 +171,6 @@ MODULES: tuple[Module, ...] = (
         org_types=("club",),
     ),
     Module(
-        "training",
-        gettext_noop("Übungsbetrieb"),
-        "planning",
-        gettext_noop(
-            "Training, Übungsabende und Proben mit Anwesenheit, Einchecken per QR-Code und einer "
-            "Auswertung für alle Sparten; mit Schießsport auch Schießbuch und Schießnachweis nach "
-            "§ 14 WaffG"
-        ),
-        requires=("members",),
-        org_types=("club",),
-        apps=("training",),
-    ),
-    Module(
-        "teams",
-        gettext_noop("Mannschaften"),
-        "planning",
-        gettext_noop(
-            "Mannschaften je Saison mit Kader, Trainern und Trainingszeiten; Trainer pflegen "
-            "ihren Kader im Mitgliederbereich"
-        ),
-        requires=("members", "events"),
-        org_types=("club",),
-        apps=("teams",),
-    ),
-    Module(
-        "punchcards",
-        gettext_noop("Punktekarten"),
-        "planning",
-        gettext_noop(
-            "Zehner- und Punktekarten für Training und Schießstand: Verkauf per Rechnung oder "
-            "bar, Stempel von selbst bei der Anwesenheit, Guthaben im Mitgliederbereich"
-        ),
-        requires=("training", "billing"),
-        org_types=("club",),
-    ),
-    Module(
         "todos",
         gettext_noop("Aufgaben"),
         "planning",
@@ -224,40 +191,68 @@ MODULES: tuple[Module, ...] = (
         apps=("obligations",),
     ),
     Module(
+        "training",
+        gettext_noop("Übungsbetrieb"),
+        "practice",
+        gettext_noop(
+            "Training, Übungsabende und Proben mit Anwesenheit, Einchecken per QR-Code und einer "
+            "Auswertung für alle Sparten; mit Schießsport auch Schießbuch und Schießnachweis nach "
+            "§ 14 WaffG"
+        ),
+        requires=("members",),
+        org_types=("club",),
+        apps=("training",),
+    ),
+    Module(
+        "teams",
+        gettext_noop("Mannschaften"),
+        "practice",
+        gettext_noop(
+            "Mannschaften je Saison mit Kader, Trainern und Trainingszeiten; Trainer pflegen "
+            "ihren Kader im Mitgliederbereich"
+        ),
+        requires=("members", "events"),
+        org_types=("club",),
+        apps=("teams",),
+    ),
+    Module(
+        "punchcards",
+        gettext_noop("Punktekarten"),
+        "practice",
+        gettext_noop(
+            "Zehner- und Punktekarten für Training und Schießstand: Verkauf per Rechnung oder "
+            "bar, Stempel von selbst bei der Anwesenheit, Guthaben im Mitgliederbereich"
+        ),
+        requires=("training", "billing"),
+        org_types=("club",),
+    ),
+    Module(
         "material",
         gettext_noop("Material"),
-        "planning",
+        "equipment",
         gettext_noop("Materialbestand, Standorte und Ausleihe"),
         org_types=("federation", "club"),
     ),
     Module(
         "infrastructure",
         gettext_noop("Räume und Anlagen"),
-        "planning",
+        "equipment",
         gettext_noop("Vereinsheim, Schießstand, Plätze und ihre Bereiche"),
         org_types=("federation", "club"),
     ),
     Module(
         "bookings",
         gettext_noop("Belegung"),
-        "planning",
+        "equipment",
         gettext_noop("Buchungskalender und Anfragen für Material, Räume und Anlagen"),
         requires_any=("material", "infrastructure"),
         org_types=("federation", "club"),
         apps=("bookings",),
     ),
     Module(
-        "competitions",
-        gettext_noop("Wettbewerbe"),
-        "life",
-        gettext_noop("Wettbewerbe mit Wertungen, Ranglisten, Wanderpokalen und Urkunden"),
-        org_types=("federation", "club"),
-        apps=("competitions",),
-    ),
-    Module(
         "shooting",
         gettext_noop("Schießsport"),
-        "life",
+        "branches",
         gettext_noop(
             "Schießbuch und Schießnachweis im Training, Schießscheiben mit Trefferbild und "
             "Fotoauswertung, Vogelschießen"
@@ -266,26 +261,16 @@ MODULES: tuple[Module, ...] = (
         org_types=("federation", "club"),
     ),
     Module(
-        "entries",
-        gettext_noop("Ausschreibungen und Meldungen"),
-        "life",
-        gettext_noop(
-            "Ausschreibungen an Untereinheiten und Meldungen bestätigen; Meldungen an "
-            "Veranstalter zusammenstellen und abgeben"
-        ),
-        org_types=("federation", "club"),
-    ),
-    Module(
         "scores",
         gettext_noop("Notenarchiv"),
-        "life",
+        "branches",
         gettext_noop("Notenbestand mit Stücken, Arrangements, Stimmen und Notendateien"),
         org_types=("federation", "club"),
     ),
     Module(
         "performances",
         gettext_noop("Auftritte"),
-        "life",
+        "branches",
         gettext_noop(
             "Auftritte mit Anfrage, Vertrag, Besetzung, Gage, Abrechnung und Auszahlung an die "
             "Mitwirkenden, für Kapellen, Tanzgarden, Spielmannszüge, Chöre und Theatergruppen"
@@ -296,9 +281,27 @@ MODULES: tuple[Module, ...] = (
     Module(
         "music",
         gettext_noop("Musik"),
-        "life",
+        "branches",
         gettext_noop("Musiker und Register, Proben, Notenausgabe, Instrumente und Live-Pult"),
         requires=("events", "scores"),
+        org_types=("federation", "club"),
+    ),
+    Module(
+        "competitions",
+        gettext_noop("Wettbewerbe"),
+        "life",
+        gettext_noop("Wettbewerbe mit Wertungen, Ranglisten, Wanderpokalen und Urkunden"),
+        org_types=("federation", "club"),
+        apps=("competitions",),
+    ),
+    Module(
+        "entries",
+        gettext_noop("Ausschreibungen und Meldungen"),
+        "life",
+        gettext_noop(
+            "Ausschreibungen an Untereinheiten und Meldungen bestätigen; Meldungen an "
+            "Veranstalter zusammenstellen und abgeben"
+        ),
         org_types=("federation", "club"),
     ),
     Module(

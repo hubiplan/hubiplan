@@ -23,19 +23,6 @@ export const gruppen: (ModuleGroup[])[] = [
      "requires_any": []
     },
     {
-     "default": true,
-     "description": "Mitglieder melden sich an und sehen ihre Daten, Termine und Rechnungen",
-     "id": "portal",
-     "label": "Mitgliederbereich",
-     "org_types": [
-      "club"
-     ],
-     "requires": [
-      "members"
-     ],
-     "requires_any": []
-    },
-    {
      "default": false,
      "description": "Ausweise mit QR-Code, Prüfseite und Wallet",
      "id": "cards",
@@ -79,7 +66,20 @@ export const gruppen: (ModuleGroup[])[] = [
     },
     {
      "default": false,
-     "description": "Würden wie König oder Prinz, Regentschaften und Königsliste",
+     "description": "Pflichtstunden je Mitgliedsart, geleistet aus Helferschichten; Ersatzbeitrag mit Beiträgen und Rechnungen",
+     "id": "workhours",
+     "label": "Arbeitsstunden",
+     "org_types": [
+      "club"
+     ],
+     "requires": [
+      "members"
+     ],
+     "requires_any": []
+    },
+    {
+     "default": false,
+     "description": "Würden wie König oder Prinz, Regentschaften und Königsliste; den König aus dem Vogelschießen oder einem Wettbewerb übernehmen",
      "id": "honors",
      "label": "Würden",
      "org_types": [
@@ -110,7 +110,7 @@ export const gruppen: (ModuleGroup[])[] = [
     },
     {
      "default": false,
-     "description": "Verbindliche Anmeldung zu Terminen mit Teilnahmegebühr, Tarifen und Preisstufen, Rechnung, Anmelde- und Zahlungsbestätigung",
+     "description": "Verbindliche Anmeldung zu Terminen mit Platzgrenze und Anmeldebestätigung; Teilnahmegebühr, Tarife und Rechnung mit Beiträgen und Rechnungen",
      "id": "registrations",
      "label": "Anmeldungen",
      "org_types": [
@@ -118,8 +118,7 @@ export const gruppen: (ModuleGroup[])[] = [
       "club"
      ],
      "requires": [
-      "events",
-      "billing"
+      "events"
      ],
      "requires_any": []
     },
@@ -168,10 +167,41 @@ export const gruppen: (ModuleGroup[])[] = [
      "requires_any": []
     },
     {
+     "default": true,
+     "description": "Eigene und geteilte Aufgaben mit Frist und Erinnerung",
+     "id": "todos",
+     "label": "Aufgaben",
+     "org_types": [
+      "federation",
+      "club",
+      "unit"
+     ],
+     "requires": [],
+     "requires_any": []
+    },
+    {
+     "default": true,
+     "description": "Wiederkehrende Pflichten des Vereins mit Erinnerung, zum Beispiel Freistellungsbescheid, Kassenprüfung und Anmeldungen zum Vereinsregister",
+     "id": "obligations",
+     "label": "Fristenkalender",
+     "org_types": [
+      "federation",
+      "club"
+     ],
+     "requires": [],
+     "requires_any": []
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "label": "Übungs- und Spielbetrieb",
+   "modules": [
+    {
      "default": false,
-     "description": "Übungsabende und Trainings mit Anwesenheit, Einchecken per QR-Code und Auswertung; mit Schießsport auch Schießbuch und Schießnachweis nach § 14 WaffG",
+     "description": "Training, Übungsabende und Proben mit Anwesenheit, Einchecken per QR-Code und einer Auswertung für alle Sparten; mit Schießsport auch Schießbuch und Schießnachweis nach § 14 WaffG",
      "id": "training",
-     "label": "Training und Anwesenheit",
+     "label": "Übungsbetrieb",
      "org_types": [
       "club"
      ],
@@ -207,32 +237,13 @@ export const gruppen: (ModuleGroup[])[] = [
       "billing"
      ],
      "requires_any": []
-    },
-    {
-     "default": true,
-     "description": "Eigene und geteilte Aufgaben mit Frist und Erinnerung",
-     "id": "todos",
-     "label": "Aufgaben",
-     "org_types": [
-      "federation",
-      "club",
-      "unit"
-     ],
-     "requires": [],
-     "requires_any": []
-    },
-    {
-     "default": true,
-     "description": "Wiederkehrende Pflichten des Vereins mit Erinnerung, zum Beispiel Freistellungsbescheid, Kassenprüfung und Anmeldungen zum Vereinsregister",
-     "id": "obligations",
-     "label": "Fristenkalender",
-     "org_types": [
-      "federation",
-      "club"
-     ],
-     "requires": [],
-     "requires_any": []
-    },
+    }
+   ]
+  },
+  {
+   "id": "equipment",
+   "label": "Ausstattung",
+   "modules": [
     {
      "default": false,
      "description": "Materialbestand, Standorte und Ausleihe",
@@ -275,6 +286,68 @@ export const gruppen: (ModuleGroup[])[] = [
    ]
   },
   {
+   "id": "branches",
+   "label": "Sparten",
+   "modules": [
+    {
+     "default": false,
+     "description": "Schießbuch und Schießnachweis im Training, Schießscheiben mit Trefferbild und Fotoauswertung, Vogelschießen",
+     "id": "shooting",
+     "label": "Schießsport",
+     "org_types": [
+      "federation",
+      "club"
+     ],
+     "requires": [],
+     "requires_any": [
+      "training",
+      "competitions"
+     ]
+    },
+    {
+     "default": false,
+     "description": "Notenbestand mit Stücken, Arrangements, Stimmen und Notendateien",
+     "id": "scores",
+     "label": "Notenarchiv",
+     "org_types": [
+      "federation",
+      "club"
+     ],
+     "requires": [],
+     "requires_any": []
+    },
+    {
+     "default": false,
+     "description": "Auftritte mit Anfrage, Vertrag, Besetzung, Gage, Abrechnung und Auszahlung an die Mitwirkenden, für Kapellen, Tanzgarden, Spielmannszüge, Chöre und Theatergruppen",
+     "id": "performances",
+     "label": "Auftritte",
+     "org_types": [
+      "federation",
+      "club"
+     ],
+     "requires": [
+      "events"
+     ],
+     "requires_any": []
+    },
+    {
+     "default": false,
+     "description": "Musiker und Register, Proben, Notenausgabe, Instrumente und Live-Pult",
+     "id": "music",
+     "label": "Musik",
+     "org_types": [
+      "federation",
+      "club"
+     ],
+     "requires": [
+      "events",
+      "scores"
+     ],
+     "requires_any": []
+    }
+   ]
+  },
+  {
    "id": "life",
    "label": "Vereinsleben",
    "modules": [
@@ -292,67 +365,14 @@ export const gruppen: (ModuleGroup[])[] = [
     },
     {
      "default": false,
-     "description": "Schießscheiben mit Trefferbild und Fotoauswertung, Vogelschießen",
-     "id": "shooting",
-     "label": "Schießsport",
-     "org_types": [
-      "federation",
-      "club"
-     ],
-     "requires": [
-      "competitions"
-     ],
-     "requires_any": []
-    },
-    {
-     "default": false,
-     "description": "Meldungen an Veranstalter zusammenstellen und abgeben",
+     "description": "Ausschreibungen an Untereinheiten und Meldungen bestätigen; Meldungen an Veranstalter zusammenstellen und abgeben",
      "id": "entries",
-     "label": "Meldungen",
+     "label": "Ausschreibungen und Meldungen",
      "org_types": [
       "federation",
       "club"
      ],
      "requires": [],
-     "requires_any": []
-    },
-    {
-     "default": false,
-     "description": "Ausschreibungen an Untereinheiten, Meldungen bestätigen",
-     "id": "calls",
-     "label": "Ausschreibungen",
-     "org_types": [
-      "federation",
-      "club"
-     ],
-     "requires": [],
-     "requires_any": []
-    },
-    {
-     "default": false,
-     "description": "Notenbestand mit Stücken, Arrangements, Stimmen und Notendateien",
-     "id": "scores",
-     "label": "Notenarchiv",
-     "org_types": [
-      "federation",
-      "club"
-     ],
-     "requires": [],
-     "requires_any": []
-    },
-    {
-     "default": false,
-     "description": "Auftritte, Musiker, Proben, Notenausgabe und Besetzung",
-     "id": "music",
-     "label": "Musik",
-     "org_types": [
-      "federation",
-      "club"
-     ],
-     "requires": [
-      "events",
-      "scores"
-     ],
      "requires_any": []
     },
     {
@@ -572,8 +592,21 @@ export const gruppen: (ModuleGroup[])[] = [
   },
   {
    "id": "connections",
-   "label": "Anbindungen",
+   "label": "Zugänge und Anbindungen",
    "modules": [
+    {
+     "default": true,
+     "description": "Mitglieder melden sich an und sehen ihre Daten, Termine und Rechnungen",
+     "id": "portal",
+     "label": "Mitgliederbereich",
+     "org_types": [
+      "club"
+     ],
+     "requires": [
+      "members"
+     ],
+     "requires_any": []
+    },
     {
      "default": false,
      "description": "KI-Assistenten mit HUBIplan verbinden, die Webseite als Entwurf bearbeiten (nur mit dem Zusatzrecht und Zwei-Faktor-Anmeldung)",
@@ -623,6 +656,11 @@ export const verein: (OrgModules)[] = [
         "on": false
        },
        {
+        "id": "admission",
+        "label": "Online-Aufnahmeantrag",
+        "on": false
+       },
+       {
         "id": "photo_approval",
         "label": "Hochgeladene Mitgliederfotos erst nach Freigabe anzeigen",
         "on": false
@@ -637,32 +675,11 @@ export const verein: (OrgModules)[] = [
        "qualifications",
        "tabs",
        "teams",
-       "training"
+       "training",
+       "workhours"
       ],
       "released": true,
       "requires": [],
-      "requires_any": []
-     },
-     {
-      "description": "Mitglieder melden sich an und sehen ihre Daten, Termine und Rechnungen",
-      "enabled": true,
-      "extras": [
-       {
-        "id": "contact_approval",
-        "label": "Geänderte Kontaktdaten erst nach Bestätigung übernehmen",
-        "on": false
-       }
-      ],
-      "id": "portal",
-      "label": "Mitgliederbereich",
-      "needed_by": [
-       "expenses",
-       "rides"
-      ],
-      "released": true,
-      "requires": [
-       "members"
-      ],
       "requires_any": []
      },
      {
@@ -705,7 +722,20 @@ export const verein: (OrgModules)[] = [
       "requires_any": []
      },
      {
-      "description": "Würden wie König oder Prinz, Regentschaften und Königsliste",
+      "description": "Pflichtstunden je Mitgliedsart, geleistet aus Helferschichten; Ersatzbeitrag mit Beiträgen und Rechnungen",
+      "enabled": true,
+      "extras": [],
+      "id": "workhours",
+      "label": "Arbeitsstunden",
+      "needed_by": [],
+      "released": true,
+      "requires": [
+       "members"
+      ],
+      "requires_any": []
+     },
+     {
+      "description": "Würden wie König oder Prinz, Regentschaften und Königsliste; den König aus dem Vogelschießen oder einem Wettbewerb übernehmen",
       "enabled": true,
       "extras": [],
       "id": "honors",
@@ -731,6 +761,7 @@ export const verein: (OrgModules)[] = [
        "helpers",
        "meetings",
        "music",
+       "performances",
        "registrations",
        "rides",
        "teams"
@@ -740,7 +771,7 @@ export const verein: (OrgModules)[] = [
       "requires_any": []
      },
      {
-      "description": "Verbindliche Anmeldung zu Terminen mit Teilnahmegebühr, Tarifen und Preisstufen, Rechnung, Anmelde- und Zahlungsbestätigung",
+      "description": "Verbindliche Anmeldung zu Terminen mit Platzgrenze und Anmeldebestätigung; Teilnahmegebühr, Tarife und Rechnung mit Beiträgen und Rechnungen",
       "enabled": true,
       "extras": [],
       "id": "registrations",
@@ -748,8 +779,7 @@ export const verein: (OrgModules)[] = [
       "needed_by": [],
       "released": true,
       "requires": [
-       "events",
-       "billing"
+       "events"
       ],
       "requires_any": []
      },
@@ -794,13 +824,42 @@ export const verein: (OrgModules)[] = [
       "requires_any": []
      },
      {
-      "description": "Übungsabende und Trainings mit Anwesenheit, Einchecken per QR-Code und Auswertung; mit Schießsport auch Schießbuch und Schießnachweis nach § 14 WaffG",
+      "description": "Eigene und geteilte Aufgaben mit Frist und Erinnerung",
+      "enabled": true,
+      "extras": [],
+      "id": "todos",
+      "label": "Aufgaben",
+      "needed_by": [],
+      "released": true,
+      "requires": [],
+      "requires_any": []
+     },
+     {
+      "description": "Wiederkehrende Pflichten des Vereins mit Erinnerung, zum Beispiel Freistellungsbescheid, Kassenprüfung und Anmeldungen zum Vereinsregister",
+      "enabled": true,
+      "extras": [],
+      "id": "obligations",
+      "label": "Fristenkalender",
+      "needed_by": [],
+      "released": true,
+      "requires": [],
+      "requires_any": []
+     }
+    ]
+   },
+   {
+    "id": "practice",
+    "label": "Übungs- und Spielbetrieb",
+    "modules": [
+     {
+      "description": "Training, Übungsabende und Proben mit Anwesenheit, Einchecken per QR-Code und einer Auswertung für alle Sparten; mit Schießsport auch Schießbuch und Schießnachweis nach § 14 WaffG",
       "enabled": true,
       "extras": [],
       "id": "training",
-      "label": "Training und Anwesenheit",
+      "label": "Übungsbetrieb",
       "needed_by": [
-       "punchcards"
+       "punchcards",
+       "shooting"
       ],
       "released": true,
       "requires": [
@@ -835,29 +894,13 @@ export const verein: (OrgModules)[] = [
        "billing"
       ],
       "requires_any": []
-     },
-     {
-      "description": "Eigene und geteilte Aufgaben mit Frist und Erinnerung",
-      "enabled": true,
-      "extras": [],
-      "id": "todos",
-      "label": "Aufgaben",
-      "needed_by": [],
-      "released": true,
-      "requires": [],
-      "requires_any": []
-     },
-     {
-      "description": "Wiederkehrende Pflichten des Vereins mit Erinnerung, zum Beispiel Freistellungsbescheid, Kassenprüfung und Anmeldungen zum Vereinsregister",
-      "enabled": true,
-      "extras": [],
-      "id": "obligations",
-      "label": "Fristenkalender",
-      "needed_by": [],
-      "released": true,
-      "requires": [],
-      "requires_any": []
-     },
+     }
+    ]
+   },
+   {
+    "id": "equipment",
+    "label": "Ausstattung",
+    "modules": [
      {
       "description": "Materialbestand, Standorte und Ausleihe",
       "enabled": true,
@@ -901,6 +944,66 @@ export const verein: (OrgModules)[] = [
     ]
    },
    {
+    "id": "branches",
+    "label": "Sparten",
+    "modules": [
+     {
+      "description": "Schießbuch und Schießnachweis im Training, Schießscheiben mit Trefferbild und Fotoauswertung, Vogelschießen",
+      "enabled": true,
+      "extras": [],
+      "id": "shooting",
+      "label": "Schießsport",
+      "needed_by": [],
+      "released": true,
+      "requires": [],
+      "requires_any": [
+       "training",
+       "competitions"
+      ]
+     },
+     {
+      "description": "Notenbestand mit Stücken, Arrangements, Stimmen und Notendateien",
+      "enabled": true,
+      "extras": [],
+      "id": "scores",
+      "label": "Notenarchiv",
+      "needed_by": [
+       "music"
+      ],
+      "released": true,
+      "requires": [],
+      "requires_any": []
+     },
+     {
+      "description": "Auftritte mit Anfrage, Vertrag, Besetzung, Gage, Abrechnung und Auszahlung an die Mitwirkenden, für Kapellen, Tanzgarden, Spielmannszüge, Chöre und Theatergruppen",
+      "enabled": true,
+      "extras": [],
+      "id": "performances",
+      "label": "Auftritte",
+      "needed_by": [],
+      "released": true,
+      "requires": [
+       "events"
+      ],
+      "requires_any": []
+     },
+     {
+      "description": "Musiker und Register, Proben, Notenausgabe, Instrumente und Live-Pult",
+      "enabled": true,
+      "extras": [],
+      "id": "music",
+      "label": "Musik",
+      "needed_by": [],
+      "released": true,
+      "requires": [
+       "events",
+       "scores"
+      ],
+      "requires_any": []
+     }
+    ]
+   },
+   {
     "id": "life",
     "label": "Vereinsleben",
     "modules": [
@@ -918,65 +1021,14 @@ export const verein: (OrgModules)[] = [
       "requires_any": []
      },
      {
-      "description": "Schießscheiben mit Trefferbild und Fotoauswertung, Vogelschießen",
-      "enabled": true,
-      "extras": [],
-      "id": "shooting",
-      "label": "Schießsport",
-      "needed_by": [],
-      "released": true,
-      "requires": [
-       "competitions"
-      ],
-      "requires_any": []
-     },
-     {
-      "description": "Meldungen an Veranstalter zusammenstellen und abgeben",
+      "description": "Ausschreibungen an Untereinheiten und Meldungen bestätigen; Meldungen an Veranstalter zusammenstellen und abgeben",
       "enabled": true,
       "extras": [],
       "id": "entries",
-      "label": "Meldungen",
+      "label": "Ausschreibungen und Meldungen",
       "needed_by": [],
       "released": true,
       "requires": [],
-      "requires_any": []
-     },
-     {
-      "description": "Ausschreibungen an Untereinheiten, Meldungen bestätigen",
-      "enabled": true,
-      "extras": [],
-      "id": "calls",
-      "label": "Ausschreibungen",
-      "needed_by": [],
-      "released": true,
-      "requires": [],
-      "requires_any": []
-     },
-     {
-      "description": "Notenbestand mit Stücken, Arrangements, Stimmen und Notendateien",
-      "enabled": true,
-      "extras": [],
-      "id": "scores",
-      "label": "Notenarchiv",
-      "needed_by": [
-       "music"
-      ],
-      "released": true,
-      "requires": [],
-      "requires_any": []
-     },
-     {
-      "description": "Auftritte, Musiker, Proben, Notenausgabe und Besetzung",
-      "enabled": true,
-      "extras": [],
-      "id": "music",
-      "label": "Musik",
-      "needed_by": [],
-      "released": true,
-      "requires": [
-       "events",
-       "scores"
-      ],
       "requires_any": []
      },
      {
@@ -1184,7 +1236,23 @@ export const verein: (OrgModules)[] = [
      {
       "description": "Mitglieder melden selbst bezahlte Ausgaben mit Foto des Belegs, die Kasse prüft, gibt frei und zahlt aus",
       "enabled": true,
-      "extras": [],
+      "extras": [
+       {
+        "id": "mileage",
+        "label": "Fahrtkosten erstatten",
+        "on": true
+       },
+       {
+        "id": "advances",
+        "label": "Vorschüsse",
+        "on": false
+       },
+       {
+        "id": "expense_links",
+        "label": "Einreichen über einen persönlichen Link (ohne Zugang)",
+        "on": false
+       }
+      ],
       "id": "expenses",
       "label": "Auslagen erstatten",
       "needed_by": [],
@@ -1203,13 +1271,22 @@ export const verein: (OrgModules)[] = [
         "id": "sepa",
         "label": "SEPA-Lastschrift",
         "on": true
+       },
+       {
+        "id": "fee_proofs",
+        "label": "Beitragsnachweise: Ermäßigung nur mit Nachweis",
+        "on": true
+       },
+       {
+        "id": "vat",
+        "label": "Umsatzsteuer auf Rechnungen ausweisen",
+        "on": false
        }
       ],
       "id": "billing",
       "label": "Beiträge und Rechnungen",
       "needed_by": [
        "punchcards",
-       "registrations",
        "tabs"
       ],
       "released": true,
@@ -1220,8 +1297,35 @@ export const verein: (OrgModules)[] = [
    },
    {
     "id": "connections",
-    "label": "Anbindungen",
+    "label": "Zugänge und Anbindungen",
     "modules": [
+     {
+      "description": "Mitglieder melden sich an und sehen ihre Daten, Termine und Rechnungen",
+      "enabled": true,
+      "extras": [
+       {
+        "id": "contact_approval",
+        "label": "Geänderte Kontaktdaten erst nach Bestätigung übernehmen",
+        "on": false
+       },
+       {
+        "id": "member_cancellation",
+        "label": "Kündigung durch das Mitglied im Mitgliederbereich",
+        "on": true
+       }
+      ],
+      "id": "portal",
+      "label": "Mitgliederbereich",
+      "needed_by": [
+       "expenses",
+       "rides"
+      ],
+      "released": true,
+      "requires": [
+       "members"
+      ],
+      "requires_any": []
+     },
      {
       "description": "KI-Assistenten mit HUBIplan verbinden, die Webseite als Entwurf bearbeiten (nur mit dem Zusatzrecht und Zwei-Faktor-Anmeldung)",
       "enabled": true,
@@ -1277,9 +1381,9 @@ export const vorlagen: (ModuleTemplate[])[] = [
    "units": {
     "gender": "f",
     "label": "Abteilung",
-    "label_en": "Department",
+    "label_en": "Abteilung",
     "plural": "Abteilungen",
-    "plural_en": "Departments"
+    "plural_en": "Abteilungen"
    },
    "units_in_menu": true
   },
@@ -1315,9 +1419,9 @@ export const vorlagen: (ModuleTemplate[])[] = [
    "units": {
     "gender": "m",
     "label": "Zug",
-    "label_en": "Company",
+    "label_en": "Zug",
     "plural": "Züge",
-    "plural_en": "Companies"
+    "plural_en": "Züge"
    },
    "units_in_menu": true
   },
@@ -1337,6 +1441,7 @@ export const vorlagen: (ModuleTemplate[])[] = [
     "music",
     "obligations",
     "orders",
+    "performances",
     "pinboard",
     "portal",
     "qualifications",
@@ -1349,9 +1454,9 @@ export const vorlagen: (ModuleTemplate[])[] = [
    "units": {
     "gender": "n",
     "label": "Register",
-    "label_en": "Section",
+    "label_en": "Register",
     "plural": "Register",
-    "plural_en": "Section"
+    "plural_en": "Register"
    },
    "units_in_menu": true
   },
@@ -1380,9 +1485,9 @@ export const vorlagen: (ModuleTemplate[])[] = [
    "units": {
     "gender": "f",
     "label": "Stimme",
-    "label_en": "Voice",
+    "label_en": "Stimme",
     "plural": "Stimmen",
-    "plural_en": "Voices"
+    "plural_en": "Stimmen"
    },
    "units_in_menu": true
   },
@@ -1415,9 +1520,9 @@ export const vorlagen: (ModuleTemplate[])[] = [
    "units": {
     "gender": "f",
     "label": "Abteilung",
-    "label_en": "Department",
+    "label_en": "Abteilung",
     "plural": "Abteilungen",
-    "plural_en": "Departments"
+    "plural_en": "Abteilungen"
    },
    "units_in_menu": true
   },
@@ -1471,9 +1576,9 @@ export const vorlagen: (ModuleTemplate[])[] = [
    "modules": [
     "awards",
     "billing",
-    "calls",
     "circulars",
     "docs",
+    "entries",
     "events",
     "finance",
     "members",

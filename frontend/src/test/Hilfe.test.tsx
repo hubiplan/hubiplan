@@ -390,7 +390,7 @@ describe('Gliederung wie das Menü (hilfe-neustruktur HN1–HN3)', () => {
     expect(groupOf('seiten/versammlungen.md')).toBe('planung')
     expect(groupOf('seiten/helferdienste.md')).toBe('planung')
     expect(groupOf('seiten/aufgaben.md')).toBe('planung')
-    expect(groupOf('seiten/musik.md')).toBe('vereinsleben')
+    expect(groupOf('seiten/musik.md')).toBe('sparten')
     expect(groupOf('seiten/chronik.md')).toBe('vereinsleben')
     expect(groupOf('seiten/dokumente.md')).toBe('kommunikation')
     expect(groupOf('seiten/umfragen.md')).toBe('kommunikation')
@@ -398,7 +398,7 @@ describe('Gliederung wie das Menü (hilfe-neustruktur HN1–HN3)', () => {
     expect(groupOf('seiten/webseite-gestaltung.md')).toBe('webseite')
     expect(groupOf('seiten/geschaeftspartner.md')).toBe('finanzen')
     expect(groupOf('seiten/wettbewerbe.md')).toBe('vereinsleben')
-    expect(groupOf('seiten/belegung.md')).toBe('planung')
+    expect(groupOf('seiten/belegung.md')).toBe('ausstattung')
     expect(groupOf('seiten/finanzen-beitragslaeufe.md')).toBe('finanzen')
     expect(groupOf('seiten/mein-bereich.md')).toBe('start')
     expect(groupOf('seiten/mein-konto-briefvorlage.md')).toBe('konto')
@@ -412,9 +412,12 @@ describe('Gliederung wie das Menü (hilfe-neustruktur HN1–HN3)', () => {
       'mitglieder',
       'untereinheiten',
       'planung',
+      'uebungsbetrieb',
+      'ausstattung',
+      'sparten',
+      'vereinsleben',
       'kommunikation',
       'webseite',
-      'vereinsleben',
       'finanzen',
       'verein',
       'konto',

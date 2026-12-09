@@ -186,8 +186,8 @@ def test_gruppen_fuer_die_apps(orgs):
 def test_ki_hilfe_ersetzt_bereichsplatzhalter():
     from mcpserver.help_index import _clean
 
-    assert _clean("unter {bereich:belegung}", {}) == "unter Planung"
-    assert _clean("under {bereich:belegung}", {"__sprache__": "en"}) == "under Planning"
+    assert _clean("unter {bereich:belegung}", {}) == "unter Ausstattung"
+    assert _clean("under {bereich:belegung}", {"__sprache__": "en"}) == "under Equipment"
 
 
 def test_protokoll_nennt_vorher_und_nachher_als_paar(api, orgs, board_a):
@@ -205,3 +205,16 @@ def test_protokoll_nennt_vorher_und_nachher_als_paar(api, orgs, board_a):
         if "Anordnung des Menüs" in e["changes"]
     ]
     assert menue == [["", "vorige wiederhergestellt"], ["Standard", "eigene"]]
+
+
+def test_aeltere_anordnung_zeigt_menuepunkte_am_alten_ort():
+    # Übungs- und Spielbetrieb, Ausstattung und Sparten sind aus Planung und Vereinsleben
+    # hervorgegangen; eine vorher gespeicherte Anordnung kennt sie nicht.
+    before = _layout("start", "mitglieder", "planung", "vereinsleben", "finanzen", "verein")
+    assert menu_layout.area_of(before, "training") == "planung"
+    assert menu_layout.area_of(before, "mannschaften") == "planung"
+    assert menu_layout.area_of(before, "material") == "planung"
+    assert menu_layout.area_of(before, "belegung") == "planung"
+    assert menu_layout.area_of(before, "musik") == "vereinsleben"
+    assert menu_layout.area_of(None, "musik") == "sparten"
+    assert menu_layout.area_of(None, "belegung") == "ausstattung"

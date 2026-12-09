@@ -10,7 +10,8 @@ Menüpunkt steht. Gespeichert werden nur Abweichungen vom Standard::
 
 Regeln für den Ort eines Menüpunkts: ausdrücklich in ``items`` genannt; sonst ein Bereich mit
 derselben Kennung wie der Menüpunkt (Menüpunkt als eigener Hauptmenüpunkt); sonst sein
-Standardbereich; gibt es den nicht mehr, der erste Bereich nach Start.
+Standardbereich; fehlt der in einer älteren Anordnung, der Bereich, in dem der Menüpunkt vorher
+stand (``FORMER``); sonst der erste Bereich nach Start.
 
 Die Anordnung bestimmt nur den Ort. Was jemand sieht, entscheiden weiter Module und Rechte.
 """
@@ -26,7 +27,7 @@ from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 
 VERSION = 1
-MAX_AREAS = 12
+MAX_AREAS = 15
 MIN_AREAS = 2
 MAX_LABEL = 24
 HISTORY = 5
@@ -34,6 +35,9 @@ HISTORY = 5
 FIXED = {"start": "start"}
 PINNED = {"plattform"}
 CUSTOM_ID = re.compile(r"^b([1-9][0-9]?)$")
+# Bereiche, die aus anderen hervorgegangen sind (Modulgruppen nach Zielbild, 09.12.2026): Eine
+# gespeicherte Anordnung ohne den neuen Bereich zeigt seine Menüpunkte weiter am alten Ort.
+FORMER = {"uebungsbetrieb": "planung", "ausstattung": "planung", "sparten": "vereinsleben"}
 
 
 @cache
@@ -176,6 +180,8 @@ def area_of(layout: dict | None, item: str) -> str:
         return item
     if default in ids:
         return default
+    if FORMER.get(default) in ids:
+        return FORMER[default]
     return ids[1] if len(ids) > 1 else ids[0]
 
 

@@ -24,16 +24,19 @@ function renderApp(path: string) {
 }
 
 describe('Bereiche des Menüs', () => {
-  it('jeder Menüpunkt gehört zu einem der neun Bereiche und hat eine Beschreibung', () => {
+  it('jeder Menüpunkt gehört zu einem der Bereiche und hat eine Beschreibung', () => {
     const ids = AREAS.map((a) => a.id)
     expect(ids).toEqual([
       'start',
       'mitglieder',
       'untereinheiten',
       'planung',
+      'uebungsbetrieb',
+      'ausstattung',
+      'sparten',
+      'vereinsleben',
       'kommunikation',
       'webseite',
-      'vereinsleben',
       'finanzen',
       'verein',
     ])
@@ -43,10 +46,12 @@ describe('Bereiche des Menüs', () => {
     }
   })
 
-  it('Bereich „Einstellungen“ statt „Verein“, Material & Räume unter Planung (Issue #703)', () => {
+  it('Bereich „Einstellungen“ statt „Verein“, Material & Räume unter Ausstattung (Issue #703, Zielbild)', () => {
     expect(AREAS.find((a) => a.id === 'verein')?.label).toBe('Einstellungen')
     const areaOf = (id: string) => modules.find((m) => m.id === id)?.area
-    expect(areaOf('material')).toBe('planung')
+    expect(areaOf('material')).toBe('ausstattung')
+    expect(areaOf('training')).toBe('uebungsbetrieb')
+    expect(areaOf('musik')).toBe('sparten')
     expect(['einstellungen', 'dsgvo', 'plattform'].map(areaOf)).toEqual([
       'verein',
       'verein',

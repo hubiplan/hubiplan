@@ -3140,7 +3140,7 @@ export const menue: (MenuLayoutState)[] = [
    "items": {},
    "v": 1
   },
-  "max_areas": 12,
+  "max_areas": 15,
   "owned": true,
   "standard": {
    "areas": [
