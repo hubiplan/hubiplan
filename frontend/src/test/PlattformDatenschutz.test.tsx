@@ -71,7 +71,7 @@ describe('Plattform › Datenschutz', () => {
       'href',
       `${URL}?als=avv`,
     )
-    await user.type(screen.getByLabelText('Unterauftragsverarbeiter'), 'Muster-Rechenzentrum')
+    await user.type(screen.getByLabelText(/^Unterauftragsverarbeiter/), 'Muster-Rechenzentrum')
     await user.click(screen.getByRole('button', { name: 'Speichern' }))
     await waitFor(() => expect(api.some((c) => c.key === `PUT ${URL}`)).toBe(true))
     const body = JSON.parse(String(api.find((c) => c.key === `PUT ${URL}`)!.init?.body))

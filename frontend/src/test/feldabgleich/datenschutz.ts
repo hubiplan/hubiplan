@@ -334,6 +334,9 @@ export const ueberblick: (PrivacyOverview)[] = [
     "version": 1
    }
   ],
+  "operator": {
+   "name": "[Name und Anschrift des Betreibers]"
+  },
   "processors": [],
   "settings": {
    "dpo_contact": "",
