@@ -19,6 +19,8 @@ const WITH_BUTTON: Record<string, string> = {
   'pages/settings/PasskeyCard.tsx': 'kleiner Dialog (Name des Passkeys)',
   'pages/platform/PlatformOrgForm.tsx': 'Plattform: wäre schon beim Tippen wirksam',
   'pages/platform/PlatformSettingsPage.tsx': 'Plattform: wäre schon beim Tippen wirksam',
+  'pages/platform/PlatformPrivacyPage.tsx':
+    'Plattform: Angaben stehen sofort im Vertragsmuster aller Vereine',
   'pages/platform/PlatformModulesPage.tsx':
     'Plattform: Freigabe schaltet Module der Einheit ein oder aus (früher im Formular der Einheit)',
   // Mitgliedsakte: Zeiträume und Abrechnung
