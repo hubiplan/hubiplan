@@ -5,11 +5,11 @@ from __future__ import annotations
 from django.utils import timezone
 from django.utils.translation import gettext
 
+from core import datenschutz
 from organizations.models import Imprint
 from partners.models import BusinessPartner, PartnerAgreement
 
-from . import connections
-from .catalog import DEFAULT_TOMS, retention_facts, suggestions
+from .catalog import DEFAULT_TOMS, data, retention_facts, suggestions
 from .models import DataBreach, PrivacySettings, ProcessingActivity
 
 
@@ -55,13 +55,13 @@ def own_data(a: ProcessingActivity) -> dict:
 def activities(org, settings: PrivacySettings, *, with_hidden: bool) -> list[dict]:
     hidden = set(settings.hidden_keys or [])
     facts = retention_facts()
-    extras = connections.active(org)
+    extras = datenschutz.active_connections(org)
     rows = []
     for s in suggestions(org):
         if s.key in hidden and not with_hidden:
             continue
-        data = s.data(facts, extras.get(s.key, []))
-        rows.append({**data, "id": None, "hidden": s.key in hidden})
+        row = data(s, facts, extras.get(s.key, []))
+        rows.append({**row, "id": None, "hidden": s.key in hidden})
     rows += [
         {**own_data(a), "hidden": False}
         for a in ProcessingActivity.objects.filter(organization=org)

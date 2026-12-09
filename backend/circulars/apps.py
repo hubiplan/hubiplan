@@ -7,6 +7,9 @@ class CircularsConfig(AppConfig):
     verbose_name = "Rundschreiben"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         from . import auskunft, loeschung, open_tasks
 
         auskunft.register()

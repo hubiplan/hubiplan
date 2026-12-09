@@ -2,7 +2,7 @@
 key: page.dsgvo
 titel: Data protection tools
 rechte: [privacy.view, privacy.edit]
-routen: [/dsgvo, /dsgvo/auftragsverarbeiter, /dsgvo/datenpannen]
+routen: [/dsgvo, /dsgvo/konzept, /dsgvo/auftragsverarbeiter, /dsgvo/datenpannen, /vertraulichkeit]
 stichworte:
   [
     GDPR,
@@ -17,6 +17,10 @@ stichworte:
     Reporting obligation,
     Supervisory authority,
     TOM,
+    Confidentiality,
+    Approval,
+    Deletion plan,
+    Permissions,
     Third country,
     Recipients,
   ]
@@ -45,6 +49,29 @@ Controller and measures: Name, address and representatives come from the legal n
 data protection officer if there is one, and who runs the server. The technical and
 organisational measures are prefilled with what HUBIplan itself provides; add what the club does
 beyond that.
+
+## Data protection concept
+
+Measures and deletion plan: The **Measures and deletion plan** tab shows what HUBIplan can measure
+itself: encryption, backups, virus scanning, whether the erasure runs are on schedule and, for the
+club, how many accounts with a role have set up two-factor sign-in. Weak points are marked
+“please check”. The deletion plan lists the period for each activity and, where HUBIplan erases by
+itself, the last successful run. Below it you see which role may view or edit which area.
+
+Approval: At the top of the tab, **Draft as PDF** combines the record, measures, deletion plan,
+processors and permissions into one data protection concept. Only persons whose role represents
+the club under § 26 BGB and who have set up two-factor sign-in may **Approve** it. Every version
+is filed with name, date and checksum and stays available for three years, the latest always.
+If the details change afterwards, for example through a new module, **To do** asks for a new
+approval.
+
+Confidentiality: Everyone with a role in the club confirms the confidentiality pledge once.
+After the concept has been approved for the first time, the request appears under **To do**, the
+button is **Confirm pledge**. This works without the right to the data protection tools. On the
+**Measures and deletion plan** tab you see how many have confirmed and switch the pledge off per
+role, for example for roles without access to personal data.
+
+## Processors and data breaches
 
 Processors: This lists all business partners with the role **Processor** and whether a valid
 **Data processing agreement** is on file. You maintain partners and agreements under

@@ -7,6 +7,9 @@ class McpServerConfig(AppConfig):
     verbose_name = "KI-Schnittstelle (MCP)"
 
     def ready(self) -> None:
+        from . import datenschutz
+
+        datenschutz.register()
         from access import elsewhere
         from members import auskunft
         from website import upload_grants

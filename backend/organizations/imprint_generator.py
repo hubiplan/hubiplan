@@ -16,6 +16,7 @@ from django.conf import settings
 from django.utils import timezone
 
 from access.modules import EXTRA_BY_ID, active_modules, extra_on, module_on
+from core import datenschutz
 from core.tenancy import rls_bypass
 
 from . import facts
@@ -181,13 +182,42 @@ def _required_lines(f: dict) -> list[str]:
     return lines
 
 
+# Tätigkeiten, deren angebundene Dienste Mitglieder betreffen (Steckbriefe der Fachmodule)
+_MEMBER_ACTIVITIES = ("fees", "cards", "accounts")
+
+
+def _service_recipients(org: Organization) -> list[str]:
+    """Angebundene Dienste als Empfänger (Online-Bezahlung, Wallet, Push …), aus den
+    Datenschutz-Steckbriefen. Bei Sitz oder Konzern außerhalb der EU steht der Hinweis auf eine
+    mögliche Übermittlung; Garantie und Weg prüft der Verein (eckige Klammern)."""
+
+    active = datenschutz.active_connections(org)
+    seen: set[str] = set()
+    out = []
+    for key in _MEMBER_ACTIVITIES:
+        for c in active.get(key, []):
+            if c.key in seen:
+                continue
+            seen.add(c.key)
+            text = c.recipient
+            if c.outside_eu:
+                text += (
+                    f", Sitz {c.seat}; eine Übermittlung in ein Land außerhalb der EU ist "
+                    "möglich [Garantie nach Art. 44 ff. DSGVO prüfen und nennen, z. B. "
+                    "Angemessenheitsbeschluss oder Standardvertragsklauseln]"
+                )
+            out.append(text)
+    return out
+
+
 def unit_privacy(org: Organization) -> str:
     """Datenschutzhinweise einer Einheit für ihre Mitglieder (Art. 13 DSGVO)."""
     owner, imprint = service.owner_of(org)
     if imprint.mode != Imprint.Mode.OWN:
         owner, imprint = org, service.ensure(org)
     d = service.details(owner, imprint)
-    f = _facts(org if org.type != Organization.Type.UNIT else org.organization or org)
+    club = org if org.type != Organization.Type.UNIT else org.organization or org
+    f = _facts(club)
     name = d["name"]
     months = PlatformSettings.load().deletion_period_months
     units = org.department_label_plural if f["has_units"] else ""
@@ -300,6 +330,7 @@ def unit_privacy(org: Organization) -> str:
             )
     if f["sepa"]:
         recipients.append("unsere Bank und Ihre Bank für den Lastschrifteinzug")
+    recipients += _service_recipients(club)
     recipients.append(
         f"der Betreiber der Vereinsverwaltung {instance_name()} ({_operator()}), der die Daten "
         "in unserem Auftrag speichert (Auftragsverarbeitung nach Art. 28 DSGVO)"

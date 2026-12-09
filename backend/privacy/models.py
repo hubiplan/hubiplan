@@ -33,6 +33,8 @@ class PrivacySettings(models.Model):
     toms = models.TextField(_("Technische und organisatorische Maßnahmen"), blank=True)
     # Vorschläge aus dem Katalog, die nicht ins Verzeichnis sollen
     hidden_keys = models.JSONField(default=list, blank=True)
+    # Rollen, deren Inhaber die Verpflichtung auf Vertraulichkeit nicht bestätigen müssen
+    pledge_off_roles = models.JSONField(default=list, blank=True, db_default=[])
     version = models.PositiveIntegerField(default=1)
     updated_at = models.DateTimeField(auto_now=True)
     updated_by = models.ForeignKey(
@@ -117,3 +119,61 @@ class DataBreach(models.Model):
     @property
     def needs_report(self) -> bool:
         return self.risk != self.Risk.UNLIKELY
+
+
+class ConceptVersion(models.Model):
+    """Freigegebene Fassung des Datenschutzkonzepts (Datenschutzkonzept Stufe 4).
+
+    Das PDF wird bei der Freigabe erzeugt und unverändert aufbewahrt; ``checksum`` (SHA-256)
+    belegt, dass es seither nicht verändert wurde. ``fingerprint`` fasst die Angaben zusammen,
+    aus denen das Konzept besteht (Verzeichnis, Empfänger, Maßnahmen-Freitext, Rechte je
+    Rolle); weicht der heutige Stand davon ab, erscheint unter „Zu erledigen“ die Bitte um eine
+    neue Freigabe. Fassungen bleiben drei Jahre, die jüngste immer.
+    """
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    number = models.PositiveIntegerField()
+    fingerprint = models.CharField(max_length=64)
+    approved_at = models.DateTimeField()
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
+    )
+    # Name zum Zeitpunkt der Freigabe: bleibt, auch wenn das Konto später gelöscht wird
+    approved_by_name = models.CharField(max_length=200)
+    pdf = models.BinaryField()
+    checksum = models.CharField(max_length=64)
+
+    class Meta:
+        ordering = ["-number"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["organization", "number"], name="privacy_concept_number_unique"
+            )
+        ]
+
+    def __str__(self):
+        return f"Datenschutzkonzept {self.organization_id} Fassung {self.number}"
+
+
+class ConfidentialityPledge(models.Model):
+    """Bestätigte Verpflichtung auf die Vertraulichkeit (Art. 5 Abs. 1 lit. f, Art. 29, Art. 32
+    Abs. 4 DSGVO): einmal je Person und Verein, für jede Rolle, für die der Verein sie nicht
+    abgeschaltet hat (Datenschutzkonzept Stufe 4, Fachfrage F6)."""
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    confirmed_at = models.DateTimeField()
+    # Fassung des Textes, die bestätigt wurde (``vertraulichkeit.TEXT_VERSION``)
+    text_version = models.PositiveSmallIntegerField(default=1)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["organization", "user"], name="privacy_pledge_unique")
+        ]
+
+    def __str__(self):
+        return f"Vertraulichkeit {self.organization_id}/{self.user_id}"

@@ -7,6 +7,9 @@ class CompetitionsConfig(AppConfig):
     verbose_name = "Wettbewerbe"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         from . import auskunft, loeschung, ortsangaben, termin
 
         auskunft.register()

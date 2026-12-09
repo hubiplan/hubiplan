@@ -126,6 +126,7 @@ const ObligationsPage = lazyPage(
   'ObligationsPage',
 )
 const DsgvoPage = lazyPage(() => import('./pages/dsgvo/DsgvoPage.tsx'), 'DsgvoPage')
+const PledgePage = lazyPage(() => import('./pages/dsgvo/PledgePage.tsx'), 'PledgePage')
 const WebsitePage = lazyPage(() => import('./pages/website/WebsitePage.tsx'), 'WebsitePage')
 const EventsPage = lazyPage(() => import('./pages/events/EventsPage.tsx'), 'EventsPage')
 const CompetitionsPage = lazyPage(
@@ -480,6 +481,7 @@ export default function App() {
           <Route path="auslagen" element={<DeptExpensesPage />} />
           <Route path="fristenkalender" element={<ObligationsPage />} />
           <Route path="dsgvo/*" element={<DsgvoPage />} />
+          <Route path="vertraulichkeit" element={<PledgePage />} />
           <Route path="termine/*" element={<EventsPage />} />
           <Route
             path="musik/*"

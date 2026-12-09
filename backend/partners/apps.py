@@ -8,3 +8,8 @@ class PartnersConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "partners"
     verbose_name = "Geschäftspartner"
+
+    def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()

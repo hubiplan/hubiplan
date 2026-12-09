@@ -7,6 +7,9 @@ class CardsConfig(AppConfig):
     verbose_name = "Mitgliedsausweise"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         from . import auskunft
 
         auskunft.register()

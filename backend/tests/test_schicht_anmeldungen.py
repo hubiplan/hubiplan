@@ -61,6 +61,7 @@ def test_jeder_teil_der_auskunft_ist_angemeldet():
         "ki_assistenten",
         "musik_erinnerungen",
         "nextcloud",
+        "vertraulichkeit",
     }
     assert set(auskunft._logins) == {"own", "others"}
 
@@ -210,6 +211,8 @@ def test_jede_quelle_der_offenen_aufgaben_ist_angemeldet():
         "portal.accounts",
         "portal.requests",
         "privacy",
+        "privacy-concept",
+        "privacy-pledge",
         "qualifications",
         "todos",
         "website",

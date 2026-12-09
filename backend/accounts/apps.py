@@ -7,6 +7,9 @@ class AccountsConfig(AppConfig):
     verbose_name = "Benutzerkonten"
 
     def ready(self):
+        from . import datenschutz
+
+        datenschutz.register()
         from . import email_verified, known_device, security
 
         email_verified.connect()
