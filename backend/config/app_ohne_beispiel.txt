@@ -5,7 +5,6 @@
 /api/app/v1/admin/d/<untereinheit>/events/.items[].video
 /api/app/v1/admin/d/<untereinheit>/events/.units[]
 /api/app/v1/admin/d/<untereinheit>/events/<id>/.attachments[]
-/api/app/v1/admin/d/<untereinheit>/events/<id>/.category
 /api/app/v1/admin/d/<untereinheit>/events/<id>/.changed_at
 /api/app/v1/admin/d/<untereinheit>/events/<id>/.circulars[]
 /api/app/v1/admin/d/<untereinheit>/events/<id>/.exceptions[]
@@ -177,7 +176,7 @@
 /api/app/v1/admin/u/<einheit>/finance/cash-receipts/.results[]
 /api/app/v1/admin/u/<einheit>/home-tiles/.tiles[].content.figures[].tone
 /api/app/v1/admin/u/<einheit>/honorary-titles/[]
-/api/app/v1/admin/u/<einheit>/jubilees/.results[]
+/api/app/v1/admin/u/<einheit>/jubilees/.results[].member_number
 /api/app/v1/admin/u/<einheit>/meetings/<id>/.agenda[].resolutions[]
 /api/app/v1/admin/u/<einheit>/meetings/<id>/.chair_confirmed
 /api/app/v1/admin/u/<einheit>/meetings/<id>/.circular
