@@ -1,5 +1,7 @@
 from django.apps import AppConfig
 
+from access import modules as access_modules
+
 
 class PeeringConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
@@ -60,6 +62,8 @@ class PeeringConfig(AppConfig):
                 transfer_decided=transfers.decided,
             )
         )
+        # Reiter Mitglieder › Änderungen und Wechsel › Wechselanfragen nur mit Dachverband
+        access_modules.register_org_flag("transfers_enabled", transfers.transfers_possible)
         from todos import verbund as todos_verbund
 
         from . import transport

@@ -9,7 +9,7 @@ import { PageHeader } from '../components/PageHeader.tsx'
 import { useActiveOrg } from '../org/OrgContext.tsx'
 import { FieldsPage } from './settings/FieldsPage.tsx'
 import { MemberTypesPage } from './settings/MemberTypesPage.tsx'
-import { ownMembers, requestTabs, setupTabs } from './members/access.ts'
+import { ownMembers, requestTabs, setupTabs, transfersVisible } from './members/access.ts'
 import type { NavItem } from './members/access.ts'
 import { AdmitPage } from './members/AdmitPage.tsx'
 import { ApplicationsPage } from './members/ApplicationsPage.tsx'
@@ -106,15 +106,20 @@ function ClubMembers() {
       <Route
         path="anfragen"
         element={
-          <MembersSection title={t('Wechselanfragen')} tabs={requestTabs()}>
-            <TransfersPage />
-          </MembersSection>
+          transfersVisible(org) ? (
+            <MembersSection title={t('Wechselanfragen')} tabs={requestTabs(org)}>
+              <TransfersPage />
+            </MembersSection>
+          ) : (
+            // Ohne Dachverband keine Wechselanfragen: gleich zu den Datenänderungen
+            <Moved to="/mitglieder/anfragen/aenderungen" />
+          )
         }
       />
       <Route
         path="anfragen/aenderungen"
         element={
-          <MembersSection title={t('Datenänderungen')} tabs={requestTabs()}>
+          <MembersSection title={t('Datenänderungen')} tabs={requestTabs(org)}>
             <ChangeRequestsPage />
           </MembersSection>
         }
@@ -122,7 +127,7 @@ function ClubMembers() {
       <Route
         path="anfragen/kuendigungen"
         element={
-          <MembersSection title={t('Kündigungen')} tabs={requestTabs()}>
+          <MembersSection title={t('Kündigungen')} tabs={requestTabs(org)}>
             <CancellationsPage />
           </MembersSection>
         }

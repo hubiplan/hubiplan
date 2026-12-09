@@ -120,6 +120,26 @@ describe('Mitglieder: Unterpunkte', () => {
     expect(await tabs.findByRole('link', { name: 'Datenänderungen' })).toBeInTheDocument()
   })
 
+  it('blendet ohne Dachverband die Wechselanfragen aus', async () => {
+    setup(testOrg({ permissions: ['members.view', 'members.edit'], transfers_enabled: false }), {
+      'GET /api/orgs/7/change-requests/?status=pending': () => ({ status: 200, body: [] }),
+    })
+    renderApp('/mitglieder/anfragen')
+    // Ohne Parallelvereine gibt es nichts zu wechseln: gleich zu den Datenänderungen
+    await waitFor(() =>
+      expect(screen.getByTestId('where')).toHaveTextContent(
+        /^\/mitglieder\/anfragen\/aenderungen$/,
+      ),
+    )
+    const nav = within(await screen.findByRole('navigation', { name: 'Hauptmenü' }))
+    expect(await nav.findByRole('link', { name: 'Änderungen und Kündigungen' })).toBeInTheDocument()
+    expect(nav.queryByRole('link', { name: 'Änderungen und Wechsel' })).not.toBeInTheDocument()
+    const tabs = within(screen.getByRole('main'))
+    expect(await tabs.findByRole('link', { name: 'Datenänderungen' })).toBeInTheDocument()
+    expect(tabs.getByRole('link', { name: 'Kündigungen' })).toBeInTheDocument()
+    expect(tabs.queryByRole('link', { name: 'Wechselanfragen' })).not.toBeInTheDocument()
+  })
+
   it('führt Mitgliedsarten und Zusatzfelder nicht mehr in den Einstellungen', async () => {
     setup(testOrg(), {
       'GET /api/orgs/7/': () => ({ status: 200, body: detail() }),

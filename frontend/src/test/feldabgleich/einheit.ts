@@ -3094,6 +3094,7 @@ export const meine: (OrgSummary[])[] = [
     "palette_roles_in_app": false,
     "primary": "#14365d"
    },
+   "transfers_enabled": false,
    "type": "club",
    "type_label": "Verein",
    "units_in_menu": true

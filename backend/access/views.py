@@ -518,7 +518,17 @@ def organization_summary(org: Organization, perms: set[str]) -> dict:
         "donations_enabled": _donations_enabled(org),
         # Menüpunkt Mitglieder › Beitragsnachweise nur mit eingerichteter Ermäßigung mit Nachweis
         "fee_proofs_enabled": _fee_proofs_enabled(org),
+        # Reiter Mitglieder › Änderungen und Wechsel › Wechselanfragen: nur mit Dachverband
+        # (oder mit früheren Anfragen)
+        "transfers_enabled": _transfers_enabled(org),
     }
+
+
+def _transfers_enabled(org: Organization) -> bool:
+
+    from .modules import org_flag
+
+    return org_flag("transfers_enabled", org)
 
 
 def _fee_proofs_enabled(org: Organization) -> bool:
