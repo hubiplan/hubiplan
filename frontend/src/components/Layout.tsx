@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo } from 'react'
+import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { OfflineBanner } from './OfflineBanner.tsx'
 import { SubNavContext } from './subnav.ts'
 import { SubNavList } from './SubNavList.tsx'
@@ -26,6 +26,7 @@ import { NewReleaseNotice } from '../news/NewReleaseNotice.tsx'
 import { PERM } from '../api/orgs.ts'
 import { locale, t } from '../i18n/index.ts'
 import { useLayout } from './useLayout.ts'
+import { useFitName } from './useFitName.ts'
 import { pageTitle } from './seitentitel.ts'
 
 export function Layout() {
@@ -149,6 +150,9 @@ export function Layout() {
     // formatTitle hängt den Namen der Instanz an und lässt ihn hier dann weg
     document.title = formatTitle(titleOverride ?? pageLabel, brandName)
   }, [titleOverride, pageLabel, brandName, instance.name])
+  // Langer Vereinsname im Kopf: erst kleiner, dann zweizeilig (nur wenn nötig)
+  const brandRef = useRef<HTMLAnchorElement>(null)
+  useFitName(brandRef, `${brandName ?? instance.name}|${narrow}`)
 
   // Lernhilfen nur in der Oberfläche der Bearbeitenden, nie im Mitgliederbereich
   const headerTools = (
@@ -237,7 +241,7 @@ export function Layout() {
                     <span />
                     <span />
                   </button>
-                  <NavLink to="/" className="topbar-brand">
+                  <NavLink to="/" className="topbar-brand" ref={brandRef}>
                     <Logo name={brandName} logoUrl={brandLogo} logoDarkUrl={brandLogoDark} />
                   </NavLink>
                   {/* Suche in der Mitte: der schnellste Weg zu jeder Seite, jedem Mitglied und Termin */}
