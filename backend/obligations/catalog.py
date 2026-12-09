@@ -124,7 +124,8 @@ SUGGESTIONS: tuple[Suggestion, ...] = (
         gettext_noop("Datenschutz prüfen"),
         gettext_noop(
             "Verzeichnis der Verarbeitungstätigkeiten, Datenschutzhinweise, Einwilligungen für "
-            "Fotos und die Zugriffsrechte im Vorstand einmal im Jahr durchsehen (Art. 30 DSGVO)."
+            "Fotos und die Zugriffsrechte im Vorstand einmal im Jahr durchsehen (Art. 30 DSGVO) "
+            "und das Datenschutzkonzept unter Verwaltung › DSGVO neu freigeben."
         ),
     ),
 )

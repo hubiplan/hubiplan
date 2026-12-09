@@ -17,6 +17,7 @@ stichworte:
     Meldepflicht,
     Aufsichtsbehörde,
     TOM,
+    Freigabe,
     Löschkonzept,
     Berechtigungen,
     Drittland,
@@ -56,6 +57,13 @@ Verein, wie viele Konten mit Rolle die Zwei-Faktor-Anmeldung eingerichtet haben.
 mit „bitte prüfen“ markiert. Das Löschkonzept nennt je Tätigkeit die Frist und, wo HUBIplan
 selbst löscht, den letzten erfolgreichen Lauf. Darunter steht, welche Rolle welchen Bereich lesen
 oder bearbeiten darf.
+
+Freigabe: Oben im Reiter fasst **Entwurf als PDF** Verzeichnis, Maßnahmen, Löschkonzept,
+Auftragsverarbeiter und Berechtigungen zu einem Datenschutzkonzept zusammen. **Freigeben** dürfen
+nur Personen, deren Rolle den Verein nach § 26 BGB vertritt, mit eingerichteter
+Zwei-Faktor-Anmeldung. Jede Fassung wird mit Name, Datum und Prüfsumme abgelegt und bleibt drei
+Jahre abrufbar, die jüngste immer. Ändern sich danach die Angaben, etwa durch ein neues Modul,
+steht unter **Zu erledigen** die Bitte um eine neue Freigabe.
 
 Auftragsverarbeiter: Hier stehen alle Geschäftspartner mit der Rolle **Auftragsverarbeiter** und
 ob ein gültiger **Auftragsverarbeitungsvertrag** hinterlegt ist. Partner und Verträge pflegst du

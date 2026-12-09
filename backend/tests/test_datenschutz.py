@@ -236,3 +236,86 @@ def test_bausteine_des_konzepts(setup):
     assert roles["Kassierer"]["levels"].get("privacy") == "view"
     # Nur mit Leserecht
     assert s["fremd"].get(f"{s['base']}concept/").status_code in (403, 404)
+
+
+def _vertritt(org, name="Vorsitz"):
+    from access.models import Role
+    from core.tenancy import rls_bypass
+
+    with rls_bypass():
+        Role.objects.filter(organization=org, name=name).update(represents=True)
+
+
+def test_freigabe_des_datenschutzkonzepts(setup, settings):
+    """Stufe 4: Gesamt-PDF, Freigabe nur durch Vertreter mit 2FA, Fassungen mit Prüfsumme,
+    Bitte um neue Freigabe unter „Zu erledigen“, wenn sich die Angaben ändern."""
+    import hashlib
+
+    from allauth.mfa.models import Authenticator
+
+    from access.models import RoleAssignment
+    from members.open_tasks import source_tasks
+    from privacy import fassungen
+
+    s = setup
+    org = s["org"]
+    versions = f"{s['base']}concept/versions/"
+    # Entwurf als PDF für alle mit Leserecht
+    pdf = s["kasse"].get(f"{s['base']}concept/?als=pdf")
+    assert pdf.status_code == 200 and pdf["Content-Type"] == "application/pdf"
+    # Ohne Vertretung nach § 26 BGB keine Freigabe, auch nicht mit Bearbeitungsrecht
+    assert s["chef"].post(versions).status_code == 403
+    _vertritt(org)
+    state = ok(s["chef"].get(f"{s['base']}concept/"))["approval"]
+    assert state["represents"] is True and state["can_approve"] is False
+    # Ohne Zwei-Faktor-Anmeldung keine Freigabe
+    assert s["chef"].post(versions).status_code == 403
+    chef = RoleAssignment.objects.get(organization=org, role__name="Vorsitz").user
+    Authenticator.objects.create(user=chef, type=Authenticator.Type.TOTP, data={})
+    # Frische Bestätigung verlangt
+    settings.MFA_STEP_UP = True
+    resp = s["chef"].post(versions)
+    assert resp.status_code == 403 and resp.json().get("step_up") == "code"
+    settings.MFA_STEP_UP = False
+    # Vor der ersten Freigabe die Bitte unter „Zu erledigen“
+    perms = {"privacy.view", "privacy.edit"}
+
+    def aufgaben():
+        with tenant_context(org.pk):
+            found = source_tasks(chef, org, perms)
+        return [t for _, _, items in found for t in items if t["kind"] == "privacy_concept"]
+
+    assert aufgaben()[0]["detail"] == "Noch keine Fassung freigegeben"
+    v = ok(s["chef"].post(versions), 201)
+    assert v["number"] == 1 and v["approved_by"]
+    stored = s["kasse"].get(f"{versions}{v['id']}/")
+    body = b"".join(stored.streaming_content) if stored.streaming else stored.content
+    assert hashlib.sha256(body).hexdigest() == v["checksum"]
+    assert aufgaben() == []
+    state = ok(s["kasse"].get(f"{s['base']}concept/"))["approval"]
+    assert state["latest"]["number"] == 1 and state["changed"] is False
+    assert state["can_approve"] is False  # Kassierer vertritt nicht
+    # Eine eigene Tätigkeit ändert das Konzept: neue Freigabe nötig
+    ok(
+        s["chef"].post(
+            f"{s['base']}activities/", {"title": "Fotos in der Messenger-Gruppe"}, content_type=JSON
+        )
+    )
+    state = ok(s["chef"].get(f"{s['base']}concept/"))["approval"]
+    assert state["changed"] is True
+    from django.core.cache import cache
+
+    cache.clear()
+    assert aufgaben()[0]["detail"] == "Geändert seit Fassung 1"
+    assert ok(s["chef"].post(versions), 201)["number"] == 2
+    # Andere Vereine sehen die Fassungen nicht
+    assert s["fremd"].get(f"{versions}{v['id']}/").status_code in (403, 404)
+    # Nach drei Jahren gelöscht, die jüngste bleibt
+    later = timezone.now() + datetime.timedelta(days=4 * 365)
+    assert fassungen.purge_old(later) == 1
+    with tenant_context(org.pk):
+        assert list(
+            fassungen.ConceptVersion.objects.filter(organization=org).values_list(
+                "number", flat=True
+            )
+        ) == [2]

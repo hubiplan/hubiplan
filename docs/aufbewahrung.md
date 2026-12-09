@@ -43,6 +43,7 @@ f = berechtigtes Interesse, a = Einwilligung (DSGVO).
 | Rundschreiben (versandt) | Information der Mitglieder, Art. 6 (1) b | – | bleiben nachlesbar; Name, Mail, Anschrift und Platzhalterwerte in der Empfängerliste werden mit den Mitgliedsdaten geleert, der Zustellstand bleibt |
 | Eingänge an Mailverteiler | Versand und Missbrauchsschutz, Art. 6 (1) f | Eingang | nach 90 Tagen gelöscht (längere Frist des Postausgangs) |
 | Online-Mitgliedsantrag (Angaben, PDF mit Unterschrift, Erziehungsberechtigten, Mandat) | Aufnahme, Art. 6 (1) b | Annahme bzw. Löschung der Mitgliedsdaten | Angaben nach der Antragsfrist entfernt; das PDF mit den Mitgliedsdaten gelöscht (FF-28); Nummer, Daten und Entscheidung bleiben |
+| Freigegebene Fassungen des Datenschutzkonzepts (PDF mit Name der freigebenden Person und Prüfsumme) | Rechenschaft, Art. 5 (2), Art. 6 (1) c | Freigabe | nach 3 Jahren gelöscht, die jüngste Fassung bleibt (täglicher Lauf `datenschutzkonzept-fassungen`) |
 | Fahrgemeinschaften (Angebote mit Treffpunkt, Mitfahrten, Gesuche) | Organisation, Art. 6 (1) b | – | mit den Mitgliedsdaten gelöscht |
 | Termin-Rückmeldungen, Helferdienste | Organisation, Art. 6 (1) b | – | Bemerkungen bzw. Name und Telefon mit den Mitgliedsdaten gelöscht |
 | Meldungen (Mannschaften, Aufgaben) | Organisation von Anlässen, Art. 6 (1) b | Datum des Anlasses | nach einem Jahr auf Name, Mannschaft und Aufgabe gekürzt |

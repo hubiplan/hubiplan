@@ -117,3 +117,39 @@ class DataBreach(models.Model):
     @property
     def needs_report(self) -> bool:
         return self.risk != self.Risk.UNLIKELY
+
+
+class ConceptVersion(models.Model):
+    """Freigegebene Fassung des Datenschutzkonzepts (Datenschutzkonzept Stufe 4).
+
+    Das PDF wird bei der Freigabe erzeugt und unverändert aufbewahrt; ``checksum`` (SHA-256)
+    belegt, dass es seither nicht verändert wurde. ``fingerprint`` fasst die Angaben zusammen,
+    aus denen das Konzept besteht (Verzeichnis, Empfänger, Maßnahmen-Freitext, Rechte je
+    Rolle); weicht der heutige Stand davon ab, erscheint unter „Zu erledigen“ die Bitte um eine
+    neue Freigabe. Fassungen bleiben drei Jahre, die jüngste immer.
+    """
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    number = models.PositiveIntegerField()
+    fingerprint = models.CharField(max_length=64)
+    approved_at = models.DateTimeField()
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
+    )
+    # Name zum Zeitpunkt der Freigabe: bleibt, auch wenn das Konto später gelöscht wird
+    approved_by_name = models.CharField(max_length=200)
+    pdf = models.BinaryField()
+    checksum = models.CharField(max_length=64)
+
+    class Meta:
+        ordering = ["-number"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["organization", "number"], name="privacy_concept_number_unique"
+            )
+        ]
+
+    def __str__(self):
+        return f"Datenschutzkonzept {self.organization_id} Fassung {self.number}"

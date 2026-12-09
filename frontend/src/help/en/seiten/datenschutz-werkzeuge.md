@@ -17,6 +17,7 @@ stichworte:
     Reporting obligation,
     Supervisory authority,
     TOM,
+    Approval,
     Deletion plan,
     Permissions,
     Third country,
@@ -53,6 +54,13 @@ itself: encryption, backups, virus scanning, whether the erasure runs are on sch
 club, how many accounts with a role have set up two-factor sign-in. Weak points are marked
 “please check”. The deletion plan lists the period for each activity and, where HUBIplan erases by
 itself, the last successful run. Below it you see which role may view or edit which area.
+
+Approval: At the top of the tab, **Draft as PDF** combines the record, measures, deletion plan,
+processors and permissions into one data protection concept. Only persons whose role represents
+the club under § 26 BGB and who have set up two-factor sign-in may **Approve** it. Every version
+is filed with name, date and checksum and stays available for three years, the latest always.
+If the details change afterwards, for example through a new module, **To do** asks for a new
+approval.
 
 Processors: This lists all business partners with the role **Processor** and whether a valid
 **Data processing agreement** is on file. You maintain partners and agreements under

@@ -1,9 +1,11 @@
 // Datenschutzkonzept Stufe 3: gemessene Maßnahmen (Betreiber und Verein), Löschkonzept mit dem
 // letzten Lauf der Löschjobs und Rechte je Rolle. Nur Anzeige; Hinweise ohne Wertung.
+import { useState } from 'react'
 import { conceptApi } from '../../api/dsgvo.ts'
-import type { Measure } from '../../api/dsgvo.ts'
-import { formatDateTime, useLoad } from '../../components/forms.ts'
-import { LoadError, Loading } from '../../components/ui.tsx'
+import type { ConceptApproval, Measure } from '../../api/dsgvo.ts'
+import { confirmDialog } from '../../components/dialog.ts'
+import { errorMessage, formatDate, formatDateTime, useLoad } from '../../components/forms.ts'
+import { Alert, LoadError, Loading } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
 import './dsgvo.css'
 
@@ -28,6 +30,107 @@ function MeasureList({ items }: { items: Measure[] }) {
   )
 }
 
+function ApprovalCard({
+  base,
+  approval,
+  onApproved,
+}: {
+  base: string
+  approval: ConceptApproval
+  onApproved: () => void
+}) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const latest = approval.latest
+  const approve = async () => {
+    const yes = await confirmDialog({
+      message: t(
+        'Datenschutzkonzept freigeben? Das PDF wird mit deinem Namen und dem heutigen Datum abgelegt und lässt sich danach nicht mehr ändern.',
+      ),
+      confirmLabel: t('Freigeben'),
+    })
+    if (!yes) return
+    setBusy(true)
+    setError(null)
+    try {
+      await conceptApi.approve(base)
+      onApproved()
+    } catch (err) {
+      setError(errorMessage(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <section className="card card-wide stack">
+      <div className="card-head">
+        <h2>{t('Datenschutzkonzept')}</h2>
+        <div className="button-row">
+          <a className="button" href={conceptApi.pdfUrl(base)} target="_blank" rel="noreferrer">
+            {t('Entwurf als PDF')}
+          </a>
+          {approval.can_approve && (
+            <button
+              type="button"
+              className="button button-primary"
+              disabled={busy}
+              onClick={() => void approve()}
+            >
+              {t('Freigeben')}
+            </button>
+          )}
+        </div>
+      </div>
+      <p className="muted small">
+        {t(
+          'Fasst Verzeichnis, Maßnahmen, Löschkonzept, Auftragsverarbeiter und Berechtigungen in einem PDF zusammen. Wer den Verein vertritt, gibt es frei; jede Fassung bleibt drei Jahre abrufbar.',
+        )}
+      </p>
+      {latest ? (
+        <p>
+          {t('Fassung {number}, freigegeben am {date} von {name}', {
+            number: latest.number,
+            date: formatDate(latest.approved_at),
+            name: latest.approved_by,
+          })}{' '}
+          {approval.changed ? (
+            <span className="badge badge-open">{t('seitdem geändert')}</span>
+          ) : (
+            <span className="badge badge-public">{t('aktuell')}</span>
+          )}
+        </p>
+      ) : (
+        <p>{t('Noch keine Fassung freigegeben.')}</p>
+      )}
+      {!approval.represents && (
+        <p className="muted small">
+          {t('Freigeben dürfen Personen, die den Verein nach § 26 BGB vertreten.')}
+        </p>
+      )}
+      {approval.represents && !approval.has_mfa && (
+        <Alert kind="info">
+          {t('Für die Freigabe braucht dein Konto die Zwei-Faktor-Anmeldung.')}
+        </Alert>
+      )}
+      {error && <Alert kind="error">{error}</Alert>}
+      {approval.versions.length > 0 && (
+        <ul className="plain-list small">
+          {approval.versions.map((v) => (
+            <li key={v.id}>
+              <a href={conceptApi.versionPdfUrl(base, v.id)} target="_blank" rel="noreferrer">
+                {t('Fassung {number}', { number: v.number })}
+              </a>{' '}
+              <span className="muted">
+                {formatDateTime(v.approved_at)} · {v.approved_by}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
 export function ConceptArea({ base }: { base: string }) {
   const { data, error, reload } = useLoad(() => conceptApi.concept(base), [base])
   if (error) return <LoadError message={error} onRetry={reload} />
@@ -35,6 +138,7 @@ export function ConceptArea({ base }: { base: string }) {
   const { measures, deletion, rights } = data
   return (
     <div className="stack">
+      <ApprovalCard base={base} approval={data.approval} onApproved={reload} />
       <section className="card card-wide stack">
         <h2>{t('Technische und organisatorische Maßnahmen')}</h2>
         <p className="muted small">

@@ -115,6 +115,11 @@ export function ModulesPage() {
           'Schalte ein, was euer Verein nutzt; ausgeschaltete Module verschwinden aus dem Menü, ihre Daten bleiben erhalten. Welche Module zur Wahl stehen, gibt die Plattform-Verwaltung frei.',
         )}
       </p>
+      <p className="muted small">
+        {t(
+          'Jedes Modul bringt seinen Eintrag im Verzeichnis der Verarbeitungstätigkeiten mit (Verwaltung › DSGVO). Ist das Datenschutzkonzept schon freigegeben, erinnert „Zu erledigen“ danach an eine neue Freigabe.',
+        )}
+      </p>
       {message && <Alert kind={message.kind}>{message.text}</Alert>}
       {groups.map((group) => (
         <fieldset key={group.id} className="stack">

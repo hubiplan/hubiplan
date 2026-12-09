@@ -48,6 +48,7 @@ Dezember 2026:
 - **Online-Aufnahmeantrag** und **Beitragsnachweise** sind Zusatzfunktionen ihrer Module.
 - **DSGVO-Verzeichnis vollständig**: Jedes Modul hat eine Verarbeitungstätigkeit, die Fristen folgen den eingestellten Werten, und angebundene Dienste wie Stripe, PayPal, Wallet oder Social Media stehen bei den Empfängern, mit Hinweis auf Drittländer; Bezahldienste, Wallet und Push nennen auch die erzeugten Datenschutzhinweise für Mitglieder. Fahrgemeinschaften gehen mit den Mitgliedsdaten.
 - **Maßnahmen und Löschkonzept**: Unter Verwaltung › DSGVO zeigt ein neuer Reiter die gemessenen Schutzmaßnahmen (Verschlüsselung, Sicherung, Zwei-Faktor-Anmeldung im Vorstand), je Tätigkeit Frist und letzten Löschlauf sowie, welche Rolle welchen Bereich lesen oder bearbeiten darf.
+- **Datenschutzkonzept freigeben**: Alles zusammen gibt es als PDF. Wer den Verein vertritt, gibt es mit Zwei-Faktor-Anmeldung frei; jede Fassung bleibt drei Jahre mit Prüfsumme abrufbar. Ändern sich danach die Angaben, erinnert „Zu erledigen“ an eine neue Freigabe.
 
 #### Webseite
 

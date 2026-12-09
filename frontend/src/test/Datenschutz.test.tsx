@@ -79,6 +79,28 @@ const concept = {
       { id: 2, name: 'Kassierer', holders: 2, levels: {} },
     ],
   },
+  approval: {
+    latest: {
+      id: 3,
+      number: 1,
+      approved_at: '2099-01-05T10:00:00Z',
+      approved_by: 'Erika Muster',
+      checksum: 'ab',
+    },
+    changed: true,
+    represents: true,
+    has_mfa: true,
+    can_approve: true,
+    versions: [
+      {
+        id: 3,
+        number: 1,
+        approved_at: '2099-01-05T10:00:00Z',
+        approved_by: 'Erika Muster',
+        checksum: 'ab',
+      },
+    ],
+  },
 }
 
 function show(permissions: string[], path = '/dsgvo') {
@@ -137,6 +159,10 @@ function show(permissions: string[], path = '/dsgvo') {
       body: { ...breach, id: 6, ...JSON.parse(String(init?.body ?? '{}')) },
     }),
     'GET /api/orgs/7/privacy/concept/': () => ({ status: 200, body: concept }),
+    'POST /api/orgs/7/privacy/concept/versions/': () => ({
+      status: 201,
+      body: { ...concept.approval.latest, id: 4, number: 2 },
+    }),
     'PATCH /api/orgs/7/privacy/breaches/5/': () => ({
       status: 200,
       body: { ...breach, status: 'closed', closed_at: '2099-01-11T08:00:00Z', version: 2 },
@@ -231,5 +257,24 @@ describe('Datenschutz-Werkzeuge', () => {
     const rights = screen.getByRole('table', { name: 'Berechtigungen' })
     expect(within(rights).getByText('bearbeiten')).toBeInTheDocument()
     expect(within(rights).getByText('2 Inhaber')).toBeInTheDocument()
+  })
+
+  it('gibt das Datenschutzkonzept frei', async () => {
+    const api = show(['privacy.view'], '/dsgvo/konzept')
+    expect(await screen.findByText('seitdem geändert')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Entwurf als PDF' })).toHaveAttribute(
+      'href',
+      '/api/orgs/7/privacy/concept/?als=pdf',
+    )
+    expect(screen.getByRole('link', { name: 'Fassung 1' })).toHaveAttribute(
+      'href',
+      '/api/orgs/7/privacy/concept/versions/3/',
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Freigeben' }))
+    const dialog = await screen.findByRole('dialog')
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Freigeben' }))
+    await waitFor(() =>
+      expect(api.some((c) => c.key === 'POST /api/orgs/7/privacy/concept/versions/')).toBe(true),
+    )
   })
 })

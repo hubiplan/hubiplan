@@ -7,15 +7,18 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework import serializers
-from rest_framework.exceptions import APIException, ValidationError
+from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from accounts import step_up
+from accounts.mfa_policy import has_mfa
 from audit.log import record
 from core import datenschutz
+from finance.views import _file_response
 
-from . import access, konzept, report, services
-from .models import DataBreach, PrivacySettings, ProcessingActivity
+from . import access, fassungen, konzept, report, services
+from .models import ConceptVersion, DataBreach, PrivacySettings, ProcessingActivity
 
 MAX_ACTIVITIES = 100
 MAX_BREACHES = 500
@@ -114,8 +117,6 @@ class OverviewView(Base):
     def get(self, request, **kwargs):
         settings = services.settings_for(self.org)
         if request.query_params.get("als") == "pdf":
-            from finance.views import _file_response
-
             return _file_response(
                 report.register_pdf(self.org, settings),
                 _("Verarbeitungsverzeichnis"),
@@ -146,9 +147,17 @@ class OverviewView(Base):
 
 class ConceptView(Base):
     """GET Bausteine des Datenschutzkonzepts: gemessene Maßnahmen (Betreiber und Verein),
-    Löschkonzept mit dem letzten Lauf der Löschjobs, Rechte je Rolle."""
+    Löschkonzept mit dem letzten Lauf der Löschjobs, Rechte je Rolle und Stand der Freigabe.
+    ``?als=pdf``: Gesamt-PDF als Entwurf."""
 
     def get(self, request, **kwargs):
+        if request.query_params.get("als") == "pdf":
+            return _file_response(
+                report.concept_pdf(self.org),
+                _("Datenschutzkonzept"),
+                "pdf",
+                request.query_params.get("download") == "1",
+            )
         settings = services.settings_for(self.org)
         rows = services.activities(self.org, settings, with_hidden=False)
         jobs = konzept.jobs_status()
@@ -162,7 +171,62 @@ class ConceptView(Base):
                 },
                 "deletion": konzept.deletion_plan(rows, by_key, jobs),
                 "rights": konzept.rights_matrix(self.org),
+                "approval": approval_state(request.user, self.org),
             }
+        )
+
+
+def approval_state(user, org) -> dict:
+    last = fassungen.latest(org)
+    represents = fassungen.represents(user, org)
+    return {
+        "latest": fassungen.version_data(last) if last else None,
+        "changed": bool(last) and last.fingerprint != fassungen.fingerprint(org, fresh=True),
+        "represents": represents,
+        "has_mfa": has_mfa(user),
+        "can_approve": represents and has_mfa(user),
+        "versions": [
+            fassungen.version_data(v)
+            for v in ConceptVersion.objects.filter(organization=org).defer("pdf")
+        ],
+    }
+
+
+class ConceptVersionListView(Base):
+    """POST Datenschutzkonzept freigeben: nur Vertreter nach § 26 BGB mit Zwei-Faktor-Anmeldung
+    und frischer Bestätigung (Fachfragen F2 und F10)."""
+
+    def post(self, request, **kwargs):
+        if not fassungen.represents(request.user, self.org):
+            raise PermissionDenied(
+                _("Freigeben dürfen nur Personen, die den Verein nach § 26 BGB vertreten.")
+            )
+        if not has_mfa(request.user):
+            raise PermissionDenied(
+                _("Für die Freigabe braucht dein Konto die Zwei-Faktor-Anmeldung.")
+            )
+        step_up.require(request)
+        version = fassungen.approve(self.org, request.user)
+        record(
+            self.org,
+            request.user,
+            "create",
+            version,
+            {_("Freigabe"): [None, f"{version.number} · SHA-256 {version.checksum}"]},
+        )
+        return Response(fassungen.version_data(version), status=201)
+
+
+class ConceptVersionDetailView(Base):
+    """GET das bei der Freigabe abgelegte PDF einer Fassung."""
+
+    def get(self, request, pk, **kwargs):
+        v = get_object_or_404(ConceptVersion, pk=pk, organization=self.org)
+        return _file_response(
+            bytes(v.pdf),
+            _("Datenschutzkonzept Fassung {number}").format(number=v.number),
+            "pdf",
+            request.query_params.get("download") == "1",
         )
 
 
@@ -328,8 +392,6 @@ class BreachDetailView(Base):
     def get(self, request, pk, **kwargs):
         b = get_object_or_404(DataBreach.objects.filter(organization=self.org), pk=pk)
         if request.query_params.get("als") == "pdf":
-            from finance.views import _file_response
-
             return _file_response(
                 report.breach_pdf(self.org, b),
                 _("Datenpanne-{n}").format(n=b.pk),

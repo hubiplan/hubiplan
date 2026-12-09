@@ -137,8 +137,29 @@ export interface PrivacyConcept {
     areas: { id: string; label: string }[]
     roles: { id: number; name: string; holders: number; levels: Record<string, 'view' | 'edit'> }[]
   }
+  approval: ConceptApproval
+}
+
+export interface ConceptVersion {
+  id: number
+  number: number
+  approved_at: string
+  approved_by: string
+  checksum: string
+}
+
+export interface ConceptApproval {
+  latest: ConceptVersion | null
+  changed: boolean
+  represents: boolean
+  has_mfa: boolean
+  can_approve: boolean
+  versions: ConceptVersion[]
 }
 
 export const conceptApi = {
   concept: (base: string) => api.get<PrivacyConcept>(`${base}concept/`),
+  pdfUrl: (base: string) => `${base}concept/?als=pdf`,
+  approve: (base: string) => api.post<ConceptVersion>(`${base}concept/versions/`, {}),
+  versionPdfUrl: (base: string, id: number) => `${base}concept/versions/${id}/`,
 }

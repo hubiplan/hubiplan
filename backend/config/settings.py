@@ -431,6 +431,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "members.tasks.purge_expired_members",
         "schedule": taeglich(3, 0),
     },
+    "datenschutzkonzept-fassungen": {
+        "task": "privacy.tasks.purge_concept_versions",
+        "schedule": taeglich(3, 20),
+    },
     "erziehungsberechtigte-volljaehrig": {
         "task": "members.tasks.end_guardianships",
         "schedule": taeglich(6, 30),
