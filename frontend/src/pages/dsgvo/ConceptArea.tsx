@@ -2,10 +2,10 @@
 // letzten Lauf der Löschjobs und Rechte je Rolle. Nur Anzeige; Hinweise ohne Wertung.
 import { useState } from 'react'
 import { conceptApi } from '../../api/dsgvo.ts'
-import type { ConceptApproval, Measure } from '../../api/dsgvo.ts'
+import type { ConceptApproval, Measure, PledgeOverview } from '../../api/dsgvo.ts'
 import { confirmDialog } from '../../components/dialog.ts'
 import { errorMessage, formatDate, formatDateTime, useLoad } from '../../components/forms.ts'
-import { Alert, LoadError, Loading } from '../../components/ui.tsx'
+import { Alert, Checkbox, LoadError, Loading } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
 import './dsgvo.css'
 
@@ -131,6 +131,62 @@ function ApprovalCard({
   )
 }
 
+function PledgeSettings({ base, pledge }: { base: string; pledge: PledgeOverview }) {
+  const [roles, setRoles] = useState(pledge.roles)
+  const [version, setVersion] = useState(pledge.settings_version)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const toggle = async (id: number, required: boolean) => {
+    const next = roles.map((r) => (r.id === id ? { ...r, required } : r))
+    setBusy(true)
+    setError(null)
+    try {
+      const saved = await conceptApi.savePledgeRoles(
+        base,
+        next.filter((r) => !r.required).map((r) => r.id),
+        version,
+      )
+      setRoles(next)
+      setVersion(saved.version)
+    } catch (err) {
+      setError(errorMessage(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <section className="card card-wide stack">
+      <h2>{t('Verpflichtung auf Vertraulichkeit')}</h2>
+      <p className="muted small">
+        {t(
+          'Wer eine Rolle hat, bestätigt einmal, Personendaten vertraulich und nur für den Verein zu nutzen. Die Bitte steht bei den Betroffenen unter „Zu erledigen“.',
+        )}
+      </p>
+      <p>
+        {pledge.required
+          ? t('Bestätigt von {m} von {n}', { m: pledge.confirmed, n: pledge.required })
+          : t('Für keine Rolle verlangt')}
+      </p>
+      {error && <Alert kind="error">{error}</Alert>}
+      {roles.length > 0 && (
+        <fieldset className="stack">
+          <legend>{t('Verlangt für')}</legend>
+          {roles.map((r) => (
+            <Checkbox
+              key={r.id}
+              label={r.name}
+              checked={r.required}
+              disabled={!pledge.can_edit}
+              busy={busy}
+              onChange={(v) => void toggle(r.id, v)}
+            />
+          ))}
+        </fieldset>
+      )}
+    </section>
+  )
+}
+
 export function ConceptArea({ base }: { base: string }) {
   const { data, error, reload } = useLoad(() => conceptApi.concept(base), [base])
   if (error) return <LoadError message={error} onRetry={reload} />
@@ -207,6 +263,7 @@ export function ConceptArea({ base }: { base: string }) {
           </table>
         </div>
       </section>
+      <PledgeSettings base={base} pledge={data.pledge} />
       <section className="card card-wide stack">
         <h2>{t('Berechtigungen')}</h2>
         <p className="muted small">

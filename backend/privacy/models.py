@@ -33,6 +33,8 @@ class PrivacySettings(models.Model):
     toms = models.TextField(_("Technische und organisatorische Maßnahmen"), blank=True)
     # Vorschläge aus dem Katalog, die nicht ins Verzeichnis sollen
     hidden_keys = models.JSONField(default=list, blank=True)
+    # Rollen, deren Inhaber die Verpflichtung auf Vertraulichkeit nicht bestätigen müssen
+    pledge_off_roles = models.JSONField(default=list, blank=True)
     version = models.PositiveIntegerField(default=1)
     updated_at = models.DateTimeField(auto_now=True)
     updated_by = models.ForeignKey(
@@ -153,3 +155,25 @@ class ConceptVersion(models.Model):
 
     def __str__(self):
         return f"Datenschutzkonzept {self.organization_id} Fassung {self.number}"
+
+
+class ConfidentialityPledge(models.Model):
+    """Bestätigte Verpflichtung auf die Vertraulichkeit (Art. 5 Abs. 1 lit. f, Art. 29, Art. 32
+    Abs. 4 DSGVO): einmal je Person und Verein, für jede Rolle, für die der Verein sie nicht
+    abgeschaltet hat (Datenschutzkonzept Stufe 4, Fachfrage F6)."""
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    confirmed_at = models.DateTimeField()
+    # Fassung des Textes, die bestätigt wurde (``vertraulichkeit.TEXT_VERSION``)
+    text_version = models.PositiveSmallIntegerField(default=1)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["organization", "user"], name="privacy_pledge_unique")
+        ]
+
+    def __str__(self):
+        return f"Vertraulichkeit {self.organization_id}/{self.user_id}"

@@ -22,6 +22,7 @@ from accounts.mfa_policy import has_mfa
 from core import backup_status, joblauf, virenscan
 from core.i18n import datetime_text
 
+from . import vertraulichkeit
 from .catalog import retention_facts
 
 OK = "ok"
@@ -158,6 +159,16 @@ def club_measures(org) -> list[dict]:
             ),
         ),
     ]
+    confirmed, required = vertraulichkeit.counts(org)
+    items.append(
+        _item(
+            gettext("Verpflichtung auf Vertraulichkeit"),
+            gettext("bestätigt von {m} von {n}").format(m=confirmed, n=required)
+            if required
+            else gettext("für keine Rolle verlangt"),
+            OK if confirmed == required and required else HINT if required else INFO,
+        )
+    )
     photo = getattr(org, "photo_approval_required", None)
     if photo is not None:
         items.append(

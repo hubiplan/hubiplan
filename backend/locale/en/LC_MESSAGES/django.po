@@ -20556,3 +20556,21 @@ msgstr "Changed since version {number}"
 
 msgid "Datenschutzkonzept freigeben"
 msgstr "Approve data protection concept"
+
+msgid "Ich verpflichte mich, personenbezogene Daten, die ich im Rahmen meiner Aufgaben im Verein sehe oder bearbeite, vertraulich zu behandeln und nur für die Zwecke des Vereins zu verwenden. Ich gebe sie nicht unbefugt weiter, auch nicht an andere Vereinsmitglieder, und speichere sie nicht außerhalb der dafür vorgesehenen Wege. Diese Verpflichtung gilt auch nach dem Ende meiner Tätigkeit fort. Mir ist bekannt, dass Verstöße gegen den Datenschutz Folgen für mich und für den Verein haben können."
+msgstr "I undertake to treat personal data that I see or process in the course of my tasks in the club confidentially and to use it only for the purposes of the club. I do not pass it on without authorisation, not even to other club members, and do not store it outside the channels intended for it. This pledge continues to apply after my activity ends. I am aware that breaches of data protection can have consequences for me and for the club."
+
+msgid "Verpflichtung auf Vertraulichkeit"
+msgstr "Confidentiality pledge"
+
+msgid "bestätigt von {m} von {n}"
+msgstr "confirmed by {m} of {n}"
+
+msgid "für keine Rolle verlangt"
+msgstr "not required for any role"
+
+msgid "Verpflichtung auf Vertraulichkeit bestätigen"
+msgstr "Confirm confidentiality pledge"
+
+msgid "Einmal für deine Aufgaben im Verein"
+msgstr "Once for your tasks in the club"

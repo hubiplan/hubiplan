@@ -7,17 +7,21 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework import serializers
-from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
+from rest_framework.exceptions import APIException, NotFound, PermissionDenied, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.models import Role
+from access.permissions import permissions_in
 from accounts import step_up
 from accounts.mfa_policy import has_mfa
 from audit.log import record
 from core import datenschutz
+from core.tenancy import scope_of, set_rls
 from finance.views import _file_response
+from organizations.models import Organization
 
-from . import access, fassungen, konzept, report, services
+from . import access, fassungen, konzept, report, services, vertraulichkeit
 from .models import ConceptVersion, DataBreach, PrivacySettings, ProcessingActivity
 
 MAX_ACTIVITIES = 100
@@ -60,6 +64,9 @@ def breach_data(b: DataBreach, now) -> dict:
 
 class SettingsInput(serializers.Serializer):
     version = serializers.IntegerField(min_value=1, required=False)
+    pledge_off_roles = serializers.ListField(
+        child=serializers.IntegerField(min_value=1), max_length=500, required=False
+    )
     dpo_name = serializers.CharField(max_length=200, required=False, allow_blank=True)
     dpo_contact = serializers.CharField(max_length=300, required=False, allow_blank=True)
     hoster = serializers.CharField(max_length=300, required=False, allow_blank=True)
@@ -172,8 +179,20 @@ class ConceptView(Base):
                 "deletion": konzept.deletion_plan(rows, by_key, jobs),
                 "rights": konzept.rights_matrix(self.org),
                 "approval": approval_state(request.user, self.org),
+                "pledge": pledge_state(self.org, settings, self.scope.can_edit),
             }
         )
+
+
+def pledge_state(org, settings, can_edit: bool) -> dict:
+    confirmed, required = vertraulichkeit.counts(org)
+    return {
+        "roles": vertraulichkeit.roles(org),
+        "confirmed": confirmed,
+        "required": required,
+        "settings_version": settings.version,
+        "can_edit": can_edit,
+    }
 
 
 def approval_state(user, org) -> dict:
@@ -230,6 +249,37 @@ class ConceptVersionDetailView(Base):
         )
 
 
+class PledgeView(APIView):
+    """GET/POST Verpflichtung auf Vertraulichkeit des angemeldeten Kontos. Für alle mit einer
+    Rolle im Verein, auch ohne Recht auf die Datenschutz-Werkzeuge."""
+
+    def initial(self, request, *args, **kwargs):
+        super().initial(request, *args, **kwargs)
+        org = Organization.objects.filter(
+            pk=kwargs.get("org_id"), type__in=["club", "federation"]
+        ).first()
+        if org is None or not permissions_in(request.user, org):
+            raise NotFound()
+        set_rls(org.pk, request.user.pk, scope_id=scope_of(org.pk))
+        if not vertraulichkeit.has_role(request.user, org):
+            raise NotFound()
+        self.org = org
+
+    def get(self, request, **kwargs):
+        return Response(vertraulichkeit.state(request.user, self.org))
+
+    def post(self, request, **kwargs):
+        pledge = vertraulichkeit.confirm(request.user, self.org)
+        record(
+            self.org,
+            request.user,
+            "create",
+            pledge,
+            {_("Verpflichtung auf Vertraulichkeit"): [None, _("bestätigt")]},
+        )
+        return Response(vertraulichkeit.state(request.user, self.org), status=201)
+
+
 class SettingsView(Base):
     @transaction.atomic
     def put(self, request, **kwargs):
@@ -245,8 +295,11 @@ class SettingsView(Base):
             raise conflict()
         else:
             obj.version += 1
+        if "pledge_off_roles" in data:
+            known = set(Role.objects.filter(organization=self.org).values_list("pk", flat=True))
+            data["pledge_off_roles"] = sorted(set(data["pledge_off_roles"]) & known)
         for field, value in data.items():
-            setattr(obj, field, value.strip())
+            setattr(obj, field, value.strip() if isinstance(value, str) else value)
         obj.updated_by = request.user
         obj.save()
         record(self.org, request.user, "update", obj, {_("Datenschutz"): [None, ", ".join(data)]})

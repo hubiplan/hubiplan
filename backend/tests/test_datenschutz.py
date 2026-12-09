@@ -319,3 +319,56 @@ def test_freigabe_des_datenschutzkonzepts(setup, settings):
                 "number", flat=True
             )
         ) == [2]
+
+
+def test_verpflichtung_auf_vertraulichkeit(setup):
+    """Stufe 4: Jede Person mit Rolle bestätigt einmal; je Rolle abschaltbar; der Stand steht
+    bei den Maßnahmen."""
+    from access.models import Role, RoleAssignment
+    from members.open_tasks import source_tasks
+
+    s = setup
+    org = s["org"]
+    pledge = f"{s['base']}pledge/"
+    kasse = RoleAssignment.objects.get(organization=org, role__name="Kassierer").user
+
+    def aufgaben(user):
+        with tenant_context(org.pk):
+            found = source_tasks(user, org, set())
+        return [t for _, _, items in found for t in items if t["kind"] == "privacy_pledge"]
+
+    # Auch ohne Recht auf die Datenschutz-Werkzeuge (Schriftführer)
+    state = ok(s["fremd"].get(pledge))
+    assert state["required"] is True and state["confirmed_at"] is None and state["text"]
+    assert aufgaben(kasse)
+    ok(s["kasse"].post(pledge), 201)
+    assert ok(s["kasse"].get(pledge))["confirmed_at"]
+    assert aufgaben(kasse) == []
+    concept = ok(s["chef"].get(f"{s['base']}concept/"))
+    assert concept["pledge"]["confirmed"] == 1 and concept["pledge"]["required"] == 3
+    item = next(
+        m for m in concept["measures"]["club"] if m["label"] == "Verpflichtung auf Vertraulichkeit"
+    )
+    assert item["value"] == "bestätigt von 1 von 3" and item["state"] == "hint"
+    # Für den Schriftführer abschalten: nur der Vorsitz fehlt noch
+    with tenant_context(org.pk):
+        rid = Role.objects.get(organization=org, name="Schriftführer").pk
+    ok(
+        s["chef"].put(
+            f"{s['base']}settings/",
+            {"pledge_off_roles": [rid, 999999]},
+            content_type=JSON,
+        )
+    )
+    concept = ok(s["chef"].get(f"{s['base']}concept/"))
+    assert concept["pledge"]["required"] == 2
+    roles = {r["name"]: r["required"] for r in concept["pledge"]["roles"]}
+    assert roles["Schriftführer"] is False and roles["Vorsitz"] is True
+    assert ok(s["fremd"].get(pledge))["required"] is False
+    # Nur Leser dürfen die Rollen nicht umstellen
+    assert (
+        s["kasse"]
+        .put(f"{s['base']}settings/", {"pledge_off_roles": []}, content_type=JSON)
+        .status_code
+        == 403
+    )

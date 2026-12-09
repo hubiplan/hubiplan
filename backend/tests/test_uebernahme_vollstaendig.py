@@ -30,6 +30,7 @@ NICHT = {
     "organizations.InstanceAddress": "Adresse der alten Instanz",
     "audit.AuditEntry": "Protokoll bleibt auf der alten Instanz (Nachweis dort)",
     "audit.AuditCheck": "Prüfkette des Protokolls der alten Instanz",
+    "privacy.ConfidentialityPledge": "Bestätigung hängt am Konto; am Ziel neu bestätigen",
     "privacy.ConceptVersion": "freigegebene Fassungen des Datenschutzkonzepts (PDF) beschreiben "
     "die alte Instanz; vorher als PDF sichern, am Ziel neu freigeben",
     "members.PhotoUploadLink": "Link, wird am Ziel neu vergeben",

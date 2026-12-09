@@ -49,6 +49,7 @@ Dezember 2026:
 - **DSGVO-Verzeichnis vollständig**: Jedes Modul hat eine Verarbeitungstätigkeit, die Fristen folgen den eingestellten Werten, und angebundene Dienste wie Stripe, PayPal, Wallet oder Social Media stehen bei den Empfängern, mit Hinweis auf Drittländer; Bezahldienste, Wallet und Push nennen auch die erzeugten Datenschutzhinweise für Mitglieder. Fahrgemeinschaften gehen mit den Mitgliedsdaten.
 - **Maßnahmen und Löschkonzept**: Unter Einstellungen › DSGVO zeigt ein neuer Reiter die gemessenen Schutzmaßnahmen (Verschlüsselung, Sicherung, Zwei-Faktor-Anmeldung im Vorstand), je Tätigkeit Frist und letzten Löschlauf sowie, welche Rolle welchen Bereich lesen oder bearbeiten darf.
 - **Datenschutzkonzept freigeben**: Alles zusammen gibt es als PDF. Wer den Verein vertritt, gibt es mit Zwei-Faktor-Anmeldung frei; jede Fassung bleibt drei Jahre mit Prüfsumme abrufbar. Ändern sich danach die Angaben, erinnert „Zu erledigen“ an eine neue Freigabe.
+- **Verpflichtung auf Vertraulichkeit**: Wer eine Rolle hat, bestätigt sie einmal über „Zu erledigen“. Der Verein schaltet sie je Rolle ab und sieht bei den Maßnahmen, wie viele bestätigt haben.
 
 #### Webseite
 

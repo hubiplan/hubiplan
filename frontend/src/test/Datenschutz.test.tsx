@@ -79,6 +79,16 @@ const concept = {
       { id: 2, name: 'Kassierer', holders: 2, levels: {} },
     ],
   },
+  pledge: {
+    roles: [
+      { id: 1, name: 'Vorsitz', required: true },
+      { id: 2, name: 'Kassierer', required: false },
+    ],
+    confirmed: 1,
+    required: 2,
+    settings_version: 1,
+    can_edit: true,
+  },
   approval: {
     latest: {
       id: 3,
@@ -162,6 +172,18 @@ function show(permissions: string[], path = '/dsgvo') {
     'POST /api/orgs/7/privacy/concept/versions/': () => ({
       status: 201,
       body: { ...concept.approval.latest, id: 4, number: 2 },
+    }),
+    'GET /api/orgs/7/privacy/pledge/': () => ({
+      status: 200,
+      body: { text: 'Ich verpflichte mich …', required: true, confirmed_at: null },
+    }),
+    'POST /api/orgs/7/privacy/pledge/': () => ({
+      status: 201,
+      body: {
+        text: 'Ich verpflichte mich …',
+        required: true,
+        confirmed_at: '2099-01-10T10:00:00Z',
+      },
     }),
     'PATCH /api/orgs/7/privacy/breaches/5/': () => ({
       status: 200,
@@ -276,5 +298,26 @@ describe('Datenschutz-Werkzeuge', () => {
     await waitFor(() =>
       expect(api.some((c) => c.key === 'POST /api/orgs/7/privacy/concept/versions/')).toBe(true),
     )
+  })
+
+  it('stellt die Verpflichtung je Rolle um', async () => {
+    const api = show(['privacy.view', 'privacy.edit'], '/dsgvo/konzept')
+    expect(await screen.findByText('Bestätigt von 1 von 2')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Kassierer' }))
+    await waitFor(() =>
+      expect(api.some((c) => c.key === 'PUT /api/orgs/7/privacy/settings/')).toBe(true),
+    )
+    const body = JSON.parse(
+      String(api.find((c) => c.key === 'PUT /api/orgs/7/privacy/settings/')!.init?.body),
+    )
+    expect(body.pledge_off_roles).toEqual([])
+  })
+
+  it('bestätigt die Verpflichtung auf Vertraulichkeit ohne Datenschutzrecht', async () => {
+    const api = show(['members.view'], '/vertraulichkeit')
+    expect(await screen.findByText('Ich verpflichte mich …')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Verpflichtung bestätigen' }))
+    expect(await screen.findByText(/Bestätigt am/)).toBeInTheDocument()
+    expect(api.some((c) => c.key === 'POST /api/orgs/7/privacy/pledge/')).toBe(true)
   })
 })
