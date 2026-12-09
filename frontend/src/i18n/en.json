@@ -2846,9 +2846,6 @@
   "Neue Altersstufe": "New age band",
   "z. B. Jugend": "e.g. youth",
   "ab Alter": "from age",
-  "bis Alter (einschließlich)": "to age (inclusive)",
-  "eigener Betrag je Mitglied in €": "own amount per member in €",
-  "eigener Jahresbeitrag in €": "own annual fee in €",
   "Abschlag (%)": "Discount (%)",
   "Jahresbeitrag (€)": "Annual fee (€)",
   "Abrechnung und Rechnung": "Billing and invoice",
@@ -9214,8 +9211,6 @@
   },
   "Zahler unter Mitglieder › Haushalte und Firmen eintragen.": "Enter the payer under Members › Households and companies.",
   "keine Ermäßigung": "no reduction",
-  "Höchstbetrag je Rechnung": "Maximum per invoice",
-  "Staffel (zweite Person, ab der dritten)": "Graduated (second person, from the third)",
   "Familien- und Firmenbeitrag": "Family and company fee",
   "Gilt für Rechnungen an einen Haushalt oder eine Firma (Mitglieder mit „Beitrag über den Haushalt“ und eingetragenem Zahler). Die Einzelbeiträge bleiben auf der Rechnung sichtbar, die Ermäßigung steht als eigener Posten darunter.": "Applies to invoices to a household or company (members with “Fee via the household” and a payer). The individual fees stay visible on the invoice; the reduction is a separate line below them.",
   "Firmenbeitrag": "Company fee",
@@ -12094,5 +12089,11 @@
   "Wartung am": "Maintenance on",
   "Frühere Ausgaben und Wartungen": "Earlier issues and maintenance",
   "Ausgabe an {name}": "Issued to {name}",
-  "Wartung eingetragen": "Maintenance recorded"
+  "Wartung eingetragen": "Maintenance recorded",
+  "bis Alter": "to age",
+  "einschließlich": "inclusive",
+  "Höchstbetrag": "Maximum",
+  "Staffel": "Graduated",
+  "Betrag je Mitglied": "Amount per member",
+  "eigener Jahresbeitrag": "own annual fee"
 }

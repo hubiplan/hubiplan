@@ -237,7 +237,9 @@ function AgeRatesCard({
       {canEdit && (
         <form className="subcard" onSubmit={add}>
           <h3>{t('Neue Altersstufe')}</h3>
-          <div className="grid-3">
+          {/* Je Zeile zwei zusammengehörige Angaben: so bleiben die Auswahlfelder breit genug
+              für ihren Text, auch wenn die Karte schmal steht (Ralf 09.12.2026) */}
+          <div className="grid-2">
             <Field
               label={t('Bezeichnung')}
               required
@@ -245,22 +247,6 @@ function AgeRatesCard({
               value={v.name}
               error={form.errors.name}
               onChange={(e) => form.set('name', e.target.value)}
-            />
-            <Field
-              label={t('ab Alter')}
-              type="number"
-              min={0}
-              value={v.min_age}
-              error={form.errors.min_age}
-              onChange={(e) => form.set('min_age', e.target.value)}
-            />
-            <Field
-              label={t('bis Alter (einschließlich)')}
-              type="number"
-              min={0}
-              value={v.max_age}
-              error={form.errors.max_age}
-              onChange={(e) => form.set('max_age', e.target.value)}
             />
             {!federation && (
               <SelectField
@@ -276,6 +262,27 @@ function AgeRatesCard({
                 ))}
               </SelectField>
             )}
+          </div>
+          <div className="grid-2">
+            <Field
+              label={t('ab Alter')}
+              type="number"
+              min={0}
+              value={v.min_age}
+              error={form.errors.min_age}
+              onChange={(e) => form.set('min_age', e.target.value)}
+            />
+            <Field
+              label={t('bis Alter')}
+              hint={t('einschließlich')}
+              type="number"
+              min={0}
+              value={v.max_age}
+              error={form.errors.max_age}
+              onChange={(e) => form.set('max_age', e.target.value)}
+            />
+          </div>
+          <div className="grid-2">
             <SelectField
               label={t('Beitrag')}
               value={v.mode}
@@ -283,13 +290,11 @@ function AgeRatesCard({
             >
               <option value="discount">{t('Abschlag in Prozent')}</option>
               <option value="amount">
-                {federation
-                  ? t('eigener Betrag je Mitglied in €')
-                  : t('eigener Jahresbeitrag in €')}
+                {federation ? t('Betrag je Mitglied') : t('eigener Jahresbeitrag')}
               </option>
             </SelectField>
             <Field
-              label={v.mode === 'discount' ? t('Abschlag (%)') : t('Jahresbeitrag (€)')}
+              label={v.mode === 'discount' ? t('Abschlag (%)') : t('Betrag (€)')}
               inputMode="decimal"
               required
               value={v.value}
