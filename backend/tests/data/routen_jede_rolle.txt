@@ -36,3 +36,8 @@ DELETE api/orgs/<int:org_id>/ansicht/
 # Ablage (die Ansicht prüft je Ziel und lehnt sonst ab, vorher nur „unbekanntes Ziel“)
 GET api/orgs/<int:org_id>/nextcloud-dateien/
 POST api/orgs/<int:org_id>/nextcloud-dateien/
+
+# Verpflichtung auf Vertraulichkeit: zeigt den festen Text und den eigenen Stand, POST bestätigt
+# nur für das eigene Konto; gilt für jede Rolle, gerade auch ohne Recht auf den Datenschutz
+GET api/orgs/<int:org_id>/privacy/pledge/
+POST api/orgs/<int:org_id>/privacy/pledge/

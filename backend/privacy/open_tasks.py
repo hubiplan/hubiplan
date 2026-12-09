@@ -74,9 +74,11 @@ def concept_tasks(user, org, perms: set[str]) -> list[dict]:
 
 def pledge_tasks(user, org, perms: set[str]) -> list[dict]:
     """Eigene Verpflichtung auf Vertraulichkeit bestätigen, für jede Person mit einer Rolle,
-    für die der Verein sie verlangt."""
+    für die der Verein sie verlangt, sobald das Datenschutzkonzept einmal freigegeben ist."""
 
     if org.type not in ("club", "federation") or not user.is_authenticated:
+        return []
+    if not vertraulichkeit.asked(org):
         return []
     if user.pk not in vertraulichkeit.required_users(org):
         return []

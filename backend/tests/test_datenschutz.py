@@ -326,6 +326,7 @@ def test_verpflichtung_auf_vertraulichkeit(setup):
     bei den Maßnahmen."""
     from access.models import Role, RoleAssignment
     from members.open_tasks import source_tasks
+    from privacy.models import ConceptVersion
 
     s = setup
     org = s["org"]
@@ -337,6 +338,19 @@ def test_verpflichtung_auf_vertraulichkeit(setup):
             found = source_tasks(user, org, set())
         return [t for _, _, items in found for t in items if t["kind"] == "privacy_pledge"]
 
+    # Vor der ersten Freigabe des Konzepts wird nichts verlangt
+    assert ok(s["fremd"].get(pledge))["required"] is False
+    assert aufgaben(kasse) == []
+    with tenant_context(org.pk):
+        ConceptVersion.objects.create(
+            organization=org,
+            number=1,
+            fingerprint="0" * 64,
+            approved_at=timezone.now(),
+            approved_by_name="Erika Muster",
+            pdf=b"%PDF",
+            checksum="0" * 64,
+        )
     # Auch ohne Recht auf die Datenschutz-Werkzeuge (Schriftführer)
     state = ok(s["fremd"].get(pledge))
     assert state["required"] is True and state["confirmed_at"] is None and state["text"]

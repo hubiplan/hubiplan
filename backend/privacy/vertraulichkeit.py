@@ -13,7 +13,7 @@ from django.utils.translation import gettext, gettext_noop
 
 from access.models import Role, RoleAssignment
 
-from .models import ConfidentialityPledge, PrivacySettings
+from .models import ConceptVersion, ConfidentialityPledge, PrivacySettings
 
 TEXT_VERSION = 1
 TEXT = gettext_noop(
@@ -53,6 +53,14 @@ def required_users(org) -> set[int]:
     }
 
 
+def asked(org) -> bool:
+    """Verlangt wird die Verpflichtung erst, wenn die Vertreter das Datenschutzkonzept einmal
+    freigegeben haben: Es legt fest, für welche Rollen sie gilt. Vorher erscheint sie weder unter
+    „Zu erledigen“ noch als verlangt; freiwillig bestätigen lässt sie sich trotzdem."""
+
+    return ConceptVersion.objects.filter(organization=org).exists()
+
+
 def confirmed_users(org) -> set[int]:
     return set(
         ConfidentialityPledge.objects.filter(
@@ -71,7 +79,7 @@ def state(user, org) -> dict:
     current = pledge if pledge and pledge.text_version == TEXT_VERSION else None
     return {
         "text": text(),
-        "required": user.pk in required_users(org),
+        "required": asked(org) and user.pk in required_users(org),
         "confirmed_at": current.confirmed_at.isoformat() if current else None,
     }
 

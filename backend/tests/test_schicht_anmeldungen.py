@@ -210,6 +210,8 @@ def test_jede_quelle_der_offenen_aufgaben_ist_angemeldet():
         "portal.accounts",
         "portal.requests",
         "privacy",
+        "privacy-concept",
+        "privacy-pledge",
         "qualifications",
         "todos",
         "website",
