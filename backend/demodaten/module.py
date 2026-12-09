@@ -40,6 +40,7 @@ from finance.models import (
     Reserve,
     ReserveMovement,
 )
+from finance.seed import demo_iban
 from helpers.models import Duty, HelperPlan, Shift, ShiftAssignment
 from materials.models import MaterialItem
 from members.models import HonoraryTitle, HonoraryTitleAward, Membership, MemberType
@@ -1011,7 +1012,7 @@ def _expenses(club) -> None:
             route="Musterstadt – Beispielheim und zurück" if kind == "mileage" else "",
             km=Decimal("38") if kind == "mileage" else None,
             km_rate=Decimal("0.30") if kind == "mileage" else None,
-            payee={"name": _name(membership)},
+            payee={"holder": _name(membership), "iban": demo_iban(8100 + membership.pk % 900)},
             submitted_at=now - datetime.timedelta(days=10),
             decided_at=now - datetime.timedelta(days=5) if status in ("approved", "paid") else None,
             paid_at=now - datetime.timedelta(days=2) if status == "paid" else None,

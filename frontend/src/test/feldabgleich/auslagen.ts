@@ -119,7 +119,8 @@ export const auslage: (ExpenseClaim)[] = [
   "own": false,
   "paid_at": null,
   "payee": {
-   "name": "Hannes Erdachtberg"
+   "holder": "Hannes Erdachtberg",
+   "iban": "DE79123456780000008100"
   },
   "payout": "bank",
   "problems": {},
@@ -191,7 +192,8 @@ export const auslage: (ExpenseClaim)[] = [
   "own": false,
   "paid_at": null,
   "payee": {
-   "name": "Kurt Annahmer"
+   "holder": "Kurt Annahmer",
+   "iban": "DE52123456780000008101"
   },
   "payout": "bank",
   "problems": {},
@@ -855,7 +857,8 @@ export const liste: (ExpenseList)[] = [
     "own": false,
     "paid_at": null,
     "payee": {
-     "name": "Hannes Erdachtberg"
+     "holder": "Hannes Erdachtberg",
+     "iban": "DE25123456780000008102"
     },
     "payout": "bank",
     "project": null,
@@ -906,7 +909,8 @@ export const liste: (ExpenseList)[] = [
     "own": false,
     "paid_at": null,
     "payee": {
-     "name": "Kurt Annahmer"
+     "holder": "Kurt Annahmer",
+     "iban": "DE95123456780000008103"
     },
     "payout": "bank",
     "project": null,
@@ -1080,7 +1084,8 @@ export const liste: (ExpenseList)[] = [
     "own": false,
     "paid_at": null,
     "payee": {
-     "name": "Gregor Platzhalter-Berg"
+     "holder": "Gregor Platzhalter-Berg",
+     "iban": "DE68123456780000008104"
     },
     "payout": "bank",
     "project": null,
@@ -1250,7 +1255,8 @@ export const liste: (ExpenseList)[] = [
     "own": false,
     "paid_at": "2026-12-07T09:46:13.171509Z",
     "payee": {
-     "name": "Jakob Fiktiwski"
+     "holder": "Jakob Fiktiwski",
+     "iban": "DE41123456780000008105"
     },
     "payout": "bank",
     "project": null,

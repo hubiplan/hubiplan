@@ -85,7 +85,8 @@ function initial(event: EventDetail | null, date: string): Values {
     start_time: s.time,
     end_date: e.date,
     end_time: e.time,
-    visibility: event.visibility,
+    // Spiele („nur Mannschaft“) pflegt die Mannschaft; sie kommen nie in dieses Formular
+    visibility: event.visibility === 'team' ? 'members' : event.visibility,
     repeat: event.repeat,
     repeat_interval: String(event.repeat_interval),
     repeat_until: event.repeat_until ?? '',

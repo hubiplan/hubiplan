@@ -4,6 +4,8 @@ import { t } from '../i18n/index.ts'
 import type { RegistrationBrief } from './registrations.ts'
 
 export type Visibility = 'public' | 'members' | 'board'
+/** Was der Server liefert: Termine aus dem Spielplan können „nur Mannschaft“ sein (nicht wählbar). */
+export type EventVisibility = Visibility | 'team'
 export type Repeat = 'none' | 'weekly' | 'monthly' | 'yearly'
 
 export interface EventCircular {
@@ -33,7 +35,7 @@ export interface Occurrence {
   location: string
   address: string
   category: EventCategory | null
-  visibility: Visibility
+  visibility: EventVisibility
   is_cancelled: boolean
   note: string
   is_moved: boolean
@@ -206,7 +208,7 @@ export interface EventDetail {
   hide_end_time?: boolean
   starts_at: string
   ends_at: string
-  visibility: Visibility
+  visibility: EventVisibility
   visibility_label: string
   repeat: Repeat
   repeat_label: string
