@@ -31,7 +31,7 @@ from members.models import Membership
 from organizations.models import Department, Organization
 from organizations.tree import UnitTree
 
-from . import services, setup
+from . import allowance_claims, services, setup
 from .data import claim_data, drf_errors, settings_data
 from .models import ExpenseClaim, ExpenseFile
 
@@ -489,3 +489,27 @@ class DeptFileView(DeptMixin, APIView):
         claim = self.get_claim(pk)
         row = get_object_or_404(ExpenseFile, claim=claim, pk=file_id)
         return file_response(row, request.query_params.get("download") == "1")
+
+
+class AllowanceView(ExpenseMixin, APIView):
+    """POST {allowance, category, purpose, date?, rows: [{membership, amount, text?}]}:
+    Aufwandsvergütungen für mehrere Personen auf einmal anlegen (Sammelauszahlung)."""
+
+    @transaction.atomic
+    def post(self, request, org_id: int):
+        key = idempotency.claim(request, f"expenses.allowances.{self.org.pk}")
+        if key.done:
+            return Response(key.result, status=status.HTTP_201_CREATED)
+        data = request.data
+        with drf_errors():
+            result = allowance_claims.create(
+                self.org,
+                request.user,
+                allowance=str(data.get("allowance") or ""),
+                category=data.get("category"),
+                rows=data.get("rows"),
+                purpose=str(data.get("purpose") or ""),
+                date=services._date(data.get("date"), "date"),
+            )
+        key.remember(result)
+        return Response(result, status=status.HTTP_201_CREATED)

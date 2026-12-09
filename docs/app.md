@@ -508,11 +508,16 @@ höchstens 200 Treffer. Rechte wie im Browser (`partners.view`, `finance.view` o
   `Idempotency-Key` (Schießtermin melden: `date`, `discipline`, `weapon_class` `short`/`long`,
   `caliber`, `permit_required`, `own_weapon`, `competition`, `place`, `external`, `note`) und
   `DELETE …/training/shooting/<id>/` (gemeldeten Termin zurückziehen); Antwort jeweils wie GET.
+  `groups`: Trainingsgruppen, die die Person als Übungsleiter leitet (`id`, `name`,
+  `department_name`, `weekday` 0 = Montag, `starts_at`, `ends_at`, `location`, `next_date`),
+  `leads`: ob sie Trainings leitet (Gruppe oder als Leitung eingetragen).
   Mit Recht `training.edit` im Verein oder in der Untereinheit: `GET/POST …/training/manage/`
-  (Trainings von 60 Tagen zurück bis 30 Tage voraus, `targets`, `kinds`, `disciplines`; Anlegen
+  (Trainings von 60 Tagen zurück bis 30 Tage voraus, `targets`, `groups`, `kinds`, `disciplines`; Anlegen
   mit `Idempotency-Key`, `department` leer für den Verein), `GET/PATCH …/manage/<id>/`
   (`version`), `POST …/manage/<id>/attendance/` (`membership`, `present`) und
   `GET/POST …/manage/<id>/checkin/` (aktueller Code mit `refresh_in` und `count`; `open`).
+  Ohne dieses Recht, aber mit `leads`: dieselben Wege für die eigenen Trainings (aus den
+  geleiteten Gruppen und wo die Person als Leitung steht); Anlegen und `PATCH` geben 403.
   `training_enabled`, `shooting_log_enabled` und `training_checkin` (Zahl offener Einchecken)
   stehen in `portal`.
 - Startseite der Apps in einem Abruf: `GET /api/portal/<Zugang>/start/` liefert `next_event`

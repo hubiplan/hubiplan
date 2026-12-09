@@ -21,6 +21,7 @@ import {
 } from '../../components/ui.tsx'
 import { formatEuro } from '../../i18n/format.ts'
 import { t } from '../../i18n/index.ts'
+import { LeaderPayout } from './LeaderPayout.tsx'
 
 function weekdayLabel(day: number) {
   return [
@@ -600,7 +601,8 @@ function yearStart() {
   return `${new Date().getFullYear()}-01-01`
 }
 
-export function LeaderHoursView({ base }: { base: string }) {
+/** ``payoutOrg``: Verein, in dem die Person Aufwandsvergütungen anlegen darf (Kasse) */
+export function LeaderHoursView({ base, payoutOrg }: { base: string; payoutOrg?: number | null }) {
   const [von, setVon] = useState(yearStart)
   const [bis, setBis] = useState(() => isoDate(new Date()))
   const { data, error, reload } = useLoad(
@@ -619,7 +621,7 @@ export function LeaderHoursView({ base }: { base: string }) {
     <div className="stack">
       <p className="muted">
         {t(
-          'Wer im Zeitraum wie viele Trainings geleitet hat, mit Stunden und, wenn die Gruppe einen Satz hat, dem Betrag. Ausgefallene Trainings zählen nicht. Ausgezahlt wird in der Kasse als Aufwandsvergütung.',
+          'Wer im Zeitraum wie viele Trainings geleitet hat, mit Stunden und, wenn die Gruppe einen Satz hat, dem Betrag. Ausgefallene Trainings zählen nicht. Mit „Auszahlung anlegen“ entsteht daraus je Person eine Aufwandsvergütung in den Auslagen.',
         )}
       </p>
       <div className="training-filter">
@@ -670,6 +672,7 @@ export function LeaderHoursView({ base }: { base: string }) {
               </tbody>
             </table>
           </div>
+          {payoutOrg ? <LeaderPayout orgId={payoutOrg} data={data} /> : null}
         </>
       )}
     </div>

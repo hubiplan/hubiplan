@@ -520,6 +520,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "website.tasks.maintain_social_feeds",
         "schedule": taeglich(4, 10),
     },
+    "interessenten-erinnern": {
+        "task": "admission.tasks.remind_prospects",
+        "schedule": taeglich(17, 5),  # Erinnerung am Vortag, abgelaufene Einträge löschen
+    },
     "mitgliedsantraege-aufraeumen": {
         "task": "admission.tasks.purge_applications",
         "schedule": 60 * 60,  # stündlich (unbestätigte Anträge nach 48 Stunden)

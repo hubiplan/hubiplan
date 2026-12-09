@@ -3,7 +3,7 @@ key: page.events
 titel: Termine
 modul: events
 routen: [/termine]
-stichworte: [Kalender, Termin, Zusage, Absage, Abo, Fahrgemeinschaft, Mitfahrt]
+stichworte: [Kalender, Termin, Zusage, Absage, Abo, Fahrgemeinschaft, Mitfahrt, Kurs]
 ---
 
 Der Kalender zeigt die Termine der Einheit. Mit dem Recht dazu legst du Termine an, auch wiederkehrende, und lädst Mitglieder ein, die zu- oder absagen. Über das Kalender-Abo erscheinen die Termine im eigenen Kalender auf Handy oder PC. Unter Termine › Einrichtung legst du Kategorien, fremde Kalender, die Weitergabe an andere Einheiten und den Link für die Webseite fest. Unter „Fremde Kalender“ übernimmt der Kalender stündlich Termine anderer, z. B. des Dachverbands aus Vereinsplaner.
@@ -99,6 +99,12 @@ Die Angabe ist freiwillig und braucht eine Einwilligung; sie sieht nur die Verwa
 Bei Terminen mit der Sichtbarkeit „öffentlich“ können sich unter **Öffentliche Anmeldung** › **Auch Nichtmitglieder können sich anmelden (Formular mit Link)** auch Personen ohne Mitgliedschaft anmelden. Nach dem Speichern steht der Link zum Formular bei den Anmeldungen, mit **Link kopieren** zum Weitergeben, etwa auf der Webseite, in einer Einladung oder auf einem Plakat. Das Formular zeigt Termin, Ablauf, Tarife für Gäste, freie Plätze, die Abmelderegel und die Teilnahmebedingungen.
 
 Wer es abschickt, bekommt zuerst eine E-Mail mit einem Bestätigungslink, der 24 Stunden gilt; erst danach ist die Anmeldung verbindlich, der Platz vergeben und die Rechnung unterwegs. Unbestätigte Anmeldungen löscht HUBIplan nach 24 Stunden. In der Bestätigung steht ein Link, über den die Person ihre Anmeldung ansehen und sich nach den Regeln des Termins abmelden kann. Ist die Online-Bezahlung eingerichtet, bezahlt sie dort die Rechnung mit **Jetzt online bezahlen**, ohne Mitgliederbereich; HUBIplan setzt die Rechnung auf bezahlt und bucht Betrag und Gebühr. Ein Rechenrätsel im Hintergrund und eine Grenze je Stunde halten Spam ab. Die Angaben werden wie bei Gästen ein halbes Jahr nach dem Termin anonymisiert.
+
+## Kurse über mehrere Termine
+
+Ein Kurs ist eine Anmeldung an einem Serientermin, etwa „Yoga, dienstags 18 Uhr, zehnmal“: Lege den Termin als Serie mit Ende an und richte die Anmeldung wie bei einem einzelnen Termin ein, mit Preis, Plätzen, Warteliste und auf Wunsch der öffentlichen Anmeldung für Nichtmitglieder. Eine Anmeldung gilt für alle Kurstage, mit einer Rechnung. Formular, Bestätigung und Kalenderdatei nennen alle Kurstage; abgesagte Termine der Serie zählen nicht mit.
+
+Mit **Anwesenheit im Kurs** hakst du je Kurstag ab, wer da war; neben jedem Namen steht, an wie vielen Kurstagen die Person da war. Sobald die Anwesenheit geführt wird, stehen unter **Teilnahmebescheinigungen (PDF)** nur Personen, die mindestens einmal da waren, und die Bescheinigung nennt die Zahl der Kurstage. Angaben von Gästen werden erst ein halbes Jahr nach dem letzten Kurstag anonymisiert.
 
 ## Anmeldung auf der Vereinswebseite
 

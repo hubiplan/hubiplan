@@ -21,6 +21,7 @@ stichworte:
     GiroCode,
     self-issued receipt,
     small amount,
+    allowance,
   ]
 ---
 
@@ -32,6 +33,6 @@ Choose the **Category** for the booking for each item, then **Approve**, **Send 
 
 Pay approved claims individually: choose account or cash box and date, then **Paid out: book**. HUBIplan books the expense (as a split booking for several categories) and attaches the receipts to the booking. A GiroCode is available for the banking app. Under **Batch transfer** you combine several claims into one SEPA file for online banking; it is booked on the first download and can be cancelled before that. Reversing the booking in the cash book makes the claim open again.
 
-With **Enter for someone** you record a claim for a member or another person, for example for a paper receipt handed in; without a receipt only with a reason (self-issued receipt). Payments the treasurer makes directly are not expense claims and belong in the cash book.
+With **Enter for someone** you record a claim for a member or another person, for example for a paper receipt handed in; without a receipt only with a reason (self-issued receipt). Payments the treasurer makes directly are not expense claims and belong in the cash book. Trainer and volunteer allowances are created in bulk under Training › Trainer hours; they appear here as allowances and count towards the tax-free allowance once paid.
 
 Under **Links without access** you issue a personal link to helpers or parents (at most 90 days, revocable). Under **Settings** you decide who may claim expenses, the small-amount limit, two approvals, mileage, advances, links, which departments confirm first, and the basis for expense donations. Viewing needs the right "See expense claims", reviewing "Review expense claims", and paying out also the right to keep the accounts.

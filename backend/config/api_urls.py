@@ -1023,6 +1023,11 @@ org_patterns = [
         name="event-registration-checkin",
     ),
     path(
+        "events/<int:pk>/registration/course/",
+        registration_views.CourseView.as_view(),
+        name="event-registration-course",
+    ),
+    path(
         "events/<int:pk>/registration/club/",
         registration_views.ClubRegistrationView.as_view(),
         name="event-registration-club",

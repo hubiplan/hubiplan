@@ -3,7 +3,8 @@
 import type { BankStep, BankStepInput } from './bank.ts'
 import { api, newRequestKey, requestBlob } from './client.ts'
 
-export type ExpenseKind = 'expense' | 'mileage' | 'advance'
+export type ExpenseKind = 'expense' | 'mileage' | 'advance' | 'allowance'
+export type AllowanceKind = 'trainer' | 'volunteer'
 export type ExpenseStatus =
   | 'draft'
   | 'submitted'
@@ -106,6 +107,9 @@ export interface ExpenseClaim {
   payee: Payee | null
   booking?: number
   booking_number?: string
+  /** Nur bei Aufwandsvergütungen */
+  allowance?: AllowanceKind
+  allowance_label?: string
   // Mit Einzelheiten
   files?: ExpenseFile[]
   events?: ExpenseEvent[]
@@ -274,6 +278,29 @@ export function claimForm(
   return form
 }
 
+/** Aufwandsvergütungen für mehrere Personen auf einmal (Sammelauszahlung) */
+export interface AllowanceInput {
+  allowance: AllowanceKind
+  category: number
+  purpose: string
+  date?: string
+  rows: { membership: number; amount: string; text?: string }[]
+}
+
+export interface AllowanceResult {
+  claims: {
+    id: number
+    number: string
+    name: string
+    amount: string
+    status: ExpenseStatus
+    status_label: string
+    payout: Payout
+    /** Hinweis, wenn der Freibetrag des Jahres überschritten würde */
+    hint: string
+  }[]
+}
+
 const org = (id: number) => `/api/orgs/${id}/expenses/`
 
 export const expenseApi = {
@@ -298,6 +325,8 @@ export const expenseApi = {
   fileUrl: (orgId: number, id: number, fileId: number) => `${org(orgId)}${id}/files/${fileId}/`,
   review: (orgId: number, ids: number[]) =>
     api.post<{ reviewed: number }>(`${org(orgId)}review/`, { ids }),
+  createAllowances: (orgId: number, data: AllowanceInput) =>
+    api.post<AllowanceResult>(`${org(orgId)}allowances/`, data, newRequestKey()),
   options: (orgId: number) =>
     api.get<{ categories: Choice[]; accounts: (Choice & { kind: string })[] }>(
       `${org(orgId)}options/`,

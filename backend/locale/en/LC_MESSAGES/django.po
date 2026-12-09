@@ -20580,3 +20580,129 @@ msgstr "Confirm confidentiality pledge"
 
 msgid "Einmal für deine Aufgaben im Verein"
 msgstr "Once for your tasks in the club"
+
+msgid "{n} Kurstage: {days}"
+msgstr "{n} course days: {days}"
+
+msgid "Dieser Tag gehört nicht zum Kurs."
+msgstr "This day is not part of the course."
+
+msgid "Anwesenheit gibt es erst am Kurstag."
+msgstr "Attendance can only be recorded on the course day."
+
+msgid "Unbekannte Teilnehmende."
+msgstr "Unknown participants."
+
+msgid "Anwesenheit {day}"
+msgstr "Attendance {day}"
+
+msgid "anwesend an"
+msgstr "attended on"
+
+msgid "Hiermit bestätigen wir, dass {name}{born} vom {start} bis {end} am Kurs „{title}“ teilgenommen hat: an {n} von {total} Kurstagen."
+msgstr "We hereby confirm that {name}{born} took part in the course “{title}” from {start} to {end}: on {n} of {total} course days."
+
+msgid "Aufwandsvergütung"
+msgstr "Allowance"
+
+msgid "Bitte mindestens eine Person wählen."
+msgstr "Please choose at least one person."
+
+msgid "Bitte höchstens 200 Personen auf einmal."
+msgstr "Please choose at most 200 people at once."
+
+msgid "Jede Person nur einmal."
+msgstr "Each person only once."
+
+msgid "Jede Person braucht einen Betrag größer als 0."
+msgstr "Each person needs an amount greater than 0."
+
+msgid "Das Modul Auslagen ist nicht eingeschaltet."
+msgstr "The expenses module is not switched on."
+
+msgid "Bitte die Art der Vergütung wählen."
+msgstr "Please choose the type of allowance."
+
+msgid "Mit {amount} € wären es {total} € im Jahr {year}, mehr als der Freibetrag von {limit} €."
+msgstr "With €{amount} the total for {year} would be €{total}, more than the tax-free allowance of €{limit}."
+
+msgid "Ich bin einverstanden, dass {org} meine Angaben speichert, um mich zum Probetraining einzuladen, daran zu erinnern und mir die Mitgliedschaft anzubieten. Ohne Kontakt werden sie nach {months} Monaten gelöscht. Ich kann jederzeit widersprechen."
+msgstr "I agree that {org} stores my details to invite me to a trial session, remind me of it and offer me membership. Without contact they are deleted after {months} months. I can object at any time."
+
+msgid "Bitte ein Geburtsjahr angeben."
+msgstr "Please enter a year of birth."
+
+msgid "Bitte eine E-Mail-Adresse oder Telefonnummer."
+msgstr "Please enter an email address or phone number."
+
+msgid "Ohne Einwilligung darf der Verein die Angaben nicht speichern."
+msgstr "Without consent the club may not store the details."
+
+msgid "Jemand anderes hat den Eintrag inzwischen geändert."
+msgstr "Someone else has changed the entry in the meantime."
+
+msgid "Bitte die Uhrzeit als 18:30 angeben."
+msgstr "Please enter the time as 18:30."
+
+msgid "Höchstens 20 Probetermine."
+msgstr "At most 20 trial dates."
+
+msgid "Unbekannter Probetermin."
+msgstr "Unknown trial date."
+
+msgid "Für die Einladung fehlt eine E-Mail-Adresse."
+msgstr "An email address is missing for the invitation."
+
+msgid "Der Online-Antrag ist nicht eingeschaltet. Nimm die Person unter „Mitglied aufnehmen“ auf."
+msgstr "The online application is not switched on. Admit the person under “Admit member”."
+
+msgid "schön, dass du bei {org} hereingeschaut hast. Wenn du Mitglied werden möchtest, geht das hier online:"
+msgstr "great that you came by {org}. If you would like to become a member, you can apply online here:"
+
+msgid "Mitglied werden bei {org}"
+msgstr "Become a member of {org}"
+
+msgid "wir freuen uns auf dich: Dein Probetraining bei {org} ist am {day}{time}."
+msgstr "we look forward to seeing you: your trial session at {org} is on {day}{time}."
+
+msgid "Kannst du nicht kommen? Dann antworte einfach auf diese Mail."
+msgstr "Can’t make it? Just reply to this email."
+
+msgid "Erinnerung: Probetraining bei {org}"
+msgstr "Reminder: trial session at {org}"
+
+msgid "neu"
+msgstr "new"
+
+msgid "Probetraining"
+msgstr "Trial session"
+
+msgid "zum Antrag eingeladen"
+msgstr "invited to apply"
+
+msgid "Mitglied geworden"
+msgstr "became a member"
+
+msgid "kein Interesse mehr"
+msgstr "no longer interested"
+
+msgid "um {time} Uhr"
+msgstr "at {time}"
+
+msgid "Interessenten und Probetraining"
+msgstr "Prospects and trial sessions"
+
+msgid "Einladung und Erinnerung zum Probetraining, Angebot der Mitgliedschaft"
+msgstr "Invitation and reminder for trial sessions, offer of membership"
+
+msgid "Art. 6 Abs. 1 lit. a DSGVO (Einwilligung)"
+msgstr "Art. 6(1)(a) GDPR (consent)"
+
+msgid "Interessenten"
+msgstr "Prospects"
+
+msgid "Name, E-Mail, Telefon, Geburtsjahr, Interesse, Probetermine"
+msgstr "Name, email, phone, year of birth, interest, trial dates"
+
+msgid "Sechs Monate nach dem letzten Kontakt gelöscht, nach Abschluss nach 30 Tagen"
+msgstr "Deleted six months after the last contact, 30 days after closing"

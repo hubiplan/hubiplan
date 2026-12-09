@@ -42,7 +42,10 @@ export function ClaimFacts({ claim }: { claim: ExpenseClaim }) {
   return (
     <dl className="expense-facts">
       <dt>{t('Art')}</dt>
-      <dd>{kindLabel(claim.kind)}</dd>
+      <dd>
+        {kindLabel(claim.kind)}
+        {claim.allowance_label ? ` (${claim.allowance_label})` : ''}
+      </dd>
       {claim.purchase_date && (
         <>
           <dt>{claim.kind === 'mileage' ? t('Fahrt am') : t('Gekauft am')}</dt>
