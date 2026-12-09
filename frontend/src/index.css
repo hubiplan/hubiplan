@@ -1332,6 +1332,24 @@ fieldset {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+/* Felder einer Zeile bündig (Ralf 09.12.2026, „Neue Altersstufe“ unruhig): Ist eine Beschriftung
+   zweizeilig (langer Text, „(Pflicht)“), rutschte nur ihr Feld tiefer. Besteht das Raster nur aus
+   Feldern mit Beschriftung, Eingabe und Hinweis, teilen sich die Felder einer Zeile drei Spuren
+   (subgrid): Beschriftungen stehen unten bündig über den Eingaben, alle Eingaben auf einer Höhe,
+   Hinweise und Fehler darunter. Raster mit Knöpfen oder anderen Teilen bleiben wie bisher. */
+:is(.grid-2, .grid-3, .grid-4):not(:has(> :not(.field))):not(:has(> .field > :nth-child(4)))
+  > .field {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
+}
+:is(.grid-2, .grid-3, .grid-4):not(:has(> :not(.field))):not(:has(> .field > :nth-child(4)))
+  > .field
+  > :first-child {
+  align-self: end;
+}
+
 /* Anschrift in einer Zeile: Straße und Ort breiter als PLZ und Land */
 .grid-4.grid-anschrift {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.5fr);

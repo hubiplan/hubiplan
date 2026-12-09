@@ -9,15 +9,42 @@ import type { FeeRuleMode, HouseholdFeeRule } from '../../api/households.ts'
 import { errorMessage, useLoad } from '../../components/forms.ts'
 import { Alert, Checkbox, Field, Loading, SelectField } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
-import { Term } from '../../learning/Aids.tsx'
 
 const MODE_LABELS: Record<FeeRuleMode, string> = {
   none: t('keine Ermäßigung'),
-  cap: t('Höchstbetrag je Rechnung'),
+  cap: t('Höchstbetrag'),
   flat: t('Pauschalbetrag'),
-  stagger: t('Staffel (zweite Person, ab der dritten)'),
+  stagger: t('Staffel'),
 }
 
+/** Formularstand einer Regel: Zahlen als eingegebener Text */
+interface Draft {
+  mode: FeeRuleMode
+  amount: string
+  minPersons: string
+  adult: boolean
+  second: string
+  third: string
+}
+
+const comma = (v: string | null) => (v ? v.replace('.', ',') : '')
+
+function toDraft(rule: HouseholdFeeRule): Draft {
+  return {
+    mode: rule.mode,
+    amount: comma(rule.amount),
+    minPersons: String(rule.min_persons),
+    adult: rule.adult_required,
+    second: comma(rule.second_percent),
+    third: comma(rule.third_percent),
+  }
+}
+
+/**
+ * Familien- und Firmenbeitrag in einem Formular: beide Formen nebeneinander, die Angaben zur
+ * gewählten Form darunter, ein gemeinsamer Knopf (Ralf 09.12.2026: vorher zwei Kästen mit je
+ * eigenem Speichern und viel Leerraum).
+ */
 export function HouseholdFeeRulesCard({ orgId, canEdit }: { orgId: number; canEdit: boolean }) {
   const { data, error, setData } = useLoad(() => householdBillingApi.feeRules(orgId), [orgId])
   return (
@@ -30,137 +57,83 @@ export function HouseholdFeeRulesCard({ orgId, canEdit }: { orgId: number; canEd
       </p>
       {error && <Alert kind="error">{error}</Alert>}
       {!data && !error && <Loading />}
-      {data?.map((rule) => (
-        <RuleForm key={rule.kind} orgId={orgId} rule={rule} canEdit={canEdit} onSaved={setData} />
-      ))}
+      {data && <RulesForm orgId={orgId} rules={data} canEdit={canEdit} onSaved={setData} />}
     </section>
   )
 }
 
-function RuleForm({
+function RulesForm({
   orgId,
-  rule,
+  rules,
   canEdit,
   onSaved,
 }: {
   orgId: number
-  rule: HouseholdFeeRule
+  rules: HouseholdFeeRule[]
   canEdit: boolean
   onSaved: (rules: HouseholdFeeRule[]) => void
 }) {
-  const comma = (v: string | null) => (v ? v.replace('.', ',') : '')
-  const [mode, setMode] = useState<FeeRuleMode>(rule.mode)
-  const [amount, setAmount] = useState(comma(rule.amount))
-  const [minPersons, setMinPersons] = useState(String(rule.min_persons))
-  const [adult, setAdult] = useState(rule.adult_required)
-  const [second, setSecond] = useState(comma(rule.second_percent))
-  const [third, setThird] = useState(comma(rule.third_percent))
-  const [errors, setErrors] = useState<Record<string, string>>({})
+  const [drafts, setDrafts] = useState<Record<string, Draft>>(() =>
+    Object.fromEntries(rules.map((r) => [r.kind, toDraft(r)])),
+  )
+  const [errors, setErrors] = useState<Record<string, Record<string, string>>>({})
   const [message, setMessage] = useState<{ kind: 'error' | 'success'; text: string } | null>(null)
   const [busy, setBusy] = useState(false)
+
+  function change(kind: string, patch: Partial<Draft>) {
+    setDrafts((d) => ({ ...d, [kind]: { ...d[kind], ...patch } }))
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault()
     setBusy(true)
     setMessage(null)
     setErrors({})
-    try {
-      const saved = await sendingVersion(rule.version, () =>
-        householdBillingApi.saveFeeRule(orgId, {
-          kind: rule.kind,
-          mode,
-          amount: amount.trim() ? parseAmount(amount) : null,
-          min_persons: Number(minPersons) || 1,
-          adult_required: adult,
-          second_percent: second.trim() ? parseAmount(second) : '0',
-          third_percent: third.trim() ? parseAmount(third) : '0',
-        }),
-      )
-      onSaved(saved)
-      setMessage({ kind: 'success', text: t('Gespeichert.') })
-    } catch (err) {
-      if (err instanceof ApiError) setErrors(err.fieldErrors)
-      setMessage({ kind: 'error', text: errorMessage(err) })
-    } finally {
-      setBusy(false)
+    let current = rules
+    for (const rule of rules) {
+      const d = drafts[rule.kind]
+      // Nur geänderte Regeln senden: eine unveränderte behält ihre Fassung
+      if (!d || JSON.stringify(d) === JSON.stringify(toDraft(rule))) continue
+      try {
+        current = await sendingVersion(rule.version, () =>
+          householdBillingApi.saveFeeRule(orgId, {
+            kind: rule.kind,
+            mode: d.mode,
+            amount: d.amount.trim() ? parseAmount(d.amount) : null,
+            min_persons: Number(d.minPersons) || 1,
+            adult_required: d.adult,
+            second_percent: d.second.trim() ? parseAmount(d.second) : '0',
+            third_percent: d.third.trim() ? parseAmount(d.third) : '0',
+          }),
+        )
+        onSaved(current)
+      } catch (err) {
+        if (err instanceof ApiError) setErrors({ [rule.kind]: err.fieldErrors })
+        setMessage({ kind: 'error', text: errorMessage(err) })
+        setBusy(false)
+        return
+      }
     }
+    setDrafts(Object.fromEntries(current.map((r) => [r.kind, toDraft(r)])))
+    setMessage({ kind: 'success', text: t('Gespeichert.') })
+    setBusy(false)
   }
 
   return (
-    <form className="subcard stack" onSubmit={submit}>
-      <h3>
-        {rule.kind === 'company' ? (
-          t('Firmenbeitrag')
-        ) : (
-          <Term k="family_fee">{t('Familienbeitrag')}</Term>
-        )}
-      </h3>
+    <form className="stack" onSubmit={submit}>
       {message && <Alert kind={message.kind}>{message.text}</Alert>}
-      <div className="grid-3">
-        <SelectField
-          label={t('Form')}
-          value={mode}
-          disabled={!canEdit}
-          error={errors.mode}
-          onChange={(e) => setMode(e.target.value as FeeRuleMode)}
-        >
-          {(Object.keys(MODE_LABELS) as FeeRuleMode[]).map((m) => (
-            <option key={m} value={m}>
-              {MODE_LABELS[m]}
-            </option>
-          ))}
-        </SelectField>
-        {(mode === 'cap' || mode === 'flat') && (
-          <Field
-            label={t('Betrag (€ im Jahr)')}
-            inputMode="decimal"
-            required
-            disabled={!canEdit}
-            value={amount}
-            error={errors.amount}
-            onChange={(e) => setAmount(e.target.value)}
+      <div className="grid-2">
+        {rules.map((rule) => (
+          <RuleFields
+            key={rule.kind}
+            kind={rule.kind}
+            draft={drafts[rule.kind] ?? toDraft(rule)}
+            errors={errors[rule.kind] ?? {}}
+            canEdit={canEdit}
+            onChange={(patch) => change(rule.kind, patch)}
           />
-        )}
-        {mode === 'stagger' && (
-          <>
-            <Field
-              label={t('zweite Person weniger (%)')}
-              inputMode="decimal"
-              disabled={!canEdit}
-              value={second}
-              error={errors.second_percent}
-              onChange={(e) => setSecond(e.target.value)}
-            />
-            <Field
-              label={t('ab der dritten Person weniger (%)')}
-              inputMode="decimal"
-              disabled={!canEdit}
-              value={third}
-              error={errors.third_percent}
-              onChange={(e) => setThird(e.target.value)}
-            />
-          </>
-        )}
-        {mode !== 'none' && (
-          <Field
-            label={t('ab Personen')}
-            type="number"
-            min={1}
-            disabled={!canEdit}
-            value={minPersons}
-            error={errors.min_persons}
-            onChange={(e) => setMinPersons(e.target.value)}
-          />
-        )}
+        ))}
       </div>
-      {mode !== 'none' && rule.kind === 'family' && (
-        <Checkbox
-          label={t('nur mit mindestens einem Erwachsenen')}
-          checked={adult}
-          disabled={!canEdit}
-          onChange={setAdult}
-        />
-      )}
       {canEdit && (
         <div className="button-row">
           <button type="submit" className="button" disabled={busy}>
@@ -169,5 +142,89 @@ function RuleForm({
         </div>
       )}
     </form>
+  )
+}
+
+/** Eine Spalte: Form der Ermäßigung, darunter nur die Angaben, die diese Form braucht. */
+function RuleFields({
+  kind,
+  draft: d,
+  errors,
+  canEdit,
+  onChange,
+}: {
+  kind: HouseholdFeeRule['kind']
+  draft: Draft
+  errors: Record<string, string>
+  canEdit: boolean
+  onChange: (patch: Partial<Draft>) => void
+}) {
+  return (
+    <div className="household-rule">
+      <SelectField
+        label={kind === 'company' ? t('Firmenbeitrag') : t('Familienbeitrag')}
+        term={kind === 'company' ? undefined : 'family_fee'}
+        value={d.mode}
+        disabled={!canEdit}
+        error={errors.mode}
+        onChange={(e) => onChange({ mode: e.target.value as FeeRuleMode })}
+      >
+        {(Object.keys(MODE_LABELS) as FeeRuleMode[]).map((m) => (
+          <option key={m} value={m}>
+            {MODE_LABELS[m]}
+          </option>
+        ))}
+      </SelectField>
+      {(d.mode === 'cap' || d.mode === 'flat') && (
+        <Field
+          label={t('Betrag (€ im Jahr)')}
+          inputMode="decimal"
+          required
+          disabled={!canEdit}
+          value={d.amount}
+          error={errors.amount}
+          onChange={(e) => onChange({ amount: e.target.value })}
+        />
+      )}
+      {d.mode === 'stagger' && (
+        <>
+          <Field
+            label={t('zweite Person weniger (%)')}
+            inputMode="decimal"
+            disabled={!canEdit}
+            value={d.second}
+            error={errors.second_percent}
+            onChange={(e) => onChange({ second: e.target.value })}
+          />
+          <Field
+            label={t('ab der dritten Person weniger (%)')}
+            inputMode="decimal"
+            disabled={!canEdit}
+            value={d.third}
+            error={errors.third_percent}
+            onChange={(e) => onChange({ third: e.target.value })}
+          />
+        </>
+      )}
+      {d.mode !== 'none' && (
+        <Field
+          label={t('ab Personen')}
+          type="number"
+          min={1}
+          disabled={!canEdit}
+          value={d.minPersons}
+          error={errors.min_persons}
+          onChange={(e) => onChange({ minPersons: e.target.value })}
+        />
+      )}
+      {d.mode !== 'none' && kind === 'family' && (
+        <Checkbox
+          label={t('nur mit mindestens einem Erwachsenen')}
+          checked={d.adult}
+          disabled={!canEdit}
+          onChange={(adult) => onChange({ adult })}
+        />
+      )}
+    </div>
   )
 }
