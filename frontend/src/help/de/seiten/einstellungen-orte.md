@@ -20,4 +20,5 @@ Hat inzwischen jemand anderes denselben Ort geändert, meldet HUBIplan „Der Ei
 - Tippst du im Formular einen neuen Ort ein, speichert **Als Ort speichern** ihn gleich mit. Beginnt er mit einem gespeicherten Ort und Komma, etwa „Bürgerhaus, Küche“, heißt der Knopf **Als Raum speichern** und legt den Raum dort an.
 - Ein Verein sieht auch die Orte seines Dachverbands, eine Untereinheit die Orte ihres Vereins. Ändern und löschen kann sie nur, wem sie gehören.
 - **Bearbeiten** öffnet einen Ort oder Raum. Änderungen speichert HUBIplan automatisch; **Schließen** klappt das Formular wieder zu. Nur neue Orte und Räume legst du mit einem Knopf an.
+- Räume und Anlagen (Belegung, Bahnen, Kapazität) zeigen auf einen gespeicherten Ort. Unter dem Ort steht dann, welche Räume und Anlagen dort liegen. Termine, deren Ort genau so heißt wie ein gespeicherter Ort, gehören zu diesem Ort; Heimspiele einer Mannschaft bekommen den Ort ihrer Heimspielstätte mit Anschrift.
 - Nicht mehr gebrauchte Orte nimmst du mit **Bearbeiten** und dem Haken **Aktiv (in der Auswahl der Formulare)** aus der Auswahl, ohne sie zu löschen.

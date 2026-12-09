@@ -32,4 +32,5 @@ If someone else has changed the same place in the meantime, HUBIplan reports “
 - If you type a new place in a form, **Save as place** saves it right away. If it starts with a saved place and a comma, e.g. “Community centre, Kitchen”, the button says **Save as room** and adds the room there.
 - A club also sees the places of its federation, a sub-unit those of its club. Only the owner can change or delete them.
 - **Edit** opens a place or room. HUBIplan saves changes automatically; **Close** folds the form away again. Only new places and rooms are added with a button.
+- Rooms and facilities (bookings, lanes, capacity) point to a saved place. The place then lists the rooms and facilities located there. Events whose place is named exactly like a saved place belong to that place; a team's home matches get the place of its home venue, with address.
 - Places you no longer need are removed from the choice with **Edit** and the **Active (offered in forms)** box, without deleting them.

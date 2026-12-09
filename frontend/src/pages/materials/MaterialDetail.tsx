@@ -120,6 +120,11 @@ export function MaterialDetail({
         </p>
         {data.parent && <p>{Object.values(data.parent.address).filter(Boolean).join(', ')}</p>}
         <p>{data.location_note}</p>
+        {data.place_name && (
+          <p>
+            {t('Ort')}: {data.place_name}
+          </p>
+        )}
         {data.access_note && (
           <p>
             {t('Zugangshinweis')}: {data.access_note}

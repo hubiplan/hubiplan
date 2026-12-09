@@ -19988,3 +19988,6 @@ msgstr ""
 
 msgid "Arbeitsstunden"
 msgstr "Work hours"
+
+msgid "Diesen Ort gibt es nicht."
+msgstr "This place does not exist."

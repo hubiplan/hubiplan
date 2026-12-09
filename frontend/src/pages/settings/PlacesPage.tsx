@@ -3,6 +3,7 @@
 // Räume haben; die Anschrift steht dann nur einmal am Ort (Gebäude).
 import { EditAt } from '../../components/EditInPlace.tsx'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { placeApi } from '../../api/places.ts'
 import type { Place, PlaceInput, PlaceSuggestion } from '../../api/places.ts'
 import { confirmDialog } from '../../components/dialog.ts'
@@ -358,6 +359,17 @@ export function PlacesPage() {
           {!p.is_active && <span className="muted small"> · {t('archiviert')}</span>}
           {p.address && <div className="muted small">{p.address}</div>}
           {p.directions && <div className="small">{p.directions}</div>}
+          {!!p.facilities?.length && (
+            <div className="muted small">
+              {t('Räume und Anlagen')}:{' '}
+              {p.facilities.map((f, i) => (
+                <span key={f.id}>
+                  {i > 0 && ', '}
+                  <Link to={`/infrastruktur/${f.id}`}>{f.title}</Link>
+                </span>
+              ))}
+            </div>
+          )}
         </div>
         {data.can_manage && (
           <div className="button-row">

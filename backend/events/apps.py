@@ -7,9 +7,10 @@ class EventsConfig(AppConfig):
     verbose_name = "Termine"
 
     def ready(self):
-        from . import auskunft, loeschung, open_tasks
+        from . import auskunft, loeschung, open_tasks, ortsangaben
 
         auskunft.register()
+        ortsangaben.register()
         loeschung.register()
         open_tasks.register()
         from organizations import setup_status

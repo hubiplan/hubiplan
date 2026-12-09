@@ -117,6 +117,15 @@ class MaterialItem(Scoped):
     # Schießstand: [{"facility": "lg10", "count": 10}] (Schlüssel aus competitions.targets)
     lanes = models.JSONField(default=list, blank=True)
     access_note = EncryptedCharField(max_length=500, blank=True)
+    # Gespeicherter Ort dieser Anlage (Einstellungen › Orte): Termine an diesem Ort, Belegung
+    # und Heimspielstätte meinen denselben Ort. Anschrift und Anfahrt pflegt der Ort.
+    place = models.ForeignKey(
+        "places.Place",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="facilities",
+    )
     # Buchungskalender (bookings): {"enabled", "approval", "buffer_before", "buffer_after",
     # "horizon_days", "website"}; leer = kein Buchungskalender
     booking_rules = models.JSONField(default=dict, blank=True)
@@ -140,6 +149,10 @@ class MaterialItem(Scoped):
             models.CheckConstraint(
                 condition=Q(kind="facility") | Q(lanes=[], facility_type="", capacity=None),
                 name="material_facility_fields",
+            ),
+            models.CheckConstraint(
+                condition=Q(kind="facility") | Q(place__isnull=True),
+                name="material_place_only_facility",
             ),
         ]
 

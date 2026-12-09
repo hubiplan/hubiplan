@@ -30,6 +30,7 @@ from django.utils.translation import gettext, gettext_lazy
 from core.privatefiles import PrivateFileField, private_storage
 from core.versioning import Versioned
 from organizations.terms import fill
+from places import services as places
 
 MAX_ATTACHMENT_BYTES = 15 * 1024 * 1024
 MAX_ATTACHMENTS = 10
@@ -63,8 +64,9 @@ class EventCategory(models.Model):
 
 
 class Event(Versioned):
-    # Fassung zählt nur hoch: nicht protokollieren, nicht zurückspielen (core/versioning.py)
-    derived_fields = ("version",)
+    # Fassung zählt nur hoch, der gespeicherte Ort folgt dem Ortsnamen: nicht protokollieren,
+    # nicht zurückspielen (core/versioning.py)
+    derived_fields = ("version", "place")
 
     class Visibility(models.TextChoices):
         PUBLIC = "public", gettext_lazy("nach außen öffentlich")
@@ -117,6 +119,16 @@ class Event(Versioned):
         null=True,
         blank=True,
         validators=[MinValueValidator(-180), MaxValueValidator(180)],
+    )
+    # Gespeicherter Ort gleichen Namens (places/services.py): Terminort, Anlage und
+    # Heimspielstätte zeigen so auf denselben Ort. Name und Anschrift bleiben eine Kopie.
+    place = models.ForeignKey(
+        "places.Place",
+        verbose_name="Gespeicherter Ort",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="events",
     )
     category = models.ForeignKey(
         EventCategory,
@@ -237,6 +249,15 @@ class Event(Versioned):
 
     def __str__(self) -> str:
         return self.title
+
+    def save(self, *args, **kwargs):
+        fields = kwargs.get("update_fields")
+        if fields is None or "location" in fields:
+            found = places.find(self.organization_id, self.location)
+            self.place_id = found.pk if found else None
+            if fields is not None:
+                kwargs["update_fields"] = {*fields, "place"}
+        super().save(*args, **kwargs)
 
     @property
     def is_series(self) -> bool:

@@ -28,6 +28,8 @@ export interface Place {
   own: boolean
   owner: string | null
   can_edit: boolean
+  /** Räume und Anlagen an diesem Ort (belegbar) */
+  facilities?: { id: number; title: string }[]
 }
 
 export interface PlaceList {

@@ -84,6 +84,7 @@ from organizations.imprint_seed import _untouched
 from organizations.models import Department, DepartmentRole, Imprint, Organization, SocialLink
 from pinboard.models import Notice
 from pinboard.services import author_name
+from places.models import Place
 from statutes.models import Kind, StatutePublication, StatuteVersion
 from statutes.seed import demo_pdf
 from teams.models import Team, TeamMember
@@ -1377,8 +1378,16 @@ def _infrastructure(club) -> None:
     address = {"name": "Schützenhaus", "street": "Am Schützenplatz 3", "postal_code": POSTAL_CODE,
                "city": CITY, "country": "DE"}  # fmt: skip
     common = {"organization": club, "kind": "facility"}
+    # Ein Ortsbegriff: Anlage und Bereiche zeigen auf den Ort und seine Räume
+    building, _ = Place.objects.get_or_create(
+        organization=club,
+        parent=None,
+        name="Schützenhaus",
+        defaults={"address": f"Am Schützenplatz 3, {POSTAL_CODE} {CITY}"},
+    )
     house = MaterialItem.objects.create(
         **common,
+        place=building,
         title="Schützenhaus",
         description="Vereinsheim mit Saal, Küche und Luftgewehrstand",
         location_kind="address",
@@ -1399,6 +1408,7 @@ def _infrastructure(club) -> None:
             description=description,
             location_kind="facility",
             facility=house,
+            place=Place.objects.get_or_create(organization=club, parent=building, name=title)[0],
             facility_type=kind,
             capacity=capacity,
             lanes=lanes,

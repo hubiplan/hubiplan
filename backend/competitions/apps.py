@@ -7,9 +7,10 @@ class CompetitionsConfig(AppConfig):
     verbose_name = "Wettbewerbe"
 
     def ready(self):
-        from . import auskunft, loeschung, termin
+        from . import auskunft, loeschung, ortsangaben, termin
 
         auskunft.register()
+        ortsangaben.register()
         loeschung.register()
         termin.register()
         from organizations import facts

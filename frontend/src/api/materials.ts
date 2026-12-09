@@ -34,6 +34,9 @@ export interface Material {
   lanes?: { facility: string; count: number }[]
   booking_rules?: Partial<import('./bookings.ts').BookingRules>
   access_note?: string
+  /** Gespeicherter Ort der Anlage (Einstellungen › Orte) */
+  place?: number | null
+  place_name?: string
   areas?: StockRow[]
   contents?: StockRow[]
   accessories?: StockRow[]
