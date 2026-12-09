@@ -9,7 +9,11 @@ import { fakeApi } from './fakeApi.ts'
 
 // Instrumentenliste je Einheit (konzepte/instrumente.md); alles erfunden
 vi.mock('../org/OrgContext.tsx', () => ({
-  useActiveOrg: () => ({ id: 7, modules: ['music'], permissions: ['music.view', 'music.edit'] }),
+  useActiveOrg: () => ({
+    id: 7,
+    modules: ['music', 'performances'],
+    permissions: ['music.view', 'music.edit'],
+  }),
 }))
 
 const base = '/api/orgs/7/music/'

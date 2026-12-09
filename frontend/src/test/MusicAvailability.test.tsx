@@ -11,7 +11,7 @@ import { fakeApi } from './fakeApi.ts'
 vi.mock('../org/OrgContext.tsx', () => ({
   useActiveOrg: () => ({
     id: 7,
-    modules: ['music', 'events'],
+    modules: ['music', 'performances', 'events'],
     permissions: ['music.view', 'music.edit'],
   }),
 }))

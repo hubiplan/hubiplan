@@ -32,6 +32,7 @@ const ALL_MODULES = [
   'meetings',
   'members',
   'music',
+  'performances',
   'scores',
   'shooting',
   'social',

@@ -6,7 +6,11 @@ import { ScoresPage } from '../pages/music/ScoresPage.tsx'
 import { fakeApi } from './fakeApi.ts'
 
 vi.mock('../org/OrgContext.tsx', () => ({
-  useActiveOrg: () => ({ id: 7, permissions: ['music.view'], modules: ['music', 'events'] }),
+  useActiveOrg: () => ({
+    id: 7,
+    permissions: ['music.view'],
+    modules: ['music', 'performances', 'events'],
+  }),
 }))
 
 it('zeigt Programmdauer, fehlende Stimmen und lesende Exportmöglichkeiten', async () => {
