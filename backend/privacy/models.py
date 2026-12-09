@@ -34,7 +34,7 @@ class PrivacySettings(models.Model):
     # Vorschläge aus dem Katalog, die nicht ins Verzeichnis sollen
     hidden_keys = models.JSONField(default=list, blank=True)
     # Rollen, deren Inhaber die Verpflichtung auf Vertraulichkeit nicht bestätigen müssen
-    pledge_off_roles = models.JSONField(default=list, blank=True)
+    pledge_off_roles = models.JSONField(default=list, blank=True, db_default=[])
     version = models.PositiveIntegerField(default=1)
     updated_at = models.DateTimeField(auto_now=True)
     updated_by = models.ForeignKey(
