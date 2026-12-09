@@ -381,3 +381,66 @@ export const admissionApi = {
     api.post<KioskLinkRow>(`${base(org)}/kiosk/`, { label, hours }),
   endKiosk: (org: number, id: number) => api.del(`${base(org)}/kiosk/${id}/`),
 }
+
+// --- Interessenten und Probetraining (docs/interessenten.md) ---
+
+export interface ProspectTrial {
+  date: string
+  time: string
+  note: string
+  done: boolean
+  reminded: boolean
+}
+
+export type ProspectStatus = 'new' | 'trial' | 'invited' | 'joined' | 'closed'
+
+export interface Prospect {
+  id: number
+  name: string
+  first_name: string
+  last_name: string
+  email: string
+  phone: string
+  birth_year: number | null
+  note: string
+  interest: string
+  unit: number | null
+  unit_name: string
+  status: ProspectStatus
+  status_label: string
+  trials: ProspectTrial[]
+  next_trial: string | null
+  remind: boolean
+  consent: { text?: string; at?: string; by?: string }
+  invited_at: string | null
+  last_contact: string
+  purge_after: string
+  created_at: string
+  version: number
+}
+
+export interface ProspectList {
+  results: Prospect[]
+  consent_text: string
+  /** Adresse des Online-Antrags; leer, wenn er aus ist */
+  join_url: string
+  purge_months: number
+}
+
+const prospects = (org: number) => `/api/orgs/${org}/prospects/`
+
+export const prospectApi = {
+  list: (org: number, all: boolean) =>
+    api.get<ProspectList>(`${prospects(org)}${all ? '?ansicht=alle' : ''}`),
+  create: (org: number, data: Record<string, unknown>) => api.post<Prospect>(prospects(org), data),
+  update: (org: number, id: number, data: Record<string, unknown>) =>
+    api.patch<Prospect>(`${prospects(org)}${id}/`, data),
+  remove: (org: number, id: number) => api.del(`${prospects(org)}${id}/`),
+  addTrial: (org: number, id: number, data: { date: string; time: string; note: string }) =>
+    api.post<Prospect>(`${prospects(org)}${id}/trials/`, data),
+  setTrial: (org: number, id: number, index: number, done: boolean) =>
+    api.patch<Prospect>(`${prospects(org)}${id}/trials/${index}/`, { done }),
+  removeTrial: (org: number, id: number, index: number) =>
+    api.del(`${prospects(org)}${id}/trials/${index}/`) as Promise<Prospect>,
+  invite: (org: number, id: number) => api.post<Prospect>(`${prospects(org)}${id}/invite/`, {}),
+}

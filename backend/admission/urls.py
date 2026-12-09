@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import public_views, views
+from . import prospect_views, public_views, views
 
 # unter /api/orgs/<org_id>/
 org_patterns = [
@@ -10,6 +10,11 @@ org_patterns = [
     path("admission/bulk-accept/", views.BulkAcceptView.as_view(), name="admission-bulk"),
     path("admission/kiosk/", views.KioskListView.as_view(), name="admission-kiosk"),
     path("admission/kiosk/<int:pk>/", views.KioskDetailView.as_view(), name="admission-kiosk-link"),
+    path("prospects/", prospect_views.ProspectListView.as_view()),
+    path("prospects/<int:pk>/", prospect_views.ProspectDetailView.as_view()),
+    path("prospects/<int:pk>/trials/", prospect_views.TrialsView.as_view()),
+    path("prospects/<int:pk>/trials/<int:index>/", prospect_views.TrialView.as_view()),
+    path("prospects/<int:pk>/invite/", prospect_views.InviteView.as_view()),
     path("admission/<int:pk>/", views.ApplicationDetailView.as_view(), name="admission-detail"),
     path("admission/<int:pk>/pdf/", views.PdfView.as_view(), name="admission-pdf"),
     path(
