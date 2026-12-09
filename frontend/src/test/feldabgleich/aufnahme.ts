@@ -8,10 +8,10 @@ export const antrag: (ApplicationDetail)[] = [
  {
   "approvals": [
    {
-    "created_at": "2026-12-03T14:51:06.769511Z",
+    "created_at": "2026-12-09T09:45:35.626254Z",
     "decision": "approve",
     "for_unit": false,
-    "id": 1,
+    "id": 3,
     "note": "passt",
     "roles": "Vorstand",
     "user_name": "Vera Vorstand"
@@ -19,10 +19,10 @@ export const antrag: (ApplicationDetail)[] = [
   ],
   "approvals_met": false,
   "birth_date": "2003-07-08",
-  "confirmed_at": "2026-12-03T14:51:06.636691Z",
+  "confirmed_at": "2026-12-09T09:45:35.365780Z",
   "consents": [
    {
-    "at": "2026-12-03T14:51:06.613636+00:00",
+    "at": "2026-12-09T09:45:35.325035+00:00",
     "given": true,
     "key": "statute",
     "label": "Ich habe die Satzung gelesen und erkenne sie an.",
@@ -31,7 +31,7 @@ export const antrag: (ApplicationDetail)[] = [
     "version": "2022-02-18"
    },
    {
-    "at": "2026-12-03T14:51:06.613636+00:00",
+    "at": "2026-12-09T09:45:35.325035+00:00",
     "given": true,
     "key": "privacy",
     "label": "Ich habe die Datenschutzhinweise gelesen.",
@@ -40,7 +40,7 @@ export const antrag: (ApplicationDetail)[] = [
     "version": ""
    },
    {
-    "at": "2026-12-03T14:51:06.613636+00:00",
+    "at": "2026-12-09T09:45:35.325035+00:00",
     "given": true,
     "key": "mandate",
     "label": "Ich erteile das SEPA-Mandat.",
@@ -49,13 +49,13 @@ export const antrag: (ApplicationDetail)[] = [
     "version": ""
    }
   ],
-  "created_at": "2026-12-03T14:51:06.623027Z",
+  "created_at": "2026-12-09T09:45:35.340043Z",
   "data": {
    "address_extra": "",
    "birth_date": "2003-07-08",
    "city": "Musterstadt",
    "country": "Deutschland",
-   "discount": 434,
+   "discount": 49,
    "email": "zweiter.antrag@example.org",
    "first_name": "Anke",
    "last_name": "Annahmer",
@@ -67,23 +67,23 @@ export const antrag: (ApplicationDetail)[] = [
   "decided_by": "",
   "decision_note": "",
   "disputed": false,
-  "entry_date": "2026-12-03",
-  "entry_wish": "2027-01-02",
+  "entry_date": "2026-12-09",
+  "entry_wish": "2027-01-08",
   "events": [
    {
-    "created_at": "2026-12-03T14:51:06.624023Z",
+    "created_at": "2026-12-09T09:45:35.341370Z",
     "kind": "submitted",
     "note": "",
     "user": ""
    },
    {
-    "created_at": "2026-12-03T14:51:06.637525Z",
+    "created_at": "2026-12-09T09:45:35.366930Z",
     "kind": "confirmed",
     "note": "",
     "user": ""
    },
    {
-    "created_at": "2026-12-03T14:51:06.770547Z",
+    "created_at": "2026-12-09T09:45:35.627731Z",
     "kind": "approved",
     "note": "passt",
     "user": "Vera Vorstand"
@@ -92,7 +92,7 @@ export const antrag: (ApplicationDetail)[] = [
   "fee_proof": {
    "files": [
     {
-     "id": 5,
+     "id": 3,
      "name": "b.pdf",
      "precheck": {
       "kind_hint": "study",
@@ -111,7 +111,7 @@ export const antrag: (ApplicationDetail)[] = [
   },
   "first_name": "Anke",
   "guardians": [],
-  "id": 12,
+  "id": 130,
   "kind": "person",
   "last_name": "Annahmer",
   "mandate": {
@@ -126,23 +126,23 @@ export const antrag: (ApplicationDetail)[] = [
      "birth_date": "2003-07-08",
      "former": false,
      "here": true,
-     "member_id": 109525,
+     "member_id": 13935,
      "name": "Anke Annahmer",
-     "person_id": 109529
+     "person_id": 13935
     }
    ]
   },
   "may_approve": true,
   "may_decide": true,
   "member_type": "aktiv",
-  "member_type_id": 1938,
+  "member_type_id": 265,
   "membership_id": null,
   "minor": false,
   "missing": [
    "Kassierer"
   ],
   "name": "Anke Annahmer",
-  "number": "A2026-00012",
+  "number": "A2026-00130",
   "own_decision": "approve",
   "portal_available": true,
   "rule": {
@@ -151,11 +151,11 @@ export const antrag: (ApplicationDetail)[] = [
    "mode": "rule",
    "multi_role": false,
    "pool": [
-    40182
+    5561
    ],
    "roles": [
-    40182,
-    40183
+    5561,
+    5562
    ],
    "unit": false
   },
@@ -171,7 +171,7 @@ export const antrag: (ApplicationDetail)[] = [
    "Anschrift: Beispielweg 7, 12345 Musterstadt",
    "E-Mail: zweiter.antrag@example.org",
    "Mitgliedsart: aktiv",
-   "Gewünschter Eintritt: 02.01.2027",
+   "Gewünschter Eintritt: 08.01.2027",
    "Ermäßigung beantragt: Freiwilligendienst",
    "Lastschrift: Mia Muster, DE89 **** 3000"
   ],
@@ -182,10 +182,10 @@ export const antrag: (ApplicationDetail)[] = [
   "approvals": [],
   "approvals_met": false,
   "birth_date": "1990-05-01",
-  "confirmed_at": "2026-12-03T14:51:06.464689Z",
+  "confirmed_at": "2026-12-09T09:45:35.076614Z",
   "consents": [
    {
-    "at": "2026-12-03T14:51:06.436726+00:00",
+    "at": "2026-12-09T09:45:35.046539+00:00",
     "given": true,
     "key": "statute",
     "label": "Ich habe die Satzung gelesen und erkenne sie an.",
@@ -194,7 +194,7 @@ export const antrag: (ApplicationDetail)[] = [
     "version": "2022-02-18"
    },
    {
-    "at": "2026-12-03T14:51:06.436726+00:00",
+    "at": "2026-12-09T09:45:35.046539+00:00",
     "given": true,
     "key": "privacy",
     "label": "Ich habe die Datenschutzhinweise gelesen.",
@@ -203,7 +203,7 @@ export const antrag: (ApplicationDetail)[] = [
     "version": ""
    }
   ],
-  "created_at": "2026-12-03T14:51:06.445161Z",
+  "created_at": "2026-12-09T09:45:35.057973Z",
   "data": {
    "address_extra": "",
    "birth_date": "1990-05-01",
@@ -220,17 +220,17 @@ export const antrag: (ApplicationDetail)[] = [
   "decided_by": "",
   "decision_note": "",
   "disputed": false,
-  "entry_date": "2026-12-03",
+  "entry_date": "2026-12-09",
   "entry_wish": null,
   "events": [
    {
-    "created_at": "2026-12-03T14:51:06.446117Z",
+    "created_at": "2026-12-09T09:45:35.058990Z",
     "kind": "submitted",
     "note": "",
     "user": ""
    },
    {
-    "created_at": "2026-12-03T14:51:06.465941Z",
+    "created_at": "2026-12-09T09:45:35.077740Z",
     "kind": "confirmed",
     "note": "",
     "user": ""
@@ -239,7 +239,7 @@ export const antrag: (ApplicationDetail)[] = [
   "fee_proof": null,
   "first_name": "Max",
   "guardians": [],
-  "id": 11,
+  "id": 129,
   "kind": "person",
   "last_name": "Antragsteller",
   "mandate": null,
@@ -249,7 +249,7 @@ export const antrag: (ApplicationDetail)[] = [
   "may_approve": true,
   "may_decide": true,
   "member_type": "aktiv",
-  "member_type_id": 1938,
+  "member_type_id": 265,
   "membership_id": null,
   "minor": false,
   "missing": [
@@ -258,7 +258,7 @@ export const antrag: (ApplicationDetail)[] = [
    "noch 1 Zustimmung(en)"
   ],
   "name": "Max Antragsteller",
-  "number": "A2026-00011",
+  "number": "A2026-00129",
   "own_decision": null,
   "portal_available": true,
   "rule": {
@@ -267,11 +267,11 @@ export const antrag: (ApplicationDetail)[] = [
    "mode": "rule",
    "multi_role": false,
    "pool": [
-    40182
+    5561
    ],
    "roles": [
-    40182,
-    40183
+    5561,
+    5562
    ],
    "unit": false
   },
@@ -286,6 +286,85 @@ export const antrag: (ApplicationDetail)[] = [
    "Geburtsdatum: 01.05.1990",
    "Anschrift: Beispielweg 5, 12345 Musterstadt",
    "E-Mail: max.antrag@example.org",
+   "Mitgliedsart: aktiv"
+  ],
+  "unit": "",
+  "unit_id": null
+ },
+ {
+  "approvals": [],
+  "approvals_met": false,
+  "birth_date": "2009-08-19",
+  "confirmed_at": "2026-12-07T09:45:24.116220Z",
+  "consents": [],
+  "created_at": "2026-12-09T09:45:24.117694Z",
+  "data": {
+   "birth_date": "2009-08-19",
+   "city": "Musterstadt",
+   "email": "otto.neuling@sv-musterstadt.test",
+   "first_name": "Otto",
+   "last_name": "Neuling",
+   "postal_code": "12345",
+   "street": "Mühlenweg 12"
+  },
+  "data_purged": false,
+  "decided_at": null,
+  "decided_by": "",
+  "decision_note": "",
+  "disputed": false,
+  "entry_date": "2026-12-09",
+  "entry_wish": null,
+  "events": [],
+  "fee_proof": null,
+  "first_name": "Otto",
+  "guardians": [],
+  "id": 128,
+  "kind": "person",
+  "last_name": "Neuling",
+  "mandate": null,
+  "matches": {
+   "persons": []
+  },
+  "may_approve": true,
+  "may_decide": true,
+  "member_type": "aktiv",
+  "member_type_id": 265,
+  "membership_id": null,
+  "minor": false,
+  "missing": [
+   "Vorstand",
+   "Kassierer",
+   "noch 1 Zustimmung(en)"
+  ],
+  "name": "Otto Neuling",
+  "number": "A2026-00128",
+  "own_decision": null,
+  "portal_available": true,
+  "rule": {
+   "auto_admit": false,
+   "min_count": 1,
+   "mode": "rule",
+   "multi_role": false,
+   "pool": [
+    5561
+   ],
+   "roles": [
+    5561,
+    5562
+   ],
+   "unit": false
+  },
+  "rule_text": "Zustimmung von: Vorstand, Kassierer; mindestens 1 Personen aus Vorstand.",
+  "signed": false,
+  "signed_at": null,
+  "source": "web",
+  "status": "open",
+  "status_label": "eingegangen",
+  "summary": [
+   "Name: Otto Neuling",
+   "Geburtsdatum: 19.08.2009",
+   "Anschrift: Mühlenweg 12, 12345 Musterstadt",
+   "E-Mail: otto.neuling@sv-musterstadt.test",
    "Mitgliedsart: aktiv"
   ],
   "unit": "",
@@ -336,157 +415,157 @@ export const formular: (FormSettings)[] = [
    ],
    "custom_fields": [
     {
-     "id": 951,
+     "id": 130,
      "label": "Lieblingsdisziplin"
     },
     {
-     "id": 950,
+     "id": 129,
      "label": "Uniformgröße"
     }
    ],
    "member_types": [
     {
-     "id": 1938,
+     "id": 265,
      "name": "aktiv"
     },
     {
-     "id": 1939,
+     "id": 266,
      "name": "passiv"
     },
     {
-     "id": 1940,
+     "id": 267,
      "name": "Ehrenmitglied"
     },
     {
-     "id": 1941,
+     "id": 268,
      "name": "Jungschütze"
     }
    ],
    "roles": [
     {
-     "id": 40182,
+     "id": 5561,
      "name": "Vorstand"
     },
     {
-     "id": 40183,
+     "id": 5562,
      "name": "Kassierer"
     },
     {
-     "id": 40184,
+     "id": 5563,
      "name": "Schriftführer"
     },
     {
-     "id": 40185,
+     "id": 5564,
      "name": "Präsident"
     },
     {
-     "id": 40186,
+     "id": 5565,
      "name": "Vizepräsident"
     },
     {
-     "id": 40187,
+     "id": 5566,
      "name": "Oberst"
     },
     {
-     "id": 40188,
+     "id": 5567,
      "name": "Geschäftsführer"
     },
     {
-     "id": 40189,
+     "id": 5568,
      "name": "Schatzmeister"
     }
    ],
    "units": [
     {
-     "id": 11637,
+     "id": 1492,
      "name": "Batterie Donnerhall"
     },
     {
-     "id": 11624,
+     "id": 1479,
      "name": "Grenadierkorps"
     },
     {
-     "id": 11625,
+     "id": 1480,
      "name": "Grenadierzug Eichenlaub"
     },
     {
-     "id": 11629,
+     "id": 1484,
      "name": "Jägerzug Grünröcke"
     },
     {
-     "id": 11640,
+     "id": 1495,
      "name": "Reiterzug Steigbügel"
     },
     {
-     "id": 11634,
+     "id": 1489,
      "name": "Zug Fröhliche Runde"
     },
     {
-     "id": 11643,
+     "id": 1498,
      "name": "Zug Ins Schwarze"
     },
     {
-     "id": 11638,
+     "id": 1493,
      "name": "Batterie Pulverdampf"
     },
     {
-     "id": 11626,
+     "id": 1481,
      "name": "Grenadierzug Treue Kameraden"
     },
     {
-     "id": 11628,
+     "id": 1483,
      "name": "Jägerkorps"
     },
     {
-     "id": 11630,
+     "id": 1485,
      "name": "Jägerzug Waldeslust"
     },
     {
-     "id": 11641,
+     "id": 1496,
      "name": "Reiterzug Hufeisen"
     },
     {
-     "id": 11635,
+     "id": 1490,
      "name": "Zug Gut Schuss"
     },
     {
-     "id": 11644,
+     "id": 1499,
      "name": "Zug Zehner"
     },
     {
-     "id": 11627,
+     "id": 1482,
      "name": "Grenadierzug Frohsinn"
     },
     {
-     "id": 11631,
+     "id": 1486,
      "name": "Jägerzug Hörnerklang"
     },
     {
-     "id": 11633,
+     "id": 1488,
      "name": "Schützenlust"
     },
     {
-     "id": 11636,
+     "id": 1491,
      "name": "Artilleriekorps"
     },
     {
-     "id": 11632,
+     "id": 1487,
      "name": "Jägerzug Edelweiß"
     },
     {
-     "id": 11639,
+     "id": 1494,
      "name": "Reiterkorps"
     },
     {
-     "id": 11642,
+     "id": 1497,
      "name": "Scheibenschützen"
     },
     {
-     "id": 11645,
+     "id": 1500,
      "name": "Tambourkorps Musterstadt"
     },
     {
-     "id": 11646,
+     "id": 1501,
      "name": "Jugendgruppe"
     }
    ]
@@ -497,7 +576,7 @@ export const formular: (FormSettings)[] = [
    "club_photo"
   ],
   "custom_fields": [
-   951
+   130
   ],
   "enabled": true,
   "entry_date": "decision",
@@ -510,13 +589,13 @@ export const formular: (FormSettings)[] = [
    "phone": "optional",
    "unit": "off"
   },
-  "form_url": "http://localhost:5173/mitglied-werden/AVHhJ56KmkPFEuTZhU7O9Tnz",
+  "form_url": "http://localhost:5173/mitglied-werden/FQ8vkpxZLHjLmG8Wc3Ss5AEe",
   "min_age": 6,
   "minors": true,
   "notify_roles": [
-   40182
+   5561
   ],
-  "public_key": "AVHhJ56KmkPFEuTZhU7O9Tnz",
+  "public_key": "FQ8vkpxZLHjLmG8Wc3Ss5AEe",
   "purge_months": 6,
   "rule": {
    "auto_admit": false,
@@ -524,11 +603,11 @@ export const formular: (FormSettings)[] = [
    "mode": "rule",
    "multi_role": false,
    "pool": [
-    40182
+    5561
    ],
    "roles": [
-    40182,
-    40183
+    5561,
+    5562
    ],
    "unit": false
   },
@@ -538,14 +617,14 @@ export const formular: (FormSettings)[] = [
   "signature": "none",
   "statute_docs": {
    "statute": {
-    "url": "http://testserver/api/public/statutes/GKvMR6cTjva_SGVg09LrvARv/",
+    "url": "http://testserver/api/public/statutes/w2TShyWZfRhnm0cHLo9nuVGJ/",
     "version": "2022-02-18"
    }
   },
   "texts": {},
   "types": [
    {
-    "id": 1938,
+    "id": 265,
     "label": {},
     "organizations": true,
     "text": {}
@@ -557,9 +636,9 @@ export const formular: (FormSettings)[] = [
 export const kiosk: (KioskLinkRow[])[] = [
  [
   {
-   "id": 9,
+   "id": 3,
    "label": "Stand am Schützenfest",
-   "valid_until": "2026-12-04T02:51:06.398749Z"
+   "valid_until": "2026-12-09T21:45:34.996048Z"
   }
  ]
 ]
@@ -567,7 +646,7 @@ export const kiosk: (KioskLinkRow[])[] = [
 export const liste: (ApplicationList)[] = [
  {
   "counts": {
-   "open": 2,
+   "open": 4,
    "query": 0,
    "unsigned": 0
   },
@@ -577,21 +656,21 @@ export const liste: (ApplicationList)[] = [
    {
     "approvals_met": false,
     "birth_date": "2003-07-08",
-    "created_at": "2026-12-03T14:51:06.623027Z",
+    "created_at": "2026-12-09T09:45:35.340043Z",
     "disputed": false,
     "first_name": "Anke",
-    "id": 12,
+    "id": 130,
     "kind": "person",
     "last_name": "Annahmer",
     "member_type": "aktiv",
-    "member_type_id": 1938,
+    "member_type_id": 265,
     "membership_id": null,
     "minor": false,
     "missing": [
      "Kassierer"
     ],
     "name": "Anke Annahmer",
-    "number": "A2026-00012",
+    "number": "A2026-00130",
     "source": "web",
     "status": "open",
     "status_label": "eingegangen",
@@ -601,14 +680,14 @@ export const liste: (ApplicationList)[] = [
    {
     "approvals_met": false,
     "birth_date": "1990-05-01",
-    "created_at": "2026-12-03T14:51:06.445161Z",
+    "created_at": "2026-12-09T09:45:35.057973Z",
     "disputed": false,
     "first_name": "Max",
-    "id": 11,
+    "id": 129,
     "kind": "person",
     "last_name": "Antragsteller",
     "member_type": "aktiv",
-    "member_type_id": 1938,
+    "member_type_id": 265,
     "membership_id": null,
     "minor": false,
     "missing": [
@@ -617,7 +696,59 @@ export const liste: (ApplicationList)[] = [
      "noch 1 Zustimmung(en)"
     ],
     "name": "Max Antragsteller",
-    "number": "A2026-00011",
+    "number": "A2026-00129",
+    "source": "web",
+    "status": "open",
+    "status_label": "eingegangen",
+    "unit": "",
+    "unit_id": null
+   },
+   {
+    "approvals_met": false,
+    "birth_date": "2009-08-19",
+    "created_at": "2026-12-09T09:45:24.117694Z",
+    "disputed": false,
+    "first_name": "Otto",
+    "id": 128,
+    "kind": "person",
+    "last_name": "Neuling",
+    "member_type": "aktiv",
+    "member_type_id": 265,
+    "membership_id": null,
+    "minor": false,
+    "missing": [
+     "Vorstand",
+     "Kassierer",
+     "noch 1 Zustimmung(en)"
+    ],
+    "name": "Otto Neuling",
+    "number": "A2026-00128",
+    "source": "web",
+    "status": "open",
+    "status_label": "eingegangen",
+    "unit": "",
+    "unit_id": null
+   },
+   {
+    "approvals_met": false,
+    "birth_date": "1991-04-02",
+    "created_at": "2026-12-09T09:45:24.115393Z",
+    "disputed": false,
+    "first_name": "Erika",
+    "id": 127,
+    "kind": "person",
+    "last_name": "Antragsfeld",
+    "member_type": "aktiv",
+    "member_type_id": 265,
+    "membership_id": null,
+    "minor": false,
+    "missing": [
+     "Vorstand",
+     "Kassierer",
+     "noch 1 Zustimmung(en)"
+    ],
+    "name": "Erika Antragsfeld",
+    "number": "A2026-00127",
     "source": "web",
     "status": "open",
     "status_label": "eingegangen",
@@ -631,11 +762,11 @@ export const liste: (ApplicationList)[] = [
    "mode": "rule",
    "multi_role": false,
    "pool": [
-    40182
+    5561
    ],
    "roles": [
-    40182,
-    40183
+    5561,
+    5562
    ],
    "unit": false
   },

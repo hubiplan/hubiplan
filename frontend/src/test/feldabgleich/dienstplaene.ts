@@ -7,7 +7,27 @@ import type { DoneList, HelperChoice, HelperPlan, PickedMember, PlanEvent, Porta
 export const befaehigungen: (HelperChoice[])[] = [
  [
   {
-   "id": 3,
+   "id": 310,
+   "name": "Ersthelfer"
+  },
+  {
+   "id": 309,
+   "name": "Standaufsicht"
+  },
+  {
+   "id": 311,
+   "name": "Jugendbasislizenz"
+  },
+  {
+   "id": 312,
+   "name": "Erweitertes Führungszeugnis"
+  },
+  {
+   "id": 313,
+   "name": "Spielerpass"
+  },
+  {
+   "id": 314,
    "name": "Hygieneschulung"
   }
  ]
@@ -18,11 +38,11 @@ export const eigene: (PortalHelpers)[] = [
   "mine": [
    {
     "duty": "Theke",
-    "ends_at": "2026-12-22T17:00:00Z",
-    "id": 110,
+    "ends_at": "2026-12-29T17:00:00Z",
+    "id": 1776,
     "location": "",
     "plan": "Sommerfest",
-    "starts_at": "2026-12-22T13:00:00Z"
+    "starts_at": "2026-12-29T13:00:00Z"
    }
   ],
   "plans": [
@@ -31,7 +51,200 @@ export const eigene: (PortalHelpers)[] = [
     "duties": [
      {
       "description": "",
-      "id": 111,
+      "id": 426,
+      "location": "Festzelt",
+      "min_age": null,
+      "name": "Theke",
+      "qualification": "",
+      "shifts": [
+       {
+        "can_cancel": false,
+        "ends_at": "2027-07-11T16:00:00Z",
+        "id": 849,
+        "mine": null,
+        "names": [
+         "Dennis Pseudonymer",
+         "Ulrich Annahmer"
+        ],
+        "needed": 4,
+        "note": "",
+        "past": false,
+        "starts_at": "2027-07-11T12:00:00Z",
+        "taken": 2
+       },
+       {
+        "can_cancel": false,
+        "ends_at": "2027-07-11T20:00:00Z",
+        "id": 850,
+        "mine": null,
+        "names": [],
+        "needed": 4,
+        "note": "",
+        "past": false,
+        "starts_at": "2027-07-11T16:00:00Z",
+        "taken": 0
+       },
+       {
+        "can_cancel": false,
+        "ends_at": "2027-07-12T00:00:00Z",
+        "id": 851,
+        "mine": null,
+        "names": [],
+        "needed": 4,
+        "note": "",
+        "past": false,
+        "starts_at": "2027-07-11T20:00:00Z",
+        "taken": 0
+       }
+      ]
+     },
+     {
+      "description": "",
+      "id": 427,
+      "location": "Eingang",
+      "min_age": null,
+      "name": "Kasse",
+      "qualification": "",
+      "shifts": [
+       {
+        "can_cancel": false,
+        "ends_at": "2027-07-11T16:00:00Z",
+        "id": 852,
+        "mine": null,
+        "names": [
+         "Robert Exemplarius",
+         "Ludwig Skizzenbach"
+        ],
+        "needed": 2,
+        "note": "",
+        "past": false,
+        "starts_at": "2027-07-11T12:00:00Z",
+        "taken": 2
+       },
+       {
+        "can_cancel": false,
+        "ends_at": "2027-07-11T20:00:00Z",
+        "id": 853,
+        "mine": null,
+        "names": [
+         "Nils Modellhaus",
+         "Carsten Ausgedachtler"
+        ],
+        "needed": 2,
+        "note": "",
+        "past": false,
+        "starts_at": "2027-07-11T16:00:00Z",
+        "taken": 2
+       },
+       {
+        "can_cancel": false,
+        "ends_at": "2027-07-12T00:00:00Z",
+        "id": 854,
+        "mine": null,
+        "names": [
+         "Theresa Musterkötter",
+         "Nils Modellhaus"
+        ],
+        "needed": 2,
+        "note": "",
+        "past": false,
+        "starts_at": "2027-07-11T20:00:00Z",
+        "taken": 2
+       }
+      ]
+     },
+     {
+      "description": "",
+      "id": 428,
+      "location": "Festplatz",
+      "min_age": null,
+      "name": "Grill",
+      "qualification": "",
+      "shifts": [
+       {
+        "can_cancel": false,
+        "ends_at": "2027-07-11T16:00:00Z",
+        "id": 855,
+        "mine": null,
+        "names": [],
+        "needed": 3,
+        "note": "",
+        "past": false,
+        "starts_at": "2027-07-11T12:00:00Z",
+        "taken": 0
+       },
+       {
+        "can_cancel": false,
+        "ends_at": "2027-07-11T20:00:00Z",
+        "id": 856,
+        "mine": null,
+        "names": [
+         "Ulrich Annahmer",
+         "Ludwig Beispielhoff",
+         "Oskar Vorlagenberg"
+        ],
+        "needed": 3,
+        "note": "",
+        "past": false,
+        "starts_at": "2027-07-11T16:00:00Z",
+        "taken": 3
+       },
+       {
+        "can_cancel": false,
+        "ends_at": "2027-07-12T00:00:00Z",
+        "id": 857,
+        "mine": null,
+        "names": [],
+        "needed": 3,
+        "note": "",
+        "past": false,
+        "starts_at": "2027-07-11T20:00:00Z",
+        "taken": 0
+       }
+      ]
+     },
+     {
+      "description": "",
+      "id": 429,
+      "location": "Festplatz",
+      "min_age": null,
+      "name": "Aufbau",
+      "qualification": "",
+      "shifts": [
+       {
+        "can_cancel": false,
+        "ends_at": "2027-07-10T12:00:00Z",
+        "id": 858,
+        "mine": null,
+        "names": [
+         "Ulrich Annahmer",
+         "Nils Modellhaus",
+         "Ludwig Simulanski",
+         "Gregor Platzhalter-Berg"
+        ],
+        "needed": 6,
+        "note": "",
+        "past": false,
+        "starts_at": "2027-07-10T08:00:00Z",
+        "taken": 4
+       }
+      ]
+     }
+    ],
+    "event_title": "Schützenfest",
+    "id": 222,
+    "max_shifts": 3,
+    "note": "Bitte tragt euch für mindestens eine Schicht ein.",
+    "signup": "self",
+    "title": "Helfer Schützenfest",
+    "unit": ""
+   },
+   {
+    "cancel_days": 2,
+    "duties": [
+     {
+      "description": "",
+      "id": 432,
       "location": "",
       "min_age": 16,
       "name": "Theke",
@@ -39,35 +252,35 @@ export const eigene: (PortalHelpers)[] = [
       "shifts": [
        {
         "can_cancel": true,
-        "ends_at": "2026-12-22T17:00:00Z",
-        "id": 219,
-        "mine": 110,
+        "ends_at": "2026-12-29T17:00:00Z",
+        "id": 861,
+        "mine": 1776,
         "names": [
          "Mia Erdachtberg"
         ],
         "needed": 3,
         "note": "",
         "past": false,
-        "starts_at": "2026-12-22T13:00:00Z",
+        "starts_at": "2026-12-29T13:00:00Z",
         "taken": 1
        },
        {
         "can_cancel": false,
-        "ends_at": "2026-12-22T21:00:00Z",
-        "id": 220,
+        "ends_at": "2026-12-29T21:00:00Z",
+        "id": 862,
         "mine": null,
         "names": [],
         "needed": 3,
         "note": "",
         "past": false,
-        "starts_at": "2026-12-22T17:00:00Z",
+        "starts_at": "2026-12-29T17:00:00Z",
         "taken": 0
        }
       ]
      }
     ],
     "event_title": "",
-    "id": 222,
+    "id": 225,
     "max_shifts": 2,
     "note": "",
     "signup": "self",
@@ -81,95 +294,95 @@ export const eigene: (PortalHelpers)[] = [
 export const einheiten: (HelperChoice[])[] = [
  [
   {
-   "id": 3785,
+   "id": 1540,
    "name": "Batterie Donnerhall"
   },
   {
-   "id": 3772,
+   "id": 1527,
    "name": "Grenadierkorps"
   },
   {
-   "id": 3773,
+   "id": 1528,
    "name": "Grenadierzug Eichenlaub"
   },
   {
-   "id": 3777,
+   "id": 1532,
    "name": "Jägerzug Grünröcke"
   },
   {
-   "id": 3788,
+   "id": 1543,
    "name": "Reiterzug Steigbügel"
   },
   {
-   "id": 3782,
+   "id": 1537,
    "name": "Zug Fröhliche Runde"
   },
   {
-   "id": 3791,
+   "id": 1546,
    "name": "Zug Ins Schwarze"
   },
   {
-   "id": 3786,
+   "id": 1541,
    "name": "Batterie Pulverdampf"
   },
   {
-   "id": 3774,
+   "id": 1529,
    "name": "Grenadierzug Treue Kameraden"
   },
   {
-   "id": 3776,
+   "id": 1531,
    "name": "Jägerkorps"
   },
   {
-   "id": 3778,
+   "id": 1533,
    "name": "Jägerzug Waldeslust"
   },
   {
-   "id": 3789,
+   "id": 1544,
    "name": "Reiterzug Hufeisen"
   },
   {
-   "id": 3783,
+   "id": 1538,
    "name": "Zug Gut Schuss"
   },
   {
-   "id": 3792,
+   "id": 1547,
    "name": "Zug Zehner"
   },
   {
-   "id": 3775,
+   "id": 1530,
    "name": "Grenadierzug Frohsinn"
   },
   {
-   "id": 3779,
+   "id": 1534,
    "name": "Jägerzug Hörnerklang"
   },
   {
-   "id": 3781,
+   "id": 1536,
    "name": "Schützenlust"
   },
   {
-   "id": 3784,
+   "id": 1539,
    "name": "Artilleriekorps"
   },
   {
-   "id": 3780,
+   "id": 1535,
    "name": "Jägerzug Edelweiß"
   },
   {
-   "id": 3787,
+   "id": 1542,
    "name": "Reiterkorps"
   },
   {
-   "id": 3790,
+   "id": 1545,
    "name": "Scheibenschützen"
   },
   {
-   "id": 3793,
+   "id": 1548,
    "name": "Tambourkorps Musterstadt"
   },
   {
-   "id": 3794,
+   "id": 1549,
    "name": "Jugendgruppe"
   }
  ]
@@ -180,9 +393,93 @@ export const geleistet: (DoneList)[] = [
   "people": [
    {
     "external": false,
-    "membership": 37420,
+    "membership": 14381,
     "minutes": 240,
     "name": "Anke Annahmer",
+    "shifts": 1
+   },
+   {
+    "external": false,
+    "membership": 14311,
+    "minutes": 240,
+    "name": "Dennis Pseudonymer",
+    "shifts": 1
+   },
+   {
+    "external": false,
+    "membership": 14309,
+    "minutes": 240,
+    "name": "Ludwig Beispielhoff",
+    "shifts": 1
+   },
+   {
+    "external": false,
+    "membership": 14318,
+    "minutes": 240,
+    "name": "Ludwig Skizzenbach",
+    "shifts": 1
+   },
+   {
+    "external": false,
+    "membership": 14308,
+    "minutes": 240,
+    "name": "Nils Modellhaus",
+    "shifts": 1
+   },
+   {
+    "external": false,
+    "membership": 14307,
+    "minutes": 240,
+    "name": "Nils Probst-Erfunden",
+    "shifts": 1
+   },
+   {
+    "external": false,
+    "membership": 14314,
+    "minutes": 240,
+    "name": "Oskar Vorlagenberg",
+    "shifts": 1
+   },
+   {
+    "external": false,
+    "membership": 14312,
+    "minutes": 240,
+    "name": "Paul Beispielhoff",
+    "shifts": 1
+   },
+   {
+    "external": false,
+    "membership": 14310,
+    "minutes": 240,
+    "name": "Robert Exemplarius",
+    "shifts": 1
+   },
+   {
+    "external": false,
+    "membership": 14315,
+    "minutes": 240,
+    "name": "Sven Exemplarius",
+    "shifts": 1
+   },
+   {
+    "external": false,
+    "membership": 14317,
+    "minutes": 240,
+    "name": "Sven Musterkötter",
+    "shifts": 1
+   },
+   {
+    "external": false,
+    "membership": 14313,
+    "minutes": 240,
+    "name": "Theresa Musterkötter",
+    "shifts": 1
+   },
+   {
+    "external": false,
+    "membership": 14316,
+    "minutes": 240,
+    "name": "Timo Probandt",
     "shifts": 1
    }
   ],
@@ -199,7 +496,7 @@ export const liste: (HelperPlan[])[] = [
    "event": null,
    "event_starts_at": null,
    "event_title": "",
-   "id": 223,
+   "id": 226,
    "max_shifts": 2,
    "needed": 4,
    "open": 3,
@@ -217,7 +514,7 @@ export const liste: (HelperPlan[])[] = [
    "event": null,
    "event_starts_at": null,
    "event_title": "",
-   "id": 222,
+   "id": 225,
    "max_shifts": 2,
    "needed": 6,
    "open": 5,
@@ -232,10 +529,10 @@ export const liste: (HelperPlan[])[] = [
    "can_callout": true,
    "can_edit": true,
    "cancel_days": 2,
-   "event": 2849,
+   "event": 1969,
    "event_starts_at": "2027-05-23T10:00:00Z",
    "event_title": "Biwak",
-   "id": 221,
+   "id": 224,
    "max_shifts": null,
    "needed": 0,
    "open": 0,
@@ -245,6 +542,42 @@ export const liste: (HelperPlan[])[] = [
    "status": "draft",
    "title": "Thekendienst",
    "version": 1
+  },
+  {
+   "can_callout": true,
+   "can_edit": true,
+   "cancel_days": 2,
+   "event": 1982,
+   "event_starts_at": "2026-10-30T08:00:00Z",
+   "event_title": "Arbeitseinsatz Schützenhaus",
+   "id": 223,
+   "max_shifts": null,
+   "needed": 12,
+   "open": 0,
+   "remind_days": 1,
+   "show_names": true,
+   "signup": "assign",
+   "status": "closed",
+   "title": "Arbeitseinsatz Schützenhaus",
+   "version": 1
+  },
+  {
+   "can_callout": true,
+   "can_edit": true,
+   "cancel_days": 2,
+   "event": 1965,
+   "event_starts_at": "2027-07-10T22:00:00Z",
+   "event_title": "Schützenfest",
+   "id": 222,
+   "max_shifts": 3,
+   "needed": 33,
+   "open": 18,
+   "remind_days": 1,
+   "show_names": true,
+   "signup": "self",
+   "status": "published",
+   "title": "Helfer Schützenfest",
+   "version": 1
   }
  ]
 ]
@@ -253,52 +586,52 @@ export const mitglieder: (PickedMember[])[] = [
  [
   {
    "first_name": "Anke",
-   "id": 37420,
+   "id": 14381,
    "last_name": "Annahmer"
   },
   {
    "first_name": "Carsten",
-   "id": 37506,
+   "id": 14467,
    "last_name": "Annahmer"
   },
   {
    "first_name": "Dennis",
-   "id": 37375,
+   "id": 14336,
    "last_name": "Annahmer"
   },
   {
    "first_name": "Emil",
-   "id": 37325,
+   "id": 14286,
    "last_name": "Annahmer"
   },
   {
    "first_name": "Hannes",
-   "id": 37410,
+   "id": 14371,
    "last_name": "Annahmer"
   },
   {
    "first_name": "Jakob",
-   "id": 37329,
+   "id": 14290,
    "last_name": "Annahmer"
   },
   {
    "first_name": "Kurt",
-   "id": 37429,
+   "id": 14390,
    "last_name": "Annahmer"
   },
   {
    "first_name": "Nils",
-   "id": 37384,
+   "id": 14345,
    "last_name": "Annahmer"
   },
   {
    "first_name": "Theresa",
-   "id": 37332,
+   "id": 14293,
    "last_name": "Annahmer"
   },
   {
    "first_name": "Ulrich",
-   "id": 37358,
+   "id": 14319,
    "last_name": "Annahmer"
   }
  ]
@@ -312,12 +645,12 @@ export const plan: (HelperPlan)[] = [
   "duties": [
    {
     "description": "",
-    "id": 112,
+    "id": 433,
     "location": "",
     "min_age": null,
     "name": "Ausschank",
     "position": 0,
-    "qualification": 3,
+    "qualification": 314,
     "qualification_name": "Hygieneschulung",
     "shifts": [
      {
@@ -325,8 +658,8 @@ export const plan: (HelperPlan)[] = [
        {
         "done": true,
         "external": false,
-        "id": 111,
-        "membership": 37420,
+        "id": 1777,
+        "membership": 14381,
         "name": "Anke Annahmer",
         "origin": "assigned",
         "phone": "",
@@ -335,20 +668,20 @@ export const plan: (HelperPlan)[] = [
         "status": "active"
        }
       ],
-      "ends_at": "2026-12-01T13:00:00Z",
-      "id": 221,
+      "ends_at": "2026-12-08T13:00:00Z",
+      "id": 863,
       "needed": 4,
       "note": "",
       "quotas": [
        {
         "count": 2,
-        "department": 3785,
+        "department": 1540,
         "filled": 0,
         "id": 3,
         "unit": "Batterie Donnerhall"
        }
       ],
-      "starts_at": "2026-12-01T09:00:00Z",
+      "starts_at": "2026-12-08T09:00:00Z",
       "taken": 1
      }
     ]
@@ -357,7 +690,7 @@ export const plan: (HelperPlan)[] = [
   "event": null,
   "event_starts_at": null,
   "event_title": "",
-  "id": 223,
+  "id": 226,
   "max_shifts": 2,
   "needed": 4,
   "note": "",
@@ -376,7 +709,7 @@ export const plan: (HelperPlan)[] = [
   "duties": [
    {
     "description": "",
-    "id": 111,
+    "id": 432,
     "location": "",
     "min_age": 16,
     "name": "Theke",
@@ -389,8 +722,8 @@ export const plan: (HelperPlan)[] = [
        {
         "done": null,
         "external": false,
-        "id": 110,
-        "membership": 37345,
+        "id": 1776,
+        "membership": 14306,
         "name": "Mia Erdachtberg",
         "origin": "self",
         "phone": "",
@@ -398,22 +731,22 @@ export const plan: (HelperPlan)[] = [
         "status": "active"
        }
       ],
-      "ends_at": "2026-12-22T17:00:00Z",
-      "id": 219,
+      "ends_at": "2026-12-29T17:00:00Z",
+      "id": 861,
       "needed": 3,
       "note": "",
       "quotas": [],
-      "starts_at": "2026-12-22T13:00:00Z",
+      "starts_at": "2026-12-29T13:00:00Z",
       "taken": 1
      },
      {
       "assignments": [],
-      "ends_at": "2026-12-22T21:00:00Z",
-      "id": 220,
+      "ends_at": "2026-12-29T21:00:00Z",
+      "id": 862,
       "needed": 3,
       "note": "",
       "quotas": [],
-      "starts_at": "2026-12-22T17:00:00Z",
+      "starts_at": "2026-12-29T17:00:00Z",
       "taken": 0
      }
     ]
@@ -422,7 +755,7 @@ export const plan: (HelperPlan)[] = [
   "event": null,
   "event_starts_at": null,
   "event_title": "",
-  "id": 222,
+  "id": 225,
   "max_shifts": 2,
   "needed": 6,
   "note": "",
@@ -439,10 +772,10 @@ export const plan: (HelperPlan)[] = [
   "can_edit": true,
   "cancel_days": 2,
   "duties": [],
-  "event": 2849,
+  "event": 1969,
   "event_starts_at": "2027-05-23T10:00:00Z",
   "event_title": "Biwak",
-  "id": 221,
+  "id": 224,
   "max_shifts": null,
   "needed": 0,
   "note": "",
@@ -459,47 +792,87 @@ export const plan: (HelperPlan)[] = [
 export const termine: (PlanEvent[])[] = [
  [
   {
-   "id": 2861,
-   "starts_at": "2026-11-08T18:30:00Z",
+   "id": 1981,
+   "starts_at": "2026-11-15T18:30:00Z",
    "title": "Vorstandssitzung"
   },
   {
-   "id": 2865,
-   "starts_at": "2026-11-12T18:00:00Z",
+   "id": 1985,
+   "starts_at": "2026-11-18T18:30:00Z",
+   "title": "LG 1 – SSV Beispielheim"
+  },
+  {
+   "id": 1993,
+   "starts_at": "2026-11-19T18:00:00Z",
    "title": "Jahreshauptversammlung"
   },
   {
-   "id": 2862,
-   "starts_at": "2026-12-22T18:00:00Z",
+   "id": 1986,
+   "starts_at": "2026-12-02T18:30:00Z",
+   "title": "Schützengilde Probstein – LG 1"
+  },
+  {
+   "id": 1995,
+   "starts_at": "2026-12-12T17:00:00Z",
+   "title": "SV Beispielhausen – LG J"
+  },
+  {
+   "id": 1987,
+   "starts_at": "2026-12-16T18:30:00Z",
+   "title": "LG 1 – SV Erfundenhausen"
+  },
+  {
+   "id": 1990,
+   "starts_at": "2026-12-29T18:00:00Z",
    "title": "Bezirksversammlung"
   },
   {
-   "id": 2866,
-   "starts_at": "2026-12-23T07:20:07.444951Z",
+   "id": 1994,
+   "starts_at": "2026-12-30T09:47:02.994318Z",
    "title": "Platzkonzert"
   },
   {
-   "id": 2864,
-   "starts_at": "2027-01-01T18:00:00Z",
+   "id": 1988,
+   "starts_at": "2026-12-30T18:30:00Z",
+   "title": "BSV Musterbach – LG 1"
+  },
+  {
+   "id": 1984,
+   "starts_at": "2027-01-08T09:00:00Z",
+   "title": "Bezirksschützenfest in Beispielheim"
+  },
+  {
+   "id": 1992,
+   "starts_at": "2027-01-08T18:00:00Z",
    "title": "Jahreshauptversammlung"
   },
   {
-   "id": 2846,
+   "id": 1989,
+   "starts_at": "2027-01-13T18:30:00Z",
+   "title": "LG 1 – Schützenbruderschaft Testdorf"
+  },
+  {
+   "id": 1983,
+   "starts_at": "2027-01-23T10:00:00Z",
+   "title": "Familienfest mit Kinderschützenfest"
+  },
+  {
+   "id": 1966,
    "starts_at": "2027-03-06T18:00:00Z",
    "title": "Generalversammlung"
   },
   {
-   "id": 2849,
+   "id": 1969,
    "starts_at": "2027-05-23T10:00:00Z",
    "title": "Biwak"
   },
   {
-   "id": 2847,
+   "id": 1967,
    "starts_at": "2027-06-20T12:00:00Z",
    "title": "Königsschießen"
   },
   {
-   "id": 2845,
+   "id": 1965,
    "starts_at": "2027-07-10T22:00:00Z",
    "title": "Schützenfest"
   }
