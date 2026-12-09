@@ -328,7 +328,13 @@ ausgegeben. Testzugänge: `plattform@hubiplan.test` (Plattform),
 „Schützenverein Musterstadt 1823 e.V.“ direkt unter der Plattform: sieben Korps, darunter
 Züge (das Tambourkorps ohne Züge), alle schaltbaren Module und Zusatzfunktionen an, mit
 erfundenen Daten für Mitglieder, Kasse, Beiträge, Termine, Würden, Wettbewerbe, Meldungen,
-Rundschreiben-Entwurf und Webseite mit Chronik (`demodaten/korps.py`). Wiederholbar;
+Rundschreiben-Entwurf und Webseite mit Chronik (`demodaten/korps.py`). Dazu kommen Daten für
+jedes später entstandene Modul (`demodaten/module.py`), etwa Anmeldungen, Helferdienste,
+Fahrgemeinschaften, Übungsbetrieb mit Gruppen und Proben, Spielplan mit Heimspielen,
+Punktekarten, Belegung, Verzehrkonto, Umfragen, Zuschüsse, Zuwendungen, Auslagen und ein
+Beitragslauf. So lässt sich auf dem Testserver jedes Modul mit Inhalt prüfen;
+`tests/test_demoverein_module.py` verlangt für jedes Modul Daten (außer den Anbindungen für KI
+und fremde Programme). Wiederholbar: Ein schon vorhandener Demoverein bekommt nur, was fehlt;
 die Pilotorganisationen und alle anderen Daten bleiben unverändert.
 
 ```bash

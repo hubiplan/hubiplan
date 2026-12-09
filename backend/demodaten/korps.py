@@ -274,6 +274,10 @@ def seed(password: str, reset: bool = False) -> dict:
     _teams(club)
     _meetings(club)
     _budget(club)
+    # Alle später entstandenen Module (eigene Datei, damit diese nicht weiter wächst)
+    from demodaten import module
+
+    module.seed(club)
     return {"club": club, "created": created["count"]}
 
 
