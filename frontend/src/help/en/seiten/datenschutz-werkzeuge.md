@@ -65,11 +65,11 @@ is filed with name, date and checksum and stays available for three years, the l
 If the details change afterwards, for example through a new module, **To do** asks for a new
 approval.
 
-Confidentiality: Everyone with a role in the club confirms the confidentiality pledge once. After
-the concept has been approved for the first time, the request appears under **To do**, the button is
-**Confirm pledge**. This works without the right to the data protection tools. On the **Measures and
-deletion plan** tab you see how many have confirmed and switch the pledge off per role, for example
-for roles without access to personal data.
+Confidentiality: Everyone with a role in the club confirms the confidentiality pledge once.
+After the concept has been approved for the first time, the request appears under **To do**, the
+button is **Confirm pledge**. This works without the right to the data protection tools. On the
+**Measures and deletion plan** tab you see how many have confirmed and switch the pledge off per
+role, for example for roles without access to personal data.
 
 ## Processors and data breaches
 
