@@ -1095,6 +1095,25 @@ body:has(.app-shell) {
   display: none;
 }
 
+/* Lange Einträge (z. B. „Zuwendungsbestätigung“) brechen mit Silbentrennung um, statt über den
+   rechten Rand und die Fläche beim Darüberfahren hinauszulaufen; Flex-Kinder dürfen dafür
+   schmaler werden als ihr längstes Wort. */
+.sidebar-link,
+.sidebar-sublink,
+.sidebar-group-link,
+.sidebar-group-toggle,
+.sidebar-group-label,
+.sidebar-sub-heading,
+.sidebar-link > span,
+.sidebar-group-toggle > span {
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.sidebar-group-caret {
+  flex: none;
+}
+
 /* Desktop: Seitenleiste bleibt beim Scrollen stehen, unter der festen Kopfzeile; ist das Menü
    länger als der Bildschirm, scrollt es für sich (Design „Frisch“ D3). Layout misst die Höhe
    der Kopfzeile in --topbar-height. */
