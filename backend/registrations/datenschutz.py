@@ -22,6 +22,7 @@ ACTIVITIES = (
         gettext_noop("Name, Kontaktdaten, Antworten auf Fragen, Zahlung, Einlass"),
         NOBODY,
         gettext_noop("Nach der Veranstaltung und dem Zahlungsnachweis wie Belege"),
+        jobs=("anmeldungen-aufraeumen", "loeschfrist"),
     ),
 )
 

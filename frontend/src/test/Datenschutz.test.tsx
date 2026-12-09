@@ -42,6 +42,45 @@ const breach = {
   version: 1,
 }
 
+const concept = {
+  measures: {
+    operator: [{ label: 'Verschlüsselte Übertragung', value: 'HTTPS', state: 'ok' }],
+    club: [
+      {
+        label: 'Zwei-Faktor-Anmeldung',
+        value: 'Pflicht für jede Rolle; eingerichtet bei 1 von 3',
+        state: 'hint',
+      },
+    ],
+    text: 'Ausdrucke im verschlossenen Schrank',
+  },
+  deletion: [
+    {
+      key: 'members',
+      id: null,
+      title: 'Mitgliederverwaltung',
+      retention: '36 Monate nach Austritt',
+      automatic: true,
+      jobs: [{ name: 'loeschfrist', last_success_at: '2099-01-10T03:00:00Z', overdue: false }],
+    },
+    {
+      key: '',
+      id: 9,
+      title: 'Eigene Tätigkeit',
+      retention: 'nach Zweck',
+      automatic: false,
+      jobs: [],
+    },
+  ],
+  rights: {
+    areas: [{ id: 'members', label: 'Mitglieder' }],
+    roles: [
+      { id: 1, name: 'Vorsitz', holders: 1, levels: { members: 'edit' } },
+      { id: 2, name: 'Kassierer', holders: 2, levels: {} },
+    ],
+  },
+}
+
 function show(permissions: string[], path = '/dsgvo') {
   const edit = permissions.includes('privacy.edit')
   const overview = {
@@ -97,6 +136,7 @@ function show(permissions: string[], path = '/dsgvo') {
       status: 201,
       body: { ...breach, id: 6, ...JSON.parse(String(init?.body ?? '{}')) },
     }),
+    'GET /api/orgs/7/privacy/concept/': () => ({ status: 200, body: concept }),
     'PATCH /api/orgs/7/privacy/breaches/5/': () => ({
       status: 200,
       body: { ...breach, status: 'closed', closed_at: '2099-01-11T08:00:00Z', version: 2 },
@@ -178,5 +218,18 @@ describe('Datenschutz-Werkzeuge', () => {
     await screen.findByText('Liste an falschen Verteiler')
     expect(screen.queryByRole('button', { name: 'Datenpanne erfassen' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Löschen' })).not.toBeInTheDocument()
+  })
+
+  it('zeigt Maßnahmen, Löschkonzept und Berechtigungen', async () => {
+    show(['privacy.view'], '/dsgvo/konzept')
+    expect(await screen.findByText(/eingerichtet bei 1 von 3/)).toBeInTheDocument()
+    expect(screen.getByText('bitte prüfen')).toBeInTheDocument()
+    expect(screen.getByText('Ausdrucke im verschlossenen Schrank')).toBeInTheDocument()
+    const deletion = screen.getByRole('table', { name: 'Löschkonzept' })
+    expect(within(deletion).getByText(/automatisch, zuletzt/)).toBeInTheDocument()
+    expect(within(deletion).getByText('von Hand')).toBeInTheDocument()
+    const rights = screen.getByRole('table', { name: 'Berechtigungen' })
+    expect(within(rights).getByText('bearbeiten')).toBeInTheDocument()
+    expect(within(rights).getByText('2 Inhaber')).toBeInTheDocument()
   })
 })

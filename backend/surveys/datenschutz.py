@@ -24,6 +24,7 @@ ACTIVITIES = (
         gettext_noop(
             "Antworten nach der eingestellten Frist gelöscht, das Ergebnis bleibt als Zahl"
         ),
+        jobs=("umfragen-stuendlich", "loeschfrist"),
     ),
 )
 

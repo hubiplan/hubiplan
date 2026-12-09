@@ -26,6 +26,7 @@ ACTIVITIES = (
         gettext_noop("Name, Anwesenheit; Schießtermine mit Disziplin, Waffenart und Kaliber"),
         gettext_noop("Schießsportverband und Waffenbehörde (Bestätigung auf Antrag)"),
         gettext_noop("nach zehn Jahren gelöscht, mit den Mitgliedsdaten früher"),
+        jobs=("training-aufraeumen", "loeschfrist"),
     ),
     Activity(
         270,
@@ -38,6 +39,7 @@ ACTIVITIES = (
         gettext_noop("Name, Karte, Stempel, Guthaben, Zahlung"),
         NOBODY,
         gettext_noop("Mit den Mitgliedsdaten gelöscht; verkaufte Karten als Rechnung wie Belege"),
+        jobs=("loeschfrist",),
     ),
     Activity(
         300,
@@ -55,6 +57,7 @@ ACTIVITIES = (
         ),
         gettext_noop("Waffenbehörde (Bestätigung auf Antrag des Mitglieds)"),
         gettext_noop("Schießbuch nach zehn Jahren gelöscht, mit den Mitgliedsdaten früher"),
+        jobs=("training-aufraeumen", "loeschfrist"),
     ),
 )
 

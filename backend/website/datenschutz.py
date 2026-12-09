@@ -27,6 +27,7 @@ ACTIVITIES = (
         ),
         gettext_noop("Öffentlichkeit (nur veröffentlichte Inhalte)"),
         gettext_noop("Bis zum Widerruf bzw. Widerspruch; Kontaktformular nach 7 Tagen geleert"),
+        jobs=("webseite-nachrichten-aufraeumen",),
     ),
     Activity(
         340,

@@ -14,7 +14,7 @@ from rest_framework.views import APIView
 from audit.log import record
 from core import datenschutz
 
-from . import access, report, services
+from . import access, konzept, report, services
 from .models import DataBreach, PrivacySettings, ProcessingActivity
 
 MAX_ACTIVITIES = 100
@@ -140,6 +140,28 @@ class OverviewView(Base):
                 "open_breaches": [breach_data(b, now) for b in services.open_breaches(self.org)],
                 "can_edit": self.scope.can_edit,
                 "can_partners": "partners.view" in self.scope.permissions,
+            }
+        )
+
+
+class ConceptView(Base):
+    """GET Bausteine des Datenschutzkonzepts: gemessene Maßnahmen (Betreiber und Verein),
+    Löschkonzept mit dem letzten Lauf der Löschjobs, Rechte je Rolle."""
+
+    def get(self, request, **kwargs):
+        settings = services.settings_for(self.org)
+        rows = services.activities(self.org, settings, with_hidden=False)
+        jobs = konzept.jobs_status()
+        by_key = {a.key: a for a in datenschutz.activities()}
+        return Response(
+            {
+                "measures": {
+                    "operator": konzept.operator_measures(jobs),
+                    "club": konzept.club_measures(self.org),
+                    "text": settings.toms,
+                },
+                "deletion": konzept.deletion_plan(rows, by_key, jobs),
+                "rights": konzept.rights_matrix(self.org),
             }
         )
 

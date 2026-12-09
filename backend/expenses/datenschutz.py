@@ -24,6 +24,7 @@ ACTIVITIES = (
         gettext_noop(
             "Ausgezahlt wie Belege und Bücher; abgelehnt: Belege und Bankverbindung nach 6 Monaten"
         ),
+        jobs=("auslagen-aufraeumen",),
     ),
 )
 

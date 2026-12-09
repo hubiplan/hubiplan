@@ -29,6 +29,7 @@ ACTIVITIES = (
             "Freigaben enden nach 30 Tagen, ungenutzt nach 14; beim Anbieter nach dessen "
             "Bedingungen"
         ),
+        jobs=("ki-erneuerungen-aufraeumen",),
     ),
 )
 

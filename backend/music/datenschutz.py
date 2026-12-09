@@ -22,6 +22,7 @@ ACTIVITIES = (
         gettext_noop("Name, Besetzung, Gage, Auszahlung, Kontakt des Veranstalters"),
         gettext_noop("Veranstalter des Auftritts; Kreditinstitut des Vereins bei Auszahlungen"),
         gettext_noop("Abrechnung und Auszahlung wie Belege; Mitwirkende mit den Mitgliedsdaten"),
+        jobs=("loeschfrist",),
     ),
     Activity(
         320,
@@ -34,6 +35,7 @@ ACTIVITIES = (
         gettext_noop("Name, Kontakt, Instrument, Abwesenheiten, ausgegebene Noten und Instrumente"),
         NOBODY,
         gettext_noop("Name und Kontakt der Musiker mit den Mitgliedsdaten geleert"),
+        jobs=("loeschfrist",),
     ),
 )
 

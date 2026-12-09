@@ -34,6 +34,7 @@ ACTIVITIES = (
         gettext_noop(
             "Abrufprotokoll 90 Tage; beim Empfänger nach dessen Vertrag oder Rechtsgrundlage"
         ),
+        jobs=("api-protokoll-aufraeumen",),
     ),
 )
 

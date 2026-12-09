@@ -22,6 +22,7 @@ ACTIVITIES = (
         gettext_noop("Name, Mannschaft, Aufgabe, Angaben der Ausschreibung"),
         gettext_noop("Veranstalter, an die gemeldet wird"),
         gettext_noop("Nach einem Jahr auf Name, Mannschaft und Aufgabe gekürzt"),
+        jobs=("meldungen-kuerzen",),
     ),
 )
 

@@ -2,7 +2,7 @@
 key: page.dsgvo
 titel: Data protection tools
 rechte: [privacy.view, privacy.edit]
-routen: [/dsgvo, /dsgvo/auftragsverarbeiter, /dsgvo/datenpannen]
+routen: [/dsgvo, /dsgvo/konzept, /dsgvo/auftragsverarbeiter, /dsgvo/datenpannen]
 stichworte:
   [
     GDPR,
@@ -17,6 +17,8 @@ stichworte:
     Reporting obligation,
     Supervisory authority,
     TOM,
+    Deletion plan,
+    Permissions,
     Third country,
     Recipients,
   ]
@@ -45,6 +47,12 @@ Controller and measures: Name, address and representatives come from the legal n
 data protection officer if there is one, and who runs the server. The technical and
 organisational measures are prefilled with what HUBIplan itself provides; add what the club does
 beyond that.
+
+Measures and deletion plan: The **Measures and deletion plan** tab shows what HUBIplan can measure
+itself: encryption, backups, virus scanning, whether the erasure runs are on schedule and, for the
+club, how many accounts with a role have set up two-factor sign-in. Weak points are marked
+“please check”. The deletion plan lists the period for each activity and, where HUBIplan erases by
+itself, the last successful run. Below it you see which role may view or edit which area.
 
 Processors: This lists all business partners with the role **Processor** and whether a valid
 **Data processing agreement** is on file. You maintain partners and agreements under

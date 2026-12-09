@@ -24,6 +24,7 @@ ACTIVITIES = (
         gettext_noop(
             "Keine feste Frist für Ausleihen; gelöschtes Material nach 30 Tagen endgültig entfernt"
         ),
+        jobs=("materials-purge",),
     ),
 )
 

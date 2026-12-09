@@ -22,6 +22,7 @@ ACTIVITIES = (
         gettext_noop("Name, Telefon, Schicht"),
         NOBODY,
         gettext_noop("Name und Telefon mit den Mitgliedsdaten gelöscht"),
+        jobs=("loeschfrist",),
     ),
     Activity(
         230,

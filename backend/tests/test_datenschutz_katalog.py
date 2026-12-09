@@ -115,3 +115,11 @@ def test_datenschutzhinweise_nennen_angebundene_dienste(orgs):
     text = unit_privacy(org)
     assert "Stripe (Online-Bezahlung), Sitz Irland" in text
     assert "Art. 44 ff. DSGVO" in text
+
+
+def test_loeschjobs_stehen_im_zeitplan():
+    from django.conf import settings
+
+    for a in datenschutz.activities():
+        for name in a.jobs:
+            assert name in settings.CELERY_BEAT_SCHEDULE, (a.key, name)

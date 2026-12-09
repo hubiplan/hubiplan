@@ -22,6 +22,7 @@ ACTIVITIES = (
         gettext_noop("Name, Striche mit Datum, Abrechnung"),
         NOBODY,
         gettext_noop("Striche mit den Mitgliedsdaten gelöscht; Rechnungen wie Belege"),
+        jobs=("loeschfrist",),
     ),
 )
 

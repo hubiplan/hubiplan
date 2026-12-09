@@ -22,6 +22,7 @@ ACTIVITIES = (
         gettext_noop("Anmelde-E-Mail, Passkeys, Zwei-Faktor-Daten, Geräte, Anmeldezeitpunkte"),
         gettext_noop("Betreiber der HUBIplan-Instanz (Hosting)"),
         gettext_noop("90 Tage nach Ende des letzten Zugangs gelöscht; Geräte nach 180 Tagen"),
+        jobs=("konten-aufraeumen", "geraete-aufraeumen", "anmeldelinks-aufraeumen"),
     ),
 )
 

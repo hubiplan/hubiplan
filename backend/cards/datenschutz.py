@@ -25,6 +25,7 @@ ACTIVITIES = (
         gettext_noop(
             "Nach dem Löschen der Mitgliedsdaten ungültig; die Prüfseite zeigt dann nichts mehr"
         ),
+        jobs=("loeschfrist",),
     ),
 )
 

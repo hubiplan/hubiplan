@@ -25,6 +25,7 @@ ACTIVITIES = (
             "Gelöschte Aufgaben nach 30 Tagen endgültig entfernt; persönliche Aufgaben mit "
             "dem Benutzerkonto"
         ),
+        jobs=("todos-purge", "todos-completed"),
     ),
 )
 

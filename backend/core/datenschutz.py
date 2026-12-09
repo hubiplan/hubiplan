@@ -26,7 +26,9 @@ NOBODY = gettext_noop("keine Weitergabe außerhalb des Vereins")
 @dataclass(frozen=True)
 class Activity:
     """Verarbeitungstätigkeit nach Art. 30 Abs. 1 DSGVO. ``module`` leer: gilt für jeden
-    Verein. ``order``: Platz im Verzeichnis."""
+    Verein. ``order``: Platz im Verzeichnis. ``jobs``: Einträge im Zeitplan
+    (``CELERY_BEAT_SCHEDULE``), die diese Daten löschen; das Löschkonzept zeigt ihren letzten
+    Lauf."""
 
     order: int
     key: str
@@ -38,6 +40,7 @@ class Activity:
     categories: str
     recipients: str
     retention: str
+    jobs: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

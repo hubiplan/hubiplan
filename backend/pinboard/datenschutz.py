@@ -24,6 +24,7 @@ ACTIVITIES = (
         gettext_noop(
             "30 Tage nach dem Ende der Anzeige gelöscht, Beiträge ohne Ende nach einem Jahr"
         ),
+        jobs=("pinnwand-aufraeumen",),
     ),
 )
 

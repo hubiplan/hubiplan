@@ -22,6 +22,7 @@ ACTIVITIES = (
         gettext_noop("Name, Rückmeldung, Bemerkung"),
         NOBODY,
         gettext_noop("Bemerkungen mit den Mitgliedsdaten gelöscht"),
+        jobs=("loeschfrist",),
     ),
     Activity(
         240,
@@ -34,6 +35,7 @@ ACTIVITIES = (
         gettext_noop("Name, freie Plätze, Treffpunkt und Abfahrt, Mitfahrende, Gesuche"),
         gettext_noop("Mitglieder, die den Termin sehen"),
         gettext_noop("Mit den Mitgliedsdaten gelöscht"),
+        jobs=("loeschfrist",),
     ),
 )
 

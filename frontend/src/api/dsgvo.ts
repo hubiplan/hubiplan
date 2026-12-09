@@ -112,3 +112,33 @@ export const dsgvoApi = {
   removeBreach: (base: string, id: number) => api.del(`${base}breaches/${id}/`),
   breachPdfUrl: (base: string, id: number) => `${base}breaches/${id}/?als=pdf`,
 }
+
+export type MeasureState = 'ok' | 'hint' | 'info'
+
+export interface Measure {
+  label: string
+  value: string
+  state: MeasureState
+}
+
+export interface DeletionRow {
+  key: string
+  id: number | null
+  title: string
+  retention: string
+  automatic: boolean
+  jobs: { name: string; last_success_at: string | null; overdue: boolean }[]
+}
+
+export interface PrivacyConcept {
+  measures: { operator: Measure[]; club: Measure[]; text: string }
+  deletion: DeletionRow[]
+  rights: {
+    areas: { id: string; label: string }[]
+    roles: { id: number; name: string; holders: number; levels: Record<string, 'view' | 'edit'> }[]
+  }
+}
+
+export const conceptApi = {
+  concept: (base: string) => api.get<PrivacyConcept>(`${base}concept/`),
+}

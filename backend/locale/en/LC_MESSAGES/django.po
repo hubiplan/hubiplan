@@ -20385,3 +20385,93 @@ msgstr "{name} (based in {seat}; privacy information: {url})"
 
 msgid "{name} (Sitz {seat})"
 msgstr "{name} (based in {seat})"
+
+msgid "Hochgeladene Dateien werden auf Schadsoftware geprüft"
+msgstr "Uploaded files are checked for malware"
+
+msgid "Verschlüsselte Übertragung"
+msgstr "Encrypted transfer"
+
+msgid "Trennung der Vereine"
+msgstr "Separation of clubs"
+
+msgid "Zeilenschutz in der Datenbank (jede Abfrage nur für den eigenen Verein)"
+msgstr "Row-level security in the database (every query only for the own club)"
+
+msgid "Verschlüsselte Speicherung"
+msgstr "Encrypted storage"
+
+msgid "Hintergrundaufgaben (Löschläufe, Prüfungen)"
+msgstr "Background jobs (erasure runs, checks)"
+
+msgid "Änderungen mit Bearbeiter und Zeitpunkt, als prüfbare Kette gespeichert"
+msgstr "Changes with editor and time, stored as a verifiable chain"
+
+msgid "Zugang nur mit persönlichem Konto"
+msgstr "Access only with a personal account"
+
+msgid "Zwei-Faktor-Anmeldung"
+msgstr "Two-factor sign-in"
+
+msgid "Rechte je Rolle"
+msgstr "Permissions per role"
+
+msgid "Löschfrist für ehemalige Mitglieder"
+msgstr "Erasure period for former members"
+
+msgid "HTTPS"
+msgstr "HTTPS"
+
+msgid "Adresse ohne HTTPS"
+msgstr "Address without HTTPS"
+
+msgid "Virenprüfung"
+msgstr "Virus scan"
+
+msgid "nicht eingerichtet"
+msgstr "not set up"
+
+msgid "Letzte vollständige Sicherung {date}; aufbewahrt {days} Tage"
+msgstr "Last full backup {date}; kept for {days} days"
+
+msgid "Sicherung"
+msgstr "Backup"
+
+msgid "alle laufen nach Plan"
+msgstr "all running on schedule"
+
+msgid "Freigabe hochgeladener Mitgliederfotos"
+msgstr "Approval of uploaded member photos"
+
+msgid "Besonders schützenswerte Felder und Dateien verschlüsselt; Schlüssel {where}"
+msgstr "Particularly sensitive fields and files encrypted; key {where}"
+
+msgid "{n} Konten mit einer Rolle"
+msgstr "{n} accounts with a role"
+
+msgid "Pflicht für jede Rolle; eingerichtet bei {m} von {n}"
+msgstr "Required for every role; set up by {m} of {n}"
+
+msgid "{n} Rollen, Rechte je Bereich (kein Zugriff, lesen, bearbeiten)"
+msgstr "{n} roles, permissions per area (no access, view, edit)"
+
+msgid "{months} Monate nach dem Ende der Mitgliedschaft"
+msgstr "{months} months after the membership ends"
+
+msgid "eingeschaltet"
+msgstr "on"
+
+msgid "ausgeschaltet"
+msgstr "off"
+
+msgid "in einem externen Schlüsselspeicher"
+msgstr "in an external key store"
+
+msgid "als Datei auf demselben Server"
+msgstr "as a file on the same server"
+
+msgid "Kein Stand der Sicherung gemeldet; aufbewahrt {days} Tage"
+msgstr "No backup status reported; kept for {days} days"
+
+msgid "überfällig: {names}"
+msgstr "overdue: {names}"

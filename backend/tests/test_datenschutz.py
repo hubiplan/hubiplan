@@ -217,3 +217,22 @@ def test_datenpanne_frist_und_abschluss(setup, api):
     assert s["kasse"].post(base, {"title": "x"}, content_type=JSON).status_code == 403
     assert len(ok(s["kasse"].get(base))["items"]) == 2
     ok(s["chef"].delete(f"{base}{low['id']}/"), 204)
+
+
+def test_bausteine_des_konzepts(setup):
+    """Stufe 3: gemessene Maßnahmen, Löschkonzept mit Löschläufen, Rechte je Rolle."""
+    s = setup
+    data = ok(s["chef"].get(f"{s['base']}concept/"))
+    labels = [m["label"] for m in data["measures"]["operator"]]
+    assert "Verschlüsselte Übertragung" in labels and "Sicherung" in labels
+    zwei = next(m for m in data["measures"]["club"] if m["label"] == "Zwei-Faktor-Anmeldung")
+    assert "bei 0 von 3" in zwei["value"] and zwei["state"] == "hint"
+    plan = {d["key"]: d for d in data["deletion"]}
+    assert plan["members"]["automatic"] is True
+    assert "loeschfrist" in [j["name"] for j in plan["members"]["jobs"]]
+    roles = {r["name"]: r for r in data["rights"]["roles"]}
+    assert roles["Vorsitz"]["holders"] == 1
+    assert roles["Vorsitz"]["levels"].get("privacy") == "edit"
+    assert roles["Kassierer"]["levels"].get("privacy") == "view"
+    # Nur mit Leserecht
+    assert s["fremd"].get(f"{s['base']}concept/").status_code in (403, 404)

@@ -25,6 +25,7 @@ ACTIVITIES = (
             "Bemerkungen zu Zu- und Absagen nach Saisonende gelöscht; mit den Mitgliedsdaten "
             "entfernt"
         ),
+        jobs=("spiele-bemerkungen-loeschen", "loeschfrist"),
     ),
 )
 

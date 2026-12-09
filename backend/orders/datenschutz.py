@@ -25,6 +25,7 @@ ACTIVITIES = (
             "Zwei Jahre nach der Bestellfrist gelöscht, mit den Mitgliedsdaten früher; "
             "Rechnungen wie Belege"
         ),
+        jobs=("bestellungen-aufraeumen", "loeschfrist"),
     ),
 )
 

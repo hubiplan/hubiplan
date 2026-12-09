@@ -24,6 +24,7 @@ ACTIVITIES = (
         gettext_noop(
             "Angaben nach der Antragsfrist entfernt, das PDF mit den Mitgliedsdaten gelöscht"
         ),
+        jobs=("mitgliedsantraege-aufraeumen", "loeschfrist"),
     ),
 )
 

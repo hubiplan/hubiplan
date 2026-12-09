@@ -25,6 +25,7 @@ ACTIVITIES = (
             "Mailtexte im Postausgang nach {outbox_days} Tagen geleert; Empfängerdaten mit den "
             "Mitgliedsdaten gelöscht"
         ),
+        jobs=("postausgang-aufraeumen", "verteiler-eingaenge-aufraeumen", "loeschfrist"),
     ),
 )
 

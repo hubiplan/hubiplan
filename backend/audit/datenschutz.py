@@ -25,6 +25,7 @@ ACTIVITIES = (
             "Inhalte zu einer Person mit deren Löschung geleert; Sicherungen nach {backup_days} "
             "Tagen"
         ),
+        jobs=("rueckgaengig-aufraeumen", "loeschfrist"),
     ),
 )
 

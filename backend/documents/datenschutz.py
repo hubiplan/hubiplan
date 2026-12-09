@@ -22,6 +22,7 @@ ACTIVITIES = (
         gettext_noop("Inhalt der abgelegten Dateien"),
         gettext_noop("Personen und Rollen, für die ein Ordner freigegeben ist"),
         gettext_noop("Keine feste Frist; der Papierkorb wird nach 30 Tagen geleert"),
+        jobs=("dokumente-aufraeumen",),
     ),
 )
 

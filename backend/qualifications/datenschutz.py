@@ -22,6 +22,7 @@ ACTIVITIES = (
         gettext_noop("Art der Qualifikation, Gültigkeit, Nachweis"),
         gettext_noop("Verband bei Zuschussanträgen"),
         gettext_noop("Mit den Mitgliedsdaten gelöscht"),
+        jobs=("loeschfrist",),
     ),
 )
 

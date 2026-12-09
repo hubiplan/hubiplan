@@ -18,6 +18,7 @@ import { NoAccessPage } from '../NoticePages.tsx'
 import { TextArea } from '../settings/TextArea.tsx'
 import './dsgvo.css'
 import { ROOT } from './dsgvoHelpers.ts'
+import { ConceptArea } from './ConceptArea.tsx'
 import { RegisterArea } from './RegisterArea.tsx'
 
 /** Wert für ein datetime-local-Feld in der Zeitzone des Browsers */
@@ -51,11 +52,13 @@ export function DsgvoPage() {
       <Tabs
         items={[
           { to: ROOT, label: t('Verzeichnis') },
+          { to: `${ROOT}/konzept`, label: t('Maßnahmen und Löschkonzept') },
           { to: `${ROOT}/auftragsverarbeiter`, label: t('Auftragsverarbeiter') },
           { to: `${ROOT}/datenpannen`, label: t('Datenpannen') },
         ]}
       />
       <Routes>
+        <Route path="konzept" element={<ConceptArea base={base} />} />
         <Route path="auftragsverarbeiter" element={<ProcessorsArea base={base} />} />
         <Route path="datenpannen" element={<BreachesArea base={base} />} />
         <Route path="*" element={<RegisterArea base={base} />} />

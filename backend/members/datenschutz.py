@@ -31,6 +31,7 @@ ACTIVITIES = (
             "Nach Ende der Mitgliedschaft und Ablauf der Löschfrist ({months} Monate) gelöscht; "
             "Name, Geburtsjahr und Mitgliedszeiten bleiben für die Vereinsgeschichte"
         ),
+        jobs=("loeschfrist",),
     ),
     Activity(
         220,
