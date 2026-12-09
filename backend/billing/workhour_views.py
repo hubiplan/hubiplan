@@ -8,28 +8,41 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers
+from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.api_base import OrgScopedMixin
+from access.catalog import MEMBERS_EDIT, MEMBERS_VIEW
 from access.modules import module_on
 from members.models import MemberType
 from organizations.models import Organization
 
 from . import services, workhours
 from .models import WorkHourRule
-from .views import BillingMixin
 
 
 def _num(value: Decimal | None) -> str | None:
     return None if value is None else f"{value:.2f}"
 
 
-class WorkHoursView(BillingMixin, APIView):
+class WorkHoursMixin(OrgScopedMixin):
+    """Modul „Arbeitsstunden“ bei den Mitgliedern: Rechte der Mitgliederverwaltung."""
+
+    read_permission = MEMBERS_VIEW
+    write_permission = MEMBERS_EDIT
+    allowed_org_types = (Organization.Type.CLUB,)
+
+    def initial(self, request, *args, **kwargs):
+        super().initial(request, *args, **kwargs)
+        if not module_on(self.org, "workhours"):
+            raise NotFound(gettext("Arbeitsstunden sind hier nicht eingeschaltet."))
+
+
+class WorkHoursView(WorkHoursMixin, APIView):
     """GET Einstellung; PUT {min_age, max_age, rows: [{member_type, hours, rate}]}.
 
     Leere Stunden heißen: keine Pflichtstunden für diese Mitgliedsart."""
-
-    allowed_org_types = (Organization.Type.CLUB,)
 
     def data(self) -> dict:
         cfg = services.settings_for(self.org)
@@ -37,6 +50,7 @@ class WorkHoursView(BillingMixin, APIView):
         year = self.org.fiscal_year_of(timezone.localdate())
         return {
             "helpers_on": module_on(self.org, "helpers"),
+            "billing_on": module_on(self.org, "billing"),
             "min_age": cfg.work_min_age,
             "max_age": cfg.work_max_age,
             "years": [
@@ -110,10 +124,8 @@ class WorkHoursView(BillingMixin, APIView):
         return Response(self.data())
 
 
-class WorkHoursBalanceView(BillingMixin, APIView):
+class WorkHoursBalanceView(WorkHoursMixin, APIView):
     """Stand je Mitglied für ein Geschäftsjahr: Soll, geleistet, fehlend, Ersatzbeitrag."""
-
-    allowed_org_types = (Organization.Type.CLUB,)
 
     def get(self, request, org_id: int):
         raw = str(request.query_params.get("jahr") or "")

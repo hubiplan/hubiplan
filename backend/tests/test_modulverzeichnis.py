@@ -76,12 +76,18 @@ def test_aeltere_exportdateien_verlieren_nichts():
     from access.modules import upgrade_modules
 
     old = upgrade_modules(["members", "entries", "material"], 1, org_type="club")
-    assert {"todos", "docs", "circulars", "calls", "bookings"} <= old
+    assert {"todos", "docs", "circulars", "entries", "bookings"} <= old
+    assert "calls" not in old
     assert "cards" not in old and "honors" not in old
     assert "awards" in old
     assert "honors" in upgrade_modules(["members"], 1, org_type="club", has_honors=True)
     assert "social" in upgrade_modules(["website"], 1, org_type="club", has_social=True)
     assert upgrade_modules(["members"], 2, org_type="club") == {"members"}
+    # Fassung 7: Ausschreibungen gehören zu „Ausschreibungen und Meldungen“, Arbeitsstunden
+    # sind ein eigenes Modul
+    assert upgrade_modules(["calls"], 6) == {"entries"}
+    assert "workhours" in upgrade_modules(["members"], 6, has_work_hours=True)
+    assert upgrade_modules(["members"], 7, has_work_hours=True) == {"members"}
 
 
 @pytest.mark.django_db

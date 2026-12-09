@@ -107,6 +107,9 @@ export function setupTabs(org: OrgSummary): NavItem[] {
     { to: '/mitglieder/einrichtung/zusatzfelder', label: t('Zusatzfelder') },
     ...(club ? [{ to: '/mitglieder/einrichtung/antrag', label: t('Online-Antrag') }] : []),
     ...(awards ? [{ to: '/mitglieder/einrichtung/jubilaeen', label: t('Jubiläen & Dauer') }] : []),
+    ...(club && org.modules.includes('workhours')
+      ? [{ to: '/mitglieder/einrichtung/arbeitsstunden', label: t('Arbeitsstunden') }]
+      : []),
     ...(club
       ? [{ to: '/mitglieder/einrichtung/mitgliederbereich', label: t('Mitgliederbereich & Fotos') }]
       : []),

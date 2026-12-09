@@ -43,8 +43,8 @@ class Balance:
 
 
 def active(org) -> bool:
-    """Gibt es Pflichtstunden und werden Helferdienste geführt?"""
-    if not module_on(org, "helpers"):
+    """Modul Arbeitsstunden an, Pflichtstunden festgelegt und Helferdienste geführt?"""
+    if not (module_on(org, "workhours") and module_on(org, "helpers")):
         return False
     return WorkHourRule.objects.filter(organization=org, hours__gt=0).exists()
 

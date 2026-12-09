@@ -90,7 +90,7 @@ function entriesVisible(org: OrgSummary | null): boolean {
   return (
     !!org &&
     (org.type === 'club' || org.type === 'federation') &&
-    (org.modules.includes('entries') || org.modules.includes('calls')) &&
+    org.modules.includes('entries') &&
     [PERM.entriesView, PERM.callsView, PERM.entriesEdit, PERM.callsEdit].some((p) =>
       org.permissions.includes(p),
     )

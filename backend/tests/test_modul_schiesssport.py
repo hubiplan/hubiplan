@@ -69,8 +69,11 @@ def test_mit_schiesssport(orgs, board_a, api):
     assert data["scorings"][0]["target"] == "lg10_dsb"
 
 
-def test_schiesssport_setzt_wettbewerbe_voraus():
-    assert with_requirements(["shooting"]) == {"shooting", "competitions"}
+def test_schiesssport_setzt_training_oder_wettbewerbe_voraus():
+    # requires_any: ohne beides kommt das erste mögliche dazu; Training allein genügt
+    assert "shooting" in with_requirements(["shooting", "training"])
+    assert "competitions" not in with_requirements(["shooting", "training"])
+    assert "training" not in with_requirements(["shooting", "competitions"])
 
 
 def test_aeltere_exportdatei_behaelt_schiesssport():

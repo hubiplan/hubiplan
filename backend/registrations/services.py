@@ -634,6 +634,14 @@ def register(
         transaction.on_commit(lambda: notify.waitlisted(pk))
         return reg
     if total > 0:
+        if not modul_an(org, "billing"):
+            # Anmeldungen gehen auch ohne Beiträge, Gebühren aber nur mit Rechnung
+            raise ValidationError(
+                gettext(
+                    "Anmeldungen mit Gebühr sind gerade nicht möglich. Bitte wende dich an den "
+                    "Verein."
+                )
+            )
         reg.invoice = create_invoice(reg, user)
         reg.save(update_fields=["invoice", "updated_at"])
     transaction.on_commit(lambda: notify.confirmation(pk))
