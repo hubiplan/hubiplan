@@ -600,10 +600,7 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
     },
     "aemter": {},
     "konten": {},
-    "qualifikationen": {
-        "liste[][].valid_until": "unbefristet",
-        "mitglied[][].valid_until": "unbefristet",
-    },
+    "qualifikationen": {},
     "statistik": {
         "finanzen[].accounts[].start": "kein Beispiel im Demoverein",
         "mitglieder[].exit_reasons": "kein Beispiel im Demoverein",

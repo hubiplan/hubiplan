@@ -47,6 +47,7 @@ from music.models import Arrangement, ScoreFolder, ScoreFolderItem
 from obligations.models import Obligation
 from organizations.models import Department
 from partners.models import BusinessPartner
+from partners.services import PartnerDetailsSerializer
 from qualifications.models import Qualification, QualificationType
 from registrations.models import Participant, PriceOption, Registration, RegistrationSetup
 from registrations.services import next_number
@@ -1027,13 +1028,15 @@ def _expenses(club) -> None:
 
 
 def _fee_run(club) -> None:
-    """Beitragslauf des laufenden Jahres als Entwürfe (Modul Beiträge und Rechnungen)."""
+    """Beitragslauf des Vorjahres als Entwürfe (Modul Beiträge und Rechnungen)."""
     if FeeRun.objects.filter(organization=club).exists():
         return
     cfg = billing.settings_for(club)
-    year = _today().year
+    # Vorjahr: Das laufende Jahr bleibt frei für einen eigenen Beitragslauf beim Ausprobieren
+    # (und für tests/feldabgleich_rechnungen.py)
+    year = _today().year - 1
     p = billing.periods(club, year, cfg.rhythm)[0]
-    invoice_date = max(p.start, _today() - datetime.timedelta(days=14))
+    invoice_date = p.start
     run = FeeRun.objects.create(
         organization=club,
         year=p.year,
@@ -1060,7 +1063,7 @@ def _partners(club) -> None:
             False,
             True,
             False,
-            {"street": "Industriestraße 1", "postal_code": korps.POSTAL_CODE, "city": korps.CITY},
+            {"street": "Industriestraße 1", "postcode": korps.POSTAL_CODE, "city": korps.CITY},
         ),
         (
             "Festzeltverleih Mustermann",
@@ -1068,7 +1071,7 @@ def _partners(club) -> None:
             False,
             True,
             False,
-            {"street": "Am Hafen 9", "postal_code": "12346", "city": "Beispielheim"},
+            {"street": "Am Hafen 9", "postcode": "12346", "city": "Beispielheim"},
         ),
         (
             "Stadt Musterstadt – Ordnungsamt",
@@ -1076,7 +1079,7 @@ def _partners(club) -> None:
             False,
             False,
             False,
-            {"street": "Rathausplatz 1", "postal_code": korps.POSTAL_CODE, "city": korps.CITY},
+            {"street": "Rathausplatz 1", "postcode": korps.POSTAL_CODE, "city": korps.CITY},
         ),
         ("Blaskapelle Erfundenhausen", "association", False, True, True, {}),
         (
@@ -1085,7 +1088,7 @@ def _partners(club) -> None:
             True,
             False,
             False,
-            {"street": "Am Schützenplatz 3", "postal_code": korps.POSTAL_CODE, "city": korps.CITY},
+            {"street": "Am Schützenplatz 3", "postcode": korps.POSTAL_CODE, "city": korps.CITY},
         ),
     ]:
         BusinessPartner.objects.create(
@@ -1095,8 +1098,15 @@ def _partners(club) -> None:
             is_customer=customer,
             is_supplier=supplier,
             artist=artist,
-            details=details,
+            details=_partner_details(name, details),
         )
+
+
+def _partner_details(name: str, address: dict) -> dict:
+    """Angaben in der Form, die Liste und Formular erwarten (alle Felder, Vorgaben gesetzt)."""
+    ser = PartnerDetailsSerializer(data={"name": name, **address})
+    ser.is_valid(raise_exception=True)
+    return dict(ser.validated_data)
 
 
 def _admission(club) -> None:
