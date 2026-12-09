@@ -22,6 +22,7 @@ import {
 } from './materialsHelpers.ts'
 import { ItemForm } from './ItemForm.tsx'
 import { MaterialPicker } from './MaterialPicker.tsx'
+import { LoanCard } from './LoanCard.tsx'
 
 export function MaterialDetail({
   stock,
@@ -142,6 +143,9 @@ export function MaterialDetail({
       </section>
       {stock.kind === 'facility' && !trash && (
         <FacilityParts stock={stock} item={data} editable={editable} />
+      )}
+      {stock.kind === 'material' && !trash && (
+        <LoanCard base={base} item={data} editable={editable} onChanged={reload} />
       )}
       {!trash && bookingsOn && (
         <BookingRulesCard itemBase={base} item={data} editable={editable} onSaved={reload} />
@@ -516,6 +520,9 @@ function History({
                 delete: t('In den Papierkorb'),
                 restore: t('Wiederhergestellt'),
                 undo: t('Rückgängig'),
+                loan_issue: t('Ausgegeben'),
+                loan_return: t('Zurückgenommen'),
+                loan_maintenance: t('Wartung eingetragen'),
               }[row.action]
             }
           </span>

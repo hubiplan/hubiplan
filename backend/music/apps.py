@@ -27,21 +27,3 @@ class MusicConfig(AppConfig):
 
         # Aufgaben aus der Notenausgabe verlinken zurück
         bezuege.register_field("music_url", task_link)
-        from django.utils.translation import gettext_lazy
-
-        from materials import anschluesse
-
-        # Ausgeliehene Musikausstattung: Material bleibt, bis sie zurück ist
-        anschluesse.register_lent(
-            "music",
-            _lent_items,
-            gettext_lazy("Bitte die Musikausstattung vor dem Löschen zurücknehmen."),
-        )
-
-
-def _lent_items(items):
-    from .models import EquipmentLoan
-
-    return items.filter(
-        pk__in=EquipmentLoan.objects.filter(returned_at=None).values("equipment__item_id")
-    )

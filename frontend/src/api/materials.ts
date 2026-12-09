@@ -44,6 +44,8 @@ export interface Material {
   location_note: string
   condition: 'ready' | 'limited' | 'defective' | 'retired'
   condition_note: string
+  size?: string
+  maintenance_due?: string | null
   version: number
   music_equipment?: { id: number; loaned: boolean; due_date: string | null }
   deleted_at: string | null

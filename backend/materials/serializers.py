@@ -55,6 +55,9 @@ class ItemInput(serializers.Serializer):
     # Gespeicherter Ort der Anlage (Einstellungen › Orte)
     place = serializers.IntegerField(min_value=1, allow_null=True, required=False)
     booking_rules = serializers.DictField(required=False)
+    # Ausstattung zur Ausgabe (F4): Größe oder Ausführung, nächste Wartung
+    size = serializers.CharField(max_length=100, allow_blank=True, required=False)
+    maintenance_due = serializers.DateField(allow_null=True, required=False)
 
     FACILITY_ONLY = ("facility_type", "ownership", "capacity", "lanes", "access_note", "place")
 
@@ -348,6 +351,8 @@ def item_data(item, user, scope, *, detail=False):
         "location_note": item.location_note,
         "condition": item.condition,
         "condition_note": item.condition_note,
+        "size": item.size,
+        "maintenance_due": item.maintenance_due,
         "version": item.version,
         "deleted_at": item.deleted_at,
         "location_review": location_review,
@@ -372,7 +377,7 @@ def item_data(item, user, scope, *, detail=False):
         if module_on(scope.org, "music") and "music.view" in scope.permissions:
             equipment = getattr(item, "music_equipment", None)
             if equipment:
-                loan = equipment.loans.filter(returned_at=None).first()
+                loan = item.loans.filter(returned_at=None).first()
                 data["music_equipment"] = {
                     "id": equipment.pk,
                     "loaned": bool(loan),

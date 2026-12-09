@@ -10,9 +10,11 @@ def member_removed(sender, instance, **kwargs):
 
         if kwargs["signal"] is not pre_delete:
             return
-    from .models import MaterialItem, MaterialRevision
+    from .models import MaterialItem, MaterialLoan, MaterialRevision
 
     with rls_bypass():
+        # Ausgaben bleiben als Verlauf, ohne Bezug zur Person
+        MaterialLoan.objects.filter(member_id=instance.pk).update(member=None)
         affected = MaterialItem.objects.filter(member_id=instance.pk)
         MaterialRevision.objects.filter(item__in=affected).delete()
         affected.update(member=None, location_kind="unknown", version=F("version") + 1)

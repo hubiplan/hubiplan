@@ -91,6 +91,7 @@ from .tables import (
     IdMap,
     check_cash_receipts,
     check_tables,
+    convert_equipment_loans,
     load_tables,
     rename_moved_tables,
 )
@@ -341,6 +342,7 @@ def _parse(raw: bytes) -> dict:
     ) not in (1, 2):
         raise FileProblem(gettext("Das Rechteformat der Exportdatei wird nicht unterstützt."))
     rename_moved_tables(doc)
+    convert_equipment_loans(doc)
     return doc
 
 

@@ -14,9 +14,10 @@ from access.permissions import permissions_in
 from audit.log import record
 from core.i18n import language_of
 from core.tenancy import rls_bypass, tenant_context
+from materials.models import MaterialLoan
 from todos.models import Todo
 
-from .models import Equipment, EquipmentLoan, MusicReminderPreference, MusicReminderTask, ScoreLoan
+from .models import Equipment, MusicReminderPreference, MusicReminderTask, ScoreLoan
 
 
 class PreferenceInput(serializers.ModelSerializer):
@@ -48,11 +49,12 @@ def task_link(todo, scope):
     if "material.view" not in scope.permissions or not module_on(scope.org, "material"):
         return ""
     if link.kind == "equipment":
-        exists = EquipmentLoan.objects.filter(
+        exists = MaterialLoan.objects.filter(
             organization=scope.org,
             pk=link.source,
-            equipment__item__department=None,
-            equipment__item__deleted_at=None,
+            item__music_equipment__isnull=False,
+            item__department=None,
+            item__deleted_at=None,
         ).exists()
         return f"/material/musik?ausleihe={link.source}" if exists else ""
     if link.kind == "maintenance":
@@ -80,11 +82,12 @@ def sources(pref, permissions):
         and "material.view" in permissions
         and module_on(pref.organization, "material")
     ):
-        for row in EquipmentLoan.objects.filter(
+        for row in MaterialLoan.objects.filter(
             organization=pref.organization,
             returned_at=None,
-            equipment__item__department=None,
-            equipment__item__deleted_at=None,
+            item__music_equipment__isnull=False,
+            item__department=None,
+            item__deleted_at=None,
         ):
             yield (
                 "equipment",
@@ -97,12 +100,12 @@ def sources(pref, permissions):
             organization=pref.organization,
             item__department=None,
             item__deleted_at=None,
-            maintenance_due__isnull=False,
-        ):
+            item__maintenance_due__isnull=False,
+        ).select_related("item"):
             yield (
                 "maintenance",
                 row.pk,
-                row.maintenance_due,
+                row.item.maintenance_due,
                 gettext("Wartung der Ausstattung prüfen"),
                 f"/material/musik?wartung={row.pk}",
             )

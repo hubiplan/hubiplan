@@ -9,6 +9,7 @@ urlpatterns = [
     path("<int:pk>/restore/", views.RestoreView.as_view()),
     path("<int:pk>/links/", views.LinksView.as_view()),
     path("<int:pk>/history/", views.HistoryView.as_view()),
+    path("<int:pk>/loans/", views.LoanView.as_view()),
     path("<int:pk>/photo/", views.PhotoView.as_view()),
     path("<int:pk>/documents/<int:doc_id>/", views.DocumentView.as_view()),
 ]

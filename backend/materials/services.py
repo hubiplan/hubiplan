@@ -33,6 +33,8 @@ FIELDS = (
     "facility_id",
     "belongs_to_id",
     "booking_rules",
+    "size",
+    "maintenance_due",
 )
 # Nur Infrastruktur
 FACILITY_FIELDS = ("facility_type", "ownership", "capacity", "lanes", "access_note", "place_id")
@@ -44,6 +46,8 @@ def fields(item):
 
 def snapshot(item):
     data = {key: getattr(item, key) for key in fields(item)}
+    if data.get("maintenance_due") is not None:
+        data["maintenance_due"] = data["maintenance_due"].isoformat()
     data["deleted"] = item.deleted_at is not None
     data["events"] = list(
         item.event_links.values(

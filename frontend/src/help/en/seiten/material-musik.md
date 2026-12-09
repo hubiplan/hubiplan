@@ -7,6 +7,8 @@ routen: [/material/musik]
 stichworte: [Instrument, uniform, issue, return, maintenance, loan]
 ---
 
+Issue and maintenance belong to the inventory: music equipment uses the same issues and maintenance as the **Issue and maintenance** card in the material record and only adds type and instrument.
+
 When the inventory module and inventory viewing permission are also enabled, the item **Instruments and uniforms** appears under Equipment & rooms. Editing requires both music and inventory editing permissions. **Link inventory item as music equipment** selects an existing inventory item; create items and maintain photos, documents and tasks in inventory management. Inventory number and condition remain shared. Use **Edit equipment details** for type, instrument, size/specification and the next maintenance date.
 
 ## Issue and return

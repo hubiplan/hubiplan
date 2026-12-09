@@ -129,6 +129,10 @@ class MaterialItem(Scoped):
     # Buchungskalender (bookings): {"enabled", "approval", "buffer_before", "buffer_after",
     # "horizon_days", "website"}; leer = kein Buchungskalender
     booking_rules = models.JSONField(default=dict, blank=True)
+    # Ausstattung zur Ausgabe an Mitglieder (Uniform, Trikot, Instrument; Prüfung der
+    # Modularisierung 08.12.2026, F4): Größe oder Ausführung und nächste Wartung
+    size = models.CharField(max_length=100, blank=True, default="", db_default="")
+    maintenance_due = models.DateField(null=True, blank=True)
     version = models.PositiveIntegerField(default=1)
     deleted_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -246,3 +250,69 @@ class MaterialRevision(Scoped):
 
     class Meta:
         ordering = ["-pk"]
+
+
+CONDITIONS = ["ready", "limited", "defective", "retired"]
+
+
+class MaterialLoan(Scoped):
+    """Ausgabe an ein Mitglied oder einen Gast mit Rückgabefrist (vorher Musikausstattung).
+
+    Der Ort des Materials wechselt beim Ausgeben zum Mitglied; ``location_before`` merkt den
+    alten Ort für die Rücknahme. Gäste ohne Mitgliedschaft stehen nur mit Namen hier.
+    """
+
+    item = models.ForeignKey(MaterialItem, on_delete=models.CASCADE, related_name="loans")
+    member = models.ForeignKey(
+        "members.Membership",
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="material_loans",
+    )
+    borrower_name = EncryptedCharField(max_length=200, blank=True, strict=True)
+    issued_at = models.DateTimeField(auto_now_add=True)
+    due_date = models.DateField()
+    returned_at = models.DateTimeField(null=True, blank=True)
+    issued_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
+    )
+    returned_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
+    )
+    location_before = EncryptedJSONField(default=dict)
+    issue_condition = models.CharField(max_length=15)
+    return_condition = models.CharField(max_length=15, blank=True)
+    note = EncryptedCharField(max_length=1000, blank=True, strict=True)
+    return_note = EncryptedCharField(max_length=1000, blank=True, strict=True)
+
+    class Meta:
+        ordering = ["-pk"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["item"],
+                condition=Q(returned_at__isnull=True),
+                name="material_one_open_loan",
+            )
+        ]
+
+    def __str__(self):
+        return f"Ausgabe {self.pk}"
+
+
+class MaterialMaintenance(Scoped):
+    """Wartung mit Zustand und nächster Fälligkeit (vorher Musikausstattung)."""
+
+    item = models.ForeignKey(MaterialItem, on_delete=models.CASCADE, related_name="maintenance")
+    date = models.DateField()
+    next_due = models.DateField(null=True, blank=True)
+    condition = models.CharField(max_length=15)
+    note = EncryptedCharField(max_length=1000, blank=True, strict=True)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-date", "-pk"]
+
+    def __str__(self):
+        return f"Wartung {self.pk}"

@@ -74,6 +74,7 @@ export function ItemForm({
     location_note: item?.location_note ?? '',
     condition: item?.condition ?? 'ready',
     condition_note: item?.condition_note ?? '',
+    size: item?.size ?? '',
     facility_type: item?.facility_type ?? (parentId ? 'room' : 'building'),
     ownership: item?.ownership ?? '',
     capacity: item?.capacity ?? null,
@@ -97,8 +98,10 @@ export function ItemForm({
       member: v.location_kind === 'member' ? v.member : null,
       facility: v.location_kind === 'facility' ? v.facility : null,
     }
-    if (facility) delete payload.belongs_to
-    else
+    if (facility) {
+      delete payload.belongs_to
+      delete payload.size
+    } else
       for (const key of ['facility_type', 'ownership', 'capacity', 'lanes', 'access_note', 'place'])
         delete payload[key]
     if (facility && v.facility_type !== 'range') payload.lanes = []
@@ -542,6 +545,16 @@ export function ItemForm({
                 onChange={(e) => setValues({ ...values, condition_note: e.target.value })}
               />
             </label>
+            {!facility && (
+              <label>
+                {t('Größe / Ausführung')}
+                <input
+                  maxLength={100}
+                  value={values.size}
+                  onChange={(e) => setValues({ ...values, size: e.target.value })}
+                />
+              </label>
+            )}
           </fieldset>
         </fieldset>
         {values.condition === 'retired' && (

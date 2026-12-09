@@ -48,3 +48,13 @@ Material auszusondern erhält seine Zuordnungen; kläre vorher offene Aufgaben u
 Ist das Modul Infrastruktur eingeschaltet, kann der Standort auch **In einer Infrastruktur**
 liegen, etwa im Keller des Vereinsheims. Unter **Gehört zu** verbindest du ein Teil mit einer
 Infrastruktur, zum Beispiel einen Schlüssel, der bei einem Mitglied liegt.
+
+## Ausgabe und Wartung
+
+Jedes Material lässt sich an ein Mitglied ausgeben, etwa Uniformjacke, Trikot, Instrument oder
+Schlüssel. In der Karte **Ausgabe und Wartung** wählst du **Ausgeben**, suchst das Mitglied
+(oder trägst bei einem Gast nur einen Namen ein) und setzt die Rückgabefrist. Der Standort
+wechselt zum Mitglied. **Zurücknehmen** stellt den vorherigen Standort wieder her und hält den
+Zustand fest. **Wartung eintragen** speichert Datum, Zustand, Vermerk und nächste Fälligkeit.
+Größe oder Ausführung pflegst du über **Bearbeiten**. Ausgegebenes Material lässt sich nicht
+löschen; Ausgaben und Wartungen nimmst du nicht über den Verlauf zurück.
