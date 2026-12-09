@@ -2,6 +2,64 @@ Overview by month, latest changes at the top. All changes in each version (relea
 
 After an update to a new release, HUBIplan shows everyone who manages something a one-time notice “HUBIplan has been updated to version …” with the link “What's new”. “Hide” removes it; it appears only once per browser.
 
+December 2026:
+
+#### Highlights
+
+- New modules: **Teams** with matches, **Punch cards**, **Tab**, **Grants and funding**, **Car pools** and **Work hours**.
+- **Menu reorganised**: the new areas Practice and matches, Equipment and Divisions take load off Planning and Club life.
+- **Money online**: members pay invoices online (Mollie, Stripe or PayPal), donations come in via the website.
+- **Finances**: balance sheet and profit and loss account, receipt recognition, direct debits and transfers straight to the bank, VAT return as a file for Mein ELSTER.
+- **Help**: new guides for all new modules.
+
+#### Practice and matches
+
+- **Teams**: squad per season with players, coaches and team managers, matches with acceptances and declines, selection and line-up, results by sport and season statistics. HUBIplan takes over the fixture list from the association portal's calendar, for example fussball.de or nuLiga, and tells the squad about postponements. Coaches look after their team under My area › Teams. See the guide “Create a team and its squad”.
+- **Home matches book the hall or pitch**: with a home venue on the team, every home match books the facility in Bookings, moves the booking along and cancels it when the match is called off.
+- **Training groups for a season**: a group trains every week at the same time; **Create training sessions** creates the whole season. **Trainer hours** shows sessions, hours and amount for each trainer.
+- **Punch cards**: ten-visit and punch cards for training, courses or the shooting range, sold by invoice or for cash. HUBIplan stamps them on its own at attendance or check-in; members see their cards in the members' area and in the app.
+- **Rehearsals count like training**: the practice module covers training and rehearsals.
+
+#### Equipment and club life
+
+- **Issue and maintenance for all material**: hand out a uniform, kit, instrument or key to a member, with return date, return and maintenance with next due date.
+- **Instant bookings**: if you like, members book free slots themselves, for example a tennis court or the shooting range, with a maximum duration and a maximum number of upcoming bookings.
+- **One list of places**: facilities, events and home matches point to the same places.
+- **Tab**: a tally sheet for drinks and food in the clubhouse or at festivals, billed collectively by invoice and direct debit. Members see their tab in the members' area and in the app.
+- **Car pools**: at every event, members offer a ride, ride along or look for a ride, in the members' area and in both apps.
+- **Performances** are a module of their own, also for dance groups, choirs and theatre groups; shooting sports, music, performances and the sheet music archive are under Divisions.
+
+#### Finances
+
+- **Online payment**: each club chooses Mollie, Stripe or PayPal with its own account. HUBIplan marks paid invoices as paid and books the amount and the fee.
+- **Online donations via the website**: the donation appeal shows the button “Donate online”; the donation goes into the cash book as income.
+- **Grants and funding** with application and proof deadlines under “To do”, assignment of payments and expenses, and proof of use as an Excel file.
+- **Balance sheet and profit and loss account** from the cash book with provisions and accruals, chart of accounts SKR 42 or 49.
+- **Receipt recognition**: on upload to incoming invoices, HUBIplan reads supplier, number, date and amount from a photo or PDF, on your own server.
+- **Bank connection**: direct debits and transfers go straight to the bank via FinTS; HUBIplan suggests the FinTS address and reminds you of the next fetch before the 90-day approval runs out.
+- **Read a PayPal account** from the CSV export, with fees as a separate expense.
+- **VAT return as a file** for Mein ELSTER; you send it in Mein ELSTER.
+- **Business partners** and **incoming invoices** are modules of their own, so clubs without a cash book can use them too.
+
+#### Club and members
+
+- **Work hours** as a module of its own, with required hours per membership type and a substitute fee in the fee run.
+- **Membership report to the state sports federation** as a file via the DOSB interface, switched on with the Members module.
+- **Online membership application** and **fee proofs** are additional functions of their modules.
+
+#### Website
+
+- **Festive periods**: a different design, font or header image for a period, for your fair or anniversary; afterwards the website returns to its usual look by itself.
+- **Look of sections** chosen by clicking a picture, also with an image behind; a click in the preview opens the section for editing.
+- **Own designs, templates and starter templates** for shooting, music, sports or general clubs, sections side by side, anchors and icons.
+- New sections **Team** and **Matches this weekend**, without player names.
+
+#### Settings and use
+
+- **Switch modules on yourself** under Settings › Modules, with additional functions below and a preview of what stays stored when you switch one off.
+- **Large screens**: compact member file, help next to the page, tables and cards use the width.
+- Informal address (“du”) everywhere in German.
+
 November 2026:
 
 #### Highlights
