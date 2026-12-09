@@ -163,3 +163,38 @@ class TestOeffentlich:
         assert "Veröffentlichung auf unserer Webseite" in unit_privacy(orgs["a"])
         site.delete()
         assert "Veröffentlichung auf unserer Webseite" not in unit_privacy(orgs["a"])
+
+
+class TestBetreiber:
+    """Der Betreiber kommt aus Plattform › Impressum, nie aus dem Namen der Instanz."""
+
+    def test_instanzname_ist_nicht_der_betreiber(self, orgs, site):
+        from organizations.models import Organization
+
+        platform = Organization.platform()
+        platform.name = "Musterplan"  # Instanz umbenannt (White Label)
+        platform.save()
+        text = privacy.website_privacy(site)
+        assert "Vereinsverwaltung Musterplan, aus der sie" in text
+        assert "laufen bei deren Betreiber ([Name und Anschrift des Betreibers])" in text
+        assert "Musterplan (Betreiber" not in text
+        mitglieder = unit_privacy(orgs["a"])
+        assert (
+            "der Betreiber der Vereinsverwaltung Musterplan ([Name und Anschrift des Betreibers])"
+            in mitglieder
+        )
+        betreiber = imprint_service.ensure(platform)
+        assert "Name bzw. Firma des Betreibers" in imprint_service.missing(platform, betreiber)
+
+        betreiber.name = "Muster IT GmbH"
+        betreiber.street = "Beispielweg 1"
+        betreiber.postal_code = "12345"
+        betreiber.city = "Musterstadt"
+        betreiber.save()
+        text = privacy.website_privacy(site)
+        adresse = "Muster IT GmbH, Beispielweg 1, 12345 Musterstadt"
+        assert f"laufen bei deren Betreiber ({adresse})" in text
+        assert "Musterplan (Muster IT GmbH, Beispielweg 1, 12345 Musterstadt)" in unit_privacy(
+            orgs["a"]
+        )
+        assert "Name bzw. Firma des Betreibers" not in imprint_service.missing(platform, betreiber)

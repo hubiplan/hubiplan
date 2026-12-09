@@ -21,10 +21,11 @@ from organizations.imprint_generator import (
     _address,
     _bullets,
     _contact,
-    _platform_name,
+    _operator,
     _representatives,
 )
 from organizations.models import Imprint, SocialLink
+from organizations.platform_public import instance_name
 
 from . import services
 from .content_models import WebsiteText
@@ -151,12 +152,6 @@ def website_privacy(website: Website) -> str:
     d = imprint_service.details(owner, imprint)
     f = facts(website)
     host = "[Hosting-Anbieter, Standort des Rechenzentrums]"
-    operator = _platform_name()
-    operator = (
-        "dem Betreiber von HUBIplan"
-        if operator == "HUBIplan"
-        else f"{operator} (Betreiber von HUBIplan)"
-    )
     n = 0
 
     def nr() -> str:
@@ -178,9 +173,9 @@ def website_privacy(website: Website) -> str:
     sections.append(
         _section(
             f"{nr()} Hosting",
-            f"Die Webseite und die Vereinsverwaltung HUBIplan, aus der sie ihre Inhalte bezieht, "
-            f"laufen bei {operator} auf einem Server bei {host}. Mit dem Betreiber besteht ein "
-            "Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).",
+            f"Die Webseite und die Vereinsverwaltung {instance_name()}, aus der sie ihre Inhalte "
+            f"bezieht, laufen bei deren Betreiber ({_operator()}) auf einem Server bei {host}. "
+            "Mit dem Betreiber besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).",
         )
     )
     sections.append(

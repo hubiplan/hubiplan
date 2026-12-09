@@ -763,7 +763,10 @@ body:has(.app-shell) {
   min-width: 0;
 }
 
-/* Im Kopf steht der volle Vereinsname; zu lange Namen werden gekürzt. */
+/* Im Kopf steht der volle Vereinsname. Passt er nicht in eine Zeile, setzt useFitName.ts
+   ihn erst etwas kleiner („klein“) und, wenn das nicht reicht, kleiner auf zwei Zeilen
+   („umbruch“, Ralf 09.12.2026). Kurze Namen bleiben unverändert. Erst was dann noch nicht
+   passt, wird gekürzt. */
 .topbar-brand .logo {
   max-width: 100%;
 }
@@ -774,6 +777,18 @@ body:has(.app-shell) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.topbar-brand[data-name-passt='klein'] .logo-name {
+  font-size: 0.9em;
+}
+.topbar-brand[data-name-passt='umbruch'] .logo-name {
+  font-size: 0.85em;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  line-height: 1.2;
 }
 @media (max-width: 50rem) {
   /* W-05: Auf Handy und Tablet bleibt der Kopf eine Zeile (Menü, Name, Mein Konto).
@@ -788,15 +803,6 @@ body:has(.app-shell) {
   }
   .topbar-brand .logo {
     font-size: 1rem;
-  }
-  /* Langer Vereinsname bricht um (höchstens zwei Zeilen) statt abgeschnitten zu werden. */
-  .topbar-brand .logo-name {
-    white-space: normal;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    line-height: 1.2;
   }
   .topbar-brand .logo-img {
     max-height: 2.25rem;
@@ -1093,6 +1099,25 @@ body:has(.app-shell) {
 
 .sidebar-backdrop {
   display: none;
+}
+
+/* Lange Einträge (z. B. „Zuwendungsbestätigung“) brechen mit Silbentrennung um, statt über den
+   rechten Rand und die Fläche beim Darüberfahren hinauszulaufen; Flex-Kinder dürfen dafür
+   schmaler werden als ihr längstes Wort. */
+.sidebar-link,
+.sidebar-sublink,
+.sidebar-group-link,
+.sidebar-group-toggle,
+.sidebar-group-label,
+.sidebar-sub-heading,
+.sidebar-link > span,
+.sidebar-group-toggle > span {
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.sidebar-group-caret {
+  flex: none;
 }
 
 /* Desktop: Seitenleiste bleibt beim Scrollen stehen, unter der festen Kopfzeile; ist das Menü
@@ -7897,6 +7922,10 @@ html {
   .topbar-brand {
     flex: 0 1 auto;
     max-width: 32%;
+  }
+  /* Zweizeiliger Vereinsname (useFitName.ts) darf etwas mehr Platz nehmen */
+  .topbar-brand[data-name-passt='umbruch'] {
+    max-width: 40%;
   }
   .topbar-user {
     margin-left: 0;

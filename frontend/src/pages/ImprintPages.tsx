@@ -268,7 +268,7 @@ function PrivacyBody({ data }: { data: PublicImprint }) {
   )
 }
 
-const PLATFORM_TITLE = t('Betreiber der Plattform HUBIplan')
+const PLATFORM_TITLE = t('Betreiber dieser Plattform')
 
 /**
  * /impressum und /impressum/:key: eine Seite für alles. Mit Schlüssel steht zuerst die
