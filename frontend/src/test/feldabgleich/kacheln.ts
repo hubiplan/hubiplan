@@ -6,24 +6,64 @@ import type { HomeTilesData } from '../../api/homeTiles.ts'
 
 export const mitglied: (HomeTilesData)[] = [
  {
-  "scope": "p312",
+  "scope": "p135",
   "tiles": [
+   {
+    "content": {
+     "figures": [
+      {
+       "label": "Geleistet",
+       "tone": null,
+       "value": "0 Std."
+      },
+      {
+       "label": "Soll",
+       "tone": null,
+       "value": "6 Std."
+      },
+      {
+       "label": "Noch offen",
+       "tone": "warn",
+       "value": "6 Std."
+      }
+     ],
+     "link": "/mein-bereich/helferdienste",
+     "link_label": "Zu den Helferdiensten",
+     "reason": "Bis 31.12.2026 fehlen dir noch 6 Std..",
+     "rows": [],
+     "text": "Fehlen am 31.12.2026 noch Stunden, kostet jede 15,00 €, zurzeit zusammen 90,00 €."
+    },
+    "default_on": false,
+    "description": "Geleistet, Soll und was noch offen ist",
+    "key": "meine-arbeitsstunden",
+    "shown": true,
+    "state": "auto",
+    "title": "Meine Arbeitsstunden",
+    "urgent": true
+   },
    {
     "content": {
      "figures": [],
      "link": "/mein-bereich/umfragen",
      "link_label": "Zu den Umfragen",
-     "reason": "",
-     "rows": [],
-     "text": "Keine offene Umfrage für dich."
+     "reason": "Eine Umfrage wartet auf deine Antwort.",
+     "rows": [
+      {
+       "detail": "bis Sa. 19.12. 10:48",
+       "link": "/mein-bereich/umfragen",
+       "title": "Termin für das Grillfest",
+       "tone": "warn"
+      }
+     ],
+     "text": ""
     },
     "default_on": false,
     "description": "Umfragen, die noch auf deine Antwort warten",
     "key": "umfragen",
-    "shown": false,
+    "shown": true,
     "state": "auto",
     "title": "Offene Umfragen",
-    "urgent": false
+    "urgent": true
    },
    {
     "content": {
@@ -39,19 +79,19 @@ export const mitglied: (HomeTilesData)[] = [
      "reason": "5 neue Beiträge auf der Pinnwand.",
      "rows": [
       {
-       "detail": "Vera Vorstand · 01.12.2026",
+       "detail": "Vera Vorstand · 08.12.2026",
        "link": "/mein-bereich/pinnwand",
        "title": "Arbeitseinsatz am Schützenhaus am Samstag ab 9 Uhr: Dachrinnen, Hecke und Festp…",
        "tone": null
       },
       {
-       "detail": "Vera Vorstand · 02.12.2026",
+       "detail": "Vera Vorstand · 09.12.2026",
        "link": "/mein-bereich/pinnwand",
        "title": "Fundsache: Schlüsselbund",
        "tone": null
       },
       {
-       "detail": "Vera Vorstand · 29.11.2026",
+       "detail": "Vera Vorstand · 06.12.2026",
        "link": "/mein-bereich/pinnwand",
        "title": "Die Sammelbestellung für Vereinsjacken und Poloshirts läuft. Größen und Mengen …",
        "tone": null
@@ -92,7 +132,7 @@ export const mitglied: (HomeTilesData)[] = [
      "reason": "",
      "rows": [
       {
-       "detail": "bis 20.12.2026 · bestellt",
+       "detail": "bis 27.12.2026 · bestellt",
        "link": "/mein-bereich/bestellungen",
        "title": "Vereinsjacke und Poloshirt",
        "tone": null
@@ -119,10 +159,10 @@ export const mitglied: (HomeTilesData)[] = [
      ],
      "link": "/mein-bereich/training",
      "link_label": "Zum Schießbuch",
-     "reason": "Dein letzter Schießtermin war am 05.11.2026; für den Nachweis zählt jeder Monat.",
+     "reason": "Dein letzter Schießtermin war am 12.11.2026; für den Nachweis zählt jeder Monat.",
      "rows": [
       {
-       "detail": "zuletzt 05.11.2026",
+       "detail": "zuletzt 12.11.2026",
        "link": "/mein-bereich/training",
        "title": "Langwaffe",
        "tone": null
@@ -144,7 +184,7 @@ export const mitglied: (HomeTilesData)[] = [
 
 export const verein: (HomeTilesData)[] = [
  {
-  "scope": "o3986",
+  "scope": "o1598",
   "tiles": [
    {
     "content": {
@@ -152,7 +192,7 @@ export const verein: (HomeTilesData)[] = [
       {
        "label": "Girokonto",
        "tone": null,
-       "value": "11.049,17 €"
+       "value": "10.869,17 €"
       },
       {
        "label": "Barkasse",
@@ -197,8 +237,15 @@ export const verein: (HomeTilesData)[] = [
      "link": "/termine",
      "link_label": "Zum Kalender",
      "reason": "",
-     "rows": [],
-     "text": "Zurzeit keine Veranstaltung mit Anmeldung."
+     "rows": [
+      {
+       "detail": "16 angemeldet · 104 Plätze frei",
+       "link": "/termine?termin=2079&datum=2027-01-23",
+       "title": "Familienfest mit Kinderschützenfest · Sa. 23.01. 11:00",
+       "tone": null
+      }
+     ],
+     "text": ""
     },
     "default_on": false,
     "description": "Angemeldet, freie Plätze und unbezahlt je Veranstaltung",
@@ -249,8 +296,8 @@ export const verein: (HomeTilesData)[] = [
      "reason": "",
      "rows": [
       {
-       "detail": "Fr. 04.12. 10:00–14:00",
-       "link": "/belegung?ab=2026-12-04",
+       "detail": "Fr. 11.12. 10:00–14:00",
+       "link": "/belegung?ab=2026-12-11",
        "title": "Gemeinschaftsraum",
        "tone": null
       }
@@ -269,6 +316,39 @@ export const verein: (HomeTilesData)[] = [
     "content": {
      "figures": [
       {
+       "label": "Soll erfüllt",
+       "tone": null,
+       "value": "0 / 164"
+      },
+      {
+       "label": "Noch offen",
+       "tone": "warn",
+       "value": "164"
+      },
+      {
+       "label": "Ersatzbeitrag bisher",
+       "tone": null,
+       "value": "13.520,00 €"
+      }
+     ],
+     "link": "/finanzen/beitraege",
+     "link_label": "Zu den Beitragsregeln",
+     "reason": "Das Geschäftsjahr endet am 31.12.2026.",
+     "rows": [],
+     "text": "Stand im Geschäftsjahr 2026, das am 31.12.2026 endet."
+    },
+    "default_on": false,
+    "description": "Wer das Soll erfüllt hat und wie viel Ersatzbeitrag sich ergibt",
+    "key": "arbeitsstunden",
+    "shown": true,
+    "state": "auto",
+    "title": "Arbeitsstunden-Stand",
+    "urgent": true
+   },
+   {
+    "content": {
+     "figures": [
+      {
        "label": "Einnahmen",
        "tone": null,
        "value": "27.333,00 € von 26.050,00 €"
@@ -276,7 +356,7 @@ export const verein: (HomeTilesData)[] = [
       {
        "label": "Ausgaben",
        "tone": null,
-       "value": "17.787,45 € von 19.000,00 €"
+       "value": "17.967,45 € von 19.150,00 €"
       }
      ],
      "link": "/finanzen/haushaltsplan",
@@ -284,7 +364,7 @@ export const verein: (HomeTilesData)[] = [
      "reason": "Eine Position liegt über dem Plan.",
      "rows": [
       {
-       "detail": "1.620,00 € von 1.450,00 €",
+       "detail": "1.800,00 € von 1.600,00 €",
        "link": "/finanzen/haushaltsplan",
        "title": "Saalmiete",
        "tone": "bad"
@@ -302,7 +382,7 @@ export const verein: (HomeTilesData)[] = [
        "tone": "bad"
       }
      ],
-     "text": "92 % des Geschäftsjahres sind vorbei."
+     "text": "94 % des Geschäftsjahres sind vorbei."
     },
     "default_on": false,
     "description": "Einnahmen und Ausgaben gegen den Plan, Positionen über Plan",
@@ -326,9 +406,15 @@ export const verein: (HomeTilesData)[] = [
      "reason": "Eine Umfrage läuft.",
      "rows": [
       {
-       "detail": "1 Antwort · endet Mi. 09.12. 08:22",
-       "link": "/umfragen?umfrage=119",
+       "detail": "1 Antwort · endet Mi. 16.12. 10:48",
+       "link": "/umfragen?umfrage=184",
        "title": "Ausflug im Sommer",
+       "tone": null
+      },
+      {
+       "detail": "14 Antworten · endet Sa. 19.12. 10:48",
+       "link": "/umfragen?umfrage=182",
+       "title": "Termin für das Grillfest",
        "tone": null
       }
      ],
@@ -356,13 +442,13 @@ export const verein: (HomeTilesData)[] = [
        "value": "30"
       }
      ],
-     "link": "/versammlungen?versammlung=508",
+     "link": "/versammlungen?versammlung=245",
      "link_label": "Zu den Versammlungen",
-     "reason": "Die nächste Versammlung ist am 01.01.2027.",
+     "reason": "Die nächste Versammlung ist am 08.01.2027.",
      "rows": [
       {
-       "detail": "Fr. 01.01. 19:00 · eingeladen",
-       "link": "/versammlungen?versammlung=508",
+       "detail": "Fr. 08.01. 19:00 · eingeladen",
+       "link": "/versammlungen?versammlung=245",
        "title": "Jahreshauptversammlung",
        "tone": null
       }
@@ -385,7 +471,7 @@ export const verein: (HomeTilesData)[] = [
      "reason": "",
      "rows": [
       {
-       "detail": "bis 20.12.2026 · 17 Bestellungen",
+       "detail": "bis 27.12.2026 · 17 Bestellungen",
        "link": "/bestellungen",
        "title": "Vereinsjacke und Poloshirt",
        "tone": null
@@ -409,9 +495,15 @@ export const verein: (HomeTilesData)[] = [
      "reason": "",
      "rows": [
       {
-       "detail": "03.12.2026 · 19:00",
+       "detail": "10.12.2026 · 19:00",
        "link": "/training",
        "title": "Kleinkaliber 50 m",
+       "tone": null
+      },
+      {
+       "detail": "10.12.2026 · 19:00 · Tambourkorps Musterstadt",
+       "link": "/training",
+       "title": "Probe Tambourkorps",
        "tone": null
       }
      ],

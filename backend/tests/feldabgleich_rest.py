@@ -334,10 +334,7 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
     "startaktionen": {
         "aktionen[].hidden": "kein Beispiel im Demoverein",
     },
-    "kacheln": {
-        "mitglied[].tiles[].content.rows[].tone": "kein Beispiel im Demoverein",
-        "verein[].tiles[].content.figures[].tone": "kein Beispiel im Demoverein",
-    },
+    "kacheln": {},
     "haushalte": {
         "haushalt[].members[].valid_until": "unbefristet",
         "liste[][].members[].valid_until": "unbefristet",
@@ -368,7 +365,6 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "stand[].scorings[].open[].shootoff": "kein Beispiel im Demoverein",
         "starter[][].key": "kein Beispiel im Demoverein",
         "stechen[]": "keine Einträge im Demoverein",
-        "termine[].events[].registered_count": "kein Beispiel im Demoverein",
         "vogel[].draw.duplicates": "Vogelschießen noch ohne Schüsse",
         "vogel[].draw.gaps": "Vogelschießen noch ohne Schüsse",
         "vogel[].last": "Vogelschießen noch ohne Schüsse",
@@ -446,7 +442,6 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "postausgang[].results": "keine Einträge im Demoverein",
         "untereinheit[].previous": "nur eine Seite",
         "untereinheit[].results[].exit_date": "unbefristet",
-        "untereinheit[].results[].honorary_titles": "kein Beispiel im Demoverein",
         "untereinheit[].results[].households": "kein Haushalt",
         "untereinheit[].results[].member_number": "Dachverband",
         "zugang[].cancellation.planned_exit": "unbefristet",

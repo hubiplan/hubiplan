@@ -11,7 +11,11 @@ GET api/orgs/<int:org_id>/places/
 GET api/orgs/<int:org_id>/^department-choices/$
 GET api/orgs/<int:org_id>/^department-choices/(?P<pk>[^/.]+)/$
 GET api/orgs/<int:org_id>/^honorary-titles/$
+# Eine Ehrung bzw. Qualifikationsart einzeln (wie in der Liste; „usage“ zählt nur Verleihungen)
+GET api/orgs/<int:org_id>/^honorary-titles/(?P<pk>[^/.]+)/$
+GET api/orgs/<int:org_id>/^honorary-titles/(?P<pk>[^/.]+)/usage/$
 GET api/orgs/<int:org_id>/^qualification-types/$
+GET api/orgs/<int:org_id>/^qualification-types/(?P<pk>[^/.]+)/$
 GET api/orgs/<int:org_id>/^social-links/$
 GET api/orgs/<int:org_id>/^social-links/(?P<pk>[^/.]+)/$
 GET api/orgs/<int:org_id>/^fee-proofs/discounts/$

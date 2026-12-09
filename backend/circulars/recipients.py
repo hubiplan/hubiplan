@@ -578,13 +578,13 @@ def club_candidates(circular: Circular) -> tuple[list[Candidate], dict[int, int]
     matched, jubilees = club_filtered(club, base, filters)
     include = {k for k in filters.get("include") or [] if isinstance(k, str)}
     include_ids = [int(k[1:]) for k in include if k.startswith("m") and k[1:].isdigit()]
-    qs = base.filter(Q(pk__in=matched.values("pk")) | Q(pk__in=include_ids))
+    # Erst die IDs holen: die ganze Abfrage als „pk IN (…)“ in sich selbst verschachtelt
+    # plante Postgres mit Ehrungen im Verein so, dass sie über zehn Minuten lief
+    matched_ids = set(matched.values_list("pk", flat=True))
+    qs = base.filter(pk__in=matched_ids | set(include_ids))
     memberships = list(ordered(qs, limit=MAX_RECIPIENTS))
     rows = {r["id"]: r for r in member_rows(memberships, club, full_names=True)}
     candidates = _member_candidates(memberships, rows, lambda m: club)
-    matched_ids = set(
-        matched.filter(pk__in=[m.pk for m in memberships]).values_list("pk", flat=True)
-    )
     for c in candidates:
         c.included = c.membership_id not in matched_ids
     return candidates, jubilees
@@ -713,13 +713,11 @@ def federation_member_candidates(circular: Circular) -> list[Candidate]:
         matched = matched.filter(Exists(_holders(federation, titles)))
     include = [k for k in filters.get("include") or [] if isinstance(k, str)]
     include_ids = [int(k[1:]) for k in include if k.startswith("m") and k[1:].isdigit()]
-    qs = base.filter(Q(pk__in=matched.values("pk")) | Q(pk__in=include_ids))
+    matched_ids = set(matched.values_list("pk", flat=True))  # wie club_candidates
+    qs = base.filter(pk__in=matched_ids | set(include_ids))
     memberships = list(ordered(qs, limit=MAX_RECIPIENTS))
     rows = {r["id"]: r for r in federation_rows(memberships, full_names=True)}
     candidates = _member_candidates(memberships, rows, lambda m: m.organization)
-    matched_ids = set(
-        matched.filter(pk__in=[m.pk for m in memberships]).values_list("pk", flat=True)
-    )
     for c in candidates:
         c.included = c.membership_id not in matched_ids
     return candidates
