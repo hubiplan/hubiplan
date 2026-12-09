@@ -141,11 +141,11 @@ describe('Mitgliedsantrag', () => {
     renderAt('/mitglied-werden/stand/tok')
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(/^Mitglied werden$/)
     await waitFor(() => expect(document.title).toContain('TV Beispielhausen'))
-    fireEvent.click(screen.getByRole('radio', { name: /^Aktiv ·/ }))
+    fireEvent.click(screen.getByRole('radio', { name: /^Aktiv\s*·/ }))
     expect(screen.getByRole('radio', { name: 'keine Ermäßigung' })).toBeInTheDocument()
     // Der ermäßigte Beitrag steht gleich an der Ermäßigung
     expect(
-      screen.getByRole('radio', { name: /^Studierende · 18,00 € im Jahr/ }),
+      screen.getByRole('radio', { name: /^Studierende\s*·\s*18,00 € im Jahr/ }),
     ).toBeInTheDocument()
     fireEvent.click(screen.getByRole('radio', { name: /^Aktiv, ermäßigt/ }))
     expect(screen.queryByRole('radio', { name: 'keine Ermäßigung' })).not.toBeInTheDocument()
