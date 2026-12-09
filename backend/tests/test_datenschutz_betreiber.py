@@ -13,6 +13,13 @@ JSON = "application/json"
 URL = "/api/platform/privacy/"
 
 
+@pytest.fixture
+def platform_admin(db, django_user_model):
+    return django_user_model.objects.create_superuser(
+        email="plattform-admin@example.org", password="Erfunden-Passwort-1"
+    )
+
+
 def test_betreiber_verzeichnis_und_vertragsmuster(api, orgs, platform_admin):
     org = orgs["a"]
     org.enabled_modules = sorted({*org.enabled_modules, "members", "finance"})
