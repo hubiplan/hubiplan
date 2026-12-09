@@ -277,7 +277,10 @@ export function ItemForm({
                   <select
                     value={values.place ?? ''}
                     onChange={(e) =>
-                      setValues({ ...values, place: e.target.value ? Number(e.target.value) : null })
+                      setValues({
+                        ...values,
+                        place: e.target.value ? Number(e.target.value) : null,
+                      })
                     }
                   >
                     <option value="">{t('Kein gespeicherter Ort')}</option>

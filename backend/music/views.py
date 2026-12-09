@@ -10,8 +10,8 @@ from rest_framework.response import Response
 
 from access.api_base import AuditMixin, OrgScopedMixin, revalidate
 from access.modules import module_on
-from partners.models import BusinessPartner
 from events import services
+from partners.models import BusinessPartner
 
 from .instrument_list import InstrumentField
 from .models import Assignment, Musician, Performance, Position, Skill
