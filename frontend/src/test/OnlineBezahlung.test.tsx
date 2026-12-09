@@ -286,9 +286,7 @@ describe('Öffentliche Spendenseite', () => {
       },
     })
     spendenseite('/spenden/k3Y')
-    expect(
-      await screen.findByRole('heading', { name: 'Spenden' }),
-    ).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Spenden' })).toBeInTheDocument()
     expect(screen.getByText(/kein echtes Geld/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Anderer Betrag' }))
     await userEvent.type(screen.getByLabelText('Betrag in Euro'), '30')
