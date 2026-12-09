@@ -9,12 +9,18 @@ import type { FeeRuleMode, HouseholdFeeRule } from '../../api/households.ts'
 import { errorMessage, useLoad } from '../../components/forms.ts'
 import { Alert, Checkbox, Field, Loading, SelectField } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
+import type { TermKey } from '../../learning/content.ts'
 
 const MODE_LABELS: Record<FeeRuleMode, string> = {
   none: t('keine Ermäßigung'),
   cap: t('Höchstbetrag'),
   flat: t('Pauschalbetrag'),
   stagger: t('Staffel'),
+}
+
+/** Begriffserklärung je Form; der Firmenbeitrag hat keine eigene */
+const TERM_OF_KIND: Partial<Record<HouseholdFeeRule['kind'], TermKey>> = {
+  family: 'family_fee',
 }
 
 /** Formularstand einer Regel: Zahlen als eingegebener Text */
@@ -163,7 +169,7 @@ function RuleFields({
     <div className="household-rule">
       <SelectField
         label={kind === 'company' ? t('Firmenbeitrag') : t('Familienbeitrag')}
-        term={kind === 'company' ? undefined : 'family_fee'}
+        term={TERM_OF_KIND[kind]}
         value={d.mode}
         disabled={!canEdit}
         error={errors.mode}
