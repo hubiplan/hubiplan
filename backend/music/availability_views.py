@@ -57,7 +57,7 @@ class OwnAbsences(APIView):
     def get(self, request, access_id):
         access = _portal_access(request.user, access_id)
         with tenant_context(access.organization_id, request.user.pk):
-            musician = own_musician(access)
+            musician = own_musician(access, ("music", "performances"))
             return Response(
                 {
                     "enabled": bool(musician),
@@ -71,7 +71,7 @@ class OwnAbsences(APIView):
     def post(self, request, access_id):
         access = _portal_access(request.user, access_id)
         with tenant_context(access.organization_id, request.user.pk):
-            musician = own_musician(access)
+            musician = own_musician(access, ("music", "performances"))
             if not musician:
                 raise NotFound()
             Musician.objects.select_for_update().get(pk=musician.pk)

@@ -6203,11 +6203,11 @@ msgstr "Inventory number"
 msgid "Musik"
 msgstr "Music"
 
-msgid "Musiker und Auftritte lesen"
-msgstr "View musicians and performances"
+msgid "Musiker, Proben und Auftritte lesen"
+msgstr "View musicians, rehearsals and performances"
 
-msgid "Musiker und Auftritte bearbeiten"
-msgstr "Manage musicians and performances"
+msgid "Musiker, Proben und Auftritte bearbeiten"
+msgstr "Manage musicians, rehearsals and performances"
 
 msgid "Bitte Mitglied oder Gastnamen angeben."
 msgstr "Please select a member or enter a guest name."
@@ -9554,8 +9554,8 @@ msgstr "Read sheet music library"
 msgid "Notenbestand pflegen: Stücke, Arrangements, Stimmen und Notendateien"
 msgstr "Maintain sheet music library: pieces, arrangements, parts and files"
 
-msgid "Auftritte, Musiker, Proben, Notenausgabe und Besetzung"
-msgstr "Performances, musicians, rehearsals, music handout and line-up"
+msgid "Musiker und Register, Proben, Notenausgabe, Instrumente und Live-Pult"
+msgstr "Musicians and sections, rehearsals, music handout, instruments and live stand"
 
 msgid "Schießsport"
 msgstr "Shooting sports"
@@ -19997,3 +19997,18 @@ msgstr "Practice and rehearsals"
 
 msgid "Probe"
 msgstr "Rehearsal"
+
+msgid "Auftritte"
+msgstr "Performances"
+
+msgid "Musik und Auftritte"
+msgstr "Music and performances"
+
+msgid ""
+"Auftritte mit Anfrage, Vertrag, Besetzung, Gage, Abrechnung und Auszahlung an "
+"die Mitwirkenden, für Kapellen, Tanzgarden, Spielmannszüge, Chöre und "
+"Theatergruppen"
+msgstr ""
+"Performances with enquiry, contract, line-up, fee, settlement and payout to "
+"the performers, for bands, dance troupes, marching bands, choirs and theatre "
+"groups"

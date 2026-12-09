@@ -42,7 +42,7 @@ class GuestAccessView(NoStore, OrgScopedMixin, APIView):
     write_permission = "music.edit"
 
     def row(self, pk, lock=False):
-        if not modules_on(self.org, "music", "events"):
+        if not modules_on(self.org, "performances", "events"):
             raise NotFound()
         row = get_object_or_404(
             Assignment.objects.select_related(

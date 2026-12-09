@@ -12,6 +12,7 @@ import { NoAccessPage } from '../NoticePages.tsx'
 import { UniformsKindsPage } from './UniformsKindsPage.tsx'
 import { InstrumentsPage } from './InstrumentsPage.tsx'
 import { musicArea } from './musicHelpers.ts'
+import { musicOn, performancesOn } from './access.ts'
 import { MusicWorkspace } from './MusicWorkspace.tsx'
 import { PERM } from '../../api/orgs.ts'
 
@@ -51,6 +52,16 @@ export function MusicRoute() {
     const query = params.toString()
     return <Navigate to={`${moved}${query ? `?${query}` : ''}`} replace />
   }
+  // Auftritte und Musik sind eigene Module (F4): fremde Bereiche führen zum eigenen Einstieg
+  const shows = performancesOn(org)
+  const performanceView = ['vereinbarung', 'besetzung', 'programm'].some((k) => params.get(k))
+  if (
+    !shows &&
+    (performanceView || ['', 'uebersicht', 'verfuegbarkeit', 'uniformen'].includes(area))
+  )
+    return <Navigate to="/musik/musiker" replace />
+  if (!musicOn(org) && (area === 'proben' || area === 'noten'))
+    return <Navigate to="/musik" replace />
   if (/^\d+$/.test(params.get('vereinbarung') || ''))
     return (
       <EngagementPage

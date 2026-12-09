@@ -1,13 +1,15 @@
 ---
 key: page.music
 titel: Music › Performances
-modul: music
+modul: performances
 rechte: [music.view]
 routen: [/musik]
 stichworte: [Music, performance, staffing, guest, fee, settlement, programme]
 ---
 
 Plan performances here: staffing, programme, guests and settlement. The other music items are in the menu: Overview, Availability, Musicians, Rehearsals and sheet music checkout, Sheet music library, Instruments and Instrumentation templates. Changes to existing entries save automatically; create new entries with **Save**.
+
+Performances are a module of their own. A club without a band, such as a dance troupe or theatre group, switches on only **Performances** under [Settings › Modules](/einstellungen/module); the menu item is then called **Performances** and lists performers instead of musicians. Rehearsals, sheet music checkout and the sheet music library belong to the **Music** module.
 
 ## Create a performance
 

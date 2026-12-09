@@ -44,7 +44,7 @@ def own_conflicts(access, row):
 class OwnAssignments(APIView):
     def rows(self, request, access_id):
         access = _portal_access(request.user, access_id)
-        if not module_on(access.organization, "music"):
+        if not module_on(access.organization, "performances"):
             return access, Assignment.objects.none()
         return access, Assignment.objects.filter(
             organization=access.organization,

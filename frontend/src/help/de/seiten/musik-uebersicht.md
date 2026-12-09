@@ -1,7 +1,7 @@
 ---
 key: page.music_overview
 titel: Musik › Übersicht
-modul: music
+modul: performances
 rechte: [music.view]
 routen: [/musik/uebersicht]
 stichworte: [Auftrittsübersicht, Rückmeldung, Konflikt, Vorbereitung]

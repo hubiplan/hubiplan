@@ -9,7 +9,7 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 
 from access.api_base import AuditMixin, OrgScopedMixin, revalidate
-from access.modules import module_on
+from access.modules import any_module_on, module_on
 from events import services
 from partners.models import BusinessPartner
 
@@ -131,10 +131,13 @@ class MusicViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
     allowed_org_types = ("club", "federation")
     pagination_class = None
     http_method_names = ["get", "post", "patch", "head", "options"]
+    # Musiker, Register und Vorlagen brauchen Musik oder Auftritte; Auftritte selbst nur
+    # Auftritte, Proben und Noten nur Musik (Prüfung der Modularisierung 08.12.2026, F4)
+    modules: tuple[str, ...] = ("music", "performances")
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if not module_on(self.org, "music"):
+        if not any_module_on(self.org, *self.modules):
             raise NotFound()
 
     def get_queryset(self):
@@ -214,6 +217,7 @@ class SkillViewSet(MusicViewSet):
 
 class PerformanceViewSet(MusicViewSet):
     serializer_class = MusicPerformanceSerializer
+    modules = ("performances",)
 
     def get_queryset(self):
         return (
@@ -284,6 +288,8 @@ class PerformanceViewSet(MusicViewSet):
 
 class PerformanceChildViewSet(MusicViewSet):
     """Einzeländerungen teilen sich die Auftrittssperre mit Sammeländerungen."""
+
+    modules = ("performances",)
 
     def lock_performance(self, pk):
         Performance.objects.select_for_update().get(pk=pk, organization=self.org)

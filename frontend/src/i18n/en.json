@@ -12080,5 +12080,6 @@
   "{anlage}: Buchung noch nicht bestätigt, bitte in der Belegung klären.": "{anlage}: booking not confirmed yet, please sort it out under Bookings.",
   "{anlage}: Buchung storniert.": "{anlage}: booking cancelled.",
   "Kein gespeicherter Ort": "No saved place",
-  "Termine an diesem Ort und die Belegung meinen denselben Ort.": "Events at this place and bookings refer to the same place."
+  "Termine an diesem Ort und die Belegung meinen denselben Ort.": "Events at this place and bookings refer to the same place.",
+  "Mitwirkende": "Performers"
 }

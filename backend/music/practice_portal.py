@@ -9,7 +9,7 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.modules import module_on
+from access.modules import any_module_on, module_on
 from core.tenancy import tenant_context
 from documents import services as documents
 from documents.models import Document
@@ -34,8 +34,9 @@ from .practice_programs import program_for, with_programs
 from .scores import voice
 
 
-def own_musician(access):
-    if not module_on(access.organization, "music"):
+def own_musician(access, modules=("music",)):
+    """Eigenes Musikerprofil; Abwesenheiten gelten auch für Auftritte ohne Musik (F4)."""
+    if not any_module_on(access.organization, *modules):
         return None
     if not access.membership.current_period() or access.membership.purged_at:
         return None

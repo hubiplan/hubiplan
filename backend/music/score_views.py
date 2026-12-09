@@ -106,7 +106,7 @@ class ProgramView(OrgScopedMixin, APIView):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        if not modules_on(self.org, "music", "events"):
+        if not modules_on(self.org, "performances", "events"):
             raise NotFound()
         if "events.view" not in self.org_permissions:
             raise PermissionDenied()

@@ -1,7 +1,7 @@
 ---
 key: page.music_uniforms
 titel: Music › Uniforms and performance types
-modul: music
+modul: performances
 rechte: [music.view]
 routen: [/musik/uniformen]
 stichworte: [Uniform, costume, checklist, performance type, parade, concert, tattoo]

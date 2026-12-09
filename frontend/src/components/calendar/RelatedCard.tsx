@@ -1,4 +1,5 @@
 import { EventTaskRow } from '../TodoEventLink.tsx'
+import { performancesOn } from '../../pages/music/access.ts'
 import { Link, useNavigate } from 'react-router-dom'
 import { useOptionalOrg } from '../../org/OrgContext.tsx'
 import { EventMaterialRow } from '../MaterialReferences.tsx'
@@ -11,7 +12,6 @@ import { EventProjectPanel } from './EventProject.tsx'
 import { EventRow } from './EventRow.tsx'
 import { contentApi } from '../../api/website.ts'
 import { t } from '../../i18n/index.ts'
-import { PERM } from '../../api/orgs.ts'
 
 /**
  * Eigene Veranstaltungsseite auf der Webseite (Anmeldung A4, nur bei öffentlichen Terminen):
@@ -103,7 +103,7 @@ export function RelatedCard({
     titel: event.title,
     vorkommen: originalStart,
   })
-  const music = !!org?.modules.includes('music') && !!org.permissions.includes(PERM.musicView)
+  const music = performancesOn(org)
   return (
     <section className="card event-card event-related">
       <h3 className="event-card-title">{t('Zu diesem Termin')}</h3>
@@ -200,7 +200,7 @@ export function RelatedCard({
       <EventTaskRow base={base} eventId={event.id} />
       {music && (
         <EventRow
-          label={t('Musik')}
+          label={t('Auftritte')}
           actions={
             <Link className="button button-ghost" to={`/musik?art=performances&termin=${event.id}`}>
               {t('Auftritt planen')}
