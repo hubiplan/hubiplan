@@ -33,7 +33,7 @@ from django.utils.translation import gettext
 from access.modules import module_on as modul_an
 from core.i18n import date_text
 
-from .models import DiscountAssignment, FeeProof, ProofDiscount
+from .models import DiscountAssignment, FeeProof, ProofDiscount, ProofSettings
 
 CENT = Decimal("0.01")
 # So lange vor Beginn des Beitragsjahres lässt sich ein Nachweis dafür einreichen
@@ -56,7 +56,14 @@ def module_on(org) -> bool:
         org.type in (Organization.Type.CLUB, Organization.Type.FEDERATION)
         and org.keeps_members
         and modul_an(org, "billing")
+        and switched_on(org)
     )
+
+
+def switched_on(org) -> bool:
+    """Zusatzfunktion „Beitragsnachweise“ (ohne Einstellungen: an, wie vor dem Schalter)."""
+    flag = ProofSettings.objects.filter(organization=org).values_list("enabled", flat=True).first()
+    return True if flag is None else bool(flag)
 
 
 def day_in(year: int, month: int, day: int) -> datetime.date:
@@ -509,8 +516,6 @@ def submit(
             logging.getLogger(__name__).exception("Vorprüfung eines Nachweises fehlgeschlagen")
             proof.precheck = {"level": "yellow", "reasons": ["error"]}
     proof.save()
-    from .models import ProofSettings
-
     cfg = ProofSettings.objects.filter(organization=org).first()
     if (
         cfg is not None

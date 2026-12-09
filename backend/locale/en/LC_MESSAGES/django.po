@@ -20022,3 +20022,9 @@ msgstr "Please choose who receives it."
 
 msgid "Gelöschtes Mitglied"
 msgstr "Deleted member"
+
+msgid "Online-Aufnahmeantrag"
+msgstr "Online membership application"
+
+msgid "Beitragsnachweise: Ermäßigung nur mit Nachweis"
+msgstr "Fee proofs: reduction only with proof"

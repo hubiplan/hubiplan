@@ -5,8 +5,11 @@ Erfundene Daten."""
 import pytest
 
 from access.modules import EXTRAS, MODULE_BY_ID
+from admission.models import ApplicationForm
 from billing.models import BillingSettings
 from expenses.models import ExpenseSettings
+from feeproofs import services as feeproofs
+from feeproofs.models import ProofSettings
 from organizations.models import Organization
 
 pytestmark = pytest.mark.django_db
@@ -24,6 +27,10 @@ def test_verzeichnis_der_zusatzfunktionen():
             Organization._meta.get_field(extra.field)
         elif extra.store == "expenses":
             ExpenseSettings._meta.get_field(extra.field)
+        elif extra.store == "admission":
+            ApplicationForm._meta.get_field(extra.field)
+        elif extra.store == "feeproofs":
+            ProofSettings._meta.get_field(extra.field)
         else:
             BillingSettings._meta.get_field(extra.field)
 
@@ -114,3 +121,25 @@ def test_vorschau_zaehlt_eintraege_beim_ausschalten(orgs, board_a, api):
     assert data["kept"]["events"] == 2
     org.refresh_from_db()
     assert "events" in org.enabled_modules
+
+
+def test_aufnahmeantrag_und_beitragsnachweise_sind_zusatzfunktionen(orgs, board_a, api):
+    """F7: Online-Aufnahmeantrag (Mitglieder) und Beitragsnachweise (Beiträge) erscheinen unter
+    Einstellungen › Module; ohne Einstellungen gilt wie bisher: Antrag aus, Nachweise an."""
+    org = orgs["a"]
+    org.enabled_modules = ["members", "finance", "billing"]
+    org.released_modules = list(org.enabled_modules)
+    org.save()
+    c = api(board_a)
+    base = f"/api/orgs/{org.pk}/modules/"
+    state = _extras(c.get(base).json())
+    assert state["admission"] is False and state["fee_proofs"] is True
+    assert feeproofs.module_on(org)
+    resp = c.patch(base, {"extras": {"admission": True, "fee_proofs": False}}, JSON)
+    assert resp.status_code == 200, resp.content
+    state = _extras(resp.json())
+    assert state["admission"] is True and state["fee_proofs"] is False
+    assert ApplicationForm.objects.get(organization=org).enabled
+    assert not ProofSettings.objects.get(organization=org).enabled
+    org.refresh_from_db()
+    assert not feeproofs.module_on(org)

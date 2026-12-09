@@ -1,5 +1,7 @@
 from django.apps import AppConfig
 
+from access import modules as access_modules
+
 
 class FeeproofsConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
@@ -33,9 +35,21 @@ class FeeproofsConfig(AppConfig):
         post_delete.connect(drop, sender=FeeProof, dispatch_uid="feeproof-file")
         post_delete.connect(drop, sender=ApplicationProof, dispatch_uid="application-proof-file")
 
-        from access import modules
+        access_modules.register_org_flag("fee_proofs_enabled", _fee_proofs_enabled)
+        # Zusatzfunktion „Beitragsnachweise“ des Moduls Beiträge (access/modules.py EXTRAS)
+        access_modules.register_store("feeproofs", target=_settings, is_on=_setting_on)
 
-        modules.register_org_flag("fee_proofs_enabled", _fee_proofs_enabled)
+
+def _settings(org):
+    from .models import ProofSettings
+
+    return ProofSettings.objects.get_or_create(organization=org)[0]
+
+
+def _setting_on(org, field: str) -> bool:
+    from .services import switched_on
+
+    return switched_on(org)
 
 
 def _fee_proofs_enabled(org) -> bool:

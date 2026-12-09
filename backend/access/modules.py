@@ -506,6 +506,13 @@ EXTRAS: tuple[Extra, ...] = (
         "lsb_report_enabled",
     ),
     Extra(
+        "admission",
+        gettext_noop("Online-Aufnahmeantrag"),
+        "members",
+        "enabled",
+        store="admission",
+    ),
+    Extra(
         "photo_approval",
         gettext_noop("Hochgeladene Mitgliederfotos erst nach Freigabe anzeigen"),
         "members",
@@ -546,6 +553,13 @@ EXTRAS: tuple[Extra, ...] = (
     ),
     Extra("reserves", gettext_noop("Rücklagen führen"), "tax", "reserves_enabled"),
     Extra("sepa", gettext_noop("SEPA-Lastschrift"), "billing", "sepa_enabled", store="billing"),
+    Extra(
+        "fee_proofs",
+        gettext_noop("Beitragsnachweise: Ermäßigung nur mit Nachweis"),
+        "billing",
+        "enabled",
+        store="feeproofs",
+    ),
     Extra(
         "vat",
         gettext_noop("Umsatzsteuer auf Rechnungen ausweisen"),

@@ -1,5 +1,7 @@
 from django.apps import AppConfig
 
+from access import modules as access_modules
+
 
 class AdmissionConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
@@ -16,6 +18,20 @@ class AdmissionConfig(AppConfig):
 
         facts.register("admission.privacy", _privacy)
         facts.register("admission.form_key", _form_key)
+        # Zusatzfunktion „Online-Aufnahmeantrag“ des Moduls Mitglieder (access/modules.py EXTRAS)
+        access_modules.register_store("admission", target=_form, is_on=_form_on)
+
+
+def _form(org):
+    from .services import form_for
+
+    return form_for(org)
+
+
+def _form_on(org, field: str) -> bool:
+    from .models import ApplicationForm
+
+    return ApplicationForm.objects.filter(organization=org, enabled=True).exists()
 
 
 def _privacy(org) -> dict | None:
