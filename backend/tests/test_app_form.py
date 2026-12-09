@@ -29,8 +29,13 @@ OHNE_BEISPIEL = af.CONFIG / "app_ohne_beispiel.txt"
 def abrufe(monkeypatch):
     """Die Uhr steht für die Abrufe auf heute 12 Uhr (Ortszeit) und läuft von dort weiter.
     Sonst hängt die Form an der Tageszeit: Endet der letzte Demotermin des Tages, fällt etwa
-    ``next_event`` am späten Abend auf einen anderen Termin oder ganz weg."""
-    mittag = timezone.make_aware(datetime.datetime.combine(timezone.localdate(), datetime.time(12)))
+    ``next_event`` am späten Abend auf einen anderen Termin oder ganz weg.
+
+    ``APP_FORM_STICHTAG=JJJJ-MM-TT`` stellt die Uhr auf einen anderen Tag; so lässt sich prüfen,
+    dass die Form nicht vom Datum abhängt."""
+    stichtag = os.environ.get("APP_FORM_STICHTAG")
+    tag = datetime.date.fromisoformat(stichtag) if stichtag else timezone.localdate()
+    mittag = timezone.make_aware(datetime.datetime.combine(tag, datetime.time(12)))
     start = time.monotonic()
     monkeypatch.setattr(
         timezone, "now", lambda: mittag + datetime.timedelta(seconds=time.monotonic() - start)
