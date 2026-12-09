@@ -37,6 +37,9 @@ def test_gruppen_wie_menue_und_voraussetzung_zuerst():
     assert [g.id for g in GROUPS] == [
         "members",
         "planning",
+        "practice",
+        "equipment",
+        "branches",
         "life",
         "communication",
         "website",

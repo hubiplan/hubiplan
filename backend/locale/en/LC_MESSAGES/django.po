@@ -20028,3 +20028,12 @@ msgstr "Online membership application"
 
 msgid "Beitragsnachweise: Ermäßigung nur mit Nachweis"
 msgstr "Fee proofs: reduction only with proof"
+
+msgid "Übungs- und Spielbetrieb"
+msgstr "Practice and matches"
+
+msgid "Ausstattung"
+msgstr "Equipment"
+
+msgid "Sparten"
+msgstr "Divisions"

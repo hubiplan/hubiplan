@@ -22,6 +22,26 @@
       "label_en": "Planning"
     },
     {
+      "id": "uebungsbetrieb",
+      "label": "Übungs- und Spielbetrieb",
+      "label_en": "Practice and matches"
+    },
+    {
+      "id": "ausstattung",
+      "label": "Ausstattung",
+      "label_en": "Equipment"
+    },
+    {
+      "id": "sparten",
+      "label": "Sparten",
+      "label_en": "Divisions"
+    },
+    {
+      "id": "vereinsleben",
+      "label": "Vereinsleben",
+      "label_en": "Club life"
+    },
+    {
       "id": "kommunikation",
       "label": "Kommunikation",
       "label_en": "Communication"
@@ -30,11 +50,6 @@
       "id": "webseite",
       "label": "Webseite",
       "label_en": "Website"
-    },
-    {
-      "id": "vereinsleben",
-      "label": "Vereinsleben",
-      "label_en": "Club life"
     },
     {
       "id": "finanzen",
@@ -52,19 +67,19 @@
     "mein-bereich": "start",
     "termine": "planung",
     "versammlungen": "planung",
-    "training": "planung",
-    "mannschaften": "planung",
+    "training": "uebungsbetrieb",
+    "mannschaften": "uebungsbetrieb",
     "helferdienste": "planung",
     "aufgaben": "planung",
     "fristenkalender": "planung",
-    "belegung": "planung",
+    "belegung": "ausstattung",
     "mitglieder": "mitglieder",
     "untereinheiten": "untereinheiten",
     "abteilung": "mitglieder",
     "wettbewerbe": "vereinsleben",
     "meldungen": "vereinsleben",
-    "musik": "vereinsleben",
-    "noten": "vereinsleben",
+    "musik": "sparten",
+    "noten": "sparten",
     "chronik": "vereinsleben",
     "rundschreiben": "kommunikation",
     "umfragen": "kommunikation",
@@ -75,7 +90,7 @@
     "finanzen": "finanzen",
     "geschaeftspartner": "finanzen",
     "dsgvo": "verein",
-    "material": "planung",
+    "material": "ausstattung",
     "bestellungen": "vereinsleben",
     "verzehrkonto": "vereinsleben",
     "einstellungen": "verein",

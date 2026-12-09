@@ -127,9 +127,29 @@ describe('Anordnung des Menüs', () => {
   })
 
   it('Platzhalter {bereich:…} nennt den Bereich nach der Anordnung', () => {
-    expect(fillAreas('unter {bereich:belegung}')).toBe('unter Planung')
+    expect(fillAreas('unter {bereich:belegung}')).toBe('unter Ausstattung')
     expect(fillAreas('unter {bereich:termine}', WEBSITE_OWN)).toBe('unter Schießsport')
     expect(fillAreas('{bereich:gibtsnicht}')).toBe('{bereich:gibtsnicht}')
+  })
+
+  it('eine ältere Anordnung ohne die neuen Bereiche zeigt die Menüpunkte am alten Ort', () => {
+    const before: MenuLayout = {
+      v: 1,
+      areas: ['start', 'mitglieder', 'planung', 'vereinsleben', 'verein'].map((id) => ({ id })),
+      items: {},
+    }
+    const at = (id: string) =>
+      areaOf(
+        before,
+        modules.find((m) => m.id === id)!,
+      )
+    expect(['training', 'mannschaften', 'material', 'belegung'].map(at)).toEqual([
+      'planung',
+      'planung',
+      'planung',
+      'planung',
+    ])
+    expect(['musik', 'noten'].map(at)).toEqual(['vereinsleben', 'vereinsleben'])
   })
 
   it('die Bereichsleiste zeigt die Anordnung der Einheit', async () => {
@@ -166,11 +186,11 @@ describe('Anordnung des Menüs', () => {
       'GET /api/me/organizations/': () => ({ status: 200, body: [org] }),
       'GET /api/orgs/7/menu-layout/': () => ({
         status: 200,
-        body: { layout: musik, can_undo: false, owned: true, max_areas: 12 },
+        body: { layout: musik, can_undo: false, owned: true, max_areas: 15 },
       }),
       'PUT /api/orgs/7/menu-layout/': () => ({
         status: 200,
-        body: { layout: null, can_undo: true, owned: true, max_areas: 12 },
+        body: { layout: null, can_undo: true, owned: true, max_areas: 15 },
       }),
     })
     renderApp('/einstellungen/menue')
@@ -209,7 +229,7 @@ describe('Anordnung des Menüs', () => {
       'GET /api/me/organizations/': () => ({ status: 200, body: [org] }),
       'GET /api/orgs/7/menu-layout/': () => ({
         status: 200,
-        body: { layout: null, can_undo: false, owned: true, max_areas: 12 },
+        body: { layout: null, can_undo: false, owned: true, max_areas: 15 },
       }),
       'PUT /api/orgs/7/menu-layout/': () => ({
         status: 200,
@@ -217,7 +237,7 @@ describe('Anordnung des Menüs', () => {
           layout: { v: 1, areas: AREAS.map((a) => ({ id: a.id })), items: { termine: 'verein' } },
           can_undo: true,
           owned: true,
-          max_areas: 12,
+          max_areas: 15,
         },
       }),
     })

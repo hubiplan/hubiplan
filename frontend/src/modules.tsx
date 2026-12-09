@@ -34,15 +34,18 @@ export type AreaId =
   | 'mitglieder'
   | 'untereinheiten'
   | 'planung'
+  | 'uebungsbetrieb'
+  | 'ausstattung'
+  | 'sparten'
+  | 'vereinsleben'
   | 'kommunikation'
   | 'webseite'
-  | 'vereinsleben'
   | 'finanzen'
   | 'verein'
 
 export interface AppModule {
   id: string
-  /** Bereich der Bereichsleiste (Konzept Web-Oberfläche: neun Bereiche) */
+  /** Bereich der Bereichsleiste (Konzept Web-Oberfläche, Bereiche siehe AREAS) */
   area: AreaId
   label: string
   /** Ein kurzer Satzteil, was man dort tut (Bereichsübersicht) */
@@ -146,7 +149,7 @@ export interface AppArea {
 }
 
 /**
- * Die neun Bereiche der Bereichsleiste, in fester Reihenfolge. Jeder Menüpunkt gehört zu
+ * Die Bereiche der Bereichsleiste, in fester Reihenfolge. Jeder Menüpunkt gehört zu
  * genau einem Bereich; das Bereichsmenü daneben zeigt nur die Punkte des gewählten Bereichs.
  */
 export const AREAS: AppArea[] = [
@@ -175,6 +178,30 @@ export const AREAS: AppArea[] = [
       'M8 4.5H6v16h12v-16h-2M9 3h6v3H9zM8.5 11l1.5 1.5L12.5 10M14 11.5h2M8.5 16l1.5 1.5 2.5-2.5M14 16.5h2',
     ),
   },
+  // Übungs- und Spielbetrieb, Ausstattung und Sparten nach dem Zielbild der Modulgruppen
+  // (09.12.2026): Planung behält nur das Planen, Vereinsleben nur, was jeden Verein betrifft
+  {
+    id: 'uebungsbetrieb',
+    label: t('Übungs- und Spielbetrieb'),
+    icon: icon('M12 8.5V13l3 2M9.5 2.5h5M12 2.5v3M12 5.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15'),
+  },
+  {
+    id: 'ausstattung',
+    label: t('Ausstattung'),
+    icon: icon('M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9'),
+  },
+  {
+    id: 'sparten',
+    label: t('Sparten'),
+    icon: icon('M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'),
+  },
+  {
+    id: 'vereinsleben',
+    label: t('Vereinsleben'),
+    icon: icon(
+      'M4 20.5l4-11.5 7.5 7.5zM6 14.5l3.5 3.5M14 3.5v2.5M19 5l-2 2M20.5 10H18M11.5 8l1.5-1.5M16 12.5l1.5-1.5',
+    ),
+  },
   {
     id: 'kommunikation',
     label: t('Kommunikation'),
@@ -185,13 +212,6 @@ export const AREAS: AppArea[] = [
     id: 'webseite',
     label: t('Webseite'),
     icon: icon('M3 5h18v14H3zM3 9h18M6 7h.01M8.5 7h.01M7 13h6M7 16h10'),
-  },
-  {
-    id: 'vereinsleben',
-    label: t('Vereinsleben'),
-    icon: icon(
-      'M4 20.5l4-11.5 7.5 7.5zM6 14.5l3.5 3.5M14 3.5v2.5M19 5l-2 2M20.5 10H18M11.5 8l1.5-1.5M16 12.5l1.5-1.5',
-    ),
   },
   { id: 'finanzen', label: t('Finanzen'), icon: icon('M3 6h18v12H3zM3 10h18M7 14.5h4') },
   // Bereich „Einstellungen“ statt „Verein“ (Issue #703): In einer Vereinsverwaltung gehört
@@ -267,7 +287,7 @@ export const modules: AppModule[] = [
   // Training und Anwesenheit, mit Schießsport auch Schießbuch (Lückenliste 20.11., B1)
   {
     id: 'training',
-    area: 'planung',
+    area: 'uebungsbetrieb',
     label: t('Training'),
     text: t('Übungsabende, Anwesenheit und Auswertung'),
     path: '/training',
@@ -287,7 +307,7 @@ export const modules: AppModule[] = [
   // Mannschaften mit Kader je Saison (Konzept Mannschaften und Spielbetrieb)
   {
     id: 'mannschaften',
-    area: 'planung',
+    area: 'uebungsbetrieb',
     label: t('Mannschaften'),
     text: t('Mannschaften je Saison mit Kader, Trainern und Trainingszeiten'),
     path: '/mannschaften',
@@ -344,7 +364,7 @@ export const modules: AppModule[] = [
   {
     // Belegung ist Planung: wer wann welchen Raum oder welches Material hat (Web-Oberfläche W9)
     id: 'belegung',
-    area: 'planung',
+    area: 'ausstattung',
     label: t('Belegung'),
     text: t('Räume und Material buchen und Belegung planen'),
     path: '/belegung',
@@ -431,7 +451,7 @@ export const modules: AppModule[] = [
   },
   {
     id: 'musik',
-    area: 'vereinsleben',
+    area: 'sparten',
     label: t('Musik'),
     // Ohne Musik heißt der Menüpunkt „Auftritte“ (Tanzgarde, Theatergruppe; F4)
     labelFor: (org) => (musicOn(org) ? t('Musik') : t('Auftritte')),
@@ -443,7 +463,7 @@ export const modules: AppModule[] = [
   },
   {
     id: 'noten',
-    area: 'vereinsleben',
+    area: 'sparten',
     label: t('Noten'),
     text: t('Notenarchiv mit Stücken, Stimmen und Unterlagen'),
     path: '/noten',
@@ -592,7 +612,7 @@ export const modules: AppModule[] = [
     // Material sowie Räume und Anlagen: ein Menüpunkt (Menüprüfung M-02), in Planung neben der
     // Belegung (Issue #703)
     id: 'material',
-    area: 'planung',
+    area: 'ausstattung',
     label: t('Material & Räume'),
     text: t('Bestand, Ausgabe, Räume und Anlagen'),
     labelFor: (org, ws) => {

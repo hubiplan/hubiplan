@@ -29,7 +29,7 @@ def _status(client, org, paths):
 
 def test_auftritte_brauchen_keine_musik():
     modul = MODULE_BY_ID["performances"]
-    assert modul.group == "life"
+    assert modul.group == "branches"
     assert modul.requires == ("events",)
     assert "performances" not in MODULE_BY_ID["music"].requires
 

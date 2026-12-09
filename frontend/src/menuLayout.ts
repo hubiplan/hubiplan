@@ -14,7 +14,7 @@ import { EXTRA_ICONS, svgIcon } from './menuIcons.tsx'
 import type { MenuLayout, MenuLayoutArea } from './api/typen.ts'
 export type { MenuLayout, MenuLayoutArea }
 
-export const MAX_AREAS = 12
+export const MAX_AREAS = 15
 export const MIN_AREAS = 2
 export const MAX_LABEL = 24
 
@@ -32,6 +32,13 @@ export interface ArrangedArea {
 const STANDARD_IDS = AREAS.map((a) => a.id as string)
 const MODULE_IDS = modules.map((m) => m.id)
 const isCustom = (id: string) => /^b[1-9][0-9]?$/.test(id)
+// Bereiche, die aus anderen hervorgegangen sind (wie FORMER in menu_layout.py): Eine gespeicherte
+// Anordnung ohne den neuen Bereich zeigt seine Menüpunkte weiter am alten Ort.
+const FORMER: Record<string, string> = {
+  uebungsbetrieb: 'planung',
+  ausstattung: 'planung',
+  sparten: 'vereinsleben',
+}
 
 export function kindOf(id: string): AreaKind {
   if (STANDARD_IDS.includes(id)) return 'standard'
@@ -89,6 +96,8 @@ export function areaOf(layout: MenuLayout | null | undefined, m: Pick<AppModule,
   if (chosen && ids.includes(chosen)) return chosen
   if (ids.includes(m.id)) return m.id
   if (ids.includes(fallback)) return fallback
+  const former = FORMER[fallback]
+  if (former && ids.includes(former)) return former
   return ids.length > 1 ? ids[1] : ids[0]
 }
 
