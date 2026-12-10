@@ -456,6 +456,9 @@ export function themeVars(theme: ThemeColors, scheme: Scheme = 'light'): ThemeVa
   }
 }
 
+/** data-farben-vorab: gesetzt von public/farben-vorab.js, bis eine Seite eigene Farben setzt */
+const EARLY_MARK = 'farbenVorab'
+
 /**
  * Erscheinungsbild der aktiven Einheit direkt am Wurzelelement. null: keines, dann gilt
  * das der Instanz (applyPlatformTheme) und darunter der Standard aus theme.css.
@@ -465,6 +468,7 @@ export function applyTheme(
   root: HTMLElement = document.documentElement,
 ) {
   lastTheme = { theme, root }
+  delete root.dataset[EARLY_MARK]
   if (!theme) {
     for (const v of VARS) root.style.removeProperty(v)
     return
@@ -479,6 +483,17 @@ export function applyTheme(
 
 let scheme: Scheme = 'light'
 let lastTheme: { theme: ThemeColors | null; root: HTMLElement } | null = null
+
+/**
+ * Farben aus public/farben-vorab.js wieder entfernen, solange noch keine Seite eigene gesetzt
+ * hat (z. B. abgemeldet auf der Anmeldeseite). Hat eine öffentliche Seite schon die Farben
+ * ihres Vereins gesetzt, bleiben diese.
+ */
+export function clearEarlyTheme(root: HTMLElement = document.documentElement) {
+  if (!(EARLY_MARK in root.dataset)) return
+  delete root.dataset[EARLY_MARK]
+  for (const v of VARS) root.style.removeProperty(v)
+}
 
 /**
  * Hell oder dunkel für die Vereinsfarben. Die Farben einer Einheit stehen direkt am
@@ -502,6 +517,7 @@ export function applyPlatformTheme(theme: ThemeColors | null, doc: Document = do
   let el = doc.getElementById(PLATFORM_STYLE_ID)
   if (!theme) {
     el?.remove()
+    rememberPlatformCss(null)
     return
   }
   if (!el) {
@@ -516,4 +532,52 @@ export function applyPlatformTheme(theme: ThemeColors | null, doc: Document = do
       .join(' ')
   // Dunkel mit eigener Regel, damit sie die dunklen Standardwerte aus theme.css ersetzt
   el.textContent = `:root { ${css('light')} } :root[data-theme='dark'] { ${css('dark')} }`
+  rememberPlatformCss(el.textContent)
+}
+
+/**
+ * Zuletzt gültige Farben im Browser merken, damit public/farben-vorab.js sie beim nächsten Laden
+ * setzt, bevor die Oberfläche zeichnet. Sonst erscheinen nach jedem Neuladen kurz die Farben
+ * der Instanz (oder die Standardfarben), bis Instanz und Einheit nachgeladen sind.
+ * Aufbau: { v: 1, einheit?: { light, dark }, plattform?: string (Stilregel für :root) }.
+ */
+export const VORAB_KEY = 'hubiplan.farbenVorab'
+
+type Vorab = {
+  v: 1
+  einheit?: Record<Scheme, Record<string, string>>
+  plattform?: string
+}
+
+function updateVorab(change: (v: Vorab) => void) {
+  try {
+    let stored: Vorab = { v: 1 }
+    try {
+      const parsed = JSON.parse(localStorage.getItem(VORAB_KEY) ?? 'null') as Vorab | null
+      if (parsed && parsed.v === 1) stored = parsed
+    } catch {
+      // Unlesbares neu anlegen
+    }
+    change(stored)
+    if (stored.einheit || stored.plattform) localStorage.setItem(VORAB_KEY, JSON.stringify(stored))
+    else localStorage.removeItem(VORAB_KEY)
+  } catch {
+    // Ohne Speicher eben ohne Vorab-Farben
+  }
+}
+
+/** Erscheinungsbild der gewählten Einheit merken (null: keine Einheit, z. B. abgemeldet). */
+export function rememberTheme(theme: ThemeColors | null) {
+  updateVorab((v) => {
+    if (theme) v.einheit = { light: themeVars(theme, 'light'), dark: themeVars(theme, 'dark') }
+    else delete v.einheit
+  })
+}
+
+/** Stilregel der Instanz merken (null: Standardfarben). */
+function rememberPlatformCss(css: string | null) {
+  updateVorab((v) => {
+    if (css) v.plattform = css
+    else delete v.plattform
+  })
 }
