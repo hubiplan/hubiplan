@@ -20871,3 +20871,84 @@ msgstr "Name, email, phone, year of birth, interest, trial dates"
 
 msgid "Sechs Monate nach dem letzten Kontakt gelöscht, nach Abschluss nach 30 Tagen"
 msgstr "Deleted six months after the last contact, 30 days after closing"
+
+msgid "unter 3"
+msgstr "under 3"
+
+msgid "Erster Monat, z. B. 2025-01 (ohne: die letzten Jahre)."
+msgstr "First month, e.g. 2025-01 (without: the last few years)."
+
+msgid "Letzter Monat, z. B. 2026-12."
+msgstr "Last month, e.g. 2026-12."
+
+msgid "Abschnitte je Monat oder je Jahr."
+msgstr "Periods per month or per year."
+
+msgid "Mitgliederentwicklung des Vereins. „abschnitte“ nennt je Zeitabschnitt den Bestand am Ende sowie Ein- und Austritte darin; „mitgliedsarten“ und „gruppen“ nennen den Bestand am Ende jedes Abschnitts."
+msgstr "Membership development of the club. “abschnitte” gives, per period, the number of members at its end and the joins and leaves within it; “mitgliedsarten” and “gruppen” give the number of members at the end of each period."
+
+msgid "Mitglieder am Stichtag nach Altersgruppe und Geschlecht. Zellen mit 1 oder 2 Personen stehen als „unter 3“, die Summen sind genau. Wohnorte gibt es hier nicht."
+msgstr "Members on the reference date by age group and gender. Cells with 1 or 2 people appear as “under 3”; the totals are exact. Places of residence are not included."
+
+msgid "„jahr“ muss eine Jahreszahl sein."
+msgstr "“jahr” must be a year."
+
+msgid "Kasse im Geschäftsjahr: Einnahmen und Ausgaben je Kategorie und je Konto, in Euro. Umbuchungen zwischen eigenen Konten zählen nicht als Einnahme oder Ausgabe."
+msgstr "Cash book for the financial year: income and expenses per category and per account, in euros. Transfers between own accounts do not count as income or expenses."
+
+msgid "Entwicklung der Kasse über die Zeit, in Euro: je Abschnitt Einnahmen, Ausgaben, Ergebnis und Bestand aller Konten am Ende; je Kategorie die Summen im Zeitraum und im gleich langen Zeitraum davor."
+msgstr "Development of the cash book over time, in euros: per period income, expenses, result and the balance of all accounts at its end; per category the totals in the period and in the equally long period before."
+
+msgid "Mitgliederentwicklung"
+msgstr "Membership development"
+
+msgid "Zahlen zur Mitgliederentwicklung des Vereins: Bestand, Eintritte und Austritte je Monat oder Jahr, Bestand je Mitgliedsart und Abteilung, Austrittsgründe, Altersverteilung. Nur Anzahlen, keine Namen. Beispiel: „Wie viele Mitglieder sind 2026 eingetreten?“"
+msgstr "Figures on the club's membership development: members, joins and leaves per month or year, members per membership type and department, reasons for leaving, age distribution. Counts only, no names. Example: “How many members joined in 2026?”"
+
+msgid "Mitglieder am Stichtag"
+msgstr "Members on the reference date"
+
+msgid "Mitglieder an einem Stichtag nach Altersgruppe und Geschlecht, auch je Abteilung und Mitgliedsart. Kleine Zellen (1 oder 2) stehen als „unter 3“. Beispiel: „Wie viele Jugendliche unter 18 hatten wir am 31.12.2025?“"
+msgstr "Members on a reference date by age group and gender, also per department and membership type. Small cells (1 or 2) appear as “under 3”. Example: “How many young people under 18 did we have on 31 Dec 2025?”"
+
+msgid "Kasse im Geschäftsjahr"
+msgstr "Cash book for the financial year"
+
+msgid "Einnahmen, Ausgaben und Ergebnis eines Geschäftsjahrs, je Kategorie, je Konto und je steuerlichem Bereich, mit Anfangs- und Endbestand. Keine einzelnen Buchungen. Beispiel: „Was hat uns das Sommerfest 2026 gebracht?“"
+msgstr "Income, expenses and result of a financial year, per category, per account and per tax area, with opening and closing balance. No individual bookings. Example: “What did the 2026 summer festival bring in?”"
+
+msgid "Entwicklung der Kasse"
+msgstr "Cash book development"
+
+msgid "Einnahmen, Ausgaben und Bestand je Monat oder Jahr über einen Zeitraum, je Kategorie mit Vergleich zum Zeitraum davor. Keine einzelnen Buchungen."
+msgstr "Income, expenses and balance per month or year over a period, per category compared with the period before. No individual bookings."
+
+msgid "„raster“ ist monat oder jahr."
+msgstr "“raster” is monat or jahr."
+
+msgid "„stichtag“ muss ein Datum wie 2026-12-31 sein."
+msgstr "“stichtag” must be a date such as 2026-12-31."
+
+msgid "Jahrgang"
+msgstr "Year of birth"
+
+msgid "„%(name)s“ muss ein Monat wie 2026-01 sein."
+msgstr "“%(name)s” must be a month such as 2026-01."
+
+msgid "Datum, z. B. 2025-12-31 (ohne: heute)."
+msgstr "Date, e.g. 2025-12-31 (without: today)."
+
+msgid "Einteilung: sport (wie bei der Bestandsmeldung), jugend (Jugendgruppen bis 26) oder zehn (Zehnerschritte)."
+msgstr "Grouping: sport (as in the membership report), jugend (youth groups up to 26) or zehn (steps of ten)."
+
+msgid "Alter nach Jahrgang statt am Stichtag."
+msgstr "Age by year of birth instead of on the reference date."
+
+msgid "Geschäftsjahr (ohne: das laufende)."
+msgstr "Financial year (without: the current one)."
+
+msgid "Die Bank bietet über diesen Zugang keine Echtzeit-Sammelüberweisung an. Bitte als normale Überweisung einreichen."
+msgstr "The bank does not offer instant batch transfers through this access. Please submit it as a normal transfer."
+
+msgid "Vereinszahlen lesen: Anzahlen und Summen aus Mitgliederentwicklung, Stichtagsstatistik und Kasse, ohne Namen, Anschriften oder einzelne Buchungen"
+msgstr "Read club figures: counts and totals from membership development, reference-date statistics and the cash book, without names, addresses or individual bookings"

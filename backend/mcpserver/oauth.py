@@ -70,6 +70,8 @@ SCOPE_THEME = "verein.erscheinungsbild"
 SCOPE_LETTERHEAD = "verein.briefbogen"
 # Musik: Auftritte, Uniformen und Auftrittsarten (Issues #712/#713): wirkt sofort
 SCOPE_MUSIC = "musik.auftritte"
+# Vereinszahlen: nur Anzahlen und Summen aus Mitgliederentwicklung und Kasse, keine Namen
+SCOPE_NUMBERS = "verein.zahlen"
 SCOPES = {
     SCOPE_READ: gettext_lazy(
         "Webseite lesen: Einstellungen, Texte, Startseite und Chronik ansehen"
@@ -91,11 +93,15 @@ SCOPES = {
         "Musik: Auftritte, Uniformen und Auftrittsarten ansehen und ändern (gilt sofort, "
         "ohne Vertrag, Gage und Abrechnung)"
     ),
+    SCOPE_NUMBERS: gettext_lazy(
+        "Vereinszahlen lesen: Anzahlen und Summen aus Mitgliederentwicklung, "
+        "Stichtagsstatistik und Kasse, ohne Namen, Anschriften oder einzelne Buchungen"
+    ),
 }
 DEFAULT_SCOPES = (SCOPE_READ, SCOPE_DRAFT)
 # Wirkt sofort und ohne Entwurf: gibt es nur, wenn die Person es beim Verbinden eigens
 # anhakt, auch wenn der Assistent danach fragt (Gesamtaudit 13.11., H-04)
-OPTIONAL_SCOPES = (SCOPE_THEME, SCOPE_LETTERHEAD, SCOPE_MUSIC)
+OPTIONAL_SCOPES = (SCOPE_THEME, SCOPE_LETTERHEAD, SCOPE_MUSIC, SCOPE_NUMBERS)
 # Schemata, die nie als Rückleitung taugen
 BAD_SCHEMES = {"javascript", "data", "file", "vbscript", "about", "blob", "ftp", "ws", "wss"}
 SCHEME = re.compile(r"^[a-z][a-z0-9+.-]{1,40}$")

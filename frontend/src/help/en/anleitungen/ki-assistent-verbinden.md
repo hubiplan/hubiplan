@@ -6,7 +6,7 @@ reihe: 50
 stichworte: [AI, Claude, ChatGPT, MCP, assistant, connector, website, draft, write texts]
 ---
 
-An AI assistant such as Claude or ChatGPT can read your unit's website and edit it as a draft: texts, home page, design and menu. Publishing happens only in HUBIplan, by a person. The assistant may never do more than you yourself; member data, emails and payments are not available through it.
+An AI assistant such as Claude or ChatGPT can read your unit's website and edit it as a draft: texts, home page, design and menu. Publishing happens only in HUBIplan, by a person. The assistant may never do more than you yourself; member data, emails and payments are not available through it. If you allow it explicitly when connecting, it also answers questions about club figures, using counts and totals only.
 
 Once beforehand (board or role management):
 

@@ -78,12 +78,14 @@ class ClubContext(Context):
         data=None,
         multipart=None,
         actions: dict | None = None,
+        query: dict | None = None,
         **kwargs,
     ):
         """Ansicht der Oberfläche aufrufen; liefert die Daten der Antwort oder ToolError.
 
         ``multipart``: Formular mit Dateien (POST), z. B. für das Logo. ``actions``: bei einem
-        ViewSet die Zuordnung Methode → Aktion, z. B. ``{"patch": "partial_update"}``."""
+        ViewSet die Zuordnung Methode → Aktion, z. B. ``{"patch": "partial_update"}``.
+        ``query``: Abfrageparameter einer GET-Anfrage."""
         outer = self.request
         factory = RequestFactory()
         extra = {
@@ -93,7 +95,7 @@ class ClubContext(Context):
         }
         full = f"/api/orgs/{self.org_id}/{path}"
         if method == "GET":
-            inner = factory.get(full, **extra)
+            inner = factory.get(full, query or {}, **extra)
         elif multipart is not None:
             inner = factory.post(full, multipart, **extra)
         else:
@@ -807,6 +809,7 @@ def tools_for(ctx: Context):
     from .club_letterhead import LETTERHEAD_TOOLS
     from .club_music import MUSIC_TOOLS
     from .club_news import NEWS_TOOLS
+    from .club_numbers import NUMBER_TOOLS
     from .club_theme import THEME_TOOLS
 
     scopes = set(getattr(getattr(ctx, "grant", None), "scopes", None) or [])
@@ -818,5 +821,6 @@ def tools_for(ctx: Context):
         *LETTERHEAD_TOOLS,
         *MUSIC_TOOLS,
         *NEWS_TOOLS,
+        *NUMBER_TOOLS,
     )
     return (*TOOLS, *(t for t in club if t.scope in scopes))
