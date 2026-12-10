@@ -1,11 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { orgApi } from '../api/orgs.ts'
 import type { OrgSummary } from '../api/orgs.ts'
 import { portalApi } from '../api/portal.ts'
 import type { DeptSummary, PortalEntry } from '../api/portal.ts'
 import { useAuth } from '../auth/AuthContext.tsx'
-import { applyTheme } from '../theme/theme.ts'
+import { applyTheme, clearEarlyTheme, rememberTheme } from '../theme/theme.ts'
 import { usePlatform } from '../theme/platform.ts'
 import { t } from '../i18n/index.ts'
 import { NoWorkspaceError } from './noWorkspace.ts'
@@ -92,7 +92,8 @@ function findUnit(
 }
 
 export function OrgProvider({ children }: { children: ReactNode }) {
-  const { user } = useAuth()
+  const { user, loading: authLoading } = useAuth()
+  const themeApplied = useRef(false)
   // Liste merkt sich, für welchen Benutzer sie geladen wurde – nach einem
   // Benutzerwechsel erscheinen so nie kurz die Organisationen des vorherigen.
   const [loaded, setLoaded] = useState<Loaded | null>(null)
@@ -152,9 +153,17 @@ export function OrgProvider({ children }: { children: ReactNode }) {
   }, [current, activeKey, storedKey, unitOfAddress])
 
   useEffect(() => {
+    // Solange Sitzung und Einheiten laden, bleiben die beim Start gesetzten Farben der zuletzt
+    // gewählten Einheit (public/farben-vorab.js) stehen; kein Zwischenstand in Instanzfarben
+    if (authLoading || loading) return
     const theme = resolved.org?.theme ?? resolved.dept?.theme ?? resolved.portal?.theme ?? null
-    applyTheme(theme)
-  }, [resolved])
+    // Ohne Einheit nur die Vorab-Farben entfernen: öffentliche Seiten setzen eigene Farben
+    if (theme || themeApplied.current) {
+      applyTheme(theme)
+      themeApplied.current = true
+    } else clearEarlyTheme()
+    rememberTheme(theme)
+  }, [resolved, authLoading, loading])
 
   const select = useCallback((key: number | string) => {
     const k = String(key)
