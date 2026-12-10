@@ -26,3 +26,5 @@ Hängt das Konto an einem eingerichteten Bankzugang (siehe „Umsätze direkt be
 4. **Weiter zur Freigabe** und den Auftrag mit TAN oder in der App der Bank freigeben.
 
 Nimmt die Bank den Auftrag an, bucht HUBIplan jede Auslage am Ausführungstag. Die Datei lässt sich danach nicht mehr herunterladen, damit nichts doppelt überwiesen wird.
+
+Soll das Geld sofort ankommen, hake vor dem Einreichen **Als Echtzeitüberweisung einreichen** an. Die Bank führt dann gleich aus, auch abends und am Wochenende; der Ausführungstag wird heute. Bietet die Bank das über den Bankzugang nicht an, sagt HUBIplan das, und du reichst als normale Überweisung ein.

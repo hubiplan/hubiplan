@@ -25,3 +25,5 @@ If the account is linked to a set-up bank access (see “Fetch transactions dire
 4. Click **Continue to approval** and approve the order with a TAN or in your bank's app.
 
 Once the bank accepts the order, HUBIplan books each claim on the execution date. The file can then no longer be downloaded, so nothing is transferred twice.
+
+If the money should arrive right away, tick **Submit as instant transfer** before submitting. The bank then executes immediately, even in the evening and at weekends; the execution date becomes today. If the bank does not offer this through the bank access, HUBIplan tells you, and you submit it as a normal transfer.

@@ -19,6 +19,8 @@ stichworte:
     Briefbogen,
     Instagram,
     Facebook,
+    Vereinszahlen,
+    Statistik,
   ]
 ---
 
@@ -35,6 +37,7 @@ Ist ein KI-Assistent verbunden ([KI-Assistenten mit HUBIplan verbinden](/hilfe/k
 - Briefbogen: Aufbau, Logo und Logogröße, ein eigenes Logo nur für Briefe (aus einem Bild unter Webseite › Bilder), Name neben dem Logo, Schriften, Linien- und Tabellenfarben, Titelfarbe und Fußzeile für Word-Vorlage und PDF-Briefe ansehen und ändern, auch für Untereinheiten mit eigenem Briefbogen. Das gilt sofort für neue Briefe und Rechnungen; der Assistent fragt vorher nach.
 - Die Texte des Briefbogens (Name im Briefkopf, Zusatzzeile, Anrede, Grußformel) kann der Assistent nur lesen; ändern kannst du sie selbst unter Einstellungen › Briefbogen. So gelangt kein untergeschobener Text (etwa eine falsche Bankverbindung) über den Assistenten auf Rechnungen. Auch das ist nicht von selbst dabei: Hake beim Verbinden unter „Zusätzlich erlauben“ den Briefbogen an. Es braucht das Recht, die Einheit zu bearbeiten.
 - Chronik: Einleitung und Einträge der Zeitleiste ansehen, neue Einträge aufnehmen (auch viele auf einmal, etwa aus einer Festschrift), Einträge ändern, Bilder zuordnen oder entfernen, z. B. „Trag die Ereignisse aus dieser Festschrift in unsere Chronik ein“. Alles landet im Entwurf; veröffentlicht wird unter [Chronik](/chronik). Das braucht das Modul „Chronik“ und das Recht „Chronik pflegen“ (oder Inhalte der Webseite bearbeiten). Namen lebender Personen nennt die Chronik nur, wenn sie nicht widersprochen haben; das prüft HUBIplan im Text nicht selbst.
+- Vereinszahlen: Fragen an die eigenen Daten, nur mit Zahlen, z. B. „Wie viele Mitglieder sind 2026 eingetreten?“, „Wie viele Jugendliche unter 18 hatten wir zum Jahresende?“ oder „Was hat das Sommerfest 2026 gebracht?“. Der Assistent bekommt dafür nur Anzahlen und Summen aus Mitgliederentwicklung, Stichtagsstatistik und Kasse, nie Namen, Anschriften, Geburtsdaten oder einzelne Buchungen. In Tabellen nach Alter und Geschlecht stehen Gruppen mit 1 oder 2 Personen als „unter 3“. Auch das ist nicht von selbst dabei: Hake beim Verbinden unter „Zusätzlich erlauben“ die Vereinszahlen an. Es braucht dieselben Rechte wie die Auswertungen in HUBIplan.
 - Beiträge für Instagram oder Facebook: Der Assistent legt Text und Bilder als Entwurf unter [Webseite › Social Media](/webseite/beitraege) ab. Dort kopierst du den Text, speicherst die Bilder und postest selbst; HUBIplan veröffentlicht nichts bei Meta.
 
 Neue Bilder sind erst öffentlich, wenn sie in einem veröffentlichten Text oder Abschnitt stehen.

@@ -149,11 +149,57 @@ describe('Sammelüberweisung bei der Bank einreichen', () => {
 
     expect(sent[0]).toEqual({
       url: 'bank',
-      body: { pin: 'geheim77', confirm_retry: false, confirm_download: false },
+      body: { pin: 'geheim77', confirm_retry: false, confirm_download: false, instant: false },
     })
     expect(sent[1].body).toMatchObject({ confirm_vop: true })
     expect(sent[2].body).toMatchObject({ tan: '123456' })
     expect(document.body.innerHTML).not.toContain('geheim77')
+  })
+
+  it('reicht auf Wunsch als Echtzeitüberweisung ein', async () => {
+    const sent: Record<string, unknown>[] = []
+    let current: unknown = run
+    fakeApi({
+      [SESSION]: loggedIn,
+      'GET /api/me/organizations/': () => ({
+        status: 200,
+        body: [testOrg({ modules: ['members', 'finance', 'expenses'], permissions: PERMS })],
+      }),
+      [`GET ${E}/transfers/`]: () => ({
+        status: 200,
+        body: { runs: [current], ready: [], banks: [{ id: 1, name: 'Girokonto' }], can_pay: true },
+      }),
+      [`POST ${E}/transfers/4/bank/`]: (init?: RequestInit) => {
+        sent.push(JSON.parse(String(init?.body)))
+        return step(null)
+      },
+      [`POST ${F}/bank-tasks/9/continue/`]: () => {
+        current = {
+          ...run,
+          exported: true,
+          bank_submitted_at: '2030-01-01T10:02:00Z',
+          bank_submitted_by_name: 'Kassiererin',
+          bank_orders: [
+            { order: '', count: 1, at: '2030-01-01T10:02:00Z', vop: [], instant: true },
+          ],
+          bank: { connected: true, obstacle: 'Der Lauf ist schon bei der Bank eingereicht.' },
+        }
+        return {
+          status: 200,
+          body: { status: 'done', kind: 'order', orders: [], complete: true, booked: true },
+        }
+      },
+    })
+    const user = userEvent.setup()
+    show()
+    await user.click(await screen.findByRole('button', { name: 'Bei der Bank einreichen' }))
+    await user.click(screen.getByLabelText(/Als Echtzeitüberweisung einreichen/))
+    await user.type(screen.getByLabelText(/PIN für das Online-Banking/), 'geheim77')
+    await user.click(screen.getByRole('button', { name: 'Einreichen' }))
+    await user.type(await screen.findByLabelText('TAN'), '123456')
+    await user.click(screen.getByRole('button', { name: 'Bestätigen' }))
+    expect(await screen.findByText(/als Echtzeitüberweisung eingereicht/)).toBeInTheDocument()
+    expect(sent[0]).toMatchObject({ instant: true })
   })
 
   it('ohne Bankzugang kein Knopf', async () => {

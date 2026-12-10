@@ -78,8 +78,11 @@ def obstacle(run: TransferRun, user) -> str:
     return ""
 
 
-def submit(run: TransferRun, user, pin: str, *, confirm_retry=False, confirm_download=False):
-    """Den Lauf als einen Sammelauftrag bei der Bank einreichen."""
+def submit(
+    run: TransferRun, user, pin: str, *, confirm_retry=False, confirm_download=False, instant=False
+):
+    """Den Lauf als einen Sammelauftrag bei der Bank einreichen; mit ``instant`` als
+    Echtzeitüberweisung, die die Bank sofort ausführt (Ausführungstag wird heute)."""
     reason = obstacle(run, user)
     if reason:
         raise BankError("order", reason)
@@ -92,8 +95,13 @@ def submit(run: TransferRun, user, pin: str, *, confirm_retry=False, confirm_dow
                 "eingereicht ist."
             ).format(date=timezone.localtime(run.exported_at).strftime("%d.%m.%Y %H:%M")),
         )
+    today = timezone.localdate()
+    if instant and run.execution_date != today:
+        # Eine Echtzeitüberweisung führt die Bank sofort aus; gebucht wird dann auch heute
+        run.execution_date = today
+        run.save(update_fields=["execution_date"])
     items = list(run.items.order_by("pk"))
-    content = xml(run, remittance).decode()
+    content = xml(run, remittance, instant=instant).decode()
     order = {
         "block": BLOCK,
         "type": "transfer",
@@ -101,6 +109,7 @@ def submit(run: TransferRun, user, pin: str, *, confirm_retry=False, confirm_dow
         "xml": content,
         "count": len(items),
         "sum": str(sum(item.amount for item in items)),
+        "instant": bool(instant),
     }
     return bank_fetch.begin_order(
         run.organization,
@@ -133,6 +142,7 @@ def _result(org, task, user, accepted: list[dict], error) -> dict:
                 "count": run.items.count(),
                 "at": now.isoformat(),
                 "task": task.pk,
+                "instant": bool(order.get("instant")),
                 # Bestätigtes Ergebnis der Empfängerüberprüfung, ohne IBAN
                 "vop": [
                     {"name": r.get("name", ""), "status": r.get("status", "")}

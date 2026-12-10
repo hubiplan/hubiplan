@@ -15,21 +15,21 @@ export const auslage: (ExpenseClaim)[] = [
   "can_edit": true,
   "can_pay": true,
   "confirm_unit": "",
-  "created_at": "2026-12-09T09:46:26.722944Z",
+  "created_at": "2026-12-10T20:58:11.049991Z",
   "decided_at": null,
   "department": null,
   "department_name": "",
   "epc": "",
   "events": [
    {
-    "at": "2026-12-09T09:46:26.742212Z",
+    "at": "2026-12-10T20:58:11.060697Z",
     "kind": "created",
     "label": "angelegt",
     "text": "von der Kasse erfasst",
     "who": "Vera Vorstand"
    },
    {
-    "at": "2026-12-09T09:46:26.831991Z",
+    "at": "2026-12-10T20:58:11.135523Z",
     "kind": "submitted",
     "label": "eingereicht",
     "text": "",
@@ -39,7 +39,7 @@ export const auslage: (ExpenseClaim)[] = [
   "file_count": 0,
   "files": [],
   "hints": [],
-  "id": 309,
+  "id": 18,
   "invoice_to": "none",
   "kind": "mileage",
   "km": "42.0",
@@ -49,11 +49,11 @@ export const auslage: (ExpenseClaim)[] = [
     "amount": "12.60",
     "category": null,
     "category_name": "",
-    "id": 246,
+    "id": 16,
     "text": "42,0 km × 0,30 €"
    }
   ],
-  "membership": 14082,
+  "membership": 289,
   "name": "Erdachtberg, Mia",
   "needs_confirm": false,
   "needs_second": false,
@@ -70,7 +70,7 @@ export const auslage: (ExpenseClaim)[] = [
   "problems": {},
   "project": null,
   "project_name": "",
-  "purchase_date": "2026-12-09",
+  "purchase_date": "2026-12-10",
   "purpose": "Fahrt zum Bezirksschießen",
   "reduce_reason": "",
   "reject_reason": "",
@@ -81,7 +81,7 @@ export const auslage: (ExpenseClaim)[] = [
   "source": "treasury",
   "status": "submitted",
   "status_label": "eingereicht",
-  "submitted_at": "2026-12-09T09:46:26.826237Z",
+  "submitted_at": "2026-12-10T20:58:11.130573Z",
   "total": "12.60",
   "version": 2
  },
@@ -95,7 +95,7 @@ export const auslage: (ExpenseClaim)[] = [
   "can_edit": true,
   "can_pay": true,
   "confirm_unit": "",
-  "created_at": "2026-12-09T09:46:13.507020Z",
+  "created_at": "2026-12-10T20:58:00.096217Z",
   "decided_at": null,
   "department": null,
   "department_name": "",
@@ -104,13 +104,13 @@ export const auslage: (ExpenseClaim)[] = [
   "file_count": 0,
   "files": [],
   "hints": [],
-  "id": 303,
+  "id": 12,
   "invoice_to": "none",
   "kind": "mileage",
   "km": "38.0",
   "km_rate": "0.30",
   "lines": [],
-  "membership": 14168,
+  "membership": 375,
   "name": "Erdachtberg, Hannes",
   "needs_confirm": false,
   "needs_second": false,
@@ -120,13 +120,13 @@ export const auslage: (ExpenseClaim)[] = [
   "paid_at": null,
   "payee": {
    "holder": "Hannes Erdachtberg",
-   "iban": "DE79123456780000008100"
+   "iban": "DE42123456780000008475"
   },
   "payout": "bank",
   "problems": {},
   "project": null,
   "project_name": "",
-  "purchase_date": "2026-11-27",
+  "purchase_date": "2026-11-28",
   "purpose": "Fahrt zur Bezirksversammlung",
   "reduce_reason": "",
   "reject_reason": "",
@@ -137,7 +137,7 @@ export const auslage: (ExpenseClaim)[] = [
   "source": "portal",
   "status": "submitted",
   "status_label": "eingereicht",
-  "submitted_at": "2026-11-29T09:46:13.171509Z",
+  "submitted_at": "2026-11-30T20:57:59.846427Z",
   "total": "0.00",
   "version": 1
  },
@@ -150,7 +150,7 @@ export const auslage: (ExpenseClaim)[] = [
   "budget": [
    {
     "actual": "116.25",
-    "category": 767,
+    "category": 36,
     "department": null,
     "open": "0.00",
     "plan": "100.00",
@@ -160,7 +160,7 @@ export const auslage: (ExpenseClaim)[] = [
   "can_edit": true,
   "can_pay": true,
   "confirm_unit": "",
-  "created_at": "2026-12-09T09:46:13.491078Z",
+  "created_at": "2026-12-10T20:58:00.083084Z",
   "decided_at": null,
   "department": null,
   "department_name": "",
@@ -169,7 +169,7 @@ export const auslage: (ExpenseClaim)[] = [
   "file_count": 0,
   "files": [],
   "hints": [],
-  "id": 301,
+  "id": 10,
   "invoice_to": "none",
   "kind": "expense",
   "km": null,
@@ -177,13 +177,13 @@ export const auslage: (ExpenseClaim)[] = [
   "lines": [
    {
     "amount": "34.90",
-    "category": 767,
+    "category": 36,
     "category_name": "Bürobedarf und Porto",
-    "id": 239,
+    "id": 9,
     "text": "Druckerpatronen Geschäftsstelle"
    }
   ],
-  "membership": 14166,
+  "membership": 373,
   "name": "Annahmer, Kurt",
   "needs_confirm": false,
   "needs_second": false,
@@ -193,13 +193,13 @@ export const auslage: (ExpenseClaim)[] = [
   "paid_at": null,
   "payee": {
    "holder": "Kurt Annahmer",
-   "iban": "DE52123456780000008101"
+   "iban": "DE96123456780000008473"
   },
   "payout": "bank",
   "problems": {},
   "project": null,
   "project_name": "",
-  "purchase_date": "2026-11-27",
+  "purchase_date": "2026-11-28",
   "purpose": "Druckerpatronen Geschäftsstelle",
   "reduce_reason": "",
   "reject_reason": "",
@@ -210,7 +210,7 @@ export const auslage: (ExpenseClaim)[] = [
   "source": "portal",
   "status": "submitted",
   "status_label": "eingereicht",
-  "submitted_at": "2026-11-29T09:46:13.171509Z",
+  "submitted_at": "2026-11-30T20:57:59.846427Z",
   "total": "34.90",
   "version": 1
  },
@@ -223,7 +223,7 @@ export const auslage: (ExpenseClaim)[] = [
   "budget": [
    {
     "actual": "2300.00",
-    "category": 762,
+    "category": 31,
     "department": null,
     "open": "215.00",
     "plan": "2200.00",
@@ -233,35 +233,35 @@ export const auslage: (ExpenseClaim)[] = [
   "can_edit": true,
   "can_pay": true,
   "confirm_unit": "",
-  "created_at": "2026-12-09T09:46:26.174585Z",
-  "decided_at": "2026-12-09T09:46:26.636682Z",
+  "created_at": "2026-12-10T20:58:10.607598Z",
+  "decided_at": "2026-12-10T20:58:10.983125Z",
   "department": null,
   "department_name": "",
   "epc": "BCD\n002\n1\nSCT\n\nErika Muster\nDE02120300000000202051\nEUR35.00\n\n\nAuslage A2026-0004 Blumen für die Jubilare",
   "events": [
    {
-    "at": "2026-12-09T09:46:26.187170Z",
+    "at": "2026-12-10T20:58:10.616209Z",
     "kind": "created",
     "label": "angelegt",
     "text": "von der Kasse erfasst",
     "who": "Vera Vorstand"
    },
    {
-    "at": "2026-12-09T09:46:26.349555Z",
+    "at": "2026-12-10T20:58:10.758916Z",
     "kind": "file",
     "label": "Beleg ergänzt",
     "text": "",
     "who": "Vera Vorstand"
    },
    {
-    "at": "2026-12-09T09:46:26.544392Z",
+    "at": "2026-12-10T20:58:10.912360Z",
     "kind": "submitted",
     "label": "eingereicht",
     "text": "",
     "who": "Vera Vorstand"
    },
    {
-    "at": "2026-12-09T09:46:26.645167Z",
+    "at": "2026-12-10T20:58:10.989744Z",
     "kind": "self",
     "label": "selbst freigegeben",
     "text": "",
@@ -272,9 +272,9 @@ export const auslage: (ExpenseClaim)[] = [
   "files": [
    {
     "content_type": "image/jpeg",
-    "created_at": "2026-12-09T09:46:26.346753Z",
+    "created_at": "2026-12-10T20:58:10.756372Z",
     "einvoice": null,
-    "id": 54,
+    "id": 8,
     "name": "foto.jpg",
     "size": 8228
    }
@@ -282,7 +282,7 @@ export const auslage: (ExpenseClaim)[] = [
   "hints": [
    "Derselbe Beleg steckt schon in A2026-0001."
   ],
-  "id": 308,
+  "id": 17,
   "invoice_to": "none",
   "kind": "expense",
   "km": null,
@@ -290,13 +290,13 @@ export const auslage: (ExpenseClaim)[] = [
   "lines": [
    {
     "amount": "35.00",
-    "category": 762,
+    "category": 31,
     "category_name": "Musik und Tambourkorps",
-    "id": 245,
+    "id": 15,
     "text": "Blumen"
    }
   ],
-  "membership": 14082,
+  "membership": 289,
   "name": "Erdachtberg, Mia",
   "needs_confirm": false,
   "needs_second": false,
@@ -313,7 +313,7 @@ export const auslage: (ExpenseClaim)[] = [
   "problems": {},
   "project": null,
   "project_name": "",
-  "purchase_date": "2026-12-09",
+  "purchase_date": "2026-12-10",
   "purpose": "Blumen für die Jubilare",
   "reduce_reason": "",
   "reject_reason": "",
@@ -324,12 +324,12 @@ export const auslage: (ExpenseClaim)[] = [
   "source": "treasury",
   "status": "approved",
   "status_label": "freigegeben",
-  "submitted_at": "2026-12-09T09:46:26.538689Z",
+  "submitted_at": "2026-12-10T20:58:10.908301Z",
   "total": "35.00",
   "version": 3
  },
  {
-  "advance": 306,
+  "advance": 15,
   "advance_number": "A2026-0002",
   "amount_due": "80.00",
   "approved_amount": null,
@@ -337,8 +337,8 @@ export const auslage: (ExpenseClaim)[] = [
   "budget": [
    {
     "actual": "1285.00",
-    "category": 762,
-    "department": 1524,
+    "category": 31,
+    "department": 172,
     "open": "180.00",
     "plan": "1150.00",
     "with_this": "1645.00"
@@ -347,42 +347,42 @@ export const auslage: (ExpenseClaim)[] = [
   "can_edit": true,
   "can_pay": true,
   "confirm_unit": "",
-  "created_at": "2026-12-09T09:46:25.435675Z",
-  "decided_at": "2026-12-09T09:46:26.086624Z",
-  "department": 1524,
+  "created_at": "2026-12-10T20:58:10.044791Z",
+  "decided_at": "2026-12-10T20:58:10.533845Z",
+  "department": 172,
   "department_name": "Tambourkorps Musterstadt",
   "epc": "BCD\n002\n1\nSCT\n\nErika Muster\nDE02120300000000202051\nEUR80.00\n\n\nAuslage A2026-0003 Einkauf Sommerfest",
   "events": [
    {
-    "at": "2026-12-09T09:46:25.459343Z",
+    "at": "2026-12-10T20:58:10.062621Z",
     "kind": "created",
     "label": "angelegt",
     "text": "von der Kasse erfasst",
     "who": "Vera Vorstand"
    },
    {
-    "at": "2026-12-09T09:46:25.664841Z",
+    "at": "2026-12-10T20:58:10.209567Z",
     "kind": "file",
     "label": "Beleg ergänzt",
     "text": "",
     "who": "Vera Vorstand"
    },
    {
-    "at": "2026-12-09T09:46:25.769458Z",
+    "at": "2026-12-10T20:58:10.289774Z",
     "kind": "file",
     "label": "Beleg ergänzt",
     "text": "",
     "who": "Vera Vorstand"
    },
    {
-    "at": "2026-12-09T09:46:25.983668Z",
+    "at": "2026-12-10T20:58:10.450310Z",
     "kind": "submitted",
     "label": "eingereicht",
     "text": "",
     "who": "Vera Vorstand"
    },
    {
-    "at": "2026-12-09T09:46:26.094518Z",
+    "at": "2026-12-10T20:58:10.540501Z",
     "kind": "self",
     "label": "selbst freigegeben",
     "text": "",
@@ -393,22 +393,22 @@ export const auslage: (ExpenseClaim)[] = [
   "files": [
    {
     "content_type": "image/jpeg",
-    "created_at": "2026-12-09T09:46:25.662697Z",
+    "created_at": "2026-12-10T20:58:10.206967Z",
     "einvoice": null,
-    "id": 52,
+    "id": 6,
     "name": "foto.jpg",
     "size": 8228
    },
    {
     "content_type": "application/xml",
-    "created_at": "2026-12-09T09:46:25.767032Z",
+    "created_at": "2026-12-10T20:58:10.287731Z",
     "einvoice": {
      "date": "2026-11-01",
      "number": "BEISPIEL-001",
      "payable": "119.00",
      "seller": "Lieferant Beispiel"
     },
-    "id": 53,
+    "id": 7,
     "name": "rechnung.xml",
     "size": 3962
    }
@@ -418,7 +418,7 @@ export const auslage: (ExpenseClaim)[] = [
    "Derselbe Beleg steckt schon in A2026-0001.",
    "Die E-Rechnung nennt 119,00 €, beantragt sind 180,00 € ohne Hinweis."
   ],
-  "id": 307,
+  "id": 16,
   "invoice_to": "none",
   "kind": "expense",
   "km": null,
@@ -426,13 +426,13 @@ export const auslage: (ExpenseClaim)[] = [
   "lines": [
    {
     "amount": "180.00",
-    "category": 762,
+    "category": 31,
     "category_name": "Musik und Tambourkorps",
-    "id": 244,
+    "id": 14,
     "text": "Getränke"
    }
   ],
-  "membership": 14082,
+  "membership": 289,
   "name": "Erdachtberg, Mia",
   "needs_confirm": false,
   "needs_second": false,
@@ -447,9 +447,9 @@ export const auslage: (ExpenseClaim)[] = [
   },
   "payout": "bank",
   "problems": {},
-  "project": 120,
+  "project": 4,
   "project_name": "Biwak",
-  "purchase_date": "2026-07-12",
+  "purchase_date": "2026-07-13",
   "purpose": "Einkauf Sommerfest",
   "reduce_reason": "",
   "reject_reason": "",
@@ -460,7 +460,7 @@ export const auslage: (ExpenseClaim)[] = [
   "source": "treasury",
   "status": "approved",
   "status_label": "freigegeben",
-  "submitted_at": "2026-12-09T09:46:25.978327Z",
+  "submitted_at": "2026-12-10T20:58:10.445717Z",
   "total": "180.00",
   "version": 3
  },
@@ -470,41 +470,41 @@ export const auslage: (ExpenseClaim)[] = [
   "amount_due": "100.00",
   "approved_amount": null,
   "approved_once": true,
-  "booking": 3930,
+  "booking": 128,
   "booking_number": "2026-0062",
   "budget": [],
   "can_edit": true,
   "can_pay": true,
   "confirm_unit": "",
-  "created_at": "2026-12-09T09:46:25.007693Z",
-  "decided_at": "2026-12-09T09:46:25.205311Z",
+  "created_at": "2026-12-10T20:58:09.728678Z",
+  "decided_at": "2026-12-10T20:58:09.870971Z",
   "department": null,
   "department_name": "",
   "epc": "",
   "events": [
    {
-    "at": "2026-12-09T09:46:25.022285Z",
+    "at": "2026-12-10T20:58:09.737958Z",
     "kind": "created",
     "label": "angelegt",
     "text": "von der Kasse erfasst",
     "who": "Vera Vorstand"
    },
    {
-    "at": "2026-12-09T09:46:25.123853Z",
+    "at": "2026-12-10T20:58:09.805357Z",
     "kind": "submitted",
     "label": "eingereicht",
     "text": "",
     "who": "Vera Vorstand"
    },
    {
-    "at": "2026-12-09T09:46:25.212181Z",
+    "at": "2026-12-10T20:58:09.876763Z",
     "kind": "self",
     "label": "selbst freigegeben",
     "text": "",
     "who": "Vera Vorstand"
    },
    {
-    "at": "2026-12-09T09:46:25.343258Z",
+    "at": "2026-12-10T20:58:09.974329Z",
     "kind": "paid",
     "label": "ausgezahlt",
     "text": "100,00 € von Barkasse (2026-0062)",
@@ -514,7 +514,7 @@ export const auslage: (ExpenseClaim)[] = [
   "file_count": 0,
   "files": [],
   "hints": [],
-  "id": 306,
+  "id": 15,
   "invoice_to": "none",
   "kind": "advance",
   "km": null,
@@ -524,18 +524,18 @@ export const auslage: (ExpenseClaim)[] = [
     "amount": "100.00",
     "category": null,
     "category_name": "",
-    "id": 243,
+    "id": 13,
     "text": "Einkauf"
    }
   ],
-  "membership": 14082,
+  "membership": 289,
   "name": "Erdachtberg, Mia",
   "needs_confirm": false,
   "needs_second": false,
   "note": "",
   "number": "A2026-0002",
   "own": true,
-  "paid_at": "2026-12-09T09:46:25.337624Z",
+  "paid_at": "2026-12-10T20:58:09.970177Z",
   "payee": null,
   "payout": "cash",
   "problems": {},
@@ -552,7 +552,7 @@ export const auslage: (ExpenseClaim)[] = [
   "source": "treasury",
   "status": "paid",
   "status_label": "ausgezahlt",
-  "submitted_at": "2026-12-09T09:46:25.119004Z",
+  "submitted_at": "2026-12-10T20:58:09.802471Z",
   "total": "100.00",
   "version": 4
  },
@@ -562,41 +562,41 @@ export const auslage: (ExpenseClaim)[] = [
   "amount_due": "40.00",
   "approved_amount": "40.00",
   "approved_once": true,
-  "booking": 3929,
+  "booking": 127,
   "booking_number": "2026-0061",
   "budget": [],
   "can_edit": true,
   "can_pay": true,
   "confirm_unit": "",
-  "created_at": "2026-12-09T09:46:20.230484Z",
-  "decided_at": "2026-12-09T09:46:20.495722Z",
+  "created_at": "2026-12-10T20:58:06.631281Z",
+  "decided_at": "2026-12-10T20:58:06.868255Z",
   "department": null,
   "department_name": "",
   "epc": "",
   "events": [
    {
-    "at": "2026-12-09T09:46:20.313236Z",
+    "at": "2026-12-10T20:58:06.717244Z",
     "kind": "created",
     "label": "angelegt",
     "text": "",
     "who": "Mia Erdachtberg"
    },
    {
-    "at": "2026-12-09T09:46:20.328446Z",
+    "at": "2026-12-10T20:58:06.731278Z",
     "kind": "submitted",
     "label": "eingereicht",
     "text": "",
     "who": "Mia Erdachtberg"
    },
    {
-    "at": "2026-12-09T09:46:20.504926Z",
+    "at": "2026-12-10T20:58:06.875138Z",
     "kind": "approved",
     "label": "freigegeben",
     "text": "40,00 € statt 45,90 €: Ein Hemd privat",
     "who": "Vera Vorstand"
    },
    {
-    "at": "2026-12-09T09:46:20.629141Z",
+    "at": "2026-12-10T20:58:06.974704Z",
     "kind": "paid",
     "label": "ausgezahlt",
     "text": "40,00 € von Girokonto (2026-0061)",
@@ -607,9 +607,9 @@ export const auslage: (ExpenseClaim)[] = [
   "files": [
    {
     "content_type": "image/jpeg",
-    "created_at": "2026-12-09T09:46:20.309872Z",
+    "created_at": "2026-12-10T20:58:06.714073Z",
     "einvoice": null,
-    "id": 51,
+    "id": 5,
     "name": "foto.jpg",
     "size": 8228
    }
@@ -617,7 +617,7 @@ export const auslage: (ExpenseClaim)[] = [
   "hints": [
    "Derselbe Beleg steckt schon in A2026-0003."
   ],
-  "id": 305,
+  "id": 14,
   "invoice_to": "none",
   "kind": "expense",
   "km": null,
@@ -627,24 +627,24 @@ export const auslage: (ExpenseClaim)[] = [
     "amount": "45.90",
     "category": null,
     "category_name": "",
-    "id": 242,
+    "id": 12,
     "text": "Hemden"
    }
   ],
-  "membership": 14082,
+  "membership": 289,
   "name": "Erdachtberg, Mia",
   "needs_confirm": false,
   "needs_second": false,
   "note": "",
   "number": "A2026-0001",
   "own": false,
-  "paid_at": "2026-12-09T09:46:20.622970Z",
+  "paid_at": "2026-12-10T20:58:06.970456Z",
   "payee": null,
   "payout": "bank",
   "problems": {},
   "project": null,
   "project_name": "",
-  "purchase_date": "2026-12-07",
+  "purchase_date": "2026-12-08",
   "purpose": "Uniformteile für die Jugend",
   "reduce_reason": "Ein Hemd privat",
   "reject_reason": "",
@@ -655,7 +655,7 @@ export const auslage: (ExpenseClaim)[] = [
   "source": "portal",
   "status": "paid",
   "status_label": "ausgezahlt",
-  "submitted_at": "2026-12-09T09:46:20.323270Z",
+  "submitted_at": "2026-12-10T20:58:06.726739Z",
   "total": "45.90",
   "version": 4
  }
@@ -666,99 +666,99 @@ export const einstellungen: (ExpenseSettings)[] = [
   "advances_enabled": true,
   "can_edit": true,
   "confirm_departments": [
-   1516
+   164
   ],
   "departments": [
    {
-    "id": 1516,
+    "id": 164,
     "name": "Batterie Donnerhall"
    },
    {
-    "id": 1503,
+    "id": 151,
     "name": "Grenadierkorps"
    },
    {
-    "id": 1504,
+    "id": 152,
     "name": "Grenadierzug Eichenlaub"
    },
    {
-    "id": 1508,
+    "id": 156,
     "name": "Jägerzug Grünröcke"
    },
    {
-    "id": 1519,
+    "id": 167,
     "name": "Reiterzug Steigbügel"
    },
    {
-    "id": 1513,
+    "id": 161,
     "name": "Zug Fröhliche Runde"
    },
    {
-    "id": 1522,
+    "id": 170,
     "name": "Zug Ins Schwarze"
    },
    {
-    "id": 1517,
+    "id": 165,
     "name": "Batterie Pulverdampf"
    },
    {
-    "id": 1505,
+    "id": 153,
     "name": "Grenadierzug Treue Kameraden"
    },
    {
-    "id": 1507,
+    "id": 155,
     "name": "Jägerkorps"
    },
    {
-    "id": 1509,
+    "id": 157,
     "name": "Jägerzug Waldeslust"
    },
    {
-    "id": 1520,
+    "id": 168,
     "name": "Reiterzug Hufeisen"
    },
    {
-    "id": 1514,
+    "id": 162,
     "name": "Zug Gut Schuss"
    },
    {
-    "id": 1523,
+    "id": 171,
     "name": "Zug Zehner"
    },
    {
-    "id": 1506,
+    "id": 154,
     "name": "Grenadierzug Frohsinn"
    },
    {
-    "id": 1510,
+    "id": 158,
     "name": "Jägerzug Hörnerklang"
    },
    {
-    "id": 1512,
+    "id": 160,
     "name": "Schützenlust"
    },
    {
-    "id": 1515,
+    "id": 163,
     "name": "Artilleriekorps"
    },
    {
-    "id": 1511,
+    "id": 159,
     "name": "Jägerzug Edelweiß"
    },
    {
-    "id": 1518,
+    "id": 166,
     "name": "Reiterkorps"
    },
    {
-    "id": 1521,
+    "id": 169,
     "name": "Scheibenschützen"
    },
    {
-    "id": 1524,
+    "id": 172,
     "name": "Tambourkorps Musterstadt"
    },
    {
-    "id": 1525,
+    "id": 173,
     "name": "Jugendgruppe"
    }
   ],
@@ -771,7 +771,7 @@ export const einstellungen: (ExpenseSettings)[] = [
   "self_limit": "200.00",
   "submitters": "members",
   "waiver_basis": "Vorstandsbeschluss über Spenden statt Erstattung",
-  "waiver_basis_date": "2026-08-31"
+  "waiver_basis_date": "2026-09-01"
  }
 ]
 
@@ -786,12 +786,12 @@ export const liste: (ExpenseList)[] = [
     "amount_due": "12.60",
     "approved_amount": null,
     "approved_once": false,
-    "created_at": "2026-12-09T09:46:26.722944Z",
+    "created_at": "2026-12-10T20:58:11.049991Z",
     "decided_at": null,
     "department": null,
     "department_name": "",
     "file_count": 0,
-    "id": 309,
+    "id": 18,
     "invoice_to": "none",
     "kind": "mileage",
     "km": "42.0",
@@ -801,11 +801,11 @@ export const liste: (ExpenseList)[] = [
       "amount": "12.60",
       "category": null,
       "category_name": "",
-      "id": 246,
+      "id": 16,
       "text": "42,0 km × 0,30 €"
      }
     ],
-    "membership": 14082,
+    "membership": 289,
     "name": "Erdachtberg, Mia",
     "note": "",
     "number": "A2026-0005",
@@ -819,7 +819,7 @@ export const liste: (ExpenseList)[] = [
     "payout": "bank",
     "project": null,
     "project_name": "",
-    "purchase_date": "2026-12-09",
+    "purchase_date": "2026-12-10",
     "purpose": "Fahrt zum Bezirksschießen",
     "reduce_reason": "",
     "reject_reason": "",
@@ -829,7 +829,7 @@ export const liste: (ExpenseList)[] = [
     "source": "treasury",
     "status": "submitted",
     "status_label": "eingereicht",
-    "submitted_at": "2026-12-09T09:46:26.826237Z",
+    "submitted_at": "2026-12-10T20:58:11.130573Z",
     "total": "12.60",
     "version": 2
    },
@@ -839,18 +839,18 @@ export const liste: (ExpenseList)[] = [
     "amount_due": "0.00",
     "approved_amount": null,
     "approved_once": false,
-    "created_at": "2026-12-09T09:46:13.507020Z",
+    "created_at": "2026-12-10T20:58:00.096217Z",
     "decided_at": null,
     "department": null,
     "department_name": "",
     "file_count": 0,
-    "id": 303,
+    "id": 12,
     "invoice_to": "none",
     "kind": "mileage",
     "km": "38.0",
     "km_rate": "0.30",
     "lines": [],
-    "membership": 14168,
+    "membership": 375,
     "name": "Erdachtberg, Hannes",
     "note": "",
     "number": "",
@@ -858,12 +858,12 @@ export const liste: (ExpenseList)[] = [
     "paid_at": null,
     "payee": {
      "holder": "Hannes Erdachtberg",
-     "iban": "DE25123456780000008102"
+     "iban": "DE42123456780000008475"
     },
     "payout": "bank",
     "project": null,
     "project_name": "",
-    "purchase_date": "2026-11-27",
+    "purchase_date": "2026-11-28",
     "purpose": "Fahrt zur Bezirksversammlung",
     "reduce_reason": "",
     "reject_reason": "",
@@ -873,7 +873,7 @@ export const liste: (ExpenseList)[] = [
     "source": "portal",
     "status": "submitted",
     "status_label": "eingereicht",
-    "submitted_at": "2026-11-29T09:46:13.171509Z",
+    "submitted_at": "2026-11-30T20:57:59.846427Z",
     "total": "0.00",
     "version": 1
    },
@@ -883,12 +883,12 @@ export const liste: (ExpenseList)[] = [
     "amount_due": "34.90",
     "approved_amount": null,
     "approved_once": false,
-    "created_at": "2026-12-09T09:46:13.491078Z",
+    "created_at": "2026-12-10T20:58:00.083084Z",
     "decided_at": null,
     "department": null,
     "department_name": "",
     "file_count": 0,
-    "id": 301,
+    "id": 10,
     "invoice_to": "none",
     "kind": "expense",
     "km": null,
@@ -896,13 +896,13 @@ export const liste: (ExpenseList)[] = [
     "lines": [
      {
       "amount": "34.90",
-      "category": 767,
+      "category": 36,
       "category_name": "Bürobedarf und Porto",
-      "id": 239,
+      "id": 9,
       "text": "Druckerpatronen Geschäftsstelle"
      }
     ],
-    "membership": 14166,
+    "membership": 373,
     "name": "Annahmer, Kurt",
     "note": "",
     "number": "",
@@ -910,12 +910,12 @@ export const liste: (ExpenseList)[] = [
     "paid_at": null,
     "payee": {
      "holder": "Kurt Annahmer",
-     "iban": "DE95123456780000008103"
+     "iban": "DE96123456780000008473"
     },
     "payout": "bank",
     "project": null,
     "project_name": "",
-    "purchase_date": "2026-11-27",
+    "purchase_date": "2026-11-28",
     "purpose": "Druckerpatronen Geschäftsstelle",
     "reduce_reason": "",
     "reject_reason": "",
@@ -925,7 +925,7 @@ export const liste: (ExpenseList)[] = [
     "source": "portal",
     "status": "submitted",
     "status_label": "eingereicht",
-    "submitted_at": "2026-11-29T09:46:13.171509Z",
+    "submitted_at": "2026-11-30T20:57:59.846427Z",
     "total": "34.90",
     "version": 1
    }
@@ -952,12 +952,12 @@ export const liste: (ExpenseList)[] = [
     "amount_due": "35.00",
     "approved_amount": null,
     "approved_once": false,
-    "created_at": "2026-12-09T09:46:26.174585Z",
-    "decided_at": "2026-12-09T09:46:26.636682Z",
+    "created_at": "2026-12-10T20:58:10.607598Z",
+    "decided_at": "2026-12-10T20:58:10.983125Z",
     "department": null,
     "department_name": "",
     "file_count": 1,
-    "id": 308,
+    "id": 17,
     "invoice_to": "none",
     "kind": "expense",
     "km": null,
@@ -965,13 +965,13 @@ export const liste: (ExpenseList)[] = [
     "lines": [
      {
       "amount": "35.00",
-      "category": 762,
+      "category": 31,
       "category_name": "Musik und Tambourkorps",
-      "id": 245,
+      "id": 15,
       "text": "Blumen"
      }
     ],
-    "membership": 14082,
+    "membership": 289,
     "name": "Erdachtberg, Mia",
     "note": "",
     "number": "A2026-0004",
@@ -985,7 +985,7 @@ export const liste: (ExpenseList)[] = [
     "payout": "bank",
     "project": null,
     "project_name": "",
-    "purchase_date": "2026-12-09",
+    "purchase_date": "2026-12-10",
     "purpose": "Blumen für die Jubilare",
     "reduce_reason": "",
     "reject_reason": "",
@@ -995,22 +995,22 @@ export const liste: (ExpenseList)[] = [
     "source": "treasury",
     "status": "approved",
     "status_label": "freigegeben",
-    "submitted_at": "2026-12-09T09:46:26.538689Z",
+    "submitted_at": "2026-12-10T20:58:10.908301Z",
     "total": "35.00",
     "version": 3
    },
    {
-    "advance": 306,
+    "advance": 15,
     "advance_number": "A2026-0002",
     "amount_due": "80.00",
     "approved_amount": null,
     "approved_once": false,
-    "created_at": "2026-12-09T09:46:25.435675Z",
-    "decided_at": "2026-12-09T09:46:26.086624Z",
-    "department": 1524,
+    "created_at": "2026-12-10T20:58:10.044791Z",
+    "decided_at": "2026-12-10T20:58:10.533845Z",
+    "department": 172,
     "department_name": "Tambourkorps Musterstadt",
     "file_count": 2,
-    "id": 307,
+    "id": 16,
     "invoice_to": "none",
     "kind": "expense",
     "km": null,
@@ -1018,13 +1018,13 @@ export const liste: (ExpenseList)[] = [
     "lines": [
      {
       "amount": "180.00",
-      "category": 762,
+      "category": 31,
       "category_name": "Musik und Tambourkorps",
-      "id": 244,
+      "id": 14,
       "text": "Getränke"
      }
     ],
-    "membership": 14082,
+    "membership": 289,
     "name": "Erdachtberg, Mia",
     "note": "",
     "number": "A2026-0003",
@@ -1036,9 +1036,9 @@ export const liste: (ExpenseList)[] = [
      "iban": "DE02120300000000202051"
     },
     "payout": "bank",
-    "project": 120,
+    "project": 4,
     "project_name": "Biwak",
-    "purchase_date": "2026-07-12",
+    "purchase_date": "2026-07-13",
     "purpose": "Einkauf Sommerfest",
     "reduce_reason": "",
     "reject_reason": "",
@@ -1048,7 +1048,7 @@ export const liste: (ExpenseList)[] = [
     "source": "treasury",
     "status": "approved",
     "status_label": "freigegeben",
-    "submitted_at": "2026-12-09T09:46:25.978327Z",
+    "submitted_at": "2026-12-10T20:58:10.445717Z",
     "total": "180.00",
     "version": 3
    },
@@ -1058,12 +1058,12 @@ export const liste: (ExpenseList)[] = [
     "amount_due": "45.00",
     "approved_amount": null,
     "approved_once": false,
-    "created_at": "2026-12-09T09:46:13.498906Z",
-    "decided_at": "2026-12-04T09:46:13.171509Z",
+    "created_at": "2026-12-10T20:58:00.090475Z",
+    "decided_at": "2026-12-05T20:57:59.846427Z",
     "department": null,
     "department_name": "",
     "file_count": 0,
-    "id": 302,
+    "id": 11,
     "invoice_to": "none",
     "kind": "expense",
     "km": null,
@@ -1071,13 +1071,13 @@ export const liste: (ExpenseList)[] = [
     "lines": [
      {
       "amount": "45.00",
-      "category": 764,
+      "category": 33,
       "category_name": "Ehrungen und Orden",
-      "id": 240,
+      "id": 10,
       "text": "Blumen Königsehrung"
      }
     ],
-    "membership": 14167,
+    "membership": 374,
     "name": "Platzhalter-Berg, Gregor",
     "note": "",
     "number": "",
@@ -1085,12 +1085,12 @@ export const liste: (ExpenseList)[] = [
     "paid_at": null,
     "payee": {
      "holder": "Gregor Platzhalter-Berg",
-     "iban": "DE68123456780000008104"
+     "iban": "DE69123456780000008474"
     },
     "payout": "bank",
     "project": null,
     "project_name": "",
-    "purchase_date": "2026-11-27",
+    "purchase_date": "2026-11-28",
     "purpose": "Blumen Königsehrung",
     "reduce_reason": "",
     "reject_reason": "",
@@ -1100,7 +1100,7 @@ export const liste: (ExpenseList)[] = [
     "source": "portal",
     "status": "approved",
     "status_label": "freigegeben",
-    "submitted_at": "2026-11-29T09:46:13.171509Z",
+    "submitted_at": "2026-11-30T20:57:59.846427Z",
     "total": "45.00",
     "version": 1
    }
@@ -1127,14 +1127,14 @@ export const liste: (ExpenseList)[] = [
     "amount_due": "100.00",
     "approved_amount": null,
     "approved_once": true,
-    "booking": 3930,
+    "booking": 128,
     "booking_number": "2026-0062",
-    "created_at": "2026-12-09T09:46:25.007693Z",
-    "decided_at": "2026-12-09T09:46:25.205311Z",
+    "created_at": "2026-12-10T20:58:09.728678Z",
+    "decided_at": "2026-12-10T20:58:09.870971Z",
     "department": null,
     "department_name": "",
     "file_count": 0,
-    "id": 306,
+    "id": 15,
     "invoice_to": "none",
     "kind": "advance",
     "km": null,
@@ -1144,16 +1144,16 @@ export const liste: (ExpenseList)[] = [
       "amount": "100.00",
       "category": null,
       "category_name": "",
-      "id": 243,
+      "id": 13,
       "text": "Einkauf"
      }
     ],
-    "membership": 14082,
+    "membership": 289,
     "name": "Erdachtberg, Mia",
     "note": "",
     "number": "A2026-0002",
     "own": true,
-    "paid_at": "2026-12-09T09:46:25.337624Z",
+    "paid_at": "2026-12-10T20:58:09.970177Z",
     "payee": null,
     "payout": "cash",
     "project": null,
@@ -1168,7 +1168,7 @@ export const liste: (ExpenseList)[] = [
     "source": "treasury",
     "status": "paid",
     "status_label": "ausgezahlt",
-    "submitted_at": "2026-12-09T09:46:25.119004Z",
+    "submitted_at": "2026-12-10T20:58:09.802471Z",
     "total": "100.00",
     "version": 4
    },
@@ -1178,14 +1178,14 @@ export const liste: (ExpenseList)[] = [
     "amount_due": "40.00",
     "approved_amount": "40.00",
     "approved_once": true,
-    "booking": 3929,
+    "booking": 127,
     "booking_number": "2026-0061",
-    "created_at": "2026-12-09T09:46:20.230484Z",
-    "decided_at": "2026-12-09T09:46:20.495722Z",
+    "created_at": "2026-12-10T20:58:06.631281Z",
+    "decided_at": "2026-12-10T20:58:06.868255Z",
     "department": null,
     "department_name": "",
     "file_count": 1,
-    "id": 305,
+    "id": 14,
     "invoice_to": "none",
     "kind": "expense",
     "km": null,
@@ -1195,21 +1195,21 @@ export const liste: (ExpenseList)[] = [
       "amount": "45.90",
       "category": null,
       "category_name": "",
-      "id": 242,
+      "id": 12,
       "text": "Hemden"
      }
     ],
-    "membership": 14082,
+    "membership": 289,
     "name": "Erdachtberg, Mia",
     "note": "",
     "number": "A2026-0001",
     "own": false,
-    "paid_at": "2026-12-09T09:46:20.622970Z",
+    "paid_at": "2026-12-10T20:58:06.970456Z",
     "payee": null,
     "payout": "bank",
     "project": null,
     "project_name": "",
-    "purchase_date": "2026-12-07",
+    "purchase_date": "2026-12-08",
     "purpose": "Uniformteile für die Jugend",
     "reduce_reason": "Ein Hemd privat",
     "reject_reason": "",
@@ -1219,7 +1219,7 @@ export const liste: (ExpenseList)[] = [
     "source": "portal",
     "status": "paid",
     "status_label": "ausgezahlt",
-    "submitted_at": "2026-12-09T09:46:20.323270Z",
+    "submitted_at": "2026-12-10T20:58:06.726739Z",
     "total": "45.90",
     "version": 4
    },
@@ -1229,12 +1229,12 @@ export const liste: (ExpenseList)[] = [
     "amount_due": "62.40",
     "approved_amount": null,
     "approved_once": false,
-    "created_at": "2026-12-09T09:46:13.511647Z",
-    "decided_at": "2026-12-04T09:46:13.171509Z",
+    "created_at": "2026-12-10T20:58:00.100571Z",
+    "decided_at": "2026-12-05T20:57:59.846427Z",
     "department": null,
     "department_name": "",
     "file_count": 0,
-    "id": 304,
+    "id": 13,
     "invoice_to": "none",
     "kind": "expense",
     "km": null,
@@ -1242,26 +1242,26 @@ export const liste: (ExpenseList)[] = [
     "lines": [
      {
       "amount": "62.40",
-      "category": 767,
+      "category": 36,
       "category_name": "Bürobedarf und Porto",
-      "id": 241,
+      "id": 11,
       "text": "Porto Einladungen Generalversammlung"
      }
     ],
-    "membership": 14169,
+    "membership": 376,
     "name": "Fiktiwski, Jakob",
     "note": "",
     "number": "",
     "own": false,
-    "paid_at": "2026-12-07T09:46:13.171509Z",
+    "paid_at": "2026-12-08T20:57:59.846427Z",
     "payee": {
      "holder": "Jakob Fiktiwski",
-     "iban": "DE41123456780000008105"
+     "iban": "DE15123456780000008476"
     },
     "payout": "bank",
     "project": null,
     "project_name": "",
-    "purchase_date": "2026-11-27",
+    "purchase_date": "2026-11-28",
     "purpose": "Porto Einladungen Generalversammlung",
     "reduce_reason": "",
     "reject_reason": "",
@@ -1271,7 +1271,7 @@ export const liste: (ExpenseList)[] = [
     "source": "portal",
     "status": "paid",
     "status_label": "ausgezahlt",
-    "submitted_at": "2026-11-29T09:46:13.171509Z",
+    "submitted_at": "2026-11-30T20:57:59.846427Z",
     "total": "62.40",
     "version": 1
    }
@@ -1294,7 +1294,7 @@ export const ueberweisungen: (TransferOverview)[] = [
  {
   "banks": [
    {
-    "id": 193,
+    "id": 17,
     "name": "Girokonto"
    }
   ],
@@ -1305,10 +1305,20 @@ export const ueberweisungen: (TransferOverview)[] = [
     "categories_ok": true,
     "holder": "Erika Muster",
     "iban": "DE02 …2051",
-    "id": 308,
+    "id": 17,
     "name": "Erdachtberg, Mia",
     "number": "A2026-0004",
     "purpose": "Blumen für die Jubilare"
+   },
+   {
+    "amount": "45.00",
+    "categories_ok": true,
+    "holder": "Gregor Platzhalter-Berg",
+    "iban": "DE69 …8474",
+    "id": 11,
+    "name": "Platzhalter-Berg, Gregor",
+    "number": "",
+    "purpose": "Blumen Königsehrung"
    }
   ],
   "runs": [
@@ -1317,11 +1327,12 @@ export const ueberweisungen: (TransferOverview)[] = [
      "connected": false,
      "obstacle": ""
     },
-    "bank_account": 193,
+    "bank_account": 17,
     "bank_orders": [
      {
-      "at": "2026-12-09T09:46:26.945516+00:00",
+      "at": "2026-12-10T20:58:11.222240+00:00",
       "count": 1,
+      "instant": true,
       "order": "AUFTRAG-1",
       "vop": [
        {
@@ -1331,17 +1342,17 @@ export const ueberweisungen: (TransferOverview)[] = [
       ]
      }
     ],
-    "bank_submitted_at": "2026-12-09T09:46:26.945516Z",
+    "bank_submitted_at": "2026-12-10T20:58:11.222240Z",
     "bank_submitted_by_name": "",
     "cancelled": false,
-    "created_at": "2026-12-09T09:46:26.902642Z",
-    "execution_date": "2026-12-11",
+    "created_at": "2026-12-10T20:58:11.188343Z",
+    "execution_date": "2026-12-12",
     "exported": false,
-    "id": 3,
+    "id": 2,
     "items": [
      {
       "amount": "80.00",
-      "claim": 307,
+      "claim": 16,
       "holder": "Erika Muster",
       "iban": "DE02 …2051",
       "name": "Erdachtberg, Mia",
@@ -1349,7 +1360,7 @@ export const ueberweisungen: (TransferOverview)[] = [
       "paid": false
      }
     ],
-    "reference": "204c61fc-e399-4753-a545-691253ed8336",
+    "reference": "509a2e9d-7591-45c3-aa00-32da6c8703a3",
     "total": "80.00"
    }
   ]

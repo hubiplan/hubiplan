@@ -36,15 +36,28 @@ PENDING = "PDNG"
 KNOWN = (MATCH, CLOSE, NO_MATCH, NOT_POSSIBLE, PENDING)
 
 
-def transfer(client, account, xml: str, total: Decimal, descriptor: str):
-    """Sammelüberweisung senden. Liefert ``NeedVOPResponse`` (Ergebnis bestätigen),
-    ``NeedTANResponse`` (ohne Prüfpflicht) oder die Antwort der Bank."""
-    from fints.segments.transfer import HKCCM1
+def transfer(client, account, xml: str, total: Decimal, descriptor: str, *, instant=False):
+    """Sammelüberweisung senden, mit ``instant`` als Echtzeit-Sammelüberweisung (HKIPM).
+    Liefert ``NeedVOPResponse`` (Ergebnis bestätigen), ``NeedTANResponse`` (ohne Prüfpflicht)
+    oder die Antwort der Bank."""
+    from fints.exceptions import FinTSUnsupportedOperation
+    from fints.segments.transfer import HKCCM1, HKIPM1
 
     with client._get_dialog() as dialog:
-        _params, hkccm = client._find_highest_supported_command(
-            HKCCM1, return_parameter_segment=True
-        )
+        try:
+            _params, hkccm = client._find_highest_supported_command(
+                HKIPM1 if instant else HKCCM1, return_parameter_segment=True
+            )
+        except FinTSUnsupportedOperation as exc:
+            if not instant:
+                raise
+            raise BankError(
+                "unsupported",
+                gettext(
+                    "Die Bank bietet über diesen Zugang keine Echtzeit-Sammelüberweisung an. "
+                    "Bitte als normale Überweisung einreichen."
+                ),
+            ) from exc
         seg = hkccm(
             account=hkccm._fields["account"].type.from_sepa_account(account),
             sepa_descriptor=descriptor,

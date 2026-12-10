@@ -216,6 +216,7 @@ def _bei_der_bank(club) -> None:
             "count": run.items.count(),
             "at": jetzt.isoformat(),
             "task": None,
+            "instant": True,
             "vop": [{"name": "Erika Muster", "status": "RCVC"}],
         }
     ]

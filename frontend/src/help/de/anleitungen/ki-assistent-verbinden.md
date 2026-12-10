@@ -6,7 +6,7 @@ reihe: 50
 stichworte: [KI, Claude, ChatGPT, MCP, Assistent, Connector, Webseite, Entwurf, Texte schreiben]
 ---
 
-Ein KI-Assistent wie Claude oder ChatGPT kann die Webseite deiner Einheit lesen und als Entwurf bearbeiten: Texte, Startseite, Gestaltung und Menü. Veröffentlicht wird nur in HUBIplan, von einem Menschen. Der Assistent darf nie mehr als du selbst; Mitgliederdaten, Mails und Zahlungen gibt es über ihn nicht.
+Ein KI-Assistent wie Claude oder ChatGPT kann die Webseite deiner Einheit lesen und als Entwurf bearbeiten: Texte, Startseite, Gestaltung und Menü. Veröffentlicht wird nur in HUBIplan, von einem Menschen. Der Assistent darf nie mehr als du selbst; Mitgliederdaten, Mails und Zahlungen gibt es über ihn nicht. Wenn du es beim Verbinden eigens erlaubst, beantwortet er auch Fragen zu Vereinszahlen, nur mit Anzahlen und Summen.
 
 Einmal vorab (Vorstand oder Rollenverwaltung):
 

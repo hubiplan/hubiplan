@@ -186,6 +186,13 @@ einreichen**, wenn das Konto des Laufs an einem eingerichteten Bankzugang hängt
   schon heruntergeladen, verlangt das Einreichen eine Bestätigung (Code `downloaded`).
 - Vier-Augen-Prinzip wie bei Lastschriften: Den Lauf reicht eine andere Person ein als die, die
   ihn angelegt hat. Der Ausführungstag darf nicht in der Vergangenheit liegen.
+- **Echtzeitüberweisung** (`instant: true` beim Einreichen): Die Datei trägt im
+  `PmtTpInf` zusätzlich `LclInstrm/Cd = INST` (DK-Anlage 3) und geht als Echtzeit-Sammelauftrag
+  (HKIPM) an die Bank; die Empfängerüberprüfung läuft wie oben, sofern die Bank sie für HKIPM
+  verlangt. Der Ausführungstag des Laufs wird vorher auf heute gesetzt, gebucht wird also heute.
+  Bietet die Bank HKIPM nicht an (kein HIIPMS in den Bankparametern), kommt Code `unsupported`
+  mit dem Hinweis, normal zu überweisen. Am Lauf steht `bank_orders[].instant`. Betragsgrenzen
+  setzt die Bank; lehnt sie ab, erscheint ihre Meldung.
 
 Technisch meldet `backend/expenses/sepa_bank.py` den Gegenstand `transferrun` bei
 `finance.bank_fetch.register_order` an.

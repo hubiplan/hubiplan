@@ -41,9 +41,10 @@ def _music_text(item, reference: str) -> str:
     return f"Musikverguetung {item.claim_id} / {reference[:12]}"
 
 
-def xml(run, remittance=_music_text):
+def xml(run, remittance=_music_text, *, instant=False):
     """pain.001 einer Sammelüberweisung; ``remittance`` liefert den Verwendungszweck je Posten
-    (auch für Auslagen, expenses/transfer.py)."""
+    (auch für Auslagen, expenses/transfer.py). ``instant`` kennzeichnet eine
+    Echtzeitüberweisung (Lokalinstrument INST nach DK-Anlage 3)."""
     root = etree.Element(f"{{{NS}}}Document", nsmap={None: NS})
 
     def add(parent, name, text=None, **attrs):
@@ -67,7 +68,10 @@ def xml(run, remittance=_music_text):
     add(payment, "BtchBookg", "false")
     add(payment, "NbOfTxs", len(items))
     add(payment, "CtrlSum", f"{sum(item.amount for item in items):.2f}")
-    add(add(add(payment, "PmtTpInf"), "SvcLvl"), "Cd", "SEPA")
+    kind = add(payment, "PmtTpInf")
+    add(add(kind, "SvcLvl"), "Cd", "SEPA")
+    if instant:
+        add(add(kind, "LclInstrm"), "Cd", "INST")
     add(add(payment, "ReqdExctnDt"), "Dt", run.execution_date.isoformat())
     add(add(payment, "Dbtr"), "Nm", sepa_text(run.debtor["holder"], 70))
     add(add(add(payment, "DbtrAcct"), "Id"), "IBAN", run.debtor["iban"])

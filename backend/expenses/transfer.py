@@ -41,7 +41,8 @@ def _bank_data(run: TransferRun, user) -> dict:
         "bank_submitted_at": run.bank_submitted_at,
         "bank_submitted_by_name": (by.get_full_name() or by.get_username()) if by else "",
         "bank_orders": [
-            {k: o.get(k) for k in ("order", "count", "at", "vop")} for o in run.bank_orders
+            {k: o.get(k) for k in ("order", "count", "at", "vop", "instant")}
+            for o in run.bank_orders
         ],
         "bank": {
             "connected": sepa_bank.connected(run),
@@ -176,6 +177,7 @@ class BankSubmitInput(serializers.Serializer):
     pin = serializers.CharField(max_length=100, trim_whitespace=False)
     confirm_retry = serializers.BooleanField(required=False, default=False)
     confirm_download = serializers.BooleanField(required=False, default=False)
+    instant = serializers.BooleanField(required=False, default=False)
 
 
 class TransferBankView(ExpenseMixin, APIView):
@@ -201,6 +203,7 @@ class TransferBankView(ExpenseMixin, APIView):
                 values["pin"],
                 confirm_retry=values["confirm_retry"],
                 confirm_download=values["confirm_download"],
+                instant=values["instant"],
             )
         except BankError as exc:
             raise BankProblem(exc) from exc

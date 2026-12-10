@@ -78,6 +78,7 @@ def test_erscheinungsbild_nur_mit_eigenem_haken(club, site, designer):  # noqa: 
         THEME,
         "verein.briefbogen",
         "musik.auftritte",
+        "verein.zahlen",
     ]
     assert THEME not in [s["scope"] for s in info.json()["scopes"]]
 
