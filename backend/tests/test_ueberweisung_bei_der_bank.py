@@ -5,6 +5,8 @@ sie jeden Empfänger (Empfängerüberprüfung); das Ergebnis bestätigt der Nutz
 TAN. Erfundene Personen und Konten.
 """
 
+import datetime
+
 import pytest
 from django.core.cache import cache
 from django.utils import timezone
@@ -220,6 +222,51 @@ def test_heruntergeladene_datei_braucht_bestaetigung(s, bank):
     # Schon beim Herunterladen gebucht: kein zweites Mal
     assert done["status"] == "done" and done["booked"]
     assert bezahlt(s, run["claim"])
+
+
+def test_echtzeitueberweisung(s, bank):
+    """Echtzeit: eigener Auftrag (HKIPM), Kennzeichen INST in der Datei, Ausführung heute."""
+    url, state = bank(vop={IBAN: "RCVC"}, instant=True)
+    zugang(s, url)
+    run = lauf(s)
+    with tenant_context(s["org"].pk):
+        TransferRun.objects.filter(pk=run["id"]).update(
+            execution_date=timezone.localdate() + datetime.timedelta(days=3)
+        )
+    first = einreichen_bank(s, run, instant=True).json()
+    assert first["status"] == "tan" and first["vop"]
+    weiter(s, first["task"], confirm_vop=True)
+    done = weiter(s, first["task"], tan=TAN).json()
+    assert done["status"] == "done" and done["booked"]
+    transfer = state["transfers"][0]
+    assert transfer["instant"] and transfer["vop_confirmed"]
+    assert "<LclInstrm>" in transfer["pain"] and "<Cd>INST</Cd>" in transfer["pain"]
+    assert f"<Dt>{timezone.localdate().isoformat()}</Dt>" in transfer["pain"]
+    listing = ok(s["kasse"].get(s["url"] + "transfers/"))
+    row = next(r for r in listing["runs"] if r["id"] == run["id"])
+    assert row["bank_orders"][0]["instant"] is True
+    assert row["execution_date"] == timezone.localdate().isoformat()
+    assert bezahlt(s, run["claim"])
+
+
+def test_normale_ueberweisung_ohne_echtzeitkennzeichen(s, bank):
+    url, state = bank(instant=True)
+    zugang(s, url)
+    run = lauf(s)
+    first = einreichen_bank(s, run).json()
+    weiter(s, first["task"], tan=TAN)
+    assert state["transfers"][0]["instant"] is False
+    assert "INST" not in state["transfers"][0]["pain"]
+
+
+def test_bank_ohne_echtzeit(s, bank):
+    url, state = bank()
+    zugang(s, url)
+    run = lauf(s)
+    resp = einreichen_bank(s, run, instant=True)
+    assert resp.status_code == 409 and resp.json()["code"] == "unsupported"
+    assert "Echtzeit" in resp.json()["detail"]
+    assert not state.get("transfers") and not bezahlt(s, run["claim"])
 
 
 def test_bank_ohne_format(s, bank):

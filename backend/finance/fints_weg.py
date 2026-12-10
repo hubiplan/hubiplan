@@ -470,7 +470,12 @@ class FinTSWeg(Bankweg):
         self._check_format(client, order["format"])
         if order["type"] == "transfer":
             return payee_check.transfer(
-                client, account, order["xml"], Decimal(order["sum"]), PAIN_URN + order["format"]
+                client,
+                account,
+                order["xml"],
+                Decimal(order["sum"]),
+                PAIN_URN + order["format"],
+                instant=bool(order.get("instant")),
             )
         if order["type"] != "debit":
             raise AssertionError(order["type"])
@@ -537,6 +542,8 @@ class FinTSWeg(Bankweg):
             "order": str(data.get("task_id") or "")[:99],
             "text": next((t for t in texts if t), ""),
         }
+        if order.get("instant"):
+            entry["instant"] = True
         checked = out.get("vop", {}).get(str(order["block"]))
         if checked is not None:
             entry["vop"] = checked

@@ -223,6 +223,8 @@ export interface TransferRun {
     count: number
     at: string
     vop: { name: string; status: string }[]
+    /** als Echtzeitüberweisung eingereicht */
+    instant?: boolean
   }[]
   /** Konto mit Bankzugang verbunden; ``obstacle``: warum Einreichen gerade nicht geht */
   bank: { connected: boolean; obstacle: string }
@@ -230,6 +232,8 @@ export interface TransferRun {
 
 export interface TransferBankInput extends BankStepInput {
   confirm_download?: boolean
+  /** Echtzeitüberweisung: die Bank führt sofort aus, Ausführungstag wird heute */
+  instant?: boolean
 }
 
 export interface TransferOverview {

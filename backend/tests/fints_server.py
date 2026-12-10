@@ -14,6 +14,7 @@ Für Überweisungen (FT3): Sammelüberweisungen (HKCCM) mit TAN; ``options["pain
 lässt pain.001.001.09 weg. ``options["vop"] = {IBAN: Code}`` schaltet die Empfängerüberprüfung
 ein (HIVPPS für HKCCM; ohne Eintrag RCVC), ``options["vop_pending"] = n`` meldet die ersten n
 Male „noch in Prüfung“. Angenommene Überweisungen stehen auch in ``state["transfers"]``.
+``options["instant"] = True`` bietet zusätzlich die Echtzeit-Sammelüberweisung (HKIPM) an.
 """
 # ruff: noqa  (übernommener Testcode, bewusst nah am Original)
 
@@ -186,9 +187,21 @@ def start(options=None):
                         )
                         .replace(
                             b"'HIVISS:",
-                            b"'HIVPPS:98:1:4+1+1+0+1000:N:V:J:N:sepade.pain.002.001.10.xsd:HKCCM'HIVISS:"
+                            b"'HIVPPS:98:1:4+1+1+0+1000:N:V:J:N:sepade.pain.002.001.10.xsd:HKCCM"
+                            + (b":HKIPM" if options.get("instant") else b"")
+                            + b"'HIVISS:"
                             if options.get("vop") is not None
                             else b"'HIVISS:",
+                        )
+                        .replace(
+                            b"'HIDSES:",
+                            b"'HIIPMS:99:1:4+1+1+1+500:N:N'HIDSES:"
+                            if options.get("instant")
+                            else b"'HIDSES:",
+                        )
+                        .replace(
+                            b"HKCCM:J:",
+                            b"HKCCM:J:HKIPM:J:" if options.get("instant") else b"HKCCM:J:",
                         )
                     )
 
@@ -342,10 +355,11 @@ def start(options=None):
                     ).encode("us-ascii")
                 )
 
-            hkccm = re.search(rb"'HKCCM:(\d+):(\d+)\+.*?@(\d+)@", message, re.S)
+            hkccm = re.search(rb"'HK(CCM|IPM):(\d+):(\d+)\+.*?@(\d+)@", message, re.S)
             if hkccm:
                 start = hkccm.end()
-                pain = message[start : start + int(hkccm.group(3))].decode("utf-8")
+                instant = hkccm.group(1) == b"IPM"
+                pain = message[start : start + int(hkccm.group(4))].decode("utf-8")
                 hktan4 = re.search(rb"'HKTAN:(\d+):(\d+)\+4", message)
                 hkvpp = re.search(rb"'HKVPP:(\d+):1\+", message)
                 if hkvpp and b"'HKVPA:" not in message:
@@ -355,7 +369,8 @@ def start(options=None):
                     ref = uuid.uuid4().hex
                     datadict.setdefault("pending", {})[ref] = {
                         "kind": "ccm",
-                        "seg": hkccm.group(1).decode("us-ascii"),
+                        "seg": hkccm.group(2).decode("us-ascii"),
+                        "instant": instant,
                         "pain": pain,
                         "tan": TAN,
                         "vop": b"'HKVPA:" in message,
@@ -411,7 +426,11 @@ def start(options=None):
                     else:
                         state["orders"].append(task["pain"])
                         state.setdefault("transfers", []).append(
-                            {"pain": task["pain"], "vop_confirmed": task["vop"]}
+                            {
+                                "pain": task["pain"],
+                                "vop_confirmed": task["vop"],
+                                "instant": task["instant"],
+                            }
                         )
                         result.append(
                             "HIRMS::2:{}+0020::Auftrag ausgefuehrt'".format(segno).encode(

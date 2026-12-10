@@ -166,10 +166,15 @@ function TransfersPage({ canPay }: { canPay: boolean }) {
                     {run_.cancelled
                       ? t('aufgehoben')
                       : run_.bank_submitted_at
-                        ? t('am {time} von {name} bei der Bank eingereicht', {
-                            time: formatDateTime(run_.bank_submitted_at),
-                            name: run_.bank_submitted_by_name || '–',
-                          })
+                        ? run_.bank_orders.some((o) => o.instant)
+                          ? t('am {time} von {name} als Echtzeitüberweisung eingereicht', {
+                              time: formatDateTime(run_.bank_submitted_at),
+                              name: run_.bank_submitted_by_name || '–',
+                            })
+                          : t('am {time} von {name} bei der Bank eingereicht', {
+                              time: formatDateTime(run_.bank_submitted_at),
+                              name: run_.bank_submitted_by_name || '–',
+                            })
                         : run_.exported
                           ? t('heruntergeladen und gebucht')
                           : t('bereit')}
@@ -264,6 +269,7 @@ function SubmitTransferDialog({
   onClose: () => void
 }) {
   const [notUploaded, setNotUploaded] = useState(false)
+  const [instant, setInstant] = useState(false)
   return (
     <BankStepDialog
       title={t('Sammelüberweisung bei der Bank einreichen')}
@@ -272,7 +278,7 @@ function SubmitTransferDialog({
           {t('{count} Überweisungen über {total}, Ausführung am {date}', {
             count: run.items.length,
             total: euro(run.total),
-            date: formatDate(run.execution_date),
+            date: formatDate(instant ? todayIso() : run.execution_date),
           })}
         </p>
       }
@@ -280,15 +286,25 @@ function SubmitTransferDialog({
         'Die Bank prüft zuerst, ob Name und IBAN jedes Empfängers zusammenpassen. Du siehst das Ergebnis und gibst den Auftrag danach mit TAN frei. Nimmt die Bank ihn an, bucht HUBIplan die Auslagen am Ausführungstag.',
       )}
       extra={
-        run.exported ? (
+        <>
           <Checkbox
-            label={t(
-              'Die Datei wurde schon heruntergeladen. Ich bestätige, dass sie nicht im Online-Banking eingereicht ist.',
+            label={t('Als Echtzeitüberweisung einreichen')}
+            hint={t(
+              'Das Geld ist in wenigen Sekunden beim Empfänger, auch abends und am Wochenende. Die Bank führt sofort aus, der Ausführungstag wird heute. Nicht jede Bank bietet das über diesen Weg an.',
             )}
-            checked={notUploaded}
-            onChange={setNotUploaded}
+            checked={instant}
+            onChange={setInstant}
           />
-        ) : undefined
+          {run.exported && (
+            <Checkbox
+              label={t(
+                'Die Datei wurde schon heruntergeladen. Ich bestätige, dass sie nicht im Online-Banking eingereicht ist.',
+              )}
+              checked={notUploaded}
+              onChange={setNotUploaded}
+            />
+          )}
+        </>
       }
       canStart={!run.exported || notUploaded}
       submitLabel={t('Einreichen')}
@@ -296,7 +312,11 @@ function SubmitTransferDialog({
         'Bitte gib den Auftrag jetzt in der App deiner Bank frei. HUBIplan fragt alle paar Sekunden nach und macht dann von selbst weiter.',
       )}
       start={(data) =>
-        expenseApi.submitTransfer(orgId, run.id, { ...data, confirm_download: notUploaded })
+        expenseApi.submitTransfer(orgId, run.id, {
+          ...data,
+          confirm_download: notUploaded,
+          instant,
+        })
       }
       onDone={async (answer) => {
         if (answer.kind !== 'order') return false
