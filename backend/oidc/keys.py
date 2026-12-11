@@ -1,8 +1,12 @@
 """Schlüssel, mit dem HUBIplan die Anmeldebestätigungen (ID-Token) unterschreibt.
 
-RSA 2048 mit RS256, weil das jede OpenID-Connect-Bibliothek kann (auch die Nextcloud-App
-„user_oidc“). Die Datei liegt im privaten Speicher (in den Backups enthalten) und wird
-beim ersten Gebrauch angelegt.
+RSA 4096 mit RS256, weil das jede OpenID-Connect-Bibliothek kann (auch die Nextcloud-App
+„user_oidc“). Post-Quanten-Unterschriften (ML-DSA) kennen die Dienste noch nicht; RSA ist von
+den Hinweisen auf Schwächen elliptischer Kurven (Dezember 2026) nicht betroffen. Bis Dezember
+2026 waren es 2048 Bit; ``upgrade_key_size`` wechselt einen solchen Schlüssel einmal aus.
+
+Die Datei liegt im privaten Speicher (in den Backups enthalten) und wird beim ersten
+Gebrauch angelegt.
 
 Schlüsselwechsel (Gesamtaudit 19.11., S-07): ``rotate`` legt einen neuen Schlüssel an und
 behält den bisherigen als ``signing.previous.pem``. Die Schlüsselliste nennt beide, damit
@@ -76,8 +80,11 @@ def previous_path() -> Path:
     return path.with_name(f"{path.stem}.previous{path.suffix}")
 
 
+KEY_SIZE = 4096
+
+
 def _new_pem() -> bytes:
-    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    key = rsa.generate_private_key(public_exponent=65537, key_size=KEY_SIZE)
     return key.private_bytes(
         serialization.Encoding.PEM,
         serialization.PrivateFormat.PKCS8,
@@ -145,6 +152,16 @@ def rotate() -> tuple[str, str]:
     os.replace(_write_tmp(path, _new_pem()), path)
     reset_cache()
     return signing_key().kid, old.kid
+
+
+def upgrade_key_size() -> bool:
+    """Vorhandenen kürzeren Schlüssel (bis Dezember 2026: RSA 2048) gegen einen neuen mit
+    ``KEY_SIZE`` tauschen, wie ``rotate``: Der bisherige bleibt in der Schlüsselliste. Ohne
+    Schlüsseldatei (noch nie gebraucht) nichts tun. Liefert, ob gewechselt wurde."""
+    if not key_path().exists() or signing_key().key.key_size >= KEY_SIZE:
+        return False
+    rotate()
+    return True
 
 
 def drop_previous() -> bool:

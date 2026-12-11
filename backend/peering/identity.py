@@ -1,6 +1,9 @@
 """Identität dieser Instanz im Verbund: Instanz-ID und zwei Schlüsselpaare.
 
-- Ed25519 zum Unterschreiben (Absender und Unverändertheit jedes Pakets)
+- Ed25519 und ML-DSA-65 zum Unterschreiben (Absender und Unverändertheit jedes Pakets),
+  hybrid: Eine Unterschrift gilt nur, wenn beide Teile stimmen. ML-DSA (FIPS 204) ist ein
+  Post-Quanten-Verfahren. Öffentlicher Schlüssel: 32 Byte Ed25519, dann 1952 Byte ML-DSA-65;
+  Unterschrift: 64 Byte Ed25519, dann 3309 Byte ML-DSA-65.
 - X25519 und ML-KEM-768 zum Verschlüsseln (nur die Empfänger-Instanz kann ein Paket lesen,
   auch ein vorgeschalteter Webserver mit eigenem TLS nicht). Beide Verfahren zusammen
   (hybrid): Ein Angreifer müsste beide brechen. ML-KEM ist ein Post-Quanten-Verfahren und
@@ -42,6 +45,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey,
     Ed25519PublicKey,
 )
+from cryptography.hazmat.primitives.asymmetric.mldsa import MLDSA65PrivateKey, MLDSA65PublicKey
 from cryptography.hazmat.primitives.asymmetric.mlkem import MLKEM768PrivateKey
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 from django.conf import settings
@@ -60,7 +64,12 @@ MAX_AGE = datetime.timedelta(days=365)
 
 
 # Längen öffentlicher Schlüssel (Byte): Unterschrift Ed25519, Verschlüsselung X25519 + ML-KEM-768
-PUBLIC_KEY_LEN = 32
+ED25519_LEN = 32
+ED25519_SIG_LEN = 64
+MLDSA_PUBLIC_LEN = 1952
+PUBLIC_KEY_LEN = ED25519_LEN + MLDSA_PUBLIC_LEN
+# Trennt ML-DSA-Unterschriften des Verbunds von anderen Verwendungen desselben Schlüssels
+MLDSA_CONTEXT = b"hubiplan-peering"
 X25519_LEN = 32
 MLKEM_PUBLIC_LEN = 1184
 ENC_PUBLIC_KEY_LEN = X25519_LEN + MLKEM_PUBLIC_LEN
@@ -81,17 +90,29 @@ def fingerprint(public_key: str, enc_public_key: str) -> str:
     return " ".join(digest[i : i + 4] for i in range(0, len(digest), 4))
 
 
-def _pub(key) -> str:
-    return b64(
-        key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
-    )
-
-
 def _enc_pub(enc_key: X25519PrivateKey, kem_key: MLKEM768PrivateKey) -> str:
     raw = enc_key.public_key().public_bytes(
         serialization.Encoding.Raw, serialization.PublicFormat.Raw
     )
     return b64(raw + kem_key.public_key().public_bytes_raw())
+
+
+def _sign_pub(key: Ed25519PrivateKey, pq_key: MLDSA65PrivateKey) -> str:
+    raw = key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    return b64(raw + pq_key.public_key().public_bytes_raw())
+
+
+def _sign(key: Ed25519PrivateKey, pq_key: MLDSA65PrivateKey, data: bytes) -> str:
+    return b64(key.sign(data) + pq_key.sign(data, MLDSA_CONTEXT))
+
+
+def _new_pq() -> str:
+    """Neuer ML-DSA-65-Schlüssel (gespeichert wird der 32-Byte-Startwert)."""
+    return b64(MLDSA65PrivateKey.generate().private_bytes_raw())
+
+
+def _pq(value: str) -> MLDSA65PrivateKey:
+    return MLDSA65PrivateKey.from_seed_bytes(unb64(value))
 
 
 def _new_kem() -> str:
@@ -117,6 +138,7 @@ def _raw(key) -> str:
 class Identity:
     instance_id: str
     private_key: Ed25519PrivateKey
+    pq_key: MLDSA65PrivateKey
     enc_key: X25519PrivateKey
     kem_key: MLKEM768PrivateKey
     created: str
@@ -124,6 +146,7 @@ class Identity:
     rotated_at: str = ""
     # Alte Schlüssel während der Übergangszeit nach einem geplanten Wechsel
     previous_key: Ed25519PrivateKey | None = field(default=None, compare=False)
+    previous_pq: MLDSA65PrivateKey | None = field(default=None, compare=False)
     previous_enc: X25519PrivateKey | None = field(default=None, compare=False)
     previous_kem: MLKEM768PrivateKey | None = field(default=None, compare=False)
     previous_until: str = ""
@@ -134,13 +157,14 @@ class Identity:
     def has_previous(self) -> bool:
         return (
             self.previous_key is not None
+            and self.previous_pq is not None
             and not self.previous_revoked
             and _future(self.previous_until)
         )
 
     @property
     def previous_public_key(self) -> str:
-        return _pub(self.previous_key) if self.has_previous else ""
+        return _sign_pub(self.previous_key, self.previous_pq) if self.has_previous else ""
 
     @property
     def decryption_keys(self) -> list[tuple[X25519PrivateKey, MLKEM768PrivateKey]]:
@@ -160,14 +184,16 @@ class Identity:
         """Zweite Unterschrift mit dem alten Schlüssel (leer ohne Übergangszeit)."""
         if not self.has_previous:
             return ""
-        return b64(self.previous_key.sign(data))
+        return _sign(self.previous_key, self.previous_pq, data)
 
     def sign_announcement(self, data: bytes) -> str:
         """Unterschrift des alten Schlüssels für die Ankündigung des Wechsels (auch im Notfall):
         Nur wer den alten Schlüssel hat, kann einen Wechsel ankündigen."""
-        if self.previous_key is None or not _future(self.previous_until):
+        if self.previous_key is None or self.previous_pq is None:
             return ""
-        return b64(self.previous_key.sign(data))
+        if not _future(self.previous_until):
+            return ""
+        return _sign(self.previous_key, self.previous_pq, data)
 
     @property
     def last_change(self) -> datetime.datetime | None:
@@ -177,7 +203,7 @@ class Identity:
 
     @property
     def public_key(self) -> str:
-        return _pub(self.private_key)
+        return _sign_pub(self.private_key, self.pq_key)
 
     @property
     def enc_public_key(self) -> str:
@@ -189,14 +215,21 @@ class Identity:
         return fingerprint(self.public_key, self.enc_public_key)
 
     def sign(self, data: bytes) -> str:
-        return b64(self.private_key.sign(data))
+        return _sign(self.private_key, self.pq_key, data)
 
 
 def verify(public_key: str, data: bytes, signature: str) -> bool:
+    """Hybride Unterschrift prüfen: Ed25519 UND ML-DSA-65 müssen stimmen."""
     if not public_key or not signature:
         return False
     try:
-        Ed25519PublicKey.from_public_bytes(unb64(public_key)).verify(unb64(signature), data)
+        pk, sig = unb64(public_key), unb64(signature)
+        if len(pk) != PUBLIC_KEY_LEN or len(sig) <= ED25519_SIG_LEN:
+            return False
+        Ed25519PublicKey.from_public_bytes(pk[:ED25519_LEN]).verify(sig[:ED25519_SIG_LEN], data)
+        MLDSA65PublicKey.from_public_bytes(pk[ED25519_LEN:]).verify(
+            sig[ED25519_SIG_LEN:], data, MLDSA_CONTEXT
+        )
     except (InvalidSignature, ValueError, TypeError):
         return False
     return True
@@ -228,22 +261,26 @@ def _load(path: Path) -> Identity:
     if data.get("format") != FORMAT:
         raise RuntimeError(f"{path}: unbekanntes Format")
     key = Ed25519PrivateKey.from_private_bytes(unb64(data["private_key"]))
+    pq = _pq(data["pq_key"])
     enc = X25519PrivateKey.from_private_bytes(unb64(data["enc_key"]))
     kem = _kem(data["kem_key"])
     prev = data.get("previous") or {}
-    prev_key = prev_enc = prev_kem = None
+    prev_key = prev_pq = prev_enc = prev_kem = None
     if prev and _future(prev.get("until", "")):
         prev_key = Ed25519PrivateKey.from_private_bytes(unb64(prev["private_key"]))
+        prev_pq = _pq(prev["pq_key"]) if prev.get("pq_key") else None
         prev_enc = X25519PrivateKey.from_private_bytes(unb64(prev["enc_key"]))
         prev_kem = _kem(prev["kem_key"]) if prev.get("kem_key") else None
     return Identity(
         data["instance_id"],
         key,
+        pq,
         enc,
         kem,
         data.get("created", ""),
         rotated_at=data.get("rotated_at", ""),
         previous_key=prev_key,
+        previous_pq=prev_pq,
         previous_enc=prev_enc,
         previous_kem=prev_kem,
         previous_until=prev.get("until", "") if prev_key else "",
@@ -291,6 +328,7 @@ def _create(path: Path) -> None:
         "format": FORMAT,
         "instance_id": str(uuid.uuid4()),
         "private_key": b64(raw),
+        "pq_key": _new_pq(),
         "enc_key": b64(enc_raw),
         "kem_key": _new_kem(),
         "created": timezone.now().isoformat(),
@@ -312,7 +350,7 @@ def identity() -> Identity:
     path = key_path()
     if not path.exists():
         _create(path)
-    _add_kem(path)
+    _add_missing_keys(path)
     mtime = path.stat().st_mtime_ns
     cached = _cache.get(str(path))
     if cached is not None and cached[0] == mtime:
@@ -325,20 +363,26 @@ def identity() -> Identity:
     return ident
 
 
-def _add_kem(path: Path) -> None:
-    """Schlüsseldatei aus der Zeit vor ML-KEM (bis Dezember 2026) um den ML-KEM-Schlüssel
-    ergänzen. Der öffentliche Verschlüsselungsschlüssel ändert sich damit; Partner, die den
-    alten kennen, müssen neu koppeln (es gab noch keine verteilten Installationen)."""
+# Später dazugekommene Schlüssel: ML-KEM (Verschlüsselung) und ML-DSA (Unterschrift)
+_NEW_KEYS = {"kem_key": _new_kem, "pq_key": _new_pq}
+
+
+def _add_missing_keys(path: Path) -> None:
+    """Schlüsseldatei aus der Zeit vor ML-KEM/ML-DSA (bis Dezember 2026) um die fehlenden
+    Schlüssel ergänzen. Die öffentlichen Schlüssel ändern sich damit; Partner, die die alten
+    kennen, müssen neu koppeln (es gab noch keine verteilten Installationen)."""
     cached = _cache.get(str(path))
     if cached is not None and cached[0] == path.stat().st_mtime_ns:
         return
-    if "kem_key" in json.loads(path.read_text()):
+    if all(name in json.loads(path.read_text()) for name in _NEW_KEYS):
         return
     with _locked(path):
         data = json.loads(path.read_text())
-        if "kem_key" in data:
+        missing = [name for name in _NEW_KEYS if name not in data]
+        if not missing:
             return
-        data["kem_key"] = _new_kem()
+        for name in missing:
+            data[name] = _NEW_KEYS[name]()
         _write(path, data)
 
 
@@ -358,12 +402,14 @@ def rotate(*, emergency: bool = False) -> Identity:
         # dass die Ankündigung von hier kommt. Pakete unterschreibt und öffnet er dann nicht mehr.
         data["previous"] = {
             "private_key": data["private_key"],
+            "pq_key": data["pq_key"],
             "enc_key": data["enc_key"],
             "kem_key": data["kem_key"],
             "until": (now + TRANSITION).isoformat(),
             "emergency": emergency,
         }
         data["private_key"] = _raw(Ed25519PrivateKey.generate())
+        data["pq_key"] = _new_pq()
         data["enc_key"] = _raw(X25519PrivateKey.generate())
         data["kem_key"] = _new_kem()
         data["rotated_at"] = now.isoformat()

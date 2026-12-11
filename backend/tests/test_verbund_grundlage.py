@@ -229,3 +229,41 @@ def test_alte_schluesseldatei_bekommt_ml_kem(tmp_path, settings):
         assert len(identity.unb64(ident.enc_public_key)) == identity.ENC_PUBLIC_KEY_LEN
     finally:
         identity.reset_cache()
+
+
+def test_unterschrift_hybrid_mit_ml_dsa(tmp_path):
+    """Unterschrift aus Ed25519 und ML-DSA-65: Beide Teile müssen stimmen."""
+    path = tmp_path / "u" / "instance.json"
+    identity._create(path)
+    a = identity._load(path)
+    assert len(identity.unb64(a.public_key)) == identity.PUBLIC_KEY_LEN == 1984
+    sig = identity.unb64(a.sign(b"daten"))
+    assert len(sig) == 64 + 3309
+    assert identity.verify(a.public_key, b"daten", identity.b64(sig))
+    assert not identity.verify(a.public_key, b"anders", identity.b64(sig))
+    # ML-DSA-Teil verändert: ungültig, obwohl Ed25519 stimmt
+    broken = bytearray(sig)
+    broken[100] ^= 1
+    assert not identity.verify(a.public_key, b"daten", identity.b64(bytes(broken)))
+    # Nur Ed25519 (alte Unterschrift): ungültig
+    assert not identity.verify(a.public_key, b"daten", identity.b64(sig[:64]))
+    # Alter 32-Byte-Schlüssel: ungültig
+    assert not identity.verify(
+        identity.b64(identity.unb64(a.public_key)[:32]), b"daten", a.sign(b"daten")
+    )
+
+
+def test_alte_schluesseldatei_bekommt_ml_dsa(tmp_path, settings):
+    path = tmp_path / "alt2" / "instance.json"
+    identity._create(path)
+    data = json.loads(path.read_text())
+    data.pop("pq_key")
+    path.write_text(json.dumps(data))
+    settings.PEERING_KEY_FILE = str(path)
+    identity.reset_cache()
+    try:
+        ident = identity.identity()
+        assert "pq_key" in json.loads(path.read_text())
+        assert identity.verify(ident.public_key, b"x", ident.sign(b"x"))
+    finally:
+        identity.reset_cache()
