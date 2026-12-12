@@ -47,7 +47,7 @@ def konto(user, org_ids: list[int]) -> list[dict]:
     """Geräte des Kontos mit Benachrichtigungsdienst, nie die Push-Adresse selbst."""
     return [
         {
-            **row(d, {"user", "device_key", "admin_key"}),
+            **row(d, {"user", "device_key", "admin_key", "device_pq_key", "admin_pq_key"}),
             "benachrichtigungsdienst": _host(d.push_endpoint),
         }
         for d in Device.objects.filter(user=user)

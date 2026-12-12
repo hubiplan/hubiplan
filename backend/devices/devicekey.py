@@ -9,6 +9,12 @@
   Zeit und Unterschrift über Methode, Pfad, Zeit und Prüfsumme des Inhalts.
 
 Öffentliche Schlüssel: unkomprimierter Punkt (65 Byte), base64url. Unterschriften: DER, base64url.
+
+Post-Quanten-Anteil (ab Dezember 2026): Geräte, deren Schlüsselspeicher ML-DSA-65 kann
+(Android 17, iOS 26), melden zu jedem Schlüsselpaar zusätzlich einen ML-DSA-65-Schlüssel
+(roh, 1952 Byte, base64url). Ist einer gemeldet, gilt eine Unterschrift nur mit beiden
+Teilen (P-256 und ML-DSA-65, FIPS 204 ohne Kontext); ein Weglassen des ML-DSA-Teils wird
+abgelehnt. Geräte ohne ML-DSA bleiben bei P-256.
 """
 
 from __future__ import annotations
@@ -19,6 +25,7 @@ import io
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric.mldsa import MLDSA65PublicKey
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 
 from .webpush import unb64
@@ -36,6 +43,13 @@ RETIRED_KEEP = 10
 # Vorstandsanfragen
 TIME_HEADER = "X-Hubiplan-Time"
 SIGNATURE_HEADER = "X-Hubiplan-Signature"
+# ML-DSA-65-Teil der Unterschrift (nur bei Geräten mit gemeldetem ML-DSA-Schlüssel)
+PQ_SIGNATURE_HEADER = "X-Hubiplan-Signature-PQ"
+MLDSA_PUBLIC_LEN = 1952
+MLDSA_SIGNATURE_LEN = 3309
+# base64url ohne Füllzeichen
+PQ_KEY_MAX = 2700
+PQ_SIGNATURE_MAX = 4500
 # Ab App 0.19: zufällige Kennung je Anfrage, mit unterschrieben (Format 2)
 NONCE_HEADER = "X-Hubiplan-Nonce"
 IDEMPOTENCY_HEADER = "Idempotency-Key"
@@ -58,6 +72,37 @@ def public_key(value: str) -> ec.EllipticCurvePublicKey | None:
 
 def valid_public_key(value: str) -> bool:
     return public_key(value) is not None
+
+
+def valid_pq_key(value: str) -> bool:
+    try:
+        raw = unb64(value)
+        if len(raw) != MLDSA_PUBLIC_LEN:
+            return False
+        MLDSA65PublicKey.from_public_bytes(raw)
+    except (ValueError, TypeError):
+        return False
+    return True
+
+
+def verify_pq(public: str, message: bytes, signature: str) -> bool:
+    if not public or not signature:
+        return False
+    try:
+        sig = unb64(signature)
+        if len(sig) != MLDSA_SIGNATURE_LEN:
+            return False
+        MLDSA65PublicKey.from_public_bytes(unb64(public)).verify(sig, message)
+    except (InvalidSignature, ValueError, TypeError):
+        return False
+    return True
+
+
+def verify_hybrid(public: str, pq_public: str, message: bytes, signature: str, pq_signature: str):
+    """P-256 immer; ML-DSA-65 zusätzlich, sobald für das Schlüsselpaar einer gemeldet ist."""
+    if not verify(public, message, signature):
+        return False
+    return not pq_public or verify_pq(pq_public, message, pq_signature)
 
 
 def verify(public: str, message: bytes, signature: str) -> bool:

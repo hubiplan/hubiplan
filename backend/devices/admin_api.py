@@ -172,6 +172,18 @@ class UnlockSerializer(serializers.Serializer):
             raise serializers.ValidationError(gettext("Ungültiger Schlüssel."))
         return value
 
+    # Post-Quanten-Anteil (Android 17, iOS 26): ML-DSA-65 zum Vorstands-Schlüsselpaar
+    admin_pq_key = serializers.CharField(
+        max_length=2700, required=False, allow_blank=True, default=""
+    )
+
+    def validate_admin_pq_key(self, value):
+        from .devicekey import valid_pq_key
+
+        if value and not valid_pq_key(value):
+            raise serializers.ValidationError(gettext("Ungültiger Schlüssel."))
+        return value
+
 
 class AppAdminAccess:
     """Baustein für Ansichten unter ``/api/app/v1/admin/u/…``: nur mit Vorstandsschlüssel.

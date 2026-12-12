@@ -73,6 +73,13 @@ class Device(models.Model):
     # Härtung H7: öffentliche Schlüssel aus dem Keystore des Geräts (leer: ältere App)
     device_key = models.CharField("Geräteschlüsselpaar (öffentlich)", max_length=120, blank=True)
     admin_key = models.CharField("Vorstands-Schlüsselpaar (öffentlich)", max_length=120, blank=True)
+    # ML-DSA-65 zu den beiden Schlüsselpaaren (leer: Gerät kann kein ML-DSA)
+    device_pq_key = models.CharField(
+        "Geräteschlüssel ML-DSA (öffentlich)", max_length=2700, blank=True
+    )
+    admin_pq_key = models.CharField(
+        "Vorstandsschlüssel ML-DSA (öffentlich)", max_length=2700, blank=True
+    )
     # Erneuerung des Geräteschlüssels: wann ausgestellt, Vorgänger (gilt bis kurz nach der
     # ersten Nutzung des neuen) und ausgemusterte Prüfsummen (Nutzung = Kopie)
     token_issued_at = models.DateTimeField(null=True, blank=True)
@@ -114,7 +121,16 @@ class Device(models.Model):
         self.admin_until = None
         self.admin_used_at = None
         self.admin_key = ""
-        self.save(update_fields=["admin_token_hash", "admin_until", "admin_used_at", "admin_key"])
+        self.admin_pq_key = ""
+        self.save(
+            update_fields=[
+                "admin_token_hash",
+                "admin_until",
+                "admin_used_at",
+                "admin_key",
+                "admin_pq_key",
+            ]
+        )
 
     @property
     def issued_at(self) -> datetime.datetime:

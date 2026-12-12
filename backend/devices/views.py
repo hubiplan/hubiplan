@@ -122,6 +122,21 @@ class DeviceSerializer(serializers.Serializer):
             raise serializers.ValidationError(gettext("Ungültiger Schlüssel."))
         return value
 
+    # Post-Quanten-Anteil (Android 17, iOS 26): ML-DSA-65 zum Schlüsselpaar, sonst leer
+    device_pq_key = serializers.CharField(
+        max_length=devicekey.PQ_KEY_MAX, required=False, allow_blank=True, default=""
+    )
+
+    def validate_device_pq_key(self, value):
+        if value and not devicekey.valid_pq_key(value):
+            raise serializers.ValidationError(gettext("Ungültiger Schlüssel."))
+        return value
+
+    def validate(self, attrs):
+        if attrs.get("device_pq_key") and not attrs.get("device_key"):
+            raise serializers.ValidationError(gettext("Ungültiger Schlüssel."))
+        return attrs
+
 
 def _create_device(user, data: dict) -> tuple[Device, str]:
     token = Device.new_token()
@@ -133,6 +148,7 @@ def _create_device(user, data: dict) -> tuple[Device, str]:
             app_version=data.get("app_version", ""),
             token_hash=hash_token(token),
             device_key=data.get("device_key", ""),
+            device_pq_key=data.get("device_pq_key", ""),
             token_issued_at=timezone.now(),
         )
         # Höchstens MAX_DEVICES aktive Geräte: die am längsten nicht genutzten fallen weg
@@ -583,6 +599,16 @@ class DeviceKeySerializer(serializers.Serializer):
             raise serializers.ValidationError(gettext("Ungültiger Schlüssel."))
         return value
 
+    # Post-Quanten-Anteil (Android 17, iOS 26): ML-DSA-65 zum Schlüsselpaar, sonst leer
+    device_pq_key = serializers.CharField(
+        max_length=devicekey.PQ_KEY_MAX, required=False, allow_blank=True, default=""
+    )
+
+    def validate_device_pq_key(self, value):
+        if value and not devicekey.valid_pq_key(value):
+            raise serializers.ValidationError(gettext("Ungültiger Schlüssel."))
+        return value
+
 
 class DeviceKeyView(APIView):
     """App (ältere Verbindung): Schlüsselpaar nachmelden. Nur einmal, nie überschreiben."""
@@ -601,7 +627,9 @@ class DeviceKeyView(APIView):
                 status=409,
             )
         updated = Device.objects.filter(pk=device.pk, device_key="").update(
-            device_key=key, token_issued_at=timezone.now()
+            device_key=key,
+            device_pq_key=data.validated_data["device_pq_key"],
+            token_issued_at=timezone.now(),
         )
         device.refresh_from_db()
         if not updated and device.device_key != key:
@@ -615,6 +643,9 @@ class DeviceKeyView(APIView):
 class RenewSerializer(serializers.Serializer):
     challenge = serializers.CharField(max_length=100)
     signature = serializers.CharField(max_length=200)
+    signature_pq = serializers.CharField(
+        max_length=devicekey.PQ_SIGNATURE_MAX, required=False, allow_blank=True, default=""
+    )
 
 
 class DeviceRenewView(APIView):
@@ -622,7 +653,8 @@ class DeviceRenewView(APIView):
 
     1. ``POST`` ohne Inhalt: Aufgabe (``challenge``), 5 Minuten gültig.
     2. ``POST`` mit ``challenge`` und ``signature`` (Unterschrift des Schlüsselpaars über
-       ``hubiplan-renew\n<Gerät>\n<Aufgabe>``): neuer Geräteschlüssel. Der alte gilt bis kurz
+       ``hubiplan-renew\n<Gerät>\n<Aufgabe>``; mit ML-DSA-Schlüssel dazu ``signature_pq``):
+       neuer Geräteschlüssel. Der alte gilt bis kurz
        nach der ersten Nutzung des neuen; danach führt seine Nutzung zur Sperre (Kopie).
     """
 
@@ -653,8 +685,12 @@ class DeviceRenewView(APIView):
         consumed = cache.delete(cache_key)
         if not consumed or not expected or not hmac.compare_digest(str(expected), v["challenge"]):
             raise ValidationError({"detail": gettext("Die Aufgabe ist abgelaufen. Bitte erneut.")})
-        if not devicekey.verify(
-            device.device_key, devicekey.renew_message(device.pk, expected), v["signature"]
+        if not devicekey.verify_hybrid(
+            device.device_key,
+            device.device_pq_key,
+            devicekey.renew_message(device.pk, expected),
+            v["signature"],
+            v["signature_pq"],
         ):
             logger.warning("Erneuerung mit falscher Unterschrift: Gerät %s", device.pk)
             raise PermissionDenied(gettext("Die Unterschrift stimmt nicht."))
