@@ -474,9 +474,9 @@ django==5.2.20 \
     #   django-allauth
     #   djangorestframework
     #   drf-spectacular
-django-allauth==65.23.0 \
-    --hash=sha256:5e8ca636ef95bd8dc50d715f1f803b79f8121381eb96d243926e0a407c39283c \
-    --hash=sha256:f6459e4497cda2ef2401bc8e88a7519f7fd496e008d2895c216ef3c350260670
+django-allauth==65.23.1 \
+    --hash=sha256:58388ee5b48b35f55c1cee975ca29056f0566fad91713ed07a2ed9a1016694cd \
+    --hash=sha256:b85dbf022452243caa888fd3cae2e03d651f4270b751fe93f2e1bac9bfaed1e6
     # via -r requirements.in
 djangorestframework==3.18.3 \
     --hash=sha256:446a9b352e7eff630421ab3f2328bd2401b109a9470afa4a31189994911ed030 \
@@ -1142,9 +1142,9 @@ referencing==0.37.0 \
     # via
     #   jsonschema
     #   jsonschema-specifications
-reportlab==5.1.2 \
-    --hash=sha256:2d2785281fc435e39fb33eee7f8c10b10ffee626dad9de360310390aacaf2f38 \
-    --hash=sha256:8ec602de18aff4db94f3b5846f877e66edbcb42969c4100b2ae5dd69a7f3e84e
+reportlab==5.1.3 \
+    --hash=sha256:1e2f6879aa1c62c329620f2658204a2bf48dd4203d03d2b221b43aa466deb372 \
+    --hash=sha256:8e6a2d0fb4841072f214a147dcc4ea639e8e276f34e9742fbd1028495bd7aa6a
     # via
     #   -r requirements.in
     #   svglib
@@ -1316,6 +1316,8 @@ typing-extensions==4.16.0 \
     #   anyio
     #   click-repl
     #   enum-tools
+    #   psycopg
+    #   referencing
 tzdata==2026.6 \
     --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec \
     --hash=sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d
