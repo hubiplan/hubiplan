@@ -317,7 +317,7 @@ def verify(request, token: str) -> dict:
     if not login_enabled():
         raise ValidationError(gettext("Die Anmeldung über gekoppelte Instanzen ist ausgeschaltet."))
     try:
-        outer = json.loads(identity.unb64(str(token or "")[:8000]))
+        outer = json.loads(identity.unb64(str(token or "")[:32000]))
         envelope, signature = outer["env"], outer["sig"]
         signature2 = str(outer.get("sig2") or "")
         sender = str(envelope["from"])

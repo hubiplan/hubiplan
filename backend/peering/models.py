@@ -50,7 +50,8 @@ class Peer(models.Model):
 
     instance_id = models.UUIDField("Instanz-ID", unique=True)
     base_url = models.CharField("Adresse", max_length=300)
-    public_key = models.CharField("Schlüssel (Unterschrift)", max_length=100)
+    # Ed25519 + ML-DSA-65 (1984 Byte, base64url 2646 Zeichen)
+    public_key = models.CharField("Schlüssel (Unterschrift)", max_length=3000)
     # X25519 + ML-KEM-768 (1216 Byte, base64url 1622 Zeichen)
     enc_public_key = models.CharField("Schlüssel (Verschlüsselung)", max_length=2000)
     fingerprint = models.CharField("Fingerabdruck", max_length=40)
@@ -60,7 +61,7 @@ class Peer(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     # Schlüsselwechsel der Gegenstelle (Härtung H6)
     previous_public_key = models.CharField(
-        "alter Schlüssel (Übergangszeit)", max_length=100, blank=True
+        "alter Schlüssel (Übergangszeit)", max_length=3000, blank=True
     )
     previous_until = models.DateTimeField("alter Schlüssel gilt bis", null=True, blank=True)
     keys_changed_at = models.DateTimeField("Schlüssel zuletzt gewechselt", null=True, blank=True)

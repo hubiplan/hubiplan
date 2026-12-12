@@ -6,6 +6,7 @@ import json
 import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.asymmetric.mldsa import MLDSA65PrivateKey
 from cryptography.hazmat.primitives.asymmetric.mlkem import MLKEM768PrivateKey
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 from django.core import mail
@@ -58,6 +59,22 @@ def _raw_pub(key) -> str:
     return identity.b64(
         key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
     )
+
+
+class _Hybrid:
+    """Unterschriftsschlüssel wie bei einer Instanz: Ed25519 + ML-DSA-65."""
+
+    def __init__(self):
+        self.ed = Ed25519PrivateKey.generate()
+        self.pq = MLDSA65PrivateKey.generate()
+
+    def pub(self) -> str:
+        return identity.b64(
+            identity.unb64(_raw_pub(self.ed)) + self.pq.public_key().public_bytes_raw()
+        )
+
+    def sign(self, data: bytes) -> bytes:
+        return self.ed.sign(data) + self.pq.sign(data, identity.MLDSA_CONTEXT)
 
 
 def _enc_pub(key: X25519PrivateKey) -> str:
@@ -238,8 +255,8 @@ class TestNotfall:
         peer = coupled["verein_at_verband"]
         peer.refresh_from_db()
         # Jemand mit dem alten Schlüssel versucht einen „geplanten“ Wechsel auf eigene Schlüssel
-        sign, enc = Ed25519PrivateKey.generate(), X25519PrivateKey.generate()
-        pk, epk, at = _raw_pub(sign), _enc_pub(enc), timezone.now().isoformat()
+        sign, enc = _Hybrid(), X25519PrivateKey.generate()
+        pk, epk, at = sign.pub(), _enc_pub(enc), timezone.now().isoformat()
         proof = identity.b64(sign.sign(identity.key_statement(str(peer.instance_id), pk, epk, at)))
         payload = {"public_key": pk, "enc_public_key": epk, "at": at, "proof": proof}
         with pytest.raises(services.Refused) as exc:
@@ -248,9 +265,9 @@ class TestNotfall:
 
     def test_ohne_nachweis_des_neuen_schluessels(self, coupled):
         peer = coupled["verein_at_verband"]
-        sign, enc = Ed25519PrivateKey.generate(), X25519PrivateKey.generate()
+        sign, enc = _Hybrid(), X25519PrivateKey.generate()
         payload = {
-            "public_key": _raw_pub(sign),
+            "public_key": sign.pub(),
             "enc_public_key": _enc_pub(enc),
             "at": timezone.now().isoformat(),
             "proof": identity.b64(b"0" * 64),
@@ -422,7 +439,7 @@ class TestAlarm:
         info = {
             "instance_id": str(coupled["verein_at_verband"].instance_id),
             "base_url": VEREIN,
-            "public_key": _raw_pub(Ed25519PrivateKey.generate()),
+            "public_key": _Hybrid().pub(),
             "enc_public_key": _enc_pub(X25519PrivateKey.generate()),
             "fingerprint": "X",
         }
@@ -470,8 +487,8 @@ class TestBefehle:
 
 def test_verbund_geplanter_wechsel_nur_mit_aktuellem_schluessel(net, world, coupled):
     peer = coupled["verein_at_verband"]
-    sign, enc = Ed25519PrivateKey.generate(), X25519PrivateKey.generate()
-    pk, epk, at = _raw_pub(sign), _enc_pub(enc), timezone.now().isoformat()
+    sign, enc = _Hybrid(), X25519PrivateKey.generate()
+    pk, epk, at = sign.pub(), _enc_pub(enc), timezone.now().isoformat()
     proof = identity.b64(sign.sign(identity.key_statement(str(peer.instance_id), pk, epk, at)))
     payload = {"public_key": pk, "enc_public_key": epk, "at": at, "proof": proof}
     with pytest.raises(services.Refused) as exc:
@@ -483,8 +500,8 @@ def test_verbund_geplanter_wechsel_nur_mit_aktuellem_schluessel(net, world, coup
 
 def test_verbund_zeitpunkt_ohne_zeitzone_abgelehnt(coupled):
     peer = coupled["verein_at_verband"]
-    sign, enc = Ed25519PrivateKey.generate(), X25519PrivateKey.generate()
-    pk, epk, at = _raw_pub(sign), _enc_pub(enc), "2026-11-26T08:00:00"
+    sign, enc = _Hybrid(), X25519PrivateKey.generate()
+    pk, epk, at = sign.pub(), _enc_pub(enc), "2026-11-26T08:00:00"
     proof = identity.b64(sign.sign(identity.key_statement(str(peer.instance_id), pk, epk, at)))
     payload = {"public_key": pk, "enc_public_key": epk, "at": at, "proof": proof}
     with pytest.raises(services.Refused) as exc:
