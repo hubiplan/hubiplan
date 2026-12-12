@@ -10,8 +10,8 @@ from django.test import Client
 
 from devices import devicekey
 from devices.models import Device
-from tests.test_app_h7 import ADMIN, b64, public, sign
 from tests.vorrat.app_devices import APP, app, pairing_code
+from tests.vorrat.app_schluessel import ADMIN, b64, public, sign
 from tests.vorrat.app_verwaltung import fresh_code
 from tests.vorrat.m12_events import JSON, cal, member_with_access  # noqa: F401
 

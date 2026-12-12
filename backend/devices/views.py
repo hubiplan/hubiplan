@@ -648,6 +648,26 @@ class RenewSerializer(serializers.Serializer):
     )
 
 
+def _check_renew(device: Device, cache_key: str, v: dict) -> None:
+    """Aufgabe einmalig verbrauchen und die (hybride) Unterschrift der Erneuerung prüfen."""
+    from django.core.cache import cache
+
+    expected = cache.get(cache_key)
+    # Jede Aufgabe nur einmal — Rückgabewert prüfen (atomares Verbrauchen gegen Replay)
+    consumed = cache.delete(cache_key)
+    if not consumed or not expected or not hmac.compare_digest(str(expected), v["challenge"]):
+        raise ValidationError({"detail": gettext("Die Aufgabe ist abgelaufen. Bitte erneut.")})
+    if not devicekey.verify_hybrid(
+        device.device_key,
+        device.device_pq_key,
+        devicekey.renew_message(device.pk, expected),
+        v["signature"],
+        v["signature_pq"],
+    ):
+        logger.warning("Erneuerung mit falscher Unterschrift: Gerät %s", device.pk)
+        raise PermissionDenied(gettext("Die Unterschrift stimmt nicht."))
+
+
 class DeviceRenewView(APIView):
     """App: Geräteschlüssel erneuern (Härtung H7).
 
@@ -680,20 +700,7 @@ class DeviceRenewView(APIView):
         data = RenewSerializer(data=request.data)
         data.is_valid(raise_exception=True)
         v = data.validated_data
-        expected = cache.get(cache_key)
-        # Jede Aufgabe nur einmal — Rückgabewert prüfen (atomares Verbrauchen gegen Replay)
-        consumed = cache.delete(cache_key)
-        if not consumed or not expected or not hmac.compare_digest(str(expected), v["challenge"]):
-            raise ValidationError({"detail": gettext("Die Aufgabe ist abgelaufen. Bitte erneut.")})
-        if not devicekey.verify_hybrid(
-            device.device_key,
-            device.device_pq_key,
-            devicekey.renew_message(device.pk, expected),
-            v["signature"],
-            v["signature_pq"],
-        ):
-            logger.warning("Erneuerung mit falscher Unterschrift: Gerät %s", device.pk)
-            raise PermissionDenied(gettext("Die Unterschrift stimmt nicht."))
+        _check_renew(device, cache_key, v)
         token = Device.new_token()
         with transaction.atomic():
             current = Device.objects.select_for_update().get(pk=device.pk)
