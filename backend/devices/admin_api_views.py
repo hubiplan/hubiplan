@@ -108,7 +108,7 @@ class AdminUnlockView(APIView):
             )
         if v["browser"]:
             # Schritt 1: Ticket für den Browser; freigeschaltet wird erst mit dem bestätigten
-            ticket = browser_unlock.start(device, user, v["admin_key"])
+            ticket = browser_unlock.start(device, user, v["admin_key"], v["admin_pq_key"])
             return Response(
                 {
                     "ticket": ticket,
@@ -118,7 +118,9 @@ class AdminUnlockView(APIView):
                 status=202,
             )
         if v["browser_ticket"]:
-            if not browser_unlock.redeem(v["browser_ticket"], device, v["admin_key"]):
+            if not browser_unlock.redeem(
+                v["browser_ticket"], device, v["admin_key"], v["admin_pq_key"]
+            ):
                 if too_many(f"app-admin-unlock-fail:{device.pk}", 3, 60 * 60):
                     from . import notify
 
@@ -166,7 +168,16 @@ class AdminUnlockView(APIView):
         device.admin_used_at = now
         # Mit Schlüsselpaar muss ab jetzt jede Anfrage unterschrieben sein
         device.admin_key = v["admin_key"]
-        device.save(update_fields=["admin_token_hash", "admin_until", "admin_used_at", "admin_key"])
+        device.admin_pq_key = v["admin_pq_key"]
+        device.save(
+            update_fields=[
+                "admin_token_hash",
+                "admin_until",
+                "admin_used_at",
+                "admin_key",
+                "admin_pq_key",
+            ]
+        )
         logger.info("Verwaltung in der App freigeschaltet: Gerät %s", device.pk)
         from . import notify
 

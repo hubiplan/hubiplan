@@ -141,6 +141,17 @@ wirkt, hält die App zwei Schlüsselpaare im Android-Keystore (P-256, nicht expo
   Jede Unterschrift gilt nur einmal. Fehlt sie oder stimmt sie nicht: 401 mit
   `code = admin_signature`. Sperren der Verwaltung löscht den Schlüssel. Ohne das Telefon und
   dessen Entsperren ist ein abgegriffener `hpa_…` damit wertlos.
+- **Post-Quanten-Anteil (ML-DSA-65):** Kann der Schlüsselspeicher des Telefons ML-DSA-65
+  (Android 17 Keystore, iOS 26 Secure Enclave), legt die App zu jedem Schlüsselpaar ein
+  ML-DSA-65-Paar an und meldet dessen öffentlichen Teil (roh, 1952 Byte, base64url) mit:
+  `device_pq_key` neben `device_key` (`pair/`, `devices/`, `passkey/`,
+  `devices/current/key/`) und `admin_pq_key` neben `admin_key` (`admin/unlock/`, auch beim
+  Weg über den Browser, dort an das Ticket gebunden). Ist ein ML-DSA-Schlüssel gemeldet, gilt
+  eine Unterschrift nur mit beiden Teilen: beim Erneuern zusätzlich `signature_pq` im Inhalt,
+  bei Vorstandsanfragen zusätzlich der Kopf `X-Hubiplan-Signature-PQ`; jeweils ML-DSA-65
+  (FIPS 204, ohne Kontext) über dieselbe Nachricht, base64url (3309 Byte). Fehlt der Teil oder
+  stimmt er nicht, ist die Unterschrift ungültig. Telefone ohne ML-DSA melden nichts und
+  bleiben bei P-256.
 
 ## Endpunkte
 

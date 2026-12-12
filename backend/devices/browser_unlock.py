@@ -45,7 +45,7 @@ def _expired():
     )
 
 
-def start(device: Device, user, admin_key: str) -> str:
+def start(device: Device, user, admin_key: str, admin_pq_key: str = "") -> str:
     ticket = secrets.token_urlsafe(32)
     cache.set(
         _key(ticket),
@@ -53,6 +53,7 @@ def start(device: Device, user, admin_key: str) -> str:
             "device": device.pk,
             "user": user.pk,
             "admin_key": admin_key,
+            "admin_pq_key": admin_pq_key,
             "confirmed": False,
             "until": time.time() + TICKET_SECONDS,
         },
@@ -68,7 +69,7 @@ def _entry(ticket: str) -> dict | None:
     return entry
 
 
-def redeem(ticket: str, device: Device, admin_key: str) -> bool:
+def redeem(ticket: str, device: Device, admin_key: str, admin_pq_key: str = "") -> bool:
     """Bestätigtes Ticket dieses Geräts einlösen (einmal nutzbar)."""
     key = _key(ticket)
     entry = _entry(ticket)
@@ -78,6 +79,7 @@ def redeem(ticket: str, device: Device, admin_key: str) -> bool:
         or entry.get("device") != device.pk
         or entry.get("user") != device.user_id
         or entry.get("admin_key") != admin_key
+        or entry.get("admin_pq_key", "") != admin_pq_key
     ):
         return False
     return bool(cache.delete(key))

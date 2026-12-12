@@ -72,6 +72,7 @@ def _copy_detected(device: Device) -> None:
             admin_token_hash="",
             admin_until=None,
             admin_key="",
+            admin_pq_key="",
         )
         if updated:
             logger.warning("Kopie des Geräteschlüssels erkannt: Gerät %s gesperrt", device.pk)
@@ -257,7 +258,10 @@ def check_admin_signature(request, device: Device) -> None:
         nonce=nonce,
         idempotency=request.headers.get(devicekey.IDEMPOTENCY_HEADER, "").strip(),
     )
-    if not devicekey.verify(device.admin_key, message, signature):
+    pq_signature = request.headers.get(devicekey.PQ_SIGNATURE_HEADER, "").strip()
+    if not devicekey.verify_hybrid(
+        device.admin_key, device.admin_pq_key, message, signature, pq_signature
+    ):
         raise AdminSignatureFailed()
     # Einmaligkeit: je Gerät über die Zufallskennung (Format 2), sonst über Nachricht und
     # eindeutige Form der Unterschrift. Der Cache ist Redis (alle Prozesse gemeinsam);

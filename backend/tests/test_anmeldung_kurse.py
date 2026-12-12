@@ -19,7 +19,9 @@ pytestmark = pytest.mark.django_db
 def _als_kurs(c, fest, wochen=5):
     """Den Termin zur wöchentlichen Serie mit ``wochen`` Terminen machen."""
     event = fest["event"]
-    start = datetime.date.fromisoformat(event["starts_at"][:10])
+    # Kalendertag in Ortszeit wie der Server (sonst zwischen 0 und 1 Uhr ein Tag zu früh)
+    begins = datetime.datetime.fromisoformat(event["starts_at"].replace("Z", "+00:00"))
+    start = timezone.localtime(begins).date() if timezone.is_aware(begins) else begins.date()
     until = start + datetime.timedelta(weeks=wochen - 1)
     ok(
         c.patch(
