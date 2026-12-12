@@ -1,6 +1,6 @@
 # Laufzeit-Abhängigkeiten (Versionen fest; Updates über Dependabot).
 # Nach jeder Änderung: scripts/pakete-sperren.sh (schreibt requirements.txt mit Prüfsummen)
-Django==5.2.19
+Django==5.2.20
 djangorestframework==3.18.3
 drf-spectacular==0.30.0
 django-allauth[mfa]==65.23.0
