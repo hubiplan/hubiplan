@@ -30,7 +30,7 @@ verovio==6.4.1
 svglib==2.5.0
 # Direkt genutzt (billing/delivery.py, Geräteschlüssel und Verbund), nicht nur über andere Pakete
 requests==2.34.2
-cryptography==50.0.2
+cryptography==51.0.1
 # Push-Gateway: Apple (APNs) spricht nur HTTP/2; nur das Gateway lädt diese Bibliothek
 httpx[http2]==0.29.0
 # Bankanbindung (FinTS/HBCI): Umsätze direkt bei der Bank abrufen (finance/fints_weg.py)
