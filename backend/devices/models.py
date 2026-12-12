@@ -75,10 +75,18 @@ class Device(models.Model):
     admin_key = models.CharField("Vorstands-Schlüsselpaar (öffentlich)", max_length=120, blank=True)
     # ML-DSA-65 zu den beiden Schlüsselpaaren (leer: Gerät kann kein ML-DSA)
     device_pq_key = models.CharField(
-        "Geräteschlüssel ML-DSA (öffentlich)", max_length=2700, blank=True
+        "Geräteschlüssel ML-DSA (öffentlich)",
+        max_length=2700,
+        blank=True,
+        default="",
+        db_default="",
     )
     admin_pq_key = models.CharField(
-        "Vorstandsschlüssel ML-DSA (öffentlich)", max_length=2700, blank=True
+        "Vorstandsschlüssel ML-DSA (öffentlich)",
+        max_length=2700,
+        blank=True,
+        default="",
+        db_default="",
     )
     # Erneuerung des Geräteschlüssels: wann ausgestellt, Vorgänger (gilt bis kurz nach der
     # ersten Nutzung des neuen) und ausgemusterte Prüfsummen (Nutzung = Kopie)
