@@ -634,9 +634,9 @@ dj-database-url==3.1.2 \
     # via
     #   -c requirements.txt
     #   -r requirements.in
-django==5.2.19 \
-    --hash=sha256:5965d974a5218a2b68a11dd1276434707f23886525c23f0598eccedaf4f4ca00 \
-    --hash=sha256:ad03d8abc51dbff95ebf34b27123cf0c26a3b62db7ba0cd520783686362533d1
+django==5.2.20 \
+    --hash=sha256:37a2895b4039ad388ffc8fb62603aba497b0c2fe884eb40ead3e8ad7a3ccad57 \
+    --hash=sha256:3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0
     # via
     #   -c requirements.txt
     #   -r requirements.in
@@ -1939,10 +1939,7 @@ typing-extensions==4.16.0 \
     #   -c requirements.txt
     #   anyio
     #   click-repl
-    #   cyclonedx-python-lib
     #   enum-tools
-    #   psycopg
-    #   referencing
 tzdata==2026.6 \
     --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec \
     --hash=sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d
