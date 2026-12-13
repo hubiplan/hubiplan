@@ -3,7 +3,7 @@ key: page.circulars
 titel: Circulars
 modul: circulars
 routen: [/rundschreiben, /rundschreiben/brief, /rundschreiben/empfangen]
-stichworte: [mailing, letter, newsletter, distribution list, invitation]
+stichworte: [mailing, letter, newsletter, distribution list, invitation, read receipt, read]
 ---
 
 Circulars go by email, letter or to the app to members, boards or holders of certain roles. You choose the type: everyone receives official notices such as invitations, while members can unsubscribe from “information”. Sent circulars remain available to read.
@@ -33,6 +33,13 @@ For lists to role holders the event is “board only”, otherwise visible to me
 Name lists use a fixed alphabetical order: accented letters are placed with their base letter. Identical names keep their relative order when paging through the list.
 
 If two people edit the same draft or mailing list, the change saved first applies. The second person sees “The circular has been changed in the meantime. Please reload.” and reloads the page. Sending also only works for the version you currently see.
+
+## Read
+
+When a member opens the circular in the member area or in the app, HUBIplan counts it as read.
+The **Delivery log** shows how many have read it this way, and “read on” with date and time for
+each person. HUBIplan cannot tell whether someone read an email or a letter; emails deliberately
+contain no invisible tracking images for this.
 
 ## Circular for an event
 

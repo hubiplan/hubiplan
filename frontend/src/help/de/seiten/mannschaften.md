@@ -18,6 +18,9 @@ stichworte:
     Verband,
     Heimspiel,
     Halle,
+    Verfügbarkeit,
+    Abfrage,
+    Turnier,
   ]
 ---
 
@@ -91,6 +94,19 @@ antworten die Erziehungsberechtigten mit ihrem Zugang. Zwei Tage vor dem Spiel e
 alle Spieler, die noch nicht geantwortet haben. Im Spiel siehst du die Antworten mit Bemerkung
 und kannst eine Antwort selbst eintragen, etwa nach einem Anruf. Mit einer „Mindestzahl
 Spieler“ zeigt eine Ampel, ob die Zusagen reichen.
+
+## Verfügbarkeit abfragen
+
+Steht der Termin noch nicht fest, etwa für ein Turnier oder ein Freundschaftsspiel, fragst du
+unter **Verfügbarkeit** mit **Verfügbarkeit abfragen** bis zu zehn mögliche Termine ab, auf Wunsch
+mit Frist. Der Kader bekommt die Abfrage per App oder E-Mail und antwortet je Termin mit „kann“,
+„vielleicht“ oder „kann nicht“; für Kinder antworten die Erziehungsberechtigten. Je Termin siehst
+du, wie viele können, und unter **Antworten im Einzelnen** jede Antwort. Mit **Erinnern** geht
+eine Nachricht an alle Spieler ohne Antwort, höchstens alle zwölf Stunden.
+
+Mit **Spiel zu diesem Termin anlegen** wird aus dem besten Termin ein Spiel. Die Antworten werden
+dabei zu Zu- und Absagen, und die Abfrage ist abgeschlossen. Abfragen löscht HUBIplan 90 Tage nach
+dem letzten Termin.
 
 ## Nominierung und Aufstellung
 

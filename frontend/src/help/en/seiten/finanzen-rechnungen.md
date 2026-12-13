@@ -4,7 +4,7 @@ titel: Finance › Invoices
 modul: billing
 rechte: [billing.view]
 routen: [/finanzen/rechnungen]
-stichworte: [invoice, fee, open, paid, cancellation]
+stichworte: [invoice, fee, open, paid, cancellation, split costs, levy, team trip]
 ---
 
 This lists all of the unit's invoices, such as membership fees or club clothing costs, with their status: open, paid, reminded or cancelled. You create a single invoice here; a fee run creates many at once.
@@ -16,6 +16,18 @@ Name searches ignore letter case and normalize Unicode spelling variants; “ß�
 Enter a search term and choose **Search** or press Enter. Status and other filters apply immediately.
 
 After you change the selection, previous results are hidden until the new request finishes. If loading fails, **Reload** retries the same selection.
+
+## Split costs
+
+**Split costs** turns a total amount, for example the coach for a team trip, into one invoice for
+each selected member. You enter the subject, the total amount and, if you like, a share the club
+pays itself. With 1 share per person everyone pays the same; anyone with 2 shares pays twice as
+much. Leftover cents are paid by the first people in the list.
+
+**Show preview** shows the amount per person without creating anything. The button “Create
+invoices” then creates the finalised invoices, sent by email right away if you like. With a
+category and an event, the payments later end up in the right place in the cash book. Splitting
+costs is available in clubs with the Members module.
 
 ## In detail
 

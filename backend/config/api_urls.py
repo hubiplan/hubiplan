@@ -25,6 +25,7 @@ from billing import portal_views as billing_portal_views
 from billing import rate_views as billing_rate_views
 from billing import received_views as billing_received_views
 from billing import sepa_views as billing_sepa_views
+from billing import split_views as billing_split_views
 from billing import views as billing_views
 from billing import workhour_views as billing_workhour_views
 from bookings import portal as booking_portal
@@ -841,6 +842,7 @@ org_patterns = [
         name="billing-online-payment-payments",
     ),
     path("billing/fees/", billing_rate_views.FeeRatesView.as_view(), name="billing-fees"),
+    path("billing/split/", billing_split_views.CostSplitView.as_view(), name="billing-split"),
     path(
         "billing/work-hours/",
         billing_workhour_views.WorkHoursView.as_view(),
@@ -1454,6 +1456,23 @@ urlpatterns = [
     path(
         "portal/<int:access_id>/teams/<int:pk>/members/<int:member>/",
         teams_portal.MemberView.as_view(),
+    ),
+    path("portal/<int:access_id>/teams/<int:pk>/polls/", teams_portal.PollListView.as_view()),
+    path(
+        "portal/<int:access_id>/teams/polls/<int:poll>/",
+        teams_portal.PollDetailView.as_view(),
+    ),
+    path(
+        "portal/<int:access_id>/teams/polls/<int:poll>/answers/",
+        teams_portal.PollAnswersView.as_view(),
+    ),
+    path(
+        "portal/<int:access_id>/teams/polls/<int:poll>/remind/",
+        teams_portal.PollRemindView.as_view(),
+    ),
+    path(
+        "portal/<int:access_id>/teams/polls/<int:poll>/match/",
+        teams_portal.PollMatchView.as_view(),
     ),
     path("portal/<int:access_id>/pinboard/", pinboard_portal.ListView.as_view()),
     path("portal/<int:access_id>/pinboard/<int:pk>/", pinboard_portal.DetailView.as_view()),

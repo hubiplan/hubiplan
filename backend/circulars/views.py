@@ -261,10 +261,14 @@ def sent_counts(circular: Circular) -> dict[str, int]:
         "pending": 0,
         "unclear": 0,
         "sent": 0,
+        # Im Mitgliederbereich oder in der App geöffnet (Lesebestätigung)
+        "read": 0,
     }
     now = timezone.now()
-    for r in circular.recipients.only("channel", "status", "sent_at"):
+    for r in circular.recipients.only("channel", "status", "sent_at", "read_at"):
         counts[r.channel] = counts.get(r.channel, 0) + 1
+        if r.read_at is not None:
+            counts["read"] += 1
         if r.channel in (CircularRecipient.Channel.LETTER, CircularRecipient.Channel.PORTAL):
             continue
         if r.status == CircularRecipient.Status.FAILED:
@@ -360,6 +364,7 @@ def recipient_data(r: CircularRecipient) -> dict:
         "status_label": "Versand unklar" if services.is_unclear(r) else r.get_status_display(),
         "error": r.error,
         "sent_at": r.sent_at,
+        "read_at": r.read_at,
     }
 
 
@@ -1352,6 +1357,7 @@ def portal_item(r: CircularRecipient, base: str, full: bool = False) -> dict:
         "kind_label": c.get_kind_display(),
         "sent_at": c.sent_at,
         "channel": r.channel,
+        "read_at": r.read_at,
     }
     if full:
         data["body"] = text.fill(c.body, r.values)
@@ -1369,6 +1375,20 @@ class PortalCircularDetailView(PortalCircularMixin, APIView):
     def get(self, request, access_id: int, pk: int):
         base = f"/api/portal/{access_id}/circulars/"
         return Response(portal_item(self.get_received(pk), base, full=True))
+
+
+class PortalCircularReadView(PortalCircularMixin, APIView):
+    """Lesebestätigung: POST, sobald das Mitglied das Rundschreiben im Mitgliederbereich oder in
+    der App öffnet. Zählt nur das erste Öffnen; die Verwaltung sieht, wer gelesen hat."""
+
+    def post(self, request, access_id: int, pk: int):
+        r = self.get_received(pk)
+        if r.read_at is None:
+            CircularRecipient.objects.filter(pk=r.pk, read_at__isnull=True).update(
+                read_at=timezone.now()
+            )
+            r.refresh_from_db(fields=["read_at"])
+        return Response({"id": pk, "read_at": r.read_at})
 
 
 class PortalCircularAttachmentView(PortalCircularMixin, APIView):

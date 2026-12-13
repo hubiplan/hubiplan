@@ -99,6 +99,59 @@ def _mail_addresses(membership) -> list[str]:
     return list(dict.fromkeys(a for a in addresses if a))
 
 
+def deliver(org, ids, title: str, text: str, hint: str, subject: str, ref: str) -> int:
+    """Push an alle Zugänge der Kaderpersonen (auch der Erziehungsberechtigten), sonst Mail;
+    zurück: Zahl der erreichten Kaderpersonen. Aufruf ohne Zeilenschutz (``rls_bypass``)."""
+    accesses: dict[int, list[tuple[int, int]]] = {}
+    for pk, membership_id, user_id in PortalAccess.objects.filter(
+        membership_id__in=ids
+    ).values_list("pk", "membership_id", "user_id"):
+        accesses.setdefault(membership_id, []).append((pk, user_id))
+    reached = 0
+    without_app = []
+    for membership_id in ids:
+        pushed = 0
+        for access_id, user_id in accesses.get(membership_id, []):
+            data = {"v": 1, "t": "info", "access": access_id, "title": title, "text": text}
+            try:
+                pushed += int(send_to_user(user_id, data) > 0)
+            except Exception:  # noqa: BLE001 – Push ist Zugabe, dann eben per Mail
+                logger.exception("Push (%s) gescheitert", ref)
+        if pushed:
+            reached += 1
+        else:
+            without_app.append(membership_id)
+    members = {
+        m.pk: m
+        for m in Membership.objects.filter(pk__in=without_app).select_related(
+            "person", "organization"
+        )
+    }
+    with mail.connection():
+        for membership_id in without_app:
+            membership = members.get(membership_id)
+            if membership is None:
+                continue
+            addresses = _mail_addresses(membership)
+            if not addresses:
+                continue
+            if not rate.take():
+                logger.info("%s: Stundengrenze, keine weiteren Mails", ref)
+                break
+            body = f"{membership.person.first_name},\n\n{title}\n{text}\n\n{hint}\n"
+            ok = mail.send(
+                addresses,
+                subject,
+                body,
+                organization=org,
+                kind="spiel",
+                fail_silently=True,
+                language=org_language(org),
+            )
+            reached += int(ok)
+    return reached
+
+
 def send(match_id: int, kind: str) -> int:
     """Verschickt die Nachricht; zurück: Zahl der erreichten Kaderpersonen."""
     with rls_bypass():
@@ -115,53 +168,9 @@ def send(match_id: int, kind: str) -> int:
             text = text_of(match)
             hint = _("Antworten und Einzelheiten im Mitgliederbereich unter „Mannschaften“.")
         ids = recipients(match, kind)
-        accesses: dict[int, list[tuple[int, int]]] = {}
-        for pk, membership_id, user_id in PortalAccess.objects.filter(
-            membership_id__in=ids
-        ).values_list("pk", "membership_id", "user_id"):
-            accesses.setdefault(membership_id, []).append((pk, user_id))
-        reached = 0
-        without_app = []
-        for membership_id in ids:
-            pushed = 0
-            for access_id, user_id in accesses.get(membership_id, []):
-                data = {"v": 1, "t": "info", "access": access_id, "title": title, "text": text}
-                try:
-                    pushed += int(send_to_user(user_id, data) > 0)
-                except Exception:  # noqa: BLE001 – Push ist Zugabe, dann eben per Mail
-                    logger.exception("Push zum Spiel %s gescheitert", match_id)
-            if pushed:
-                reached += 1
-            else:
-                without_app.append(membership_id)
-        members = {
-            m.pk: m
-            for m in Membership.objects.filter(pk__in=without_app).select_related(
-                "person", "organization"
-            )
-        }
-        with mail.connection():
-            for membership_id in without_app:
-                membership = members.get(membership_id)
-                if membership is None:
-                    continue
-                addresses = _mail_addresses(membership)
-                if not addresses:
-                    continue
-                if not rate.take():
-                    logger.info("Spiel %s: Stundengrenze, keine weiteren Mails", match_id)
-                    break
-                body = f"{membership.person.first_name},\n\n{title}\n{text}\n\n{hint}\n"
-                ok = mail.send(
-                    addresses,
-                    f"{title}: {match.event.title}"[:200],
-                    body,
-                    organization=org,
-                    kind="spiel",
-                    fail_silently=True,
-                    language=org_language(org),
-                )
-                reached += int(ok)
+        reached = deliver(
+            org, ids, title, text, hint, f"{title}: {match.event.title}"[:200], f"Spiel {match_id}"
+        )
     logger.info("Spiel %s: %s Kaderpersonen erreicht (%s)", match_id, reached, kind)
     return reached
 

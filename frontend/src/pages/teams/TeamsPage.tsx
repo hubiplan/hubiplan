@@ -17,6 +17,7 @@ import { NoAccessPage } from '../NoticePages.tsx'
 import { NextSeasonDialog } from './NextSeasonDialog.tsx'
 import { TeamForm } from './TeamForm.tsx'
 import { TeamMatches } from './TeamMatches.tsx'
+import { TeamPolls, type PollActions } from './TeamPolls.tsx'
 import type { MatchActions } from './matchText.ts'
 import { TeamRoster } from './TeamRoster.tsx'
 import { trainingText } from './teamText.ts'
@@ -217,6 +218,7 @@ function TeamDetail({
 }) {
   const team = useLoad(() => teamsApi.get(orgId, teamId), [orgId, teamId])
   const [problem, setProblem] = useState('')
+  const [matchesKey, setMatchesKey] = useState(0)
   const actions = useMemo(
     () => ({
       search: (q: string) => teamsApi.candidates(orgId, teamId, q),
@@ -242,6 +244,18 @@ function TeamDetail({
       syncFeed: () => teamsApi.syncFeed(orgId, teamId),
       result: (id, input) => teamsApi.setResult(orgId, id, input),
       stats: () => teamsApi.stats(orgId, teamId),
+    }),
+    [orgId, teamId],
+  )
+  const pollActions = useMemo<PollActions>(
+    () => ({
+      list: (all) => teamsApi.polls(orgId, teamId, all),
+      create: (input) => teamsApi.createPoll(orgId, teamId, input),
+      update: (id, input) => teamsApi.updatePoll(orgId, id, input),
+      remove: (id) => teamsApi.removePoll(orgId, id),
+      answer: (id, input) => teamsApi.answerPoll(orgId, id, input),
+      remind: (id) => teamsApi.remindPoll(orgId, id),
+      match: (id, input) => teamsApi.matchFromPoll(orgId, id, input),
     }),
     [orgId, teamId],
   )
@@ -308,8 +322,16 @@ function TeamDetail({
         }}
       />
       <h3>{t('Spiele')}</h3>
+      <h3>{t('Verfügbarkeit')}</h3>
+      <TeamPolls
+        actions={pollActions}
+        canManage={data.can_edit}
+        answering={false}
+        onMatchCreated={() => setMatchesKey((k) => k + 1)}
+      />
       <TeamMatches
         actions={matchActions}
+        reloadKey={matchesKey}
         canManage={data.can_edit}
         feed={current.feed}
         onFeedSynced={() => void team.reload()}

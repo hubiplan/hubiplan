@@ -577,6 +577,7 @@ docs/              Betrieb und Beschreibungen einzelner Bereiche
 | [docs/bankanbindung.md](docs/bankanbindung.md) | Bankanbindung (FinTS): Umsätze direkt bei der Bank abrufen, Einrichtung für Betreiber |
 | [docs/geschaeftspartner.md](docs/geschaeftspartner.md) | Geschäftspartner, Sponsoring, Verträge |
 | [docs/e-rechnungen.md](docs/e-rechnungen.md) | Leistungsrechnungen, E-Rechnungen, Rechnungspostfach |
+| [docs/kostenaufteilung.md](docs/kostenaufteilung.md) | Kosten aufteilen: Gesamtbetrag als Rechnung je Mitglied |
 | [docs/belegerkennung.md](docs/belegerkennung.md) | Belegerkennung: Vorschläge aus Foto oder PDF, lokal |
 | [docs/verfahrensdokumentation-kasse.md](docs/verfahrensdokumentation-kasse.md) | Verfahrensdokumentation Kasse und Quittungen (GoBD) |
 | [docs/haushaltsplan.md](docs/haushaltsplan.md) | Haushaltsplan: Plan und Ist |

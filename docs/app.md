@@ -169,7 +169,8 @@ wirkt, hält die App zwei Schlüsselpaare im Android-Keystore (P-256, nicht expo
 | `POST /api/portal/<Zugang>/events/<id>/registration/<Anmeldung>/cancel/` | Abmelden (storniert die Rechnung); optional `participants` (Liste von Teilnehmer-IDs) für einzelne Personen, dann neue Rechnung über den Rest. Erlaubt, solange die Anmeldung `can_cancel` hat (Warteliste bis zum Beginn, Nachgerückte 48 Stunden, sonst bis zum Anmeldeschluss) |
 | `POST /api/portal/<Zugang>/events/<id>/registration/<Anmeldung>/participants/<Teilnehmer>/` | Ersatzperson zum selben Tarif: `membership_id` (Familie) oder `name`, bei Altersstufen `birth_date`; erlaubt bei `can_substitute` |
 | `GET /api/portal/<Zugang>/registrations/` | Eigene Anmeldungen über alle Termine |
-| `GET /api/portal/<Zugang>/circulars/` | Rundschreiben |
+| `GET /api/portal/<Zugang>/circulars/` | Rundschreiben (`read_at`: zuerst geöffnet, sonst `null`) |
+| `POST /api/portal/<Zugang>/circulars/<id>/read/` | Lesebestätigung beim Öffnen: setzt `read_at` einmal, Antwort `id`, `read_at` |
 | `GET /api/portal/<Zugang>/results/` | Meine Ergebnisse: Starts mit Platz, Wert und Einheit des Werts (`unit_label`, z. B. „Ringe“), Titel und Auszeichnungen (Wettbewerbe; leer ohne Modul, `competitions_enabled` im Zugang) |
 | `GET /api/portal/<Zugang>/` | eigenes Profil (`kind`, `display_name`; Organisationen ohne Vorname, Geburtsdatum und Geschlecht) |
 | `GET /api/app/v1/send/` | Einheiten, an deren Mitglieder dieses Konto Kurzmitteilungen senden darf (`circulars.edit` im Verein oder im Zug); nur die Liste, mit dem Geräteschlüssel |
@@ -570,6 +571,12 @@ höchstens 200 Treffer. Rechte wie im Browser (`partners.view`, `finance.view` o
   mit `membership` Antworten für andere ein, setzen die Aufstellung (`PUT …/squad/` mit `squad`)
   und geben sie bekannt (`POST …/squad/publish/`); sie sehen `pass_missing`. `teams_enabled`
   und `teams_open` (Spiele mit laufender Abfrage ohne eigene Antwort) stehen in `portal`.
+  Verfügbarkeitsabfragen: jede Mannschaft trägt `polls` (laufende Abfragen mit `options`
+  je `id`, `starts_at`, `label`, `yes`, `maybe`, `no` und `my_answers` Termin-ID → Antwort);
+  `GET …/teams/<id>/polls/`, `POST …/teams/polls/<Abfrage>/answers/` mit `answers` (Termin-ID →
+  `yes`, `maybe`, `no` oder leer). Trainer legen Abfragen an (`POST …/teams/<id>/polls/`),
+  erinnern (`POST …/remind/`) und machen aus einem Termin das Spiel (`POST …/match/` mit
+  `option`). `teams_open` zählt offene Abfragen ohne eigene Antwort mit.
   Abfrage, Erinnerung, Aufstellung und Verlegung kommen als Push vom Typ `info`.
 - Auslagen (Modul `expenses`, siehe [auslagen.md](auslagen.md)) im Mitgliederbereich, auch mit
   dem Geräteschlüssel: `GET /api/portal/<Zugang>/expenses/` (`claims`, `options` mit

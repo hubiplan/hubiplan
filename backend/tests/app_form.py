@@ -179,6 +179,11 @@ def abrufe(access, client: Client) -> list[tuple[str, str, object]]:
         }
         for spiel in spiele["matches"][:1]:
             hole(muster + "teams/matches/<id>/", f"{basis}teams/matches/{spiel['id']}/")
+        abfragen = hole(muster + "teams/<id>/polls/", f"{basis}teams/{team['id']}/polls/") or {
+            "polls": []
+        }
+        for abfrage in abfragen["polls"][:1]:
+            hole(muster + "teams/polls/<id>/", f"{basis}teams/polls/{abfrage['id']}/")
     # Stand des Notenpults je Mappe und Termin (Ziel wie ``folder-3``)
     mappen = listen.get("music/folders/") or {}
     for ziel in [m["key"] for m in mappen.get("folders", [])] + [

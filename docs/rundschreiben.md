@@ -208,6 +208,14 @@ Je Rundschreiben (und im Muster eines Verteilers) wählt man die Zustellung:
 
 Ohne Mailadresse gibt es wie bisher einen Brief (Kurzmitteilung: nur im Mitgliederbereich).
 
+## Lesebestätigung
+
+Öffnet ein Mitglied ein Rundschreiben im Mitgliederbereich oder in der App, meldet die Oberfläche
+das mit `POST /api/portal/<Zugang>/circulars/<id>/read/`. HUBIplan speichert nur das erste Öffnen
+(`CircularRecipient.read_at`). Das Versandprotokoll zeigt `counts.read` und je Empfänger
+`read_at`; der Mitgliederbereich bekommt `read_at` in Liste und Einzelansicht (ohne Wert „neu“).
+E-Mails tragen bewusst keine Zählbilder; Lesen per Mail oder Brief bleibt unbekannt.
+
 ## Glückwünsche (Geburtstag und Jubiläum)
 
 Unter Rundschreiben › Glückwünsche (nur Verein, Recht `circulars.edit`) stellt der Vorstand ein,

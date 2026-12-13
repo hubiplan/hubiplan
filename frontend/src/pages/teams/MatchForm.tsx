@@ -14,11 +14,14 @@ function localInput(value: string | null | undefined): string {
 export function MatchForm({
   match,
   choices,
+  fixedStart,
   onClose,
   onSave,
 }: {
   match?: Match
   choices: MatchChoices
+  /** Anpfiff steht fest (Spiel aus einer Verfügbarkeitsabfrage) */
+  fixedStart?: string
   onClose: () => void
   onSave: (data: MatchInput) => Promise<void>
 }) {
@@ -28,7 +31,7 @@ export function MatchForm({
     kind: match?.kind ?? 'league',
     number: match?.number ?? '',
     status: match?.status ?? 'scheduled',
-    starts_at: localInput(match?.starts_at),
+    starts_at: localInput(fixedStart ?? match?.starts_at),
     location: match?.location ?? '',
     address: match?.address ?? '',
     meeting_at: match?.meeting_at ?? '',
@@ -68,6 +71,7 @@ export function MatchForm({
             type="datetime-local"
             value={data.starts_at}
             onChange={(e) => set('starts_at', e.target.value)}
+            disabled={fixedStart !== undefined}
             required
           />
           <SelectField

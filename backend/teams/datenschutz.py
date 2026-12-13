@@ -16,14 +16,19 @@ ACTIVITIES = (
         "teams",
         "teams",
         gettext_noop("Mannschaften"),
-        gettext_noop("Kader, Trainer und Trainingszeiten je Saison, Zu- und Absagen"),
+        gettext_noop(
+            "Kader, Trainer und Trainingszeiten je Saison, Zu- und Absagen, Verfügbarkeit"
+        ),
         gettext_noop("Art. 6 Abs. 1 lit. b DSGVO"),
         gettext_noop("Spielerinnen und Spieler, Trainer, Betreuer"),
-        gettext_noop("Name, Rolle in der Mannschaft, Zu- und Absagen mit Bemerkung"),
+        gettext_noop(
+            "Name, Rolle in der Mannschaft, Zu- und Absagen mit Bemerkung, Verfügbarkeit an "
+            "angefragten Terminen"
+        ),
         gettext_noop("Trainer und Betreuer der Mannschaft"),
         gettext_noop(
-            "Bemerkungen zu Zu- und Absagen nach Saisonende gelöscht; mit den Mitgliedsdaten "
-            "entfernt"
+            "Bemerkungen zu Zu- und Absagen nach Saisonende gelöscht, Verfügbarkeitsabfragen 90 "
+            "Tage nach dem letzten Termin; mit den Mitgliedsdaten entfernt"
         ),
         jobs=("spiele-bemerkungen-loeschen", "loeschfrist"),
     ),

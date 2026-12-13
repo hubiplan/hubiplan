@@ -5,7 +5,7 @@ from __future__ import annotations
 from members import auskunft
 from members.auskunft import Anfrage, dump
 
-from .models import MatchReply, MatchScorer, MatchSquad, TeamMember
+from .models import AvailabilityAnswer, MatchReply, MatchScorer, MatchSquad, TeamMember
 
 
 def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
@@ -54,6 +54,18 @@ def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
                     for s in MatchSquad.objects.filter(
                         membership=anfrage.membership
                     ).select_related("match__event")
+                ],
+                "verfuegbarkeit": [
+                    {
+                        "abfrage": a.option.poll.title,
+                        "termin": a.option.starts_at,
+                        "antwort": a.get_answer_display(),
+                        "von": a.get_by_display(),
+                        "am": a.answered_at,
+                    }
+                    for a in AvailabilityAnswer.objects.filter(
+                        membership=anfrage.membership
+                    ).select_related("option__poll")
                 ],
                 "tore": [
                     {

@@ -27,6 +27,21 @@ export function PortalCirculars({ accessId }: { accessId: number }) {
   const [notice, setNotice] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
+  // Lesebestätigung: das erste Öffnen zählt; ein Fehler stört das Lesen nicht.
+  const shown = detail.data
+  const setList = list.setData
+  useEffect(() => {
+    if (!shown || shown.read_at) return
+    portalCircularApi
+      .markRead(accessId, shown.id)
+      .then((r) =>
+        setList((rows) =>
+          rows ? rows.map((row) => (row.id === r.id ? { ...row, read_at: r.read_at } : row)) : rows,
+        ),
+      )
+      .catch(() => undefined)
+  }, [accessId, shown, setList])
+
   useEffect(() => {
     if (detail.data) heading.current?.focus()
     if (linked === null && previous.current !== null)
@@ -148,6 +163,7 @@ export function PortalCirculars({ accessId }: { accessId: number }) {
               >
                 {c.subject}
               </button>{' '}
+              {!c.read_at && <span className="badge">{t('neu')}</span>}{' '}
               <span className="muted small">
                 {c.sender} · {formatDate(c.sent_at)}
                 {c.channel === 'letter' && t(' · per Brief')}

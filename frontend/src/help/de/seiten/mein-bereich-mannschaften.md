@@ -2,7 +2,8 @@
 key: page.portal_teams
 titel: Mein Bereich › Mannschaften
 routen: [/mein-bereich/mannschaften]
-stichworte: [Mannschaft, Team, Kader, Training, Trainer, Spiel, Zusage, Absage, Aufstellung]
+stichworte:
+  [Mannschaft, Team, Kader, Training, Trainer, Spiel, Zusage, Absage, Aufstellung, Verfügbarkeit]
 ---
 
 Hier siehst du deine Mannschaften der laufenden und der kommenden Saison mit den Trainingszeiten
@@ -12,6 +13,13 @@ Bist du Trainer, Co-Trainer oder Betreuer einer Mannschaft, pflegst du hier ihre
 suchen und **In den Kader**, mit **Bearbeiten** Rolle, Rückennummer und Position ändern, mit
 **Austragen** jemanden aus dem Kader nehmen. Dich selbst trägst du nicht aus; das macht der
 Verein.
+
+## Verfügbarkeit
+
+Fragt der Trainer mögliche Termine ab, steht die Abfrage unter **Verfügbarkeit**. Je Termin
+klickst du auf „kann“, „vielleicht“ oder „kann nicht“; ein zweiter Klick nimmt die Antwort
+zurück. Erziehungsberechtigte antworten so für ihr Kind. Trainer, Co-Trainer und Betreuer legen
+hier auch Abfragen an und machen aus einem Termin das Spiel.
 
 ## Spiele
 

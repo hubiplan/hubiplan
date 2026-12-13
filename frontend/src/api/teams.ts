@@ -318,6 +318,73 @@ export type SquadInput = Omit<MatchSquadRow, 'name'>[]
 
 export type NextSeasonPlayers = 'keep' | 'birth_year' | 'none'
 
+// --- Verfügbarkeitsabfragen ---
+
+export interface PollOption {
+  id: number
+  starts_at: string
+  label: string
+  yes: number
+  maybe: number
+  no: number
+}
+
+export interface PollMemberRow {
+  membership: number
+  name: string
+  role: TeamRole
+  /** je Termin (Schlüssel = Termin) die Antwort und wer sie gab */
+  answers: Record<string, { answer: MatchAnswer; by: 'self' | 'guardian' | 'staff' }>
+}
+
+export interface Poll {
+  id: number
+  team: { id: number; name: string }
+  title: string
+  note: string
+  deadline: string | null
+  closed: boolean
+  /** Antworten noch möglich */
+  open: boolean
+  /** Spiel, das aus einem Termin entstand */
+  match: number | null
+  sent_at: string | null
+  reminded_at: string | null
+  version: number
+  created_at: string
+  players: number
+  /** Spieler ohne jede Antwort */
+  unanswered: number
+  options: PollOption[]
+  /** Mitgliederbereich: eigene Antworten (auch für das Kind), Schlüssel = Termin */
+  my_answers?: Record<string, MatchAnswer>
+  /** Verwaltung und Trainer: alle Antworten mit Namen */
+  members?: PollMemberRow[]
+  can_remind?: boolean
+  /** Mitgliederbereich: Trainer der Mannschaft */
+  can_manage?: boolean
+}
+
+export interface PollList extends MatchChoices {
+  polls: Poll[]
+  availability_answers: Choice[]
+}
+
+export interface PollInput {
+  title?: string
+  note?: string
+  deadline?: string | null
+  closed?: boolean
+  options?: { id?: number; starts_at: string; label?: string }[]
+  notify?: boolean
+  version?: number
+}
+
+export interface PollAnswersInput {
+  answers: Record<string, '' | MatchAnswer>
+  membership?: number
+}
+
 const base = (org: number) => `/orgs/${org}/teams/`
 
 export const teamsApi = {
@@ -364,6 +431,19 @@ export const teamsApi = {
   setResult: (org: number, id: number, data: ResultInput) =>
     api.put<Match>(`${base(org)}matches/${id}/result/`, data),
   stats: (org: number, team: number) => api.get<TeamStats>(`${base(org)}${team}/stats/`),
+  polls: (org: number, team: number, all = false) =>
+    api.get<PollList>(`${base(org)}${team}/polls/${all ? '?alle=1' : ''}`),
+  createPoll: (org: number, team: number, data: PollInput) =>
+    api.post<Poll>(`${base(org)}${team}/polls/`, data),
+  poll: (org: number, id: number) => api.get<Poll>(`${base(org)}polls/${id}/`),
+  updatePoll: (org: number, id: number, data: PollInput) =>
+    api.patch<Poll>(`${base(org)}polls/${id}/`, data),
+  removePoll: (org: number, id: number) => api.del(`${base(org)}polls/${id}/`),
+  answerPoll: (org: number, id: number, data: PollAnswersInput) =>
+    api.post<Poll>(`${base(org)}polls/${id}/answers/`, data),
+  remindPoll: (org: number, id: number) => api.post<Poll>(`${base(org)}polls/${id}/remind/`, {}),
+  matchFromPoll: (org: number, id: number, data: MatchInput & { option: number }) =>
+    api.post<Match>(`${base(org)}polls/${id}/match/`, data),
 }
 
 // --- Mitgliederbereich ---
@@ -375,6 +455,8 @@ export interface PortalTeam extends Team {
   can_manage: boolean
   roles: Choice[]
   next_matches: Match[]
+  /** offene Verfügbarkeitsabfragen der Mannschaft */
+  polls: Poll[]
 }
 
 const portalBase = (access: number) => `/portal/${access}/teams/`
@@ -416,4 +498,20 @@ export const portalTeamsApi = {
     api.put<Match>(`${portalBase(access)}matches/${id}/result/`, data),
   stats: (access: number, team: number) =>
     api.get<TeamStats>(`${portalBase(access)}${team}/stats/`),
+  polls: (access: number, team: number, all = false) =>
+    api.get<PollList & { can_manage: boolean }>(
+      `${portalBase(access)}${team}/polls/${all ? '?alle=1' : ''}`,
+    ),
+  createPoll: (access: number, team: number, data: PollInput) =>
+    api.post<Poll>(`${portalBase(access)}${team}/polls/`, data),
+  poll: (access: number, id: number) => api.get<Poll>(`${portalBase(access)}polls/${id}/`),
+  updatePoll: (access: number, id: number, data: PollInput) =>
+    api.patch<Poll>(`${portalBase(access)}polls/${id}/`, data),
+  removePoll: (access: number, id: number) => api.del(`${portalBase(access)}polls/${id}/`),
+  answerPoll: (access: number, id: number, data: PollAnswersInput) =>
+    api.post<Poll>(`${portalBase(access)}polls/${id}/answers/`, data),
+  remindPoll: (access: number, id: number) =>
+    api.post<Poll>(`${portalBase(access)}polls/${id}/remind/`, {}),
+  matchFromPoll: (access: number, id: number, data: MatchInput & { option: number }) =>
+    api.post<Match>(`${portalBase(access)}polls/${id}/match/`, data),
 }

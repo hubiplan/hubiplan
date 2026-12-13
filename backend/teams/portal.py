@@ -9,6 +9,10 @@
   ``…/matches/import/`` für Trainer), ``teams/matches/<Spiel>/`` (PATCH, DELETE für Trainer),
   ``teams/matches/<Spiel>/reply/`` (eigene Zu- oder Absage; Trainer auch für andere mit
   ``membership``), ``teams/matches/<Spiel>/squad/`` (PUT) und ``…/squad/publish/`` (POST).
+- Verfügbarkeitsabfragen: ``teams/<id>/polls/`` (laufende; POST für Trainer),
+  ``teams/polls/<Abfrage>/`` (PATCH, DELETE für Trainer), ``teams/polls/<Abfrage>/answers/``
+  (eigene Antworten; Trainer auch für andere mit ``membership``), ``…/remind/`` und ``…/match/``
+  (POST für Trainer). Offene Abfragen stehen außerdem je Mannschaft in ``teams/`` (``polls``).
 
 Erziehungsberechtigte sehen über den Zugang des Kindes dessen Mannschaften und Spiele und sagen
 für das Kind zu oder ab; den Kader pflegen sie nie.
@@ -27,8 +31,8 @@ from access.modules import module_on
 from core.tenancy import scope_of, set_rls, user_view
 from memberaccess.access import _portal_access
 
-from . import access, feed, matches, results, services
-from .models import Match, MatchReply, Team, TeamMember
+from . import access, feed, matches, polls, results, services
+from .models import AvailabilityPoll, Match, MatchReply, Team, TeamMember
 
 MAX_TEXT = 200_000
 
@@ -76,6 +80,11 @@ def my_teams(membership, *, guardian: bool = False) -> list[dict]:
                 matches.match_data(m, staff=False, membership_id=membership.pk)
                 for m in matches.matches_of(t, upcoming=True)[:3]
             ],
+            "polls": [
+                polls.poll_data(p, staff=False, membership_id=membership.pk)
+                for p in polls.polls_of(t)[:5]
+                if polls.is_open(p)
+            ],
         }
         for t in services.teams_of([membership.pk])
     ]
@@ -122,6 +131,28 @@ class Base(APIView):
 
     def staff(self, match: Match) -> bool:
         return not self.guardian and services.is_staff(match.team, self.membership.pk)
+
+    def poll(self, pk) -> AvailabilityPoll:
+        """Abfrage einer Mannschaft, in deren Kader das Mitglied steht."""
+        found = (
+            AvailabilityPoll.objects.select_related("team")
+            .prefetch_related("options__answers")
+            .filter(pk=pk, team__members__membership_id=self.membership.pk)
+            .first()
+        )
+        if found is None:
+            raise NotFound()
+        return found
+
+    def poll_staff(self, poll: AvailabilityPoll) -> bool:
+        return not self.guardian and services.is_staff(poll.team, self.membership.pk)
+
+    def poll_out(self, poll: AvailabilityPoll) -> dict:
+        found = self.poll(poll.pk)
+        staff = self.poll_staff(found)
+        data = polls.poll_data(found, staff=staff, membership_id=self.membership.pk)
+        data["can_manage"] = staff
+        return data
 
     def match_out(self, match: Match) -> dict:
         found = self.match(match.pk)
@@ -288,3 +319,81 @@ class MatchResultView(Base):
 class StatsView(Base):
     def get(self, request, pk, **kwargs):
         return Response(results.stats(self.own(pk)))
+
+
+class PollListView(Base):
+    def get(self, request, pk, **kwargs):
+        team = self.own(pk)
+        staff = not self.guardian and services.is_staff(team, self.membership.pk)
+        rows = polls.polls_of(team, current=not (staff and request.query_params.get("alle") == "1"))
+        return Response(
+            {
+                "polls": [
+                    polls.poll_data(p, staff=staff, membership_id=self.membership.pk)
+                    for p in rows[:50]
+                ],
+                "can_manage": staff,
+                **polls.choices(),
+            }
+        )
+
+    def post(self, request, pk, **kwargs):
+        team = self.managed(pk)
+        poll = polls.create_poll(team, request.user, request.data)
+        return Response(self.poll_out(poll), status=201)
+
+
+class PollDetailView(Base):
+    def get(self, request, poll, **kwargs):
+        return Response(self.poll_out(self.poll(poll)))
+
+    def patch(self, request, poll, **kwargs):
+        found = self.poll(poll)
+        if not self.poll_staff(found):
+            raise PermissionDenied()
+        polls.update_poll(found, request.user, request.data)
+        return Response(self.poll_out(found))
+
+    def delete(self, request, poll, **kwargs):
+        found = self.poll(poll)
+        if not self.poll_staff(found):
+            raise PermissionDenied()
+        polls.delete_poll(found, request.user)
+        return Response(status=204)
+
+
+class PollAnswersView(Base):
+    def post(self, request, poll, **kwargs):
+        found = self.poll(poll)
+        target = request.data.get("membership")
+        if target not in (None, "") and str(target) != str(self.membership.pk):
+            if not self.poll_staff(found):
+                raise PermissionDenied()
+            try:
+                membership_id = int(target)
+            except (TypeError, ValueError):
+                raise ValidationError({"membership": _("Bitte ein Mitglied wählen.")}) from None
+            by = MatchReply.By.STAFF
+        else:
+            membership_id = self.membership.pk
+            by = MatchReply.By.GUARDIAN if self.guardian else MatchReply.By.SELF
+        polls.set_answers(found, membership_id, request.data.get("answers"), by=by)
+        return Response(self.poll_out(found))
+
+
+class PollRemindView(Base):
+    def post(self, request, poll, **kwargs):
+        found = self.poll(poll)
+        if not self.poll_staff(found):
+            raise PermissionDenied()
+        polls.remind(found, request.user)
+        return Response(self.poll_out(found))
+
+
+class PollMatchView(Base):
+    def post(self, request, poll, **kwargs):
+        found = self.poll(poll)
+        if not self.poll_staff(found):
+            raise PermissionDenied()
+        match = polls.create_match(found, request.user, request.data)
+        return Response(self.match_out(match), status=201)
