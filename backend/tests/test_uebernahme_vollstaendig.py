@@ -4,6 +4,7 @@
 Ein neues Modul fällt damit auf, statt beim Umzug eines Vereins still zu fehlen.
 """
 
+import re
 from pathlib import Path
 
 from django.apps import apps
@@ -98,6 +99,7 @@ NICHT = {
     "todos.TodoProgress": "Verteilung an andere Einheiten, am Ziel neu verteilen",
     "todos.TodoPortalPublication": "Freigabe im Mitgliederbereich, am Ziel neu vergeben",
     # Umfragen sind kurzlebige Meinungsbilder; Ergebnisse vorher als PDF oder Excel sichern
+    "pinboard.Notice": "Pinnwand-Beitrag, kurzlebig; bleibt auf der alten Instanz",
     "pinboard.NoticePhoto": "Foto eines Pinnwand-Beitrags, kommt mit dem Beitrag nicht mit",
     "pinboard.NoticeSeen": "Lesestand der Pinnwand je Mitglied",
     "orders.OrderCampaign": "Sammelbestellung, kurzlebig; Summen vorher als Excel sichern",
@@ -136,7 +138,8 @@ def _fehlend() -> set[str]:
             continue
         label = model._meta.label
         # Kernbestand (Mitglieder, Rollen, Einheiten …) hat eigene Export-Bausteine
-        if label.lower() in have or model.__name__ in source:
+        # Ganzes Wort: „AvailabilityPoll“ zählt nicht für „Poll“
+        if label.lower() in have or re.search(rf"\b{model.__name__}\b", source):
             continue
         missing.add(label)
     return missing
