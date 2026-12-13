@@ -92,6 +92,8 @@ def blocks(text: str) -> list[Block]:
 def inline_html(text: str) -> str:
     """Eine Zeile maskieren und auszeichnen (<b>, <i>, <a>); gilt für Mail und PDF."""
     links: list[str] = []
+    # Das Zeichen dient unten als Platzhalter für Links (Sicherheitsprüfung 13.12.2026, L-9)
+    text = text.replace("\x00", "")
 
     def keep_link(m: re.Match) -> str:
         links.append(

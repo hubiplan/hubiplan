@@ -19,6 +19,7 @@ from __future__ import annotations
 import datetime
 import logging
 
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext
 
@@ -142,13 +143,65 @@ def number_for(membership) -> RemoteMember | None:
     )
 
 
+def _active_up(coupling: Coupling) -> bool:
+    return (
+        coupling.direction == Coupling.Direction.PARENT and coupling.state == Coupling.State.ACTIVE
+    )
+
+
+def _named_up(coupling: Coupling) -> bool:
+    """Unten: Meldet diese Seite der aktiven Kopplung namentlich nach oben? Nur dann gibt es
+    Mitglieder, zu denen oben Nummern kommen dürfen (Sicherheitsprüfung 13.12.2026, M-03)."""
+    return _active_up(coupling) and coupling.level("members") == "b"
+
+
+def _reported_ids(coupling: Coupling) -> set[int]:
+    """Mitgliedschaften, die über diese Kopplung gemeldet werden (wie ``build_rows``)."""
+    club = coupling.local_unit
+    with tenant_context(club.pk):
+        return set(
+            Membership.objects.filter(
+                organization=club, type_assignments__member_type__reported=True
+            )
+            .values_list("pk", flat=True)
+            .distinct()
+        )
+
+
+def _unit_member_ids(coupling: Coupling) -> set[int]:
+    """Ausgegliederte Einheit: Mitgliedschaften, die sie dem Verein schickt (wie
+    ``packet_unit_members.build``: aktuelle und aus dem Verein übernommene)."""
+    unit, today = coupling.local_unit, timezone.localdate()
+    current = Q(periods__entry_date__lte=today) & (
+        Q(periods__exit_date__isnull=True) | Q(periods__exit_date__gte=today)
+    )
+    with tenant_context(unit.pk):
+        return set(
+            Membership.objects.filter(organization=unit, purged_at__isnull=True)
+            .filter(current | ~Q(origin_ref=""))
+            .values_list("pk", flat=True)
+            .distinct()
+        )
+
+
+def _suggestable_ids(coupling: Coupling) -> set[int]:
+    """Mitglieder, zu denen von oben Korrekturvorschläge kommen dürfen: nur, was diese Seite
+    nach oben schickt (Sicherheitsprüfung 13.12.2026, M-03)."""
+    if not _active_up(coupling):
+        return set()
+    ids: set[int] = set()
+    if coupling.level("members") == "b":
+        ids |= _reported_ids(coupling)
+    if coupling.level("unit_members") == "on":
+        ids |= _unit_member_ids(coupling)
+    return ids
+
+
 def receive_numbers(coupling: Coupling, data: dict) -> None:
 
-    if coupling.direction != Coupling.Direction.PARENT:
+    if not _named_up(coupling):
         return
-    own = set(
-        Membership.objects.filter(organization=coupling.local_unit).values_list("pk", flat=True)
-    )
+    own = _reported_ids(coupling)
     numbers = data.get("numbers")
     if not isinstance(numbers, dict):
         return
@@ -735,10 +788,12 @@ def suggest(rm: RemoteMember, values: dict, message: str, user) -> None:
 def receive_suggestion(coupling: Coupling, data: dict) -> int:
     """Unten: Vorschlag als Datenänderung anlegen; der Verein übernimmt oder lehnt ab."""
 
-    if coupling.direction != Coupling.Direction.PARENT:
+    if not _active_up(coupling):
         return 0
     uid = str(data.get("uid") or "")[:40]
     if not uid.startswith("m") or not uid[1:].isdigit():
+        return 0
+    if int(uid[1:]) not in _suggestable_ids(coupling):
         return 0
     membership = Membership.objects.filter(
         organization=coupling.local_unit, pk=int(uid[1:])

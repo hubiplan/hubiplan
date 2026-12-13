@@ -5,12 +5,29 @@ from __future__ import annotations
 from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 
+from audit.log import snapshot
+
 MAX_AGENDA = 60
 
 
 def _check_times(starts_at, ends_at):
     if ends_at < starts_at:
         raise ValidationError({"ends_at": _("Das Ende liegt vor dem Beginn.")})
+
+
+# Felder des Termins, die das Protokoll nennt
+EVENT_FIELDS = ("title", "starts_at", "ends_at", "location", "address")
+
+
+def event_snapshot(event) -> dict:
+    names = {str(event._meta.get_field(f).verbose_name) for f in EVENT_FIELDS}
+    return {f"Termin: {k}": v for k, v in snapshot(event).items() if k in names}
+
+
+def unconfirm(meeting) -> None:
+    """Bestätigungen des Protokolls zurücknehmen (ohne Speichern)."""
+    meeting.chair_confirmed_by = meeting.taker_confirmed_by = None
+    meeting.chair_confirmed_at = meeting.taker_confirmed_at = None
 
 
 def apply(meeting, data: dict, kinds) -> dict:
@@ -21,8 +38,11 @@ def apply(meeting, data: dict, kinds) -> dict:
 
     from .models import Meeting
 
-    before = snapshot(meeting)
     event = meeting.event
+    # Der Termin gehört zur Versammlung: Titel, Zeit und Ort stehen im Protokoll. Ändert sich
+    # davon etwas, gelten Bestätigungen und Protokolleintrag wie bei der Versammlung selbst
+    # (Sicherheitsprüfung 13.12.2026, H-03)
+    before = {**snapshot(meeting), **event_snapshot(event)}
     if "kind" in data:
         kind = kinds.filter(pk=data["kind"]).first()
         if kind is None:
@@ -55,11 +75,10 @@ def apply(meeting, data: dict, kinds) -> dict:
         meeting.status = data["status"]
         event.is_cancelled = meeting.status == Meeting.Status.CANCELLED
     event.save()
-    changes = diff(before, snapshot(meeting))
+    changes = diff(before, {**snapshot(meeting), **event_snapshot(event)})
     if changes and meeting.status == Meeting.Status.MINUTES:
         # Bestätigt wurde der alte Stand: Die Bestätigungen gelten nicht mehr
-        meeting.chair_confirmed_by = meeting.taker_confirmed_by = None
-        meeting.chair_confirmed_at = meeting.taker_confirmed_at = None
+        unconfirm(meeting)
     meeting.version += 1
     meeting.save()
     return changes

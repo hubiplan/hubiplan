@@ -252,9 +252,18 @@ class OutboxBackend(BaseEmailBackend):
             self._send_smtp(message)
             mail.status = OutgoingMail.Status.SENT
         except Exception as exc:  # noqa: BLE001 – Fehler vermerken, nicht abbrechen
-            logger.exception("Versand an %s fehlgeschlagen", mail.to)
+            if anon_survey:
+                logger.error(
+                    "Versand einer Umfrage-Erinnerung fehlgeschlagen (%s)", type(exc).__name__
+                )
+            else:
+                logger.exception("Versand an %s fehlgeschlagen", mail.to)
             mail.status = OutgoingMail.Status.FAILED
-            mail.error = gettext("Versand fehlgeschlagen") if private_task else str(exc)[:300]
+            # SMTP-Fehler nennen oft die Empfängeradresse: bei anonymen Umfragen verriete sie,
+            # wer noch nicht abgestimmt hat (Sicherheitsprüfung 13.12.2026, M-06)
+            mail.error = (
+                gettext("Versand fehlgeschlagen") if private_task or anon_survey else str(exc)[:300]
+            )
             with rls_bypass():
                 mail.save(update_fields=["status", "error"])
             if not self.fail_silently:

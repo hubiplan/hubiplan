@@ -327,10 +327,14 @@ def proceed(org, task: BankTask, user, pin: str, tan: str, *, confirm_vop=False)
 
 
 def cancel(task: BankTask) -> None:
-    if task.status == BankTask.Status.TAN:
-        accepted = _accepted_orders(task)
-        _finish(task, BankTask.Status.FAILED, gettext("Abgebrochen."))
-        _settle(task, accepted, BankError("cancelled", gettext("Abgebrochen.")))
+    # Wie beim Fortsetzen unter der Sperre des Zugangs und mit frischem Stand: Sonst liefe das
+    # Abbrechen gegen ein gleichzeitiges Fortsetzen (Sicherheitsprüfung 13.12.2026, L-3)
+    with _Busy(task.access):
+        task.refresh_from_db()
+        if task.status == BankTask.Status.TAN:
+            accepted = _accepted_orders(task)
+            _finish(task, BankTask.Status.FAILED, gettext("Abgebrochen."))
+            _settle(task, accepted, BankError("cancelled", gettext("Abgebrochen.")))
 
 
 def _after_step(org, access: BankAccess, task: BankTask, user, step) -> dict:

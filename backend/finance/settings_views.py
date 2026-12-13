@@ -467,6 +467,7 @@ class YearClosingView(FinanceMixin, APIView):
                     "Nach Ablauf der Aufbewahrungsfrist bereinigte Jahre bleiben abgeschlossen."
                 )
             )
+        services.lock_for_reopen(self.org, closing.year)
         later = YearClosing.objects.filter(organization=self.org, year__gt=closing.year).exists()
         if later:
             raise serializers.ValidationError(

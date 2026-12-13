@@ -258,6 +258,13 @@ sichern() {
         log "WARNUNG: HUBIplan-Backup von heute fehlt (siehe $BACKUPS/backup.log)"
         FEHLER=1
     fi
+    # Ohne öffentlichen Backup-Schlüssel (age) verschlüsselt backup.sh mit der Passphrase aus
+    # der .env, und die .env liegt hier mit im selben Repository: Wer das restic-Passwort hat,
+    # liest dann alles (Sicherheitsprüfung 13.12.2026, M-10). Die .env bleibt in der Kopie,
+    # sonst wäre sie bei einem Totalausfall nicht rücksicherbar; deshalb laut warnen.
+    if ! grep -q '^BACKUP_PUBLIC_KEY=age1' "$ENVDATEI" 2>/dev/null; then
+        log "WARNUNG: kein BACKUP_PUBLIC_KEY in der .env – Sicherungen und ihre Passphrase liegen im selben restic-Repository (docs/betrieb.md, Backups)"
+    fi
     nice -n 10 ionice -c3 restic backup --host "$(hostname -f)" --tag hubiplan -q \
         "$BACKUPS" "$ENVDATEI" >> "$LOG" 2>&1 \
         && log "restic backup ok" || { log "FEHLER: restic backup (Exit $?)"; FEHLER=1; }

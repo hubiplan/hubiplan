@@ -9,6 +9,9 @@ from django.utils.dateparse import parse_datetime
 from django.utils.translation import gettext
 from rest_framework.exceptions import NotFound, ValidationError
 
+from access.modules import module_on
+from core.tenancy import rls_bypass
+
 from . import bird
 from .models import (
     Competition,
@@ -31,6 +34,10 @@ from .starters import (
 RESET_NOTE = "Der Wettbewerb wurde zurückgesetzt, die Eingabe ist verworfen."
 
 
+# Eingaben, die zum Modul „Schießsport“ gehören (Trefferbild, Vogelschießen, Losen)
+SHOOTING_OPS = frozenset({"hits", "shot", "undo", "draw"})
+
+
 @transaction.atomic
 def sync(org, user, comp: Competition, ops, generation=None) -> dict:
     """Eingaben aus dem Standmodus nachreichen (auch für den Standzugang). ``generation``:
@@ -42,6 +49,8 @@ def sync(org, user, comp: Competition, ops, generation=None) -> dict:
         raise ValidationError(gettext("Höchstens 2000 Eingaben auf einmal."))
     results, conflicts = [], []
     stale = generation is not None and str(generation) != str(comp.generation)
+    with rls_bypass():
+        shooting = module_on(comp.organization, "shooting")
     for op in ops:
         if stale:
             results.append({"ok": False, "error": RESET_NOTE})
@@ -49,6 +58,10 @@ def sync(org, user, comp: Competition, ops, generation=None) -> dict:
         try:
             if not isinstance(op, dict):
                 raise TypeError
+            if op.get("op") in SHOOTING_OPS and not shooting:
+                # Wie die einzelnen Schnittstellen (urls.SHOOTING): ohne Modul „Schießsport“
+                # keine Treffer, Schüsse und Losnummern (Sicherheitsprüfung 13.12.2026, M-08)
+                raise ValidationError(gettext("Das Modul Schießsport ist ausgeschaltet."))
             with transaction.atomic():
                 results.append(_apply_op(org, user, comp, op, conflicts))
         except (ValidationError, NotFound) as exc:

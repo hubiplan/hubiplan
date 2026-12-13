@@ -64,6 +64,15 @@ def _year_lock(org, year: int, *, shared: bool) -> None:
         cursor.execute(f"SELECT {func}(%s, %s)", [org.pk, 200000 + year])
 
 
+def lock_for_reopen(org, year: int) -> None:
+    """Vor dem Aufheben eines Abschlusses: das Jahr und das Folgejahr exklusiv sperren, in
+    aufsteigender Reihenfolge. Ein gleichzeitiger Abschluss des Folgejahres (``close_year``)
+    wartet so, oder das Aufheben sieht danach dessen Abschluss (Sicherheitsprüfung 13.12.2026,
+    L-4)."""
+    _year_lock(org, year, shared=False)
+    _year_lock(org, year + 1, shared=False)
+
+
 def lock_year_shared(org, year: int) -> None:
     """Geteilte Jahressperre vorab nehmen (vor dem Sperren von Buchungszeilen)."""
     _year_lock(org, year, shared=True)

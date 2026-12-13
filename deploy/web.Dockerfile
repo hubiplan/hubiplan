@@ -3,7 +3,9 @@
 FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
 WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json frontend/.npmrc ./
-RUN npm ci
+# Ohne Installationsskripte der Pakete (Sicherheitsprüfung 13.12.2026, L-12): Der Bau braucht
+# keine; nur fsevents (macOS, optional) hätte eines
+RUN npm ci --ignore-scripts
 COPY frontend/ ./
 # Quellcode-Adresse für /lizenz (AGPL § 13). Wer eine veränderte Fassung betreibt, setzt hier
 # sein eigenes öffentliches Repository (docker compose build --build-arg …).

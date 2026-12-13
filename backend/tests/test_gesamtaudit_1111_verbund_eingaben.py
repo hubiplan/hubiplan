@@ -10,6 +10,7 @@ from peering import register, services
 from peering.models import Coupling
 from portal.models import ChangeRequest
 from tests.vorrat.verbund_kopplung import VEREIN, _setup, api, couple, net, world  # noqa: F401
+from tests.vorrat.verbund_register import named
 
 from .factories import make_member
 
@@ -17,8 +18,9 @@ pytestmark = pytest.mark.django_db(transaction=True)
 
 
 def _lower(net, world):
-    lower, _upper = couple(net, world)
-    lower.refresh_from_db()
+    # Nummern und Vorschläge kommen nur bei namentlicher Meldung an (Sicherheitsprüfung
+    # 13.12.2026, M-03)
+    lower, _upper = named(net, world)
     assert lower.direction == Coupling.Direction.PARENT
     return lower
 

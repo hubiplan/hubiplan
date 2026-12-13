@@ -31,7 +31,7 @@ from core.einzeln import lock
 from core.tenancy import rls_bypass
 from organizations.tree import subtree_ids
 
-from . import refs
+from . import grenzen, refs
 from . import scopes as sc
 from .models import HOOK_KEEP, HOOK_PAUSE_AFTER, ApiAccess, WebhookDelivery
 
@@ -203,6 +203,8 @@ def _object_ref(access, event, kind, object_id, visibility, department_id) -> st
         if event == MEMBER_DELETED:
             known = refs.existing(access.organization, refs.MEMBER, object_id)
             return str(known) if known else ""
+        if not _member_in_limits(access, event, object_id):
+            return ""
         return str(refs.public_ids(access.organization, refs.MEMBER, [object_id])[object_id])
     # „nur Vorstand“ und „nur Mannschaft“ gehen nie hinaus
     if visibility not in ("public", "members"):
@@ -212,6 +214,14 @@ def _object_ref(access, event, kind, object_id, visibility, department_id) -> st
     if access.unit_id and department_id not in subtree_ids(access.unit):
         return ""
     return str(object_id)
+
+
+def _member_in_limits(access, event: str, membership_id) -> bool:
+    """Grenzen des Zugangs wie beim Abruf: Mit „nur Volljährige“ oder „nur aktuelle Mitglieder“
+    verraten auch Nachrichten nichts über andere (Sicherheitsprüfung 13.12.2026, L-1)."""
+    left = event == MEMBER_LEFT
+    known = left and bool(refs.existing(access.organization, refs.MEMBER, membership_id))
+    return grenzen.member_in_limits(access, membership_id, left=left, known=known)
 
 
 def _add(access, event: str, ref: str, occurred) -> None:

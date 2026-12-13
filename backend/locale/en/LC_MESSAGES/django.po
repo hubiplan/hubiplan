@@ -13456,9 +13456,6 @@ msgstr "Please fill in every answer."
 msgid "Fragen und Zielgruppe lassen sich nach dem Start nicht mehr ändern."
 msgstr "Questions and audience can no longer be changed after starting."
 
-msgid "Nach der ersten Antwort lassen sich Namen nur noch strenger schützen."
-msgstr "After the first answer, names can only be protected more strictly."
-
 msgid "Bitte ein Ende angeben."
 msgstr "Please enter a closing time."
 
@@ -20952,3 +20949,21 @@ msgstr "The bank does not offer instant batch transfers through this access. Ple
 
 msgid "Vereinszahlen lesen: Anzahlen und Summen aus Mitgliederentwicklung, Stichtagsstatistik und Kasse, ohne Namen, Anschriften oder einzelne Buchungen"
 msgstr "Read club figures: counts and totals from membership development, reference-date statistics and the cash book, without names, addresses or individual bookings"
+
+msgid "Der freigegebene Betrag ist höher als die Summe. Bitte Rückfrage stellen."
+msgstr "The approved amount is higher than the total. Please ask a question."
+
+msgid "An dieser Auslage hängt eine sachliche Bestätigung. Bitte Rückfrage stellen."
+msgstr "This expense depends on a factual confirmation. Please ask a question."
+
+msgid "Wechselanfragen gibt es nur mit namentlicher Mitgliedermeldung."
+msgstr "Transfer requests are only possible with named membership reporting."
+
+msgid "Nach dem Start lassen sich Namen nur noch strenger schützen."
+msgstr "After the start, names can only be protected more strictly."
+
+msgid "Anonyme Umfragen haben keine begrenzten Plätze."
+msgstr "Anonymous surveys have no limited places."
+
+msgid "Das Modul Schießsport ist ausgeschaltet."
+msgstr "The shooting sports module is switched off."

@@ -7,6 +7,7 @@ from django.http import FileResponse, Http404
 from django.utils import timezone
 from django.utils.translation import gettext
 from rest_framework import serializers, status
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -19,6 +20,7 @@ from members import photos
 from members.guardians import needs_guardian_consent
 from members.models import Membership
 from members.photo_models import MemberPhoto
+from portal import services
 
 RATE_PORTAL = (5, 600)  # 5 Uploads je 10 Minuten und Konto
 
@@ -64,7 +66,14 @@ class PortalPhotoView(_PortalPhotoMixin, APIView):
     def get(self, request, access_id: int):
         return Response(self.state())
 
+    def _require_representative(self) -> None:
+        # Foto und Einwilligung gibt das Mitglied selbst oder wer es vertritt, nicht etwa ein
+        # reiner Rechnungsansprechpartner (Sicherheitsprüfung 13.12.2026, M-01)
+        if not services.contact_may(self.access, self.request.user, represent=True):
+            raise PermissionDenied(gettext("Dafür fehlt dir die Berechtigung."))
+
     def post(self, request, access_id: int):
+        self._require_representative()
         key = f"portal-photo:{request.user.pk}"
         if too_many(key, RATE_PORTAL[0], RATE_PORTAL[1]):
             raise TooMany(key)
@@ -103,6 +112,7 @@ class PortalPhotoView(_PortalPhotoMixin, APIView):
         return Response(self.state(), status=status.HTTP_201_CREATED)
 
     def delete(self, request, access_id: int):
+        self._require_representative()
         with tenant_context(self.club.pk, request.user.pk), transaction.atomic():
             m = self.membership()
             photos.withdraw(self.club, request.user, m)

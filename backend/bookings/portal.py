@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import datetime
 
+from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
@@ -220,6 +221,11 @@ class ListView(Base):
         item = portal_items(self.org).filter(pk=data["item"]).first()
         if item is None:
             raise ValidationError({"item": _("Bitte ein Objekt mit Buchungskalender wählen.")})
+        # Je Konto nacheinander: Sonst zählen zwei gleichzeitige Anfragen dieselben offenen
+        # Buchungen und überschreiten zusammen die Grenze (Sicherheitsprüfung 13.12.2026, L-7)
+        get_user_model().objects.select_for_update().filter(pk=request.user.pk).values_list(
+            "pk"
+        ).first()
         start, end, instant = checked_times(item, data, self.own())
         booking = Booking.objects.create(
             organization=self.org,

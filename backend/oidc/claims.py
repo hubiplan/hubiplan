@@ -69,6 +69,21 @@ def subject(client: Client, user) -> str:
     return mac.hexdigest()[:32]
 
 
+def function_groups(client: Client) -> list[str]:
+    """Gruppen, an denen HUBIplan in der Nextcloud selbst etwas freigibt: Ordner und Kalender.
+
+    Zugeordnete und laufend abgeglichene Gruppen gehören nicht dazu: Dort darf eine
+    Untereinheit bewusst ihre eigene Gruppe haben („Jugend“)."""
+    names = [
+        client.files_board_group,
+        client.files_finance_group,
+        client.files_members_group,
+        client.calendar_board_group,
+        client.calendar_members_group,
+    ]
+    return [n for n in names if n]
+
+
 def _group(name: str) -> str:
     return " ".join(str(name or "").split())[:GROUP_MAX]
 
@@ -161,8 +176,15 @@ def profile(client: Client, user) -> Profile:
     reserved |= set(NEVER_GROUPS)
     reserved.discard("")
 
-    def free(name: str) -> None:
-        if _group(name).casefold() not in reserved:
+    # Untereinheiten benennt schon, wer Einstellungen ändern darf: Ihr Name darf außerdem keine
+    # Gruppe ergeben, an die HUBIplan Ordner oder Kalender freigibt (etwa „Kassierer“ für den
+    # Kassenordner). Rollennamen vergibt nur, wer Rollen ändern darf (Sicherheitsprüfung
+    # 13.12.2026, H-01).
+    functional = reserved | {_group(g).casefold() for g in function_groups(client)}
+    functional.discard("")
+
+    def free(name: str, taken: set[str] = reserved) -> None:
+        if _group(name).casefold() not in taken:
             groups.append(name)
 
     # Zugeordnete Gruppen gehen immer mit; Rollen ohne Zuordnung nur mit „je Rolle eine Gruppe“
@@ -176,7 +198,7 @@ def profile(client: Client, user) -> Profile:
             free(role_name)
     if client.groups_units:
         for u in units:
-            free(u.name)
+            free(u.name, functional)
     if client.groups_members and is_member:
         groups.append(MEMBERS_GROUP)
     # Gruppe aller Konten über HUBIplan: Ihr Gruppen-Admin (Dienstkonto) kann sie deaktivieren

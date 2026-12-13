@@ -283,6 +283,20 @@ def handle(msg: EmailMessage, text: str | None, ml, base: dict):
         return inbound._log(
             **base, user=user, status=rejected, reason="Absender darf hier keine Termine anlegen."
         )
+    if not own:
+        # Über einen Kalenderserver („Antwort an“ statt Absender): Die Herkunft ist nicht
+        # prüfbar. Solche Einladungen warten ohnehin auf Bestätigung; die Menge begrenzen,
+        # bevor eine Antwortmail an das Konto geht oder Anhänge abgelegt werden
+        # (Sicherheitsprüfung 13.12.2026, M-07)
+        from core.ratelimit import too_many
+
+        if too_many(f"imip:fremd:{ml.pk}:{getattr(user, 'pk', 0)}", EXTERNAL_PER_HOUR, 3600):
+            return inbound._log(
+                **base,
+                user=user,
+                status=rejected,
+                reason="Zu viele Einladungen über einen Kalenderserver in einer Stunde.",
+            )
     if invitation is not None and invitation.method == "REPLY":
         return inbound._log(
             **base, user=user, status=rejected, reason="Antwort auf eine Einladung."
@@ -302,19 +316,6 @@ def handle(msg: EmailMessage, text: str | None, ml, base: dict):
         action = CANCEL
     else:
         action = UPDATE if existing is not None else NEW
-    if not own:
-        # Über einen Kalenderserver („Antwort an“ statt Absender): Die Herkunft ist nicht
-        # prüfbar. Solche Einladungen warten ohnehin auf Bestätigung; hier nur die Menge
-        # begrenzen, damit niemand Postfach und Speicher damit füllt.
-        from core.ratelimit import too_many
-
-        if too_many(f"imip:fremd:{ml.pk}:{getattr(user, 'pk', 0)}", EXTERNAL_PER_HOUR, 3600):
-            return inbound._log(
-                **base,
-                user=user,
-                status=rejected,
-                reason="Zu viele Einladungen über einen Kalenderserver in einer Stunde.",
-            )
     with rls_bypass():
         older = InboundMail.objects.filter(
             mailing_list=ml,
@@ -322,6 +323,10 @@ def handle(msg: EmailMessage, text: str | None, ml, base: dict):
             event_data__uid=invitation.uid,
         )
         for old in older:
+            if not own and (old.event_data or {}).get("own", True):
+                # Eine nicht prüfbare Einladung verdrängt keine, die das Konto selbst
+                # geschickt hat (M-07); beide warten auf Bestätigung
+                continue
             _drop_stash(old)
             old.status = rejected
             old.reason = "Durch eine neuere Einladung ersetzt."
@@ -337,7 +342,13 @@ def handle(msg: EmailMessage, text: str | None, ml, base: dict):
             **base, user=user, event=existing, status=rejected, reason="Keine Änderung."
         )
     files, skipped = _stash_pdfs(msg, ml.organization) if action != CANCEL else ([], [])
-    data = {**invitation.as_data(), "action": action, "files": files, "skipped": skipped}
+    data = {
+        **invitation.as_data(),
+        "action": action,
+        "files": files,
+        "skipped": skipped,
+        "own": own,
+    }
     data.update(series)
     if data.get("repeat_until"):
         data["repeat_until"] = data["repeat_until"].isoformat()
@@ -620,6 +631,16 @@ def invite(entry, event: Event, action: str, room: str = "") -> tuple[dict | Non
 
                 inbound.delete_circular(circular)
                 return None, problem
+            # Das Rundschreiben geht an den ganzen Verteiler: Das braucht wie jede Mail an den
+            # Verteiler das Recht „Rundschreiben versenden“, und ein Verteiler „als Entwurf“
+            # verschickt nichts selbst (Sicherheitsprüfung 13.12.2026, H-04)
+            if ml.mode == ml.Mode.DRAFT:
+                return None, "Das Rundschreiben liegt als Entwurf in HUBIplan."
+            if not inbound.may_send(entry.user, ml):
+                return None, (
+                    "Das Rundschreiben liegt als Entwurf in HUBIplan; versenden darf es, wer "
+                    "Rundschreiben versenden darf."
+                )
             counts = services.start_sending(circular, entry.user)
     return counts, ""
 
