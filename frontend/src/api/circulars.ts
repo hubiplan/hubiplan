@@ -104,6 +104,8 @@ export interface SentCounts {
   unclear?: number
   /** An Mailserver bzw. App übergeben */
   sent?: number
+  /** Im Mitgliederbereich oder in der App geöffnet */
+  read?: number
 }
 
 export interface Circular extends CircularSummary {
@@ -171,6 +173,8 @@ export interface Candidate {
   status_label?: string
   error?: string
   sent_at?: string | null
+  /** Im Mitgliederbereich oder in der App geöffnet */
+  read_at?: string | null
 }
 
 export interface RecipientCounts {
@@ -289,6 +293,8 @@ export interface ReceivedCircular {
   kind_label: string
   sent_at: string
   channel: Channel
+  /** Zuerst im Mitgliederbereich oder in der App geöffnet (Lesebestätigung) */
+  read_at?: string | null
   body?: string
   attachments?: CircularAttachment[]
 }
@@ -307,6 +313,8 @@ export const portalCircularApi = {
   list: (access: number) => api.get<ReceivedCircular[]>(`/api/portal/${access}/circulars/`),
   get: (access: number, id: number) =>
     api.get<ReceivedCircular>(`/api/portal/${access}/circulars/${id}/`),
+  markRead: (access: number, id: number) =>
+    api.post<{ id: number; read_at: string }>(`/api/portal/${access}/circulars/${id}/read/`, {}),
   settings: (access: number) => api.get<OptOutState>(`/api/portal/${access}/circulars/settings/`),
   setOptOut: (access: number, value: boolean) =>
     api.put<OptOutState>(`/api/portal/${access}/circulars/settings/`, { info_opt_out: value }),

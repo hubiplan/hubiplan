@@ -20971,3 +20971,96 @@ msgstr "Anonymous surveys have no limited places."
 
 msgid "Das Modul Schießsport ist ausgeschaltet."
 msgstr "The shooting sports module is switched off."
+
+msgid "Name, Anschrift, Mailadresse, Geburtstag und Jubiläum bei Glückwünschen, Zeitpunkt des ersten Öffnens im Mitgliederbereich oder in der App (Lesebestätigung)"
+msgstr "Name, address, email address, birthday and anniversary for congratulations, time of first opening in the member area or the app (read receipt)"
+
+msgid "Kader, Trainer und Trainingszeiten je Saison, Zu- und Absagen, Verfügbarkeit"
+msgstr "Squad, coaches and training times per season, acceptances and declines, availability"
+
+msgid "Name, Rolle in der Mannschaft, Zu- und Absagen mit Bemerkung, Verfügbarkeit an angefragten Terminen"
+msgstr "Name, role in the team, acceptances and declines with remark, availability on requested dates"
+
+msgid "Bemerkungen zu Zu- und Absagen nach Saisonende gelöscht, Verfügbarkeitsabfragen 90 Tage nach dem letzten Termin; mit den Mitgliedsdaten entfernt"
+msgstr "Remarks on acceptances and declines deleted after the end of the season, availability polls 90 days after the last date; removed with the member data"
+
+msgid "Antworten bis"
+msgstr "Answers by"
+
+msgid "kann"
+msgstr "can"
+
+msgid "kann nicht"
+msgstr "cannot"
+
+msgid "Bitte einen Betrag in Euro und Cent angeben."
+msgstr "Please enter an amount in euros and cents."
+
+msgid "Bitte einen Betreff angeben."
+msgstr "Please enter a subject."
+
+msgid "Bitte mindestens ein Mitglied wählen."
+msgstr "Please select at least one member."
+
+msgid "Der Vereinsanteil ist so hoch wie die Kosten."
+msgstr "The club share is as high as the costs."
+
+msgid "Der Betrag reicht nicht für alle Mitglieder."
+msgstr "The amount is not enough for all members."
+
+msgid "Gesamt {total} €, Vereinsanteil {club} €, aufgeteilt auf {n} Personen"
+msgstr "Total €{total}, club share €{club}, split among {n} people"
+
+msgid "Gesamt {total} €, aufgeteilt auf {n} Personen"
+msgstr "Total €{total}, split among {n} people"
+
+msgid "Jedes Mitglied nur einmal."
+msgstr "Each member only once."
+
+msgid "Anteil {n}"
+msgstr "Share {n}"
+
+msgid "Höchstens {n} Mitglieder auf einmal."
+msgstr "At most {n} members at once."
+
+msgid "Anteile von 1 bis {n}."
+msgstr "Shares from 1 to {n}."
+
+msgid "Verfügbarkeit: an welchen Terminen kannst du?"
+msgstr "Availability: which dates can you make?"
+
+msgid "Erinnerung: bitte Verfügbarkeit angeben"
+msgstr "Reminder: please state your availability"
+
+msgid "Antworten im Mitgliederbereich unter „Mannschaften“."
+msgstr "Answer in the member area under “Teams”."
+
+msgid "Die Frist liegt in der Vergangenheit."
+msgstr "The deadline is in the past."
+
+msgid "Bitte mindestens einen Termin angeben."
+msgstr "Please enter at least one date."
+
+msgid "Diese Abfrage nimmt keine Antworten mehr an."
+msgstr "This poll no longer accepts answers."
+
+msgid "Bitte für mindestens einen Termin antworten."
+msgstr "Please answer for at least one date."
+
+msgid "Dieser Termin liegt in der Vergangenheit."
+msgstr "This date is in the past."
+
+msgid "Eine Erinnerung geht höchstens alle zwölf Stunden hinaus."
+msgstr "A reminder goes out at most every twelve hours."
+
+msgid "Neue Termine müssen in der Zukunft liegen."
+msgstr "New dates must be in the future."
+
+msgid "Jeder Termin nur einmal."
+msgstr "Each date only once."
+
+msgid "Antworten bis {tag}"
+msgstr "Answers by {tag}"
+
+msgid "Höchstens {n} Termine je Abfrage."
+msgstr "At most {n} dates per poll."

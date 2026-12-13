@@ -227,6 +227,9 @@ class CircularRecipient(models.Model):
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
     error = models.CharField(max_length=300, blank=True)
     sent_at = models.DateTimeField(null=True, blank=True)
+    # Lesebestätigung: zuerst im Mitgliederbereich oder in der App geöffnet (nicht per Mail,
+    # dort gibt es keine Zählpixel)
+    read_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         verbose_name = "Empfänger eines Rundschreibens"

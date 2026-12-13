@@ -87,6 +87,11 @@ portal_patterns = [
     ),
     path("circulars/<int:pk>/", views.PortalCircularDetailView.as_view(), name="portal-circular"),
     path(
+        "circulars/<int:pk>/read/",
+        views.PortalCircularReadView.as_view(),
+        name="portal-circular-read",
+    ),
+    path(
         "circulars/<int:pk>/attachments/<int:att_id>/",
         views.PortalCircularAttachmentView.as_view(),
         name="portal-circular-attachment",

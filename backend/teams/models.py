@@ -34,6 +34,14 @@ Stufe 4 (Ergebnisse):
 - ``MatchScorer``: Torschützen eines Spiels (freiwillig, nur bei Toren oder Punkten).
 - ``Team.website``: Mannschaft und ihre Spiele dürfen auf der Webseite stehen (ohne Namen).
 
+Verfügbarkeitsabfragen:
+
+- ``AvailabilityPoll``: Trainer fragen vor dem Ansetzen, wer an welchen Terminen kann (Turnier,
+  Nachholspiel, Freundschaftsspiel). Aus einer Möglichkeit wird später ein Spiel; die Antworten
+  werden dann zu Zu- und Absagen (``teams/polls.py``).
+- ``AvailabilityOption``: eine Möglichkeit (Tag und Uhrzeit, freiwillig mit Hinweis).
+- ``AvailabilityAnswer``: kann, kann nicht oder vielleicht je Kaderperson und Möglichkeit.
+
 Heimspiele (Modul „Belegung“):
 
 - ``Team.home_venue``: Halle oder Platz der Heimspiele. Jedes kommende Heimspiel belegt sie mit
@@ -389,3 +397,78 @@ class MatchScorer(models.Model):
 
     def __str__(self):
         return f"match scorer {self.pk}"
+
+
+class AvailabilityPoll(models.Model):
+    """Verfügbarkeitsabfrage an den Kader vor dem Ansetzen eines Spiels."""
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="polls")
+    title = models.CharField(_("Titel"), max_length=100)
+    note = models.CharField(_("Hinweis"), max_length=500, blank=True)
+    # Antworten bis (leer: bis zur ersten Möglichkeit oder bis zum Abschluss)
+    deadline = models.DateTimeField(_("Antworten bis"), null=True, blank=True)
+    # Abgeschlossen von Hand oder beim Anlegen des Spiels
+    closed_at = models.DateTimeField(null=True, blank=True)
+    # Spiel, das aus einer Möglichkeit entstand
+    match = models.ForeignKey(
+        Match, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    sent_at = models.DateTimeField(null=True, blank=True)
+    reminded_at = models.DateTimeField(null=True, blank=True)
+    version = models.PositiveIntegerField(default=1)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at", "-pk"]
+        indexes = [models.Index(fields=["organization", "team"])]
+
+    def __str__(self):
+        return f"availability poll {self.pk}"
+
+
+class AvailabilityOption(models.Model):
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    poll = models.ForeignKey(AvailabilityPoll, on_delete=models.CASCADE, related_name="options")
+    starts_at = models.DateTimeField(_("Beginn"))
+    label = models.CharField(_("Hinweis"), max_length=60, blank=True)
+
+    class Meta:
+        ordering = ["starts_at", "pk"]
+
+    def __str__(self):
+        return f"availability option {self.pk}"
+
+
+class AvailabilityAnswer(models.Model):
+    class Answer(models.TextChoices):
+        YES = "yes", _("kann")
+        NO = "no", _("kann nicht")
+        MAYBE = "maybe", _("vielleicht")
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    option = models.ForeignKey(AvailabilityOption, on_delete=models.CASCADE, related_name="answers")
+    membership = models.ForeignKey("members.Membership", on_delete=models.CASCADE, related_name="+")
+    answer = models.CharField(max_length=5, choices=Answer.choices)
+    by = models.CharField(max_length=8, choices=MatchReply.By.choices, default=MatchReply.By.SELF)
+    answered_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["option", "pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["option", "membership"], name="teams_availability_once")
+        ]
+        indexes = [models.Index(fields=["organization", "membership"])]
+
+    def __str__(self):
+        return f"availability answer {self.pk}"

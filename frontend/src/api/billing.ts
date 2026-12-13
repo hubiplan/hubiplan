@@ -378,7 +378,46 @@ export interface BillingOverview {
 
 const base = (org: number) => `/api/orgs/${org}/billing`
 
+/** Kosten aufteilen: ein Gesamtbetrag wird je Mitglied zu einer Rechnung. */
+export interface CostSplitOptions {
+  categories: { id: number; name: string }[]
+  projects: { id: number; name: string }[]
+  due_days: number
+  max_people: number
+}
+
+export interface CostSplitInput {
+  subject: string
+  text?: string
+  total: string
+  club_share?: string
+  category?: number | ''
+  project?: number | ''
+  due_date?: string
+  people: { membership: number; share: number }[]
+  preview?: boolean
+  send?: boolean
+}
+
+export interface CostSplitPreview {
+  total: string
+  club_share: string
+  split: string
+  due_date: string
+  people: { membership: number; name: string; share: number; amount: string }[]
+}
+
+export interface CostSplitResult extends CostSplitPreview {
+  invoices: { id: number; number: string; membership: number }[]
+  sent: number
+}
+
 export const billingApi = {
+  splitOptions: (org: number) => api.get<CostSplitOptions>(`${base(org)}/split/`),
+  splitPreview: (org: number, data: CostSplitInput) =>
+    api.post<CostSplitPreview>(`${base(org)}/split/`, { ...data, preview: true }),
+  split: (org: number, data: CostSplitInput, key = newRequestKey()) =>
+    api.post<CostSplitResult>(`${base(org)}/split/`, { ...data, preview: false }, key),
   overview: (org: number) => api.get<BillingOverview>(`${base(org)}/overview/`),
   /** Mitglieder einer Untereinheit als Rechnungsempfänger */
   members: (org: number, term: string) =>

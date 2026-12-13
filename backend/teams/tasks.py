@@ -14,6 +14,14 @@ def send_match_notice(match_id: int, kind: str) -> int:
 
 
 @shared_task
+def send_poll_notice(poll_id: int, kind: str) -> int:
+    """Verfügbarkeitsabfrage oder Erinnerung an den Kader."""
+    from . import polls
+
+    return polls.send(poll_id, kind)
+
+
+@shared_task
 def send_match_requests() -> int:
     """Stündlich: fällige Abfragen und Erinnerungen zu Spielen verschicken."""
     return notify.send_due()
@@ -21,16 +29,19 @@ def send_match_requests() -> int:
 
 @shared_task
 def purge_reply_notes() -> int:
-    """Täglich: Bemerkungen zu Zu- und Absagen nach Saisonende löschen (Datensparsamkeit)."""
+    """Täglich: Bemerkungen zu Zu- und Absagen nach Saisonende löschen, Verfügbarkeitsabfragen
+    90 Tage nach dem letzten Termin (Datensparsamkeit)."""
+    from . import polls
     from .models import MatchReply
     from .services import today
 
     with rls_bypass():
-        return (
+        notes = (
             MatchReply.objects.filter(match__team__season_end__lt=today())
             .exclude(note="")
             .update(note="")
         )
+    return notes + polls.purge()
 
 
 @shared_task

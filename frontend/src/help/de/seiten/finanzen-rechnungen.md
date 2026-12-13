@@ -4,7 +4,7 @@ titel: Finanzen › Rechnungen
 modul: billing
 rechte: [billing.view]
 routen: [/finanzen/rechnungen]
-stichworte: [Rechnung, Beitrag, offen, bezahlt, Storno]
+stichworte: [Rechnung, Beitrag, offen, bezahlt, Storno, Kosten aufteilen, Umlage, Mannschaftsfahrt]
 ---
 
 Hier stehen alle Rechnungen der Einheit, etwa Mitgliedsbeiträge oder Kosten für Vereinskleidung, mit ihrem Stand: offen, bezahlt, gemahnt oder storniert. Eine einzelne Rechnung legst du hier an; viele auf einmal erzeugt ein Beitragslauf.
@@ -16,6 +16,18 @@ Die Namenssuche unterscheidet nicht zwischen Groß- und Kleinschreibung. Unicode
 Gib einen Suchbegriff ein und bestätige mit **Suchen** oder der Eingabetaste. Status und weitere Filter werden direkt übernommen.
 
 Nach einem Wechsel der Auswahl werden die bisherigen Ergebnisse ausgeblendet, bis die neue Abfrage abgeschlossen ist. Falls das Laden fehlschlägt, kannst du mit **Erneut laden** dieselbe Auswahl erneut abfragen.
+
+## Kosten aufteilen
+
+Mit **Kosten aufteilen** wird ein Gesamtbetrag, etwa der Bus einer Mannschaftsfahrt, zu je einer
+Rechnung für die gewählten Mitglieder. Du gibst Betreff, Gesamtbetrag und auf Wunsch einen Anteil
+an, den der Verein selbst trägt. Mit 1 Anteil je Person zahlen alle gleich viel; wer 2 Anteile
+hat, zahlt das Doppelte. Bleiben Cent übrig, zahlen die ersten in der Liste einen Cent mehr.
+
+**Vorschau zeigen** zeigt den Betrag je Person, ohne etwas anzulegen. Danach legt der Knopf
+„Rechnungen anlegen“ die Rechnungen festgeschrieben an, auf Wunsch gleich per E-Mail verschickt.
+Mit Kategorie und Veranstaltung landen die Zahlungen später an der richtigen Stelle in der Kasse.
+Kosten aufteilen gibt es im Verein mit dem Modul Mitglieder.
 
 ## Im Einzelnen
 

@@ -87,6 +87,26 @@ Spiel `booking` (`booked`, `pending`, `cancelled`); Mitgliederbereich und Apps b
   Massenmails gilt.
 - Ampel: Zusagen der Spieler gegen `min_players` (grün reicht, gelb mit „vielleicht“, sonst rot).
 
+## Verfügbarkeitsabfrage (`teams/polls.py`)
+
+Steht der Termin noch nicht fest (Turnier, Freundschaftsspiel), fragt die Verwaltung oder ein
+Trainer bis zu zehn mögliche Termine ab (`AvailabilityPoll` mit `AvailabilityOption`, optional
+`deadline`). Jede Kaderperson antwortet je Termin mit `yes`, `maybe` oder `no`
+(`AvailabilityAnswer`, eine je Termin und Person; leer nimmt zurück); für Kinder antworten
+Erziehungsberechtigte über den Zugang des Kindes, Trainer tragen mit `membership` für andere ein.
+Vergangene Termine und abgeschlossene Abfragen nehmen keine Antworten an.
+
+- Anlegen schickt die Abfrage an die Spieler (Push, sonst Mail wie bei Spielen,
+  `notify.deliver`). **Erinnern** geht an Spieler ohne jede Antwort, höchstens alle zwölf Stunden.
+- Termine lassen sich ändern; bekannte Termine behalten ihre Antworten, neue müssen in der
+  Zukunft liegen.
+- `POST …/polls/<id>/match/` mit `option` legt aus dem Termin ein Spiel an (Felder wie beim
+  Spiel), überträgt die Antworten als `MatchReply` und schließt die Abfrage.
+- Aufräumen: 90 Tage nach dem letzten Termin löscht der tägliche Job `purge_reply_notes` die
+  Abfrage mit allen Antworten. Auskunft (`spiele.json`, `verfuegbarkeit`) und Löschung der
+  Mitgliedsdaten umfassen die Antworten.
+- Die Startzeile „Mannschaften“ zählt offene Abfragen ohne eigene Antwort mit (`teams_open`).
+
 ## Nominierung und Aufstellung
 
 Trainer oder Verwaltung setzen den Spieltagskader als ganze Liste (`PUT …/squad/`), nur aus dem
@@ -162,9 +182,16 @@ Verwaltung unter `/api/orgs/<id>/teams/`:
 | `POST <pk>/feed/` | Spielplan vom Verband jetzt abrufen |
 | `PUT matches/<id>/result/` | Ergebnis eintragen (`own`, `opponent` oder `sets`, `note`, `scorers`) oder `clear` |
 | `GET <pk>/stats/` | Saisonstatistik |
+| `GET/POST <pk>/polls/` | Verfügbarkeitsabfragen (`?alle=1` auch abgeschlossene) mit Auswahllisten; anlegen (`title`, `note`, `deadline`, `options` mit `starts_at`, `label`, optional `notify`) |
+| `GET/PATCH/DELETE polls/<id>/` | Abfrage mit Antworten je Person; `PATCH` mit `version` (sonst 409), `closed`, `options` (bekannte mit `id`) |
+| `POST polls/<id>/answers/` | Antworten (`answers`: Termin-ID → `yes`/`maybe`/`no`/leer, `membership`) |
+| `POST polls/<id>/remind/` | Spieler ohne Antwort erinnern (400 innerhalb von zwölf Stunden) |
+| `POST polls/<id>/match/` | Spiel aus Termin `option` anlegen, Antworten übernehmen, Abfrage schließen |
 
 Mitgliederbereich unter `/api/portal/<Zugang>/teams/` (auch für Erziehungsberechtigte, dann
 ohne Kaderpflege; Aufrufe in [app.md](app.md)): Liste der eigenen Mannschaften mit
 Kader (`me` markiert die eigene Zeile, `can_manage` sagt, ob man den Kader pflegen darf) und für
-Trainer dieselben Kader-Aufrufe wie oben. Sich selbst austragen geht dort nicht. Die Übersicht
+Trainer dieselben Kader-Aufrufe wie oben. Sich selbst austragen geht dort nicht. Abfragen laufen dort unter
+`…/teams/<id>/polls/` und `…/teams/polls/<id>/` (mit `answers/`, `remind/`, `match/`); jede
+Mannschaft trägt `polls` (laufende Abfragen, höchstens fünf). Die Übersicht
 des Mitgliederbereichs meldet `teams_enabled`.

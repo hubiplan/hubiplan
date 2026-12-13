@@ -19,7 +19,10 @@ ACTIVITIES = (
         gettext_noop("Information der Mitglieder per Mail, Brief und App"),
         gettext_noop("Art. 6 Abs. 1 lit. b und f DSGVO"),
         gettext_noop("Mitglieder"),
-        gettext_noop("Name, Anschrift, Mailadresse, Geburtstag und Jubiläum bei Glückwünschen"),
+        gettext_noop(
+            "Name, Anschrift, Mailadresse, Geburtstag und Jubiläum bei Glückwünschen, Zeitpunkt "
+            "des ersten Öffnens im Mitgliederbereich oder in der App (Lesebestätigung)"
+        ),
         gettext_noop("Mail-Dienst der Instanz"),
         gettext_noop(
             "Mailtexte im Postausgang nach {outbox_days} Tagen geleert; Empfängerdaten mit den "

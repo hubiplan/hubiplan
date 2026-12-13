@@ -269,6 +269,33 @@ class TestMitgliederbereich:
         resp = api(user).put(settings_url, {"info_opt_out": True}, content_type=JSON)
         assert resp.json()["info_opt_out"] is True
 
+    def test_lesebestaetigung(
+        self, cal, board_a, zug, api, settings, django_capture_on_commit_callbacks
+    ):
+        m, user, access = member_with_access(cal["a"], "Erika", depts=[zug])
+        other, other_user, other_access = member_with_access(cal["a"], "Fritz")
+        c = api(board_a)
+        url = base(cal["a"])
+        data = draft(c, url, filters={"departments": [zug.pk]})
+        send(c, url, data["id"], django_capture_on_commit_callbacks, settings)
+        mine = api(user).get(f"/api/portal/{access.pk}/circulars/").json()
+        assert mine[0]["read_at"] is None
+        assert c.get(f"{url}{data['id']}/").json()["counts"]["read"] == 0
+        # Öffnen im Mitgliederbereich oder in der App zählt einmal
+        read_url = f"/api/portal/{access.pk}/circulars/{data['id']}/read/"
+        first = api(user).post(read_url).json()["read_at"]
+        assert first is not None
+        assert api(user).post(read_url).json()["read_at"] == first
+        assert api(user).get(f"/api/portal/{access.pk}/circulars/").json()[0]["read_at"]
+        # Fremde bestätigen nichts
+        resp = api(other_user).post(f"/api/portal/{other_access.pk}/circulars/{data['id']}/read/")
+        assert resp.status_code == 404
+        # Verwaltung sieht Zahl und Zeitpunkt je Empfänger
+        assert c.get(f"{url}{data['id']}/").json()["counts"]["read"] == 1
+        rows = c.get(f"{url}{data['id']}/recipients/").json()["items"]
+        erika = next(r for r in rows if r["first_name"] == "Erika")
+        assert erika["read_at"] is not None
+
 
 class TestRechte:
     def test_abteilung_nur_eigene_mitglieder(self, cal, members, zug, zug2, api):

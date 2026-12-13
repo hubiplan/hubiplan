@@ -3,7 +3,7 @@ key: page.circulars
 titel: Rundschreiben
 modul: circulars
 routen: [/rundschreiben, /rundschreiben/brief, /rundschreiben/empfangen]
-stichworte: [Rundmail, Brief, Newsletter, Verteiler, Einladung]
+stichworte: [Rundmail, Brief, Newsletter, Verteiler, Einladung, Lesebestätigung, gelesen]
 ---
 
 Rundschreiben gehen per E-Mail, als Brief oder in die App an Mitglieder, Vorstände oder die Inhaber bestimmter Rollen. Du wählst die Art: Offizielle Mitteilungen wie Einladungen bekommt jeder, von „Information“ können sich Mitglieder abmelden. Versandte Rundschreiben bleiben nachlesbar.
@@ -33,6 +33,13 @@ Der Termin ist bei Verteilern an Rolleninhaber „nur Vorstand“, sonst für Mi
 Namenslisten verwenden eine feste alphabetische Reihenfolge: Umlaute stehen bei ihrem Grundbuchstaben. Gleiche Namen bleiben auch beim Blättern in derselben Reihenfolge.
 
 Bearbeiten zwei Personen denselben Entwurf oder Verteiler, gilt die zuerst gespeicherte Änderung. Die zweite Person sieht „Das Rundschreiben wurde inzwischen geändert. Bitte neu laden.“ und lädt die Seite neu. Auch versendet wird nur der Stand, den du gerade siehst.
+
+## Gelesen
+
+Öffnet ein Mitglied das Rundschreiben im Mitgliederbereich oder in der App, zählt HUBIplan das
+als gelesen. Das **Versandprotokoll** zeigt, wie viele es so gelesen haben, und bei jeder Person
+„gelesen am“ mit Datum und Uhrzeit. Ob jemand eine E-Mail oder einen Brief gelesen hat, erfährt
+HUBIplan nicht; E-Mails enthalten dafür bewusst keine unsichtbaren Zählbilder.
 
 ## Rundschreiben zu einem Termin
 

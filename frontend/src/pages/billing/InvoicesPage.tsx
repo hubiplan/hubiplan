@@ -19,6 +19,7 @@ import { hasMembersModule } from './invoicesHelpers.ts'
 import { StatusBadge } from './StatusBadge.tsx'
 import { InvoiceDetail } from './InvoiceDetail.tsx'
 import { InvoiceForm } from './InvoiceForm.tsx'
+import { CostSplitForm } from './CostSplitForm.tsx'
 
 export function InvoicesPage() {
   const tm = useTerms()
@@ -32,7 +33,8 @@ export function InvoicesPage() {
   )
   const [search, setSearch] = useState(params.get('suche') ?? '')
   const detail = useDetailParam('rechnung')
-  const creating = detail.value === 'neu'
+  const creating = detail.value === 'neu' || detail.value === 'aufteilen'
+  const [splitDone, setSplitDone] = useState('')
   const openId = detail.value && /^\d+$/.test(detail.value) ? Number(detail.value) : null
   const [version, setVersion] = useState(0)
 
@@ -218,6 +220,15 @@ export function InvoicesPage() {
             {t('Neue Rechnung')}
           </button>
         )}
+        {s.can_edit && !creating && hasRecipients && org.type === 'club' && (
+          <button
+            type="button"
+            className="button button-ghost"
+            onClick={() => detail.open('aufteilen')}
+          >
+            {t('Kosten aufteilen')}
+          </button>
+        )}
         {/* Ohne Mitglieder und Untereinheiten gehen Rechnungen an Geschäftspartner */}
         {s.can_edit && !creating && !hasRecipients && (
           <Link
@@ -239,7 +250,19 @@ export function InvoicesPage() {
         />
       </div>
 
-      {creating && (
+      {splitDone && <Alert kind="success">{splitDone}</Alert>}
+      {detail.value === 'aufteilen' && (
+        <CostSplitForm
+          onCancel={detail.close}
+          onDone={(n) => {
+            setSplitDone(t('{n} Rechnungen angelegt.', { n }))
+            detail.close()
+            refresh()
+          }}
+        />
+      )}
+
+      {detail.value === 'neu' && (
         <InvoiceForm
           settings={s}
           invoice={null}

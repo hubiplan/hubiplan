@@ -22,6 +22,7 @@ from organizations.terms import department_terms
 from organizations.theme import effective_theme
 from tabs.services import balance as tab_balance
 from teams.matches import open_matches
+from teams.polls import open_polls
 from teams.services import teams_of
 
 from . import cancellation, services
@@ -103,10 +104,11 @@ def _teams_enabled(club, access) -> bool:
 
 
 def _teams_open(club, access) -> int:
-    """Spiele mit laufender Abfrage, auf die das Mitglied noch nicht geantwortet hat."""
+    """Spiele mit laufender Abfrage und Verfügbarkeitsabfragen, auf die das Mitglied noch nicht
+    geantwortet hat."""
     if not _teams_enabled(club, access):
         return 0
-    return len(open_matches(access.membership_id))
+    return len(open_matches(access.membership_id)) + len(open_polls(access.membership_id))
 
 
 def _tab_balance(club, access) -> str | None:

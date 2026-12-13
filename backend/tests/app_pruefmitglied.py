@@ -342,6 +342,10 @@ def fuelle(club, vorstand: Client, mitglied: Client, access) -> None:
 
         with override_settings(CELERY_TASK_ALWAYS_EAGER=True):
             sende(vorstand, "post", f"{b}circulars/{brief['id']}/send/")
+        # Das Mitglied öffnet es (Lesebestätigung)
+        eingang = sende(mitglied, "get", f"{p}circulars/") or []
+        if eingang:
+            sende(mitglied, "post", f"{p}circulars/{eingang[0]['id']}/read/", {})
     # Antrag zur kommenden Versammlung
     if arten and kommend:
         sende(
@@ -948,6 +952,31 @@ def _mannschaft(club, access) -> None:
         )
         spiel.squad_sent_at = timezone.now()
         spiel.save(update_fields=["squad_sent_at"])
+        # Laufende Verfügbarkeitsabfrage mit zwei Terminen und Antworten
+        from teams import polls
+
+        abfrage = polls.create_poll(
+            team,
+            None,
+            {
+                "title": "Hallenturnier",
+                "note": "Bitte bis Freitag antworten",
+                "deadline": f"{(heute + datetime.timedelta(days=5)).isoformat()}T20:00",
+                "options": [
+                    {"starts_at": f"{(heute + datetime.timedelta(days=10)).isoformat()}T10:00"},
+                    {
+                        "starts_at": f"{(heute + datetime.timedelta(days=17)).isoformat()}T10:00",
+                        "label": "Ausweichtermin",
+                    },
+                ],
+                "notify": False,
+            },
+        )
+        erster, zweiter = abfrage.options.order_by("starts_at")
+        polls.set_answers(
+            abfrage, andere[0].pk, {str(erster.pk): "yes", str(zweiter.pk): "no"}, by="self"
+        )
+        polls.set_answers(abfrage, access.membership_id, {str(erster.pk): "maybe"}, by="self")
 
 
 def _musik(club, access) -> None:

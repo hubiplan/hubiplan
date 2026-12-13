@@ -350,6 +350,8 @@ function SentView({
             {t('· {letter}  Briefe', { letter: counts.letter })}
             {(counts.portal ?? 0) > 0 &&
               t(' · {portal} nur im Mitgliederbereich', { portal: counts.portal })}
+            {(counts.read ?? 0) > 0 &&
+              t(' · {read} in App oder Mitgliederbereich gelesen', { read: counts.read })}
           </p>
         )}
         {retryable > 0 && (
@@ -383,6 +385,11 @@ function SentView({
                     <td>{r.channel ? channelLabel[r.channel] : '–'}</td>
                     <td>
                       {r.status_label}
+                      {r.read_at && (
+                        <div className="muted small">
+                          {t('gelesen am {x}', { x: formatDateTime(r.read_at) })}
+                        </div>
+                      )}
                       {r.error && <div className="field-error small">{r.error}</div>}
                     </td>
                   </tr>

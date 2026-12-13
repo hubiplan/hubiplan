@@ -4,7 +4,20 @@ titel: Teams
 modul: teams
 rechte: [teams.view, teams.edit]
 routen: [/mannschaften]
-stichworte: [Team, Squad, Season, Coach, Player, Shirt number, Youth, Birth year]
+stichworte:
+  [
+    Team,
+    Squad,
+    Season,
+    Coach,
+    Player,
+    Shirt number,
+    Youth,
+    Birth year,
+    Availability,
+    Poll,
+    Tournament,
+  ]
 ---
 
 Under **Teams** you keep the club's teams per season, for example “1st men” or “under-13s”. Each
@@ -77,6 +90,18 @@ children, the parents or guardians reply with their own access. Two days before 
 HUBIplan reminds every player who has not replied. In the match you see the replies with their
 notes and can enter a reply yourself, for example after a phone call. With “Minimum players”, a
 traffic light shows whether there are enough.
+
+## Ask for availability
+
+If the date is not fixed yet, for example for a tournament or a friendly, use
+**Ask for availability** under **Availability** to ask about up to ten possible dates, with a
+deadline if you like. The squad gets the poll by app or email and answers for each date with “can”, “maybe” or
+“cannot”; for children, the parents or guardians answer. For each date you see how many can make
+it, and under **Answers in detail** every single answer. **Remind** sends a message to all players
+who have not answered, at most every twelve hours.
+
+**Create match for this date** turns the best date into a match. The answers become replies to
+the match, and the poll is closed. HUBIplan deletes polls 90 days after their last date.
 
 ## Selection and line-up
 

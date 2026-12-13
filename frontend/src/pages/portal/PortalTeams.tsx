@@ -1,12 +1,13 @@
 // Meine Mannschaften im Mitgliederbereich: Mannschaften der laufenden und kommenden Saison mit
 // Trainingszeiten und Kader. Trainer, Co-Trainer und Betreuer pflegen hier den Kader.
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { portalTeamsApi } from '../../api/teams.ts'
 import type { MemberInput, PortalTeam } from '../../api/teams.ts'
 import { formatDate, useLoad } from '../../components/forms.ts'
 import { EmptyState, LoadError, Loading } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
 import { TeamMatches } from '../teams/TeamMatches.tsx'
+import { TeamPolls, type PollActions } from '../teams/TeamPolls.tsx'
 import type { MatchActions } from '../teams/matchText.ts'
 import { TeamRoster } from '../teams/TeamRoster.tsx'
 import { trainingText } from '../teams/teamText.ts'
@@ -72,6 +73,20 @@ function PortalTeamCard({
     }),
     [accessId, team.id],
   )
+  const pollActions = useMemo<PollActions>(
+    () => ({
+      list: (all) => portalTeamsApi.polls(accessId, team.id, all),
+      create: (input) => portalTeamsApi.createPoll(accessId, team.id, input),
+      update: (id, input) => portalTeamsApi.updatePoll(accessId, id, input),
+      remove: (id) => portalTeamsApi.removePoll(accessId, id),
+      answer: (id, input) => portalTeamsApi.answerPoll(accessId, id, input),
+      remind: (id) => portalTeamsApi.remindPoll(accessId, id),
+      match: (id, input) => portalTeamsApi.matchFromPoll(accessId, id, input),
+    }),
+    [accessId, team.id],
+  )
+  const [matchesKey, setMatchesKey] = useState(0)
+  const inSquad = team.members.some((m) => m.me)
   const facts = [team.league, team.age_group].filter(Boolean)
   return (
     <section className="card stack-sm">
@@ -95,9 +110,21 @@ function PortalTeamCard({
           </ul>
         </div>
       )}
+      {(team.can_manage || team.polls.length > 0) && (
+        <>
+          <h3>{t('Verfügbarkeit')}</h3>
+          <TeamPolls
+            actions={pollActions}
+            canManage={team.can_manage}
+            answering={inSquad}
+            onMatchCreated={() => setMatchesKey((k) => k + 1)}
+          />
+        </>
+      )}
       <h3>{t('Spiele')}</h3>
       <TeamMatches
         actions={matchActions}
+        reloadKey={matchesKey}
         canManage={team.can_manage}
         feed={team.feed}
         ownMembership={team.members.find((m) => m.me)?.membership}
