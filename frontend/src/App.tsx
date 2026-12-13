@@ -415,6 +415,14 @@ export default function App() {
         />
         {/* Standzugang ohne Konto (Link bzw. QR-Code für ein geliehenes Gerät) */}
         <Route
+          path="/stand/zugang"
+          element={
+            <Titled title={t('Standmodus')}>
+              <StandTokenPage />
+            </Titled>
+          }
+        />
+        <Route
           path="/stand/zugang/:token"
           element={
             <Titled title={t('Standmodus')}>

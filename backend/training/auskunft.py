@@ -60,6 +60,7 @@ def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
                     "stand": e.get_status_display(),
                     "bestaetigt_von": e.confirmed_by_name,
                     "bestaetigt_am": e.confirmed_at,
+                    "selbst_bestaetigt": e.self_confirmed,
                 }
                 for e in ShootingEntry.objects.filter(membership=membership)
             ],

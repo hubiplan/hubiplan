@@ -268,7 +268,7 @@ export function StandAccessCard({ org, comp }: { org: number; comp: CompetitionD
   const [label, setLabel] = useState('')
   const [created, setCreated] = useState<StandAccessInfo | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const link = created?.token ? `${window.location.origin}/stand/zugang/${created.token}` : ''
+  const link = created?.token ? `${window.location.origin}/stand/zugang#${created.token}` : ''
 
   async function create() {
     try {

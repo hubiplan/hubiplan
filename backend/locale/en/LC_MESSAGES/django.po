@@ -8397,6 +8397,10 @@ msgid "erlaubnisfrei"
 msgstr "licence-free"
 
 #: training
+msgid "selbst bestätigt"
+msgstr "self-confirmed"
+
+#: training
 msgid "Keine bestätigten Schießtermine im Zeitraum."
 msgstr "No confirmed shooting dates in this period."
 

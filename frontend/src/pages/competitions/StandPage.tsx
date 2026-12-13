@@ -1,6 +1,6 @@
 // Standmodus: Vollbild ohne Menü, für Tablet, Laptop und Handy am Schießstand.
 // Angemeldet über /stand/<einheit>/<wettbewerb> oder ohne Konto über einen Standzugang
-// (/stand/zugang/<schlüssel>). Der Bildschirm bleibt an, und die Seite lässt sich auch ohne
+// (/stand/zugang#<schlüssel>, ältere Links /stand/zugang/<schlüssel>). Der Bildschirm bleibt an, und die Seite lässt sich auch ohne
 // Netz neu laden (Offline-Speicher im Browser, public/sw-stand.js).
 import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -19,6 +19,7 @@ import { LiveTables } from './LiveTables.tsx'
 import { StandPanel } from './StandPanel.tsx'
 import { locale, t } from '../../i18n/index.ts'
 import { useAuth } from '../../auth/AuthContext.tsx'
+import { confirmDialog } from '../../components/dialog.ts'
 import {
   isStandNetworkError,
   loadStandCache,
@@ -70,12 +71,79 @@ export function StandPage() {
   )
 }
 
+// Der Schlüssel steht im Link hinter „#“ (geht nicht an den Server, also in kein Protokoll) oder
+// in alten Links im Pfad. Nach dem Öffnen verschwindet er aus der Adresse und dem Verlauf und
+// bleibt nur im Speicher dieses Tabs: Neuladen ohne Netz geht weiter, nach dem Schließen des
+// Browsers braucht das Gerät den QR-Code erneut (Sicherheitsprüfung 13.12.2026, M-09).
+const STAND_TOKEN = 'hubiplan.stand.zugang'
+
+function rememberedStandToken(): string {
+  try {
+    return sessionStorage.getItem(STAND_TOKEN) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+function takeStandToken(fromPath: string): string {
+  let fromHash = ''
+  try {
+    fromHash = decodeURIComponent(window.location.hash.slice(1))
+  } catch {
+    fromHash = ''
+  }
+  const token = fromHash || fromPath
+  if (!token) return rememberedStandToken()
+  try {
+    sessionStorage.setItem(STAND_TOKEN, token)
+  } catch {
+    /* Gesperrter Speicher: Der Stand läuft, nur Neuladen braucht dann den Link. */
+  }
+  // Sofort aus Adresse und Verlauf nehmen, bevor der Offline-Speicher die Seite vormerkt
+  const { pathname, hash } = window.location
+  if (hash || pathname.startsWith('/stand/zugang/')) {
+    try {
+      window.history.replaceState(window.history.state, '', '/stand/zugang')
+    } catch {
+      /* Ohne Verlauf (eingebettet): nichts zu entfernen. */
+    }
+  }
+  return token
+}
+
+/** Standzugang auf diesem Gerät beenden: Schlüssel und zwischengespeicherte Daten weg. */
+async function endStandAccess(key: string): Promise<boolean> {
+  const pending = pendingStandInputs()
+  if (
+    pending &&
+    !(await confirmDialog({
+      final: true,
+      title: t('Nicht übertragene Stand-Eingaben'),
+      message: t(
+        '{n} Stand-Eingaben sind noch nicht übertragen. Beim Beenden werden sie auf diesem Gerät gelöscht. Standzugang trotzdem beenden?',
+        { n: pending },
+      ),
+      confirmLabel: t('Beenden und verwerfen'),
+    }))
+  )
+    return false
+  try {
+    sessionStorage.removeItem(STAND_TOKEN)
+  } catch {
+    /* Speicher gesperrt. */
+  }
+  revokeStandCache(key)
+  return true
+}
+
 export function StandTokenPage() {
   useAppBridge()
-  const token = useParams().token ?? ''
+  const fromPath = useParams().token ?? ''
+  const [token, setToken] = useState(() => takeStandToken(fromPath))
   const [key, setKey] = useState<{ token: string; key: string } | null>(null)
   const [failed, setFailed] = useState(false)
   useEffect(() => {
+    if (!token) return
     let stop = false
     void standTokenKey(token)
       .then((key) => {
@@ -89,16 +157,46 @@ export function StandTokenPage() {
     }
   }, [token])
   const api = useMemo(
-    () => (key?.token === token ? tokenStandApi(token, key.key) : null),
+    () => (token && key?.token === token ? tokenStandApi(token, key.key) : null),
     [token, key],
   )
+  if (!token)
+    return (
+      <main className="stand-page">
+        <p className="alert alert-info">
+          {t(
+            'Kein Standzugang auf diesem Gerät. Bitte den QR-Code des Standzugangs erneut scannen.',
+          )}
+        </p>
+      </main>
+    )
   if (failed)
     return (
       <p className="alert alert-error">
         {t('Der sichere Stand-Speicher ist in diesem Browser nicht verfügbar.')}
       </p>
     )
-  return api ? <StandShell key={api.key} api={api} exit={null} /> : <Loading />
+  return api ? (
+    <StandShell
+      key={api.key}
+      api={api}
+      exit={
+        <button
+          type="button"
+          className="button button-ghost"
+          onClick={() =>
+            void endStandAccess(api.key).then((done) => {
+              if (done) setToken('')
+            })
+          }
+        >
+          {t('Standzugang beenden')}
+        </button>
+      }
+    />
+  ) : (
+    <Loading />
+  )
 }
 
 function StandShell({ api, exit, org }: { api: StandApi; exit: ReactNode; org?: number }) {

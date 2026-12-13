@@ -13,6 +13,8 @@ Here you set up your own shooting competitions with individual and team scoring,
 
 Stand mode stores private data for the verified account or complete stand credential, for at most twelve hours and never beyond the credential's expiry. Without reception, the same stand remains available in the same browser tab. An explicit server access denial ends offline access. Signing out or switching accounts removes this browser's stand cache. Send outstanding entries before signing out; signing out asks before discarding them. Revoked or expired access also removes unsent entries. The old cache without account binding is removed on first opening this version; a notice appears if it contained unsent entries. Browser storage does not replace a backup.
 
+With stand access by link or QR code, the page removes the credential from the address and history right after opening and keeps it only in the open tab. Reloading still works, even offline; after closing the browser, the device needs the QR code again. **End stand access** at the top of stand mode removes the credential and the stand cache from this device, for example before you return a borrowed tablet. To block an access for all devices, end it in the competition setup.
+
 In the live camera, the dashed circle shows where the outermost ring of the target should be; if the target has a black aiming area, a solid circle also shows where the black should be. On the card with five target faces (four corners and centre), the camera looks for all five and draws the circles around the ones it finds; it takes the picture once all five are straight, steady and fully in view. It does not need fixed card dimensions for this. This works the same in the browser and in the app.
 
 ## Setup

@@ -34,6 +34,7 @@ from rest_framework.exceptions import ValidationError
 from audit.log import diff, record, snapshot
 from circulars.recipients import club_base
 from core.tenancy import rls_bypass
+from memberaccess.models import PortalAccess
 from members.models import Membership
 from members.personsearch import ordered
 from pinboard.services import author_name
@@ -391,7 +392,11 @@ def _shooting_from(session: TrainingSession, att: Attendance, user) -> None:
         return
     # Per QR-Code eingecheckt: nur gemeldet, die Aufsicht bestätigt. Ein abfotografierter Code
     # ist kein Nachweis nach § 14 WaffG (Sicherheitsprüfung 29.11.2026, M-15)
-    if att.source == Attendance.Source.CODE:
+    # Eigene Teilnahme der Aufsicht: nur gemeldet, eine zweite Person bestätigt (Vier-Augen-
+    # Prinzip, Sicherheitsprüfung 13.12.2026)
+    if att.source == Attendance.Source.CODE or is_own(
+        user, att.membership_id, session.organization
+    ):
         ShootingEntry.objects.create(
             **_shooting_fields(session, att), status=ShootingEntry.Status.REPORTED
         )
@@ -421,13 +426,29 @@ def _shooting_fields(session: TrainingSession, att: Attendance) -> dict:
     )
 
 
+def is_own(user, membership_id, org) -> bool:
+    """Gehört die Mitgliedschaft zum Konto (über den Mitgliederzugang)?"""
+    if not getattr(user, "is_authenticated", False) or not membership_id:
+        return False
+    return PortalAccess.objects.filter(
+        user=user, organization=org, membership_id=membership_id, contact_person__isnull=True
+    ).exists()
+
+
 def confirm_shooting(session: TrainingSession, user, membership_id=None) -> int:
-    """Gemeldete Schießbuch-Einträge aus diesem Training bestätigen (alle oder eines Mitglieds)."""
+    """Gemeldete Schießbuch-Einträge aus diesem Training bestätigen (alle oder eines Mitglieds).
+    „Alle“ lässt die eigene Teilnahme aus: Die bestätigt eine zweite Person oder man selbst
+    ausdrücklich einzeln (Vier-Augen-Prinzip, Sicherheitsprüfung 13.12.2026)."""
     entries = ShootingEntry.objects.filter(
         attendance__session=session, status=ShootingEntry.Status.REPORTED
     ).select_for_update()
     if membership_id is not None:
         entries = entries.filter(membership_id=membership_id)
+    else:
+        own = PortalAccess.objects.filter(
+            user=user, organization=session.organization, contact_person__isnull=True
+        ).values_list("membership_id", flat=True)
+        entries = entries.exclude(membership_id__in=list(own))
     done = 0
     for entry in entries:
         decide_entry(entry, user, True)
@@ -468,6 +489,7 @@ def sync_shooting(session: TrainingSession, user) -> None:
             entry.confirmed_by = None
             entry.confirmed_by_name = ""
             entry.confirmed_at = None
+            entry.self_confirmed = False
         entry.save()
         record(org, user, "update", entry, diff(before, snapshot(entry)))
     for att in session.attendances.filter(shooting__isnull=True):
@@ -618,6 +640,7 @@ def entry_data(entry: ShootingEntry) -> dict:
         "from_training": entry.attendance_id is not None,
         "confirmed_by": entry.confirmed_by_name,
         "confirmed_at": entry.confirmed_at,
+        "self_confirmed": entry.self_confirmed,
     }
 
 
@@ -627,6 +650,10 @@ def add_entry(org, membership, user, data, *, by_member: bool) -> ShootingEntry:
     if by_member:
         entry.status = ShootingEntry.Status.REPORTED
         entry.source = ShootingEntry.Source.MEMBER
+    elif is_own(user, membership.pk, org):
+        # Für sich selbst eingetragen: nur gemeldet, eine zweite Person bestätigt
+        entry.status = ShootingEntry.Status.REPORTED
+        entry.source = ShootingEntry.Source.BOARD
     else:
         entry.status = ShootingEntry.Status.CONFIRMED
         entry.source = ShootingEntry.Source.BOARD
@@ -659,6 +686,7 @@ def decide_entry(entry: ShootingEntry, user, confirm: bool) -> ShootingEntry:
     entry.confirmed_by = user
     entry.confirmed_by_name = user_name(user, entry.organization)
     entry.confirmed_at = timezone.now()
+    entry.self_confirmed = confirm and is_own(user, entry.membership_id, entry.organization)
     entry.save()
     record(entry.organization, user, "update", entry, diff(before, snapshot(entry)))
     return entry

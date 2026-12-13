@@ -448,7 +448,9 @@ function SessionView({
                 r.in_group && !r.present
                   ? t('aus der Gruppe')
                   : r.shooting_open
-                    ? t('per QR-Code, Schießbuch noch nicht bestätigt')
+                    ? r.source === 'code'
+                      ? t('per QR-Code, Schießbuch noch nicht bestätigt')
+                      : t('Schießbuch noch nicht bestätigt')
                     : r.source === 'code'
                       ? t('per QR-Code')
                       : r.shooting

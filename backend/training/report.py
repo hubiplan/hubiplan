@@ -89,6 +89,8 @@ def proof_pdf(org, membership, start, end, wclass: str = "") -> bytes:
             kind.append(_("Training"))
         if not e.permit_required:
             kind.append(_("erlaubnisfrei"))
+        if e.self_confirmed:
+            kind.append(_("selbst bestätigt"))
         rows.append(
             [
                 Paragraph(str(i), n),
