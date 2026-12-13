@@ -259,3 +259,10 @@ def test_nullbyte_im_rundschreiben():
 
     assert "<a" not in inline_html("Text \x000\x00 und mehr")
     assert inline_html("[Seite](https://example.org) \x000\x00").count("<a ") == 1
+
+
+def test_versammlung_meldet_sich_fuer_terminaenderungen_an():
+    # Fehlte die Anmeldung, fiele die Sperre nach der Freigabe und H-03 still weg
+    from events import anschluesse
+
+    assert set(anschluesse._on_changing) == {"meetings"}

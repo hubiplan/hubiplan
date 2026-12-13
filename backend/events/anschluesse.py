@@ -26,6 +26,9 @@ _on_moved: dict[str, Callable[[Any, Any], None]] = {}
 _on_cancelled: dict[str, Callable[[Any, Any], None]] = {}
 # Nach einer Absage, die eine Zusage zurücknimmt: ``declined(event_id, membership_id)``
 _on_declined: dict[str, Callable[[int, int], None]] = {}
+# Vor einer Änderung am Termin: ``changing(event)`` darf die Änderung mit einem Fehler
+# verbieten oder liefert, was danach mit ``(event, user)`` laufen soll (``None`` = nichts)
+_on_changing: dict[str, Callable[[Any], Callable[[Any, Any], None] | None]] = {}
 # Angaben nur für Bearbeitende (Rundschreiben zum Termin): ``part(event, viewer) -> dict``
 _editor_parts: dict[str, Callable[[Any, Any], dict]] = {}
 # Ferne Einheit darüber (Verbund), deren übermittelte Termine mit angezeigt werden
@@ -58,6 +61,12 @@ def register_on_moved(name: str, hook: Callable[[Any, Any], None]) -> None:
 
 def register_on_cancelled(name: str, hook: Callable[[Any, Any], None]) -> None:
     _on_cancelled[name] = hook
+
+
+def register_on_changing(
+    name: str, hook: Callable[[Any], Callable[[Any, Any], None] | None]
+) -> None:
+    _on_changing[name] = hook
 
 
 def register_on_declined(name: str, hook: Callable[[int, int], None]) -> None:
@@ -102,6 +111,16 @@ def moved(user, event) -> None:
 
 def cancelled(event, user) -> None:
     for hook in _on_cancelled.values():
+        hook(event, user)
+
+
+def changing(event) -> list[Callable[[Any, Any], None]]:
+    """Vor dem Speichern aufrufen; das Ergebnis nach dem Speichern an ``changed`` geben."""
+    return [after for hook in _on_changing.values() if (after := hook(event)) is not None]
+
+
+def changed(after: list[Callable[[Any, Any], None]], event, user) -> None:
+    for hook in after:
         hook(event, user)
 
 

@@ -25,6 +25,7 @@ from django.utils import timezone
 from django.utils.translation import gettext
 
 from access.modules import module_on
+from audit.log import record
 from finance import belegerkennung
 
 from .models import (
@@ -618,8 +619,6 @@ def change_department(claim: ExpenseClaim, unit, user) -> None:
     """Untereinheit in der Prüfung ändern (Kasse). Bestätigt hat die bisherige Untereinheit: Die
     Bestätigung gilt nicht mehr, die neue muss selbst bestätigen (Sicherheitsprüfung 13.12.2026,
     H-02). Nach der Freigabe nur noch, wenn keine Bestätigung daran hängt oder nötig wird."""
-    from audit.log import record
-
     old = claim.department
     confirmed = claim.confirmed_at is not None
     claim.department = unit
@@ -964,7 +963,6 @@ def pay(
     if head is not None:
         text += f" ({head.display_number})"
     log(claim, ExpenseEvent.Kind.PAID, user, text)
-    from audit.log import record
 
     record(org, user, "update", claim, {"Auslage ausgezahlt": [claim.number, text]})
     transaction.on_commit(lambda: _notify(claim.pk, "paid"))

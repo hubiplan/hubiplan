@@ -31,6 +31,7 @@ from qualifications.models import Qualification
 from . import refs
 from . import scopes as sc
 from .auth import Problem
+from .grenzen import adult
 from .models import ApiAccess, ReadLog
 from .scopes import FIELD_CONTACT, FIELD_MEMBERSHIP, FIELD_UNITS
 from .views import (
@@ -42,8 +43,6 @@ from .views import (
     _moment,
     _page,
 )
-
-ADULT = 18
 
 UNIT = OpenApiParameter(
     "unit", OpenApiTypes.UUID, description="nur diese Untereinheit und die darunter"
@@ -73,10 +72,6 @@ def log_read(access: ApiAccess, scope: str, count: int) -> None:
         ReadLog.objects.create(
             organization=access.organization, access=access, scope=scope, count=count
         )
-
-
-def _age(birth: datetime.date, on: datetime.date) -> int:
-    return on.year - birth.year - ((on.month, on.day) < (birth.month, birth.day))
 
 
 def _current(periods, on: datetime.date):
@@ -155,10 +150,7 @@ class PersonalView(PartnerView):
 
     @staticmethod
     def _adult(person, on: datetime.date) -> bool:
-        if person.is_organization:
-            return True
-        # Ohne Geburtsdatum lässt sich die Volljährigkeit nicht belegen: nicht herausgeben
-        return bool(person.birth_date) and _age(person.birth_date, on) >= ADULT
+        return adult(person, on)
 
     def visible_persons(self, request) -> dict[int, object]:
         """Person → Mitgliedschaft, für Ehrungen und Qualifikationen."""

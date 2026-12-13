@@ -31,7 +31,7 @@ from core.einzeln import lock
 from core.tenancy import rls_bypass
 from organizations.tree import subtree_ids
 
-from . import refs
+from . import grenzen, refs
 from . import scopes as sc
 from .models import HOOK_KEEP, HOOK_PAUSE_AFTER, ApiAccess, WebhookDelivery
 
@@ -217,35 +217,11 @@ def _object_ref(access, event, kind, object_id, visibility, department_id) -> st
 
 
 def _member_in_limits(access, event: str, membership_id) -> bool:
-    """Grenzen des Zugangs wie beim Abruf (``personal.PersonalView.memberships``): Mit „nur
-    Volljährige“ oder „nur aktuelle Mitglieder“ verraten auch Nachrichten nichts über andere
-    (Sicherheitsprüfung 13.12.2026, L-1). Austritt: nur, wer dem Zugang schon bekannt ist."""
-    from django.db.models import Q
-
-    from members.models import Membership
-
-    from .personal import PersonalView
-
-    if not (access.adults_only or access.only_active):
-        return True
-    m = (
-        Membership.objects.filter(pk=membership_id, purged_at__isnull=True)
-        .select_related("person")
-        .first()
-    )
-    if m is None:
-        return False
-    on = timezone.localdate()
-    if access.adults_only and not PersonalView._adult(m.person, on):
-        return False
-    if access.only_active:
-        if event == MEMBER_LEFT:
-            return bool(refs.existing(access.organization, refs.MEMBER, membership_id))
-        current = m.periods.filter(
-            Q(entry_date__lte=on) & (Q(exit_date__isnull=True) | Q(exit_date__gte=on))
-        )
-        return current.exists()
-    return True
+    """Grenzen des Zugangs wie beim Abruf: Mit „nur Volljährige“ oder „nur aktuelle Mitglieder“
+    verraten auch Nachrichten nichts über andere (Sicherheitsprüfung 13.12.2026, L-1)."""
+    left = event == MEMBER_LEFT
+    known = left and bool(refs.existing(access.organization, refs.MEMBER, membership_id))
+    return grenzen.member_in_limits(access, membership_id, left=left, known=known)
 
 
 def _add(access, event: str, ref: str, occurred) -> None:

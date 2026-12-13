@@ -5,6 +5,8 @@ from __future__ import annotations
 from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 
+from audit.log import snapshot
+
 MAX_AGENDA = 60
 
 
@@ -18,8 +20,6 @@ EVENT_FIELDS = ("title", "starts_at", "ends_at", "location", "address")
 
 
 def event_snapshot(event) -> dict:
-    from audit.log import snapshot
-
     names = {str(event._meta.get_field(f).verbose_name) for f in EVENT_FIELDS}
     return {f"Termin: {k}": v for k, v in snapshot(event).items() if k in names}
 
