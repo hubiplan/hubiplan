@@ -284,6 +284,11 @@ class _EventDetail(APIView):
         before = snapshot(event)
         tracked = {f: getattr(event, f) for f in TRACKED}
         was_cancelled, old_start = event.is_cancelled, event.starts_at
+        in_minutes = {}
+        if meeting is not None and meeting.status == meeting.Status.MINUTES:
+            from meetings.changes import event_snapshot
+
+            in_minutes = event_snapshot(event)
         department = self.chosen_unit(request.data, event.department)
         data = EventWriteSerializer(
             event,
@@ -319,6 +324,18 @@ class _EventDetail(APIView):
             removed = recurrence.shift_exceptions(event, old_start)
         changes = diff(before, snapshot(event))
         changes.pop("changed_at", None)
+        if in_minutes:
+            from meetings.changes import event_snapshot, unconfirm
+
+            moved_minutes = diff(in_minutes, event_snapshot(event))
+            if moved_minutes:
+                # Titel, Zeit und Ort stehen im Protokoll: Bestätigt war der alte Stand
+                # (Sicherheitsprüfung 13.12.2026, H-03)
+                meeting = type(meeting).objects.select_for_update().get(pk=meeting.pk)
+                unconfirm(meeting)
+                meeting.version += 1
+                meeting.save()
+                self.audit("update", meeting, moved_minutes)
         if removed:
             changes["Abweichungen"] = [
                 None,

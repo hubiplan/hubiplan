@@ -217,7 +217,9 @@ class DetailView(ExpenseMixin, APIView):
             services.set_categories(claim, categories)
             if "department" in request.data:
                 with drf_errors():
-                    claim.department = services._department(self.org, request.data["department"])
+                    unit = services._department(self.org, request.data["department"])
+                    if unit != claim.department:
+                        services.change_department(claim, unit, request.user)
             if "project" in request.data:
                 with drf_errors():
                     claim.project = services._project(self.org, request.data["project"])

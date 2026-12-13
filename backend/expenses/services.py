@@ -600,11 +600,47 @@ def ask(claim: ExpenseClaim, user, text: str, version=None) -> ExpenseClaim:
     claim.status = S.QUESTION
     claim.approved_by = None
     claim.approved_at = None
+    # Mit der Rückfrage lässt sich alles ändern (Beträge, Zweck, Empfänger, Untereinheit): Die
+    # sachliche Bestätigung und ein gekürzter Betrag galten dem alten Stand (Sicherheitsprüfung
+    # 13.12.2026, H-02 und M-04)
+    claim.confirmed_by = None
+    claim.confirmed_at = None
+    claim.approved_amount = None
+    claim.reduce_reason = ""
     claim.version += 1
     claim.save()
     log(claim, ExpenseEvent.Kind.QUESTION, user, text)
     transaction.on_commit(lambda: _notify(claim.pk, "question"))
     return claim
+
+
+def change_department(claim: ExpenseClaim, unit, user) -> None:
+    """Untereinheit in der Prüfung ändern (Kasse). Bestätigt hat die bisherige Untereinheit: Die
+    Bestätigung gilt nicht mehr, die neue muss selbst bestätigen (Sicherheitsprüfung 13.12.2026,
+    H-02). Nach der Freigabe nur noch, wenn keine Bestätigung daran hängt oder nötig wird."""
+    from audit.log import record
+
+    old = claim.department
+    confirmed = claim.confirmed_at is not None
+    claim.department = unit
+    if claim.status == S.APPROVED and (confirmed or confirm_unit(claim) is not None):
+        # Nach der Freigabe ließe sich eine nötige Bestätigung nicht mehr nachholen
+        claim.department = old
+        raise ValidationError(
+            {
+                "department": gettext(
+                    "An dieser Auslage hängt eine sachliche Bestätigung. Bitte Rückfrage stellen."
+                )
+            }
+        )
+    changes = {"Untereinheit": [old.name if old else None, unit.name if unit else None]}
+    if confirmed:
+        claim.confirmed_by = None
+        claim.confirmed_at = None
+        if claim.status == S.CONFIRMED:
+            claim.status = S.SUBMITTED
+        changes["sachlich bestätigt"] = ["ja", "nein"]
+    record(claim.organization, user, "update", claim, changes)
 
 
 @transaction.atomic
@@ -663,6 +699,10 @@ def approve(
         elif not claim.approved_by_id:
             claim.approved_amount = None
             claim.reduce_reason = ""
+    if claim.payout_amount > claim.total:
+        raise ValidationError(
+            gettext("Der freigegebene Betrag ist höher als die Summe. Bitte Rückfrage stellen.")
+        )
     own = is_own(claim, user)
     now = timezone.now()
     if own:
@@ -814,6 +854,10 @@ def pay(
     org = claim.organization
     if claim.status != S.APPROVED:
         raise ValidationError(gettext("Nur freigegebene Auslagen lassen sich auszahlen."))
+    if claim.payout_amount > claim.total:
+        raise ValidationError(
+            gettext("Der freigegebene Betrag ist höher als die Summe. Bitte Rückfrage stellen.")
+        )
     if transfer is None and claim.transfers.filter(released=False).exists():
         raise ValidationError(gettext("Die Auslage steckt in einer Sammelüberweisung."))
     if account is None or account.organization_id != org.pk or not account.is_active:

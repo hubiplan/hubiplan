@@ -7,7 +7,7 @@
 # Aufgebaut nach den Standardvorlagen von HestiaCP 1.9.4                  #
 # (nginx-Vorlagen, github.com/hestiacp/hestiacp, Commit aae8b2b),         #
 # GPL-3.0; von Ralf Philipsen geändert für HUBIplan ab Oktober 2026,      #
-# letzte Änderung 2026-11-12 (bei jeder Änderung anpassen, GPL § 5a).     #
+# letzte Änderung 2026-12-13 (bei jeder Änderung anpassen, GPL § 5a).     #
 # Diese Datei steht daher unter der GPL-3.0; Volltext in                  #
 # LICENSE-GPL-3.0.txt daneben, Einordnung in docs/lizenzen.md.            #
 #=========================================================================#
@@ -42,6 +42,24 @@ server {
 		# Antwortet Caddy nicht (z. B. beim Ausrollen), statt „502 Bad Gateway“ eine
 		# freundliche Seite, die sich selbst neu lädt. Fehlerantworten von Caddy selbst
 		# bleiben unverändert (kein proxy_intercept_errors).
+		error_page 502 504 =503 @aktualisierung;
+	}
+
+	# Standzugang: Der Schlüssel steht im Pfad (Link und QR-Code am Stand-Tablet). Diese
+	# Aufrufe nicht ins Zugriffsprotokoll schreiben (Sicherheitsprüfung 13.12.2026, M-09);
+	# sonst wie oben.
+	location ~ ^/(api/public/stand|stand/zugang)/ {
+		access_log off;
+		proxy_pass http://127.0.0.1:8110;
+		proxy_http_version 1.1;
+		proxy_set_header Host $host;
+		proxy_set_header X-Real-IP $remote_addr;
+		proxy_set_header X-Forwarded-For $remote_addr;
+		proxy_set_header X-Forwarded-Proto https;
+		include /etc/nginx/hubiplan/proxy-geheim*.inc;
+		proxy_read_timeout 300s;
+		proxy_send_timeout 300s;
+		proxy_request_buffering off;
 		error_page 502 504 =503 @aktualisierung;
 	}
 

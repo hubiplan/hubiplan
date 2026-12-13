@@ -19,7 +19,8 @@ Neue Umfrage: **Neue Umfrage** bietet Vorlagen an: **Termin finden**, **Essenswa
 bis zu 10 Fragen. Fragearten sind Einfach- und Mehrfachauswahl, Ja / Nein / Enthaltung,
 Terminfindung (Ja, Nein und auf Wunsch Vielleicht je Vorschlag), Mengenauswahl (etwa 2× Schnitzel,
 1× vegetarisch) und Freitext bis 500 Zeichen. Antworten können eine Platzzahl haben; ist sie
-erreicht, kann niemand mehr diese Antwort wählen.
+erreicht, kann niemand mehr diese Antwort wählen. Anonyme Umfragen haben keine Platzzahl, denn
+„ausgebucht“ verriete, wie viele schon gewählt haben.
 
 Wer wird gefragt: alle Mitglieder des Vereins oder der Untereinheit, eingeschränkt nach
 Untereinheiten, Mitgliedsarten oder nur der Vorstand, oder ausgewählte Personen. Eine Umfrage zu

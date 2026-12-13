@@ -68,7 +68,7 @@ neu_wurzel() {
     mkdir -p "$W/bin" "$W/root/.config/restic" "$W/var/log" "$W/var/lib" "$W/run" \
         "$W/opt/hubiplan-backups" "$W/opt/hubiplan" "$W/etc/cron.d"
     echo nur-test > "$W/root/.config/restic/hubiplan.pass"
-    echo "TEST=1" > "$W/opt/hubiplan/.env"
+    printf 'TEST=1\nBACKUP_PUBLIC_KEY=age1beispiel\n' > "$W/opt/hubiplan/.env"
     TZ=Europe/Berlin date +%F > "$W/opt/hubiplan-backups/.last-run"
     echo daten > "$W/opt/hubiplan-backups/db_2026-11-01_031500.sql.gz.age"
     echo pruef > "$W/opt/hubiplan-backups/db_2026-11-01_031500.sql.gz.age.hmac"
@@ -130,6 +130,14 @@ neu_wurzel
 konf RESTIC_AUFBEWAHRUNG=an
 restic_lauf FAKE_TAG=15 || fail "an: Rückgabewert $?"
 grep -q '^forget .*--prune' "$W/restic.aufrufe" || fail "an: ohne forget/prune"
+
+# Ohne öffentlichen Backup-Schlüssel: Warnung, die .env geht trotzdem mit (M-10, 13.12.2026)
+neu_wurzel
+echo "TEST=1" > "$W/opt/hubiplan/.env"
+restic_lauf FAKE_TAG=02 || fail "ohne age: Rückgabewert $?"
+grep -q 'WARNUNG: kein BACKUP_PUBLIC_KEY' "$LOGD" || fail "ohne age: keine Warnung"
+grep -q 'opt/hubiplan/.env' "$W/restic.aufrufe" || fail "ohne age: .env nicht gesichert"
+echo "Zweitort: ohne BACKUP_PUBLIC_KEY Warnung, .env bleibt in der Kopie"
 
 # „aus“: nie forget/prune, dafür Speicherstand; Monatserster mit check, Probe und Mail
 neu_wurzel

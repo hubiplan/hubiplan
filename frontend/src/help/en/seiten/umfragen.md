@@ -18,7 +18,8 @@ New survey: **New survey** offers templates: **Find a date**, **Meal choice**,
 to 10 questions. Question types are single and multiple choice, yes / no / abstain, date finder
 (yes, no and optionally maybe per option), quantities (such as 2× schnitzel, 1× vegetarian) and
 free text up to 500 characters. Answers can have a number of places; once it is reached, nobody
-can choose that answer any more.
+can choose that answer any more. Anonymous surveys have no number of places, because “fully
+booked” would reveal how many have already chosen it.
 
 Who is asked: all members of the club or subunit, limited by subunits, membership types or the
 board only, or selected people. A survey for an event asks everyone invited or only those who

@@ -316,17 +316,12 @@ def apply(view, survey: Survey, data: dict, *, creating: bool) -> None:
     if "persons" in data:
         survey.persons = check_persons(view, data["persons"])
     if "names" in data and data["names"] != survey.names:
-        if (
-            started
-            and services.participants(survey)
-            and not services.stricter(survey.names, data["names"], services.NAMES_ORDER)
-        ):
+        # Schon ab dem Start, nicht erst ab der ersten Antwort: Die Einladung hat „anonym“
+        # versprochen, und wer die Seite offen hat, antwortet im Vertrauen darauf
+        # (Sicherheitsprüfung 13.12.2026, M-05)
+        if started and not services.stricter(survey.names, data["names"], services.NAMES_ORDER):
             raise ValidationError(
-                {
-                    "names": _(
-                        "Nach der ersten Antwort lassen sich Namen nur noch strenger schützen."
-                    )
-                }
+                {"names": _("Nach dem Start lassen sich Namen nur noch strenger schützen.")}
             )
         survey.names = data["names"]
         if survey.anonymous and started and survey.pk:
@@ -334,6 +329,8 @@ def apply(view, survey: Survey, data: dict, *, creating: bool) -> None:
             # Person und werden neu gemischt, sonst bliebe die Zuordnung in der Datenbank
             Survey.objects.select_for_update().filter(pk=survey.pk).first()
             SurveyAnswer.objects.filter(survey=survey).update(participation=None)
+            # Der Zeitpunkt der Antwort verriete sonst über die Reihenfolge, wer wie stimmte
+            SurveyParticipation.objects.filter(survey=survey).update(answered_at=None)
             services.mix_answers(survey)
     if "results" in data and data["results"] != survey.results:
         # Gesamtaudit 15.11., UM-1: Wer unter „nur die Verwaltung sieht das Ergebnis“
@@ -369,6 +366,20 @@ def apply(view, survey: Survey, data: dict, *, creating: bool) -> None:
         and not survey.event_id
     ):
         raise ValidationError({"audience": _("Bitte einen Termin wählen.")})
+    if survey.anonymous and _with_capacity(survey, data):
+        # Begrenzte Plätze zeigen beim Antworten, wie viele schon gewählt haben („ausgebucht“),
+        # auch wenn das Ergebnis verborgen ist (M-05)
+        raise ValidationError({"names": _("Anonyme Umfragen haben keine begrenzten Plätze.")})
+
+
+def _with_capacity(survey: Survey, data: dict) -> bool:
+    if "questions" in data:
+        return any(
+            o.get("capacity") for q in data["questions"] or [] for o in (q.get("options") or [])
+        )
+    if survey.pk is None:
+        return False
+    return SurveyOption.objects.filter(question__survey=survey, capacity__gt=0).exists()
 
 
 class ListView(Base):

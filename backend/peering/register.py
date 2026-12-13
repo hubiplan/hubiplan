@@ -142,13 +142,35 @@ def number_for(membership) -> RemoteMember | None:
     )
 
 
+def _named_up(coupling: Coupling) -> bool:
+    """Unten: Meldet diese Seite der aktiven Kopplung namentlich nach oben? Nur dann gibt es
+    Mitglieder, zu denen oben Nummern oder Korrekturen kommen dürfen (Sicherheitsprüfung
+    13.12.2026, M-03)."""
+    return (
+        coupling.direction == Coupling.Direction.PARENT
+        and coupling.state == Coupling.State.ACTIVE
+        and coupling.level("members") == "b"
+    )
+
+
+def _reported_ids(coupling: Coupling) -> set[int]:
+    """Mitgliedschaften, die über diese Kopplung gemeldet werden (wie ``build_rows``)."""
+    club = coupling.local_unit
+    with tenant_context(club.pk):
+        return set(
+            Membership.objects.filter(
+                organization=club, type_assignments__member_type__reported=True
+            )
+            .values_list("pk", flat=True)
+            .distinct()
+        )
+
+
 def receive_numbers(coupling: Coupling, data: dict) -> None:
 
-    if coupling.direction != Coupling.Direction.PARENT:
+    if not _named_up(coupling):
         return
-    own = set(
-        Membership.objects.filter(organization=coupling.local_unit).values_list("pk", flat=True)
-    )
+    own = _reported_ids(coupling)
     numbers = data.get("numbers")
     if not isinstance(numbers, dict):
         return
@@ -735,10 +757,12 @@ def suggest(rm: RemoteMember, values: dict, message: str, user) -> None:
 def receive_suggestion(coupling: Coupling, data: dict) -> int:
     """Unten: Vorschlag als Datenänderung anlegen; der Verein übernimmt oder lehnt ab."""
 
-    if coupling.direction != Coupling.Direction.PARENT:
+    if not _named_up(coupling):
         return 0
     uid = str(data.get("uid") or "")[:40]
     if not uid.startswith("m") or not uid[1:].isdigit():
+        return 0
+    if int(uid[1:]) not in _reported_ids(coupling):
         return 0
     membership = Membership.objects.filter(
         organization=coupling.local_unit, pk=int(uid[1:])

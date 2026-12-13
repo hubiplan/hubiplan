@@ -151,6 +151,13 @@ def _receive_request_above(coupling: Coupling, data: dict) -> None:
 
     from . import register, services
 
+    # Wer nach einer Person fragt, meldet selbst namentlich, und diese Seite hat der
+    # namentlichen Meldung zugestimmt; sonst würde die Anfrage zur Auskunft über Personen in
+    # anderen Vereinen (Sicherheitsprüfung 13.12.2026, M-02, wie ``register.answer_query``)
+    if coupling.remote_level("members") != "b" or services.accepted(coupling).get("members") != "b":
+        raise ValidationError(
+            gettext("Wechselanfragen gibt es nur mit namentlicher Mitgliedermeldung.")
+        )
     tid = str(data.get("tid") or "")
     if RemoteTransfer.objects.filter(coupling=coupling, tid=tid).exists():
         return

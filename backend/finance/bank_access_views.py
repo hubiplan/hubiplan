@@ -323,5 +323,8 @@ class BankTaskViewSet(FinanceMixin, mixins.ListModelMixin, viewsets.GenericViewS
             raise serializers.ValidationError(
                 gettext("Diesen Vorgang hat eine andere Person begonnen.")
             )
-        bank_fetch.cancel(task)
+        try:
+            bank_fetch.cancel(task)
+        except BankError as exc:
+            raise BankProblem(exc) from exc
         return Response(status=status.HTTP_204_NO_CONTENT)

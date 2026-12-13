@@ -338,6 +338,12 @@ def clean_lines(campaign: OrderCampaign, rows) -> list[tuple[OrderArticle, str, 
             variant = ""
         key = (article.pk, variant)
         merged[key] = merged.get(key, 0) + quantity
+        # Auch zusammengezählt: doppelte Zeilen umgehen die Grenze nicht (Sicherheitsprüfung
+        # 13.12.2026, L-6)
+        if merged[key] > MAX_QUANTITY:
+            raise ValidationError(
+                {"lines": _("Bitte eine Menge von 1 bis {n} angeben.").format(n=MAX_QUANTITY)}
+            )
     out = []
     for (article_id, variant), quantity in merged.items():
         out.append((articles[article_id], variant, quantity))

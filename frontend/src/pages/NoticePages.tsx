@@ -1,6 +1,6 @@
 // Verständliche Hinweise statt stiller Umleitung auf die Startseite.
 import { Link } from 'react-router-dom'
-import { displayName } from '../api/orgs.ts'
+import { displayName, rolePreviewApi } from '../api/orgs.ts'
 import type { OrgSummary } from '../api/orgs.ts'
 import { useOrg } from '../org/OrgContext.tsx'
 import { usePageTitle } from '../components/pageTitle.ts'
@@ -27,7 +27,21 @@ export function NoAccessPage({
 }) {
   usePageTitle(embedded ? null : t('Kein Zugriff'))
   const Heading = embedded ? 'h2' : 'h1'
-  const { active, activeDept, activePortal, orgs, departments, select } = useOrg()
+  const { active, activeDept, activePortal, orgs, departments, select, refresh } = useOrg()
+  // Wie beim Wechsel oben rechts: Die Ansicht als Rolle gilt nur in ihrer Einheit
+  // (Sicherheitsprüfung 13.12.2026, L-11)
+  const switchTo = async (key: string) => {
+    const previewOrg = orgs.find((o) => o.role_preview?.active)
+    if (previewOrg && key !== String(previewOrg.id)) {
+      try {
+        await rolePreviewApi.stop(previewOrg.id)
+        await refresh()
+      } catch {
+        // Ohne Antwort bleibt die Ansicht bestehen; der Hinweis zeigt sie weiter
+      }
+    }
+    select(key)
+  }
   const targets: { key: string; name: string }[] = !need
     ? []
     : need.kind === 'dept'
@@ -66,7 +80,7 @@ export function NoAccessPage({
             key={x.key}
             type="button"
             className={i === 0 ? 'button button-primary' : 'button'}
-            onClick={() => select(x.key)}
+            onClick={() => void switchTo(x.key)}
           >
             {t('Weiter in {x}', { x: x.name })}
           </button>

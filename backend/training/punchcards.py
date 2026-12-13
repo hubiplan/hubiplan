@@ -428,11 +428,20 @@ def stamp_attendance(att: Attendance, user) -> Stamp | None:
     session = att.session
     if session.cancelled or not enabled(session.organization):
         return None
-    card = card_for(att.membership_id, session)
-    if card is None:
-        return None
     try:
         with transaction.atomic():
+            # Karten des Mitglieds sperren und erst dann das Guthaben zählen: Sonst stempeln
+            # zwei gleichzeitige Einträge dieselbe letzte Einheit (Sicherheitsprüfung
+            # 13.12.2026, L-5; wie StampView)
+            list(
+                PunchCard.objects.select_for_update()
+                .filter(organization_id=session.organization_id, membership_id=att.membership_id)
+                .order_by("pk")
+                .values_list("pk", flat=True)
+            )
+            card = card_for(att.membership_id, session)
+            if card is None:
+                return None
             stamp = Stamp.objects.create(
                 organization=session.organization,
                 card=card,
