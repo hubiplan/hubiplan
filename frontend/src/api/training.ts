@@ -201,6 +201,8 @@ export interface ShootingEntry {
   from_training: boolean
   confirmed_by: string
   confirmed_at: string | null
+  /** Eigene Teilnahme selbst bestätigt (keine zweite Aufsicht) */
+  self_confirmed?: boolean
   /** Nur in der Liste gemeldeter Einträge */
   name?: string
 }

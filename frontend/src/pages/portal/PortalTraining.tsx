@@ -193,6 +193,7 @@ function Shooting({
                 {formatDate(e.date)}: <strong>{e.discipline}</strong>
                 <span className="muted small"> · {entryDetails(e)}</span>
                 <span className="badge">{e.status_label}</span>
+                {e.self_confirmed && <span className="badge">{t('selbst bestätigt')}</span>}
                 {e.status === 'reported' && (
                   <button type="button" className="link-button" onClick={() => void withdraw(e.id)}>
                     {t('Zurückziehen')}

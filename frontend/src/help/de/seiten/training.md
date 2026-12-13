@@ -125,6 +125,11 @@ Einträge entstehen auf drei Wegen: Ein Training, das als Schießtermin markiert
 Disziplin und Waffe ein. Wer sich selbst per QR-Code anmeldet, steht dort erst unbestätigt: Die
 Aufsicht bestätigt im Training mit **Schießbuch bestätigen** oder **Alle bestätigen**, dass die
 Person tatsächlich geschossen hat. Von der Aufsicht erfasste Anwesende zählen sofort. Der Vorstand trägt Termine im Schießbuch eines Mitglieds von Hand ein.
+
+Die eigene Teilnahme bestätigt eine zweite Person (Vier-Augen-Prinzip): Wer sich selbst als
+anwesend einträgt oder im eigenen Schießbuch einen Termin ergänzt, steht erst als gemeldet da, und
+**Alle bestätigen** lässt den eigenen Eintrag aus. War keine zweite Aufsicht da, lässt er sich
+einzeln selbst bestätigen; er steht dann im Schießbuch und im PDF als „selbst bestätigt“.
 Mitglieder melden Termine außerhalb der Trainings im Mitgliederbereich, der Vorstand bestätigt
 oder lehnt sie unter **Gemeldete Schießtermine** ab.
 

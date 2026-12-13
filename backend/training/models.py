@@ -244,6 +244,9 @@ class ShootingEntry(models.Model):
     # Name zum Zeitpunkt der Bestätigung (bleibt, auch wenn das Konto später fehlt)
     confirmed_by_name = models.CharField(max_length=200, blank=True)
     confirmed_at = models.DateTimeField(null=True, blank=True)
+    # Eigene Teilnahme selbst bestätigt (nur einzeln, wenn keine zweite Aufsicht da war); steht
+    # im Nachweis (Sicherheitsprüfung 13.12.2026, Fachfrage § 14 WaffG)
+    self_confirmed = models.BooleanField(default=False, db_default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

@@ -120,6 +120,11 @@ Entries come about in three ways: a session marked as a shooting date records ev
 present with discipline and firearm. Anyone who checks in themselves by QR code is unconfirmed
 at first: the supervisor confirms in the session with **Confirm shooting log** or **Confirm all**
 that the person actually shot. People the supervisor records count at once. The board adds entries to a member's shooting log by hand.
+
+A second person confirms your own participation (four-eyes principle): if you mark yourself as
+present or add a date to your own shooting log, it is only reported at first, and **Confirm all**
+leaves your own entry out. If no second supervisor was there, you can confirm it yourself one by
+one; it then shows as "self-confirmed" in the shooting log and in the PDF.
 Members report sessions outside training in the member area; the board confirms or rejects them
 under **Reported shooting dates**.
 

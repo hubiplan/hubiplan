@@ -10,6 +10,7 @@ stichworte: [Schießnachweis, Schießbuch, Bedürfnis, Waffenbesitzkarte, WBK, �
 
 1. Öffne das [Training](/training) und wähle **Schießbuch**.
 2. Bestätige unter **Gemeldete Schießtermine**, was das Mitglied selbst gemeldet hat.
+   Deine eigenen Termine bestätigt eine zweite Person. War niemand anderes da, bestätigst du sie einzeln selbst; sie stehen dann als „selbst bestätigt“ im Schießbuch und im PDF.
 3. Wähle unter **Schießbuch eines Mitglieds** das Mitglied.
 4. Prüfe den Stand nach § 14 WaffG: Erwerb (letzte zwölf Monate) und Besitz (letzte 24 Monate, je
    Kurz- und Langwaffe).

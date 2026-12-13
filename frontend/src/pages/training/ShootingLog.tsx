@@ -210,6 +210,7 @@ function MemberShooting({
                 {formatDate(e.date)}: <strong>{e.discipline}</strong>
                 <span className="muted small"> · {entryDetails(e)}</span>
                 <span className="badge">{e.status_label}</span>
+                {e.self_confirmed && <span className="badge">{t('selbst bestätigt')}</span>}
                 <span className="muted small"> · {e.source_label}</span>
                 {data.can_edit && !e.from_training && (
                   <button type="button" className="link-button" onClick={() => void remove(e)}>
