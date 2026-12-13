@@ -191,6 +191,8 @@ export interface RecipientCounts {
   pending?: number
   sent?: number
   unclear?: number
+  /** Im Mitgliederbereich oder in der App geöffnet (nach dem Versand) */
+  read?: number
 }
 
 export interface Recipients {
