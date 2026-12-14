@@ -5,12 +5,13 @@ import type { OrgSummary } from '../api/orgs.ts'
 import { portalApi } from '../api/portal.ts'
 import type { DeptSummary, PortalEntry } from '../api/portal.ts'
 import { useAuth } from '../auth/AuthContext.tsx'
+import { ACTIVE_ORG_KEY } from '../auth/browserTraces.ts'
 import { applyTheme, clearEarlyTheme, rememberTheme } from '../theme/theme.ts'
 import { usePlatform } from '../theme/platform.ts'
 import { t } from '../i18n/index.ts'
 import { NoWorkspaceError } from './noWorkspace.ts'
 
-const STORAGE_KEY = 'hubiplan.aktiveOrganisation'
+const STORAGE_KEY = ACTIVE_ORG_KEY
 
 // Ein Arbeitsbereich ist eine Organisation (Vorstand), eine Abteilung
 // (Abteilungsrolle) oder der eigene Mitgliederbereich.

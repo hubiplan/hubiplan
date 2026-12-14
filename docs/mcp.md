@@ -282,8 +282,11 @@ Oberfläche auf, also mit denselben Rechten (`members.view` bzw. `finance.view`,
 
 Hinaus gehen nur Anzahlen und Summen: keine Namen, Anschriften, Geburtsdaten, Bankverbindungen
 oder einzelnen Buchungen samt Buchungstext. Wohnorte der Stichtagsstatistik fallen weg. In den
-Tabellen Altersgruppe × Geschlecht stehen Zellen mit 1 oder 2 Personen als „unter 3“, damit sich
-in kleinen Gruppen niemand herauslesen lässt; Zeilen- und Spaltensummen bleiben genau.
+Tabellen Altersgruppe × Geschlecht stehen Zellen mit 1 oder 2 Personen als „verdeckt“, damit sich
+in kleinen Gruppen niemand herauslesen lässt. Zeilen- und Spaltensummen bleiben genau; deshalb
+verdeckt HUBIplan in jeder Zeile und Spalte mit nur einer verdeckten Zelle eine zweite (die
+kleinste besetzte), bis sich keine mehr aus den Summen zurückrechnen lässt. Alle verdeckten
+Zellen tragen dieselbe Bezeichnung.
 
 | Werkzeug | Bereich | Was |
 |---|---|---|
