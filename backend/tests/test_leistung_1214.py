@@ -40,7 +40,8 @@ class TestKette:
         unit = Department.objects.get(pk=unit.pk)
         with kette.merken():
             chain = unit.ancestors()
-        assert [o.pk for o in chain] == [o.pk for o in Department.objects.get(pk=unit.pk).ancestors()]
+        erwartet = Department.objects.get(pk=unit.pk).ancestors()
+        assert [o.pk for o in chain] == [o.pk for o in erwartet]
         assert chain[1].pk == club.pk
         assert chain[-1].type == Organization.Type.PLATFORM
 
