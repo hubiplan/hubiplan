@@ -30,11 +30,26 @@ def validate_event(user, scope, value):
     )
 
 
-def event_data(todo, user, scope):
+def preload_events(todos, user, scope, memo: dict) -> None:
+    """Verknüpfte Termine einer Aufgabenliste mit einer Abfrage statt einer je Aufgabe
+    (Leistung 14.12.2026). Dieselbe Sichtbarkeitsprüfung wie ``event_data``."""
+    ids = {t.event_id for t in todos if t.event_id is not None}
+    if not ids:
+        return
+    viewer = viewer_for(user, scope)
+    found = {e.pk: e for e in viewer.events().filter(pk__in=ids)} if viewer else {}
+    memo["termine"] = {pk: found.get(pk) for pk in ids}  # None: nicht sichtbar
+
+
+def event_data(todo, user, scope, memo: dict | None = None):
     if todo.event_id is None:
         return None
-    viewer = viewer_for(user, scope)
-    event = viewer.events().filter(pk=todo.event_id).first() if viewer else None
+    vorab = (memo or {}).get("termine")
+    if vorab is not None and todo.event_id in vorab:
+        event = vorab[todo.event_id]
+    else:
+        viewer = viewer_for(user, scope)
+        event = viewer.events().filter(pk=todo.event_id).first() if viewer else None
     if event is None:
         return {"available": False}
     return {

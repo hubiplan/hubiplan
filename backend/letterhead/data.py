@@ -25,6 +25,7 @@ from core.tenancy import rls_bypass
 from memberaccess.services import accesses_of
 from members.models import DepartmentRoleHolder, Membership, Person
 from members.services import contact_for
+from organizations import kette
 from organizations.models import Department, Imprint, Organization
 from organizations.serializers import effective_contact
 from organizations.theme import effective_theme
@@ -51,7 +52,14 @@ def ensure(org: Organization) -> Letterhead:
 
     Die Einheit wählt der Aufrufer (die eigene, eine Untereinheit oder die übergeordnete, von
     der geerbt wird); der Zeilenschutz der Tabelle gilt deshalb hier nicht (Gesamtaudit 13.11.,
-    V-02). Jede andere Abfrage der Tabelle sieht nur die Zeile der angemeldeten Einheit."""
+    V-02). Jede andere Abfrage der Tabelle sieht nur die Zeile der angemeldeten Einheit.
+
+    In einer lesenden Anfrage je Einheit nur einmal (``organizations/kette.py``): Die Auswahl
+    der Briefbögen fragte sonst für jede Untereinheit die Einheiten darüber erneut ab."""
+    return kette.gemerkt(("briefbogen", org.pk), lambda: _ensure(org))
+
+
+def _ensure(org: Organization) -> Letterhead:
     with rls_bypass():
         letterhead = Letterhead.objects.filter(organization=org).first()
         if letterhead is not None:
@@ -79,6 +87,9 @@ def owner_of(unit: Organization) -> tuple[Organization, Letterhead]:
     for node in unit.ancestors():
         if node.type == Organization.Type.PLATFORM:
             break
+        # Untereinheit ohne Arbeitsbereich: ihr eigener Briefbogen zählt nie, nicht laden
+        if node.type == Organization.Type.UNIT and not may_have_own(node):
+            continue
         letterhead = ensure(node)
         if node.type != Organization.Type.UNIT:
             return node, letterhead
@@ -589,9 +600,14 @@ def user_name(user, ctx: SenderContext) -> str:
 def unit_contact(unit: Organization) -> dict:
 
     owner, _ = owner_of(unit)
-    with rls_bypass():
-        eff = effective_contact(owner)
-    return {"email": eff["email"], "phone": eff["phone"]}
+
+    def laden() -> dict:
+        with rls_bypass():
+            eff = effective_contact(owner)
+        return {"email": eff["email"], "phone": eff["phone"]}
+
+    # Je Einheit mit eigenem Briefbogen nur einmal je lesender Anfrage (Untereinheiten erben)
+    return dict(kette.gemerkt(("briefbogen-kontakt", owner.pk), laden))
 
 
 def build_sender(
