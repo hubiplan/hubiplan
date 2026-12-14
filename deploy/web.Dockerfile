@@ -22,3 +22,6 @@ COPY --from=build /app/dist /srv
 COPY LICENSE /srv/lizenzen/LICENSE.txt
 # Änderungshinweise für die Seite „Neuigkeiten“ (frontend/src/news/)
 COPY CHANGELOG.md CHANGELOG.en.md /srv/lizenzen/
+# Caddy läuft ohne Root als UID 1000 (docker-compose.server.yml); neue Volumes übernehmen
+# diese Eigentümer, bestehende übergibt deploy/server-setup.sh
+RUN mkdir -p /data /config && chown -R 1000:1000 /data /config
