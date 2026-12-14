@@ -52,11 +52,16 @@ chmod 644 "$TMP/srv/index.html" "$TMP/srv/assets/boot-Abc123.js"
 docker network create "$ID" > /dev/null
 docker run -d --name "$ID-echo" --network "$ID" --network-alias backend --network-alias website "$@" \
     -v "$TMP/Caddyfile:/etc/caddy/Caddyfile:ro" "$IMG" > /dev/null
-docker run -d --name "$ID-proxy" --network "$ID" "$@" \
+# Wie in docker-compose.server.yml: ohne Root, ohne Zusatzrechte, schreibgeschützt
+# (Sicherheitsprüfung 13.12., niedrig 12)
+WIE_SERVER=(--user 1000:1000 --cap-drop ALL --security-opt no-new-privileges:true --read-only
+    --sysctl net.ipv4.ip_unprivileged_port_start=0 --tmpfs /tmp --tmpfs /data:uid=1000,gid=1000
+    --tmpfs /config:uid=1000,gid=1000)
+docker run -d --name "$ID-proxy" --network "$ID" "${WIE_SERVER[@]}" "$@" \
     -e HUBIPLAN_PROXY_GEHEIM="$GEHEIM" -e HUBIPLAN_VEREINSSEITE_PFAD=1 \
     -v "$SRC/deploy:/etc/caddy:ro" -v "$TMP/srv:/srv:ro" \
     "$IMG" caddy run --config /etc/caddy/Caddyfile.proxy --adapter caddyfile > /dev/null
-docker run -d --name "$ID-direkt" --network "$ID" "$@" \
+docker run -d --name "$ID-direkt" --network "$ID" "${WIE_SERVER[@]}" "$@" \
     -e SITE_HOST=http://hubiplan.example.org -v "$SRC/deploy:/etc/caddy:ro" \
     "$IMG" caddy run --config /etc/caddy/Caddyfile --adapter caddyfile > /dev/null
 

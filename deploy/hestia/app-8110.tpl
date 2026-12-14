@@ -24,7 +24,8 @@ server {
 	}
 
 	location / {
-		return 301 https://$host$request_uri;
+		# Feste Domain statt $host (Sicherheitsprüfung 13.12., niedrig 12)
+		return 301 https://%domain_idn%$request_uri;
 	}
 
 	include %home%/%user%/conf/web/%domain%/nginx.conf_*;

@@ -849,8 +849,9 @@ if [ "${BACKUP_TEST:-0}" = "1" ]; then
     docker volume create "$ID-backups" > /dev/null
     # Der Backup-Dienst läuft als Benutzer postgres (70)
     docker run --rm --user 0 -v "$ID-backups:/backups" --entrypoint chown         "$BACKUP_IMG" 70:70 /backups
-    # Wie auf dem Server mit der Leserolle hubiplan_backup (GA8-06), nicht als Superuser
-    docker run --rm --network "$ID" "$CPUS" -v "$ID-backups:/backups" \
+    # Wie auf dem Server mit der Leserolle hubiplan_backup (GA8-06), nicht als Superuser, und
+    # schreibgeschützt wie in docker-compose.server.yml (Sicherheitsprüfung 13.12., niedrig 12)
+    docker run --rm --network "$ID" "$CPUS" --read-only --tmpfs /tmp:size=1g -v "$ID-backups:/backups" \
         -e PGHOST="$ID-db" -e PGUSER=hubiplan_backup -e PGPASSWORD=backup-nur-test -e PGDATABASE=hubiplan \
         -e BACKUP_PASSPHRASE=nur-ein-test -e BACKUP_HMAC_KEY=nur-ein-test --entrypoint sh "$BACKUP_IMG" \
         -c "backup.sh > /dev/null && tail -1 /backups/restore-test.log"
