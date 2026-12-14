@@ -678,10 +678,12 @@ class Organization(ShortNameMixin, FiscalYearFields, ThemeFields):
 
     def ancestors(self) -> list[Organization]:
         """Kette nach oben: [self, parent, …, Plattform]."""
+        from organizations.kette import eltern
+
         chain, node = [], self
         while node is not None:
             chain.append(node)
-            node = node.parent
+            node = eltern(node)
         return chain
 
     @classmethod

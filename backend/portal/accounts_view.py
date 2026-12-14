@@ -17,6 +17,7 @@ from rest_framework.views import APIView
 from access.api_base import OrgScopedMixin, has_needed
 from access.catalog import LOGINS_EDIT, LOGINS_VIEW, ROLES_EDIT, ROLES_VIEW
 from accounts.invitations import send_invitation
+from accounts.mfa_policy import preload_mfa
 from accounts.tokens import is_invitation
 from audit.log import record
 
@@ -33,6 +34,7 @@ class AccountsView(OrgScopedMixin, APIView):
 
     def get(self, request, org_id: int):
         rows = collect(self.org, self.org_permissions)
+        preload_mfa([r["user"] for r in rows.values()])
         data = [account_data(r) for r in rows.values()]
         data.sort(key=lambda d: (d["name"].lower(), d["email"]))
         return Response(data)

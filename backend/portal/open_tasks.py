@@ -9,6 +9,7 @@ from access.catalog import (
     ROLES_EDIT,
 )
 from access.modules import module_on
+from accounts.mfa_policy import preload_mfa
 from core.i18n import date_text
 from members import open_tasks
 from members.open_tasks import LIMIT, person_name
@@ -60,11 +61,10 @@ def account_tasks(org: Organization, perms: set[str]) -> list[dict]:
 
     if ROLES_EDIT not in perms:
         return []
-    expired = [
-        a
-        for a in (account_data(r) for r in collect(org, perms).values())
-        if a["invitation_expired"]
-    ]
+    rows = list(collect(org, perms).values())
+    # Zwei-Faktor-Stand aller Konten in einer Abfrage statt je Konto (Leistung 14.12.2026)
+    preload_mfa([r["user"] for r in rows])
+    expired = [a for a in (account_data(r) for r in rows) if a["invitation_expired"]]
     if not expired:
         return []
     n = len(expired)

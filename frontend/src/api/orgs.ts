@@ -1,7 +1,7 @@
 import type { DatePrecision, DeptTerms, MenuLayout } from './typen.ts'
 import { t } from '../i18n/index.ts'
 // Organisationen, Abteilungen, Rollen, Erscheinungsbild, Protokoll, Plattform.
-import { api, listParams } from './client.ts'
+import { api, currentAuthGeneration, listParams, mutationListeners } from './client.ts'
 import type { ListQuery, Paged } from './client.ts'
 
 export type OrgType = 'platform' | 'federation' | 'club' | 'unit'
@@ -384,7 +384,7 @@ export interface Department extends Partial<
   department_label_genitive?: string
   department_label_en?: string
   department_label_plural_en?: string
-  /** Formen für Texte über die eigenen Untereinheiten */
+  /** Grundformen der Bezeichnung der eigenen Untereinheiten (sg, pl, sg_gen, pl_dat, gender) */
   child_terms?: Record<string, string>
   /** eigener Arbeitsbereich mit eigener Kasse und eigenen Rollen */
   own_workspace?: boolean
@@ -653,6 +653,38 @@ export interface PlatformSettings {
 
 const org = (id: number) => `/api/orgs/${id}`
 
+// „Zu erledigen“ steht im Kopf jeder Seite und als Kachel auf Startseite und Übersichten: Beide
+// fragten beim Start gleichzeitig an (je ca. 100 Abfragen im Server). Gleichzeitige Aufrufe
+// teilen sich darum eine Anfrage, und das Ergebnis gilt einige Sekunden; jede ändernde Anfrage
+// verwirft es, damit nach „Erledigt“ oder „Freigeben“ sofort der neue Stand kommt
+// (Leistung 14.12.2026).
+export const OPEN_TASKS_FRESH_MS = 10_000
+const openTasksCache = new Map<
+  number,
+  { at: number; auth: number; result: Promise<OpenTaskList> }
+>()
+mutationListeners.add(() => openTasksCache.clear())
+
+function sharedOpenTasks(id: number): Promise<OpenTaskList> {
+  const hit = openTasksCache.get(id)
+  // Nie über Abmelden oder Kontowechsel hinweg (Anmeldegeneration)
+  const auth = currentAuthGeneration()
+  if (hit && hit.auth === auth && Date.now() - hit.at < OPEN_TASKS_FRESH_MS) return hit.result
+  const result = api.get<OpenTaskList>(`${org(id)}/open-tasks/`)
+  const entry = { at: Date.now(), auth, result }
+  openTasksCache.set(id, entry)
+  // Fehler nicht aufheben: der nächste Versuch fragt wieder an
+  result.catch(() => {
+    if (openTasksCache.get(id) === entry) openTasksCache.delete(id)
+  })
+  return result
+}
+
+/** Nur für Tests: gemerkte Ergebnisse von „Zu erledigen“ verwerfen. */
+export function forgetOpenTasks() {
+  openTasksCache.clear()
+}
+
 export const orgApi = {
   mine: () => api.get<OrgSummary[]>('/api/me/organizations/'),
   catalog: (type: OrgType | 'department', orgId?: number) =>
@@ -756,7 +788,7 @@ export const orgApi = {
   ) => api.patch<Assignment>(`${org(id)}/assignments/${a}/`, data),
   deleteAssignment: (id: number, a: number) => api.del(`${org(id)}/assignments/${a}/`),
 
-  openTasks: (id: number) => api.get<OpenTaskList>(`${org(id)}/open-tasks/`),
+  openTasks: (id: number) => sharedOpenTasks(id),
   // Anordnung des Menüs (konzepte/menue-frei-anordnen.md)
   menuLayout: (id: number) => api.get<MenuLayoutState>(`${org(id)}/menu-layout/`),
   saveMenuLayout: (id: number, layout: MenuLayout | null) =>

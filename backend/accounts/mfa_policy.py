@@ -52,6 +52,24 @@ def has_mfa(user) -> bool:
     return cached
 
 
+def preload_mfa(users) -> None:
+    """``has_mfa`` für viele Konten mit einer Abfrage vorab merken (Kontenlisten)."""
+    from allauth.mfa.models import Authenticator
+    from django.conf import settings
+
+    todo = [u for u in users if getattr(u, "_has_mfa", None) is None and u.pk]
+    if not todo:
+        return
+    active = set(settings.MFA_SUPPORTED_TYPES) - {Authenticator.Type.RECOVERY_CODES}
+    with_mfa = set(
+        Authenticator.objects.filter(user_id__in=[u.pk for u in todo], type__in=active)
+        .values_list("user_id", flat=True)
+        .distinct()
+    )
+    for u in todo:
+        u._has_mfa = u.pk in with_mfa
+
+
 def deadline(user) -> datetime.datetime | None:
     """Bis wann das Konto die Zwei-Faktor-Anmeldung einrichten muss (None: keine Pflicht)."""
     return getattr(user, "mfa_required_by", None)
