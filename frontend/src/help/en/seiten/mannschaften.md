@@ -123,6 +123,17 @@ appears after the result.
 Under **Played matches**, the **Season statistics** show wins, draws, losses, the goal difference
 and, for each player, appearances and goals. A selection counts as an appearance.
 
+## Player of the match
+
+With **Vote for the player of the match** on the team, those involved vote after every match on
+who played best: for three days from kick-off in the members' area and in the app. Players who
+took part, parents and guardians for their child, and coaches and team managers may vote. Players
+in the announced line-up can be chosen, otherwise those who accepted, otherwise the whole squad.
+Nobody votes for themselves. Until the end, everyone sees only their own vote and how many have
+voted, afterwards everyone sees the result. HUBIplan never shows who voted for whom. The season
+statistics count how often someone was player of the match. HUBIplan deletes the votes after the
+end of the season.
+
 ## On the website
 
 **Show on the website** on the team makes it available for the website sections **Team** and

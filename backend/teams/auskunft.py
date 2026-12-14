@@ -5,7 +5,15 @@ from __future__ import annotations
 from members import auskunft
 from members.auskunft import Anfrage, dump
 
-from .models import AvailabilityAnswer, MatchReply, MatchScorer, MatchSquad, TeamMember
+from .models import (
+    AvailabilityAnswer,
+    MatchReply,
+    MatchScorer,
+    MatchSquad,
+    MatchVote,
+    TeamMember,
+)
+from .services import person_name
 
 
 def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
@@ -66,6 +74,17 @@ def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
                     for a in AvailabilityAnswer.objects.filter(
                         membership=anfrage.membership
                     ).select_related("option__poll")
+                ],
+                # Eigene Stimmen (wen die Person gewählt hat); wer sie gewählt hat, bleibt geheim
+                "spieler_des_spiels_stimmen": [
+                    {
+                        "spiel": v.match.event.title,
+                        "gewaehlt": person_name(v.player),
+                        "am": v.voted_at,
+                    }
+                    for v in MatchVote.objects.filter(voter=anfrage.membership).select_related(
+                        "match__event", "player__person"
+                    )
                 ],
                 "tore": [
                     {

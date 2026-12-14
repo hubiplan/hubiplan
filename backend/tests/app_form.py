@@ -177,7 +177,11 @@ def abrufe(access, client: Client) -> list[tuple[str, str, object]]:
         spiele = hole(muster + "teams/<id>/matches/", f"{basis}teams/{team['id']}/matches/") or {
             "matches": []
         }
-        for spiel in spiele["matches"][:1]:
+        # Auch gespielte Spiele (Ergebnis der Abstimmung „Spieler des Spiels“)
+        vorbei = hole(
+            muster + "teams/<id>/matches/", f"{basis}teams/{team['id']}/matches/?vergangen=1"
+        ) or {"matches": []}
+        for spiel in spiele["matches"][:2] + vorbei["matches"][:1]:
             hole(muster + "teams/matches/<id>/", f"{basis}teams/matches/{spiel['id']}/")
         abfragen = hole(muster + "teams/<id>/polls/", f"{basis}teams/{team['id']}/polls/") or {
             "polls": []

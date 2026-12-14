@@ -577,6 +577,11 @@ höchstens 200 Treffer. Rechte wie im Browser (`partners.view`, `finance.view` o
   `yes`, `maybe`, `no` oder leer). Trainer legen Abfragen an (`POST …/teams/<id>/polls/`),
   erinnern (`POST …/remind/`) und machen aus einem Termin das Spiel (`POST …/match/` mit
   `option`). `teams_open` zählt offene Abfragen ohne eigene Antwort mit.
+  Spieler des Spiels: Jedes Spiel trägt `vote` (null ohne Abstimmung; sonst `open`, `until`,
+  `closed`, `votes`, `can_vote`, `my_choice`, `candidates`, `winners`); abgestimmt wird mit
+  `POST …/teams/matches/<id>/vote/` und `player` (leer nimmt die Stimme zurück). Beendete
+  Spiele mit laufender oder eben beendeter Wahl stehen in `teams/` unter `vote_matches`; die
+  Apps zeigen dort Wahl und Ergebnis. Die Statistik trägt `player_of_match`.
   Abfrage, Erinnerung, Aufstellung und Verlegung kommen als Push vom Typ `info`.
 - Auslagen (Modul `expenses`, siehe [auslagen.md](auslagen.md)) im Mitgliederbereich, auch mit
   dem Geräteschlüssel: `GET /api/portal/<Zugang>/expenses/` (`claims`, `options` mit

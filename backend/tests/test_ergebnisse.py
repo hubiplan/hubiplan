@@ -118,6 +118,7 @@ def test_tore_mit_torschuetzen(spiel):
         "name": stats["players"][0]["name"],
         "appearances": 0,
         "goals": 2,
+        "player_of_match": 0,
     }
     # zurücknehmen
     cleared = ergebnis(s, m["id"], {"clear": True})

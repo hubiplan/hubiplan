@@ -23,7 +23,7 @@ from events.models import Event
 from events.services import register_visibility
 from qualifications.models import Qualification
 
-from . import home_games, results
+from . import home_games, results, votes
 from .models import STAFF, Match, MatchReply, MatchSquad, Team, TeamMember
 from .services import person_name
 
@@ -535,6 +535,7 @@ def match_data(
         "result": results.result_data(match),
         "scorers": results.scorers_data(match),
         "score_mode": results.mode(match.team),
+        "vote": votes.vote_data(match, membership_id),
     }
     kader = list(match.team.members.select_related("membership__person").order_by("pk"))
     replies = {r.membership_id: r for r in match.replies.all()}

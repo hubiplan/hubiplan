@@ -20975,14 +20975,14 @@ msgstr "The shooting sports module is switched off."
 msgid "Name, Anschrift, Mailadresse, Geburtstag und Jubiläum bei Glückwünschen, Zeitpunkt des ersten Öffnens im Mitgliederbereich oder in der App (Lesebestätigung)"
 msgstr "Name, address, email address, birthday and anniversary for congratulations, time of first opening in the member area or the app (read receipt)"
 
-msgid "Kader, Trainer und Trainingszeiten je Saison, Zu- und Absagen, Verfügbarkeit"
-msgstr "Squad, coaches and training times per season, acceptances and declines, availability"
+msgid "Kader, Trainer und Trainingszeiten je Saison, Zu- und Absagen, Verfügbarkeit, Spieler des Spiels"
+msgstr "Squad, coaches and training times per season, acceptances and declines, availability, player of the match"
 
-msgid "Name, Rolle in der Mannschaft, Zu- und Absagen mit Bemerkung, Verfügbarkeit an angefragten Terminen"
-msgstr "Name, role in the team, acceptances and declines with remark, availability on requested dates"
+msgid "Name, Rolle in der Mannschaft, Zu- und Absagen mit Bemerkung, Verfügbarkeit an angefragten Terminen, Stimmen für den Spieler des Spiels"
+msgstr "Name, role in the team, acceptances and declines with remark, availability on requested dates, votes for the player of the match"
 
-msgid "Bemerkungen zu Zu- und Absagen nach Saisonende gelöscht, Verfügbarkeitsabfragen 90 Tage nach dem letzten Termin; mit den Mitgliedsdaten entfernt"
-msgstr "Remarks on acceptances and declines deleted after the end of the season, availability polls 90 days after the last date; removed with the member data"
+msgid "Bemerkungen zu Zu- und Absagen und Stimmen für den Spieler des Spiels nach Saisonende gelöscht, Verfügbarkeitsabfragen 90 Tage nach dem letzten Termin; mit den Mitgliedsdaten entfernt"
+msgstr "Remarks on acceptances and declines and votes for the player of the match deleted after the end of the season, availability polls 90 days after the last date; removed with the member data"
 
 msgid "Antworten bis"
 msgstr "Answers by"
@@ -21064,3 +21064,24 @@ msgstr "Answers by {tag}"
 
 msgid "Höchstens {n} Termine je Abfrage."
 msgstr "At most {n} dates per poll."
+
+msgid "Für diese Mannschaft gibt es keine Abstimmung."
+msgstr "This team does not vote."
+
+msgid "Die Abstimmung läuft gerade nicht."
+msgstr "Voting is not open right now."
+
+msgid "Abstimmen dürfen nur die Beteiligten."
+msgstr "Only those involved in the match may vote."
+
+msgid "Bitte einen Spieler wählen."
+msgstr "Please choose a player."
+
+msgid "Sich selbst wählt man nicht."
+msgstr "You cannot vote for yourself."
+
+msgid "Bitte einen Spieler wählen, der dabei war."
+msgstr "Please choose a player who took part."
+
+msgid "Spieler des Spiels wählen"
+msgstr "Vote for the player of the match"

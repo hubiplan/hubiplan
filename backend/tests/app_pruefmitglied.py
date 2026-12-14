@@ -977,6 +977,33 @@ def _mannschaft(club, access) -> None:
             abfrage, andere[0].pk, {str(erster.pk): "yes", str(zweiter.pk): "no"}, by="self"
         )
         polls.set_answers(abfrage, access.membership_id, {str(erster.pk): "maybe"}, by="self")
+        # Spieler des Spiels: ein laufendes Spiel mit offener Abstimmung (eigene Stimme als
+        # Trainer) und ein Spiel von letzter Woche mit Ergebnis der Abstimmung
+        from teams.models import MatchVote
+
+        Team.objects.filter(pk=team.pk).update(player_vote=True)
+        jetzt = timezone.localtime()
+        for tage, stunden, stimmen in (
+            (0, 1, [(andere[0], andere[2]), (access.membership, andere[0])]),
+            (5, 0, [(andere[1], andere[0]), (andere[2], andere[0])]),
+        ):
+            anpfiff = jetzt - datetime.timedelta(days=tage, hours=stunden)
+            gespielt = matches.create_match(
+                team,
+                None,
+                {
+                    "opponent": "TV Beispieldorf",
+                    "venue": "home",
+                    "kind": "friendly",
+                    "starts_at": (jetzt + datetime.timedelta(days=1)).strftime("%Y-%m-%dT%H:%M"),
+                    "location": "Schützenhaus Musterstadt",
+                },
+            )
+            gespielt.event.starts_at = anpfiff
+            gespielt.event.ends_at = anpfiff + datetime.timedelta(hours=2)
+            gespielt.event.save(update_fields=["starts_at", "ends_at"])
+            for wer, wen in stimmen:
+                MatchVote.objects.create(organization=club, match=gespielt, voter=wer, player=wen)
 
 
 def _musik(club, access) -> None:

@@ -136,6 +136,10 @@ class Team(models.Model):
         max_length=5, choices=ScoreMode.choices, default=ScoreMode.AUTO, db_default="auto"
     )
     website = models.BooleanField(_("Auf der Webseite zeigen"), default=False, db_default=False)
+    # Spieler des Spiels: nach jedem Spiel stimmen die Beteiligten drei Tage lang ab
+    player_vote = models.BooleanField(
+        _("Spieler des Spiels wählen"), default=False, db_default=False
+    )
     # Halle oder Platz der Heimspiele (Infrastruktur mit Buchungskalender)
     home_venue = models.ForeignKey(
         "materials.MaterialItem",
@@ -397,6 +401,32 @@ class MatchScorer(models.Model):
 
     def __str__(self):
         return f"match scorer {self.pk}"
+
+
+class MatchVote(models.Model):
+    """Stimme für den Spieler des Spiels: wer (``voter``, bei Kindern über die Eltern) wen
+    gewählt hat. Je Spiel und Person eine Stimme; bis zum Ende der Abstimmung änderbar."""
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    match = models.ForeignKey(Match, on_delete=models.CASCADE, related_name="votes")
+    voter = models.ForeignKey("members.Membership", on_delete=models.CASCADE, related_name="+")
+    player = models.ForeignKey("members.Membership", on_delete=models.CASCADE, related_name="+")
+    voted_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["match", "pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["match", "voter"], name="teams_vote_once"),
+            models.CheckConstraint(
+                condition=~models.Q(voter=models.F("player")), name="teams_vote_not_self"
+            ),
+        ]
+        indexes = [models.Index(fields=["organization", "voter"])]
+
+    def __str__(self):
+        return f"match vote {self.pk}"
 
 
 class AvailabilityPoll(models.Model):

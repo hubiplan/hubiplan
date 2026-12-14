@@ -23,6 +23,7 @@ from rest_framework.exceptions import ValidationError
 
 from audit.log import record
 
+from . import votes
 from .models import STAFF, Match, MatchScorer, MatchSquad, Team
 from .services import person_name
 
@@ -223,6 +224,17 @@ def stats(team: Team) -> dict:
     apps: dict[int, int] = {}
     for s in MatchSquad.objects.filter(match_id__in=ids, status=MatchSquad.Status.NOMINATED):
         apps[s.membership_id] = apps.get(s.membership_id, 0) + 1
+    # Spieler des Spiels (beendete Abstimmungen); ohne Abstimmung bleibt die Spalte weg
+    # (auch Spiele ohne eingetragenes Ergebnis)
+    best = (
+        votes.awards(
+            Match.objects.filter(team=team)
+            .exclude(status=Match.Status.CANCELLED)
+            .values_list("pk", flat=True)
+        )
+        if team.player_vote
+        else {}
+    )
     rows = []
     for member in team.members.exclude(role__in=STAFF).select_related("membership__person"):
         mid = member.membership_id
@@ -232,7 +244,8 @@ def stats(team: Team) -> dict:
                 "name": person_name(member.membership),
                 "appearances": apps.get(mid, 0),
                 "goals": goals.get(mid, 0),
+                "player_of_match": best.get(mid, 0),
             }
         )
     rows.sort(key=lambda r: (-r["goals"], -r["appearances"], r["name"].lower()))
-    return {"mode": mode(team), "table": table, "players": rows}
+    return {"mode": mode(team), "table": table, "players": rows, "player_vote": team.player_vote}

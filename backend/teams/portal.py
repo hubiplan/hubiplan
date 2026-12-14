@@ -13,6 +13,9 @@
   ``teams/polls/<Abfrage>/`` (PATCH, DELETE für Trainer), ``teams/polls/<Abfrage>/answers/``
   (eigene Antworten; Trainer auch für andere mit ``membership``), ``…/remind/`` und ``…/match/``
   (POST für Trainer). Offene Abfragen stehen außerdem je Mannschaft in ``teams/`` (``polls``).
+- Spieler des Spiels: ``teams/matches/<Spiel>/vote/`` (POST ``player``, leer nimmt die Stimme
+  zurück); Stand in ``vote`` jedes Spiels. Beendete Spiele mit laufender oder eben beendeter
+  Abstimmung stehen in ``teams/`` je Mannschaft unter ``vote_matches``.
 
 Erziehungsberechtigte sehen über den Zugang des Kindes dessen Mannschaften und Spiele und sagen
 für das Kind zu oder ab; den Kader pflegen sie nie.
@@ -31,7 +34,7 @@ from access.modules import module_on
 from core.tenancy import scope_of, set_rls, user_view
 from memberaccess.access import _portal_access
 
-from . import access, feed, matches, polls, results, services
+from . import access, feed, matches, polls, results, services, votes
 from .models import AvailabilityPoll, Match, MatchReply, Team, TeamMember
 
 MAX_TEXT = 200_000
@@ -79,6 +82,10 @@ def my_teams(membership, *, guardian: bool = False) -> list[dict]:
             "next_matches": [
                 matches.match_data(m, staff=False, membership_id=membership.pk)
                 for m in matches.matches_of(t, upcoming=True)[:3]
+            ],
+            "vote_matches": [
+                matches.match_data(m, staff=False, membership_id=membership.pk)
+                for m in votes.recent_matches(t)
             ],
             "polls": [
                 polls.poll_data(p, staff=False, membership_id=membership.pk)
@@ -313,6 +320,15 @@ class MatchResultView(Base):
         if not self.staff(found):
             raise PermissionDenied()
         results.set_result(found, request.user, request.data)
+        return Response(self.match_out(found))
+
+
+class MatchVoteView(Base):
+    """Spieler des Spiels wählen (eigene Stimme; Eltern für ihr Kind)."""
+
+    def post(self, request, match, **kwargs):
+        found = self.match(match)
+        votes.cast(found, self.membership.pk, request.data.get("player"))
         return Response(self.match_out(found))
 
 

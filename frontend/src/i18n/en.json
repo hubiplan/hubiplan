@@ -12255,5 +12255,24 @@
   "Termin hinzufügen": "Add date",
   "Letzten Termin entfernen": "Remove last date",
   "Abfrage senden": "Send poll",
-  "Termine übernehmen": "Apply dates"
+  "Termine übernehmen": "Apply dates",
+  "Spieler des Spiels": "Player of the match",
+  "{n} Stimme": {
+    "one": "{n} vote",
+    "other": "{n} votes"
+  },
+  "Niemand hat abgestimmt.": "Nobody voted.",
+  "Abstimmung bis {zeit}": "Voting until {zeit}",
+  "{n} Stimme abgegeben": {
+    "one": "{n} vote cast",
+    "other": "{n} votes cast"
+  },
+  "Deine Wahl": "Your choice",
+  "noch keine": "none yet",
+  "{n}× Spieler des Spiels": {
+    "one": "{n}× player of the match",
+    "other": "{n}× player of the match"
+  },
+  "Spieler des Spiels wählen": "Vote for the player of the match",
+  "ab Anpfiff stimmen Spieler, Eltern und Trainer drei Tage lang ab; das Ergebnis sehen danach alle im Kader": "from kick-off, players, parents and coaches vote for three days; afterwards everyone in the squad sees the result"
 }

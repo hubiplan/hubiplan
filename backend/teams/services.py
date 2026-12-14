@@ -100,6 +100,8 @@ def clean_team(org, data, *, partial=False) -> dict:
         out["score_mode"] = how
     if not partial or "website" in data:
         out["website"] = bool(data.get("website"))
+    if not partial or "player_vote" in data:
+        out["player_vote"] = bool(data.get("player_vote"))
     if not partial or "feed_portal" in data:
         portal = str(data.get("feed_portal") or Team.Portal.AUTO)
         if portal not in Team.Portal.values:
@@ -427,6 +429,7 @@ def team_data(team: Team, *, detail: bool = False) -> dict:
         "score_mode": team.score_mode,
         "score_mode_effective": _score_mode(team),
         "website": team.website,
+        "player_vote": team.player_vote,
         # Halle oder Platz der Heimspiele (Buchung je Heimspiel, Modul „Belegung“)
         "home_venue": team.home_venue_id,
         # Kalenderlink nie zurückgeben (kann einen Zugang enthalten), nur ob einer da ist
@@ -517,6 +520,7 @@ def next_season(org, user, data) -> list[Team]:
             matches_public=old.matches_public,
             score_mode=old.score_mode,
             website=old.website,
+            player_vote=old.player_vote,
             ask_days=old.ask_days,
             min_players=old.min_players,
             match_minutes=old.match_minutes,
