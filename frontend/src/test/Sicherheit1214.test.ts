@@ -12,7 +12,9 @@ beforeEach(() => {
 
 describe('Browserspeicher', () => {
   it('Ansichten speichern keinen Suchtext', () => {
-    storeViews('mitglieder.7', 3, [{ name: 'Aktive', params: { status: 'aktiv', suche: 'Muster' } }])
+    storeViews('mitglieder.7', 3, [
+      { name: 'Aktive', params: { status: 'aktiv', suche: 'Muster' } },
+    ])
     expect(localStorage.getItem('hubiplan.ansichten.k3.mitglieder.7')).not.toContain('Muster')
     expect(loadViews('mitglieder.7', 3)).toEqual([{ name: 'Aktive', params: { status: 'aktiv' } }])
   })

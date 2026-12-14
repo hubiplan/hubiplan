@@ -79,7 +79,10 @@ export function scrubViews(): void {
       localStorage.setItem(
         k,
         JSON.stringify(
-          (parsed as SavedView<unknown>[]).map((v) => ({ ...v, params: withoutFreeText(v.params) })),
+          (parsed as SavedView<unknown>[]).map((v) => ({
+            ...v,
+            params: withoutFreeText(v.params),
+          })),
         ),
       )
     }
