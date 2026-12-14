@@ -25,7 +25,7 @@ Dafür braucht das Einzugskonto einen eingerichteten Bankzugang (siehe „Umsät
 - Die Bank braucht den Auftrag spätestens einen Bankarbeitstag vor dem Einzug.
 - Wurde die Datei schon heruntergeladen, fragt HUBIplan nach, ob sie wirklich nicht im Online-Banking eingereicht ist.
 - Lehnt die Bank einen der Aufträge ab, bleibt der Rest eingereicht. Reichst du noch einmal ein, gehen nur die fehlenden.
-- Firmenlastschriften (B2B) gehen nur als Datei.
+- Firmenlastschriften (B2B) gehen als eigener Auftrag an die Bank. Bietet die Bank das über FinTS nicht an, bleibt dafür die Datei.
 - Gebucht wird weiterhin erst mit **Als eingezogen buchen**, wenn das Geld da ist.
 - Ist beim Bankzugang „Aufträge nur durch eine zweite Person“ angehakt, reicht jemand anderes den Lauf ein als die Person, die ihn erstellt hat.
 

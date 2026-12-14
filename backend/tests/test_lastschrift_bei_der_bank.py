@@ -297,3 +297,67 @@ def test_bloecke_und_frist(c, base, club, setup):
         assert not sepa_bank.latest_collection_ok(run, today=friday)
         run.collection_date = datetime.date(2026, 12, 7)  # Montag
         assert sepa_bank.latest_collection_ok(run, today=friday)
+
+
+def b2b_lauf(c, base, club):
+    """Lauf mit einer Basis- (Erika) und einer Firmenlastschrift (Fördermitglied GmbH)."""
+    from members.models import Membership
+    from tests.vorrat.m2_members import make_types
+    from tests.vorrat.organisationsmitglieder import admit_org
+
+    types = make_types(club)
+    resp = admit_org(c, club, types["foerder"])
+    assert resp.status_code == 201, resp.json()
+    firma = Membership.objects.get(pk=resp.json()["id"])
+    erika = make_member(club, "Erika", "Beispiel", "erika@example.org")
+    for m, holder, scheme in [(erika, "Erika Beispiel", "CORE"), (firma, "Musterbau GmbH", "B2B")]:
+        resp = c.post(
+            f"{base}/mandates/",
+            {
+                "membership": m.pk,
+                "holder": holder,
+                "iban": "DE02120300000000202051",
+                "signed_on": "2025-01-10",
+                "scheme": scheme,
+            },
+            content_type=JSON,
+        )
+        assert resp.status_code == 201, resp.json()
+    invoices = [open_invoice(c, base, erika), open_invoice(c, base, firma, "30.00")]
+    resp = c.post(
+        f"{base}/debits/",
+        {"invoices": invoices, "collection_date": str(next_workday(6))},
+        content_type=JSON,
+    )
+    assert resp.status_code == 201, resp.json()
+    return resp.json()["id"]
+
+
+def test_firmenlastschrift_geht_als_hkbme(c, base, fin, club, setup, bank):
+    url, state = bank()
+    zugang(c, fin, club, setup, url)
+    run = b2b_lauf(c, base, club)
+    assert c.get(f"{base}/debits/{run}/").json()["bank"]["obstacle"] == ""
+    task = einreichen(c, base, run).json()["task"]
+    assert weiter(c, fin, task).json()["status"] == "tan"
+    done = weiter(c, fin, task).json()
+    assert done["status"] == "done" and done["complete"] is True, done
+    assert sorted(state["codes"]) == ["BME", "DME"]
+    for code, pain in zip(state["codes"], state["orders"], strict=True):
+        local = bloecke(pain)[0].find("p:PmtTpInf/p:LclInstrm/p:Cd", NS).text
+        assert local == ("B2B" if code == "BME" else "CORE")
+
+
+def test_bank_ohne_firmenlastschrift(c, base, fin, club, setup, bank):
+    url, state = bank(b2b=False)
+    zugang(c, fin, club, setup, url)
+    run = b2b_lauf(c, base, club)
+    task = einreichen(c, base, run).json()["task"]
+    done = weiter(c, fin, task)
+    data = done.json()
+    # Die Basislastschrift ist angenommen, die Firmenlastschrift bleibt für die Datei
+    assert state["codes"] == ["DME"]
+    assert "Firmenlastschriften" in str(data), data
+    with tenant_context(club.pk):
+        orders = DebitRun.objects.get(pk=run).bank_orders
+    assert len(orders) == 1

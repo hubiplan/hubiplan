@@ -70,6 +70,7 @@ function PortalTeamCard({
       syncFeed: () => portalTeamsApi.syncFeed(accessId, team.id),
       result: (id, input) => portalTeamsApi.setResult(accessId, id, input),
       stats: () => portalTeamsApi.stats(accessId, team.id),
+      vote: (id, player) => portalTeamsApi.vote(accessId, id, player),
     }),
     [accessId, team.id],
   )

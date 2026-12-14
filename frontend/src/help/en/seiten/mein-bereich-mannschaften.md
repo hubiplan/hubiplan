@@ -29,3 +29,7 @@ same way. You see the line-up as soon as the coach announces it.
 Coaches, assistant coaches and team managers create matches here, enter replies for others, pick
 the line-up, announce it and enter the result after the match, as described in the help on teams.
 Under **Played matches** the squad sees results and the **Season statistics**.
+
+If your team votes for the **Player of the match**, the match shows the vote for three days from
+kick-off. Under **Your choice** you pick a teammate who took part; you can change it until the
+end. Afterwards it shows who won. Nobody sees who voted for whom.

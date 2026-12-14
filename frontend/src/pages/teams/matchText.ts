@@ -29,6 +29,8 @@ export interface MatchActions {
   result: (id: number, data: ResultInput) => Promise<Match>
   /** Saisonstatistik der Mannschaft */
   stats: () => Promise<TeamStats>
+  /** Mitgliederbereich: Spieler des Spiels wählen (null nimmt die Stimme zurück) */
+  vote?: (id: number, player: number | null) => Promise<Match>
 }
 
 export function lightLabel(light: Match['summary']['light']): string {

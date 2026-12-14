@@ -29,10 +29,11 @@ def send_match_requests() -> int:
 
 @shared_task
 def purge_reply_notes() -> int:
-    """Täglich: Bemerkungen zu Zu- und Absagen nach Saisonende löschen, Verfügbarkeitsabfragen
-    90 Tage nach dem letzten Termin (Datensparsamkeit)."""
+    """Täglich: Bemerkungen zu Zu- und Absagen und Stimmen für den Spieler des Spiels nach
+    Saisonende löschen, Verfügbarkeitsabfragen 90 Tage nach dem letzten Termin
+    (Datensparsamkeit)."""
     from . import polls
-    from .models import MatchReply
+    from .models import MatchReply, MatchVote
     from .services import today
 
     with rls_bypass():
@@ -41,7 +42,8 @@ def purge_reply_notes() -> int:
             .exclude(note="")
             .update(note="")
         )
-    return notes + polls.purge()
+        ballots, _detail = MatchVote.objects.filter(match__team__season_end__lt=today()).delete()
+    return notes + ballots + polls.purge()
 
 
 @shared_task

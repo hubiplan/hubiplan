@@ -1,5 +1,6 @@
 // Saisonstatistik einer Mannschaft (Stufe 4): Bilanz der gespielten Spiele und je Spieler
-// Einsätze (aus der Aufstellung) und bei Toren oder Punkten die Treffer.
+// Einsätze (aus der Aufstellung), bei Toren oder Punkten die Treffer und, wenn die Mannschaft
+// abstimmt, wie oft jemand Spieler des Spiels war.
 import type { TeamStats as Stats } from '../../api/teams.ts'
 import { useLoad } from '../../components/forms.ts'
 import { LoadError, Loading } from '../../components/ui.tsx'
@@ -9,7 +10,7 @@ export function TeamStats({ load }: { load: () => Promise<Stats> }) {
   const stats = useLoad(load, [load])
   if (stats.error) return <LoadError message={stats.error} onRetry={stats.reload} />
   if (!stats.data) return <Loading small />
-  const { mode, table, players } = stats.data
+  const { mode, table, players, player_vote: voting } = stats.data
   if (table.played === 0)
     return <p className="muted">{t('Noch keine Ergebnisse in dieser Saison.')}</p>
   const scoreLabel = mode === 'sets' ? t('Sätze') : mode === 'goals' ? t('Tore') : t('Endstand')
@@ -38,6 +39,9 @@ export function TeamStats({ load }: { load: () => Promise<Stats> }) {
                 {' · '}
                 {tn('{n} Einsatz', '{n} Einsätze', p.appearances)}
                 {mode === 'goals' && ` · ${tn('{n} Tor', '{n} Tore', p.goals)}`}
+                {voting &&
+                  p.player_of_match > 0 &&
+                  ` · ${tn('{n}× Spieler des Spiels', '{n}× Spieler des Spiels', p.player_of_match)}`}
               </span>
             </li>
           ))}

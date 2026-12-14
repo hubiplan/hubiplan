@@ -33,3 +33,8 @@ Trainer, Co-Trainer und Betreuer legen hier Spiele an, tragen Antworten für and
 die Mannschaft auf, geben die Aufstellung bekannt und tragen nach dem Spiel das Ergebnis ein, wie
 in der Hilfe zu Mannschaften beschrieben. Unter **Gespielte Spiele** sieht der Kader Ergebnisse
 und die **Saisonstatistik**.
+
+Wählt deine Mannschaft den **Spieler des Spiels**, steht im Spiel ab Anpfiff drei Tage lang die
+Abstimmung. Unter **Deine Wahl** suchst du einen Mitspieler aus, der dabei war; bis zum Ende
+kannst du die Wahl ändern. Danach steht dort, wer gewonnen hat. Wer wen gewählt hat, sieht
+niemand.

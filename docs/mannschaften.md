@@ -153,6 +153,20 @@ einer Stunde vor dem Anpfiff und nicht bei abgesagten Spielen; `clear` nimmt es 
 `stats` liefert die Saisonbilanz und je Spieler Einsätze (nominiert in gespielten Spielen) und
 Tore.
 
+## Spieler des Spiels (`teams/votes.py`)
+
+Schalter `Team.player_vote` (Vorgabe aus, geht beim Saisonwechsel mit). Abstimmung ab Anpfiff
+`VOTE_DAYS` = 3 Tage, nicht bei abgesagten Spielen. Wählbar (`candidates`): nominierte Spieler
+der bekanntgegebenen Aufstellung, sonst Spieler mit Zusage, sonst alle Spieler des Kaders.
+Abstimmen (`may_vote`): diese Spieler (Erziehungsberechtigte über den Zugang des Kindes, eine
+Stimme je Kind) sowie Trainer, Co-Trainer und Betreuer. `MatchVote` (teams 0013/0014: Zeilenschutz,
+Wächter, Prüfregel gegen die eigene Stimme) hält je Spiel und Person eine Stimme, änderbar bis
+zum Ende. `vote` in jedem Spiel: `open`, `until`, `closed`, `votes` (Anzahl), `can_vote`,
+`my_choice`, `candidates` (ohne die Person selbst), `winners` erst nach dem Ende (meiste
+Stimmen, Gleichstand mehrere). Wer wen gewählt hat, gibt keine Schnittstelle aus; die Auskunft
+nennt nur die eigenen Stimmen. `stats` zählt `player_of_match` je Spieler. Der tägliche Lauf
+`purge_reply_notes` löscht die Stimmen nach Saisonende.
+
 ## Webseite (`teams/public.py`)
 
 Nur Mannschaften mit `Team.website` in laufender Saison. Abschnitt „Mannschaft“ (`team`):
@@ -181,7 +195,7 @@ Verwaltung unter `/api/orgs/<id>/teams/`:
 | `PUT matches/<id>/squad/`, `POST matches/<id>/squad/publish/` | Aufstellung setzen, bekanntgeben |
 | `POST <pk>/feed/` | Spielplan vom Verband jetzt abrufen |
 | `PUT matches/<id>/result/` | Ergebnis eintragen (`own`, `opponent` oder `sets`, `note`, `scorers`) oder `clear` |
-| `GET <pk>/stats/` | Saisonstatistik |
+| `GET <pk>/stats/` | Saisonstatistik (mit `player_of_match` je Spieler, wenn die Mannschaft abstimmt) |
 | `GET/POST <pk>/polls/` | Verfügbarkeitsabfragen (`?alle=1` auch abgeschlossene) mit Auswahllisten; anlegen (`title`, `note`, `deadline`, `options` mit `starts_at`, `label`, optional `notify`) |
 | `GET/PATCH/DELETE polls/<id>/` | Abfrage mit Antworten je Person; `PATCH` mit `version` (sonst 409), `closed`, `options` (bekannte mit `id`) |
 | `POST polls/<id>/answers/` | Antworten (`answers`: Termin-ID → `yes`/`maybe`/`no`/leer, `membership`) |
@@ -193,5 +207,6 @@ ohne Kaderpflege; Aufrufe in [app.md](app.md)): Liste der eigenen Mannschaften m
 Kader (`me` markiert die eigene Zeile, `can_manage` sagt, ob man den Kader pflegen darf) und für
 Trainer dieselben Kader-Aufrufe wie oben. Sich selbst austragen geht dort nicht. Abfragen laufen dort unter
 `…/teams/<id>/polls/` und `…/teams/polls/<id>/` (mit `answers/`, `remind/`, `match/`); jede
-Mannschaft trägt `polls` (laufende Abfragen, höchstens fünf). Die Übersicht
+Mannschaft trägt `polls` (laufende Abfragen, höchstens fünf). Spieler des Spiels:
+`POST …/teams/matches/<id>/vote/` mit `player` (leer nimmt die Stimme zurück). Die Übersicht
 des Mitgliederbereichs meldet `teams_enabled`.

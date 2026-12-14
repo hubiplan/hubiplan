@@ -129,6 +129,17 @@ Wunsch die **Torschützen** aus dem Kader. Ein Zusatz wie „n. V.“ steht hint
 Unter **Gespielte Spiele** zeigt die **Saisonstatistik** Siege, Unentschieden, Niederlagen, das
 Torverhältnis und je Spieler Einsätze und Tore. Als Einsatz zählt die Nominierung.
 
+## Spieler des Spiels
+
+Mit **Spieler des Spiels wählen** an der Mannschaft stimmen nach jedem Spiel die Beteiligten ab,
+wer am besten gespielt hat: ab Anpfiff drei Tage lang im Mitgliederbereich und in der App.
+Abstimmen dürfen die Spieler, die dabei waren, Erziehungsberechtigte für ihr Kind sowie Trainer
+und Betreuer. Wählbar sind die nominierten Spieler, wenn eine Aufstellung bekanntgegeben ist,
+sonst die mit Zusage, sonst der ganze Kader. Sich selbst wählt niemand. Bis zum Ende sieht jede
+Person nur ihre eigene Stimme und wie viele abgestimmt haben, danach alle das Ergebnis. Wer wen
+gewählt hat, zeigt HUBIplan nie. Die Saisonstatistik zählt, wie oft jemand Spieler des Spiels
+war. Nach Saisonende löscht HUBIplan die Stimmen.
+
 ## Auf der Webseite
 
 Mit **Auf der Webseite zeigen** an der Mannschaft kommt sie für die Abschnitte **Mannschaft** und

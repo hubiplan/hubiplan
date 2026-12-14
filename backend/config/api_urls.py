@@ -1438,6 +1438,10 @@ urlpatterns = [
         teams_portal.MatchResultView.as_view(),
     ),
     path(
+        "portal/<int:access_id>/teams/matches/<int:match>/vote/",
+        teams_portal.MatchVoteView.as_view(),
+    ),
+    path(
         "portal/<int:access_id>/teams/matches/<int:match>/",
         teams_portal.MatchDetailView.as_view(),
     ),

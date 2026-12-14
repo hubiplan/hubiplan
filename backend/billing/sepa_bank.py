@@ -26,7 +26,7 @@ from finance import bank_fetch
 from finance.bankweg import BankError
 
 from .models import DebitRun
-from .sepa import B2B, NS, next_bank_day, pain008, run_problems
+from .sepa import CORE, NS, next_bank_day, pain008, run_problems
 
 FORMAT = "pain.008.001.08"
 SUBJECT = "debitrun"
@@ -123,11 +123,6 @@ def obstacle(run: DebitRun, user) -> str:
         )
     if run_problems(run):
         return gettext("Die Datei passt nicht mehr zum Stand. Bitte den Lauf verwerfen.")
-    if any(item.mandate.scheme == B2B for item in run.items.all()):
-        return gettext(
-            "Firmenlastschriften (B2B) lassen sich nicht direkt einreichen. Bitte die Datei "
-            "herunterladen und im Online-Banking hochladen."
-        )
     return ""
 
 
@@ -150,6 +145,7 @@ def submit(run: DebitRun, user, pin: str, *, confirm_retry=False, confirm_downlo
         {
             "block": b["block"],
             "type": "debit",
+            "scheme": b["scheme"] or CORE,
             "format": FORMAT,
             "xml": b["xml"],
             "count": b["count"],

@@ -56,6 +56,7 @@ export function TeamForm({
   const [passKind, setPassKind] = useState(team?.pass_kind ? String(team.pass_kind) : '')
   const [scoreMode, setScoreMode] = useState<ScoreMode>(team?.score_mode ?? 'auto')
   const [website, setWebsite] = useState(team?.website ?? false)
+  const [playerVote, setPlayerVote] = useState(team?.player_vote ?? false)
   // Nur eine noch buchbare Anlage vorbelegen (gelöschte oder abgeschaltete fallen weg)
   const [venue, setVenue] = useState(
     data.venues.some((v) => v.id === team?.home_venue) ? String(team?.home_venue) : '',
@@ -96,6 +97,7 @@ export function TeamForm({
       feed_portal: feedPortal,
       score_mode: scoreMode,
       website,
+      player_vote: playerVote,
       // Ohne Modul Belegung bleibt die hinterlegte Heimspielstätte, wie sie ist
       ...(data.bookings_on ? { home_venue: venue ? Number(venue) : null } : {}),
     }
@@ -346,6 +348,14 @@ export function TeamForm({
             )}
             checked={website}
             onChange={setWebsite}
+          />
+          <Checkbox
+            label={t('Spieler des Spiels wählen')}
+            hint={t(
+              'ab Anpfiff stimmen Spieler, Eltern und Trainer drei Tage lang ab; das Ergebnis sehen danach alle im Kader',
+            )}
+            checked={playerVote}
+            onChange={setPlayerVote}
           />
         </fieldset>
         <fieldset className="stack-sm">

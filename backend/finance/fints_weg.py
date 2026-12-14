@@ -127,6 +127,8 @@ class FinTSWeg(Bankweg):
     def _client(self, access, pin: str, state: str, bank_messages: list):
         from fints.client import FinTS3PinTanClient
 
+        from . import fints_b2b  # noqa: F401 – Firmenlastschrift vor dem Lesen der Bankparameter
+
         if not self.available():
             raise BankError(
                 "unsupported", gettext("FinTS ist auf diesem Server nicht eingerichtet.")
@@ -462,8 +464,9 @@ class FinTSWeg(Bankweg):
         raise AssertionError(kind)
 
     def _order(self, client, ctx: dict, order: dict):
-        """Einen Zahlungsauftrag einreichen: SEPA-Sammellastschrift (CORE) oder
-        Sammelüberweisung (mit Empfängerüberprüfung, ``payee_check``)."""
+        """Einen Zahlungsauftrag einreichen: SEPA-Sammellastschrift (CORE), Firmen-
+        sammellastschrift (B2B, ``fints_b2b``) oder Sammelüberweisung (mit
+        Empfängerüberprüfung, ``payee_check``)."""
         from decimal import Decimal
 
         account = self._sepa_iban(ctx, ctx["job"]["iban"])
@@ -479,6 +482,12 @@ class FinTSWeg(Bankweg):
             )
         if order["type"] != "debit":
             raise AssertionError(order["type"])
+        if order.get("scheme") == "B2B":
+            from . import fints_b2b
+
+            return fints_b2b.debit(
+                client, account, order["xml"], Decimal(order["sum"]), PAIN_URN + order["format"]
+            )
         return client.sepa_debit(
             account,
             order["xml"],

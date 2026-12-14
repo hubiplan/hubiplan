@@ -10,35 +10,35 @@ export const ansicht: (RolePreviewState)[] = [
   "available": true,
   "roles": [
    {
-    "id": 171,
+    "id": 82,
     "name": "Vorstand"
    },
    {
-    "id": 172,
+    "id": 83,
     "name": "Kassierer"
    },
    {
-    "id": 173,
+    "id": 84,
     "name": "Schriftführer"
    },
    {
-    "id": 174,
+    "id": 85,
     "name": "Präsident"
    },
    {
-    "id": 175,
+    "id": 86,
     "name": "Vizepräsident"
    },
    {
-    "id": 176,
+    "id": 87,
     "name": "Oberst"
    },
    {
-    "id": 177,
+    "id": 88,
     "name": "Geschäftsführer"
    },
    {
-    "id": 178,
+    "id": 89,
     "name": "Schatzmeister"
    }
   ]
@@ -50,7 +50,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 0,
    "display_name": "Gren",
-   "id": 27,
+   "id": 3,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -65,16 +65,16 @@ export const auswahl: (DepartmentChoice[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 27,
+     "department": 3,
      "holders": [
       {
-       "id": 93,
-       "membership": 223,
+       "id": 4,
+       "membership": 1,
        "name": "Walter Platzhalter-Berg",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 90,
+     "id": 1,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -97,16 +97,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 27,
+     "department": 3,
      "holders": [
       {
-       "id": 94,
-       "membership": 224,
+       "id": 5,
+       "membership": 2,
        "name": "Hanna Simulanski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 91,
+     "id": 2,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -122,16 +122,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 27,
+     "department": 3,
      "holders": [
       {
-       "id": 95,
-       "membership": 225,
+       "id": 6,
+       "membership": 3,
        "name": "Ida Ausgedachtler",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 92,
+     "id": 3,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -146,7 +146,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Grenadierzug Eichenlaub",
-   "id": 28,
+   "id": 4,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -156,21 +156,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Grenadierzug Eichenlaub",
    "own_workspace": false,
-   "parent_unit": 27,
+   "parent_unit": 3,
    "path": "Grenadierkorps › Grenadierzug Eichenlaub",
    "roles": [
     {
      "contact_email": "",
-     "department": 28,
+     "department": 4,
      "holders": [
       {
-       "id": 96,
-       "membership": 226,
+       "id": 7,
+       "membership": 4,
        "name": "Jakob Schablonenkamp",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 93,
+     "id": 4,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -180,16 +180,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 28,
+     "department": 4,
      "holders": [
       {
-       "id": 97,
-       "membership": 227,
+       "id": 8,
+       "membership": 5,
        "name": "Eva Probandt",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 94,
+     "id": 5,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -199,16 +199,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 28,
+     "department": 4,
      "holders": [
       {
-       "id": 98,
-       "membership": 228,
+       "id": 9,
+       "membership": 6,
        "name": "Oskar Entwurfner",
        "valid_from": "2020-07-01"
       }
      ],
-     "id": 95,
+     "id": 6,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -218,16 +218,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 28,
+     "department": 4,
      "holders": [
       {
-       "id": 99,
-       "membership": 229,
+       "id": 10,
+       "membership": 7,
        "name": "Albert Pseudonymer",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 96,
+     "id": 7,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -242,7 +242,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Grenadierzug Treue Kameraden",
-   "id": 29,
+   "id": 5,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -252,21 +252,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Grenadierzug Treue Kameraden",
    "own_workspace": false,
-   "parent_unit": 27,
+   "parent_unit": 3,
    "path": "Grenadierkorps › Grenadierzug Treue Kameraden",
    "roles": [
     {
      "contact_email": "",
-     "department": 29,
+     "department": 5,
      "holders": [
       {
-       "id": 100,
-       "membership": 234,
+       "id": 11,
+       "membership": 12,
        "name": "Jakob Pseudonymer",
        "valid_from": "2021-10-01"
       }
      ],
-     "id": 97,
+     "id": 8,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -276,16 +276,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 29,
+     "department": 5,
      "holders": [
       {
-       "id": 101,
-       "membership": 235,
+       "id": 12,
+       "membership": 13,
        "name": "Jakob Pseudonymer",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 98,
+     "id": 9,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -295,16 +295,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 29,
+     "department": 5,
      "holders": [
       {
-       "id": 102,
-       "membership": 236,
+       "id": 13,
+       "membership": 14,
        "name": "Carsten Ausgedachtler",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 99,
+     "id": 10,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -314,16 +314,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 29,
+     "department": 5,
      "holders": [
       {
-       "id": 103,
-       "membership": 237,
+       "id": 14,
+       "membership": 15,
        "name": "Jakob Annahmer",
        "valid_from": "2020-02-01"
       }
      ],
-     "id": 100,
+     "id": 11,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -338,7 +338,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Grenadierzug Frohsinn",
-   "id": 30,
+   "id": 6,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -348,21 +348,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Grenadierzug Frohsinn",
    "own_workspace": false,
-   "parent_unit": 27,
+   "parent_unit": 3,
    "path": "Grenadierkorps › Grenadierzug Frohsinn",
    "roles": [
     {
      "contact_email": "",
-     "department": 30,
+     "department": 6,
      "holders": [
       {
-       "id": 104,
-       "membership": 246,
+       "id": 15,
+       "membership": 24,
        "name": "Mia Fiktiwski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 101,
+     "id": 12,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -372,16 +372,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 30,
+     "department": 6,
      "holders": [
       {
-       "id": 105,
-       "membership": 247,
+       "id": 16,
+       "membership": 25,
        "name": "Nils Exemplarius",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 102,
+     "id": 13,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -391,16 +391,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 30,
+     "department": 6,
      "holders": [
       {
-       "id": 106,
-       "membership": 248,
+       "id": 17,
+       "membership": 26,
        "name": "Viktor Simulanski",
        "valid_from": "2019-10-01"
       }
      ],
-     "id": 103,
+     "id": 14,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -410,9 +410,9 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 30,
+     "department": 6,
      "holders": [],
-     "id": 104,
+     "id": 15,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -427,7 +427,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 0,
    "display_name": "Jäger",
-   "id": 31,
+   "id": 7,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -442,16 +442,16 @@ export const auswahl: (DepartmentChoice[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 31,
+     "department": 7,
      "holders": [
       {
-       "id": 107,
-       "membership": 253,
+       "id": 18,
+       "membership": 31,
        "name": "Mia Erdachtberg",
        "valid_from": "2021-04-01"
       }
      ],
-     "id": 105,
+     "id": 16,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -474,16 +474,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 31,
+     "department": 7,
      "holders": [
       {
-       "id": 108,
-       "membership": 254,
+       "id": 19,
+       "membership": 32,
        "name": "Nils Probst-Erfunden",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 106,
+     "id": 17,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -499,16 +499,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 31,
+     "department": 7,
      "holders": [
       {
-       "id": 109,
-       "membership": 255,
+       "id": 20,
+       "membership": 33,
        "name": "Nils Modellhaus",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 107,
+     "id": 18,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -523,7 +523,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Jägerzug Grünröcke",
-   "id": 32,
+   "id": 8,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -533,21 +533,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Jägerzug Grünröcke",
    "own_workspace": false,
-   "parent_unit": 31,
+   "parent_unit": 7,
    "path": "Jägerkorps › Jägerzug Grünröcke",
    "roles": [
     {
      "contact_email": "",
-     "department": 32,
+     "department": 8,
      "holders": [
       {
-       "id": 110,
-       "membership": 256,
+       "id": 21,
+       "membership": 34,
        "name": "Ludwig Beispielhoff",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 108,
+     "id": 19,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -557,16 +557,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 32,
+     "department": 8,
      "holders": [
       {
-       "id": 111,
-       "membership": 257,
+       "id": 22,
+       "membership": 35,
        "name": "Robert Exemplarius",
        "valid_from": "2016-02-01"
       }
      ],
-     "id": 109,
+     "id": 20,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -576,16 +576,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 32,
+     "department": 8,
      "holders": [
       {
-       "id": 112,
-       "membership": 258,
+       "id": 23,
+       "membership": 36,
        "name": "Dennis Pseudonymer",
        "valid_from": "2020-02-01"
       }
      ],
-     "id": 110,
+     "id": 21,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -595,16 +595,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 32,
+     "department": 8,
      "holders": [
       {
-       "id": 113,
-       "membership": 259,
+       "id": 24,
+       "membership": 37,
        "name": "Paul Beispielhoff",
        "valid_from": "2025-01-01"
       }
      ],
-     "id": 111,
+     "id": 22,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -619,7 +619,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Jägerzug Waldeslust",
-   "id": 33,
+   "id": 9,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -629,21 +629,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Jägerzug Waldeslust",
    "own_workspace": false,
-   "parent_unit": 31,
+   "parent_unit": 7,
    "path": "Jägerkorps › Jägerzug Waldeslust",
    "roles": [
     {
      "contact_email": "",
-     "department": 33,
+     "department": 9,
      "holders": [
       {
-       "id": 114,
-       "membership": 267,
+       "id": 25,
+       "membership": 45,
        "name": "Ulrich Annahmer",
        "valid_from": "2024-10-01"
       }
      ],
-     "id": 112,
+     "id": 23,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -653,16 +653,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 33,
+     "department": 9,
      "holders": [
       {
-       "id": 115,
-       "membership": 268,
+       "id": 26,
+       "membership": 46,
        "name": "Ulrich Entwurfner",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 113,
+     "id": 24,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -672,16 +672,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 33,
+     "department": 9,
      "holders": [
       {
-       "id": 116,
-       "membership": 269,
+       "id": 27,
+       "membership": 47,
        "name": "Klara Ausgedachtler",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 114,
+     "id": 25,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -691,9 +691,9 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 33,
+     "department": 9,
      "holders": [],
-     "id": 115,
+     "id": 26,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -708,7 +708,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Jägerzug Hörnerklang",
-   "id": 34,
+   "id": 10,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -718,21 +718,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Jägerzug Hörnerklang",
    "own_workspace": false,
-   "parent_unit": 31,
+   "parent_unit": 7,
    "path": "Jägerkorps › Jägerzug Hörnerklang",
    "roles": [
     {
      "contact_email": "",
-     "department": 34,
+     "department": 10,
      "holders": [
       {
-       "id": 117,
-       "membership": 280,
+       "id": 28,
+       "membership": 58,
        "name": "Hannes Ausgedachtler",
        "valid_from": "2020-03-01"
       }
      ],
-     "id": 116,
+     "id": 27,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -742,16 +742,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 34,
+     "department": 10,
      "holders": [
       {
-       "id": 118,
-       "membership": 281,
+       "id": 29,
+       "membership": 59,
        "name": "Klara Probandt",
        "valid_from": "2022-11-01"
       }
      ],
-     "id": 117,
+     "id": 28,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -761,16 +761,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 34,
+     "department": 10,
      "holders": [
       {
-       "id": 119,
-       "membership": 282,
+       "id": 30,
+       "membership": 60,
        "name": "Ludwig Simulanski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 118,
+     "id": 29,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -780,16 +780,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 34,
+     "department": 10,
      "holders": [
       {
-       "id": 120,
-       "membership": 283,
+       "id": 31,
+       "membership": 61,
        "name": "Dennis Annahmer",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 119,
+     "id": 30,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -804,7 +804,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Jägerzug Edelweiß",
-   "id": 35,
+   "id": 11,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -814,21 +814,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Jägerzug Edelweiß",
    "own_workspace": false,
-   "parent_unit": 31,
+   "parent_unit": 7,
    "path": "Jägerkorps › Jägerzug Edelweiß",
    "roles": [
     {
      "contact_email": "",
-     "department": 35,
+     "department": 11,
      "holders": [
       {
-       "id": 121,
-       "membership": 294,
+       "id": 32,
+       "membership": 72,
        "name": "Hannes Beispielhoff",
        "valid_from": "2022-12-01"
       }
      ],
-     "id": 120,
+     "id": 31,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -838,16 +838,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 35,
+     "department": 11,
      "holders": [
       {
-       "id": 122,
-       "membership": 295,
+       "id": 33,
+       "membership": 73,
        "name": "Malte Platzhalter-Berg",
        "valid_from": "2024-03-01"
       }
      ],
-     "id": 121,
+     "id": 32,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -857,16 +857,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 35,
+     "department": 11,
      "holders": [
       {
-       "id": 123,
-       "membership": 296,
+       "id": 34,
+       "membership": 74,
        "name": "Emil Simulanski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 122,
+     "id": 33,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -876,16 +876,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 35,
+     "department": 11,
      "holders": [
       {
-       "id": 124,
-       "membership": 297,
+       "id": 35,
+       "membership": 75,
        "name": "Luise Vorlagenberg",
        "valid_from": "2024-10-01"
       }
      ],
-     "id": 123,
+     "id": 34,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -900,7 +900,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 0,
    "display_name": "Lust",
-   "id": 36,
+   "id": 12,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -915,16 +915,16 @@ export const auswahl: (DepartmentChoice[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 36,
+     "department": 12,
      "holders": [
       {
-       "id": 125,
-       "membership": 306,
+       "id": 36,
+       "membership": 84,
        "name": "Albert Modellhaus",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 124,
+     "id": 35,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -947,16 +947,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 36,
+     "department": 12,
      "holders": [
       {
-       "id": 126,
-       "membership": 307,
+       "id": 37,
+       "membership": 85,
        "name": "Gregor Modellhaus",
        "valid_from": "2022-09-01"
       }
      ],
-     "id": 125,
+     "id": 36,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -972,16 +972,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 36,
+     "department": 12,
      "holders": [
       {
-       "id": 127,
-       "membership": 308,
+       "id": 38,
+       "membership": 86,
        "name": "Frieda Beispielhoff",
        "valid_from": "2022-12-01"
       }
      ],
-     "id": 126,
+     "id": 37,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -996,7 +996,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Zug Fröhliche Runde",
-   "id": 37,
+   "id": 13,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -1006,21 +1006,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Zug Fröhliche Runde",
    "own_workspace": false,
-   "parent_unit": 36,
+   "parent_unit": 12,
    "path": "Schützenlust › Zug Fröhliche Runde",
    "roles": [
     {
      "contact_email": "",
-     "department": 37,
+     "department": 13,
      "holders": [
       {
-       "id": 128,
-       "membership": 309,
+       "id": 39,
+       "membership": 87,
        "name": "Ludwig Schablonenkamp",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 127,
+     "id": 38,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -1030,16 +1030,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 37,
+     "department": 13,
      "holders": [
       {
-       "id": 129,
-       "membership": 310,
+       "id": 40,
+       "membership": 88,
        "name": "Felix Exemplarius",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 128,
+     "id": 39,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -1049,16 +1049,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 37,
+     "department": 13,
      "holders": [
       {
-       "id": 130,
-       "membership": 311,
+       "id": 41,
+       "membership": 89,
        "name": "Paula Ausgedachtler",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 129,
+     "id": 40,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -1068,16 +1068,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 37,
+     "department": 13,
      "holders": [
       {
-       "id": 131,
-       "membership": 312,
+       "id": 42,
+       "membership": 90,
        "name": "Greta Musterfeld",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 130,
+     "id": 41,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -1092,7 +1092,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Zug Gut Schuss",
-   "id": 38,
+   "id": 14,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -1102,21 +1102,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Zug Gut Schuss",
    "own_workspace": false,
-   "parent_unit": 36,
+   "parent_unit": 12,
    "path": "Schützenlust › Zug Gut Schuss",
    "roles": [
     {
      "contact_email": "",
-     "department": 38,
+     "department": 14,
      "holders": [
       {
-       "id": 132,
-       "membership": 315,
+       "id": 43,
+       "membership": 93,
        "name": "Klara Simulanski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 131,
+     "id": 42,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -1126,16 +1126,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 38,
+     "department": 14,
      "holders": [
       {
-       "id": 133,
-       "membership": 316,
+       "id": 44,
+       "membership": 94,
        "name": "Ingo Modellhaus",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 132,
+     "id": 43,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -1145,16 +1145,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 38,
+     "department": 14,
      "holders": [
       {
-       "id": 134,
-       "membership": 317,
+       "id": 45,
+       "membership": 95,
        "name": "Ida Probandt",
        "valid_from": "2018-03-01"
       }
      ],
-     "id": 133,
+     "id": 44,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -1164,16 +1164,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 38,
+     "department": 14,
      "holders": [
       {
-       "id": 135,
-       "membership": 318,
+       "id": 46,
+       "membership": 96,
        "name": "Hannes Annahmer",
        "valid_from": "2021-05-01"
       }
      ],
-     "id": 134,
+     "id": 45,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -1188,7 +1188,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 0,
    "display_name": "Art",
-   "id": 39,
+   "id": 15,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -1203,16 +1203,16 @@ export const auswahl: (DepartmentChoice[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 39,
+     "department": 15,
      "holders": [
       {
-       "id": 136,
-       "membership": 327,
+       "id": 47,
+       "membership": 105,
        "name": "Ida Musterkötter",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 135,
+     "id": 46,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -1235,16 +1235,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 39,
+     "department": 15,
      "holders": [
       {
-       "id": 137,
-       "membership": 328,
+       "id": 48,
+       "membership": 106,
        "name": "Anke Annahmer",
        "valid_from": "2021-12-01"
       }
      ],
-     "id": 136,
+     "id": 47,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -1260,16 +1260,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 39,
+     "department": 15,
      "holders": [
       {
-       "id": 138,
-       "membership": 329,
+       "id": 49,
+       "membership": 107,
        "name": "Malte Musterkötter",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 137,
+     "id": 48,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -1284,7 +1284,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Batterie Donnerhall",
-   "id": 40,
+   "id": 16,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -1294,21 +1294,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Batterie Donnerhall",
    "own_workspace": false,
-   "parent_unit": 39,
+   "parent_unit": 15,
    "path": "Artilleriekorps › Batterie Donnerhall",
    "roles": [
     {
      "contact_email": "",
-     "department": 40,
+     "department": 16,
      "holders": [
       {
-       "id": 139,
-       "membership": 330,
+       "id": 50,
+       "membership": 108,
        "name": "Luise Ausdenk",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 138,
+     "id": 49,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -1318,16 +1318,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 40,
+     "department": 16,
      "holders": [
       {
-       "id": 140,
-       "membership": 331,
+       "id": 51,
+       "membership": 109,
        "name": "Britta Probandt",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 139,
+     "id": 50,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -1337,16 +1337,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 40,
+     "department": 16,
      "holders": [
       {
-       "id": 141,
-       "membership": 332,
+       "id": 52,
+       "membership": 110,
        "name": "Carsten Ausdenk",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 140,
+     "id": 51,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -1356,16 +1356,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 40,
+     "department": 16,
      "holders": [
       {
-       "id": 142,
-       "membership": 333,
+       "id": 53,
+       "membership": 111,
        "name": "Ludwig Schablonenkamp",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 141,
+     "id": 52,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -1380,7 +1380,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Batterie Pulverdampf",
-   "id": 41,
+   "id": 17,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -1390,21 +1390,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Batterie Pulverdampf",
    "own_workspace": false,
-   "parent_unit": 39,
+   "parent_unit": 15,
    "path": "Artilleriekorps › Batterie Pulverdampf",
    "roles": [
     {
      "contact_email": "",
-     "department": 41,
+     "department": 17,
      "holders": [
       {
-       "id": 143,
-       "membership": 340,
+       "id": 54,
+       "membership": 118,
        "name": "Jakob Fiktiwski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 142,
+     "id": 53,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -1414,16 +1414,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 41,
+     "department": 17,
      "holders": [
       {
-       "id": 144,
-       "membership": 341,
+       "id": 55,
+       "membership": 119,
        "name": "Dennis Ausgedachtler",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 143,
+     "id": 54,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -1433,16 +1433,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 41,
+     "department": 17,
      "holders": [
       {
-       "id": 145,
-       "membership": 342,
+       "id": 56,
+       "membership": 120,
        "name": "Carsten Simulanski",
        "valid_from": "2017-08-01"
       }
      ],
-     "id": 144,
+     "id": 55,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -1452,16 +1452,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 41,
+     "department": 17,
      "holders": [
       {
-       "id": 146,
-       "membership": 343,
+       "id": 57,
+       "membership": 121,
        "name": "Viktor Annahmer",
        "valid_from": "2022-04-01"
       }
      ],
-     "id": 145,
+     "id": 56,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -1476,7 +1476,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 0,
    "display_name": "Reiter",
-   "id": 42,
+   "id": 18,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -1491,16 +1491,16 @@ export const auswahl: (DepartmentChoice[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 42,
+     "department": 18,
      "holders": [
       {
-       "id": 147,
-       "membership": 352,
+       "id": 58,
+       "membership": 130,
        "name": "Paul Fiktiwski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 146,
+     "id": 57,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -1523,16 +1523,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 42,
+     "department": 18,
      "holders": [
       {
-       "id": 148,
-       "membership": 353,
+       "id": 59,
+       "membership": 131,
        "name": "Hannes Simulanski",
        "valid_from": "2016-08-01"
       }
      ],
-     "id": 147,
+     "id": 58,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -1548,16 +1548,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 42,
+     "department": 18,
      "holders": [
       {
-       "id": 149,
-       "membership": 354,
+       "id": 60,
+       "membership": 132,
        "name": "Anke Musterkötter",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 148,
+     "id": 59,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -1572,7 +1572,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Reiterzug Steigbügel",
-   "id": 43,
+   "id": 19,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -1582,21 +1582,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Reiterzug Steigbügel",
    "own_workspace": false,
-   "parent_unit": 42,
+   "parent_unit": 18,
    "path": "Reiterkorps › Reiterzug Steigbügel",
    "roles": [
     {
      "contact_email": "",
-     "department": 43,
+     "department": 19,
      "holders": [
       {
-       "id": 150,
-       "membership": 355,
+       "id": 61,
+       "membership": 133,
        "name": "Sven Exemplarius",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 149,
+     "id": 60,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -1606,16 +1606,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 43,
+     "department": 19,
      "holders": [
       {
-       "id": 151,
-       "membership": 356,
+       "id": 62,
+       "membership": 134,
        "name": "Paul Entwurfner",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 150,
+     "id": 61,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -1625,16 +1625,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 43,
+     "department": 19,
      "holders": [
       {
-       "id": 152,
-       "membership": 357,
+       "id": 63,
+       "membership": 135,
        "name": "Nils Musterkötter",
        "valid_from": "2016-11-01"
       }
      ],
-     "id": 151,
+     "id": 62,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -1644,16 +1644,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 43,
+     "department": 19,
      "holders": [
       {
-       "id": 153,
-       "membership": 358,
+       "id": 64,
+       "membership": 136,
        "name": "Carsten Schablonenkamp",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 152,
+     "id": 63,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -1668,7 +1668,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Reiterzug Hufeisen",
-   "id": 44,
+   "id": 20,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -1678,21 +1678,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Reiterzug Hufeisen",
    "own_workspace": false,
-   "parent_unit": 42,
+   "parent_unit": 18,
    "path": "Reiterkorps › Reiterzug Hufeisen",
    "roles": [
     {
      "contact_email": "",
-     "department": 44,
+     "department": 20,
      "holders": [
       {
-       "id": 154,
-       "membership": 359,
+       "id": 65,
+       "membership": 137,
        "name": "Paula Testermann",
        "valid_from": "2023-02-01"
       }
      ],
-     "id": 153,
+     "id": 64,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -1702,16 +1702,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 44,
+     "department": 20,
      "holders": [
       {
-       "id": 155,
-       "membership": 360,
+       "id": 66,
+       "membership": 138,
        "name": "Timo Probandt",
        "valid_from": "2025-08-01"
       }
      ],
-     "id": 154,
+     "id": 65,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -1721,16 +1721,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 44,
+     "department": 20,
      "holders": [
       {
-       "id": 156,
-       "membership": 361,
+       "id": 67,
+       "membership": 139,
        "name": "Dennis Beispielhoff",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 155,
+     "id": 66,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -1740,16 +1740,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 44,
+     "department": 20,
      "holders": [
       {
-       "id": 157,
-       "membership": 362,
+       "id": 68,
+       "membership": 140,
        "name": "Malte Exemplarius",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 156,
+     "id": 67,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -1764,7 +1764,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 0,
    "display_name": "Scheibe",
-   "id": 45,
+   "id": 21,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -1779,16 +1779,16 @@ export const auswahl: (DepartmentChoice[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 45,
+     "department": 21,
      "holders": [
       {
-       "id": 158,
-       "membership": 373,
+       "id": 69,
+       "membership": 151,
        "name": "Frieda Schablonenkamp",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 157,
+     "id": 68,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -1811,16 +1811,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 45,
+     "department": 21,
      "holders": [
       {
-       "id": 159,
-       "membership": 374,
+       "id": 70,
+       "membership": 152,
        "name": "Yannick Pseudonymer",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 158,
+     "id": 69,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -1836,16 +1836,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 45,
+     "department": 21,
      "holders": [
       {
-       "id": 160,
-       "membership": 375,
+       "id": 71,
+       "membership": 153,
        "name": "Malte Probst-Erfunden",
        "valid_from": "2017-09-01"
       }
      ],
-     "id": 159,
+     "id": 70,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -1860,7 +1860,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Zug Ins Schwarze",
-   "id": 46,
+   "id": 22,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -1870,21 +1870,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Zug Ins Schwarze",
    "own_workspace": false,
-   "parent_unit": 45,
+   "parent_unit": 21,
    "path": "Scheibenschützen › Zug Ins Schwarze",
    "roles": [
     {
      "contact_email": "",
-     "department": 46,
+     "department": 22,
      "holders": [
       {
-       "id": 161,
-       "membership": 376,
+       "id": 72,
+       "membership": 154,
        "name": "Anke Simulanski",
        "valid_from": "2023-03-01"
       }
      ],
-     "id": 160,
+     "id": 71,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -1894,16 +1894,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 46,
+     "department": 22,
      "holders": [
       {
-       "id": 162,
-       "membership": 377,
+       "id": 73,
+       "membership": 155,
        "name": "Ulrich Vorlagenberg",
        "valid_from": "2022-03-01"
       }
      ],
-     "id": 161,
+     "id": 72,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -1913,16 +1913,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 46,
+     "department": 22,
      "holders": [
       {
-       "id": 163,
-       "membership": 378,
+       "id": 74,
+       "membership": 156,
        "name": "Gregor Schablonenkamp",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 162,
+     "id": 73,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -1932,16 +1932,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 46,
+     "department": 22,
      "holders": [
       {
-       "id": 164,
-       "membership": 379,
+       "id": 75,
+       "membership": 157,
        "name": "Dennis Vorlagenberg",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 163,
+     "id": 74,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -1956,7 +1956,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 1,
    "display_name": "Zug Zehner",
-   "id": 47,
+   "id": 23,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -1966,21 +1966,21 @@ export const auswahl: (DepartmentChoice[])[] = [
    "label_plural_en": "Platoons",
    "name": "Zug Zehner",
    "own_workspace": false,
-   "parent_unit": 45,
+   "parent_unit": 21,
    "path": "Scheibenschützen › Zug Zehner",
    "roles": [
     {
      "contact_email": "",
-     "department": 47,
+     "department": 23,
      "holders": [
       {
-       "id": 165,
-       "membership": 385,
+       "id": 76,
+       "membership": 163,
        "name": "Carsten Musterkötter",
        "valid_from": "2023-04-01"
       }
      ],
-     "id": 164,
+     "id": 75,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -1990,16 +1990,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 47,
+     "department": 23,
      "holders": [
       {
-       "id": 166,
-       "membership": 386,
+       "id": 77,
+       "membership": 164,
        "name": "Hanna Exemplarius",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 165,
+     "id": 76,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -2009,16 +2009,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 47,
+     "department": 23,
      "holders": [
       {
-       "id": 167,
-       "membership": 387,
+       "id": 78,
+       "membership": 165,
        "name": "Walter Testermann",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 166,
+     "id": 77,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -2028,16 +2028,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 47,
+     "department": 23,
      "holders": [
       {
-       "id": 168,
-       "membership": 388,
+       "id": 79,
+       "membership": 166,
        "name": "Rita Pseudonymer",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 167,
+     "id": 78,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -2052,7 +2052,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 0,
    "display_name": "Tambour",
-   "id": 48,
+   "id": 24,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -2067,16 +2067,16 @@ export const auswahl: (DepartmentChoice[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 48,
+     "department": 24,
      "holders": [
       {
-       "id": 169,
-       "membership": 399,
+       "id": 80,
+       "membership": 177,
        "name": "Kurt Ausgedachtler",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 168,
+     "id": 79,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -2099,16 +2099,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 48,
+     "department": 24,
      "holders": [
       {
-       "id": 170,
-       "membership": 400,
+       "id": 81,
+       "membership": 178,
        "name": "Viktor Platzhalter-Berg",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 169,
+     "id": 80,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -2124,16 +2124,16 @@ export const auswahl: (DepartmentChoice[])[] = [
     },
     {
      "contact_email": "",
-     "department": 48,
+     "department": 24,
      "holders": [
       {
-       "id": 171,
-       "membership": 401,
+       "id": 82,
+       "membership": 179,
        "name": "Luise Probst-Erfunden",
        "valid_from": "2025-12-01"
       }
      ],
-     "id": 170,
+     "id": 81,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -2148,7 +2148,7 @@ export const auswahl: (DepartmentChoice[])[] = [
   {
    "depth": 0,
    "display_name": "Jugendgruppe",
-   "id": 49,
+   "id": 25,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -2186,7 +2186,7 @@ export const einheit: (OrgDetail)[] = [
   },
   "contact_email": "vorstand@sv-musterstadt.test",
   "contact_phone": "",
-  "contact_role": 171,
+  "contact_role": 82,
   "contact_source": "role",
   "country": "Deutschland",
   "date_precision": "day",
@@ -2419,8 +2419,8 @@ export const einheit: (OrgDetail)[] = [
   "fiscal_start_day": 1,
   "fiscal_start_month": 1,
   "founding_year": 1823,
-  "id": 26,
-  "imprint_key": "vlHdCmvI",
+  "id": 2,
+  "imprint_key": "UcEOOXf7",
   "jubilee_years": [
    10,
    25,
@@ -2435,8 +2435,8 @@ export const einheit: (OrgDetail)[] = [
   "label_genitive": "Vereins",
   "label_plural": "Vereine",
   "label_plural_en": "",
-  "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-  "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+  "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+  "logo_url": "/media/logos/organisationen/2-20261214103629.png",
   "member_cancellation_enabled": true,
   "member_portal_enabled": true,
   "minutes_four_eyes": false,
@@ -2566,8 +2566,8 @@ export const farben: (ThemeSettings)[] = [
     "colors": "Schützenverein Musterstadt 1823 e.V.",
     "logo": "Schützenverein Musterstadt 1823 e.V."
    },
-   "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-   "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+   "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+   "logo_url": "/media/logos/organisationen/2-20261214103629.png",
    "on_accent": "#1d2421",
    "on_primary": "#ffffff",
    "palette": [
@@ -2609,8 +2609,8 @@ export const farben: (ThemeSettings)[] = [
    }
   ],
   "has_icon": false,
-  "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-  "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+  "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+  "logo_url": "/media/logos/organisationen/2-20261214103629.png",
   "palette_roles": {},
   "palette_roles_in_app": false,
   "primary_color": "#14365d",
@@ -2622,11 +2622,11 @@ export const farben: (ThemeSettings)[] = [
 export const kette: (AuditChain)[] = [
  {
   "check": {
-   "checked_at": "2026-12-13T19:23:36.642910Z",
+   "checked_at": "2026-12-14T10:36:30.023626Z",
    "cleared": 0,
-   "entries": 69,
-   "head_hash": "58980ffd98c73110fc81e9c4dddc34cf12780e0d1886aec87aa85f900bdcfcdd",
-   "head_seq": 69,
+   "entries": 71,
+   "head_hash": "5aa1b405db7a585a40a20195282ff082f119a6046882ce795cd96d0d0e83e308",
+   "head_seq": 71,
    "ok": true,
    "problems": []
   }
@@ -2863,8 +2863,8 @@ export const meine: (OrgSummary[])[] = [
    "fee_proofs_enabled": true,
    "has_federation": false,
    "home_focus": [],
-   "id": 26,
-   "imprint_key": "vlHdCmvI",
+   "id": 2,
+   "imprint_key": "UcEOOXf7",
    "label": "Verein",
    "label_plural": "Vereine",
    "lsb_report_enabled": false,
@@ -3076,8 +3076,8 @@ export const meine: (OrgSummary[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -3271,7 +3271,7 @@ export const mitgliedschaft: (MemberSettings)[] = [
   "contact_changes_need_approval": false,
   "date_precision": "day",
   "federation_duration_rule": "all_reported",
-  "id": 26,
+  "id": 2,
   "jubilee_years": [
    10,
    25,
@@ -3303,7 +3303,7 @@ export const netzwerke: (SocialLink[])[] = [
  [
   {
    "display": "instagram.example.test/sv-musterstadt",
-   "id": 4,
+   "id": 1,
    "kind": "instagram",
    "kind_label": "Instagram",
    "label": "",
@@ -3312,7 +3312,7 @@ export const netzwerke: (SocialLink[])[] = [
   },
   {
    "display": "facebook.example.test/sv-musterstadt",
-   "id": 5,
+   "id": 2,
    "kind": "facebook",
    "kind_label": "Facebook",
    "label": "",
@@ -3321,7 +3321,7 @@ export const netzwerke: (SocialLink[])[] = [
   },
   {
    "display": "tiktok.example.test/sv-musterstadt",
-   "id": 6,
+   "id": 3,
    "kind": "tiktok",
    "kind_label": "TikTok",
    "label": "",
@@ -3336,68 +3336,68 @@ export const offen: (OpenTaskList)[] = [
   "items": [
    {
     "area": "members",
-    "created_at": "2026-12-13T19:23:37.301438Z",
+    "created_at": "2026-12-14T10:36:30.613715Z",
     "detail": "2 abgelaufen",
     "highlight": true,
     "kind": "qualifications_due",
     "kind_label": "Qualifikationen",
-    "link": "/mitglieder/qualifikationen?stand=bald&art=7",
+    "link": "/mitglieder/qualifikationen?stand=bald&art=2",
     "title": "Ersthelfer"
    },
    {
     "area": "members",
-    "created_at": "2026-12-13T19:23:37.301507Z",
+    "created_at": "2026-12-14T10:36:30.613729Z",
     "detail": "2 abgelaufen",
     "highlight": true,
     "kind": "qualifications_due",
     "kind_label": "Qualifikationen",
-    "link": "/mitglieder/qualifikationen?stand=bald&art=8",
+    "link": "/mitglieder/qualifikationen?stand=bald&art=3",
     "title": "Jugendbasislizenz"
    },
    {
     "area": "members",
-    "created_at": "2026-12-13T19:23:37.301519Z",
+    "created_at": "2026-12-14T10:36:30.613738Z",
     "detail": "1 abgelaufen",
     "highlight": true,
     "kind": "qualifications_due",
     "kind_label": "Qualifikationen",
-    "link": "/mitglieder/qualifikationen?stand=bald&art=9",
+    "link": "/mitglieder/qualifikationen?stand=bald&art=4",
     "title": "Erweitertes Führungszeugnis"
    },
    {
     "area": "members",
-    "created_at": "2026-12-13T19:23:29.584927Z",
+    "created_at": "2026-12-14T10:36:22.282273Z",
     "detail": "möchte eigene Daten ändern",
     "kind": "change_request",
     "kind_label": "Datenänderung",
     "link": "/mitglieder/anfragen/aenderungen",
-    "membership": 253,
-    "ref": 2,
+    "membership": 31,
+    "ref": 1,
     "title": "Mia Erdachtberg"
    },
    {
     "area": "members",
-    "created_at": "2026-12-13T19:23:26.350994Z",
+    "created_at": "2026-12-14T10:36:17.141668Z",
     "detail": "bereit zur Aufnahme",
     "kind": "application",
     "kind_label": "Mitgliedsantrag",
-    "link": "/mitglieder/antraege/3",
-    "ref": 3,
+    "link": "/mitglieder/antraege/1",
+    "ref": 1,
     "title": "Erika Antragsfeld"
    },
    {
     "area": "members",
-    "created_at": "2026-12-13T19:23:26.352738Z",
+    "created_at": "2026-12-14T10:36:17.143906Z",
     "detail": "bereit zur Aufnahme",
     "kind": "application",
     "kind_label": "Mitgliedsantrag",
-    "link": "/mitglieder/antraege/4",
-    "ref": 4,
+    "link": "/mitglieder/antraege/2",
+    "ref": 2,
     "title": "Otto Neuling"
    },
    {
     "area": "members",
-    "created_at": "2026-12-13T19:23:37.303234Z",
+    "created_at": "2026-12-14T10:36:30.615110Z",
     "detail": "für ermäßigte Beiträge",
     "highlight": false,
     "kind": "fee_proofs_review",
@@ -3407,7 +3407,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "members",
-    "created_at": "2026-12-13T19:23:37.320317Z",
+    "created_at": "2026-12-14T10:36:30.625570Z",
     "detail": "Ermäßigung beenden?",
     "highlight": false,
     "kind": "fee_proofs_stale",
@@ -3426,7 +3426,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "finance",
-    "created_at": "2026-12-13",
+    "created_at": "2026-12-14",
     "detail": "Lastschriftlauf anlegen",
     "kind": "debits_ready",
     "kind_label": "Lastschriften",
@@ -3444,27 +3444,27 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "finance",
-    "created_at": "2026-12-03T19:23:24.797077Z",
+    "created_at": "2026-12-04T10:36:15.897116Z",
     "detail": " · 34,90 € · Druckerpatronen Geschäftsstelle",
     "kind": "expense",
     "kind_label": "Auslage prüfen",
-    "link": "/finanzen/auslagen/6",
-    "ref": 6,
+    "link": "/finanzen/auslagen/1",
+    "ref": 1,
     "title": "Annahmer, Kurt"
    },
    {
     "area": "finance",
-    "created_at": "2026-12-03T19:23:24.797077Z",
+    "created_at": "2026-12-04T10:36:15.897116Z",
     "detail": " · 0,00 € · Fahrt zur Bezirksversammlung",
     "kind": "expense",
     "kind_label": "Auslage prüfen",
-    "link": "/finanzen/auslagen/8",
-    "ref": 8,
+    "link": "/finanzen/auslagen/3",
+    "ref": 3,
     "title": "Erdachtberg, Hannes"
    },
    {
     "area": "finance",
-    "created_at": "2026-12-13T19:23:37.278839Z",
+    "created_at": "2026-12-14T10:36:30.579077Z",
     "detail": "Freigegebene Auslagen warten auf die Auszahlung",
     "kind": "expense_pay",
     "kind_label": "Auslagen auszahlen",
@@ -3473,27 +3473,27 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "meetings",
-    "created_at": "2026-12-13T19:23:30.490195Z",
+    "created_at": "2026-12-14T10:36:22.926424Z",
     "detail": "aufnehmen oder ablehnen",
     "kind": "meeting_motions",
     "kind_label": "Versammlung",
-    "link": "/versammlungen?versammlung=7",
+    "link": "/versammlungen?versammlung=3",
     "title": "1 Antrag zu „Jahreshauptversammlung“ eingegangen"
    },
    {
     "area": "obligations",
-    "created_at": "2026-12-13T19:23:22.659681Z",
-    "detail": "Frist 07.01.2027",
+    "created_at": "2026-12-14T10:36:13.845578Z",
+    "detail": "Frist 08.01.2027",
     "highlight": false,
     "kind": "obligation",
     "kind_label": "Fristenkalender",
-    "link": "/fristenkalender?pflicht=8",
-    "ref": 8,
+    "link": "/fristenkalender?pflicht=3",
+    "ref": 3,
     "title": "Waffenrechtliche Bedürfnisbescheinigungen prüfen"
    },
    {
     "area": "privacy",
-    "created_at": "2026-12-13T19:23:37.288280Z",
+    "created_at": "2026-12-14T10:36:30.601019Z",
     "detail": "Noch keine Fassung freigegeben",
     "highlight": false,
     "kind": "privacy_concept",
@@ -3505,75 +3505,75 @@ export const offen: (OpenTaskList)[] = [
    {
     "area": "todos",
     "can_edit": true,
-    "created_at": "2026-12-13T19:23:30.685578Z",
-    "detail": "18.12.2026",
-    "due_label": "2026-12-18",
+    "created_at": "2026-12-14T10:36:23.090062Z",
+    "detail": "19.12.2026",
+    "due_label": "2026-12-19",
     "highlight": false,
     "kind": "todo",
     "kind_label": "Aufgabe",
-    "link": "/aufgaben?aufgabe=12",
+    "link": "/aufgaben?aufgabe=6",
     "overdue": false,
-    "ref": 12,
+    "ref": 6,
     "title": "Fahne abholen",
     "version": 3
    },
    {
     "area": "todos",
     "can_edit": true,
-    "created_at": "2026-12-13T19:23:19.115493Z",
-    "detail": "27.12.2026",
-    "due_label": "2026-12-27",
+    "created_at": "2026-12-14T10:36:10.203725Z",
+    "detail": "28.12.2026",
+    "due_label": "2026-12-28",
     "highlight": false,
     "kind": "todo",
     "kind_label": "Aufgabe",
-    "link": "/aufgaben?aufgabe=7",
+    "link": "/aufgaben?aufgabe=1",
     "overdue": false,
-    "ref": 7,
+    "ref": 1,
     "title": "Festzelt für das Schützenfest bestellen",
     "version": 1
    },
    {
     "area": "todos",
     "can_edit": true,
-    "created_at": "2026-12-13T19:23:19.246834Z",
-    "detail": "03.01.2027",
-    "due_label": "2027-01-03",
+    "created_at": "2026-12-14T10:36:10.356861Z",
+    "detail": "04.01.2027",
+    "due_label": "2027-01-04",
     "highlight": false,
     "kind": "todo",
     "kind_label": "Aufgabe",
-    "link": "/aufgaben?aufgabe=10",
+    "link": "/aufgaben?aufgabe=4",
     "overdue": false,
-    "ref": 10,
+    "ref": 4,
     "title": "Kassenprüfung terminieren",
     "version": 1
    },
    {
     "area": "todos",
     "can_edit": true,
-    "created_at": "2026-12-13T19:23:19.195795Z",
-    "detail": "12.01.2027",
-    "due_label": "2027-01-12",
+    "created_at": "2026-12-14T10:36:10.296930Z",
+    "detail": "13.01.2027",
+    "due_label": "2027-01-13",
     "highlight": false,
     "kind": "todo",
     "kind_label": "Aufgabe",
-    "link": "/aufgaben?aufgabe=8",
+    "link": "/aufgaben?aufgabe=2",
     "overdue": false,
-    "ref": 8,
+    "ref": 2,
     "title": "Königssilber zur Reinigung bringen",
     "version": 1
    },
    {
     "area": "todos",
     "can_edit": true,
-    "created_at": "2026-12-13T19:23:19.320588Z",
-    "detail": "27.01.2027",
-    "due_label": "2027-01-27",
+    "created_at": "2026-12-14T10:36:10.456347Z",
+    "detail": "28.01.2027",
+    "due_label": "2027-01-28",
     "highlight": false,
     "kind": "todo",
     "kind_label": "Aufgabe",
-    "link": "/aufgaben?aufgabe=11",
+    "link": "/aufgaben?aufgabe=5",
     "overdue": false,
-    "ref": 11,
+    "ref": 5,
     "title": "Jahresprogramm drucken lassen",
     "version": 1
    },
@@ -3595,7 +3595,7 @@ export const offen: (OpenTaskList)[] = [
 
 export const protokoll: (AuditPage)[] = [
  {
-  "count": 70,
+  "count": 72,
   "page": 1,
   "pages": 2,
   "results": [
@@ -3605,13 +3605,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "bis": [
       null,
-      "2027-12-13"
+      "2027-12-14"
      ]
     },
-    "id": 141,
-    "object_repr": "Rollenzuordnung 90",
+    "id": 73,
+    "object_repr": "Rollenzuordnung 1",
     "object_type": "Rollenzuordnung",
-    "timestamp": "2026-12-13T20:23:36.706795+01:00",
+    "timestamp": "2026-12-14T11:36:30.101693+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3625,12 +3625,12 @@ export const protokoll: (AuditPage)[] = [
       "eigene"
      ]
     },
-    "id": 140,
+    "id": 72,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-13T20:23:36.559052+01:00",
+    "timestamp": "2026-12-14T11:36:29.930345+01:00",
     "undo": {
-     "change_set": "7c3aadbd-3cba-4793-88eb-42d0b8f36572",
+     "change_set": "93aa46ff-bbda-42f9-a82c-8e243b5bb626",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -3644,13 +3644,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Vorschaubild der Homepage": [
       "",
-      "homepages/27-20261213192336.jpg"
+      "homepages/3-20261214103629.jpg"
      ]
     },
-    "id": 139,
+    "id": 71,
     "object_repr": "Grenadierkorps",
     "object_type": "Korps",
-    "timestamp": "2026-12-13T20:23:36.515835+01:00",
+    "timestamp": "2026-12-14T11:36:29.871321+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3661,13 +3661,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Logo/Wappen für den Dunkelmodus": [
       "",
-      "logos/abteilungen/27-dunkel-20261213192336.png"
+      "logos/abteilungen/3-dunkel-20261214103629.png"
      ]
     },
-    "id": 138,
+    "id": 70,
     "object_repr": "Grenadierkorps",
     "object_type": "Korps",
-    "timestamp": "2026-12-13T20:23:36.478990+01:00",
+    "timestamp": "2026-12-14T11:36:29.829713+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3678,13 +3678,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Logo/Wappen": [
       "",
-      "logos/abteilungen/27-20261213192336.png"
+      "logos/abteilungen/3-20261214103629.png"
      ]
     },
-    "id": 137,
+    "id": 69,
     "object_repr": "Grenadierkorps",
     "object_type": "Korps",
-    "timestamp": "2026-12-13T20:23:36.433090+01:00",
+    "timestamp": "2026-12-14T11:36:29.783754+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3714,12 +3714,12 @@ export const protokoll: (AuditPage)[] = [
       ]
      ]
     },
-    "id": 136,
+    "id": 68,
     "object_repr": "Grenadierkorps",
     "object_type": "Korps",
-    "timestamp": "2026-12-13T20:23:36.358101+01:00",
+    "timestamp": "2026-12-14T11:36:29.706733+01:00",
     "undo": {
-     "change_set": "8bf99d14-f772-441e-b601-9cdddd49a90a",
+     "change_set": "3a17d4c7-43a7-4b32-bfdb-0c8b875e7d2e",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -3733,13 +3733,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Logo/Wappen für den Dunkelmodus": [
       "",
-      "logos/organisationen/26-dunkel-20261213192336.png"
+      "logos/organisationen/2-dunkel-20261214103629.png"
      ]
     },
-    "id": 135,
+    "id": 67,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-13T20:23:36.085504+01:00",
+    "timestamp": "2026-12-14T11:36:29.544763+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3750,13 +3750,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Logo/Wappen": [
       "",
-      "logos/organisationen/26-20261213192336.png"
+      "logos/organisationen/2-20261214103629.png"
      ]
     },
-    "id": 134,
+    "id": 66,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-13T20:23:36.042564+01:00",
+    "timestamp": "2026-12-14T11:36:29.500979+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3786,12 +3786,12 @@ export const protokoll: (AuditPage)[] = [
       ]
      ]
     },
-    "id": 133,
+    "id": 65,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-13T20:23:35.987776+01:00",
+    "timestamp": "2026-12-14T11:36:29.193113+01:00",
     "undo": {
-     "change_set": "05e9d732-09a6-4ec5-91c3-2fcd0915ef9b",
+     "change_set": "a37a8b43-4990-4aa6-9a5c-abe0770214ad",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -3803,15 +3803,49 @@ export const protokoll: (AuditPage)[] = [
     "action": "create",
     "action_label": "angelegt",
     "changes": {
+     "Spiel": [
+      null,
+      "LG J – TV Beispieldorf"
+     ]
+    },
+    "id": 63,
+    "object_repr": "match 8",
+    "object_type": "match",
+    "timestamp": "2026-12-14T11:36:28.778299+01:00",
+    "undo": null,
+    "user_email": "",
+    "via": ""
+   },
+   {
+    "action": "create",
+    "action_label": "angelegt",
+    "changes": {
+     "Spiel": [
+      null,
+      "LG J – TV Beispieldorf"
+     ]
+    },
+    "id": 62,
+    "object_repr": "match 7",
+    "object_type": "match",
+    "timestamp": "2026-12-14T11:36:28.757203+01:00",
+    "undo": null,
+    "user_email": "",
+    "via": ""
+   },
+   {
+    "action": "create",
+    "action_label": "angelegt",
+    "changes": {
      "Verfügbarkeitsabfrage": [
       null,
       "Hallenturnier"
      ]
     },
-    "id": 131,
-    "object_repr": "availability poll 2",
+    "id": 61,
+    "object_repr": "availability poll 1",
     "object_type": "availability poll",
-    "timestamp": "2026-12-13T20:23:35.608977+01:00",
+    "timestamp": "2026-12-14T11:36:28.726387+01:00",
     "undo": null,
     "user_email": "",
     "via": ""
@@ -3825,10 +3859,10 @@ export const protokoll: (AuditPage)[] = [
       "SV Beispielhausen – LG J"
      ]
     },
-    "id": 130,
-    "object_repr": "match 12",
+    "id": 60,
+    "object_repr": "match 6",
     "object_type": "match",
-    "timestamp": "2026-12-13T20:23:35.592763+01:00",
+    "timestamp": "2026-12-14T11:36:28.705563+01:00",
     "undo": null,
     "user_email": "",
     "via": ""
@@ -3846,10 +3880,10 @@ export const protokoll: (AuditPage)[] = [
       "Brief"
      ]
     },
-    "id": 129,
+    "id": 59,
     "object_repr": "Meldung Kreisvergleichsschießen",
     "object_type": "Meldung",
-    "timestamp": "2026-12-13T20:23:35.501530+01:00",
+    "timestamp": "2026-12-14T11:36:28.608972+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3868,7 +3902,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "Mitglied": [
       null,
-      253
+      31
      ],
      "Name": [
       null,
@@ -3884,21 +3918,21 @@ export const protokoll: (AuditPage)[] = [
      ],
      "block": [
       null,
-      6
+      3
      ],
      "entry": [
       null,
-      10
+      5
      ],
      "team": [
       null,
-      2
+      1
      ]
     },
-    "id": 128,
-    "object_repr": "gemeldete Person 2",
+    "id": 58,
+    "object_repr": "gemeldete Person 1",
     "object_type": "gemeldete Person",
-    "timestamp": "2026-12-13T20:23:35.419106+01:00",
+    "timestamp": "2026-12-14T11:36:28.533626+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3917,17 +3951,17 @@ export const protokoll: (AuditPage)[] = [
      ],
      "block": [
       null,
-      6
+      3
      ],
      "entry": [
       null,
-      10
+      5
      ]
     },
-    "id": 127,
+    "id": 57,
     "object_repr": "SV Musterstadt I",
     "object_type": "gemeldete Mannschaft",
-    "timestamp": "2026-12-13T20:23:34.974657+01:00",
+    "timestamp": "2026-12-14T11:36:28.490017+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3954,7 +3988,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "call": [
       null,
-      4
+      2
      ],
      "geändert seit der letzten Fassung": [
       null,
@@ -3965,10 +3999,10 @@ export const protokoll: (AuditPage)[] = [
       {}
      ]
     },
-    "id": 126,
+    "id": 56,
     "object_repr": "Meldung Kreisvergleichsschießen",
     "object_type": "Meldung",
-    "timestamp": "2026-12-13T20:23:34.951782+01:00",
+    "timestamp": "2026-12-14T11:36:28.477037+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3994,10 +4028,10 @@ export const protokoll: (AuditPage)[] = [
       }
      ]
     },
-    "id": 125,
+    "id": 55,
     "object_repr": "Mannschaften",
     "object_type": "Baustein der Ausschreibung",
-    "timestamp": "2026-12-13T20:23:34.918069+01:00",
+    "timestamp": "2026-12-14T11:36:28.448298+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4035,13 +4069,13 @@ export const protokoll: (AuditPage)[] = [
      ],
      "call": [
       null,
-      4
+      2
      ]
     },
-    "id": 124,
+    "id": 54,
     "object_repr": "Mannschaften",
     "object_type": "Baustein der Ausschreibung",
-    "timestamp": "2026-12-13T20:23:34.878156+01:00",
+    "timestamp": "2026-12-14T11:36:28.411652+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4076,7 +4110,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "Datum des Anlasses": [
       null,
-      "2027-02-11"
+      "2027-02-12"
      ],
      "E-Mail des Veranstalters": [
       null,
@@ -4088,7 +4122,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "Meldeschluss": [
       null,
-      "2027-01-22"
+      "2027-01-23"
      ],
      "Ort": [
       null,
@@ -4119,10 +4153,10 @@ export const protokoll: (AuditPage)[] = [
       "ersatz"
      ]
     },
-    "id": 123,
+    "id": 53,
     "object_repr": "Kreisvergleichsschießen",
     "object_type": "Ausschreibung",
-    "timestamp": "2026-12-13T20:23:34.866709+01:00",
+    "timestamp": "2026-12-14T11:36:28.402928+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4133,25 +4167,25 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "created by": [
       null,
-      6
+      1
      ],
      "discount": [
       null,
-      2
+      1
      ],
      "membership": [
       null,
-      253
+      31
      ],
      "von": [
       null,
       "2015-01-01"
      ]
     },
-    "id": 122,
-    "object_repr": "discount assignment 2",
+    "id": 52,
+    "object_repr": "discount assignment 1",
     "object_type": "discount assignment",
-    "timestamp": "2026-12-13T20:23:34.631586+01:00",
+    "timestamp": "2026-12-14T11:36:28.002756+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4213,10 +4247,10 @@ export const protokoll: (AuditPage)[] = [
       1
      ]
     },
-    "id": 121,
+    "id": 51,
     "object_repr": "Studierende",
     "object_type": "Ermäßigung mit Nachweis",
-    "timestamp": "2026-12-13T20:23:34.597201+01:00",
+    "timestamp": "2026-12-14T11:36:27.968817+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4227,13 +4261,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Protokoll freigegeben": [
       null,
-      "0110ad08f2fbaca1b1358c786176daded4d5fced1427ee4ca7d12379cde02145"
+      "f8aa06d7b4a6c6be1480745a3a2be98fbdb421264da74b27bf68b2d79e10a367"
      ]
     },
-    "id": 120,
-    "object_repr": "meeting 8",
+    "id": 50,
+    "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-13T20:23:34.373322+01:00",
+    "timestamp": "2026-12-14T11:36:27.694192+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4247,10 +4281,10 @@ export const protokoll: (AuditPage)[] = [
       "Vera Vorstand"
      ]
     },
-    "id": 119,
-    "object_repr": "meeting 8",
+    "id": 49,
+    "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-13T20:23:34.321746+01:00",
+    "timestamp": "2026-12-14T11:36:27.617435+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4264,10 +4298,10 @@ export const protokoll: (AuditPage)[] = [
       "Vera Vorstand"
      ]
     },
-    "id": 118,
-    "object_repr": "meeting 8",
+    "id": 48,
+    "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-13T20:23:34.287132+01:00",
+    "timestamp": "2026-12-14T11:36:27.577497+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4289,10 +4323,10 @@ export const protokoll: (AuditPage)[] = [
       3
      ]
     },
-    "id": 117,
-    "object_repr": "meeting 8",
+    "id": 47,
+    "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-13T20:23:34.252773+01:00",
+    "timestamp": "2026-12-14T11:36:27.539745+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4314,10 +4348,10 @@ export const protokoll: (AuditPage)[] = [
       "held"
      ]
     },
-    "id": 116,
-    "object_repr": "meeting 8",
+    "id": 46,
+    "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-13T20:23:34.211547+01:00",
+    "timestamp": "2026-12-14T11:36:27.496184+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4348,15 +4382,15 @@ export const protokoll: (AuditPage)[] = [
      ],
      "created by": [
       null,
-      6
+      1
      ],
      "event": [
       null,
-      60
+      29
      ],
      "kind": [
       null,
-      4
+      1
      ],
      "remote": [
       null,
@@ -4371,12 +4405,12 @@ export const protokoll: (AuditPage)[] = [
       1
      ]
     },
-    "id": 115,
-    "object_repr": "meeting 8",
+    "id": 45,
+    "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-13T20:23:34.160638+01:00",
+    "timestamp": "2026-12-14T11:36:27.442656+01:00",
     "undo": {
-     "change_set": "df6b4b48-d51a-4f09-99d5-1cfee9ede343",
+     "change_set": "5afa92b8-4972-4e96-b06b-8eb382657846",
      "is_undo": false,
      "reason": "Lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4393,12 +4427,12 @@ export const protokoll: (AuditPage)[] = [
       false
      ]
     },
-    "id": 114,
+    "id": 44,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-13T20:23:34.078549+01:00",
+    "timestamp": "2026-12-14T11:36:27.355120+01:00",
     "undo": {
-     "change_set": "42398936-14bb-41aa-8735-393030e5506a",
+     "change_set": "f3301c0b-7929-4e4e-8536-69b0b82e06df",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4415,10 +4449,10 @@ export const protokoll: (AuditPage)[] = [
       "zurückgenommen"
      ]
     },
-    "id": 113,
-    "object_repr": "Kündigung 2",
+    "id": 43,
+    "object_repr": "Kündigung 1",
     "object_type": "Kündigung",
-    "timestamp": "2026-12-13T20:23:34.036789+01:00",
+    "timestamp": "2026-12-14T11:36:27.311116+01:00",
     "undo": null,
     "user_email": "major.jaeger@sv-musterstadt.test",
     "via": ""
@@ -4432,10 +4466,10 @@ export const protokoll: (AuditPage)[] = [
       "2027-12-31"
      ]
     },
-    "id": 112,
-    "object_repr": "Kündigung 2",
+    "id": 42,
+    "object_repr": "Kündigung 1",
     "object_type": "Kündigung",
-    "timestamp": "2026-12-13T20:23:34.014113+01:00",
+    "timestamp": "2026-12-14T11:36:27.280635+01:00",
     "undo": null,
     "user_email": "major.jaeger@sv-musterstadt.test",
     "via": ""
@@ -4449,12 +4483,12 @@ export const protokoll: (AuditPage)[] = [
       true
      ]
     },
-    "id": 111,
+    "id": 41,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-13T20:23:33.958357+01:00",
+    "timestamp": "2026-12-14T11:36:27.229570+01:00",
     "undo": {
-     "change_set": "56a9f10d-3782-4289-a38e-99f4fb5975a7",
+     "change_set": "124e84e3-b5f5-415b-87fa-49f8acd04d3b",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4471,10 +4505,10 @@ export const protokoll: (AuditPage)[] = [
       "212 E-Mails, 0 Briefe"
      ]
     },
-    "id": 110,
+    "id": 40,
     "object_repr": "Einladung zum Sommerfest",
     "object_type": "Rundschreiben",
-    "timestamp": "2026-12-13T20:23:33.701950+01:00",
+    "timestamp": "2026-12-14T11:36:26.939344+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4488,10 +4522,10 @@ export const protokoll: (AuditPage)[] = [
       "Einladung zum Sommerfest"
      ]
     },
-    "id": 109,
+    "id": 39,
     "object_repr": "Einladung zum Sommerfest",
     "object_type": "Rundschreiben",
-    "timestamp": "2026-12-13T20:23:32.768853+01:00",
+    "timestamp": "2026-12-14T11:36:25.973691+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4509,10 +4543,10 @@ export const protokoll: (AuditPage)[] = [
       2
      ]
     },
-    "id": 108,
-    "object_repr": "helper plan 8",
+    "id": 38,
+    "object_repr": "helper plan 4",
     "object_type": "helper plan",
-    "timestamp": "2026-12-13T20:23:32.696910+01:00",
+    "timestamp": "2026-12-14T11:36:25.906743+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4535,7 +4569,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "created by": [
       null,
-      6
+      1
      ],
      "max shifts": [
       null,
@@ -4562,10 +4596,10 @@ export const protokoll: (AuditPage)[] = [
       1
      ]
     },
-    "id": 107,
-    "object_repr": "helper plan 8",
+    "id": 37,
+    "object_repr": "helper plan 4",
     "object_type": "helper plan",
-    "timestamp": "2026-12-13T20:23:32.617584+01:00",
+    "timestamp": "2026-12-14T11:36:25.831186+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4579,12 +4613,12 @@ export const protokoll: (AuditPage)[] = [
       "40,00 € von Girokonto (2026-0061)"
      ]
     },
-    "id": 106,
-    "object_repr": "expense claim 10",
+    "id": 36,
+    "object_repr": "expense claim 5",
     "object_type": "expense claim",
-    "timestamp": "2026-12-13T20:23:32.387986+01:00",
+    "timestamp": "2026-12-14T11:36:25.645111+01:00",
     "undo": {
-     "change_set": "34111d90-ca49-4dde-b74a-6b44c80013d8",
+     "change_set": "fa40fcbe-7e9e-441b-a332-f5d035c12480",
      "is_undo": false,
      "reason": "Betrifft Belege (Dateien).",
      "state": "blocked"
@@ -4601,10 +4635,10 @@ export const protokoll: (AuditPage)[] = [
       "MITGL-2031-1 (DE02 **** 2051)"
      ]
     },
-    "id": 105,
-    "object_repr": "SEPA-Mandat 2",
+    "id": 35,
+    "object_repr": "SEPA-Mandat 1",
     "object_type": "SEPA-Mandat",
-    "timestamp": "2026-12-13T20:23:31.962034+01:00",
+    "timestamp": "2026-12-14T11:36:24.777277+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4618,10 +4652,10 @@ export const protokoll: (AuditPage)[] = [
       "R2026-0001 festgeschrieben"
      ]
     },
-    "id": 104,
-    "object_repr": "Rechnung 59",
+    "id": 34,
+    "object_repr": "Rechnung 28",
     "object_type": "Rechnung",
-    "timestamp": "2026-12-13T20:23:31.906953+01:00",
+    "timestamp": "2026-12-14T11:36:24.700924+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4635,12 +4669,12 @@ export const protokoll: (AuditPage)[] = [
       "Entwurf für Mia Erdachtberg"
      ]
     },
-    "id": 103,
-    "object_repr": "Rechnung 59",
+    "id": 33,
+    "object_repr": "Rechnung 28",
     "object_type": "Rechnung",
-    "timestamp": "2026-12-13T20:23:31.815143+01:00",
+    "timestamp": "2026-12-14T11:36:24.578902+01:00",
     "undo": {
-     "change_set": "4887c7ed-c94d-422b-a4a1-e6c0e56b0cc9",
+     "change_set": "c64b8980-d43e-4c7a-94c2-21bca91e0f8d",
      "is_undo": false,
      "reason": "",
      "state": "possible"
@@ -4657,12 +4691,12 @@ export const protokoll: (AuditPage)[] = [
       "update"
      ]
     },
-    "id": 102,
+    "id": 32,
     "object_repr": "Aufgabe",
     "object_type": "Aufgabe",
-    "timestamp": "2026-12-13T20:23:31.473440+01:00",
+    "timestamp": "2026-12-14T11:36:24.122570+01:00",
     "undo": {
-     "change_set": "2460dc2c-8d6b-426c-a23a-ad4bb730793b",
+     "change_set": "e20b527d-ca12-44f6-a37f-0c89efd70ad1",
      "is_undo": false,
      "reason": "Freigaben lassen sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4680,17 +4714,17 @@ export const protokoll: (AuditPage)[] = [
      ],
      "edited at": [
       null,
-      "2026-12-13T19:23:30.647989+00:00"
+      "2026-12-14T10:36:23.060841+00:00"
      ],
      "version": [
       1,
       2
      ]
     },
-    "id": 101,
-    "object_repr": "notice 12",
+    "id": 31,
+    "object_repr": "notice 6",
     "object_type": "notice",
-    "timestamp": "2026-12-13T20:23:30.659308+01:00",
+    "timestamp": "2026-12-14T11:36:23.069167+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4701,7 +4735,7 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Anzeigen bis": [
       null,
-      "2026-12-22"
+      "2026-12-23"
      ],
      "Text": [
       null,
@@ -4713,7 +4747,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "created by": [
       null,
-      6
+      1
      ],
      "pinned": [
       null,
@@ -4728,10 +4762,10 @@ export const protokoll: (AuditPage)[] = [
       1
      ]
     },
-    "id": 100,
-    "object_repr": "notice 12",
+    "id": 30,
+    "object_repr": "notice 6",
     "object_type": "notice",
-    "timestamp": "2026-12-13T20:23:30.612534+01:00",
+    "timestamp": "2026-12-14T11:36:23.027287+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4762,15 +4796,15 @@ export const protokoll: (AuditPage)[] = [
      ],
      "created by": [
       null,
-      6
+      1
      ],
      "event": [
       null,
-      59
+      28
      ],
      "kind": [
       null,
-      4
+      1
      ],
      "remote": [
       null,
@@ -4785,12 +4819,12 @@ export const protokoll: (AuditPage)[] = [
       1
      ]
     },
-    "id": 99,
-    "object_repr": "meeting 7",
+    "id": 29,
+    "object_repr": "meeting 3",
     "object_type": "meeting",
-    "timestamp": "2026-12-13T20:23:30.516689+01:00",
+    "timestamp": "2026-12-14T11:36:22.949547+01:00",
     "undo": {
-     "change_set": "6d2104f7-1f99-4e9d-806b-d5de0fa1e418",
+     "change_set": "d71f760b-0e22-4942-a953-990d10258be4",
      "is_undo": false,
      "reason": "Lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4807,10 +4841,10 @@ export const protokoll: (AuditPage)[] = [
       "läuft"
      ]
     },
-    "id": 98,
-    "object_repr": "survey 6",
+    "id": 28,
+    "object_repr": "survey 3",
     "object_type": "survey",
-    "timestamp": "2026-12-13T20:23:29.871939+01:00",
+    "timestamp": "2026-12-14T11:36:22.458516+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4825,7 +4859,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "Ende": [
       null,
-      "2026-12-20T20:23:29.161637+01:00"
+      "2026-12-21T11:36:21.807806+01:00"
      ],
      "Titel": [
       null,
@@ -4837,11 +4871,11 @@ export const protokoll: (AuditPage)[] = [
      ],
      "created by": [
       null,
-      6
+      1
      ],
      "event": [
       null,
-      33
+      2
      ],
      "filters": [
       null,
@@ -4872,10 +4906,10 @@ export const protokoll: (AuditPage)[] = [
       1
      ]
     },
-    "id": 97,
-    "object_repr": "survey 6",
+    "id": 27,
+    "object_repr": "survey 3",
     "object_type": "survey",
-    "timestamp": "2026-12-13T20:23:29.784956+01:00",
+    "timestamp": "2026-12-14T11:36:22.420202+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4889,10 +4923,10 @@ export const protokoll: (AuditPage)[] = [
       "freigegeben"
      ]
     },
-    "id": 96,
-    "object_repr": "Vereinsmitgliedschaft 253",
+    "id": 26,
+    "object_repr": "Vereinsmitgliedschaft 31",
     "object_type": "Mitgliedschaft",
-    "timestamp": "2026-12-13T20:23:29.701147+01:00",
+    "timestamp": "2026-12-14T11:36:22.364533+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4907,13 +4941,13 @@ export const protokoll: (AuditPage)[] = [
      ],
      "Foto-Einwilligung": [
       null,
-      "13.12.2026 (Mitglied, App)"
+      "14.12.2026 (Mitglied, App)"
      ]
     },
-    "id": 95,
-    "object_repr": "Vereinsmitgliedschaft 253",
+    "id": 25,
+    "object_repr": "Vereinsmitgliedschaft 31",
     "object_type": "Mitgliedschaft",
-    "timestamp": "2026-12-13T20:23:29.652910+01:00",
+    "timestamp": "2026-12-14T11:36:22.329008+01:00",
     "undo": null,
     "user_email": "major.jaeger@sv-musterstadt.test",
     "via": ""
@@ -4927,10 +4961,10 @@ export const protokoll: (AuditPage)[] = [
       "Muster-Beispiel"
      ]
     },
-    "id": 94,
-    "object_repr": "Änderungsmeldung 2",
+    "id": 24,
+    "object_repr": "Änderungsmeldung 1",
     "object_type": "Datenänderung",
-    "timestamp": "2026-12-13T20:23:29.594589+01:00",
+    "timestamp": "2026-12-14T11:36:22.288491+01:00",
     "undo": null,
     "user_email": "major.jaeger@sv-musterstadt.test",
     "via": ""
@@ -4944,61 +4978,17 @@ export const protokoll: (AuditPage)[] = [
       "0123 456789"
      ]
     },
-    "id": 93,
-    "object_repr": "Vereinsmitgliedschaft 253",
+    "id": 23,
+    "object_repr": "Vereinsmitgliedschaft 31",
     "object_type": "Mitgliedschaft",
-    "timestamp": "2026-12-13T20:23:29.534885+01:00",
+    "timestamp": "2026-12-14T11:36:22.236547+01:00",
     "undo": {
-     "change_set": "4b183ce6-f443-492a-baef-28c6a7878359",
+     "change_set": "0877b215-3c61-4771-96eb-4ddaf1fd5dad",
      "is_undo": false,
      "reason": "",
      "state": "possible"
     },
     "user_email": "major.jaeger@sv-musterstadt.test",
-    "via": ""
-   },
-   {
-    "action": "update",
-    "action_label": "geändert",
-    "changes": {
-     "Rückmeldung Erdachtberg, Mia": [
-      null,
-      "Zusage"
-     ]
-    },
-    "id": 92,
-    "object_repr": "Generalversammlung",
-    "object_type": "Termin",
-    "timestamp": "2026-12-13T20:23:29.395619+01:00",
-    "undo": {
-     "change_set": "08e6b888-4ad6-4ad0-a7cc-79d0032cf338",
-     "is_undo": false,
-     "reason": "",
-     "state": "possible"
-    },
-    "user_email": "major.jaeger@sv-musterstadt.test",
-    "via": ""
-   },
-   {
-    "action": "update",
-    "action_label": "geändert",
-    "changes": {
-     "Ausgeblendet": [
-      null,
-      "Bezirksjugendtag (09.01.2027)"
-     ]
-    },
-    "id": 91,
-    "object_repr": "Bezirksverband",
-    "object_type": "Fremder Kalender",
-    "timestamp": "2026-12-13T20:23:29.070112+01:00",
-    "undo": {
-     "change_set": "fec55e9a-07de-4ab1-aac7-81ad28e17e11",
-     "is_undo": false,
-     "reason": "",
-     "state": "possible"
-    },
-    "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
    }
   ]
@@ -6240,7 +6230,7 @@ export const rollen: (Role[])[] = [
    "assignment_count": 1,
    "contact_email": "vorstand@sv-musterstadt.test",
    "description": "",
-   "id": 171,
+   "id": 82,
    "in_chronicle": false,
    "is_board": true,
    "name": "Vorstand",
@@ -6340,7 +6330,7 @@ export const rollen: (Role[])[] = [
    "assignment_count": 1,
    "contact_email": "kasse@sv-musterstadt.test",
    "description": "",
-   "id": 172,
+   "id": 83,
    "in_chronicle": false,
    "is_board": true,
    "name": "Kassierer",
@@ -6362,7 +6352,7 @@ export const rollen: (Role[])[] = [
    "assignment_count": 1,
    "contact_email": "schriftfuehrer@sv-musterstadt.test",
    "description": "",
-   "id": 173,
+   "id": 84,
    "in_chronicle": false,
    "is_board": true,
    "name": "Schriftführer",
@@ -6387,7 +6377,7 @@ export const rollen: (Role[])[] = [
    "assignment_count": 1,
    "contact_email": "",
    "description": "",
-   "id": 174,
+   "id": 85,
    "in_chronicle": true,
    "is_board": true,
    "name": "Präsident",
@@ -6402,7 +6392,7 @@ export const rollen: (Role[])[] = [
    "assignment_count": 1,
    "contact_email": "",
    "description": "",
-   "id": 175,
+   "id": 86,
    "in_chronicle": true,
    "is_board": true,
    "name": "Vizepräsident",
@@ -6417,7 +6407,7 @@ export const rollen: (Role[])[] = [
    "assignment_count": 1,
    "contact_email": "",
    "description": "",
-   "id": 176,
+   "id": 87,
    "in_chronicle": true,
    "is_board": true,
    "name": "Oberst",
@@ -6432,7 +6422,7 @@ export const rollen: (Role[])[] = [
    "assignment_count": 1,
    "contact_email": "",
    "description": "",
-   "id": 177,
+   "id": 88,
    "in_chronicle": false,
    "is_board": true,
    "name": "Geschäftsführer",
@@ -6447,7 +6437,7 @@ export const rollen: (Role[])[] = [
    "assignment_count": 1,
    "contact_email": "",
    "description": "",
-   "id": 178,
+   "id": 89,
    "in_chronicle": false,
    "is_board": true,
    "name": "Schatzmeister",
@@ -6503,8 +6493,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Grenadierkorps"
     },
-    "logo_dark_url": "/media/logos/abteilungen/27-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/abteilungen/27-20261213192336.png",
+    "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/abteilungen/3-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -6549,7 +6539,7 @@ export const untereinheiten: (Department[])[] = [
      "to": 2
     }
    ],
-   "id": 27,
+   "id": 3,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -6557,8 +6547,8 @@ export const untereinheiten: (Department[])[] = [
    "label_gender": "n",
    "label_plural": "Korps",
    "label_plural_en": "Corps",
-   "logo_dark_url": "/media/logos/abteilungen/27-dunkel-20261213192336.png",
-   "logo_url": "/media/logos/abteilungen/27-20261213192336.png",
+   "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261214103629.png",
+   "logo_url": "/media/logos/abteilungen/3-20261214103629.png",
    "member_count": 0,
    "name": "Grenadierkorps",
    "own_website": false,
@@ -6573,16 +6563,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 27,
+     "department": 3,
      "holders": [
       {
-       "id": 93,
-       "membership": 223,
+       "id": 4,
+       "membership": 1,
        "name": "Walter Platzhalter-Berg",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 90,
+     "id": 1,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -6605,16 +6595,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 27,
+     "department": 3,
      "holders": [
       {
-       "id": 94,
-       "membership": 224,
+       "id": 5,
+       "membership": 2,
        "name": "Hanna Simulanski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 91,
+     "id": 2,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -6630,16 +6620,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 27,
+     "department": 3,
      "holders": [
       {
-       "id": 95,
-       "membership": 225,
+       "id": 6,
+       "membership": 3,
        "name": "Ida Ausgedachtler",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 92,
+     "id": 3,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -6657,7 +6647,7 @@ export const untereinheiten: (Department[])[] = [
    ],
    "website": "",
    "website_image_custom": true,
-   "website_image_url": "/media/homepages/27-20261213192336.jpg",
+   "website_image_url": "/media/homepages/3-20261214103629.jpg",
    "website_on_site": false
   },
   {
@@ -6700,8 +6690,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Grenadierkorps"
     },
-    "logo_dark_url": "/media/logos/abteilungen/27-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/abteilungen/27-20261213192336.png",
+    "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/abteilungen/3-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -6734,7 +6724,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1833,
    "gradients": [],
-   "id": 28,
+   "id": 4,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -6750,7 +6740,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 27,
+   "parent_unit": 3,
    "path": "Grenadierkorps › Grenadierzug Eichenlaub",
    "primary_color": "",
    "primary_color_name": "",
@@ -6758,16 +6748,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 28,
+     "department": 4,
      "holders": [
       {
-       "id": 96,
-       "membership": 226,
+       "id": 7,
+       "membership": 4,
        "name": "Jakob Schablonenkamp",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 93,
+     "id": 4,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -6777,16 +6767,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 28,
+     "department": 4,
      "holders": [
       {
-       "id": 97,
-       "membership": 227,
+       "id": 8,
+       "membership": 5,
        "name": "Eva Probandt",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 94,
+     "id": 5,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -6796,16 +6786,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 28,
+     "department": 4,
      "holders": [
       {
-       "id": 98,
-       "membership": 228,
+       "id": 9,
+       "membership": 6,
        "name": "Oskar Entwurfner",
        "valid_from": "2020-07-01"
       }
      ],
-     "id": 95,
+     "id": 6,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -6815,16 +6805,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 28,
+     "department": 4,
      "holders": [
       {
-       "id": 99,
-       "membership": 229,
+       "id": 10,
+       "membership": 7,
        "name": "Albert Pseudonymer",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 96,
+     "id": 7,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -6883,8 +6873,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Grenadierkorps"
     },
-    "logo_dark_url": "/media/logos/abteilungen/27-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/abteilungen/27-20261213192336.png",
+    "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/abteilungen/3-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -6917,7 +6907,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1843,
    "gradients": [],
-   "id": 29,
+   "id": 5,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -6933,7 +6923,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 27,
+   "parent_unit": 3,
    "path": "Grenadierkorps › Grenadierzug Treue Kameraden",
    "primary_color": "",
    "primary_color_name": "",
@@ -6941,16 +6931,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 29,
+     "department": 5,
      "holders": [
       {
-       "id": 100,
-       "membership": 234,
+       "id": 11,
+       "membership": 12,
        "name": "Jakob Pseudonymer",
        "valid_from": "2021-10-01"
       }
      ],
-     "id": 97,
+     "id": 8,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -6960,16 +6950,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 29,
+     "department": 5,
      "holders": [
       {
-       "id": 101,
-       "membership": 235,
+       "id": 12,
+       "membership": 13,
        "name": "Jakob Pseudonymer",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 98,
+     "id": 9,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -6979,16 +6969,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 29,
+     "department": 5,
      "holders": [
       {
-       "id": 102,
-       "membership": 236,
+       "id": 13,
+       "membership": 14,
        "name": "Carsten Ausgedachtler",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 99,
+     "id": 10,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -6998,16 +6988,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 29,
+     "department": 5,
      "holders": [
       {
-       "id": 103,
-       "membership": 237,
+       "id": 14,
+       "membership": 15,
        "name": "Jakob Annahmer",
        "valid_from": "2020-02-01"
       }
      ],
-     "id": 100,
+     "id": 11,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -7066,8 +7056,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Grenadierkorps"
     },
-    "logo_dark_url": "/media/logos/abteilungen/27-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/abteilungen/27-20261213192336.png",
+    "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/abteilungen/3-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -7100,7 +7090,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1853,
    "gradients": [],
-   "id": 30,
+   "id": 6,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -7116,7 +7106,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 27,
+   "parent_unit": 3,
    "path": "Grenadierkorps › Grenadierzug Frohsinn",
    "primary_color": "",
    "primary_color_name": "",
@@ -7124,16 +7114,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 30,
+     "department": 6,
      "holders": [
       {
-       "id": 104,
-       "membership": 246,
+       "id": 15,
+       "membership": 24,
        "name": "Mia Fiktiwski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 101,
+     "id": 12,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -7143,16 +7133,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 30,
+     "department": 6,
      "holders": [
       {
-       "id": 105,
-       "membership": 247,
+       "id": 16,
+       "membership": 25,
        "name": "Nils Exemplarius",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 102,
+     "id": 13,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -7162,16 +7152,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 30,
+     "department": 6,
      "holders": [
       {
-       "id": 106,
-       "membership": 248,
+       "id": 17,
+       "membership": 26,
        "name": "Viktor Simulanski",
        "valid_from": "2019-10-01"
       }
      ],
-     "id": 103,
+     "id": 14,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -7181,9 +7171,9 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 30,
+     "department": 6,
      "holders": [],
-     "id": 104,
+     "id": 15,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -7242,8 +7232,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -7276,7 +7266,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1850,
    "gradients": [],
-   "id": 31,
+   "id": 7,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -7300,16 +7290,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 31,
+     "department": 7,
      "holders": [
       {
-       "id": 107,
-       "membership": 253,
+       "id": 18,
+       "membership": 31,
        "name": "Mia Erdachtberg",
        "valid_from": "2021-04-01"
       }
      ],
-     "id": 105,
+     "id": 16,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -7332,16 +7322,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 31,
+     "department": 7,
      "holders": [
       {
-       "id": 108,
-       "membership": 254,
+       "id": 19,
+       "membership": 32,
        "name": "Nils Probst-Erfunden",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 106,
+     "id": 17,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -7357,16 +7347,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 31,
+     "department": 7,
      "holders": [
       {
-       "id": 109,
-       "membership": 255,
+       "id": 20,
+       "membership": 33,
        "name": "Nils Modellhaus",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 107,
+     "id": 18,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -7425,8 +7415,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -7459,7 +7449,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1860,
    "gradients": [],
-   "id": 32,
+   "id": 8,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -7475,7 +7465,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 31,
+   "parent_unit": 7,
    "path": "Jägerkorps › Jägerzug Grünröcke",
    "primary_color": "",
    "primary_color_name": "",
@@ -7483,16 +7473,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 32,
+     "department": 8,
      "holders": [
       {
-       "id": 110,
-       "membership": 256,
+       "id": 21,
+       "membership": 34,
        "name": "Ludwig Beispielhoff",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 108,
+     "id": 19,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -7502,16 +7492,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 32,
+     "department": 8,
      "holders": [
       {
-       "id": 111,
-       "membership": 257,
+       "id": 22,
+       "membership": 35,
        "name": "Robert Exemplarius",
        "valid_from": "2016-02-01"
       }
      ],
-     "id": 109,
+     "id": 20,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -7521,16 +7511,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 32,
+     "department": 8,
      "holders": [
       {
-       "id": 112,
-       "membership": 258,
+       "id": 23,
+       "membership": 36,
        "name": "Dennis Pseudonymer",
        "valid_from": "2020-02-01"
       }
      ],
-     "id": 110,
+     "id": 21,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -7540,16 +7530,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 32,
+     "department": 8,
      "holders": [
       {
-       "id": 113,
-       "membership": 259,
+       "id": 24,
+       "membership": 37,
        "name": "Paul Beispielhoff",
        "valid_from": "2025-01-01"
       }
      ],
-     "id": 111,
+     "id": 22,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -7608,8 +7598,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -7642,7 +7632,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1870,
    "gradients": [],
-   "id": 33,
+   "id": 9,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -7658,7 +7648,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 31,
+   "parent_unit": 7,
    "path": "Jägerkorps › Jägerzug Waldeslust",
    "primary_color": "",
    "primary_color_name": "",
@@ -7666,16 +7656,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 33,
+     "department": 9,
      "holders": [
       {
-       "id": 114,
-       "membership": 267,
+       "id": 25,
+       "membership": 45,
        "name": "Ulrich Annahmer",
        "valid_from": "2024-10-01"
       }
      ],
-     "id": 112,
+     "id": 23,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -7685,16 +7675,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 33,
+     "department": 9,
      "holders": [
       {
-       "id": 115,
-       "membership": 268,
+       "id": 26,
+       "membership": 46,
        "name": "Ulrich Entwurfner",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 113,
+     "id": 24,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -7704,16 +7694,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 33,
+     "department": 9,
      "holders": [
       {
-       "id": 116,
-       "membership": 269,
+       "id": 27,
+       "membership": 47,
        "name": "Klara Ausgedachtler",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 114,
+     "id": 25,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -7723,9 +7713,9 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 33,
+     "department": 9,
      "holders": [],
-     "id": 115,
+     "id": 26,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -7784,8 +7774,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -7818,7 +7808,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1880,
    "gradients": [],
-   "id": 34,
+   "id": 10,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -7834,7 +7824,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 31,
+   "parent_unit": 7,
    "path": "Jägerkorps › Jägerzug Hörnerklang",
    "primary_color": "",
    "primary_color_name": "",
@@ -7842,16 +7832,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 34,
+     "department": 10,
      "holders": [
       {
-       "id": 117,
-       "membership": 280,
+       "id": 28,
+       "membership": 58,
        "name": "Hannes Ausgedachtler",
        "valid_from": "2020-03-01"
       }
      ],
-     "id": 116,
+     "id": 27,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -7861,16 +7851,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 34,
+     "department": 10,
      "holders": [
       {
-       "id": 118,
-       "membership": 281,
+       "id": 29,
+       "membership": 59,
        "name": "Klara Probandt",
        "valid_from": "2022-11-01"
       }
      ],
-     "id": 117,
+     "id": 28,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -7880,16 +7870,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 34,
+     "department": 10,
      "holders": [
       {
-       "id": 119,
-       "membership": 282,
+       "id": 30,
+       "membership": 60,
        "name": "Ludwig Simulanski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 118,
+     "id": 29,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -7899,16 +7889,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 34,
+     "department": 10,
      "holders": [
       {
-       "id": 120,
-       "membership": 283,
+       "id": 31,
+       "membership": 61,
        "name": "Dennis Annahmer",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 119,
+     "id": 30,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -7967,8 +7957,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -8001,7 +7991,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1890,
    "gradients": [],
-   "id": 35,
+   "id": 11,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -8017,7 +8007,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 31,
+   "parent_unit": 7,
    "path": "Jägerkorps › Jägerzug Edelweiß",
    "primary_color": "",
    "primary_color_name": "",
@@ -8025,16 +8015,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 35,
+     "department": 11,
      "holders": [
       {
-       "id": 121,
-       "membership": 294,
+       "id": 32,
+       "membership": 72,
        "name": "Hannes Beispielhoff",
        "valid_from": "2022-12-01"
       }
      ],
-     "id": 120,
+     "id": 31,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -8044,16 +8034,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 35,
+     "department": 11,
      "holders": [
       {
-       "id": 122,
-       "membership": 295,
+       "id": 33,
+       "membership": 73,
        "name": "Malte Platzhalter-Berg",
        "valid_from": "2024-03-01"
       }
      ],
-     "id": 121,
+     "id": 32,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -8063,16 +8053,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 35,
+     "department": 11,
      "holders": [
       {
-       "id": 123,
-       "membership": 296,
+       "id": 34,
+       "membership": 74,
        "name": "Emil Simulanski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 122,
+     "id": 33,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -8082,16 +8072,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 35,
+     "department": 11,
      "holders": [
       {
-       "id": 124,
-       "membership": 297,
+       "id": 35,
+       "membership": 75,
        "name": "Luise Vorlagenberg",
        "valid_from": "2024-10-01"
       }
      ],
-     "id": 123,
+     "id": 34,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -8150,8 +8140,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -8184,7 +8174,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1902,
    "gradients": [],
-   "id": 36,
+   "id": 12,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -8208,16 +8198,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 36,
+     "department": 12,
      "holders": [
       {
-       "id": 125,
-       "membership": 306,
+       "id": 36,
+       "membership": 84,
        "name": "Albert Modellhaus",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 124,
+     "id": 35,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -8240,16 +8230,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 36,
+     "department": 12,
      "holders": [
       {
-       "id": 126,
-       "membership": 307,
+       "id": 37,
+       "membership": 85,
        "name": "Gregor Modellhaus",
        "valid_from": "2022-09-01"
       }
      ],
-     "id": 125,
+     "id": 36,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -8265,16 +8255,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 36,
+     "department": 12,
      "holders": [
       {
-       "id": 127,
-       "membership": 308,
+       "id": 38,
+       "membership": 86,
        "name": "Frieda Beispielhoff",
        "valid_from": "2022-12-01"
       }
      ],
-     "id": 126,
+     "id": 37,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -8333,8 +8323,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -8367,7 +8357,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1912,
    "gradients": [],
-   "id": 37,
+   "id": 13,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -8383,7 +8373,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 36,
+   "parent_unit": 12,
    "path": "Schützenlust › Zug Fröhliche Runde",
    "primary_color": "",
    "primary_color_name": "",
@@ -8391,16 +8381,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 37,
+     "department": 13,
      "holders": [
       {
-       "id": 128,
-       "membership": 309,
+       "id": 39,
+       "membership": 87,
        "name": "Ludwig Schablonenkamp",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 127,
+     "id": 38,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -8410,16 +8400,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 37,
+     "department": 13,
      "holders": [
       {
-       "id": 129,
-       "membership": 310,
+       "id": 40,
+       "membership": 88,
        "name": "Felix Exemplarius",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 128,
+     "id": 39,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -8429,16 +8419,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 37,
+     "department": 13,
      "holders": [
       {
-       "id": 130,
-       "membership": 311,
+       "id": 41,
+       "membership": 89,
        "name": "Paula Ausgedachtler",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 129,
+     "id": 40,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -8448,16 +8438,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 37,
+     "department": 13,
      "holders": [
       {
-       "id": 131,
-       "membership": 312,
+       "id": 42,
+       "membership": 90,
        "name": "Greta Musterfeld",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 130,
+     "id": 41,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -8516,8 +8506,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -8550,7 +8540,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1922,
    "gradients": [],
-   "id": 38,
+   "id": 14,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -8566,7 +8556,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 36,
+   "parent_unit": 12,
    "path": "Schützenlust › Zug Gut Schuss",
    "primary_color": "",
    "primary_color_name": "",
@@ -8574,16 +8564,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 38,
+     "department": 14,
      "holders": [
       {
-       "id": 132,
-       "membership": 315,
+       "id": 43,
+       "membership": 93,
        "name": "Klara Simulanski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 131,
+     "id": 42,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -8593,16 +8583,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 38,
+     "department": 14,
      "holders": [
       {
-       "id": 133,
-       "membership": 316,
+       "id": 44,
+       "membership": 94,
        "name": "Ingo Modellhaus",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 132,
+     "id": 43,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -8612,16 +8602,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 38,
+     "department": 14,
      "holders": [
       {
-       "id": 134,
-       "membership": 317,
+       "id": 45,
+       "membership": 95,
        "name": "Ida Probandt",
        "valid_from": "2018-03-01"
       }
      ],
-     "id": 133,
+     "id": 44,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -8631,16 +8621,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 38,
+     "department": 14,
      "holders": [
       {
-       "id": 135,
-       "membership": 318,
+       "id": 46,
+       "membership": 96,
        "name": "Hannes Annahmer",
        "valid_from": "2021-05-01"
       }
      ],
-     "id": 134,
+     "id": 45,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -8699,8 +8689,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -8733,7 +8723,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1927,
    "gradients": [],
-   "id": 39,
+   "id": 15,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -8757,16 +8747,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 39,
+     "department": 15,
      "holders": [
       {
-       "id": 136,
-       "membership": 327,
+       "id": 47,
+       "membership": 105,
        "name": "Ida Musterkötter",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 135,
+     "id": 46,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -8789,16 +8779,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 39,
+     "department": 15,
      "holders": [
       {
-       "id": 137,
-       "membership": 328,
+       "id": 48,
+       "membership": 106,
        "name": "Anke Annahmer",
        "valid_from": "2021-12-01"
       }
      ],
-     "id": 136,
+     "id": 47,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -8814,16 +8804,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 39,
+     "department": 15,
      "holders": [
       {
-       "id": 138,
-       "membership": 329,
+       "id": 49,
+       "membership": 107,
        "name": "Malte Musterkötter",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 137,
+     "id": 48,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -8882,8 +8872,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -8916,7 +8906,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1937,
    "gradients": [],
-   "id": 40,
+   "id": 16,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -8932,7 +8922,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 39,
+   "parent_unit": 15,
    "path": "Artilleriekorps › Batterie Donnerhall",
    "primary_color": "",
    "primary_color_name": "",
@@ -8940,16 +8930,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 40,
+     "department": 16,
      "holders": [
       {
-       "id": 139,
-       "membership": 330,
+       "id": 50,
+       "membership": 108,
        "name": "Luise Ausdenk",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 138,
+     "id": 49,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -8959,16 +8949,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 40,
+     "department": 16,
      "holders": [
       {
-       "id": 140,
-       "membership": 331,
+       "id": 51,
+       "membership": 109,
        "name": "Britta Probandt",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 139,
+     "id": 50,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -8978,16 +8968,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 40,
+     "department": 16,
      "holders": [
       {
-       "id": 141,
-       "membership": 332,
+       "id": 52,
+       "membership": 110,
        "name": "Carsten Ausdenk",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 140,
+     "id": 51,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -8997,16 +8987,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 40,
+     "department": 16,
      "holders": [
       {
-       "id": 142,
-       "membership": 333,
+       "id": 53,
+       "membership": 111,
        "name": "Ludwig Schablonenkamp",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 141,
+     "id": 52,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -9065,8 +9055,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -9099,7 +9089,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1947,
    "gradients": [],
-   "id": 41,
+   "id": 17,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -9115,7 +9105,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 39,
+   "parent_unit": 15,
    "path": "Artilleriekorps › Batterie Pulverdampf",
    "primary_color": "",
    "primary_color_name": "",
@@ -9123,16 +9113,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 41,
+     "department": 17,
      "holders": [
       {
-       "id": 143,
-       "membership": 340,
+       "id": 54,
+       "membership": 118,
        "name": "Jakob Fiktiwski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 142,
+     "id": 53,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -9142,16 +9132,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 41,
+     "department": 17,
      "holders": [
       {
-       "id": 144,
-       "membership": 341,
+       "id": 55,
+       "membership": 119,
        "name": "Dennis Ausgedachtler",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 143,
+     "id": 54,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -9161,16 +9151,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 41,
+     "department": 17,
      "holders": [
       {
-       "id": 145,
-       "membership": 342,
+       "id": 56,
+       "membership": 120,
        "name": "Carsten Simulanski",
        "valid_from": "2017-08-01"
       }
      ],
-     "id": 144,
+     "id": 55,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -9180,16 +9170,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 41,
+     "department": 17,
      "holders": [
       {
-       "id": 146,
-       "membership": 343,
+       "id": 57,
+       "membership": 121,
        "name": "Viktor Annahmer",
        "valid_from": "2022-04-01"
       }
      ],
-     "id": 145,
+     "id": 56,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -9248,8 +9238,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -9282,7 +9272,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1955,
    "gradients": [],
-   "id": 42,
+   "id": 18,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -9306,16 +9296,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 42,
+     "department": 18,
      "holders": [
       {
-       "id": 147,
-       "membership": 352,
+       "id": 58,
+       "membership": 130,
        "name": "Paul Fiktiwski",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 146,
+     "id": 57,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -9338,16 +9328,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 42,
+     "department": 18,
      "holders": [
       {
-       "id": 148,
-       "membership": 353,
+       "id": 59,
+       "membership": 131,
        "name": "Hannes Simulanski",
        "valid_from": "2016-08-01"
       }
      ],
-     "id": 147,
+     "id": 58,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -9363,16 +9353,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 42,
+     "department": 18,
      "holders": [
       {
-       "id": 149,
-       "membership": 354,
+       "id": 60,
+       "membership": 132,
        "name": "Anke Musterkötter",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 148,
+     "id": 59,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -9431,8 +9421,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -9465,7 +9455,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1965,
    "gradients": [],
-   "id": 43,
+   "id": 19,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -9481,7 +9471,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 42,
+   "parent_unit": 18,
    "path": "Reiterkorps › Reiterzug Steigbügel",
    "primary_color": "",
    "primary_color_name": "",
@@ -9489,16 +9479,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 43,
+     "department": 19,
      "holders": [
       {
-       "id": 150,
-       "membership": 355,
+       "id": 61,
+       "membership": 133,
        "name": "Sven Exemplarius",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 149,
+     "id": 60,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -9508,16 +9498,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 43,
+     "department": 19,
      "holders": [
       {
-       "id": 151,
-       "membership": 356,
+       "id": 62,
+       "membership": 134,
        "name": "Paul Entwurfner",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 150,
+     "id": 61,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -9527,16 +9517,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 43,
+     "department": 19,
      "holders": [
       {
-       "id": 152,
-       "membership": 357,
+       "id": 63,
+       "membership": 135,
        "name": "Nils Musterkötter",
        "valid_from": "2016-11-01"
       }
      ],
-     "id": 151,
+     "id": 62,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -9546,16 +9536,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 43,
+     "department": 19,
      "holders": [
       {
-       "id": 153,
-       "membership": 358,
+       "id": 64,
+       "membership": 136,
        "name": "Carsten Schablonenkamp",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 152,
+     "id": 63,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -9614,8 +9604,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -9648,7 +9638,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1975,
    "gradients": [],
-   "id": 44,
+   "id": 20,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -9664,7 +9654,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 42,
+   "parent_unit": 18,
    "path": "Reiterkorps › Reiterzug Hufeisen",
    "primary_color": "",
    "primary_color_name": "",
@@ -9672,16 +9662,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 44,
+     "department": 20,
      "holders": [
       {
-       "id": 154,
-       "membership": 359,
+       "id": 65,
+       "membership": 137,
        "name": "Paula Testermann",
        "valid_from": "2023-02-01"
       }
      ],
-     "id": 153,
+     "id": 64,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -9691,16 +9681,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 44,
+     "department": 20,
      "holders": [
       {
-       "id": 155,
-       "membership": 360,
+       "id": 66,
+       "membership": 138,
        "name": "Timo Probandt",
        "valid_from": "2025-08-01"
       }
      ],
-     "id": 154,
+     "id": 65,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -9710,16 +9700,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 44,
+     "department": 20,
      "holders": [
       {
-       "id": 156,
-       "membership": 361,
+       "id": 67,
+       "membership": 139,
        "name": "Dennis Beispielhoff",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 155,
+     "id": 66,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -9729,16 +9719,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 44,
+     "department": 20,
      "holders": [
       {
-       "id": 157,
-       "membership": 362,
+       "id": 68,
+       "membership": 140,
        "name": "Malte Exemplarius",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 156,
+     "id": 67,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -9797,8 +9787,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -9831,7 +9821,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1978,
    "gradients": [],
-   "id": 45,
+   "id": 21,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -9855,16 +9845,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 45,
+     "department": 21,
      "holders": [
       {
-       "id": 158,
-       "membership": 373,
+       "id": 69,
+       "membership": 151,
        "name": "Frieda Schablonenkamp",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 157,
+     "id": 68,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -9887,16 +9877,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 45,
+     "department": 21,
      "holders": [
       {
-       "id": 159,
-       "membership": 374,
+       "id": 70,
+       "membership": 152,
        "name": "Yannick Pseudonymer",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 158,
+     "id": 69,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -9912,16 +9902,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 45,
+     "department": 21,
      "holders": [
       {
-       "id": 160,
-       "membership": 375,
+       "id": 71,
+       "membership": 153,
        "name": "Malte Probst-Erfunden",
        "valid_from": "2017-09-01"
       }
      ],
-     "id": 159,
+     "id": 70,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -9980,8 +9970,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -10014,7 +10004,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1988,
    "gradients": [],
-   "id": 46,
+   "id": 22,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -10030,7 +10020,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 45,
+   "parent_unit": 21,
    "path": "Scheibenschützen › Zug Ins Schwarze",
    "primary_color": "",
    "primary_color_name": "",
@@ -10038,16 +10028,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 46,
+     "department": 22,
      "holders": [
       {
-       "id": 161,
-       "membership": 376,
+       "id": 72,
+       "membership": 154,
        "name": "Anke Simulanski",
        "valid_from": "2023-03-01"
       }
      ],
-     "id": 160,
+     "id": 71,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -10057,16 +10047,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 46,
+     "department": 22,
      "holders": [
       {
-       "id": 162,
-       "membership": 377,
+       "id": 73,
+       "membership": 155,
        "name": "Ulrich Vorlagenberg",
        "valid_from": "2022-03-01"
       }
      ],
-     "id": 161,
+     "id": 72,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -10076,16 +10066,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 46,
+     "department": 22,
      "holders": [
       {
-       "id": 163,
-       "membership": 378,
+       "id": 74,
+       "membership": 156,
        "name": "Gregor Schablonenkamp",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 162,
+     "id": 73,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -10095,16 +10085,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 46,
+     "department": 22,
      "holders": [
       {
-       "id": 164,
-       "membership": 379,
+       "id": 75,
+       "membership": 157,
        "name": "Dennis Vorlagenberg",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 163,
+     "id": 74,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -10163,8 +10153,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -10197,7 +10187,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1998,
    "gradients": [],
-   "id": 47,
+   "id": 23,
    "is_active": true,
    "is_remote": false,
    "label": "Zug",
@@ -10213,7 +10203,7 @@ export const untereinheiten: (Department[])[] = [
    "own_workspace": false,
    "palette_roles": {},
    "palette_roles_in_app": false,
-   "parent_unit": 45,
+   "parent_unit": 21,
    "path": "Scheibenschützen › Zug Zehner",
    "primary_color": "",
    "primary_color_name": "",
@@ -10221,16 +10211,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 47,
+     "department": 23,
      "holders": [
       {
-       "id": 165,
-       "membership": 385,
+       "id": 76,
+       "membership": 163,
        "name": "Carsten Musterkötter",
        "valid_from": "2023-04-01"
       }
      ],
-     "id": 164,
+     "id": 75,
      "name": "Oberleutnant",
      "on_letterhead": false,
      "on_website": true,
@@ -10240,16 +10230,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 47,
+     "department": 23,
      "holders": [
       {
-       "id": 166,
-       "membership": 386,
+       "id": 77,
+       "membership": 164,
        "name": "Hanna Exemplarius",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 165,
+     "id": 76,
      "name": "Leutnant",
      "on_letterhead": false,
      "on_website": false,
@@ -10259,16 +10249,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 47,
+     "department": 23,
      "holders": [
       {
-       "id": 167,
-       "membership": 387,
+       "id": 78,
+       "membership": 165,
        "name": "Walter Testermann",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 166,
+     "id": 77,
      "name": "Spieß",
      "on_letterhead": false,
      "on_website": false,
@@ -10278,16 +10268,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 47,
+     "department": 23,
      "holders": [
       {
-       "id": 168,
-       "membership": 388,
+       "id": 79,
+       "membership": 166,
        "name": "Rita Pseudonymer",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 167,
+     "id": 78,
      "name": "Kassierer",
      "on_letterhead": false,
      "on_website": false,
@@ -10346,8 +10336,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -10380,7 +10370,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": 1888,
    "gradients": [],
-   "id": 48,
+   "id": 24,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -10404,16 +10394,16 @@ export const untereinheiten: (Department[])[] = [
    "roles": [
     {
      "contact_email": "",
-     "department": 48,
+     "department": 24,
      "holders": [
       {
-       "id": 169,
-       "membership": 399,
+       "id": 80,
+       "membership": 177,
        "name": "Kurt Ausgedachtler",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 168,
+     "id": 79,
      "name": "Major",
      "on_letterhead": false,
      "on_website": true,
@@ -10436,16 +10426,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 48,
+     "department": 24,
      "holders": [
       {
-       "id": 170,
-       "membership": 400,
+       "id": 81,
+       "membership": 178,
        "name": "Viktor Platzhalter-Berg",
        "valid_from": "2016-01-01"
       }
      ],
-     "id": 169,
+     "id": 80,
      "name": "Adjutant",
      "on_letterhead": false,
      "on_website": false,
@@ -10461,16 +10451,16 @@ export const untereinheiten: (Department[])[] = [
     },
     {
      "contact_email": "",
-     "department": 48,
+     "department": 24,
      "holders": [
       {
-       "id": 171,
-       "membership": 401,
+       "id": 82,
+       "membership": 179,
        "name": "Luise Probst-Erfunden",
        "valid_from": "2025-12-01"
       }
      ],
-     "id": 170,
+     "id": 81,
      "name": "Fahnenträger",
      "on_letterhead": false,
      "on_website": false,
@@ -10529,8 +10519,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/26-dunkel-20261213192336.png",
-    "logo_url": "/media/logos/organisationen/26-20261213192336.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
+    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -10563,7 +10553,7 @@ export const untereinheiten: (Department[])[] = [
    "fiscal_start_month": 1,
    "founding_year": null,
    "gradients": [],
-   "id": 49,
+   "id": 25,
    "is_active": true,
    "is_remote": false,
    "label": "Korps",
@@ -10604,17 +10594,17 @@ export const zuweisungen: (Assignment[])[] = [
    "awaiting_password": false,
    "ended": [],
    "has_mfa": false,
-   "id": 91,
+   "id": 2,
    "invited": false,
    "is_active": true,
    "member_record": {
     "first_name": "Karl",
-    "id": 443,
+    "id": 221,
     "last_name": "Kassenprüfer"
    },
    "new_account": false,
    "person_name": "Kassenprüfer, Karl",
-   "role": 172,
+   "role": 83,
    "role_name": "Kassierer",
    "user_email": "kasse@sv-musterstadt.test",
    "user_name": "Karl Kassenprüfer",
@@ -10625,17 +10615,17 @@ export const zuweisungen: (Assignment[])[] = [
    "awaiting_password": false,
    "ended": [],
    "has_mfa": false,
-   "id": 92,
+   "id": 3,
    "invited": false,
    "is_active": true,
    "member_record": {
     "first_name": "Sonja",
-    "id": 444,
+    "id": 222,
     "last_name": "Schreiber"
    },
    "new_account": false,
    "person_name": "Schreiber, Sonja",
-   "role": 173,
+   "role": 84,
    "role_name": "Schriftführer",
    "user_email": "schriftfuehrer@sv-musterstadt.test",
    "user_name": "Sonja Schreiber",
@@ -10646,22 +10636,22 @@ export const zuweisungen: (Assignment[])[] = [
    "awaiting_password": false,
    "ended": [],
    "has_mfa": false,
-   "id": 90,
+   "id": 1,
    "invited": false,
    "is_active": true,
    "member_record": {
     "first_name": "Vera",
-    "id": 442,
+    "id": 220,
     "last_name": "Vorstand"
    },
    "new_account": false,
    "person_name": "Vorstand, Vera",
-   "role": 171,
+   "role": 82,
    "role_name": "Vorstand",
    "user_email": "vorstand@sv-musterstadt.test",
    "user_name": "Vera Vorstand",
    "valid_from": "2020-01-01",
-   "valid_until": "2027-12-13"
+   "valid_until": "2027-12-14"
   }
  ]
 ]

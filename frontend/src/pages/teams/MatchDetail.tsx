@@ -16,6 +16,7 @@ import { Alert, Field, LoadError, Loading } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
 import { MatchForm } from './MatchForm.tsx'
 import { MatchResult } from './MatchResult.tsx'
+import { MatchVote } from './MatchVote.tsx'
 import { choiceLabel, lightClass, lightLabel, type MatchActions } from './matchText.ts'
 
 type SquadDraft = Record<number, Omit<SquadInput[number], 'membership'> & { on: boolean }>
@@ -98,6 +99,12 @@ export function MatchDetail({
             match={match}
             manage={manage}
             onSave={(data) => run(() => actions.result(match.id, data))}
+          />
+          <MatchVote
+            match={match}
+            onVote={
+              actions.vote ? (player) => run(() => actions.vote!(match.id, player)) : undefined
+            }
           />
           {ownMembership !== undefined && match.my_reply !== undefined && (
             <OwnReply

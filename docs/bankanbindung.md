@@ -139,8 +139,10 @@ das Einzugskonto an einem eingerichteten Bankzugang hängt (Rechte `billing.edit
   (Verfahren und Sequenz, also Erst- und Folgelastschriften) geht deshalb als eigener Auftrag mit
   eigenem Kopf und eigener Freigabe an die Bank.
 - Die Bank muss das Format laut ihren Parametern (HISPAS) annehmen, sonst kommt der Hinweis auf
-  den Datei-Upload. Firmenlastschriften (B2B) gehen nur als Datei; python-fints kennt dafür
-  keinen Auftrag.
+  den Datei-Upload. Firmenlastschriften (B2B) gehen als Firmensammellastschrift (HKBME1, Parameter
+  HIBMES1, Bestätigung HIBME1) an die Bank. python-fints kennt den Geschäftsvorfall nicht; er hat
+  denselben Aufbau wie HKDME1 und steht in `finance/fints_b2b.py`. Bietet die Bank ihn nicht an,
+  bleibt für diesen Block der Datei-Upload.
 - Angenommene Blöcke stehen mit der Auftragsnummer der Bank am Lauf (`bank_orders`), auch wenn
   ein späterer Block scheitert, die Freigabe abläuft oder abgebrochen wird. Ein zweites
   Einreichen schickt nur die fehlenden Blöcke; ist alles eingereicht, sind Einreichen und

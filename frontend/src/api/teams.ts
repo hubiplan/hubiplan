@@ -62,6 +62,8 @@ export interface Team {
   score_mode_effective: Exclude<ScoreMode, 'auto'>
   /** Auf der Webseite zeigen (Abschnitte „Mannschaft“ und „Spiele am Wochenende“) */
   website: boolean
+  /** Nach jedem Spiel den Spieler des Spiels wählen */
+  player_vote: boolean
   /** Verwaltung: Halle oder Platz der Heimspiele (jedes Heimspiel bucht sie) */
   home_venue?: number | null
   version: number
@@ -107,7 +109,32 @@ export interface TeamStats {
     for: number
     against: number
   }
-  players: { membership: number; name: string; appearances: number; goals: number }[]
+  players: {
+    membership: number
+    name: string
+    appearances: number
+    goals: number
+    /** wie oft Spieler des Spiels (beendete Abstimmungen) */
+    player_of_match: number
+  }[]
+  /** die Mannschaft wählt den Spieler des Spiels */
+  player_vote: boolean
+}
+
+/** Spieler des Spiels: Stand der Abstimmung (null ohne Abstimmung) */
+export interface MatchVote {
+  open: boolean
+  until: string
+  closed: boolean
+  /** abgegebene Stimmen */
+  votes: number
+  /** darf diese Person gerade abstimmen */
+  can_vote: boolean
+  my_choice: number | null
+  /** wählbar (ohne die Person selbst) */
+  candidates: { membership: number; name: string }[]
+  /** nach dem Ende: die meisten Stimmen (bei Gleichstand mehrere) */
+  winners: { membership: number; name: string; votes: number }[]
 }
 
 export interface TeamFeed {
@@ -174,6 +201,7 @@ export interface TeamInput {
   pass_kind?: number | null
   score_mode?: ScoreMode
   website?: boolean
+  player_vote?: boolean
   home_venue?: number | null
   /** neuer Kalenderlink; leer entfernt ihn */
   feed_url?: string
@@ -269,6 +297,8 @@ export interface Match {
   scorers: MatchScorer[]
   /** Ergebnisart der Mannschaft (nach Sportart aufgelöst) */
   score_mode: Exclude<ScoreMode, 'auto'>
+  /** Spieler des Spiels (null, wenn die Mannschaft nicht abstimmt) */
+  vote: MatchVote | null
   /** Verwaltung: Buchung der Heimspielstätte (nur Heimspiele mit Heimspielstätte) */
   booking?: MatchBooking | null
 }
@@ -455,6 +485,7 @@ export interface PortalTeam extends Team {
   can_manage: boolean
   roles: Choice[]
   next_matches: Match[]
+  vote_matches?: Match[]
   /** offene Verfügbarkeitsabfragen der Mannschaft */
   polls: Poll[]
 }
@@ -496,6 +527,8 @@ export const portalTeamsApi = {
     api.post<FeedResult>(`${portalBase(access)}${team}/feed/`, {}),
   setResult: (access: number, id: number, data: ResultInput) =>
     api.put<Match>(`${portalBase(access)}matches/${id}/result/`, data),
+  vote: (access: number, id: number, player: number | null) =>
+    api.post<Match>(`${portalBase(access)}matches/${id}/vote/`, { player: player ?? '' }),
   stats: (access: number, team: number) =>
     api.get<TeamStats>(`${portalBase(access)}${team}/stats/`),
   polls: (access: number, team: number, all = false) =>
