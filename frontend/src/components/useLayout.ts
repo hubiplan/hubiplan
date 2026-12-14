@@ -136,10 +136,13 @@ export function useLayout() {
 
   // Übrige Bereiche nach der Anmeldung im Hintergrund nachladen, damit spätere
   // Seitenwechsel ohne Wartezeit gehen
+  // Nur Bereiche, die die Person im Menü sieht (eingeschaltete Module, Rechte); der Stand
+  // wird beim Vorladen jeder Seite gelesen, auch nach einem Wechsel der Einheit
+  const shownAreas = useRef<Set<string>>(new Set())
   useEffect(() => {
     let stop = () => undefined as void
     const timer = setTimeout(() => {
-      stop = preloadPagesGently()
+      stop = preloadPagesGently((area) => shownAreas.current.has(area))
     }, 2000)
     return () => {
       clearTimeout(timer)
@@ -338,6 +341,10 @@ export function useLayout() {
 
   const ws = { dept: activeDept, portal: activePortal }
   const visible = modules.filter((m) => m.visible(active, ws))
+  const visiblePaths = visible.map((m) => m.path).join(' ')
+  useEffect(() => {
+    shownAreas.current = new Set(visiblePaths.split(' '))
+  }, [visiblePaths])
   // Untere Leiste auf dem Handy: drei Bereiche nach der Rolle plus „Mehr“ (VW-32)
   const bottomNav = bottomNavIds(
     visible.map((m) => m.id),

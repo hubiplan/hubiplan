@@ -21,20 +21,6 @@ import {
   LoginLinkRequestPage,
 } from './pages/LoginLinkPages.tsx'
 import { PasswordRequestPage, PasswordResetPage } from './pages/PasswordPages.tsx'
-import { PublicCardPage } from './pages/PublicCardPage.tsx'
-import { PublicPhotoPage } from './pages/PublicPhotoPage.tsx'
-import { PublicImageUploadPage } from './pages/PublicImageUploadPage.tsx'
-import { PublicOptOutPage } from './pages/PublicOptOutPage.tsx'
-import { PublicRsvpPage } from './pages/PublicRsvpPage.tsx'
-import { PublicScanPage } from './pages/PublicScanPage.tsx'
-import { JoinFormPage } from './pages/join/JoinFormPage.tsx'
-import { JoinStatusPage } from './pages/join/JoinStatusPage.tsx'
-import {
-  PublicMyRegistrationPage,
-  PublicRegistrationConfirmPage,
-  PublicRegistrationPage,
-} from './pages/events/PublicRegistrationPages.tsx'
-import { PublicCircularConfirmPage } from './pages/PublicCircularConfirmPage.tsx'
 import { McpConnectPage } from './pages/McpConnectPage.tsx'
 import { AppLoginPage } from './pages/AppLoginPage.tsx'
 import { AppUnlockPage } from './pages/AppUnlockPage.tsx'
@@ -49,6 +35,55 @@ import { formatTitle } from './components/pageTitle.ts'
 import { t } from './i18n/index.ts'
 import { prepareAnnouncements } from './components/announce.ts'
 
+// Öffentliche Seiten über Links: erst beim Aufruf laden, nie vorladen (Leistung 14.12.2026)
+const PublicCardPage = lazyPage(() => import('./pages/PublicCardPage.tsx'), 'PublicCardPage', null)
+const PublicPhotoPage = lazyPage(
+  () => import('./pages/PublicPhotoPage.tsx'),
+  'PublicPhotoPage',
+  null,
+)
+const PublicImageUploadPage = lazyPage(
+  () => import('./pages/PublicImageUploadPage.tsx'),
+  'PublicImageUploadPage',
+  null,
+)
+const PublicOptOutPage = lazyPage(
+  () => import('./pages/PublicOptOutPage.tsx'),
+  'PublicOptOutPage',
+  null,
+)
+const PublicRsvpPage = lazyPage(() => import('./pages/PublicRsvpPage.tsx'), 'PublicRsvpPage', null)
+const PublicScanPage = lazyPage(() => import('./pages/PublicScanPage.tsx'), 'PublicScanPage', null)
+const JoinFormPage = lazyPage<{ kiosk?: boolean }>(
+  () => import('./pages/join/JoinFormPage.tsx'),
+  'JoinFormPage',
+  null,
+)
+const JoinStatusPage = lazyPage(
+  () => import('./pages/join/JoinStatusPage.tsx'),
+  'JoinStatusPage',
+  null,
+)
+const PublicMyRegistrationPage = lazyPage(
+  () => import('./pages/events/PublicRegistrationPages.tsx'),
+  'PublicMyRegistrationPage',
+  null,
+)
+const PublicRegistrationConfirmPage = lazyPage(
+  () => import('./pages/events/PublicRegistrationPages.tsx'),
+  'PublicRegistrationConfirmPage',
+  null,
+)
+const PublicRegistrationPage = lazyPage(
+  () => import('./pages/events/PublicRegistrationPages.tsx'),
+  'PublicRegistrationPage',
+  null,
+)
+const PublicCircularConfirmPage = lazyPage(
+  () => import('./pages/PublicCircularConfirmPage.tsx'),
+  'PublicCircularConfirmPage',
+  null,
+)
 const ImprintSettingsPage = lazyPage(
   () => import('./pages/settings/ImprintSettingsPage.tsx'),
   'ImprintSettingsPage',
@@ -69,116 +104,216 @@ const PrivacySettingsPage = lazyPage(
 const PlatformImprintPage = lazyPage(
   () => import('./pages/settings/ImprintSettingsPage.tsx'),
   'PlatformImprintPage',
+  '/plattform',
 )
-const TodosPage = lazyPage(() => import('./pages/TodosPage.tsx'), 'TodosPage')
+const TodosPage = lazyPage(() => import('./pages/TodosPage.tsx'), 'TodosPage', '/aufgaben')
 const MusicRemindersRoute = lazyPage(
   () => import('./pages/music/CustodyRemindersPage.tsx'),
   'MusicRemindersRoute',
+  '/aufgaben',
 )
 const HomePage = lazyPage(() => import('./pages/HomePage.tsx'), 'HomePage')
 const DepartmentArea = lazyPage(
   () => import('./pages/department/DepartmentArea.tsx'),
   'DepartmentArea',
+  '/abteilung',
 )
-const PortalPage = lazyPage(() => import('./pages/portal/PortalPage.tsx'), 'PortalPage')
+const PortalPage = lazyPage(
+  () => import('./pages/portal/PortalPage.tsx'),
+  'PortalPage',
+  '/mein-bereich',
+)
 const OutboxPage = lazyPage(() => import('./pages/settings/OutboxPage.tsx'), 'OutboxPage')
 const PeeringPage = lazyPage(() => import('./pages/settings/PeeringPage.tsx'), 'PeeringPage')
 const NextcloudPage = lazyPage(() => import('./pages/settings/NextcloudPage.tsx'), 'NextcloudPage')
-const CircularsPage = lazyPage(() => import('./pages/circulars/CircularsPage.tsx'), 'CircularsPage')
-const MembersPage = lazyPage(() => import('./pages/MembersPage.tsx'), 'MembersPage')
-const FinanzenPage = lazyPage(() => import('./pages/finance/FinanzenPage.tsx'), 'FinanzenPage')
-const MusicPage = lazyPage(() => import('./pages/music/MusicPage.tsx'), 'MusicPage')
-const GuestMusicPage = lazyPage(() => import('./pages/music/GuestMusicPage.tsx'), 'GuestMusicPage')
-const DocumentsPage = lazyPage(() => import('./pages/documents/DocumentsPage.tsx'), 'DocumentsPage')
+const CircularsPage = lazyPage(
+  () => import('./pages/circulars/CircularsPage.tsx'),
+  'CircularsPage',
+  '/rundschreiben',
+)
+const MembersPage = lazyPage(() => import('./pages/MembersPage.tsx'), 'MembersPage', '/mitglieder')
+const FinanzenPage = lazyPage(
+  () => import('./pages/finance/FinanzenPage.tsx'),
+  'FinanzenPage',
+  '/finanzen',
+)
+const MusicPage = lazyPage(() => import('./pages/music/MusicPage.tsx'), 'MusicPage', '/musik')
+const GuestMusicPage = lazyPage(
+  () => import('./pages/music/GuestMusicPage.tsx'),
+  'GuestMusicPage',
+  null,
+)
+const DocumentsPage = lazyPage(
+  () => import('./pages/documents/DocumentsPage.tsx'),
+  'DocumentsPage',
+  '/dokumente',
+)
 const MaterialsPage = lazyPage<{ kind?: 'material' | 'facility' }>(
   () => import('./pages/materials/MaterialsPage.tsx'),
   'MaterialsPage',
+  '/material',
 )
-const BookingsPage = lazyPage(() => import('./pages/bookings/BookingsPage.tsx'), 'BookingsPage')
-const MeetingsPage = lazyPage(() => import('./pages/meetings/MeetingsPage.tsx'), 'MeetingsPage')
-const ChronikPage = lazyPage(() => import('./pages/chronik/ChronikPage.tsx'), 'ChronikPage')
+const BookingsPage = lazyPage(
+  () => import('./pages/bookings/BookingsPage.tsx'),
+  'BookingsPage',
+  '/belegung',
+)
+const MeetingsPage = lazyPage(
+  () => import('./pages/meetings/MeetingsPage.tsx'),
+  'MeetingsPage',
+  '/versammlungen',
+)
+const ChronikPage = lazyPage(
+  () => import('./pages/chronik/ChronikPage.tsx'),
+  'ChronikPage',
+  '/chronik',
+)
 const AreaOverviewPage = lazyPage(() => import('./pages/AreaOverviewPage.tsx'), 'AreaOverviewPage')
-const PartnersPage = lazyPage(() => import('./pages/partners/PartnersPage.tsx'), 'PartnersPage')
-const ScoresOnlyPage = lazyPage(() => import('./pages/music/ScoresOnlyPage.tsx'), 'ScoresOnlyPage')
-const HelpersPage = lazyPage(() => import('./pages/helpers/HelpersPage.tsx'), 'HelpersPage')
-const SurveysPage = lazyPage(() => import('./pages/surveys/SurveysPage.tsx'), 'SurveysPage')
-const PinboardPage = lazyPage(() => import('./pages/pinboard/PinboardPage.tsx'), 'PinboardPage')
-const TrainingPage = lazyPage(() => import('./pages/training/TrainingPage.tsx'), 'TrainingPage')
-const OrdersPage = lazyPage(() => import('./pages/orders/OrdersPage.tsx'), 'OrdersPage')
-const TabsPage = lazyPage(() => import('./pages/tabs/TabsPage.tsx'), 'TabsPage')
-const TeamsPage = lazyPage(() => import('./pages/teams/TeamsPage.tsx'), 'TeamsPage')
-const PublicSurveyPage = lazyPage(() => import('./pages/PublicSurveyPage.tsx'), 'PublicSurveyPage')
+const PartnersPage = lazyPage(
+  () => import('./pages/partners/PartnersPage.tsx'),
+  'PartnersPage',
+  '/geschaeftspartner',
+)
+const ScoresOnlyPage = lazyPage(
+  () => import('./pages/music/ScoresOnlyPage.tsx'),
+  'ScoresOnlyPage',
+  '/noten',
+)
+const HelpersPage = lazyPage(
+  () => import('./pages/helpers/HelpersPage.tsx'),
+  'HelpersPage',
+  '/helferdienste',
+)
+const SurveysPage = lazyPage(
+  () => import('./pages/surveys/SurveysPage.tsx'),
+  'SurveysPage',
+  '/umfragen',
+)
+const PinboardPage = lazyPage(
+  () => import('./pages/pinboard/PinboardPage.tsx'),
+  'PinboardPage',
+  '/pinnwand',
+)
+const TrainingPage = lazyPage(
+  () => import('./pages/training/TrainingPage.tsx'),
+  'TrainingPage',
+  '/training',
+)
+const OrdersPage = lazyPage(
+  () => import('./pages/orders/OrdersPage.tsx'),
+  'OrdersPage',
+  '/bestellungen',
+)
+const TabsPage = lazyPage(() => import('./pages/tabs/TabsPage.tsx'), 'TabsPage', '/verzehrkonto')
+const TeamsPage = lazyPage(
+  () => import('./pages/teams/TeamsPage.tsx'),
+  'TeamsPage',
+  '/mannschaften',
+)
+const PublicSurveyPage = lazyPage(
+  () => import('./pages/PublicSurveyPage.tsx'),
+  'PublicSurveyPage',
+  null,
+)
 const PublicExpensePage = lazyPage(
   () => import('./pages/PublicExpensePage.tsx'),
   'PublicExpensePage',
+  null,
 )
-const PublicDonatePage = lazyPage(() => import('./pages/PublicDonatePage.tsx'), 'PublicDonatePage')
-const DirectoryPage = lazyPage(() => import('./pages/DirectoryPage.tsx'), 'DirectoryPage')
+const PublicDonatePage = lazyPage(
+  () => import('./pages/PublicDonatePage.tsx'),
+  'PublicDonatePage',
+  null,
+)
+const DirectoryPage = lazyPage(() => import('./pages/DirectoryPage.tsx'), 'DirectoryPage', null)
 const PublicFeeProofPage = lazyPage(
   () => import('./pages/PublicFeeProofPage.tsx'),
   'PublicFeeProofPage',
+  null,
 )
 const DeptExpensesPage = lazyPage(
   () => import('./pages/expenses/DeptExpensesPage.tsx'),
   'DeptExpensesPage',
+  '/auslagen',
 )
 const ObligationsPage = lazyPage(
   () => import('./pages/obligations/ObligationsPage.tsx'),
   'ObligationsPage',
+  '/fristenkalender',
 )
-const DsgvoPage = lazyPage(() => import('./pages/dsgvo/DsgvoPage.tsx'), 'DsgvoPage')
+const DsgvoPage = lazyPage(() => import('./pages/dsgvo/DsgvoPage.tsx'), 'DsgvoPage', '/dsgvo')
 const PlatformPrivacyPage = lazyPage(
   () => import('./pages/platform/PlatformPrivacyPage.tsx'),
   'PlatformPrivacyPage',
+  '/plattform',
 )
 const PledgePage = lazyPage(() => import('./pages/dsgvo/PledgePage.tsx'), 'PledgePage')
-const WebsitePage = lazyPage(() => import('./pages/website/WebsitePage.tsx'), 'WebsitePage')
-const EventsPage = lazyPage(() => import('./pages/events/EventsPage.tsx'), 'EventsPage')
+const WebsitePage = lazyPage(
+  () => import('./pages/website/WebsitePage.tsx'),
+  'WebsitePage',
+  '/webseite',
+)
+const EventsPage = lazyPage(() => import('./pages/events/EventsPage.tsx'), 'EventsPage', '/termine')
 const CompetitionsPage = lazyPage(
   () => import('./pages/competitions/CompetitionsPage.tsx'),
   'CompetitionsPage',
+  '/wettbewerbe',
 )
-const EntriesPage = lazyPage(() => import('./pages/entries/EntriesPage.tsx'), 'EntriesPage')
+const EntriesPage = lazyPage(
+  () => import('./pages/entries/EntriesPage.tsx'),
+  'EntriesPage',
+  '/meldungen',
+)
 const StandPage = lazyPage(() => import('./pages/competitions/StandPage.tsx'), 'StandPage')
 const StandTokenPage = lazyPage(
   () => import('./pages/competitions/StandPage.tsx'),
   'StandTokenPage',
+  null,
 )
 const PlatformLayout = lazyPage(
   () => import('./pages/platform/PlatformLayout.tsx'),
   'PlatformLayout',
+  '/plattform',
 )
 const PlatformMailPage = lazyPage(
   () => import('./pages/platform/PlatformMailPage.tsx'),
   'PlatformMailPage',
+  '/plattform',
 )
 const PlatformOrgsPage = lazyPage(
   () => import('./pages/platform/PlatformOrgsPage.tsx'),
   'PlatformOrgsPage',
+  '/plattform',
 )
 const PlatformModulesPage = lazyPage(
   () => import('./pages/platform/PlatformModulesPage.tsx'),
   'PlatformModulesPage',
+  '/plattform',
 )
 const PlatformSettingsPage = lazyPage(
   () => import('./pages/platform/PlatformSettingsPage.tsx'),
   'PlatformSettingsPage',
+  '/plattform',
 )
 const PlatformTransferPage = lazyPage(
   () => import('./pages/platform/PlatformTransferPage.tsx'),
   'PlatformTransferPage',
+  '/plattform',
 )
 const PlatformVersionPage = lazyPage(
   () => import('./pages/platform/PlatformVersionPage.tsx'),
   'PlatformVersionPage',
+  '/plattform',
 )
 const PlatformSecurityPage = lazyPage(
   () => import('./pages/platform/PlatformSecurityPage.tsx'),
   'PlatformSecurityPage',
+  '/plattform',
 )
 const PlatformHelpPage = lazyPage(
   () => import('./pages/platform/PlatformHelpPage.tsx'),
   'PlatformHelpPage',
+  '/plattform',
 )
 const HelpPage = lazyPage<{ tab?: 'anleitungen' | 'seiten' | 'begriffe' | 'neuigkeiten' }>(
   () => import('./help/HelpPage.tsx'),
