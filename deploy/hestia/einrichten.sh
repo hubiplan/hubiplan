@@ -18,6 +18,21 @@ HUSER=${HUSER:?HUSER fehlt, z. B. HUSER=hosting-user}
 DOMAIN=${DOMAIN:?DOMAIN fehlt, z. B. DOMAIN=verein.example.org}
 MAILDOMAIN=${MAILDOMAIN:?MAILDOMAIN fehlt, z. B. MAILDOMAIN=example.org}
 MAILKONTO=${MAILKONTO:-verein}
+# Eingaben prüfen, bevor sie in Hestia-Befehle, Vorlagen und die .env gehen
+# (Sicherheitsprüfung 13.12., niedrig 13). Das erzeugte Postfachpasswort muss Hestia als
+# Befehlsargument bekommen (v-add-mail-account kennt keinen anderen Weg); es steht nur für die
+# Dauer dieses Aufrufs in der Prozessliste des Servers und wird nirgends ausgegeben.
+pruefe() { # Name Wert Muster
+    [[ "$2" =~ $3 ]] || { echo "Abbruch: $1 ist ungültig: $2"; exit 1; }
+}
+NAME_RE='^[a-z][a-z0-9_-]{0,31}$'
+DOMAIN_RE='^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$'
+KONTO_RE='^[a-z0-9]([a-z0-9._-]{0,62}[a-z0-9])?$'
+pruefe HUSER "$HUSER" "$NAME_RE"
+pruefe DOMAIN "$DOMAIN" "$DOMAIN_RE"
+pruefe MAILDOMAIN "$MAILDOMAIN" "$DOMAIN_RE"
+pruefe MAILKONTO "$MAILKONTO" "$KONTO_RE"
+[ -z "${ALARM_MAIL:-}" ] || pruefe ALARM_MAIL "$ALARM_MAIL" '^[A-Za-z0-9._%+-]+@([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$'
 DNS=${DNS:-hestia}
 VORLAGE=app-8110
 APP=/opt/hubiplan

@@ -17,8 +17,24 @@ DOMAIN=${DOMAIN:?DOMAIN fehlt, z. B. DOMAIN=verein.example.org}
 ZONE=${ZONE:?ZONE fehlt, z. B. ZONE=example.org}
 KONTO=${KONTO:-eingang}
 MAILSERVER=${MAILSERVER:-mail.$ZONE}
+# Eingaben prüfen, bevor sie in Hestia-Befehle, Vorlagen und die .env gehen
+# (Sicherheitsprüfung 13.12., niedrig 13). Das erzeugte Postfachpasswort muss Hestia als
+# Befehlsargument bekommen (v-add-mail-account kennt keinen anderen Weg); es steht nur für die
+# Dauer dieses Aufrufs in der Prozessliste des Servers und wird nirgends ausgegeben.
+pruefe() { # Name Wert Muster
+    [[ "$2" =~ $3 ]] || { echo "Abbruch: $1 ist ungültig: $2"; exit 1; }
+}
+NAME_RE='^[a-z][a-z0-9_-]{0,31}$'
+DOMAIN_RE='^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$'
+KONTO_RE='^[a-z0-9]([a-z0-9._-]{0,62}[a-z0-9])?$'
+pruefe HUSER "$HUSER" "$NAME_RE"
+pruefe DOMAIN "$DOMAIN" "$DOMAIN_RE"
+pruefe ZONE "$ZONE" "$DOMAIN_RE"
+pruefe KONTO "$KONTO" "$KONTO_RE"
+pruefe MAILSERVER "$MAILSERVER" "$DOMAIN_RE"
 # Stundengrenze des Versandpostfachs (Hestia: 100 je Postfach)
 RATE=${RATE:-100}
+pruefe RATE "$RATE" '^[0-9]{1,5}$'
 # DNS=extern: Zone liegt beim DNS-Anbieter, den MX-Eintrag dort anlegen
 DNS=${DNS:-hestia}
 APP=/opt/hubiplan
