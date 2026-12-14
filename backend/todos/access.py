@@ -144,10 +144,20 @@ def can_delete(todo, user, scope):
     return local_task(todo, scope) and can_edit(todo, user, scope) and todo.owner_id == user.pk
 
 
-def owner_available(todo):
+def owner_available(todo, memo: dict | None = None):
+    """``memo``: in einer Aufgabenliste jedes verantwortliche Konto nur einmal prüfen."""
     if not todo.owner_id:
         return False
+    key = ("verantwortlich", todo.organization_id, todo.department_id, todo.owner_id)
+    if memo is not None and key in memo:
+        return memo[key]
+    result = _owner_available(todo)
+    if memo is not None:
+        memo[key] = result
+    return result
 
+
+def _owner_available(todo):
     with tenant_context(todo.organization_id, todo.owner_id):
         try:
             scope_for(todo.owner, todo.organization_id, todo.department_id)
@@ -156,13 +166,13 @@ def owner_available(todo):
     return todo.owner.is_active
 
 
-def can_take_over(todo, user, scope):
+def can_take_over(todo, user, scope, memo: dict | None = None):
     return bool(
         todo.shared
         and local_task(todo, scope)
         and preview.current() is None
         and {"todos.edit", "roles.edit"} <= scope.permissions
-        and not owner_available(todo)
+        and not owner_available(todo, memo)
     )
 
 

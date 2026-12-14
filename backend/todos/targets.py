@@ -41,12 +41,20 @@ def target_scope(source, value):
     return target
 
 
-def label(scope):
-    return (
-        Department.objects.get(pk=scope.department_id).display_name
-        if scope.department_id
-        else scope.org.name
-    )
+def label(scope, names: dict | None = None):
+    """Name der Zieleinheit; ``names`` aus ``department_names`` spart je Untereinheit eine
+    Abfrage."""
+    if not scope.department_id:
+        return scope.org.name
+    if names is not None and scope.department_id in names:
+        return names[scope.department_id]
+    return Department.objects.get(pk=scope.department_id).display_name
+
+
+def department_names(scopes) -> dict[int, str]:
+    """Namen aller Untereinheiten unter ``scopes`` in einer Abfrage (Einheiten haben kein RLS)."""
+    ids = [s.department_id for s in scopes if s.department_id]
+    return {d.pk: d.display_name for d in Department.objects.filter(pk__in=ids)} if ids else {}
 
 
 def key(scope):

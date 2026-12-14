@@ -10,6 +10,7 @@ from accounts.models import User
 from audit.log import record
 from core.change_context import active, suppress
 from core.tenancy import rls_bypass, tenant_context
+from memberaccess.models import PortalAccess
 from organizations.models import Organization
 
 from .access import can_take_over, local_task, shares_for
@@ -31,6 +32,50 @@ def _sees_tasks(user, scope, memo: dict) -> bool:
     return "todos.view" in permissions_in(user, scope.org)
 
 
+def prepare_choices(targets, memo: dict) -> dict:
+    """Für die Empfängerauswahl je Einheit einmal statt je Untereinheit: Rollen nach
+    Untereinheit und die Kandidaten von ``eligible_users`` (Leistung 14.12.2026)."""
+    roles: dict[tuple[int, int | None], list] = {}
+    for org_id in dict.fromkeys(t.org.pk for t in targets):
+        with tenant_context(org_id):
+            for role in Role.all_objects.filter(organization_id=org_id):
+                roles.setdefault((org_id, role.department_id), []).append(role)
+            preload_candidates([t for t in targets if t.org.pk == org_id], memo)
+    return roles
+
+
+def preload_candidates(scopes, memo: dict) -> None:
+    """Kandidaten von ``eligible_users`` für viele Untereinheiten derselben Einheit in zwei
+    Abfragen statt zwei je Untereinheit (Leistung 14.12.2026). Läuft im Kontext dieser Einheit,
+    wie die einzelnen Abfragen in ``eligible_users``."""
+    depts = [s for s in scopes if s.department_id]
+    if not depts:
+        return
+    org = depts[0].org
+    ids: dict[int, set[int]] = {int(s.department_id): set() for s in depts}
+    by_membership: dict[int, set[int]] = {}
+    rows = (
+        RoleAssignment.all_objects.active()
+        .filter(organization=org, role__department_id__in=list(ids))
+        .values_list("role__department_id", "user_id", "membership_id")
+    )
+    for dept_id, user_id, membership_id in rows:
+        if user_id is not None:
+            ids[dept_id].add(user_id)
+        if membership_id is not None:
+            by_membership.setdefault(membership_id, set()).add(dept_id)
+    if by_membership:
+        for membership_id, user_id in PortalAccess.objects.filter(
+            membership_id__in=list(by_membership)
+        ).values_list("membership_id", "user_id"):
+            for dept_id in by_membership[membership_id]:
+                ids[dept_id].add(user_id)
+    for dept_id, found in ids.items():
+        memo[("kandidaten", org.pk, dept_id)] = found
+        if not found:
+            memo[("einheit", org.pk, dept_id)] = []
+
+
 def eligible_users(scope, memo: dict | None = None):
     """Aktive Konten, die in der Einheit Aufgaben sehen. ``memo``: über mehrere Einheiten
     einer Anfrage geteilt (Konten und Abteilungsrechte werden nur einmal geladen)."""
@@ -38,20 +83,25 @@ def eligible_users(scope, memo: dict | None = None):
     unit = ("einheit", scope.org.pk, scope.department_id)
     if unit in memo:
         return memo[unit]
-    assignments = RoleAssignment.all_objects.active().filter(
-        organization=scope.org,
-        role__department_id=scope.department_id,
-    )
-    ids = set(assignments.filter(user__isnull=False).values_list("user_id", flat=True))
-    if scope.department_id:
-        from memberaccess.models import PortalAccess
-
-        memberships = assignments.filter(membership__isnull=False).values("membership_id")
-        ids.update(
-            PortalAccess.objects.filter(membership_id__in=memberships).values_list(
-                "user_id", flat=True
-            )
+    vorab = memo.get(("kandidaten", scope.org.pk, scope.department_id))
+    if vorab is not None:
+        ids = set(vorab)
+    else:
+        assignments = RoleAssignment.all_objects.active().filter(
+            organization=scope.org,
+            role__department_id=scope.department_id,
         )
+        ids = set(assignments.filter(user__isnull=False).values_list("user_id", flat=True))
+        if scope.department_id:
+            memberships = assignments.filter(membership__isnull=False).values("membership_id")
+            ids.update(
+                PortalAccess.objects.filter(membership_id__in=memberships).values_list(
+                    "user_id", flat=True
+                )
+            )
+    if not ids:
+        memo[unit] = []
+        return []
     users = []
     for user in User.objects.filter(pk__in=ids, is_active=True).order_by("email"):
         with tenant_context(scope.org.pk, user.pk):
@@ -61,11 +111,10 @@ def eligible_users(scope, memo: dict | None = None):
     return users
 
 
-def participants(todo, scope):
+def participants(todo, scope, memo: dict | None = None):
     result = {}
-    for user in eligible_users(scope):
-        with tenant_context(scope.org.pk, user.pk):
-            entries = list(shares_for(user, scope).filter(todo=todo))
+    for user in eligible_users(scope, memo):
+        entries = _shares(todo, user, scope, memo)
         if entries or (local_task(todo, scope) and user.pk in {todo.owner_id, todo.created_by_id}):
             result[user.pk] = {
                 "user": user,
@@ -73,6 +122,19 @@ def participants(todo, scope):
                 "responsible": any(s.responsible for s in entries),
             }
     return result
+
+
+def _shares(todo, user, scope, memo):
+    """Freigaben des Kontos für diese Aufgabe. Mit ``memo`` (Aufgabenliste) einmal je Konto
+    für die ganze Einheit geladen, mit denselben Sitzungsvariablen (Leistung 14.12.2026)."""
+    if memo is None:
+        with tenant_context(scope.org.pk, user.pk):
+            return list(shares_for(user, scope).filter(todo=todo))
+    key = ("freigaben", scope.org.pk, scope.department_id, user.pk)
+    if key not in memo:
+        with tenant_context(scope.org.pk, user.pk):
+            memo[key] = list(shares_for(user, scope))
+    return [s for s in memo[key] if s.todo_id == todo.pk]
 
 
 def replace_shares(todo, user, scope, values):

@@ -18,12 +18,13 @@ from core.tenancy import rls_bypass, tenant_context, user_view
 
 from . import bezuege, changes, ownership
 from .access import can_delete, can_edit, can_take_over, local_task, scope_for, visible
+from .event_links import preload_events
 from .models import Todo, TodoPreference
 from .serializers import TodoInput
 from .sharing import eligible_users
 
 
-def data_for(todo, user, scope):
+def data_for(todo, user, scope, memo=None):
     from .event_links import event_data
     from .reminders import highlight
     from .remote import completion_allowed
@@ -33,7 +34,7 @@ def data_for(todo, user, scope):
     return {
         **bezuege.fields(todo, scope),
         "remote_mode": todo.remote_mode,
-        "event": event_data(todo, user, scope),
+        "event": event_data(todo, user, scope, memo),
         "id": todo.pk,
         "organization": todo.organization_id,
         "department": todo.department_id,
@@ -63,7 +64,7 @@ def data_for(todo, user, scope):
         "deleted_at": todo.deleted_at,
         "can_edit": can_edit(todo, user, scope),
         "can_delete": can_delete(todo, user, scope),
-        "can_take_over": can_take_over(todo, user, scope),
+        "can_take_over": can_take_over(todo, user, scope, memo),
         "can_share": can_delete(todo, user, scope) and "todos.edit" in scope.permissions,
         "shares": list(
             todo.shares.order_by("pk").values(
@@ -74,7 +75,7 @@ def data_for(todo, user, scope):
         else [],
         "owners": [
             {"id": p["user"].pk, "name": p["user"].get_full_name() or p["user"].email}
-            for p in participants(todo, scope).values()
+            for p in participants(todo, scope, memo).values()
             if p["edit"]
         ]
         if todo.shared and can_delete(todo, user, scope)
@@ -95,7 +96,10 @@ class TodoListView(TodoScopeMixin, APIView):
         from .remote import fresh_rows
 
         candidates = list(qs.order_by("-created_at"))
-        items = [data_for(t, request.user, self.scope) for t in fresh_rows(candidates)]
+        memo: dict = {}  # Konten der Einheit nur einmal je Liste prüfen (Leistung 14.12.2026)
+        rows = list(fresh_rows(candidates))
+        preload_events(rows, request.user, self.scope, memo)
+        items = [data_for(t, request.user, self.scope, memo) for t in rows]
         items.sort(
             key=lambda t: (
                 not t["highlight"],
@@ -168,34 +172,36 @@ class TodoChoicesView(TodoScopeMixin, APIView):
         if "todos.edit" not in self.scope.permissions:
             raise PermissionDenied()
 
-        from .targets import allowed_scopes, key, label
+        from .sharing import prepare_choices
+        from .targets import allowed_scopes, department_names, key, label
 
         units = []
         memo: dict = {}  # Konten und Abteilungsrechte nur einmal je Anfrage (P-06)
-        for target in allowed_scopes(self.scope).values():
-            with tenant_context(target.org.pk):
-                units.append(
-                    {
-                        "key": key(target),
-                        "organization": target.org.pk,
-                        "department": target.department_id,
-                        "name": label(target),
-                        "users": [
-                            {"id": u.pk, "name": u.get_full_name() or u.email}
-                            for u in eligible_users(target, memo)
-                        ],
-                        "roles": [
-                            {
-                                "id": r.pk,
-                                "name": r.name,
-                                "has_task_access": "todos.view" in effective(r.permissions),
-                            }
-                            for r in Role.all_objects.filter(
-                                organization=target.org, department_id=target.department_id
-                            )
-                        ],
-                    }
-                )
+        targets = list(allowed_scopes(self.scope).values())
+        names = department_names(targets)
+        roles = prepare_choices(targets, memo)
+        for target in targets:
+            users = memo.get(("einheit", target.org.pk, target.department_id))
+            if users is None:
+                with tenant_context(target.org.pk):
+                    users = eligible_users(target, memo)
+            units.append(
+                {
+                    "key": key(target),
+                    "organization": target.org.pk,
+                    "department": target.department_id,
+                    "name": label(target, names),
+                    "users": [{"id": u.pk, "name": u.get_full_name() or u.email} for u in users],
+                    "roles": [
+                        {
+                            "id": r.pk,
+                            "name": r.name,
+                            "has_task_access": "todos.view" in effective(r.permissions),
+                        }
+                        for r in roles.get((target.org.pk, target.department_id), [])
+                    ],
+                }
+            )
 
         return Response(
             {
