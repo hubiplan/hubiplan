@@ -55,6 +55,11 @@ Der deutsche Text ist der Schlüssel; Englisch steht in `src/i18n/en.json` (Einz
 als `{ "one": …, "other": … }`, Zusammenhang als `"social|Beitrag"`). Datum, Zahl und
 Betrag nie mit festem `'de-DE'`, sondern über `locale()` bzw. `format.ts`.
 
+Beim Bauen teilt `frontend/katalog/plugin.ts` den Katalog: Das Startpaket lädt nur den Kern
+(Texte aus Startpaket, gemeinsamen Bausteinen und allem, was nicht eindeutig einer Seite gehört),
+jede Seite aus `App.tsx` (`lazyPage`) lädt ihre übrigen Texte mit. Für Übersetzer ändert sich
+nichts, `en.json` bleibt die eine Quelle; in Entwicklung und Tests gilt der ganze Katalog.
+
 ### Platzhalter für Abteilung, Verein und Dachverband
 
 Texte mit `{gen}`, `{im}`, `{e_sg}`, `{dv_akk}` usw. (`organizations/terms.py`, `src/org/terms.ts`)

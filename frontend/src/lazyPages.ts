@@ -2,6 +2,7 @@
 // die Anmeldung und jede öffentliche Seite nicht das ganze Programm.
 import { lazy } from 'react'
 import type { ComponentType } from 'react'
+import { loadPart } from './i18n/index.ts'
 
 type Module = Record<string, unknown>
 type Loader = () => Promise<Module>
@@ -10,9 +11,11 @@ const loaded = new Map<Loader, Module>()
 /** Menübereich einer Seite (Pfad des Moduls, z. B. „/finanzen“) für das Vorladen; ``null``:
  * nie vorladen (öffentliche Seiten über Links, Leistung 14.12.2026). */
 const areas = new Map<Loader, string | null>()
+// Name der Seite: Unter ihm liegt beim Bauen ihr Teil des englischen Katalogs
+const names = new Map<Loader, string>()
 
 async function fetchModule(load: Loader): Promise<Module> {
-  const module = await load()
+  const [module] = await Promise.all([load(), loadPart(names.get(load) ?? '')])
   loaded.set(load, module)
   return module
 }
@@ -23,6 +26,7 @@ export function lazyPage<P extends object = object>(
   area?: string | null,
 ): ComponentType<P> {
   loaders.push(load)
+  names.set(load, name)
   if (area !== undefined) areas.set(load, area)
   const pick = (module: Module) => ({ default: module[name] as ComponentType<P> })
   return lazy(() => {

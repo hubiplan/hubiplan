@@ -59,14 +59,22 @@ def euro_text(value: Decimal) -> str:
     return f"{value:,.2f} €".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-def _months(spans, start: datetime.date) -> int:
-    """Angefangene Monate des Geschäftsjahres, in denen die Mitgliedschaft bestand."""
+def _month_ranges(start: datetime.date) -> list[tuple[datetime.date, datetime.date]]:
+    """Erster und letzter Tag der zwölf Monate des Geschäftsjahres ab ``start``."""
     from .services import add_months
 
+    return [
+        (add_months(start, k), add_months(start, k + 1) - datetime.timedelta(days=1))
+        for k in range(12)
+    ]
+
+
+def _months(spans, start: datetime.date, ranges=None) -> int:
+    """Angefangene Monate des Geschäftsjahres, in denen die Mitgliedschaft bestand.
+
+    ``ranges``: die Monate aus ``_month_ranges(start)``, einmal für alle Mitglieder berechnet."""
     count = 0
-    for k in range(12):
-        m_start = add_months(start, k)
-        m_end = add_months(start, k + 1) - datetime.timedelta(days=1)
+    for m_start, m_end in ranges or _month_ranges(start):
         if any(
             s.entry_date <= m_end and (s.exit_date is None or s.exit_date >= m_start) for s in spans
         ):
@@ -138,6 +146,7 @@ def balances(org, year: int, ids=None) -> dict[int, Balance]:
     minutes = done_minutes(org, [m.pk for m in members], start, end)
     from .services import age_on
 
+    ranges = _month_ranges(start)
     result: dict[int, Balance] = {}
     for m in members:
         person = m.person
@@ -160,7 +169,7 @@ def balances(org, year: int, ids=None) -> dict[int, Balance]:
                 continue
             if max_age is not None and age > max_age:
                 continue
-        months = _months(spans, start)
+        months = _months(spans, start, ranges)
         required = (rule.hours * months / Decimal(12)).quantize(CENT, ROUND_HALF_UP)
         done = minutes.get(m.pk, 0)
         missing = max(required - Decimal(done) / HOUR, ZERO).quantize(CENT, ROUND_HALF_UP)

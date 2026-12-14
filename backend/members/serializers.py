@@ -86,8 +86,14 @@ class MemberTypeSerializer(serializers.ModelSerializer):
         ]
 
     def get_in_use(self, obj) -> bool:
-        from .type_usage import usages
+        from .type_usage import usages, used_ids
 
+        # In der Liste einmal für alle Arten statt je Art (Leistung 14.12.2026)
+        parent = self.parent
+        if isinstance(parent, serializers.ListSerializer) and parent.instance is not None:
+            if "_genutzt" not in self.context:
+                self.context["_genutzt"] = used_ids(list(parent.instance))
+            return obj.pk in self.context["_genutzt"]
         return bool(usages(obj))
 
     def validate_name(self, value: str) -> str:

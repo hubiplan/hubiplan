@@ -10,6 +10,8 @@ import type { Plugin } from 'vite'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const NODE_MODULES = join(HERE, '..', 'node_modules')
 export const NOTICE_FILE = 'lizenzen/drittanbieter.txt'
+// Eigene erzeugte Module (z. B. der geteilte englische Katalog, katalog/plugin.ts)
+const OWN = '\0virtual:hubiplan-'
 
 // Hilfscode der Werkzeuge, den der Bundler selbst einfügt
 const VIRTUAL: [string, string][] = [
@@ -68,6 +70,7 @@ function licenseText(dir: string, name: string): string {
 export function buildNotices(ids: Iterable<string>, root = NODE_MODULES): string {
   const paths = new Set<string>()
   for (const id of ids) {
+    if (id.startsWith(OWN)) continue
     if (id.startsWith('\0') && !packageOf(id)) throw new Error(`Unbekanntes Hilfsmodul ${id}`)
     const path = packagePathOf(id)
     if (path) paths.add(path)

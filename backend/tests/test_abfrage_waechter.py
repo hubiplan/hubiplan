@@ -12,6 +12,8 @@ from django.utils import timezone
 from access.models import Role
 from core.tenancy import rls_bypass, tenant_context
 from events.models import Event
+from finance.models import Account, Booking
+from members.models import MemberType
 from organizations.models import Department
 from tests.vorrat.todos import create, url
 from tests.vorrat.todos import patch as change
@@ -121,3 +123,53 @@ class TestAbfrageWaechter:
             return abfragen(c, f"/api/orgs/{org.pk}/open-tasks/")
 
         waechst_nicht(messen)
+
+    def test_mitgliedsarten(self, api, orgs, board_a):
+        org, c = orgs["a"], api(board_a)
+
+        def messen(n):
+            with tenant_context(org.pk):
+                da = MemberType.objects.filter(organization=org).count()
+                for i in range(da, n):
+                    MemberType.objects.create(organization=org, name=f"Art {i}")
+            return abfragen(c, f"/api/orgs/{org.pk}/member-types/")
+
+        # Früher je Art eine Zählung für jeden Verweis auf Mitgliedsarten (über 30 Abfragen je
+        # Art im Demoverein), jetzt eine Abfrage je Verweis für alle Arten.
+        waechst_nicht(messen)
+
+    def test_kassenbuch_seiten(self, api, orgs, board_a):
+        """Das Kassenbuch blättert erst über die Nummern und lädt dann nur die Seite: Reihenfolge,
+        Seiten und Filter bleiben, die Abfragen wachsen nicht mit den Buchungen."""
+        org, c = orgs["a"], api(board_a)
+        org.enabled_modules = sorted({*(org.enabled_modules or []), "finance"})
+        org.save(update_fields=["enabled_modules"])
+        tag = datetime.date(2025, 3, 1)
+        with tenant_context(org.pk):
+            konto = Account.objects.create(organization=org, name="Bank", opening_date=tag)
+
+        def messen(n):
+            with tenant_context(org.pk):
+                da = Booking.objects.filter(organization=org).count()
+                for i in range(da, n):
+                    Booking.objects.create(
+                        organization=org,
+                        account=konto,
+                        year=2025,
+                        number=i + 1,
+                        date=tag + datetime.timedelta(days=i % 3),
+                        kind="income",
+                        amount="1.00",
+                        text=f"Spende {i + 1}",
+                    )
+            return abfragen(c, f"/api/orgs/{org.pk}/finance/bookings/")
+
+        waechst_nicht(messen)
+        adresse = f"/api/orgs/{org.pk}/finance/bookings/?page_size=3"
+        seiten = [c.get(f"{adresse}&page={s}").json() for s in (1, 2, 3)]
+        nummern = [b["number"] for seite in seiten for b in seite["results"]]
+        # Neueste zuerst, bei gleichem Tag die höhere Nummer zuerst
+        assert nummern == [6, 3, 8, 5, 2, 7, 4, 1]
+        assert seiten[0]["count"] == VIELE and seiten[2]["next"] is None
+        art = c.get(f"/api/orgs/{org.pk}/finance/bookings/?art=expense").json()
+        assert art["count"] == 0 and art["results"] == []
