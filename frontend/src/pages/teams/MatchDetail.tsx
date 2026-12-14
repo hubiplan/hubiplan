@@ -103,9 +103,7 @@ export function MatchDetail({
           <MatchVote
             match={match}
             onVote={
-              actions.vote
-                ? (player) => run(() => actions.vote!(match.id, player))
-                : undefined
+              actions.vote ? (player) => run(() => actions.vote!(match.id, player)) : undefined
             }
           />
           {ownMembership !== undefined && match.my_reply !== undefined && (
