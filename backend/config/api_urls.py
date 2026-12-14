@@ -180,6 +180,7 @@ from todos import views as todo_views
 from todos.event_views import EventChoicesView
 from training import urls as training_urls
 from website import urls as website_urls
+from website.directory_views import PublicDirectoryView
 
 org_router = SimpleRouter()
 org_router.register(
@@ -1705,6 +1706,7 @@ urlpatterns = [
     path("me/language/", language.MyLanguageView.as_view(), name="my-language"),
     path("public/languages/", language.PublicLanguagesView.as_view(), name="public-languages"),
     path("public/platform/", PublicPlatformView.as_view(), name="public-platform"),
+    path("public/vereine/", PublicDirectoryView.as_view(), name="public-directory"),
     path("intern/tls/", TlsAskView.as_view(), name="intern-tls-ask"),
     path(
         "public/platform/icon-<str:name>.png",

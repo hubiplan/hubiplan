@@ -39,6 +39,7 @@ const PUBLIC_TITLES: [string, string][] = [
   ['/auslage', t('Auslage einreichen')],
   ['/nachweis', t('Nachweis einreichen')],
   ['/spenden', t('Spenden')],
+  ['/vereine', t('Vereinssuche')],
   ['/mitglied-werden', t('Mitglied werden')],
   ['/antrag', t('Stand des Antrags')],
   ['/verbund', t('Anmeldung im Verbund')],

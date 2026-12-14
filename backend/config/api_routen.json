@@ -1790,6 +1790,7 @@
 "^api/public/statutes/([^/]+)/([0-9]+)/$",
 "^api/public/statutes/([^/]+)/info/$",
 "^api/public/survey/([^/]+)/$",
+"^api/public/vereine/$",
 "^api/public/website\\-images/([^/]+)/$",
 "^api/schema/$",
 "^api/website/social/callback/$"

@@ -39,6 +39,10 @@ export interface WebsiteSettings {
   house_style?: number | null
   /** Zusatzzeile unter dem Namen im Kopf (webseite-individueller W6 a), höchstens 80 Zeichen */
   tagline?: string
+  /** Vereinssuche der Instanz (/vereine): eingetragen, Text, Angebote durch Komma getrennt */
+  directory_listed?: boolean
+  directory_text?: string
+  directory_offers?: string
   name_format: NameFormat
   /** Namensform je Bereich (Issue #709), gehört zum Entwurf; fehlt ein Bereich, gilt name_format */
   name_formats?: Record<string, NameFormat>

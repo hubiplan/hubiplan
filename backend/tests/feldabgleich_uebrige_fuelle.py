@@ -73,6 +73,9 @@ def webseite(vorstand: Client, club) -> None:
         {
             "house_style": hausstil.pk,
             "tagline": "Seit 1920 in Musterstadt",
+            "directory_listed": True,
+            "directory_text": "Schießsport für alle ab zwölf Jahren",
+            "directory_offers": "Luftgewehr, Bogen, Jugend",
             "notice_text": "Schützenfest am Wochenende",
             "notice_from": heute.isoformat(),
             "notice_until": (heute + datetime.timedelta(days=7)).isoformat(),
