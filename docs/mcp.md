@@ -283,7 +283,11 @@ Oberfläche auf, also mit denselben Rechten (`members.view` bzw. `finance.view`,
 Hinaus gehen nur Anzahlen und Summen: keine Namen, Anschriften, Geburtsdaten, Bankverbindungen
 oder einzelnen Buchungen samt Buchungstext. Wohnorte der Stichtagsstatistik fallen weg. In den
 Tabellen Altersgruppe × Geschlecht stehen Zellen mit 1 oder 2 Personen als „unter 3“, damit sich
-in kleinen Gruppen niemand herauslesen lässt; Zeilen- und Spaltensummen bleiben genau.
+in kleinen Gruppen niemand herauslesen lässt. Weil die Gesamtzahl der Mitglieder ohnehin genau
+bekannt ist, ist in einer solchen Tabelle zusätzlich die kleinste übrige Zelle verdeckt
+(„verdeckt“), und alle Zeilen-, Spalten- und Gesamtsummen sind auf 5 gerundet (1 bis 4 als
+„unter 5“, Feld `gerundet`); sonst ließe sich die kleine Zelle zurückrechnen. Tabellen ohne
+kleine Zelle bleiben genau.
 
 | Werkzeug | Bereich | Was |
 |---|---|---|

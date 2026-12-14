@@ -7,8 +7,10 @@ Kasse nicht sehen darf, bekommt auch keine Zahlen dazu.
 
 Hinaus gehen nur Anzahlen und Summen, nie Namen, Anschriften, Geburtsdaten oder einzelne
 Buchungen. Damit sich aus kleinen Gruppen niemand herauslesen lässt, fallen Wohnorte weg und
-Zellen aus Altersgruppe × Geschlecht mit 1 oder 2 Personen erscheinen als „unter 3“
-(docs/mcp.md, „Vereinszahlen“).
+Zellen aus Altersgruppe × Geschlecht mit 1 oder 2 Personen erscheinen als „unter 3“. Weil die
+Gesamtzahl der Mitglieder ohnehin genau bekannt ist, ist dann eine weitere Zelle verdeckt und
+alle Summen der Tabelle sind auf 5 gerundet; sonst ließe sich eine kleine Zelle aus den Summen
+zurückrechnen (Sicherheitsprüfung 13.12.; docs/mcp.md, „Vereinszahlen“).
 """
 
 from __future__ import annotations
@@ -32,23 +34,59 @@ SMALL = 3
 AGE_SCHEMES = ["sport", "jugend", "zehn"]
 
 
-def _small(value):
-    return _("unter 3") if isinstance(value, int) and 0 < value < SMALL else value
+def _hidden(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and 0 < value < SMALL
+
+
+def _round(value):
+    """Summe auf 5 gerundet; 1 bis 4 als „unter 5“."""
+    if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+        return value
+    if value < 5:
+        return _("unter 5")
+    return (value + 2) // 5 * 5
 
 
 def _cells(table: dict) -> dict:
-    """Altersgruppe × Geschlecht mit verdeckten kleinen Zellen; Summen bleiben genau."""
+    """Altersgruppe × Geschlecht mit verdeckten kleinen Zellen.
+
+    Ohne kleine Zelle bleibt alles genau. Mit einer kleinen Zelle wird zusätzlich die kleinste
+    übrige Zelle verdeckt und jede Summe auf 5 gerundet: Aus genauen Zeilen- oder Spaltensummen
+    (oder der überall genannten Gesamtzahl) ließe sich die kleine Zelle sonst zurückrechnen.
+    """
+    rows = table.get("rows", [])
+    small = any(_hidden(c) for r in rows for c in r["counts"])
+    second = None
+    if small:
+        rest = [
+            (c, i, j)
+            for i, r in enumerate(rows)
+            for j, c in enumerate(r["counts"])
+            if isinstance(c, int) and c >= SMALL
+        ]
+        if rest:
+            second = min(rest)[1:]
+
+    def cell(i: int, j: int, c):
+        if _hidden(c):
+            return _("unter 3")
+        if second == (i, j):
+            return _("verdeckt")
+        return c
+
+    total = _round if small else (lambda v: v)
     return {
         "zeilen": [
             {
                 "alter": r["label"],
-                "je_geschlecht": [_small(c) for c in r["counts"]],
-                "summe": r["total"],
+                "je_geschlecht": [cell(i, j, c) for j, c in enumerate(r["counts"])],
+                "summe": total(r["total"]),
             }
-            for r in table.get("rows", [])
+            for i, r in enumerate(rows)
         ],
-        "je_geschlecht": table.get("genders", []),
-        "summe": table.get("total", 0),
+        "je_geschlecht": [total(v) for v in table.get("genders", [])],
+        "summe": total(table.get("total", 0)),
+        "gerundet": small,
     }
 
 
@@ -143,8 +181,9 @@ def _census(args: dict, ctx: ClubContext) -> str:
         {
             "hinweis": _(
                 "Mitglieder am Stichtag nach Altersgruppe und Geschlecht. Zellen mit 1 oder 2 "
-                "Personen stehen als „unter 3“, die Summen sind genau. Wohnorte gibt es hier "
-                "nicht."
+                "Personen stehen als „unter 3“. Dann ist in derselben Tabelle eine weitere Zelle "
+                "verdeckt und alle ihre Summen sind auf 5 gerundet („gerundet“: true). Wohnorte "
+                "gibt es hier nicht."
             ),
             "stichtag": data["stichtag"],
             "alter_nach": _("Jahrgang") if data["zaehlung"] == "jahrgang" else _("Stichtag"),

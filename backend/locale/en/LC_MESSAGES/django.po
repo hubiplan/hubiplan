@@ -21064,3 +21064,12 @@ msgstr "Answers by {tag}"
 
 msgid "Höchstens {n} Termine je Abfrage."
 msgstr "At most {n} dates per poll."
+
+msgid "unter 5"
+msgstr "under 5"
+
+msgid "verdeckt"
+msgstr "hidden"
+
+msgid "Mitglieder am Stichtag nach Altersgruppe und Geschlecht. Zellen mit 1 oder 2 Personen stehen als „unter 3“. Dann ist in derselben Tabelle eine weitere Zelle verdeckt und alle ihre Summen sind auf 5 gerundet („gerundet“: true). Wohnorte gibt es hier nicht."
+msgstr "Members on the reference date by age group and gender. Cells with 1 or 2 people appear as “under 3”. One more cell in the same table is then hidden and all its totals are rounded to 5 (“gerundet”: true). Places of residence are not included."

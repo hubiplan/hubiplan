@@ -101,11 +101,15 @@ def test_zahlen_ohne_namen(club, zahlen):  # noqa: F811
     census = json.loads(texts["vereinszahlen_stichtag"])
     assert census["mitglieder"] == 4
     table = census["personen_nach_alter_und_geschlecht"]
-    assert table["summe"] == 4
     cells = [c for row in table["zeilen"] for c in row["je_geschlecht"]]
-    # Eine Jugendliche allein und drei Erwachsene: kleine Zellen verdeckt, Summen genau
-    assert "unter 3" in cells and 1 not in cells and 2 not in cells
-    assert sorted(r["summe"] for r in table["zeilen"] if r["summe"]) == [1, 3]
+    # Eine Jugendliche allein und drei Erwachsene: die kleine Zelle steht als „unter 3“, die
+    # Drei ist zusätzlich verdeckt und die Summen sind gerundet. Sonst ergäbe die überall
+    # genannte Gesamtzahl 4 minus 3 die verdeckte 1 (Sicherheitsprüfung 13.12.).
+    assert "unter 3" in cells and "verdeckt" in cells
+    assert not {1, 2, 3} & {c for c in cells if isinstance(c, int)}
+    assert table["gerundet"] is True and table["summe"] == "unter 5"
+    assert {r["summe"] for r in table["zeilen"] if r["summe"]} == {"unter 5"}
+    assert all(v in (0, "unter 5") for v in table["je_geschlecht"])
 
     money = json.loads(texts["vereinszahlen_kasse"])
     assert money["summen"]["einnahmen"] == "250.00"
