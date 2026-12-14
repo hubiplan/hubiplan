@@ -10,13 +10,11 @@ import { useOptionalOrg } from '../org/OrgContext.tsx'
 import { guidesFor, guidesOfPage, pageHelpFor, routeMatches } from './content.ts'
 import type { HelpEntry } from './content.ts'
 import { HelpFeedback } from './HelpFeedback.tsx'
-import { useHelp } from './HelpContext.tsx'
 import type { HelpState } from './HelpContext.tsx'
 import { BlockedGuide, GuideNotes, HelpContacts, ShowMe } from './HelpExtras.tsx'
 import { HelpMarkdown, HelpSections } from './HelpMarkdown.tsx'
 import { itemLabel, placeOf } from './menu.ts'
 import './help.css'
-import { helpShortcutEnabled } from './shortcut.ts'
 
 /** Höchstens so viele Begriffe zeigt die Leiste zu einer Seite. */
 const MAX_TERMS = 6
@@ -38,38 +36,10 @@ export function termsIn(
     .slice(0, MAX_TERMS)
 }
 
-export function HelpButton({ compact = false }: { compact?: boolean }) {
-  const help = useHelp()
-  if (!help) return null
-  return (
-    <button
-      type="button"
-      className={`button button-ghost help-button${compact ? ' help-button-compact' : ''}`}
-      aria-label={t('Hilfe zu dieser Seite')}
-      title={t('Hilfe zu dieser Seite')}
-      aria-expanded={help.panelOpen}
-      aria-controls="seitenhilfe"
-      aria-keyshortcuts={helpShortcutEnabled() ? '?' : undefined}
-      onClick={() => help.setPanelOpen(!help.panelOpen)}
-    >
-      <span aria-hidden="true" className="help-button-mark">
-        ?
-      </span>
-      {/* W-07: sichtbar wie der Name, damit „Hilfe“ nur die Hilfe-Seite in der Seitenleiste meint */}
-      <span className="help-button-label">{t('Hilfe zu dieser Seite')}</span>
-    </button>
-  )
-}
-
-export function HelpPanel() {
-  const help = useHelp()
-  // Eigene Komponente für die offene Leiste: jedes Öffnen beginnt mit der Seitenübersicht
-  return help?.panelOpen ? <OpenHelpPanel help={help} /> : null
-}
-
 const ALL = () => true
 
-function OpenHelpPanel({ help }: { help: HelpState }) {
+/** Offene Hilfeleiste; ``HelpButton.tsx`` lädt diese Datei erst beim Öffnen (Leistung 14.12.). */
+export function OpenHelpPanel({ help }: { help: HelpState }) {
   const { pathname } = useLocation()
   const hasFeature = useLearning()?.hasFeature ?? ALL
   const orgCtx = useOptionalOrg()

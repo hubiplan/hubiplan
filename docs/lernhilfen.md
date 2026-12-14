@@ -44,7 +44,10 @@ Ein unbekannter Schlüssel gibt 404.
 
 ## Inhalte pflegen
 
-Alle Texte stehen in `frontend/src/learning/content.ts`:
+Alle Texte stehen in `frontend/src/learning/content.ts`. Die Datei gehört nicht ins Startpaket:
+Felder und Tabellen nutzen `Term` aus `learning/Term.tsx`, das die Box aus `Aids.tsx` erst lädt,
+wenn Lernhilfen an sind. Dateien, die beim Start geladen werden (Layout, `ui.tsx`, Kontexte),
+importieren aus `content.ts` nur Typen.
 
 - `DECISIONS`: Entscheidungen („Warum?“), mit `basic: true` als Grundlage, mit `once: true`
   nur einmal pro Seite.

@@ -7,6 +7,9 @@ type Module = Record<string, unknown>
 type Loader = () => Promise<Module>
 const loaders: Loader[] = []
 const loaded = new Map<Loader, Module>()
+/** Menübereich einer Seite (Pfad des Moduls, z. B. „/finanzen“) für das Vorladen; ``null``:
+ * nie vorladen (öffentliche Seiten über Links, Leistung 14.12.2026). */
+const areas = new Map<Loader, string | null>()
 
 async function fetchModule(load: Loader): Promise<Module> {
   const module = await load()
@@ -14,8 +17,13 @@ async function fetchModule(load: Loader): Promise<Module> {
   return module
 }
 
-export function lazyPage<P extends object = object>(load: Loader, name: string): ComponentType<P> {
+export function lazyPage<P extends object = object>(
+  load: Loader,
+  name: string,
+  area?: string | null,
+): ComponentType<P> {
   loaders.push(load)
+  if (area !== undefined) areas.set(load, area)
   const pick = (module: Module) => ({ default: module[name] as ComponentType<P> })
   return lazy(() => {
     const module = loaded.get(load)
@@ -35,8 +43,10 @@ export function preloadPages(): Promise<unknown> {
 
 /** Seiten nach der Anmeldung schonend vorladen: einzeln, nur wenn der Browser Zeit hat,
  * nicht bei „Datensparen“ oder sehr langsamem Netz (Gesamtaudit 30.10., WEB-P01).
+ * ``shown``: Seiten eines Menübereichs nur, wenn die Person diesen Bereich sieht (Module
+ * eingeschaltet, Rechte da); öffentliche Seiten nie (Leistung 14.12.2026).
  * Gibt eine Funktion zum Abbrechen zurück. */
-export function preloadPagesGently(): () => void {
+export function preloadPagesGently(shown: (area: string) => boolean = () => true): () => void {
   const nav = navigator as Navigator & {
     connection?: { saveData?: boolean; effectiveType?: string }
   }
@@ -49,7 +59,14 @@ export function preloadPagesGently(): () => void {
     typeof window.requestIdleCallback === 'function'
       ? (cb) => window.requestIdleCallback(cb, { timeout: 5000 })
       : (cb) => window.setTimeout(cb, 200)
+  const wanted = (load: Loader) => {
+    if (loaded.has(load)) return false
+    if (!areas.has(load)) return true
+    const area = areas.get(load)
+    return area != null && shown(area)
+  }
   const next = () => {
+    while (!stopped && index < loaders.length && !wanted(loaders[index])) index++
     if (stopped || index >= loaders.length) return
     const load = loaders[index++]
     fetchModule(load)

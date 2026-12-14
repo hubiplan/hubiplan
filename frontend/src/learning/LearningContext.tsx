@@ -22,7 +22,7 @@ import { useLocation } from 'react-router-dom'
 import { learningApi } from '../api/learning.ts'
 import type { LearningData } from '../api/learning.ts'
 import { useOptionalOrg } from '../org/OrgContext.tsx'
-import { setLearningShooting } from './content.ts'
+import { setLearningShooting } from './schiessen.ts'
 import type { Feature } from './content.ts'
 
 export interface LearningState {

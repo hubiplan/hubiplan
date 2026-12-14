@@ -13,20 +13,17 @@
 // deutsch, es sind deutsche Gesetze.
 
 import { learningText } from '../i18n/index.ts'
+import { shootingOn } from './schiessen.ts'
 
 export const LANGUAGES = ['de'] as const
 export type Lang = (typeof LANGUAGES)[number]
 /** `neutral`: Fassung ohne Schützenwörter für Vereine ohne Modul Schießsport (UX-Audit VW-13). */
 export type Text = Record<Lang, string> & { neutral?: string }
 
-/** Schießsport an der gezeigten Einheit; setzt LearningContext (ohne Kontext: an). */
-let schiessen = true
-export function setLearningShooting(on: boolean): void {
-  schiessen = on
-}
+export { setLearningShooting } from './schiessen.ts'
 
 export function tr(text: Text): string {
-  return learningText(!schiessen && text.neutral ? text.neutral : text.de)
+  return learningText(!shootingOn() && text.neutral ? text.neutral : text.de)
 }
 
 // --- Quellen (wiederverwendbar, jede nur einmal) ---

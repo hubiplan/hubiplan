@@ -1,6 +1,7 @@
 /// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import type { Plugin } from 'vite'
 import { thirdPartyNotices } from './lizenzen/plugin.ts'
 
 // Im Entwicklungsmodus leitet Vite API-Aufrufe ans Django-Backend weiter.
@@ -11,8 +12,33 @@ const proxy = Object.fromEntries(
   ['/api', '/_allauth', '/admin', '/static', '/media'].map((path) => [path, { target: backend }]),
 )
 
+/** Startpaket gleich mit index.html anfordern (Leistung 14.12.2026): main.tsx lädt boot.tsx erst
+ * nach dem Sprachkatalog per import(); ohne Vorladen stellt der Browser die Anfrage erst, wenn
+ * index.js gelaufen ist. ``modulepreload`` lädt nur, ausgeführt wird weiter in derselben Reihenfolge. */
+function preloadBoot(): Plugin {
+  return {
+    name: 'hubiplan-boot-vorladen',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const chunks = Object.values(ctx.bundle ?? {}).filter((c) => c.type === 'chunk')
+        const boot = chunks.find((c) => c.name === 'boot' && c.isDynamicEntry)
+        if (!boot) return []
+        const entries = new Set(chunks.filter((c) => c.isEntry).map((c) => c.fileName))
+        const files = [boot.fileName, ...boot.imports.filter((f) => !entries.has(f))]
+        return files.map((file) => ({
+          tag: 'link',
+          attrs: { rel: 'modulepreload', crossorigin: true, href: `/${file}` },
+          injectTo: 'head' as const,
+        }))
+      },
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), thirdPartyNotices()],
+  plugins: [react(), thirdPartyNotices(), preloadBoot()],
   server: {
     host: true,
     port: 5173,

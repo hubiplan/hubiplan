@@ -96,19 +96,6 @@ export function parseHelpFile(file: string, raw: string): HelpEntry {
   }
 }
 
-type Loader = () => Promise<string>
-// Nur die gewählte Sprache wird geladen, und erst, wenn jemand die Hilfe öffnet
-const FILES: Record<Lang, Record<string, Loader>> = {
-  de: import.meta.glob('./de/**/*.md', { query: '?raw', import: 'default' }) as Record<
-    string,
-    Loader
-  >,
-  en: import.meta.glob('./en/**/*.md', { query: '?raw', import: 'default' }) as Record<
-    string,
-    Loader
-  >,
-}
-
 /** Dateiname ohne Sprachordner, z. B. „anleitungen/passwort.md“ */
 export const relName = (path: string) => path.replace(/^\.\/(de|en)\//, '')
 
@@ -119,6 +106,9 @@ export function loadHelp(language: Lang): Promise<HelpEntry[]> {
   let p = cache.get(language)
   if (!p) {
     p = (async () => {
+      // Liste der Hilfedateien erst hier: Sie ist groß (je Datei ein Ladeaufruf je Sprache)
+      // und gehört nicht ins Startpaket (Leistung 14.12.2026)
+      const { FILES } = await import('./dateien.ts')
       const de = FILES.de
       const own = FILES[language]
       const byName = new Map(Object.entries(own).map(([path, load]) => [relName(path), load]))
