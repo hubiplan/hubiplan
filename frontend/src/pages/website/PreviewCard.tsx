@@ -5,6 +5,9 @@ import { errorMessage, formatDateTime } from '../../components/forms.ts'
 import { Alert, Field } from '../../components/ui.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
+import { PreviewButton } from './PreviewButton.tsx'
+import { previewPost, submitPreview } from './previewForm.ts'
+import type { PreviewPost } from './previewForm.ts'
 
 export function PreviewCard({
   data,
@@ -20,17 +23,17 @@ export function PreviewCard({
   const [days, setDays] = useState(7)
   const [created, setCreated] = useState<PreviewLink | null>(null)
   const [error, setError] = useState<string | null>(null)
-  // Nach dem Warten blockt mancher Browser das neue Fenster: dann hilft der Link
-  const [opened, setOpened] = useState<string | null>(null)
+  // Nach dem Warten blockt mancher Browser das neue Fenster: dann hilft der Knopf
+  const [opened, setOpened] = useState<PreviewPost | null>(null)
 
   async function open() {
     setError(null)
     setOpened(null)
     try {
-      const result = await websiteApi.openPreview(org.id)
-      if (result.url) {
-        window.open(result.url, '_blank', 'noopener')
-        setOpened(result.url)
+      const post = previewPost(await websiteApi.openPreview(org.id))
+      if (post) {
+        submitPreview(post, '_blank')
+        setOpened(post)
       } else setError(t('Für die Vorschau fehlt noch eine Domain.'))
     } catch (err) {
       setError(errorMessage(err))
@@ -73,10 +76,7 @@ export function PreviewCard({
       {opened && (
         <p className="muted small">
           {t('Kein neues Fenster?')}{' '}
-          <a href={opened} target="_blank" rel="noopener noreferrer">
-            {t('Vorschau hier öffnen')}
-          </a>
-          .
+          <PreviewButton post={opened}>{t('Vorschau hier öffnen')}</PreviewButton>.
         </p>
       )}
       {data.can_manage && (

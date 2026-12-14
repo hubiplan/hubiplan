@@ -2,7 +2,7 @@
 // Farben, Stilreglern, Kopfbild und Startseite landen erst in einem Entwurf. Daneben zeigt ein
 // Rahmen die echte Webseite in der Vorschau (Handy, Tablet, Bildschirm); „Veröffentlichen“
 // macht den Entwurf öffentlich, frühere Fassungen lassen sich als Entwurf zurückholen.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { hasDraft, websiteApi } from '../../api/website.ts'
 import type { Website, WebsiteData } from '../../api/website.ts'
@@ -14,6 +14,7 @@ import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
 import type { PreviewFocus } from './styleTuningHelpers.ts'
 import { PREVIEW_PREFIX } from '../../auth/browserTraces.ts'
+import { previewPost, submitPreview } from './previewForm.ts'
 
 /** Hinweis „Nicht veröffentlichte Änderungen · Veröffentlichen · Verwerfen“ */
 export function DraftBar({
@@ -69,8 +70,8 @@ export function DraftBar({
   async function preview() {
     setError(null)
     try {
-      const result = await websiteApi.openPreview(org.id)
-      if (result.url) window.open(result.url, '_blank', 'noopener')
+      const post = previewPost(await websiteApi.openPreview(org.id))
+      if (post) submitPreview(post, '_blank')
       else setError(t('Für die Vorschau fehlt noch eine Domain.'))
     } catch (err) {
       setError(errorMessage(err))
@@ -317,7 +318,12 @@ export function PreviewFrame({
 }) {
   const org = useActiveOrg()
   const [device, setDevice] = useState<Device>('desktop')
+  // src: was der Rahmen zeigt (für „In neuem Fenster“); frameSrc: Adresse, die der Rahmen per
+  // GET lädt. Ein Formular (POST, Ziel = Name des Rahmens) lässt frameSrc unverändert: Ein
+  // geändertes oder entferntes src-Attribut lüde den Rahmen neu und bräche das Formular ab.
   const [src, setSrc] = useState<string | null>(null)
+  const [frameSrc, setFrameSrc] = useState<string | undefined>(undefined)
+  const frameName = `vorschau-${useId()}`
   const [error, setError] = useState<string | null>(null)
   const [paneWidth, setPaneWidth] = useState(0)
   const pane = useRef<HTMLDivElement>(null)
@@ -330,26 +336,35 @@ export function PreviewFrame({
   const stamp = stampOf(website)
   const base = website.url
 
+  // Formular in den Rahmen schicken; die Webseite leitet danach auf ihre Startseite (bzw. ziel)
+  function post(action: string, fields: Record<string, string>) {
+    submitPreview({ action, fields }, frameName)
+    setSrc(base)
+  }
+
   async function connect() {
     setError(null)
     try {
-      const result = await websiteApi.openPreview(org.id)
-      if (!result.url) {
+      const form = previewPost(await websiteApi.openPreview(org.id))
+      if (!form) {
         setError(t('Für die Vorschau fehlt noch eine Domain.'))
         return
       }
       markConnected(website)
-      setSrc(result.url)
+      post(form.action, form.fields)
     } catch (err) {
       setError(errorMessage(err))
     }
   }
 
-  // Beim ersten Mal den Vorschau-Schlüssel tauschen; danach reicht das Cookie der Webseite
+  // Beim ersten Mal den Vorschau-Schlüssel tauschen; danach reicht das Cookie der Webseite.
+  // Ein früher angesehenes anderes Design setzt nur ein POST auf vorschau/design/ zurück.
   useEffect(() => {
     if (!base) return
-    if (isConnected(website)) setSrc(`${base}vorschau/design/`)
-    else void connect()
+    if (isConnected(website)) {
+      const ziel = focus?.target === 'unterseite' || focus?.target === 'termine' ? focus.target : ''
+      post(`${base}vorschau/design/`, ziel ? { ziel } : {})
+    } else void connect()
     // nur beim Öffnen der Seite
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [base])
@@ -363,7 +378,9 @@ export function PreviewFrame({
     }
     if (!base || !isConnected(website)) return
     count.current += 1
-    setSrc(previewUrl(base, count.current, focus))
+    const url = previewUrl(base, count.current, focus)
+    setFrameSrc(url)
+    setSrc(url)
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [stamp])
 
@@ -386,15 +403,23 @@ export function PreviewFrame({
   useEffect(() => {
     pick.current = onPick
   })
+  // Alle Adressen der Vorschau (GET und Formular) liegen unter der Adresse der Webseite
+  const baseRef = useRef(base)
+  useEffect(() => {
+    baseRef.current = base
+  })
+  function siteOrigin(): string | null {
+    if (!baseRef.current) return null
+    try {
+      return new URL(baseRef.current, window.location.href).origin
+    } catch {
+      return null
+    }
+  }
   function tell(on: boolean) {
     const target = frame.current?.contentWindow
-    if (!target || !src) return
-    let origin = '*'
-    try {
-      origin = new URL(src, window.location.href).origin
-    } catch {
-      return
-    }
+    const origin = siteOrigin()
+    if (!target || !src || !origin) return
     target.postMessage(
       { hubiplan: 'zeigen', an: on, namen: pickNames ?? {}, modus: pickMode },
       origin,
@@ -405,11 +430,7 @@ export function PreviewFrame({
     function onMessage(e: MessageEvent) {
       if (!frame.current || e.source !== frame.current.contentWindow) return
       // Nur die Vorschau selbst: Hat sich das Fenster auf eine fremde Seite bewegt, zählt nichts
-      try {
-        if (e.origin !== new URL(frame.current.src, window.location.href).origin) return
-      } catch {
-        return
-      }
+      if (e.origin !== siteOrigin()) return
       const d = e.data as { hubiplan?: string; bereich?: unknown } | null
       if (d?.hubiplan === 'zeigen-bereit') setReady((n) => n + 1)
       else if (d?.hubiplan === 'bereich' && typeof d.bereich === 'string') pick.current?.(d.bereich)
@@ -476,11 +497,12 @@ export function PreviewFrame({
         </p>
       )}
       <div className="preview-frame" ref={pane}>
-        {src && (
+        {base && (
           <iframe
             ref={frame}
+            name={frameName}
             title={t('Vorschau der Webseite')}
-            src={src}
+            src={frameSrc}
             sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
             style={{
               width,

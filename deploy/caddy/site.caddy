@@ -98,10 +98,13 @@ route {
 	handle {
 		# frame-src https:: Vorschau der Vereinswebseite im Rahmen (Webseite › Gestaltung); die
 		# Webseite erlaubt das Einbetten nur HUBIplan und nur in der Vorschau (frame-ancestors)
+		# form-action https:: „Vorschau öffnen“ schickt den Vorschau-Schlüssel per Formular (POST)
+		# an die Vereinswebseite, in einem neuen Fenster oder im Rahmen; deren Adresse steht nicht
+		# fest (eigene Domains der Vereine)
 		# Fremde Seiten, die HUBIplan in einem neuen Fenster öffnen, bekommen keinen Zugriff auf
 		# dieses Fenster (und umgekehrt); eigene neue Fenster (Druckansicht) bleiben verbunden
 		header Cross-Origin-Opener-Policy "same-origin-allow-popups"
-		header Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; frame-src 'self' blob: https:; object-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; report-uri /api/csp-report/; report-to csp"
+		header Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; frame-src 'self' blob: https:; object-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https:; report-uri /api/csp-report/; report-to csp"
 		# Verstöße meldet der Browser an die eigene Instanz (Plattform › Sicherheit): report-uri
 		# für ältere Browser, report-to mit Reporting-Endpoints für neue
 		header Reporting-Endpoints `csp="/api/csp-report/"`

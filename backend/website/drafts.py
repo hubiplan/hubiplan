@@ -121,14 +121,34 @@ def content_only_draft(website: Website) -> bool:
     return home.skeleton(draft["home_sections"]) == home.skeleton(live)
 
 
+def _preview_site(website: Website) -> str | None:
+    """Testserver: eine Adresse für alle Webseiten; der Tausch nennt, welche gemeint ist."""
+    if not settings.WEBSITE_PUBLIC_URL:
+        return None
+    domain = website.domains.order_by("-is_primary", "pk").first()
+    return domain.hostname if domain else None
+
+
 def preview_url(website: Website, token: str) -> str | None:
+    """Vorschau als Link mit dem Schlüssel in der Adresse: nur noch für Vorschau-Links zum
+    Weitergeben und den KI-Assistenten. HUBIplan selbst öffnet die Vorschau per Formular
+    (preview_form)."""
     base = site_url(website)
     if not base:
         return None
     url = f"{base}vorschau?schluessel={quote(token)}"
-    if settings.WEBSITE_PUBLIC_URL:
-        # Testserver: eine Adresse für alle Webseiten; der Link nennt, welche gemeint ist
-        domain = website.domains.order_by("-is_primary", "pk").first()
-        if domain:
-            url += f"&seite={quote(domain.hostname)}"
+    seite = _preview_site(website)
+    if seite:
+        url += f"&seite={quote(seite)}"
     return url
+
+
+def preview_form(website: Website) -> dict:
+    """Ziel und Felder für „Vorschau öffnen“ als Formular (POST, Feld ``schluessel``): Der
+    Schlüssel steht so in keiner Adresse, keinem Verlauf und keinem Referer. ``action`` fehlt
+    (None) ohne Domain."""
+    base = site_url(website)
+    return {
+        "action": f"{base}vorschau/" if base else None,
+        "seite": _preview_site(website) if base else None,
+    }

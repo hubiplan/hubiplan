@@ -32,7 +32,14 @@ from organizations.models import Organization
 from organizations.theme import effective_theme
 
 from . import designs, home, menu, privacy, services, style, variants
-from .drafts import content_only_draft, preview_url, publish_draft, text_versions, version_data
+from .drafts import (
+    content_only_draft,
+    preview_form,
+    preview_url,
+    publish_draft,
+    text_versions,
+    version_data,
+)
 from .models import (
     BLOCK_HINTS,
     BLOCKS,
@@ -625,7 +632,11 @@ class PreviewOpenView(_WebsiteMixin, APIView):
     def post(self, request, org_id: int):
         website = self.website()
         token = services.open_token(website)
-        return Response({"token": token, "url": preview_url(website, token)})
+        # url: alter Link mit Schlüssel (KI-Assistenten); die Oberfläche schickt ein Formular
+        # an action mit schluessel und gegebenenfalls seite
+        return Response(
+            {"token": token, "url": preview_url(website, token), **preview_form(website)}
+        )
 
 
 class MemberPublicationView(_ClubMixin, APIView):
