@@ -12274,5 +12274,18 @@
     "other": "{n}× player of the match"
   },
   "Spieler des Spiels wählen": "Vote for the player of the match",
-  "ab Anpfiff stimmen Spieler, Eltern und Trainer drei Tage lang ab; das Ergebnis sehen danach alle im Kader": "from kick-off, players, parents and coaches vote for three days; afterwards everyone in the squad sees the result"
+  "ab Anpfiff stimmen Spieler, Eltern und Trainer drei Tage lang ab; das Ergebnis sehen danach alle im Kader": "from kick-off, players, parents and coaches vote for three days; afterwards everyone in the squad sees the result",
+  "Vereinssuche": "Club search",
+  "In der Vereinssuche dieser HUBIplan-Instanz zeigen": "Show in the club search of this HUBIplan instance",
+  "Kurzer Text": "Short text",
+  "Was macht ihr, für wen? Höchstens 500 Zeichen.": "What do you do, and for whom? At most 500 characters.",
+  "Angebote": "Offers",
+  "Durch Komma getrennt, z. B. Luftgewehr, Bogen, Jugend": "Separated by commas, e.g. air rifle, archery, youth",
+  "Gezeigt werden Name, Ort, Text, Angebote, die Webseite und der Online-Antrag.": "Shown are name, town, text, offers, the website and the online application.",
+  "Vereinssuche öffnen": "Open club search",
+  "Suchwort": "Search term",
+  "z. B. Name, Sportart oder Angebot": "e.g. name, sport or offer",
+  "PLZ oder Ort": "Postcode or town",
+  "Hier hat sich noch kein Verein eingetragen.": "No club has listed itself here yet.",
+  "Vereine": "Clubs"
 }

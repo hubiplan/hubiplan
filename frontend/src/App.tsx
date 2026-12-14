@@ -113,6 +113,7 @@ const PublicExpensePage = lazyPage(
   'PublicExpensePage',
 )
 const PublicDonatePage = lazyPage(() => import('./pages/PublicDonatePage.tsx'), 'PublicDonatePage')
+const DirectoryPage = lazyPage(() => import('./pages/DirectoryPage.tsx'), 'DirectoryPage')
 const PublicFeeProofPage = lazyPage(
   () => import('./pages/PublicFeeProofPage.tsx'),
   'PublicFeeProofPage',
@@ -386,6 +387,7 @@ export default function App() {
           <Route path="/auslage/:token" element={<PublicExpensePage />} />
           <Route path="/nachweis/:token" element={<PublicFeeProofPage />} />
           <Route path="/spenden/:key" element={<PublicDonatePage />} />
+          <Route path="/vereine" element={<DirectoryPage />} />
           <Route path="/mitglied-werden/stand/:token" element={<JoinFormPage kiosk />} />
           <Route path="/mitglied-werden/:key" element={<JoinFormPage />} />
           <Route path="/antrag/:token" element={<JoinStatusPage />} />

@@ -190,6 +190,41 @@ export function WebsiteOverview({ m }: { m: WebsiteAdminModel }) {
           <Why k="web_indexing" />
         </>,
       )}
+      {/* Vereinssuche der Instanz (/vereine): nur auf Wunsch */}
+      {settings(
+        t('Vereinssuche'),
+        <>
+          <Checkbox
+            label={t('In der Vereinssuche dieser HUBIplan-Instanz zeigen')}
+            checked={v.directory_listed ?? false}
+            onChange={(on) => set('directory_listed', on)}
+          />
+          {v.directory_listed && (
+            <>
+              <Field
+                label={t('Kurzer Text')}
+                value={v.directory_text ?? ''}
+                maxLength={500}
+                error={errors.directory_text}
+                hint={t('Was macht ihr, für wen? Höchstens 500 Zeichen.')}
+                onChange={(e) => set('directory_text', e.target.value)}
+              />
+              <Field
+                label={t('Angebote')}
+                value={v.directory_offers ?? ''}
+                maxLength={300}
+                error={errors.directory_offers}
+                hint={t('Durch Komma getrennt, z. B. Luftgewehr, Bogen, Jugend')}
+                onChange={(e) => set('directory_offers', e.target.value)}
+              />
+            </>
+          )}
+          <p className="muted small">
+            {t('Gezeigt werden Name, Ort, Text, Angebote, die Webseite und der Online-Antrag.')}{' '}
+            <Link to="/vereine">{t('Vereinssuche öffnen')}</Link>
+          </p>
+        </>,
+      )}
       {settings(
         t('Bilder für KI-Assistenten'),
         <ImageHosts

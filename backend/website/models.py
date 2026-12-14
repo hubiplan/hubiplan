@@ -354,6 +354,16 @@ class Website(models.Model):
     tagline = models.CharField(
         "Zusatzzeile unter dem Namen", max_length=80, blank=True, default="", db_default=""
     )
+    # Vereinssuche der Instanz (/vereine): nur auf Wunsch, mit kurzem Text und Angeboten
+    directory_listed = models.BooleanField(
+        "in der Vereinssuche zeigen", default=False, db_default=False
+    )
+    directory_text = models.CharField(
+        "Text für die Vereinssuche", max_length=500, blank=True, default="", db_default=""
+    )
+    directory_offers = models.CharField(
+        "Angebote (durch Komma getrennt)", max_length=300, blank=True, default="", db_default=""
+    )
     home_sections = models.JSONField(
         "Bausteine der Startseite", default=default_home_sections, blank=True
     )
