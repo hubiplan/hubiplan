@@ -864,9 +864,9 @@ msgstr "The collection date is too close; the bank needs the order at least one 
 msgid "Die Datei passt nicht mehr zum Stand. Bitte den Lauf verwerfen."
 msgstr "The file no longer matches the current data. Please discard the run."
 
-#: billing/sepa_bank.py
-msgid "Firmenlastschriften (B2B) lassen sich nicht direkt einreichen. Bitte die Datei herunterladen und im Online-Banking hochladen."
-msgstr "Business direct debits (B2B) cannot be submitted directly. Please download the file and upload it in online banking."
+#: finance/fints_b2b.py
+msgid "Die Bank nimmt Firmenlastschriften (B2B) über diesen Zugang nicht an. Bitte die Datei herunterladen und im Online-Banking hochladen."
+msgstr "The bank does not accept business direct debits (B2B) through this access. Please download the file and upload it in online banking."
 
 #: billing/sepa_bank.py
 msgid "Die Datei wurde am {date} heruntergeladen. Ist sie schon im Online-Banking hochgeladen, würde zweimal eingezogen. Bitte bestätigen, dass sie dort nicht eingereicht ist."

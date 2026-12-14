@@ -25,7 +25,7 @@ This needs a set-up bank access for the collection account (see “Fetch transac
 - The bank needs the order at least one bank business day before the collection.
 - If the file has already been downloaded, HUBIplan asks whether it really has not been submitted in online banking.
 - If the bank rejects one of the orders, the rest stays submitted. If you submit again, only the missing ones are sent.
-- Business direct debits (B2B) only go as a file.
+- Business direct debits (B2B) go to the bank as a separate order. If the bank does not offer this via FinTS, use the file for them.
 - Booking still happens only with **Book as collected**, once the money has arrived.
 - If “Orders only by a second person” is ticked for the bank access, someone other than the person who created the run submits it.
 

@@ -6,9 +6,11 @@ Zeitraum, Saldo (HKSAL), TAN für den Umsatzabruf (``options["tan"]``) und das M
 der empfangenen Nachrichten (``state["messages"]``), damit Tests prüfen können, wo die PIN
 auftaucht.
 
-Für Zahlungsaufträge (FT2): Sammellastschriften (HKDME) mit TAN; angenommene Aufträge
-stehen in ``state["orders"]``. ``options["pain08"] = False`` lässt pain.008.001.08 aus den
-Formaten der Bank weg, ``options["reject_order"] = n`` lehnt den n-ten Auftrag (ab 1) ab.
+Für Zahlungsaufträge (FT2): Sammellastschriften (HKDME, Firmenlastschriften HKBME) mit TAN;
+angenommene Aufträge stehen in ``state["orders"]``, ihre Geschäftsvorfälle in
+``state["codes"]``. ``options["pain08"] = False`` lässt pain.008.001.08 aus den Formaten der
+Bank weg, ``options["b2b"] = False`` die Firmenlastschrift, ``options["reject_order"] = n``
+lehnt den n-ten Auftrag (ab 1) ab.
 
 Für Überweisungen (FT3): Sammelüberweisungen (HKCCM) mit TAN; ``options["pain09"] = False``
 lässt pain.001.001.09 weg. ``options["vop"] = {IBAN: Code}`` schaltet die Empfängerüberprüfung
@@ -203,6 +205,12 @@ def start(options=None):
                             b"HKCCM:J:",
                             b"HKCCM:J:HKIPM:J:" if options.get("instant") else b"HKCCM:J:",
                         )
+                        .replace(
+                            b"'HIBMES:36:1:4+1+1+1+2:45:2:45:500:N:N'",
+                            b"'HIBMES:36:1:4+1+1+1+2:45:2:45:500:N:N'"
+                            if options.get("b2b", True)
+                            else b"'",
+                        )
                     )
 
                 if hkvvb.group(3) != b"3":
@@ -330,15 +338,16 @@ def start(options=None):
                                 ).encode("us-ascii")
                             )
 
-            hkdme = re.search(rb"'HKDME:(\d+):(\d+)\+.*?@(\d+)@", message, re.S)
+            hkdme = re.search(rb"'HK(DME|BME):(\d+):(\d+)\+.*?@(\d+)@", message, re.S)
             if hkdme:
                 start = hkdme.end()
-                pain = message[start : start + int(hkdme.group(3))].decode("utf-8")
+                pain = message[start : start + int(hkdme.group(4))].decode("utf-8")
                 hktan4 = re.search(rb"'HKTAN:(\d+):(\d+)\+4", message)
                 ref = uuid.uuid4().hex
                 datadict.setdefault("pending", {})[ref] = {
                     "kind": "dme",
-                    "seg": hkdme.group(1).decode("us-ascii"),
+                    "code": hkdme.group(1).decode("us-ascii"),
+                    "seg": hkdme.group(2).decode("us-ascii"),
                     "pain": pain,
                     "tan": TAN,
                 }
@@ -410,13 +419,16 @@ def start(options=None):
                         )
                     else:
                         state["orders"].append(task["pain"])
+                        state.setdefault("codes", []).append(task["code"])
                         result.append(
                             "HIRMS::2:{}+0020::Auftrag ausgefuehrt'".format(segno).encode(
                                 "iso-8859-1"
                             )
                         )
                         result.append(
-                            "HIDME::1:{}+AUFTRAG-{}'".format(task["seg"], number).encode("us-ascii")
+                            "HI{}::1:{}+AUFTRAG-{}'".format(
+                                task["code"], task["seg"], number
+                            ).encode("us-ascii")
                         )
                 elif task and task.get("kind") == "ccm":
                     if tan != task["tan"]:
