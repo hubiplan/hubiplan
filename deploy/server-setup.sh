@@ -396,6 +396,11 @@ fi
 #     zwar sofort neu, startete ihn aber erst mit Worker, Beat und Backup zusammen: Auf dem
 #     Testserver war so 13 s lang kein Caddy da (Messung 08.11.2026). Allein sind es 1–3 s.
 #     Schlägt es fehl, versucht starten() es erneut (mit Rückweg).
+# Caddy läuft seit der Sicherheitsprüfung 13.12. als UID 1000: Zertifikate und Stand in den
+# Volumes /data und /config vorher übergeben (einmalig wirksam, danach ohne Änderung)
+$COMPOSE run --rm --no-deps -T --user 0 --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER \
+    --entrypoint chown web -R 1000:1000 /data /config < /dev/null \
+    || echo "WARNUNG: Volumes von Caddy nicht an UID 1000 übergeben." >&2
 echo "Tausche Caddy (web) …"
 $COMPOSE up -d --no-deps web < /dev/null || echo "Caddy-Tausch fehlgeschlagen; weiter mit starten()." >&2
 

@@ -310,6 +310,9 @@ services:
     mem_limit: ${BACKUP_MEM_LIMIT:-3g}
     cpus: ${BACKUP_CPUS:-1}
     pids_limit: 256
+    # Schreibt nur in /tmp (Arbeitsspeicher), /backups und /status (Sicherheitsprüfung 13.12.,
+    # niedrig 12)
+    read_only: true
     environment:
       PGHOST: postgres
       # Leserolle ohne Schreib- und Superuser-Rechte (GA8-06). server-setup.sh setzt beide
@@ -362,7 +365,12 @@ services:
         HUBIPLAN_SOURCE_URL: ${HUBIPLAN_SOURCE_URL:-https://github.com/hubiplan/hubiplan}
     restart: unless-stopped
     <<: *haertung
-    cap_add: [NET_BIND_SERVICE]
+    # Ohne Root (Sicherheitsprüfung 13.12., niedrig 12): Caddy läuft als UID 1000. Ports unter
+    # 1024 im eigenen Netz-Namensraum ohne Zusatzrecht; server-setup.sh übergibt die Volumes
+    # /data und /config vor dem Start an UID 1000.
+    user: "1000:1000"
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: 0
     # Dateisystem schreibgeschützt wie beim Backend: Caddy schreibt nur Zertifikate und
     # seinen Stand in die Volumes /data und /config (Sicherheitsprüfung 26.11., D-M03)
     read_only: true
