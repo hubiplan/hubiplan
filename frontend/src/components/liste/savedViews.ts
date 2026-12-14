@@ -42,6 +42,34 @@ export function storeViews<T>(list: string, user: number, views: SavedView<T>[])
   }
 }
 
+// Freitext (Namen, Suchbegriffe) in gespeicherten Ansichten
+const FREE_TEXT = ['suche', 'partner']
+
+/** Beim Abmelden: Suchtexte aus den Ansichten dieses Kontos nehmen, Filter und Spalten bleiben.
+ *  So liest am geteilten Vereinsrechner niemand Namen aus dem Browser-Speicher
+ *  (Sicherheitsprüfung 13.12., niedrig 10). */
+export function scrubViews(user: number): void {
+  try {
+    const own = `${PREFIX}k${user}.`
+    for (const k of Object.keys(localStorage)) {
+      if (!k.startsWith(own)) continue
+      const parsed: unknown = JSON.parse(localStorage.getItem(k) ?? '[]')
+      if (!Array.isArray(parsed)) {
+        localStorage.removeItem(k)
+        continue
+      }
+      const views = (parsed as SavedView<Record<string, unknown>>[]).map((v) => {
+        const params = { ...(v?.params ?? {}) }
+        for (const f of FREE_TEXT) delete params[f]
+        return { ...v, params }
+      })
+      localStorage.setItem(k, JSON.stringify(views))
+    }
+  } catch {
+    // ohne Speicher gibt es nichts zu bereinigen
+  }
+}
+
 /** Gleiche Angaben, egal in welcher Reihenfolge und ohne leere Werte. */
 export function sameParams(a: object, b: object): boolean {
   const norm = (o: object) =>

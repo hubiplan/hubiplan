@@ -5,6 +5,9 @@ import type { User } from '../api/auth.ts'
 import { nextAuthGeneration, sessionLostListeners } from '../api/client.ts'
 import { clearShared } from '../components/shared.ts'
 import { forgetTarget } from './loginTarget.ts'
+import { scrubViews } from '../components/liste/savedViews.ts'
+import { forgetStoredOrg } from '../org/storedOrg.ts'
+import { forgetPreviewSessions } from '../pages/website/previewSession.ts'
 import { bindUndoToUser, clearUndo } from '../components/undo.ts'
 import { lang, switchLanguage, t } from '../i18n/index.ts'
 import {
@@ -144,9 +147,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     clearShared()
     forgetTarget()
     clearStandCache()
+    if (user) scrubViews(user.id)
+    forgetStoredOrg()
+    forgetPreviewSessions()
     setUser(null)
     return true
-  }, [setUser])
+  }, [setUser, user])
 
   useEffect(() => {
     if (user) bindUndoToUser(user.id)

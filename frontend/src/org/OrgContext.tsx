@@ -9,8 +9,7 @@ import { applyTheme, clearEarlyTheme, rememberTheme } from '../theme/theme.ts'
 import { usePlatform } from '../theme/platform.ts'
 import { t } from '../i18n/index.ts'
 import { NoWorkspaceError } from './noWorkspace.ts'
-
-const STORAGE_KEY = 'hubiplan.aktiveOrganisation'
+import { STORAGE_KEY } from './storedOrg.ts'
 
 // Ein Arbeitsbereich ist eine Organisation (Vorstand), eine Abteilung
 // (Abteilungsrolle) oder der eigene Mitgliederbereich.

@@ -13,6 +13,7 @@ import { Alert } from '../../components/ui.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
 import type { PreviewFocus } from './styleTuningHelpers.ts'
+import { previewKey } from './previewSession.ts'
 
 /** Hinweis „Nicht veröffentlichte Änderungen · Veröffentlichen · Verwerfen“ */
 export function DraftBar({
@@ -247,7 +248,7 @@ type Device = keyof typeof DEVICES
 const CONNECTED_MS = 7 * 60 * 60 * 1000
 
 function connectedKey(website: Website) {
-  return `hubiplan.webseite.vorschau.${website.public_key}`
+  return previewKey(website.public_key)
 }
 
 function isConnected(website: Website): boolean {
