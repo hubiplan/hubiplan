@@ -46,6 +46,7 @@ from registrations import services as registrations
 from . import recipients as rcp
 from . import services, text
 from .from_event import _safe_name, can_circulate, copy_event_attachments, event_text
+from .lettershop_views import _LetterShop
 from .models import (
     MAX_ATTACHMENT_BYTES,
     MAX_ATTACHMENTS,
@@ -1241,6 +1242,7 @@ def _views(mixin, prefix: str) -> dict:
         "Resend": _Resend,
         "Test": _Test,
         "Letters": _Letters,
+        "LetterShop": _LetterShop,
         "AttachmentList": _AttachmentList,
         "Attachment": _Attachment,
         "Templates": _Templates,

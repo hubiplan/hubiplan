@@ -12,6 +12,7 @@ import { CircularsArea } from '../../components/circulars/CircularsArea.tsx'
 import { GreetingsArea } from '../../components/circulars/GreetingsArea.tsx'
 import { MailingListsArea } from '../../components/circulars/MailingListsArea.tsx'
 import { MarkupPreview } from '../../components/circulars/MarkupEditor.tsx'
+import { LetterServiceCard } from '../../components/circulars/LetterShop.tsx'
 import { errorMessage, formatDate, useLoad } from '../../components/forms.ts'
 import { Alert, Tabs } from '../../components/ui.tsx'
 import { PageHeader } from '../../components/PageHeader.tsx'
@@ -74,7 +75,17 @@ export function CircularsPage() {
             }
           />
         )}
-        {write && <Route path="brief" element={<LetterheadPage embedded />} />}
+        {write && (
+          <Route
+            path="brief"
+            element={
+              <>
+                <LetterheadPage embedded />
+                {'org' in base && <LetterServiceCard orgId={base.org} />}
+              </>
+            }
+          />
+        )}
         {greetings && <Route path="glueckwuensche" element={<GreetingsArea orgId={orgId} />} />}
         {write ? (
           <Route path="*" element={<CircularsArea base={base} root={ROOT} />} />

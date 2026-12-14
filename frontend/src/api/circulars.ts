@@ -275,6 +275,11 @@ export const circularApi = {
     api.post<Circular & { resent: number }>(`${baseUrl(b)}${id}/resend/`),
   lettersUrl: (b: CircularBase, id: number, preview = false) =>
     `${baseUrl(b)}${id}/letters/${preview ? '?vorschau=1' : ''}`,
+  /** Briefversand über den Dienstleister: Kosten der noch offenen Briefe */
+  letterQuote: (b: CircularBase, id: number) =>
+    api.get<LetterQuote>(`${baseUrl(b)}${id}/lettershop/`),
+  submitLetters: (b: CircularBase, id: number) =>
+    api.post<LetterQuote & LetterSubmit>(`${baseUrl(b)}${id}/lettershop/`, { confirm: true }),
   upload: (b: CircularBase, id: number, file: File) => {
     const form = new FormData()
     form.append('file', file)
@@ -500,4 +505,43 @@ export const publicConfirmApi = {
   get: (token: string) => api.get<PublicConfirm>(`/api/public/circulars/confirm/${token}/`),
   act: (token: string, action: 'send' | 'discard', options?: { rsvp?: boolean; video?: boolean }) =>
     api.post<PublicConfirm>(`/api/public/circulars/confirm/${token}/`, { action, ...options }),
+}
+
+/** Briefversand über einen Dienstleister (LetterXpress), je Rundschreiben */
+export interface LetterQuote {
+  configured: boolean
+  live: boolean
+  /** Briefe, die noch nicht eingereicht sind */
+  open: number
+  sent: number
+  /** Preis je Brief in Euro als Zeichenkette, ``null`` wenn unbekannt */
+  price_each: string | null
+  pages?: number
+}
+
+export interface LetterSubmit {
+  submitted: number
+  failed: { recipient: number; error: string }[]
+}
+
+/** Zugang der Einheit beim Briefdienstleister; der Schlüssel kommt nie zurück */
+export interface LetterService {
+  configured: boolean
+  provider: string
+  username: string
+  has_key: boolean
+  live: boolean
+  color: boolean
+  duplex: boolean
+}
+
+export const letterServiceApi = {
+  get: (orgId: number) => api.get<LetterService>(`/api/orgs/${orgId}/circulars/lettershop/`),
+  save: (
+    orgId: number,
+    data: Partial<Omit<LetterService, 'configured' | 'provider' | 'has_key'>> & {
+      api_key?: string
+    },
+  ) => api.put<LetterService>(`/api/orgs/${orgId}/circulars/lettershop/`, data),
+  remove: (orgId: number) => api.del(`/api/orgs/${orgId}/circulars/lettershop/`),
 }

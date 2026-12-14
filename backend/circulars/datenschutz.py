@@ -23,7 +23,10 @@ ACTIVITIES = (
             "Name, Anschrift, Mailadresse, Geburtstag und Jubiläum bei Glückwünschen, Zeitpunkt "
             "des ersten Öffnens im Mitgliederbereich oder in der App (Lesebestätigung)"
         ),
-        gettext_noop("Mail-Dienst der Instanz"),
+        gettext_noop(
+            "Mail-Dienst der Instanz; Briefdienstleister (LetterXpress), wenn die Einheit den "
+            "Briefversand eingerichtet hat"
+        ),
         gettext_noop(
             "Mailtexte im Postausgang nach {outbox_days} Tagen geleert; Empfängerdaten mit den "
             "Mitgliedsdaten gelöscht"

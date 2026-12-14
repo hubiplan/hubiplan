@@ -3,7 +3,7 @@ key: page.circulars
 titel: Circulars
 modul: circulars
 routen: [/rundschreiben, /rundschreiben/brief, /rundschreiben/empfangen]
-stichworte: [mailing, letter, newsletter, distribution list, invitation, read receipt, read]
+stichworte: [mailing, letter, letter dispatch, LetterXpress, newsletter, distribution list, invitation, read receipt, read]
 ---
 
 Circulars go by email, letter or to the app to members, boards or holders of certain roles. You choose the type: everyone receives official notices such as invitations, while members can unsubscribe from “information”. Sent circulars remain available to read.
@@ -17,6 +17,12 @@ If members belong to a household at the same address, they get one joint letter,
 ## Letter
 
 For a single letter, Circulars › Letter creates a Word template with the club letterhead and your sender details. The board designs the letterhead under Settings › Letterhead; you store your signature under My account.
+
+## Having letters printed
+
+You print letters to members without email yourself as a PDF, or have LetterXpress print and post them. To do so, create a customer account there and enter the user name and API key under Circulars › Letter in **Letter dispatch**. The key is stored encrypted and never shown again. A sent circular then has a button to post the letters next to the PDF; beforehand HUBIplan shows the number of letters and the provider's price.
+
+As long as **Live mode** is off, letters only go to the provider's cart and are not printed. You pay LetterXpress directly. Each letter is submitted only once; a second click sends only the missing ones.
 
 ## Mailing lists
 

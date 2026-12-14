@@ -3,7 +3,7 @@ key: page.circulars
 titel: Rundschreiben
 modul: circulars
 routen: [/rundschreiben, /rundschreiben/brief, /rundschreiben/empfangen]
-stichworte: [Rundmail, Brief, Newsletter, Verteiler, Einladung, Lesebestätigung, gelesen]
+stichworte: [Rundmail, Brief, Briefversand, LetterXpress, Newsletter, Verteiler, Einladung, Lesebestätigung, gelesen]
 ---
 
 Rundschreiben gehen per E-Mail, als Brief oder in die App an Mitglieder, Vorstände oder die Inhaber bestimmter Rollen. Du wählst die Art: Offizielle Mitteilungen wie Einladungen bekommt jeder, von „Information“ können sich Mitglieder abmelden. Versandte Rundschreiben bleiben nachlesbar.
@@ -17,6 +17,12 @@ Gehören Mitglieder zu einem **Haushalt** mit gleicher Anschrift, geht an sie ei
 ## Brief
 
 Für einen einzelnen Brief erzeugst du unter Rundschreiben › Brief eine Word-Vorlage mit dem Briefbogen des Vereins und deinem Absender. Den Briefbogen gestaltet der Vorstand unter Einstellungen › Briefbogen, deine Unterschrift hinterlegst du unter Mein Konto.
+
+## Briefe drucken lassen
+
+Briefe an Mitglieder ohne E-Mail druckst du als PDF selbst oder lässt sie von LetterXpress drucken und verschicken. Dafür legst du dort ein Kundenkonto an und trägst unter Rundschreiben › Brief bei **Briefversand** Benutzername und API-Schlüssel ein. Der Schlüssel wird verschlüsselt gespeichert und nie wieder angezeigt. Am versendeten Rundschreiben steht dann neben dem PDF ein Knopf zum Verschicken; vorher nennt HUBIplan die Zahl der Briefe und den Preis laut Anbieter.
+
+Solange **Echtbetrieb** aus ist, landen die Briefe nur im Warenkorb des Anbieters und werden nicht gedruckt. Gezahlt wird direkt bei LetterXpress. Jeder Brief wird nur einmal eingereicht; ein zweiter Klick schickt nur die fehlenden.
 
 ## Mailverteiler
 
