@@ -393,6 +393,3 @@ class InboundMail(models.Model):
 
     def __str__(self) -> str:
         return f"{self.subject} ({self.sender})"
-
-
-from .lettershop_models import LetterJob, LetterService  # noqa: E402, F401

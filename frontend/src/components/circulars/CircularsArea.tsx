@@ -14,7 +14,6 @@ import { useOptionalOrg } from '../../org/OrgContext.tsx'
 import { useTerms } from '../../org/terms.ts'
 import { t } from '../../i18n/index.ts'
 import { DraftEditor } from './DraftEditor.tsx'
-import { LetterShopButton } from './LetterShop.tsx'
 
 export function CircularsArea({ base, root }: { base: CircularBase; root: string }) {
   return (
@@ -329,9 +328,6 @@ function SentView({
             >
               {counts.letter} {counts.letter === 1 ? t('Brief') : t('Briefe')} {t('drucken (PDF)')}
             </a>
-          )}
-          {counts && counts.letter > 0 && !sending && (
-            <LetterShopButton base={base} id={circular.id} />
           )}
           <button type="button" className="button button-ghost" onClick={() => void reuse()}>
             {t('Erneut verwenden')}

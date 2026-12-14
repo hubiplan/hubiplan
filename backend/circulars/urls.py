@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import lettershop_views, views
+from . import views
 
 
 def _patterns(v: dict, prefix: str) -> list:
@@ -50,11 +50,6 @@ def _patterns(v: dict, prefix: str) -> list:
             "circulars/<int:pk>/letters/", v["Letters"].as_view(), name=f"{prefix}circular-letters"
         ),
         path(
-            "circulars/<int:pk>/lettershop/",
-            v["LetterShop"].as_view(),
-            name=f"{prefix}circular-lettershop",
-        ),
-        path(
             "circulars/<int:pk>/attachments/",
             v["AttachmentList"].as_view(),
             name=f"{prefix}circular-attachments",
@@ -68,11 +63,6 @@ def _patterns(v: dict, prefix: str) -> list:
 
 
 org_patterns = [
-    path(
-        "circulars/lettershop/",
-        lettershop_views.LetterServiceView.as_view(),
-        name="org-circular-lettershop",
-    ),
     path("circulars/received/", views.ReceivedListView.as_view(), name="org-circulars-received"),
     path(
         "circulars/received/<int:pk>/",

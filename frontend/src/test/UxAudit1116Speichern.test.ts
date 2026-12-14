@@ -17,8 +17,6 @@ const WITH_BUTTON: Record<string, string> = {
   'pages/settings/MenuLayoutPage.tsx':
     'Menü der ganzen Einheit: erst in der Vorschau prüfen, dann für alle speichern',
   'pages/settings/PasskeyCard.tsx': 'kleiner Dialog (Name des Passkeys)',
-  'components/circulars/LetterShop.tsx':
-    'Zugang zu einem kostenpflichtigen Briefdienst: Benutzername und Schlüssel gelten nur zusammen',
   'pages/platform/PlatformOrgForm.tsx': 'Plattform: wäre schon beim Tippen wirksam',
   'pages/platform/PlatformSettingsPage.tsx': 'Plattform: wäre schon beim Tippen wirksam',
   'pages/platform/PlatformPrivacyPage.tsx':

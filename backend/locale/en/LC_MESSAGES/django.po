@@ -16592,12 +16592,8 @@ msgstr "Informing members by email, letter and app"
 msgid "Name, Anschrift, Mailadresse, Geburtstag und Jubiläum bei Glückwünschen"
 msgstr "Name, address, email address, birthday and anniversary for greetings"
 
-msgid ""
-"Mail-Dienst der Instanz; Briefdienstleister (LetterXpress), wenn die Einheit den "
-"Briefversand eingerichtet hat"
-msgstr ""
-"Instance's email service; letter service provider (LetterXpress) if the unit has set up "
-"letter dispatch"
+msgid "Mail-Dienst der Instanz"
+msgstr "Instance's email service"
 
 msgid "Vereinswebseite"
 msgstr "Club website"
@@ -21089,27 +21085,3 @@ msgstr "Please choose a player who took part."
 
 msgid "Spieler des Spiels wählen"
 msgstr "Vote for the player of the match"
-
-msgid "Bitte das Einreichen bestätigen."
-msgstr "Please confirm the submission."
-
-msgid "Der Briefdienst ist gerade nicht erreichbar."
-msgstr "The letter service cannot be reached right now."
-
-msgid "Der Briefdienst lehnt die Zugangsdaten ab."
-msgstr "The letter service rejects the credentials."
-
-msgid "Der Briefdienst meldet einen Fehler ({status})."
-msgstr "The letter service reports an error ({status})."
-
-msgid "Erst versenden, dann die Briefe einreichen."
-msgstr "Send the circular first, then submit the letters."
-
-msgid "Für den Briefversand ist kein Zugang hinterlegt."
-msgstr "No letter service account is set up."
-
-msgid "LetterXpress"
-msgstr "LetterXpress"
-
-msgid "Unerwartete Antwort des Briefdienstes."
-msgstr "Unexpected response from the letter service."
