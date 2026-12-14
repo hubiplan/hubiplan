@@ -106,6 +106,26 @@ route {
 		# für ältere Browser, report-to mit Reporting-Endpoints für neue
 		header Reporting-Endpoints `csp="/api/csp-report/"`
 		root * /srv
+		# Programmdateien tragen ihre Fassung im Namen (Vite, z. B. boot-CXRSd_NW.js): Ein
+		# Ausrollen bringt neue Namen, die alten ändern sich nie. Darum darf der Browser sie
+		# dauerhaft behalten und fragt nicht mehr nach. Nur vorhandene Dateien: Eine fehlende
+		# Adresse fällt unten auf index.html zurück und darf nicht so gespeichert werden.
+		# Alles andere (index.html, farben-vorab.js, Symbole) fragt der Browser jedes Mal mit
+		# ETag nach, damit ein Ausrollen sofort ankommt (Leistung 14.12.2026).
+		@dauerhaft {
+			path /assets/*
+			file {
+				root /srv
+			}
+		}
+		header @dauerhaft Cache-Control "public, max-age=31536000, immutable"
+		@nachfragen not {
+			path /assets/*
+			file {
+				root /srv
+			}
+		}
+		header @nachfragen Cache-Control "no-cache"
 		try_files {path} /index.html
 		# Fertig komprimierte Fassungen aus dem Bau (frontend/scripts/vorkomprimieren.mjs):
 		# Brotli, sonst gzip; fehlt eine, komprimiert „encode“ oben wie bisher beim Abruf

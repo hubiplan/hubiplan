@@ -197,7 +197,13 @@ describe('Untereinheiten im Baum', () => {
         parent_unit: null,
         path: 'Jäger',
         label: 'Zug',
-        child_terms: buildTerms('Gruppe', 'Gruppen', 'f'),
+        child_terms: {
+          sg: 'Gruppe',
+          pl: 'Gruppen',
+          sg_gen: 'Gruppe',
+          pl_dat: 'Gruppen',
+          gender: 'f',
+        },
       }),
       dep(2, 'Gruppe 1', {
         depth: 1,

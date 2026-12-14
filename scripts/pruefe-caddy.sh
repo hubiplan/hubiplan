@@ -45,8 +45,10 @@ chmod 644 "$TMP/Caddyfile"
 # Kopfzeilen der Oberfläche (CSP, Cross-Origin-Opener-Policy), die hier geprüft werden.
 mkdir -p "$TMP/srv"
 echo '<!doctype html><title>Oberfläche</title>' > "$TMP/srv/index.html"
-chmod 755 "$TMP/srv"
-chmod 644 "$TMP/srv/index.html"
+mkdir -p "$TMP/srv/assets"
+echo 'export {}' > "$TMP/srv/assets/boot-Abc123.js"
+chmod 755 "$TMP/srv" "$TMP/srv/assets"
+chmod 644 "$TMP/srv/index.html" "$TMP/srv/assets/boot-Abc123.js"
 docker network create "$ID" > /dev/null
 docker run -d --name "$ID-echo" --network "$ID" --network-alias backend --network-alias website "$@" \
     -v "$TMP/Caddyfile:/etc/caddy/Caddyfile:ro" "$IMG" > /dev/null
@@ -137,6 +139,15 @@ erwarte "Proxy: Oberfläche mit Cross-Origin-Opener-Policy" "$a" 'Cross-Origin-O
 erwarte "Proxy: Oberfläche mit CSP" "$a" "Content-Security-Policy: default-src 'self'"
 erwarte "Proxy: CSP meldet Verstöße an die Instanz" "$a" "report-uri /api/csp-report/; report-to csp"
 erwarte "Proxy: Meldeadresse für neue Browser" "$a" 'Reporting-Endpoints: csp="/api/csp-report/"'
+erwarte "Proxy: Oberfläche wird bei jedem Aufruf nachgefragt" "$a" 'Cache-Control: no-cache'
+
+# Leistung 14.12.: Programmdateien mit Fassung im Namen bleiben im Browser, fehlende nicht
+a=$(anfrage "$ID-proxy" /assets/boot-Abc123.js "X-Hubiplan-Proxy: $GEHEIM" "X-Real-IP: 203.0.113.7")
+erwarte "Proxy: Programmdatei wird ausgeliefert" "$a" 'HTTP/1\.1 200'
+erwarte "Proxy: Programmdatei dauerhaft im Browser" "$a" 'Cache-Control: public, max-age=31536000, immutable'
+erwarte "Proxy: Programmdatei mit CSP" "$a" "Content-Security-Policy: default-src 'self'"
+a=$(anfrage "$ID-proxy" /assets/gibt-es-nicht.js "X-Hubiplan-Proxy: $GEHEIM" "X-Real-IP: 203.0.113.7")
+nicht "Proxy: fehlende Programmdatei nicht dauerhaft" "$a" 'immutable'
 
 # --- Eigenes HTTPS (Caddyfile), hier über HTTP angesprochen
 a=$(anfrage "$ID-direkt" /api/health/ "X-Forwarded-For: 198.51.100.9" "X-Hubiplan-Proxy: $GEHEIM")

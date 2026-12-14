@@ -187,7 +187,16 @@ def sync(todo, now=None):
                         )
 
 
-def highlight(todo, user, now=None):
+def reminder_configs(todos, user) -> dict:
+    """Erinnerungen von ``user`` für viele Aufgaben in einer Abfrage (für ``highlight``)."""
+    ids = [t.pk for t in todos if t.due_date]
+    if not ids:
+        return {}
+    return {c.todo_id: c for c in TodoReminderConfig.objects.filter(todo_id__in=ids, user=user)}
+
+
+def highlight(todo, user, now=None, configs: dict | None = None):
+    """Hervorhebung einer Aufgabe; ``configs`` (``reminder_configs``) spart Abfragen."""
     now = now or timezone.now()
     if todo.status != "open" or todo.deleted_at:
         return {
@@ -197,7 +206,11 @@ def highlight(todo, user, now=None):
         }
     if not todo.due_date:
         return {"overdue": False, "highlight": False, "due_label": gettext("ohne Frist")}
-    config = TodoReminderConfig.objects.filter(todo=todo, user=user).first()
+    config = (
+        configs.get(todo.pk)
+        if configs is not None
+        else TodoReminderConfig.objects.filter(todo=todo, user=user).first()
+    )
     days = config.days if config else [1]
     planned = times(todo, days or [0])
     active = now >= min(at for _, at in planned)

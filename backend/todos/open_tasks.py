@@ -6,7 +6,7 @@ from django.utils.translation import gettext
 from members import open_tasks
 
 from .access import can_edit, scope_for, visible
-from .reminders import highlight
+from .reminders import highlight, reminder_configs
 
 
 def todo_tasks(user, org, perms, department_id=None):
@@ -24,9 +24,12 @@ def todo_tasks(user, org, perms, department_id=None):
     ]
     dated = [t for t in rows if t.due_date]
     undated = [t for t in rows if not t.due_date][:5]
+    # Hervorhebung je Aufgabe einmal, Erinnerungseinstellungen in einer Abfrage (Leistung 14.12.)
+    configs = reminder_configs(dated, user)
+    marks = {t.pk: highlight(t, user, configs=configs) for t in dated + undated}
     dated.sort(
         key=lambda t: (
-            not highlight(t, user)["highlight"],
+            not marks[t.pk]["highlight"],
             t.due_date,
             t.due_time or datetime.time.max,
         )
@@ -46,7 +49,7 @@ def todo_tasks(user, org, perms, department_id=None):
             "link": f"/aufgaben?aufgabe={t.pk}",
             "version": t.version,
             "can_edit": can_edit(t, user, scope) and not t.per_unit,
-            **highlight(t, user),
+            **marks[t.pk],
         }
         for t in dated + undated
     ]

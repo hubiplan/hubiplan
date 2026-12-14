@@ -566,6 +566,10 @@ class DepartmentRoleSerializer(serializers.ModelSerializer):
         return department
 
 
+# Grundformen in ``child_terms`` der Untereinheiten-Liste
+CHILD_TERM_KEYS = ("sg", "pl", "sg_gen", "pl_dat", "gender")
+
+
 class DepartmentSerializer(ModelCleanMixin, serializers.ModelSerializer):
     display_name = serializers.CharField(read_only=True)
     logo_url = serializers.SerializerMethodField()
@@ -699,7 +703,11 @@ class DepartmentSerializer(ModelCleanMixin, serializers.ModelSerializer):
         return self.tree().path(obj.pk) or obj.name
 
     def get_child_terms(self, obj) -> dict:
-        return department_terms(obj)
+        # Nur die Grundformen der Bezeichnung ihrer Untereinheiten: Die Oberfläche braucht
+        # daraus nur die Einzahl. Alle 213 Formen je Einheit machten die Liste 178 statt
+        # ca. 45 KB groß (Leistung 14.12.2026).
+        terms = department_terms(obj)
+        return {k: terms[k] for k in CHILD_TERM_KEYS if k in terms}
 
     def validate(self, attrs):
         org = self.context["org"]

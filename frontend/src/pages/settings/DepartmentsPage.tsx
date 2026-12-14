@@ -291,11 +291,10 @@ function ownTerms(dep: Department, fallback: DeptTerms): DeptTerms {
   )
 }
 
-/** Formen für Untereinheiten unter ``parent`` (oder direkt unter der Einheit). */
-function childTermsOf(parent: Department | undefined, fallback: DeptTerms): DeptTerms {
-  return parent?.child_terms && Object.keys(parent.child_terms).length
-    ? parent.child_terms
-    : fallback
+/** Bezeichnung für Untereinheiten unter ``parent`` (oder direkt unter der Einheit). Der
+ * Server liefert in ``child_terms`` nur die Grundformen. */
+function childLabelOf(parent: Department | undefined, fallback: DeptTerms): string {
+  return parent?.child_terms?.sg || fallback.sg
 }
 
 function NewDepartment({
@@ -318,7 +317,7 @@ function NewDepartment({
     parent_unit: initialParent ? String(initialParent) : '',
   })
   const parent = units.find((u) => String(u.id) === form.values.parent_unit)
-  const label = childTermsOf(parent, terms).sg
+  const label = childLabelOf(parent, terms)
   async function create(e: FormEvent) {
     e.preventDefault()
     const ok = await form.submit(

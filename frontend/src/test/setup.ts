@@ -4,6 +4,7 @@ import { cleanup, configure } from '@testing-library/react'
 import { afterEach, beforeAll, vi } from 'vitest'
 import { retry } from '../api/client.ts'
 import { clearShared } from '../components/shared.ts'
+import { forgetOpenTasks } from '../api/orgs.ts'
 import { preloadPages } from '../lazyPages.ts'
 import '../App.tsx'
 
@@ -35,6 +36,7 @@ afterEach(() => {
   vi.restoreAllMocks()
   // gemeinsame Stammdaten nicht in den nächsten Test mitnehmen
   clearShared()
+  forgetOpenTasks()
   // gemerkte Ansichten (z. B. Kalender) nicht in den nächsten Test mitnehmen
   try {
     localStorage.clear()
