@@ -1672,6 +1672,7 @@
 "^api/portal/([0-9]+)/teams/matches/([0-9]+)/result/$",
 "^api/portal/([0-9]+)/teams/matches/([0-9]+)/squad/$",
 "^api/portal/([0-9]+)/teams/matches/([0-9]+)/squad/publish/$",
+"^api/portal/([0-9]+)/teams/matches/([0-9]+)/vote/$",
 "^api/portal/([0-9]+)/teams/polls/([0-9]+)/$",
 "^api/portal/([0-9]+)/teams/polls/([0-9]+)/answers/$",
 "^api/portal/([0-9]+)/teams/polls/([0-9]+)/match/$",
