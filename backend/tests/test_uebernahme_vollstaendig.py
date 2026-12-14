@@ -38,11 +38,13 @@ NICHT = {
     "exchange.ExportJob": "Auftrag der alten Instanz",
     "exchange.ImportJob": "Auftrag der alten Instanz",
     "outbox.OutgoingMail": "Postausgang der alten Instanz",
+    "circulars.LetterJob": "Aufträge beim Briefdienst der alten Instanz",
     "memberaccess.PortalAccess": (
         "Zugänge hängen an Konten; Mitglieder werden am Ziel neu eingeladen"
     ),
     "portal.LoginLink": "Anmeldelink, kurzlebig",
     "incoming.IncomingMailbox": "Zugangsdaten des Postfachs, am Ziel neu einrichten",
+    "circulars.LetterService": "Zugangsdaten des Briefdienstes, am Ziel neu einrichten",
     "finance.BankAccess": "Zugangsdaten zum Online-Banking, am Ziel neu einrichten",
     "onlinepay.ProviderConfig": "Zugangsdaten des Zahlungsanbieters, am Ziel neu einrichten",
     "onlinepay.OnlinePayment": "Bezahlvorgang beim Anbieter; die Zahlung steht an der Rechnung",
