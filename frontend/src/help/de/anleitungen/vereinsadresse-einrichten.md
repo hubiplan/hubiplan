@@ -4,7 +4,8 @@ titel: Vereinsadresse wie kassierer@… einrichten (geht an das aktuelle Amt)
 modul: circulars
 rechte: [circulars.edit]
 routen: [/rundschreiben]
-stichworte: [Vereinsmail, Vereins-Mailadresse, Funktionsadresse, vorstand@, kassierer@, Weiterleitung, Amt]
+stichworte:
+  [Vereinsmail, Vereins-Mailadresse, Funktionsadresse, vorstand@, kassierer@, Weiterleitung, Amt]
 ---
 
 Eine Vereinsadresse wie `kassierer@…` oder `vorstand@…` ist in HUBIplan ein offener Mailverteiler, der an die Inhaber einer Rolle geht. Wechselt das Amt, kommen die Mails ohne weiteres Zutun bei der neuen Person an.

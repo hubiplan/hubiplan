@@ -3,7 +3,18 @@ key: page.circulars
 titel: Circulars
 modul: circulars
 routen: [/rundschreiben, /rundschreiben/brief, /rundschreiben/empfangen]
-stichworte: [mailing, letter, letter dispatch, LetterXpress, newsletter, distribution list, invitation, read receipt, read]
+stichworte:
+  [
+    mailing,
+    letter,
+    letter dispatch,
+    LetterXpress,
+    newsletter,
+    distribution list,
+    invitation,
+    read receipt,
+    read,
+  ]
 ---
 
 Circulars go by email, letter or to the app to members, boards or holders of certain roles. You choose the type: everyone receives official notices such as invitations, while members can unsubscribe from “information”. Sent circulars remain available to read.

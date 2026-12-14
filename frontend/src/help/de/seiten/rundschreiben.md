@@ -3,7 +3,18 @@ key: page.circulars
 titel: Rundschreiben
 modul: circulars
 routen: [/rundschreiben, /rundschreiben/brief, /rundschreiben/empfangen]
-stichworte: [Rundmail, Brief, Briefversand, LetterXpress, Newsletter, Verteiler, Einladung, Lesebestätigung, gelesen]
+stichworte:
+  [
+    Rundmail,
+    Brief,
+    Briefversand,
+    LetterXpress,
+    Newsletter,
+    Verteiler,
+    Einladung,
+    Lesebestätigung,
+    gelesen,
+  ]
 ---
 
 Rundschreiben gehen per E-Mail, als Brief oder in die App an Mitglieder, Vorstände oder die Inhaber bestimmter Rollen. Du wählst die Art: Offizielle Mitteilungen wie Einladungen bekommt jeder, von „Information“ können sich Mitglieder abmelden. Versandte Rundschreiben bleiben nachlesbar.

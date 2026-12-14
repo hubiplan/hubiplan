@@ -5,7 +5,8 @@ modul: website
 rechte: [website.edit, webcontent.edit]
 routen: [/webseite]
 siehe: [guide.website_design, guide.website_publish]
-stichworte: [Webseite, Homepage, veröffentlichen, Sprache, Suchmaschinen, KI-Assistenten, Vereinssuche]
+stichworte:
+  [Webseite, Homepage, veröffentlichen, Sprache, Suchmaschinen, KI-Assistenten, Vereinssuche]
 ---
 
 Die Übersicht zeigt den Stand eurer Vereinswebseite und was vor dem Veröffentlichen noch fehlt, etwa Impressum oder Datenschutzhinweise. Die Webseite liest nur, was du hier freigibst; Namen und Fotos erscheinen nur mit Einwilligung.
