@@ -4,6 +4,11 @@ Vorwärmen: Jeder neue Prozess beantwortet vor der ersten echten Anfrage zwei Ab
 an sich selbst und lädt damit Anwendungs-/Resolvercode. Django-Verbindungen sind
 threadlokal: gthread öffnet sie bewusst erst bei der ersten Anfrage im jeweiligen
 Requestthread. Die Hauptthread-Verbindung wird nach dem Vorwärmen geschlossen.
+
+Danach baut jeder Prozess die Adressmuster aller Sprachen vorab und friert den bis dahin
+geladenen Code für die Speicherbereinigung ein (gc.freeze): Sonst durchsucht jede volle
+Bereinigung auch die rund 300.000 Objekte von Django und HUBIplan, die nie Abfall werden,
+und hält einzelne Anfragen um 100 bis 400 ms auf (Messung Leistung 14.12.2026).
 """
 
 # Zugriffslog ohne Geheimnisse im Pfad (core/accesslog.py)
@@ -21,10 +26,39 @@ def warm_up(app, log) -> None:
 
     try:
         _warm_up(app, log)
+        _compile_routes(log)
     finally:
         # gthread bearbeitet Anfragen in anderen Threads. Die hier geöffnete
         # Verbindung kann dort nicht wiederverwendet werden.
         connections.close_all()
+        _freeze()
+
+
+def _compile_routes(log) -> None:
+    """Baut die Adressmuster aller Sprachen, statt bei der ersten Anfrage je Sprache."""
+    from django.conf import settings
+    from django.urls import get_resolver
+    from django.utils import translation
+
+    def walk(resolver) -> None:
+        for entry in resolver.url_patterns:
+            entry.pattern.regex  # noqa: B018 – der Zugriff baut und merkt den Ausdruck
+            if hasattr(entry, "url_patterns"):
+                walk(entry)
+
+    try:
+        for code, _name in settings.LANGUAGES:
+            with translation.override(code):
+                walk(get_resolver())
+    except Exception as exc:  # noqa: BLE001 – Vorwärmen darf den Start nie verhindern
+        log.warning("Adressmuster vorab bauen fehlgeschlagen: %s", exc)
+
+
+def _freeze() -> None:
+    import gc
+
+    gc.collect()
+    gc.freeze()
 
 
 def _warm_up(app, log) -> None:

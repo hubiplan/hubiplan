@@ -47,5 +47,18 @@ def json_usages(member_type: MemberType) -> list[Usage]:
     return result
 
 
+def json_used_ids(types: list[MemberType]) -> set[int]:
+    """Wie ``json_usages``, für viele Arten mit drei Abfragen je Organisation."""
+    used: set[str] = set()
+    for org in {t.organization_id for t in types}:
+        for t in ImportTemplate.objects.filter(organization_id=org):
+            used |= _mapped_ids(t.value_mapping)
+        for j in ImportJob.objects.filter(organization_id=org):
+            used |= _mapped_ids(j.value_mapping)
+        for t in ExportTemplate.objects.filter(organization_id=org):
+            used.add(str((t.filters or {}).get("art", "")))
+    return {t.pk for t in types if str(t.pk) in used}
+
+
 def register() -> None:
-    type_usage.register(json_usages)
+    type_usage.register(json_usages, json_used_ids)

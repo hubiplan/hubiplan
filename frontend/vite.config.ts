@@ -2,6 +2,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import type { Plugin } from 'vite'
+import { enCatalog } from './katalog/plugin.ts'
 import { thirdPartyNotices } from './lizenzen/plugin.ts'
 
 // Im Entwicklungsmodus leitet Vite API-Aufrufe ans Django-Backend weiter.
@@ -38,7 +39,7 @@ function preloadBoot(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), thirdPartyNotices(), preloadBoot()],
+  plugins: [react(), thirdPartyNotices(), preloadBoot(), enCatalog()],
   server: {
     host: true,
     port: 5173,

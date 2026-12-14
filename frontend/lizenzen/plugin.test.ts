@@ -76,5 +76,7 @@ describe('Lizenzhinweise', () => {
     writeFileSync(join(root, 'ohne', 'package.json'), '{"version":"1.0.0","license":"MIT"}')
     expect(() => buildNotices(['/x/node_modules/ohne/index.js'], root)).toThrow(/Lizenztext fehlt/)
     expect(() => buildNotices(['\0unbekannt'], root)).toThrow(/Unbekanntes Hilfsmodul/)
+    // Eigene erzeugte Module (englischer Katalog) haben keine fremde Lizenz
+    expect(buildNotices(['\0virtual:hubiplan-en/kern'], root)).not.toContain('hubiplan-en')
   })
 })

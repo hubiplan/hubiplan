@@ -7,9 +7,13 @@
 //   tc('social', 'Beitrag')               → mit Zusammenhang, wenn ein Wort zweideutig ist
 // Der englische Katalog (en.json) wird nur geladen, wenn Englisch gewählt ist. Fehlt ein
 // Eintrag, erscheint der deutsche Text. `npm run i18n:check` meldet fehlende Einträge.
+// Beim Bauen teilt katalog/plugin.ts den Katalog: Das Startpaket lädt den Kern, jede Seite
+// ihren eigenen Teil (loadPart, aus lazyPages.ts).
 //
 // Die Sprache steht im Cookie `hp_lang`; der Server hält es passend zum Konto. Beim Wechsel
 // lädt die Seite neu, damit alle Texte und Formate (auch außerhalb von React) stimmen.
+
+import { kern, teile } from 'virtual:hubiplan-en'
 
 export type Lang = 'de' | 'en'
 const COOKIE = 'hp_lang'
@@ -53,13 +57,24 @@ export async function loadCatalog(): Promise<void> {
   if (typeof document !== 'undefined') document.documentElement.lang = current
   if (current === 'de') return
   try {
-    const [main, learn] = await Promise.all([import('./en.json'), import('../learning/en.json')])
-    catalog = main.default as Catalog
+    const [main, learn] = await Promise.all([kern(), import('../learning/en.json')])
+    catalog = { ...(main.default as Catalog) }
     learning = learn.default as Record<string, string>
   } catch {
     // Ohne Katalog bleibt die Oberfläche deutsch statt leer
     catalog = {}
     learning = {}
+  }
+}
+
+/** Texte einer Seite nachladen (nur gebaut und auf Englisch; sonst sofort fertig). */
+export async function loadPart(page: string): Promise<void> {
+  const load = current === 'de' ? undefined : teile[page]
+  if (!load) return
+  try {
+    Object.assign(catalog, (await load()).default)
+  } catch {
+    // Ohne den Teil erscheinen die fehlenden Texte deutsch
   }
 }
 

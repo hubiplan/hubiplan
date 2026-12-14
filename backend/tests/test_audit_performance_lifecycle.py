@@ -162,3 +162,22 @@ def test_warmup_close_failure_does_not_skip_other_paths_or_connections():
     assert app.call_count == len(module.WARMUP_PATHS)
     assert body.close.call_count == len(module.WARMUP_PATHS)
     close.assert_called_once_with()
+
+
+def test_warmup_builds_routes_and_freezes_loaded_objects():
+    spec = importlib.util.spec_from_file_location(
+        "test_gunicorn_warmup_freeze", Path(__file__).parents[1] / "gunicorn.conf.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    app = Mock(return_value=[b"ok"])
+    log = Mock()
+    with (
+        patch("django.db.connections.close_all"),
+        patch("gc.freeze") as freeze,
+        patch("gc.collect") as collect,
+    ):
+        module.warm_up(app, log)
+    collect.assert_called_once_with()
+    freeze.assert_called_once_with()
+    log.warning.assert_not_called()

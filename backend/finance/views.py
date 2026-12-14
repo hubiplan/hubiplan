@@ -269,13 +269,30 @@ class BookingPagination(PageNumberPagination):
     max_page_size = 1000
 
 
+class BookingListPagination(BookingPagination):
+    """Blättert erst über die Nummern, lädt dann nur die Buchungen der Seite.
+
+    Mit RLS schätzt PostgreSQL die gefilterten Buchungen viel zu niedrig und verbindet
+    sonst alle Buchungen mit allen Nachbartabellen, bevor es sortiert und die Seite
+    abschneidet (bei 5.000 Buchungen rund 250 ms statt 10 ms).
+    """
+
+    def paginate_queryset(self, queryset, request, view=None):
+        ids = queryset.select_related(None).prefetch_related(None).values_list("pk", flat=True)
+        page = super().paginate_queryset(ids, request, view)
+        if page is None:
+            return None
+        rows = queryset.order_by().filter(pk__in=page).in_bulk()
+        return [rows[pk] for pk in page if pk in rows]
+
+
 class BookingViewSet(FinanceMixin, AuditMixin, _ProtectedDeleteMixin, viewsets.ModelViewSet):
     serializer_class = BookingSerializer
     protected_message = (
         "Die Buchung gehört zu einem Zahlungseingang. Bitte die Zahlung unter "
         "Beiträge → Rechnungen entfernen."
     )
-    pagination_class = BookingPagination
+    pagination_class = BookingListPagination
     version_conflict = gettext_lazy("Die Buchung wurde inzwischen geändert. Bitte neu laden.")
 
     def get_queryset(self):
