@@ -12,6 +12,27 @@ import { fakeApi, testOrg, testUser } from './fakeApi.ts'
 const SESSION = 'GET /_allauth/browser/v1/auth/session'
 const loggedIn = () => ({ status: 200, body: { status: 200, data: { user: testUser } } })
 const base = '/api/orgs/7/website/'
+// Vorschau öffnen: Schlüssel per Formular an die Webseite (hubiplan-website #196)
+const PREVIEW = {
+  token: 't',
+  url: 'https://www.beispiel.test/vorschau?schluessel=t',
+  action: 'https://www.beispiel.test/vorschau/',
+  seite: null,
+}
+
+/** Abgeschickte Formulare (jsdom schickt nichts ab) */
+function spySubmits() {
+  const sent: { action: string; method: string; target: string; fields: Record<string, string> }[] =
+    []
+  vi.spyOn(HTMLFormElement.prototype, 'submit').mockImplementation(function (
+    this: HTMLFormElement,
+  ) {
+    const fields: Record<string, string> = {}
+    for (const input of Array.from(this.querySelectorAll('input'))) fields[input.name] = input.value
+    sent.push({ action: this.action, method: this.method, target: this.target, fields })
+  })
+  return sent
+}
 
 const website = (state = 'maintenance', extra: Record<string, unknown> = {}) => ({
   state,
@@ -845,12 +866,13 @@ describe('Webseite', () => {
         [`GET ${base}`]: () => ({ status: 200, body }),
         [`POST ${base}preview/`]: () => ({
           status: 200,
-          body: { token: 't', url: 'https://www.beispiel.test/vorschau?schluessel=t' },
+          body: PREVIEW,
         }),
         [`GET ${base}images/`]: () => ({ status: 200, body: [] }),
       },
       '/webseite/feinabstimmung',
     )
+    spySubmits()
     const user = userEvent.setup()
     const frame = (await screen.findByTitle('Vorschau der Webseite')) as HTMLIFrameElement
     // Ältere Webseiten melden sich nicht: kein Knopf
@@ -918,18 +940,31 @@ describe('Webseite', () => {
         [`PUT ${base}`]: () => ({ status: 200, body: site({ style: { font: 'modern' } }) }),
         [`POST ${base}preview/`]: () => ({
           status: 200,
-          body: { token: 't', url: 'https://www.beispiel.test/vorschau?schluessel=t' },
+          body: PREVIEW,
         }),
         [`POST ${base}design/publish/`]: () => ({ status: 200, body: site({}, versions) }),
         [`GET ${base}images/`]: () => ({ status: 200, body: [] }),
       },
       '/webseite/feinabstimmung/schrift',
     )
+    const sent = spySubmits()
     const user = userEvent.setup()
     expect(await screen.findByText('Alles veröffentlicht.')).toBeInTheDocument()
     const frame = await screen.findByTitle('Vorschau der Webseite')
-    await waitFor(() =>
-      expect(frame).toHaveAttribute('src', 'https://www.beispiel.test/vorschau?schluessel=t'),
+    // Der Schlüssel geht per Formular (POST) in den Rahmen, nicht in dessen Adresse
+    await waitFor(() => expect(sent).toHaveLength(1))
+    expect(sent[0]).toEqual({
+      action: 'https://www.beispiel.test/vorschau/',
+      method: 'post',
+      target: frame.getAttribute('name'),
+      fields: { schluessel: 't' },
+    })
+    expect(frame.getAttribute('name')).toMatch(/^vorschau-/)
+    expect(frame).not.toHaveAttribute('src')
+    // „In neuem Fenster“ zeigt die Webseite ohne Schlüssel
+    expect(screen.getByRole('link', { name: 'In neuem Fenster' })).toHaveAttribute(
+      'href',
+      'https://www.beispiel.test/',
     )
     await user.click(screen.getByRole('button', { name: 'Modern' }))
     await waitFor(
@@ -961,6 +996,101 @@ describe('Webseite', () => {
     expect(screen.getAllByRole('button', { name: 'Zurückholen' })).toHaveLength(1)
   })
 
+  it('Vorschau schon verbunden: Design-Cookie per Formular zurücksetzen', async () => {
+    const { PREVIEW_PREFIX } = await import('../auth/browserTraces.ts')
+    sessionStorage.setItem(`${PREVIEW_PREFIX}abc`, String(Date.now()))
+    const roles = [{ key: 'header', label: 'Kopf', default: 0 }]
+    const body = {
+      ...data(website('maintenance', { design: 'classic', color_roles: {}, style: {}, draft: {} })),
+      designs: [{ key: 'classic', label: 'Klassisch', hint: 'erfunden', roles, package: false }],
+      style_catalog: { options: { font: ['system', 'modern'] }, locks: {} },
+    }
+    const sent = spySubmits()
+    const calls = renderApp(
+      {
+        [`GET ${base}`]: () => ({ status: 200, body }),
+        [`GET ${base}images/`]: () => ({ status: 200, body: [] }),
+      },
+      '/webseite/feinabstimmung/schrift',
+    )
+    const frame = await screen.findByTitle('Vorschau der Webseite')
+    await waitFor(() => expect(sent).toHaveLength(1))
+    expect(sent[0]).toEqual({
+      action: 'https://www.beispiel.test/vorschau/design/',
+      method: 'post',
+      target: frame.getAttribute('name'),
+      fields: {},
+    })
+    // Ohne neuen Schlüssel
+    expect(calls.some((c) => c.key === `POST ${base}preview/`)).toBe(false)
+  })
+
+  it('„Vorschau öffnen“ schickt den Schlüssel per Formular in ein neues Fenster', async () => {
+    const sent = spySubmits()
+    renderApp({
+      [`GET ${base}`]: () => ({ status: 200, body: data(website()) }),
+      [`GET ${base}held/`]: () => ({ status: 200, body: [] }),
+      [`POST ${base}preview/`]: () => ({
+        status: 200,
+        body: { ...PREVIEW, seite: 'www.beispiel.test' },
+      }),
+    })
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: 'Vorschau öffnen' }))
+    await waitFor(() => expect(sent).toHaveLength(1))
+    expect(sent[0]).toEqual({
+      action: 'https://www.beispiel.test/vorschau/',
+      method: 'post',
+      target: '_blank',
+      fields: { schluessel: 't', seite: 'www.beispiel.test' },
+    })
+    // Blockt der Browser das Fenster, schickt ein Knopf dasselbe Formular (ohne noreferrer)
+    const again = screen.getByRole('button', { name: 'Vorschau hier öffnen' })
+    const form = again.closest('form') as HTMLFormElement
+    expect(form).toHaveAttribute('method', 'post')
+    expect(form).toHaveAttribute('action', 'https://www.beispiel.test/vorschau/')
+    expect(form).toHaveAttribute('target', '_blank')
+    expect(form).not.toHaveAttribute('rel')
+    expect(Object.fromEntries(new FormData(form))).toEqual({
+      schluessel: 't',
+      seite: 'www.beispiel.test',
+    })
+  })
+
+  it('„Vorschau ansehen“ eines Designs schickt das Design im Formular mit', async () => {
+    const roles = [{ key: 'header', label: 'Kopf', default: 0 }]
+    const body = {
+      ...data(website('maintenance', { design: 'classic', color_roles: {} })),
+      designs: [
+        { key: 'classic', label: 'Klassisch', hint: 'erfunden', roles, package: false },
+        { key: 'festive', label: 'Festlich', hint: 'erfunden', roles, package: false },
+      ],
+    }
+    const sent = spySubmits()
+    renderApp(
+      {
+        [`GET ${base}`]: () => ({ status: 200, body }),
+        [`POST ${base}preview/`]: () => ({ status: 200, body: PREVIEW }),
+      },
+      '/webseite/gestaltung',
+    )
+    const user = userEvent.setup()
+    const buttons = await screen.findAllByRole('button', { name: 'Vorschau ansehen' })
+    await user.click(buttons[1])
+    await waitFor(() => expect(sent).toHaveLength(1))
+    expect(sent[0]).toEqual({
+      action: 'https://www.beispiel.test/vorschau/',
+      method: 'post',
+      target: '_blank',
+      fields: { schluessel: 't', design: 'festive' },
+    })
+    const form = screen.getByRole('button', { name: 'Vorschau hier öffnen' }).closest('form')
+    expect(Object.fromEntries(new FormData(form as HTMLFormElement))).toEqual({
+      schluessel: 't',
+      design: 'festive',
+    })
+  })
+
   it('warnt am Regler vor schwer lesbarer Fraktur (UX-Audit WS-15)', async () => {
     const roles = [{ key: 'header', label: 'Kopf', default: 0 }]
     const body = {
@@ -980,12 +1110,13 @@ describe('Webseite', () => {
         [`GET ${base}`]: () => ({ status: 200, body }),
         [`POST ${base}preview/`]: () => ({
           status: 200,
-          body: { token: 't', url: 'https://www.beispiel.test/vorschau?schluessel=t' },
+          body: PREVIEW,
         }),
         [`GET ${base}images/`]: () => ({ status: 200, body: [] }),
       },
       '/webseite/feinabstimmung/schrift',
     )
+    spySubmits()
     expect(await screen.findByText(/Fraktur ist für viele schwer lesbar/)).toHaveAttribute(
       'role',
       'note',

@@ -1523,6 +1523,11 @@ label:has(> :is(input, select, textarea):required) > span:first-child::after {
   text-decoration: none;
 }
 
+/* Vorschau der Webseite per Formular (POST): Knopf mitten im Satz */
+.preview-post-form {
+  display: inline;
+}
+
 .link-button:hover:not(:disabled) {
   background: color-mix(in srgb, var(--color-link) 12%, transparent);
 }

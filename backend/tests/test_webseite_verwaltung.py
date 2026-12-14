@@ -220,6 +220,21 @@ class TestVorschau:
         data = c.post(url(orgs["a"], "preview/")).json()
         assert data["url"].startswith("https://test.example.org/webseite/vorschau?schluessel=")
         assert data["url"].endswith("&seite=www.example.org")
+        # Die Oberfläche schickt den Schlüssel per Formular: Ziel und seite getrennt
+        assert data["action"] == "https://test.example.org/webseite/vorschau/"
+        assert data["seite"] == "www.example.org"
+        assert services.exchange(site, data["token"]) is not None
+
+    def test_vorschau_oeffnen_als_formular(self, orgs, board_a, api, site):
+        """„Vorschau öffnen“: Ziel des Formulars ohne Schlüssel in der Adresse, ohne seite."""
+        c = api(board_a)
+        assert c.post(url(orgs["a"], "preview/")).json()["action"] is None
+        c.post(url(orgs["a"], "domains/"), {"hostname": "www.example.org"})
+        data = c.post(url(orgs["a"], "preview/")).json()
+        assert data["action"] == "https://www.example.org/vorschau/"
+        assert data["seite"] is None
+        assert data["token"] not in data["action"]
+        assert services.exchange(site, data["token"]) is not None
 
     def test_abgelaufener_link(self, orgs, site):
         link, token = PreviewLink.create(site, 1, "", None)

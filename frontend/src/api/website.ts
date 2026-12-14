@@ -460,6 +460,18 @@ export interface PreviewLink {
   url?: string | null
 }
 
+/** Kurzlebiger Schlüssel für „Vorschau öffnen“. Die Oberfläche schickt ihn per Formular
+ * (POST an ``action``), damit er in keiner Adresse steht; ``url`` ist der alte Link mit dem
+ * Schlüssel (nur noch für die KI-Assistenten). */
+export interface OpenPreview {
+  token: string
+  url: string | null
+  /** ``{Webseite}vorschau/``; null ohne Domain */
+  action: string | null
+  /** Testserver mit einer Adresse für alle Webseiten: welche gemeint ist */
+  seite: string | null
+}
+
 export interface WebsiteCheck {
   key: string
   label: string
@@ -772,8 +784,7 @@ export const websiteApi = {
     api.patch<UnitDesignPackage>(`${base(org)}design-package-units/`, { id, blocked }),
   exportDesign: (org: number, key: string) =>
     requestBlob('GET', `${base(org)}design-packages/${key}/export/`),
-  openPreview: (org: number) =>
-    api.post<{ token: string; url: string | null }>(`${base(org)}preview/`),
+  openPreview: (org: number) => api.post<OpenPreview>(`${base(org)}preview/`),
   consents: (org: number, membership: number) =>
     api.get<ConsentList>(`/api/orgs/${org}/members/${membership}/publication/`),
   setConsent: (

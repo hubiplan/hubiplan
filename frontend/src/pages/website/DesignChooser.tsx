@@ -10,6 +10,9 @@ import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
 import { contrastRatio } from '../../theme/contrast.ts'
 import { DesignTransfer } from './DesignTransfer.tsx'
+import { PreviewButton } from './PreviewButton.tsx'
+import { previewPost, submitPreview } from './previewForm.ts'
+import type { PreviewPost } from './previewForm.ts'
 
 const NEUTRAL: Record<string, string> = { light: t('Weiß'), dark: t('Dunkel (fast Schwarz)') }
 
@@ -31,7 +34,7 @@ export function DesignChooser({
 }) {
   const org = useActiveOrg()
   const [error, setError] = useState<string | null>(null)
-  const [opened, setOpened] = useState<string | null>(null)
+  const [opened, setOpened] = useState<PreviewPost | null>(null)
   const designs = data.designs ?? []
   const colors = data.website?.design_colors ?? {}
   const palette = data.palette ?? []
@@ -42,14 +45,13 @@ export function DesignChooser({
     setError(null)
     setOpened(null)
     try {
-      const result = await websiteApi.openPreview(org.id)
-      if (!result.url) {
+      const post = previewPost(await websiteApi.openPreview(org.id), key)
+      if (!post) {
         setError(t('Für die Vorschau fehlt noch eine Domain.'))
         return
       }
-      const url = `${result.url}&design=${encodeURIComponent(key)}`
-      window.open(url, '_blank', 'noopener')
-      setOpened(url)
+      submitPreview(post, '_blank')
+      setOpened(post)
     } catch (err) {
       setError(errorMessage(err))
     }
@@ -113,9 +115,7 @@ export function DesignChooser({
       {opened && (
         <p className="muted small">
           {t('Kein neues Fenster?')}{' '}
-          <a href={opened} target="_blank" rel="noopener noreferrer">
-            {t('Vorschau hier öffnen')}
-          </a>
+          <PreviewButton post={opened}>{t('Vorschau hier öffnen')}</PreviewButton>
           {t('. Die Vorschau übernimmt nichts; gewählt ist das markierte Design.')}
         </p>
       )}
