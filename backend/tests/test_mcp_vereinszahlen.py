@@ -104,7 +104,9 @@ def test_zahlen_ohne_namen(club, zahlen):  # noqa: F811
     assert table["summe"] == 4
     cells = [c for row in table["zeilen"] for c in row["je_geschlecht"]]
     # Eine Jugendliche allein und drei Erwachsene: kleine Zellen verdeckt, Summen genau
-    assert "unter 3" in cells and 1 not in cells and 2 not in cells
+    assert "verdeckt" in cells and 1 not in cells and 2 not in cells
+    # Keine Zeile mit genau einer verdeckten Zelle (sonst über die Summe rückrechenbar)
+    assert all(row["je_geschlecht"].count("verdeckt") != 1 for row in table["zeilen"])
     assert sorted(r["summe"] for r in table["zeilen"] if r["summe"]) == [1, 3]
 
     money = json.loads(texts["vereinszahlen_kasse"])
@@ -128,3 +130,25 @@ def test_falsche_angaben(club, zahlen):  # noqa: F811
     assert failed and "2026-01" in text
     text, failed = call(token, "vereinszahlen_stichtag", altersgruppen="schule")
     assert failed
+
+
+def test_verdecken_nicht_zurueckrechenbar():
+    """Prüfung 13.12., Nr. 2: Keine Zeile und keine Spalte mit genau einer verdeckten Zelle."""
+    from mcpserver.club_numbers import _hidden
+
+    grid = [
+        [5, 1, 0],
+        [7, 4, 0],
+        [0, 0, 2],
+        [9, 6, 3],
+    ]
+    hidden = _hidden(grid)
+    assert {(0, 1), (2, 2)} <= hidden
+    for i, row in enumerate(grid):
+        assert sum((i, j) in hidden for j in range(len(row))) != 1
+    for j in range(3):
+        assert sum((i, j) in hidden for i in range(len(grid))) != 1
+    # Besetzte Zellen vor leeren: in Zeile 0 kommt die 5 dazu, nicht die 0
+    assert (0, 0) in hidden
+    # Ohne kleine Zellen bleibt alles genau
+    assert _hidden([[5, 4], [3, 8]]) == set()

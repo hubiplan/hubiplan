@@ -24,7 +24,7 @@ server {
 	}
 
 	location / {
-		return 301 https://$host$request_uri;
+		return 301 https://%domain_idn%$request_uri;
 	}
 
 	include %home%/%user%/conf/web/%domain%/nginx.conf_*;

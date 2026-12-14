@@ -20873,8 +20873,8 @@ msgstr "Name, email, phone, year of birth, interest, trial dates"
 msgid "Sechs Monate nach dem letzten Kontakt gelöscht, nach Abschluss nach 30 Tagen"
 msgstr "Deleted six months after the last contact, 30 days after closing"
 
-msgid "unter 3"
-msgstr "under 3"
+msgid "verdeckt"
+msgstr "hidden"
 
 msgid "Erster Monat, z. B. 2025-01 (ohne: die letzten Jahre)."
 msgstr "First month, e.g. 2025-01 (without: the last few years)."
@@ -20888,8 +20888,8 @@ msgstr "Periods per month or per year."
 msgid "Mitgliederentwicklung des Vereins. „abschnitte“ nennt je Zeitabschnitt den Bestand am Ende sowie Ein- und Austritte darin; „mitgliedsarten“ und „gruppen“ nennen den Bestand am Ende jedes Abschnitts."
 msgstr "Membership development of the club. “abschnitte” gives, per period, the number of members at its end and the joins and leaves within it; “mitgliedsarten” and “gruppen” give the number of members at the end of each period."
 
-msgid "Mitglieder am Stichtag nach Altersgruppe und Geschlecht. Zellen mit 1 oder 2 Personen stehen als „unter 3“, die Summen sind genau. Wohnorte gibt es hier nicht."
-msgstr "Members on the reference date by age group and gender. Cells with 1 or 2 people appear as “under 3”; the totals are exact. Places of residence are not included."
+msgid "Mitglieder am Stichtag nach Altersgruppe und Geschlecht. Zellen mit 1 oder 2 Personen und so viele weitere, dass sie sich nicht aus den genauen Summen zurückrechnen lassen, stehen als „verdeckt“. Wohnorte gibt es hier nicht."
+msgstr "Members on the reference date by age group and gender. Cells with 1 or 2 people, and as many others as needed so that none can be worked out from the exact totals, appear as “hidden”. Places of residence are not included."
 
 msgid "„jahr“ muss eine Jahreszahl sein."
 msgstr "“jahr” must be a year."
@@ -20909,8 +20909,8 @@ msgstr "Figures on the club's membership development: members, joins and leaves 
 msgid "Mitglieder am Stichtag"
 msgstr "Members on the reference date"
 
-msgid "Mitglieder an einem Stichtag nach Altersgruppe und Geschlecht, auch je Abteilung und Mitgliedsart. Kleine Zellen (1 oder 2) stehen als „unter 3“. Beispiel: „Wie viele Jugendliche unter 18 hatten wir am 31.12.2025?“"
-msgstr "Members on a reference date by age group and gender, also per department and membership type. Small cells (1 or 2) appear as “under 3”. Example: “How many young people under 18 did we have on 31 Dec 2025?”"
+msgid "Mitglieder an einem Stichtag nach Altersgruppe und Geschlecht, auch je Abteilung und Mitgliedsart. Kleine Zellen (1 oder 2) stehen als „verdeckt“. Beispiel: „Wie viele Jugendliche unter 18 hatten wir am 31.12.2025?“"
+msgstr "Members on a reference date by age group and gender, also per department and membership type. Small cells (1 or 2) appear as “hidden”. Example: “How many young people under 18 did we have on 31 Dec 2025?”"
 
 msgid "Kasse im Geschäftsjahr"
 msgstr "Cash book for the financial year"

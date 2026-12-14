@@ -17,6 +17,16 @@ export PATH=/usr/local/hestia/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/
 HUSER=${HUSER:?HUSER fehlt, z. B. HUSER=hosting-user}
 DOMAIN=${DOMAIN:?DOMAIN fehlt, z. B. DOMAIN=example.org}
 KONTO=${KONTO:-rechnung}
+# Eingaben prüfen, bevor sie in Hestia-Befehle, Dateien oder die .env gehen (Prüfung 13.12., Nr. 13)
+muss_passen() {
+    # Ohne Zeilenumbruch: grep prüft sonst jede Zeile für sich
+    case "$2" in *"
+"*) echo "$1 ungültig" >&2; exit 1 ;; esac
+    printf '%s' "$2" | grep -Eqx "$3" || { echo "$1 ungültig: $2" >&2; exit 1; }
+}
+muss_passen HUSER "$HUSER" '[a-z_][a-z0-9_-]{0,31}'
+muss_passen DOMAIN "$DOMAIN" '([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}'
+muss_passen KONTO "$KONTO" '[a-z0-9][a-z0-9._-]{0,63}'
 APP=/opt/hubiplan
 ENV="$APP/.env"
 # Mailserver: wie beim Verteiler (INBOUND_IMAP_HOST), sonst mail.<Domain>. Bei einer

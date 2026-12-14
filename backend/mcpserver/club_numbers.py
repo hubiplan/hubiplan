@@ -7,8 +7,9 @@ Kasse nicht sehen darf, bekommt auch keine Zahlen dazu.
 
 Hinaus gehen nur Anzahlen und Summen, nie Namen, Anschriften, Geburtsdaten oder einzelne
 Buchungen. Damit sich aus kleinen Gruppen niemand herauslesen lässt, fallen Wohnorte weg und
-Zellen aus Altersgruppe × Geschlecht mit 1 oder 2 Personen erscheinen als „unter 3“
-(docs/mcp.md, „Vereinszahlen“).
+Zellen aus Altersgruppe × Geschlecht mit 1 oder 2 Personen erscheinen als „verdeckt“, dazu so
+viele weitere, dass sie sich nicht aus den Summen zurückrechnen lassen (docs/mcp.md,
+„Vereinszahlen“).
 """
 
 from __future__ import annotations
@@ -32,20 +33,49 @@ SMALL = 3
 AGE_SCHEMES = ["sport", "jugend", "zehn"]
 
 
-def _small(value):
-    return _("unter 3") if isinstance(value, int) and 0 < value < SMALL else value
+def _hidden(grid: list[list[int]]) -> set[tuple[int, int]]:
+    """Zellen, die nicht genau erscheinen dürfen (Prüfung 13.12., Nr. 2).
+
+    Erst alle mit 1 oder 2 Personen. Da Zeilen- und Spaltensummen genau bleiben, kommt in jeder
+    Zeile und Spalte mit genau einer verdeckten Zelle eine zweite dazu, sonst ergäbe die Summe
+    minus der übrigen Zellen den verdeckten Wert. Vorzugsweise die kleinste besetzte Zelle,
+    sonst eine leere; das wiederholt sich, bis keine Zeile und Spalte mehr allein steht.
+    """
+    hidden = {(i, j) for i, row in enumerate(grid) for j, v in enumerate(row) if 0 < v < SMALL}
+    width = max((len(r) for r in grid), default=0)
+    lines = [[(i, j) for j in range(len(row))] for i, row in enumerate(grid)]
+    lines += [[(i, j) for i in range(len(grid)) if j < len(grid[i])] for j in range(width)]
+    changed = True
+    while changed:
+        changed = False
+        for line in lines:
+            if sum(cell in hidden for cell in line) != 1:
+                continue
+            free = [cell for cell in line if cell not in hidden]
+            if not free:
+                continue
+            # Besetzte Zellen zuerst, darunter die kleinste; leere nur, wenn nichts anderes bleibt
+            hidden.add(min(free, key=lambda c: (grid[c[0]][c[1]] == 0, grid[c[0]][c[1]])))
+            changed = True
+    return hidden
 
 
 def _cells(table: dict) -> dict:
-    """Altersgruppe × Geschlecht mit verdeckten kleinen Zellen; Summen bleiben genau."""
+    """Altersgruppe × Geschlecht mit verdeckten Zellen (eine Bezeichnung für alle, damit sich
+    kleine und mitverdeckte nicht unterscheiden lassen); Summen bleiben genau."""
+    rows = table.get("rows", [])
+    hidden = _hidden([list(r["counts"]) for r in rows])
+    label = _("verdeckt")
     return {
         "zeilen": [
             {
                 "alter": r["label"],
-                "je_geschlecht": [_small(c) for c in r["counts"]],
+                "je_geschlecht": [
+                    label if (i, j) in hidden else c for j, c in enumerate(r["counts"])
+                ],
                 "summe": r["total"],
             }
-            for r in table.get("rows", [])
+            for i, r in enumerate(rows)
         ],
         "je_geschlecht": table.get("genders", []),
         "summe": table.get("total", 0),
@@ -143,8 +173,8 @@ def _census(args: dict, ctx: ClubContext) -> str:
         {
             "hinweis": _(
                 "Mitglieder am Stichtag nach Altersgruppe und Geschlecht. Zellen mit 1 oder 2 "
-                "Personen stehen als „unter 3“, die Summen sind genau. Wohnorte gibt es hier "
-                "nicht."
+                "Personen und so viele weitere, dass sie sich nicht aus den genauen Summen "
+                "zurückrechnen lassen, stehen als „verdeckt“. Wohnorte gibt es hier nicht."
             ),
             "stichtag": data["stichtag"],
             "alter_nach": _("Jahrgang") if data["zaehlung"] == "jahrgang" else _("Stichtag"),
@@ -300,7 +330,7 @@ NUMBER_TOOLS: tuple[Tool, ...] = (
         title=gettext_lazy("Mitglieder am Stichtag"),
         description=gettext_lazy(
             "Mitglieder an einem Stichtag nach Altersgruppe und Geschlecht, auch je Abteilung "
-            "und Mitgliedsart. Kleine Zellen (1 oder 2) stehen als „unter 3“. Beispiel: „Wie "
+            "und Mitgliedsart. Kleine Zellen (1 oder 2) stehen als „verdeckt“. Beispiel: „Wie "
             "viele Jugendliche unter 18 hatten wir am 31.12.2025?“"
         ),
         schema=_schema(
