@@ -19,6 +19,7 @@ from django.db.models import Q
 
 from admission.prospects import join_url
 from core.tenancy import rls_bypass
+from organizations.models import PlatformSettings
 
 from .models import Website
 from .options import site_url
@@ -31,8 +32,6 @@ MAX_WORDS = 5
 
 def enabled() -> bool:
     """Bietet die Plattform die Vereinssuche an (Plattform › Einstellungen)?"""
-    from organizations.models import PlatformSettings
-
     return PlatformSettings.load().directory_enabled
 
 
