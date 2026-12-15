@@ -4,9 +4,14 @@
 //
 //   node scripts/mcp-hilfe.mjs        (im Ordner frontend, Node ab 22.18)
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { register } from 'node:module'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { buildMcpExport, mcpExportText } from '../src/help/mcpExport.ts'
+
+// Die Hilfe lädt über die Übersetzung `virtual:hubiplan-en`, das sonst nur Vite kennt;
+// der Lader muss stehen, bevor die Hilfe geladen wird (daher import() statt import)
+register('./virtuell-katalog.mjs', import.meta.url)
+const { buildMcpExport, mcpExportText } = await import('../src/help/mcpExport.ts')
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
