@@ -649,6 +649,8 @@ export interface PlatformSettings {
   peering_login: boolean
   /** Speicher für Webseitenbilder je Einheit in MB (0 = ohne Grenze) */
   website_image_quota_mb?: number
+  /** Vereinssuche der Instanz (/vereine) anbieten */
+  directory_enabled?: boolean
 }
 
 const org = (id: number) => `/api/orgs/${id}`

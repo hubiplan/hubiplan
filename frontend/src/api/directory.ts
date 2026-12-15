@@ -21,6 +21,7 @@ export const directoryApi = {
     if (q.trim()) params.set('q', q.trim())
     if (place.trim()) params.set('ort', place.trim())
     const query = params.toString()
-    return api.get<{ clubs: DirectoryClub[] }>(`/api/public/vereine/${query ? `?${query}` : ''}`)
+    // enabled false: Die Plattform bietet keine Vereinssuche an
+    return api.get<{ clubs: DirectoryClub[]; enabled?: boolean }>(`/api/public/vereine/${query ? `?${query}` : ''}`)
   },
 }

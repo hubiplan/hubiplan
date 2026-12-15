@@ -12299,5 +12299,8 @@
   "z. B. Name, Sportart oder Angebot": "e.g. name, sport or offer",
   "PLZ oder Ort": "Postcode or town",
   "Hier hat sich noch kein Verein eingetragen.": "No club has listed itself here yet.",
-  "Vereine": "Clubs"
+  "Vereine": "Clubs",
+  "Vereinssuche anbieten": "Offer the club search",
+  "Öffentliche Seite /vereine mit den Einheiten, die sich unter Webseite › Übersicht selbst eintragen. Ausgeschaltet nennt sie keine Einheit mehr.": "Public page /vereine with the units that list themselves under Website › Overview. Switched off, it no longer names any unit.",
+  "Diese HUBIplan-Instanz bietet keine Vereinssuche an.": "This HUBIplan instance does not offer a club search."
 }

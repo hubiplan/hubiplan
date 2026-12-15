@@ -21085,3 +21085,9 @@ msgstr "Please choose a player who took part."
 
 msgid "Spieler des Spiels wählen"
 msgstr "Vote for the player of the match"
+
+msgid "Heute ging schon mehrfach eine Abfrage an den Kader. Bitte die Abfrage ohne Nachricht anlegen oder morgen verschicken."
+msgstr "Several polls have already been sent to the squad today. Please create the poll without a message or send it tomorrow."
+
+msgid "Aus dieser Abfrage ist schon ein Spiel entstanden."
+msgstr "A match has already been created from this poll."

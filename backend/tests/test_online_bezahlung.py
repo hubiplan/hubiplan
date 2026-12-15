@@ -245,3 +245,19 @@ def test_abgebrochen(club, c, base, setup, anbieter, rechnung, erika):
     data = client.post(url + "check/").json()
     assert data["status"] == "cancelled"
     assert data["available"] is True
+
+
+def test_zweiter_start_nimmt_den_offenen_vorgang(club, c, base, setup, anbieter, rechnung, erika):
+    """Sicherheitsprüfung 15.12.2026, I-3: Solange ein Vorgang beim Anbieter offen ist, entsteht
+    kein zweiter."""
+    einrichten(c, base, setup)
+    client, access = erika
+    url = f"/api/portal/{access.pk}/invoices/{rechnung.pk}/pay/"
+    first = client.post(url)
+    again = client.post(url)
+    assert first.status_code == 201 and again.status_code == 201, again.content
+    assert again.json()["url"] == first.json()["url"]
+    with tenant_context(club.pk):
+        assert OnlinePayment.objects.count() == 1
+    anbieter.status = "canceled"
+    assert client.post(url + "check/").json()["status"] == "cancelled"
