@@ -104,3 +104,7 @@ or mail delivery, and **Further measures of the operator**. Name and address com
 platform's legal notice. **Record as PDF** creates the record under Art. 30(2) GDPR with every club
 and its processing, **Contract template as PDF** a data processing agreement. Every club gets the
 template with its own details under GDPR on the Processors tab. A template, not legal advice.
+
+## Responsibility as operator
+
+HUBIplan is free software that its publisher provides free of charge and non-commercially. The publisher operates no instance for others and has no access to their data. Whoever operates an instance bears sole responsibility for it: operation, updates, backups and security of the server, processing on behalf of the clubs, and the platform's legal notice and privacy policy. Each club is responsible for its member data and for checking results such as fees, donation receipts, tax or bank files. The “Licences” page publicly names the operator from the platform's legal notice. Not legal advice.

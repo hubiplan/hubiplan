@@ -360,6 +360,10 @@ export function LicensePage() {
   const commit = useRunningFile(COMMIT_FILE, COMMIT_PATTERN)
   const version = useRunningVersion()
   const instance = usePlatform()
+  // Betreiber aus Plattform › Impressum (Name bzw. Firma). Ohne Eintrag liefert der Server den
+  // Namen der Instanz; der ist nicht der Betreiber (White Label), dann nur der allgemeine Satz.
+  const imprintName = usePublicImprintData().data?.details?.name
+  const operator = imprintName && imprintName !== instance.name ? imprintName : null
   return (
     <PublicCard title={t('Lizenzen')}>
       {isWhiteLabel(instance) && (
@@ -376,8 +380,20 @@ export function LicensePage() {
       </p>
       <p>
         {t(
-          'HUBIplan wird ohne Gewährleistung bereitgestellt, soweit das Gesetz es zulässt. Einzelheiten stehen in den Abschnitten 15 und 16 der Lizenz.',
+          'HUBIplan wird unentgeltlich und ohne Gewährleistung bereitgestellt, soweit das Gesetz es zulässt. Der Herausgeber haftet nur, soweit das Gesetz es zwingend vorschreibt, etwa bei Vorsatz und grober Fahrlässigkeit. Einzelheiten stehen in den Abschnitten 15 und 16 der Lizenz.',
         )}
+      </p>
+      <h2>{t('Wer diese Instanz betreibt')}</h2>
+      <p>
+        {operator
+          ? t('Diese Instanz betreibt {betreiber} in eigener Verantwortung.', {
+              betreiber: operator,
+            })
+          : t('Diese Instanz betreibt ihr Betreiber in eigener Verantwortung.')}{' '}
+        {t(
+          'Der Herausgeber von HUBIplan betreibt sie nicht und hat keinen Zugriff auf ihre Daten. Für Betrieb, Sicherheit und Datensicherung ist der Betreiber verantwortlich, für die Mitgliederdaten der jeweilige Verein. Ansprechpartner stehen im',
+        )}{' '}
+        <Link to={imprintPath()}>{t('Impressum')}</Link>.
       </p>
       <p>
         {t('Den Quellcode bekommst du kostenlos auf GitHub:')}{' '}

@@ -404,6 +404,35 @@ export function ImprintSettingsPage() {
   )
 }
 
+/**
+ * Hinweis für den Plattform-Admin: Der Betreiber trägt die Verantwortung, nicht der Herausgeber
+ * der Software (konzepte/haftung-betreiber.md). Nur Text, nichts wird gespeichert.
+ */
+export function OperatorResponsibility() {
+  return (
+    <section className="card card-wide">
+      <h2>{t('Verantwortung als Betreiber')}</h2>
+      <p>
+        {t(
+          'HUBIplan ist freie Software, die ihr Herausgeber unentgeltlich und nicht kommerziell bereitstellt. Der Herausgeber betreibt diese Instanz nicht, hat keinen Zugriff auf ihre Daten und übernimmt keine Pflichten des Betreibers.',
+        )}
+      </p>
+      <p>{t('Wer diese Instanz betreibt, ist allein verantwortlich für:')}</p>
+      <ul>
+        <li>{t('Betrieb, Updates, Datensicherung und Sicherheit des Servers')}</li>
+        <li>{t('die Verarbeitung der Daten im Auftrag der Vereine (Art. 28 DSGVO)')}</li>
+        <li>{t('Impressum und Datenschutzerklärung der Plattform')}</li>
+        <li>{t('Ansprechbarkeit für die Vereine bei Fragen zum Betrieb')}</li>
+      </ul>
+      <p className="muted small">
+        {t(
+          'Ob Ergebnisse wie Beiträge, Zuwendungsbestätigungen, Steuer- oder Bankdateien stimmen, prüft der jeweilige Verein selbst. Keine Rechtsberatung.',
+        )}
+      </p>
+    </section>
+  )
+}
+
 /** Plattform › Impressum, darunter die Datenschutzerklärung der Plattform. */
 export function PlatformImprintPage() {
   const { data, error } = useLoad(() => imprintApi.platform(), [])
@@ -412,6 +441,7 @@ export function PlatformImprintPage() {
   return (
     <>
       <ImprintEditor state={data} editable save={(changes) => imprintApi.updatePlatform(changes)} />
+      <OperatorResponsibility />
       <MemberPrivacyEditor
         state={data}
         editable

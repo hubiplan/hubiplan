@@ -149,6 +149,16 @@ einem öffentlichen Repository veröffentlichen und in der `.env` des Servers
 zeigt danach auf dieses Repository und den Commit der laufenden Fassung; der Commit muss dort
 also vorhanden sein. Details: [lizenzen.md](lizenzen.md).
 
+## Verantwortung des Betreibers
+
+Wer eine Instanz betreibt, tut das in eigener Verantwortung: Betrieb, Updates, Datensicherung
+und Sicherheit des Servers, die Verarbeitung im Auftrag der Vereine (Art. 28 DSGVO) sowie
+Impressum und Datenschutzerklärung der Plattform. Der Herausgeber von HUBIplan betreibt die
+Instanz nicht und hat keinen Zugriff auf ihre Daten. Unter Plattform › Impressum gehört deshalb
+der Betreiber als „Name bzw. Firma“ hinein; die öffentliche Seite `/lizenz` nennt ihn als
+Betreiber. Einzelheiten zur Haftung: README, Abschnitt „Haftung und Verantwortung des
+Betreibers“.
+
 ## Mailversand und Verteiler
 
 SMTP-Zugang und Versandgrenzen werden je Installation in der `.env` hinterlegt.
