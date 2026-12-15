@@ -651,3 +651,18 @@ Jede Instanz zeigt unter „Lizenzen“ (Fußzeile) den Lizenztext und die Lizen
 enthaltenen Bibliotheken. Lizenzen der Abhängigkeiten und Pflichten bei der Weitergabe von
 Images: [docs/lizenzen.md](docs/lizenzen.md). Einzelne Dateien unter anderen freien Lizenzen
 (z. B. die HestiaCP-Vorlagen unter GPL-3.0) sind dort aufgeführt.
+
+### Haftung und Verantwortung des Betreibers
+
+HUBIplan wird unentgeltlich und nicht kommerziell bereitgestellt. Der Herausgeber betreibt keine
+Instanz für andere und hat keinen Zugriff auf deren Daten. Wer HUBIplan betreibt, ist dafür allein
+verantwortlich: Betrieb, Updates, Datensicherung und Sicherheit des Servers, die Verarbeitung im
+Auftrag der Vereine (Art. 28 DSGVO) sowie Impressum und Datenschutzerklärung. Ob Ergebnisse wie
+Beiträge, Zuwendungsbestätigungen, Steuer- oder Bankdateien stimmen, prüft der jeweilige Verein.
+Der Herausgeber haftet nur, soweit das Gesetz es zwingend vorschreibt, etwa bei Vorsatz und grober
+Fahrlässigkeit oder nach dem Produkthaftungsgesetz. Das ist keine Rechtsberatung.
+
+> **English:** HUBIplan is provided free of charge and non-commercially. The publisher operates no
+> instance for others and has no access to their data. Whoever operates HUBIplan is solely
+> responsible for operation, updates, backups, security, data processing on behalf of the clubs
+> and the legal notice. The publisher is liable only where the law makes it mandatory.

@@ -117,6 +117,20 @@ describe('Impressum öffentlich', () => {
     expect(await screen.findByText('Datenschutzerklärung der Plattform.')).toBeInTheDocument()
   })
 
+  it('nennt auf „Lizenzen“ den Betreiber aus dem Impressum der Plattform', async () => {
+    fakeApi({
+      [SESSION]: loggedOut,
+      'GET /api/public/imprint/': () => ({ status: 200, body: platformImprint }),
+    })
+    renderAt('/lizenz')
+    expect(
+      await screen.findByText(
+        /Diese Instanz betreibt Plattformbetrieb Muster in eigener Verantwortung\./,
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/Der Herausgeber von HUBIplan betreibt sie nicht/)).toBeInTheDocument()
+  })
+
   it('meldet unbekannte Seiten', async () => {
     fakeApi({
       [SESSION]: loggedOut,

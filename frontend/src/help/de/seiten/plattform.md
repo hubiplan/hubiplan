@@ -105,3 +105,7 @@ aus dem Impressum der Plattform. **Verzeichnis als PDF** erstellt das Verzeichni
 Abs. 2 DSGVO mit jedem Verein und seinen Verarbeitungen, **Vertragsmuster als PDF** einen
 Vertrag zur Auftragsverarbeitung. Jeder Verein bekommt das Muster mit seinen Angaben unter
 DSGVO im Reiter Auftragsverarbeiter. Ein Muster, keine Rechtsberatung.
+
+## Verantwortung als Betreiber
+
+HUBIplan ist freie Software, die ihr Herausgeber unentgeltlich und nicht kommerziell bereitstellt. Der Herausgeber betreibt keine Instanz für andere und hat keinen Zugriff auf ihre Daten. Wer eine Instanz betreibt, trägt die Verantwortung dafür allein: Betrieb, Updates, Datensicherung und Sicherheit des Servers, die Verarbeitung im Auftrag der Vereine sowie Impressum und Datenschutzerklärung der Plattform. Für die Mitgliederdaten und die Prüfung von Ergebnissen wie Beiträgen, Zuwendungsbestätigungen, Steuer- oder Bankdateien ist der jeweilige Verein verantwortlich. Die Seite „Lizenzen“ nennt öffentlich den Betreiber aus dem Impressum der Plattform. Keine Rechtsberatung.
