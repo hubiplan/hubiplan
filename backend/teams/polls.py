@@ -41,6 +41,9 @@ from .services import person_name
 logger = logging.getLogger(__name__)
 
 MAX_OPTIONS = 10
+# Höchstens so viele Abfragen mit Nachricht an den Kader je Mannschaft und Tag
+# (Sicherheitsprüfung 15.12.2026, N-3)
+MAX_SENT_PER_DAY = 5
 REMIND_EVERY = datetime.timedelta(hours=12)
 KEEP = datetime.timedelta(days=90)
 
@@ -229,6 +232,19 @@ def create_poll(team: Team, user, data) -> AvailabilityPoll:
     _set_options(poll, data.get("options"))
     record(team.organization, user, "create", poll, {"Verfügbarkeitsabfrage": [None, poll.title]})
     if data.get("notify", True) is not False:
+        # Die Mannschaft sperren: Gleichzeitige Anfragen zählen sonst alle denselben alten Stand
+        Team.objects.select_for_update().get(pk=team.pk)
+        since = timezone.now() - datetime.timedelta(days=1)
+        sent = AvailabilityPoll.objects.filter(team=team, sent_at__gte=since).count()
+        if sent >= MAX_SENT_PER_DAY:
+            raise ValidationError(
+                {
+                    "detail": _(
+                        "Heute ging schon mehrfach eine Abfrage an den Kader. Bitte die Abfrage "
+                        "ohne Nachricht anlegen oder morgen verschicken."
+                    )
+                }
+            )
         poll.sent_at = timezone.now()
         poll.save(update_fields=["sent_at"])
         later(poll, ASK)
@@ -331,6 +347,11 @@ def open_polls(membership_id: int) -> list[int]:
 def create_match(poll: AvailabilityPoll, user, data) -> Match:
     """Legt das Spiel zum gewählten Termin an, übernimmt die Antworten als Zu- und Absagen und
     schließt die Abfrage."""
+    # Gesperrt und frisch gelesen: Zwei gleichzeitige Aufrufe legen sonst zwei Spiele an
+    # (Sicherheitsprüfung 15.12.2026, N-3)
+    poll = AvailabilityPoll.objects.select_for_update().select_related("team").get(pk=poll.pk)
+    if poll.match_id is not None:
+        raise ValidationError({"option": _("Aus dieser Abfrage ist schon ein Spiel entstanden.")})
     try:
         option = poll.options.get(pk=int(data.get("option")))
     except (AvailabilityOption.DoesNotExist, TypeError, ValueError):
@@ -366,7 +387,11 @@ def can_remind(poll: AvailabilityPoll, now: datetime.datetime | None = None) -> 
     return last is None or last <= now - REMIND_EVERY
 
 
+@transaction.atomic
 def remind(poll: AvailabilityPoll, user) -> None:
+    # Gesperrt und frisch gelesen: Gleichzeitige Aufrufe bestehen sonst alle die Zwölf-Stunden-
+    # Grenze und erinnern mehrfach (Sicherheitsprüfung 15.12.2026, N-3)
+    poll = AvailabilityPoll.objects.select_for_update().get(pk=poll.pk)
     now = timezone.now()
     if not can_remind(poll, now):
         raise ValidationError(

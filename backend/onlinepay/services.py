@@ -282,12 +282,27 @@ def pay_info(invoice: Invoice) -> dict:
 
 def start(invoice: Invoice, user, return_url: str) -> OnlinePayment:
     """Bezahlvorgang über den offenen Betrag anlegen. Vorher werden offene Vorgänge der
-    Rechnung abgeglichen, damit nichts doppelt bezahlt wird."""
+    Rechnung abgeglichen, damit nichts doppelt bezahlt wird. Ein Vorgang, der beim Anbieter
+    noch offen ist und über denselben Betrag läuft, wird weiterverwendet.
+
+    Die Rechnung ist dabei gesperrt: Zwei gleichzeitige Aufrufe (zwei Geräte, Doppeltipp)
+    legten sonst zwei Bezahlseiten an (Sicherheitsprüfung 15.12.2026, I-3)."""
+    with transaction.atomic():
+        Invoice.objects.select_for_update().filter(pk=invoice.pk).first()
+        return _start(invoice, user, return_url)
+
+
+def _start(invoice: Invoice, user, return_url: str) -> OnlinePayment:
     for earlier in invoice.online_payments.filter(status=OnlinePayment.Status.OPEN):
         sync(earlier)
     invoice.refresh_from_db()
     if not can_pay(invoice):
         raise ValidationError(gettext("Diese Rechnung lässt sich gerade nicht online bezahlen."))
+    still_open = invoice.online_payments.filter(
+        status=OnlinePayment.Status.OPEN, amount=invoice.outstanding
+    ).first()
+    if still_open is not None and still_open.checkout_url:
+        return still_open
     cfg = ready_config(invoice.organization)
     provider = providers.get(cfg.provider, credentials(cfg))
     amount = invoice.outstanding

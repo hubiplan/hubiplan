@@ -80,3 +80,35 @@ def test_webseite_nur_wenn_oeffentlich_und_inaktive_fehlen(settings):
     org.is_active = False
     org.save(update_fields=["is_active"])
     assert liste() == []
+
+
+def test_plattform_schaltet_vereinssuche_ab(orgs):
+    """Sicherheitsprüfung 15.12.2026, N-4: Ohne den Schalter der Plattform nennt die
+    Vereinssuche keine Einheit, auch nicht über die Suche."""
+    from organizations.models import PlatformSettings
+
+    other = make_org("Bogenclub Beispieldorf", city="Beispieldorf")
+    make_website(other, public_key="k-bogen-aus", directory_listed=True)
+    resp = Client().get(PUBLIC)
+    assert resp.json()["enabled"] is True and len(resp.json()["clubs"]) == 1
+    settings = PlatformSettings.load()
+    settings.directory_enabled = False
+    settings.save()
+    for params in ({}, {"q": "Bogenclub"}, {"ort": "Beispieldorf"}):
+        resp = Client().get(PUBLIC, params)
+        assert resp.status_code == 200, resp.content
+        assert resp.json() == {"clubs": [], "enabled": False}
+
+
+def test_grenzen_der_offenen_suche(orgs):
+    """Sicherheitsprüfung 15.12.2026, N-4: höchstens fünf Suchwörter, Grenze je Adresse."""
+    from website import directory, directory_views
+
+    other = make_org("Bogenclub Beispieldorf", city="Beispieldorf")
+    make_website(other, public_key="k-bogen-grenze", directory_listed=True)
+    # das sechste Wort zählt nicht mehr
+    assert len(liste(q="Bogenclub Beispieldorf Bogenclub Bogenclub Bogenclub gibtesnicht")) == 1
+    assert liste(q="gibtesnicht") == []
+    assert directory.MAX_WORDS == 5
+    codes = {Client().get(PUBLIC).status_code for _n in range(directory_views.RATE[0] + 2)}
+    assert codes == {200, 429}

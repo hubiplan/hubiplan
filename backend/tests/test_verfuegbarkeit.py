@@ -12,7 +12,7 @@ from core.tenancy import rls_bypass, tenant_context
 from members.auskunft import Anfrage
 from portal.member_views import portal_summary
 from teams import auskunft, polls
-from teams.models import AvailabilityAnswer, AvailabilityPoll, MatchReply
+from teams.models import AvailabilityAnswer, AvailabilityPoll, Match, MatchReply
 from tests.vorrat.spiele import JSON, bald, ok, spiel  # noqa: F401 – Fixture
 
 pytestmark = pytest.mark.django_db
@@ -274,3 +274,72 @@ def test_aufraeumen_auskunft_loeschen(spiel):
     data = neue_abfrage(s)
     resp = s["wart"].delete(f"{s['url']}polls/{data['id']}/")
     assert resp.status_code == 204
+
+
+def test_spiel_aus_abfrage_nur_einmal(spiel):
+    """Sicherheitsprüfung 15.12.2026, N-3: aus einer Abfrage entsteht nur ein Spiel."""
+    s = spiel
+    data = neue_abfrage(s)
+    sa, so = (o["id"] for o in data["options"])
+    url = f"{s['url']}polls/{data['id']}/match/"
+    ok(s["wart"].post(url, {"option": sa, "opponent": "SV Beispieldorf"}, content_type=JSON))
+    resp = s["wart"].post(url, {"option": so, "opponent": "SV Beispieldorf"}, content_type=JSON)
+    assert resp.status_code == 400 and "option" in resp.json(), resp.content
+    with tenant_context(s["org"].pk):
+        assert Match.objects.filter(team=s["team"]).count() == 1
+
+
+def test_hoechstens_fuenf_abfragen_mit_nachricht_am_tag(spiel):
+    """Sicherheitsprüfung 15.12.2026, N-3: Der Kader bekommt nicht beliebig viele Nachrichten."""
+    s = spiel
+    for _n in range(polls.MAX_SENT_PER_DAY):
+        neue_abfrage(s)
+    url = f"{s['url']}{s['team'].pk}/polls/"
+    data = {"title": "Noch eine", "options": [{"starts_at": bald(days=12, hour=10)}]}
+    resp = s["wart"].post(url, data, content_type=JSON)
+    assert resp.status_code == 400 and "detail" in resp.json(), resp.content
+    # ohne Nachricht geht es weiter
+    out = ok(s["wart"].post(url, {**data, "notify": False}, content_type=JSON))
+    assert out["sent_at"] is None
+
+
+def test_trainer_vergangener_saison_aendert_nichts(spiel):
+    """Sicherheitsprüfung 15.12.2026, N-2: Wer in einer abgelaufenen Saison Trainer war, liest
+    dort weiter, ändert aber weder Abfragen noch Spiele."""
+    s = spiel
+    data = neue_abfrage(s)
+    sa = data["options"][0]["id"]
+    tr_api, tr_url, _a = s["trainerin_p"]
+    match = ok(
+        tr_api.post(
+            f"{tr_url}{s['team'].pk}/matches/",
+            {"starts_at": bald(days=5), "opponent": "SV Beispieldorf"},
+            content_type=JSON,
+        )
+    )
+    with tenant_context(s["org"].pk):
+        s["team"].season_end = timezone.localdate() - datetime.timedelta(days=1)
+        s["team"].save(update_fields=["season_end"])
+    # lesen geht weiter, ohne Verwaltungsrechte
+    assert ok(tr_api.get(f"{tr_url}matches/{match['id']}/"))["can_manage"] is False
+    assert ok(tr_api.get(f"{tr_url}polls/{data['id']}/"))["can_manage"] is False
+    for method, path, body in (
+        ("patch", f"matches/{match['id']}/", {"opponent": "Anders"}),
+        ("delete", f"matches/{match['id']}/", None),
+        ("put", f"matches/{match['id']}/result/", {"clear": True}),
+        ("put", f"matches/{match['id']}/squad/", {"squad": []}),
+        ("patch", f"polls/{data['id']}/", {"title": "Anders"}),
+        ("delete", f"polls/{data['id']}/", None),
+        ("post", f"polls/{data['id']}/remind/", {}),
+        ("post", f"polls/{data['id']}/match/", {"option": sa, "opponent": "X"}),
+        (
+            "post",
+            f"polls/{data['id']}/answers/",
+            {"membership": s["mia"].pk, "answers": {sa: "yes"}},
+        ),
+    ):
+        resp = getattr(tr_api, method)(f"{tr_url}{path}", body, content_type=JSON)
+        assert resp.status_code == 403, (method, path, resp.content)
+    with tenant_context(s["org"].pk):
+        assert Match.objects.filter(team=s["team"]).count() == 1
+        assert AvailabilityPoll.objects.filter(pk=data["id"]).exists()

@@ -137,7 +137,17 @@ class Base(APIView):
         return found
 
     def staff(self, match: Match) -> bool:
-        return not self.guardian and services.is_staff(match.team, self.membership.pk)
+        return self.leads(match.team)
+
+    def leads(self, team: Team) -> bool:
+        """Trainer, Co-Trainer oder Betreuer dieser Mannschaft, solange ihre Saison läuft oder
+        noch kommt: Wer es in einer vergangenen Saison war, liest dort weiter, ändert aber
+        nichts mehr (Sicherheitsprüfung 15.12.2026, N-2)."""
+        return (
+            not self.guardian
+            and team.season_end >= services.today()
+            and services.is_staff(team, self.membership.pk)
+        )
 
     def poll(self, pk) -> AvailabilityPoll:
         """Abfrage einer Mannschaft, in deren Kader das Mitglied steht."""
@@ -152,7 +162,7 @@ class Base(APIView):
         return found
 
     def poll_staff(self, poll: AvailabilityPoll) -> bool:
-        return not self.guardian and services.is_staff(poll.team, self.membership.pk)
+        return self.leads(poll.team)
 
     def poll_out(self, poll: AvailabilityPoll) -> dict:
         found = self.poll(poll.pk)

@@ -7,7 +7,12 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from core.ratelimit import TooMany, client_ip, too_many
+
 from . import directory
+
+# Abrufe je Adresse: höchstens so viele in diesem Zeitraum (Sekunden)
+RATE = (60, 60)
 
 
 class PublicDirectoryView(APIView):
@@ -24,9 +29,14 @@ class PublicDirectoryView(APIView):
         responses={200: dict},
     )
     def get(self, request):
+        limit = f"vereinssuche:{client_ip(request)}"
+        if too_many(limit, *RATE):
+            raise TooMany(limit, "aufrufe")
         params = request.query_params
-        clubs = directory.entries(params.get("q", ""), params.get("ort", ""))
-        response = Response({"clubs": clubs})
+        on = directory.enabled()
+        clubs = directory.entries(params.get("q", ""), params.get("ort", "")) if on else []
+        # enabled false: Die Plattform bietet keine Vereinssuche an (Plattform › Einstellungen)
+        response = Response({"clubs": clubs, "enabled": on})
         response["Cache-Control"] = "public, max-age=300"
         response["Access-Control-Allow-Origin"] = "*"
         response["Vary"] = "Host"

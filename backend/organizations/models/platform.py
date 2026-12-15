@@ -59,6 +59,10 @@ class PlatformSettings(models.Model):
     brand_icon = models.ImageField(
         "Symbol der Instanz", upload_to=brand_icon_path, blank=True, db_default=""
     )
+    # Vereinssuche der Instanz (/vereine, docs/vereinssuche.md). Aus: Die Seite und die offene
+    # Schnittstelle nennen keine Einheit mehr, auch wenn Einheiten sich eingetragen haben
+    # (Sicherheitsprüfung 15.12.2026, N-4)
+    directory_enabled = models.BooleanField("Vereinssuche anbieten", default=True, db_default=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

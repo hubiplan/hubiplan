@@ -12,13 +12,19 @@ export function DirectoryPage() {
   const [search, setSearch] = useState({ q: '', place: '' })
   const [clubs, setClubs] = useState<DirectoryClub[] | null>(null)
   const [unavailable, setUnavailable] = useState(false)
+  // Die Plattform kann die Vereinssuche abschalten (Plattform › Einstellungen)
+  const [off, setOff] = useState(false)
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let alive = true
     directoryApi
       .list(search.q, search.place)
-      .then((d) => alive && setClubs(d.clubs))
+      .then((d) => {
+        if (!alive) return
+        setOff(d.enabled === false)
+        setClubs(d.clubs)
+      })
       .catch(() => alive && setUnavailable(true))
     return () => {
       alive = false
@@ -68,7 +74,11 @@ export function DirectoryPage() {
         {!clubs && !unavailable && <Loading />}
         {clubs && clubs.length === 0 && (
           <p className="muted">
-            {filtered ? t('Nichts gefunden.') : t('Hier hat sich noch kein Verein eingetragen.')}
+            {off
+              ? t('Diese HUBIplan-Instanz bietet keine Vereinssuche an.')
+              : filtered
+                ? t('Nichts gefunden.')
+                : t('Hier hat sich noch kein Verein eingetragen.')}
           </p>
         )}
         {clubs && clubs.length > 0 && (

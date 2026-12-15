@@ -202,6 +202,14 @@ function SettingsForm({
         hint={t('0 heißt ohne Grenze. Gilt für Bilder der Webseite, nicht für Dokumente.')}
         onChange={(e) => form.set('website_image_quota_mb', Number(e.target.value))}
       />
+      <Checkbox
+        label={t('Vereinssuche anbieten')}
+        checked={form.values.directory_enabled ?? true}
+        onChange={(v) => form.set('directory_enabled', v)}
+        hint={t(
+          'Öffentliche Seite /vereine mit den Einheiten, die sich unter Webseite › Übersicht selbst eintragen. Ausgeschaltet nennt sie keine Einheit mehr.',
+        )}
+      />
       {settings.deletion_shorter_from && (
         <Alert kind="info">
           {t(

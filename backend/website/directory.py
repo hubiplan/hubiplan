@@ -5,6 +5,9 @@ Webseite einschalten (``Website.directory_listed``). Gezeigt wird, was ohnehin �
 soll: Name, Ort, ein kurzer Text, Angebote, die Webseite (wenn veröffentlicht) und der
 Online-Antrag (wenn eingeschaltet). Keine Personen, keine Kontaktdaten aus Mitgliedsakten.
 
+Die Plattform kann die Vereinssuche als Ganzes abschalten (``PlatformSettings.directory_enabled``);
+dann nennt sie keine Einheit mehr.
+
 Eine zentrale Stelle gibt es nicht: Jede Instanz hat ihre eigene Liste. Die Schnittstelle ist
 offen lesbar (auch von fremden Seiten), damit Verbände oder Portale mehrere Instanzen
 zusammenführen können.
@@ -16,12 +19,20 @@ from django.db.models import Q
 
 from admission.prospects import join_url
 from core.tenancy import rls_bypass
+from organizations.models import PlatformSettings
 
 from .models import Website
 from .options import site_url
 
 MAX_ENTRIES = 300
 MAX_OFFERS = 12
+# Höchstens so viele Suchwörter (jedes sucht in vier Feldern; Sicherheitsprüfung 15.12.2026, N-4)
+MAX_WORDS = 5
+
+
+def enabled() -> bool:
+    """Bietet die Plattform die Vereinssuche an (Plattform › Einstellungen)?"""
+    return PlatformSettings.load().directory_enabled
 
 
 def offers_of(text: str) -> list[str]:
@@ -61,7 +72,7 @@ def entries(query: str = "", place: str = "") -> list[dict]:
             .select_related("organization")
             .prefetch_related("domains")
         )
-        for word in query.split():
+        for word in query.split()[:MAX_WORDS]:
             rows = rows.filter(
                 Q(organization__name__icontains=word)
                 | Q(directory_text__icontains=word)
