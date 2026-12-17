@@ -29,9 +29,10 @@ export function NoAccessPage({
   usePageTitle(embedded ? null : t('Kein Zugriff'))
   const Heading = embedded ? 'h2' : 'h1'
   const { active, activeDept, activePortal, orgs, departments, select, refresh } = useOrg()
-  // Recht ruht (Zwei-Faktor-Anmeldung fehlt) oder fehlt ganz? (UI-/UX-Audit 17.12. W-02)
+  // Ruhende Rechte zeigt PausedPage genau (S4); dieser Hinweis bleibt für ältere Server
+  // ohne Angabe ruhender Rechte (UI-/UX-Audit 17.12. W-02)
   const user = useAuthOptional()?.user
-  const mfaPaused = reason === 'right' && !!user?.mfa_required_by
+  const mfaPaused = reason === 'right' && !!user?.mfa_required_by && !active?.paused_permissions
   // Wie beim Wechsel oben rechts: Die Ansicht als Rolle gilt nur in ihrer Einheit
   // (Sicherheitsprüfung 13.12.2026, L-11)
   const switchTo = async (key: string) => {
@@ -170,6 +171,37 @@ export function AppPairNoticePage() {
           'Der Code gilt nur kurz und nur einmal. Falls er abgelaufen ist, erzeugst du unter „Mein Konto“ einen neuen.',
         )}
       </p>
+    </section>
+  )
+}
+
+/**
+ * Die Seite braucht ein Recht, das nur ruht, weil die Zwei-Faktor-Anmeldung fehlt (UI-/UX-Audit
+ * 17.12. S4): Grund und Weg statt „Kein Zugriff“.
+ */
+export function PausedPage() {
+  usePageTitle(t('Ruht bis zur Zwei-Faktor-Anmeldung'))
+  const user = useAuthOptional()?.user
+  return (
+    <section className="card" data-testid="recht-ruht-seite">
+      <h1>{t('Ruht bis zur Zwei-Faktor-Anmeldung')}</h1>
+      <p>
+        {user?.mfa_overdue
+          ? t(
+              'Diese Funktion ruht, weil die Frist für die Zwei-Faktor-Anmeldung abgelaufen ist. Sobald du sie eingerichtet hast, gilt dein Recht sofort wieder.',
+            )
+          : t(
+              'Diese Funktion ruht, bis du die Zwei-Faktor-Anmeldung eingerichtet hast. Sie schützt den Verein, falls ein Passwort in falsche Hände gerät. Das Einrichten dauert etwa zwei Minuten; danach gilt dein Recht sofort.',
+            )}
+      </p>
+      <div className="button-row">
+        <Link to="/mein-konto/anmeldung#zwei-faktor" className="button button-primary">
+          {t('Zwei-Faktor-Anmeldung einrichten')}
+        </Link>
+        <Link to="/" className="button">
+          {t('Zur Startseite')}
+        </Link>
+      </div>
     </section>
   )
 }

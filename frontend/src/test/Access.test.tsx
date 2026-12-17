@@ -96,7 +96,9 @@ describe('Anmeldelink', () => {
     const button = await screen.findByRole('button', { name: 'Jetzt anmelden' })
     expect(calls.some((c) => c.key === 'POST /api/public/login-link/abc/')).toBe(false)
     await userEvent.setup().click(button)
-    expect(await screen.findByRole('heading', { name: 'Hallo Erika' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { name: /^Guten (Morgen|Tag|Abend), Erika$/ }),
+    ).toBeInTheDocument()
   })
 
   it('meldet einen ungültigen Link', async () => {

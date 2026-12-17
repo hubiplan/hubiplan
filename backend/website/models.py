@@ -149,9 +149,10 @@ def is_link_key(key) -> bool:
 
 # Eigene Namen der Bausteine (Ralf 2026-11-01): erscheinen im Menü und als Überschrift
 # auf der Webseite; leer = Standardname. Umbenennbar sind die Bausteine (ohne „social“),
-# die Überschrift „Geschichte“ und die Ehrungen. Würden und Textseiten tragen ihren
+# die Überschriften „Verein“ und „Geschichte“ und die Ehrungen. Würden und Textseiten tragen ihren
 # Namen schon selbst.
 RENAMABLE_BLOCKS = tuple(k for k in BLOCKS if k not in ("social", "search")) + (
+    "group:club",
     "group:history",
     "honorary",
 )
@@ -335,8 +336,12 @@ class Website(models.Model):
     block_names = models.JSONField("Eigene Namen der Bausteine", default=dict, blank=True)
     # Adressen der Links nach außen im Menü: ``link:<Nummer>`` → https://…
     menu_links = models.JSONField("Links im Menü", default=dict, db_default={}, blank=True)
-    # Ein Hauptpunkt des Menüs als Knopf hervorgehoben (z. B. „Mitglied werden“), leer = keiner
-    menu_button = models.CharField("Menüpunkt als Knopf", max_length=40, blank=True, db_default="")
+    # Ein Hauptpunkt des Menüs als Knopf hervorgehoben (z. B. „Mitglied werden“), leer = keiner.
+    # Neue Webseiten heben „Mitglied werden“ hervor (UI-/UX-Audit 17.12.2026, V-02); bestehende
+    # behalten ihre Wahl (Datenbank-Vorgabe leer).
+    menu_button = models.CharField(
+        "Menüpunkt als Knopf", max_length=40, blank=True, default="join", db_default=""
+    )
     # Platz von Hauptpunkten (Webseite #75): Schlüssel → "footer" (nur im Fuß) oder "both"
     # (Hauptmenü und Fuß); fehlt = nur im Hauptmenü (website/menu.py PLACES)
     menu_places = models.JSONField("Platz der Menüpunkte", default=dict, db_default={}, blank=True)

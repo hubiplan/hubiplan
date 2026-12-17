@@ -9,6 +9,7 @@ import { PageHeader } from '../components/PageHeader.tsx'
 import { modules } from '../modules.tsx'
 import { areaOf, arrangedAreas } from '../menuLayout.ts'
 import { useOrg } from '../org/OrgContext.tsx'
+import { moduleShown } from '../org/paused.ts'
 import { t } from '../i18n/index.ts'
 
 const covers = (parent: string, path: string) => path === parent || path.startsWith(`${parent}/`)
@@ -24,7 +25,7 @@ export function AreaOverviewPage() {
   const layout = active?.menu_layout ?? activeDept?.menu_layout ?? null
   const area = arrangedAreas(layout).find((a) => a.id === areaId)
   const ws = { dept: activeDept, portal: activePortal }
-  const items = modules.filter((m) => areaOf(layout, m) === areaId && m.visible(active, ws))
+  const items = modules.filter((m) => areaOf(layout, m) === areaId && moduleShown(m, active, ws))
   if (!area || items.length === 0 || activePortal) return <Navigate to="/" replace />
   const paths = items.flatMap((m) => [m.path, ...(m.also ?? [])])
   // Offene Einträge dem Menüpunkt zuordnen, dessen Pfad am tiefsten passt

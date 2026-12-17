@@ -14,7 +14,8 @@ import {
   VerbundFinishPage,
   VerbundStartPage,
 } from './pages/VerbundLoginPages.tsx'
-import { AppPairNoticePage, NoAccessPage, NotFoundPage } from './pages/NoticePages.tsx'
+import { AppPairNoticePage, NoAccessPage, NotFoundPage, PausedPage } from './pages/NoticePages.tsx'
+import { rightPaused } from './org/paused.ts'
 import {
   EmailConfirmPage,
   LoginLinkRedeemPage,
@@ -412,7 +413,11 @@ function RequireOrg({
   }
   if (!active) return <NoAccessPage reason="workspace" need={need} />
   if (module && !active.modules.includes(module)) return <NoAccessPage reason="right" need={need} />
-  if (needed && !needed.some((p) => can(p))) return <NoAccessPage reason="right" need={need} />
+  if (needed && !needed.some((p) => can(p))) {
+    // Recht ruht nur bis zur Zwei-Faktor-Anmeldung (UI-/UX-Audit 17.12. S4)
+    if (rightPaused(active, needed)) return <PausedPage />
+    return <NoAccessPage reason="right" need={need} />
+  }
   return <>{children}</>
 }
 

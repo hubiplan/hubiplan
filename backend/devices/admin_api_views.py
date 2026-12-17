@@ -32,6 +32,7 @@ from .admin_api import (
     AdminScopedMixin,
     UnlockSerializer,
     admin_departments,
+    admin_rights_paused,
     admin_state,
     admin_units,
     has_totp,
@@ -56,6 +57,9 @@ class AdminOverviewView(APIView):
                 # B4: neu, ältere Apps lesen das Feld nicht
                 "departments": admin_departments(request.user),
                 "two_factor": has_totp(request.user),
+                # Neu: Verwaltungsrechte ruhen, bis der zweite Faktor eingerichtet ist (S4);
+                # ältere Apps lesen das Feld nicht
+                "rights_paused": admin_rights_paused(request.user),
                 # Freischalten mit Passkey möglich (Passkey für diese Adresse); neu, ältere
                 # Apps lesen das Feld nicht
                 "passkey": usable_here(request.user, request._request),

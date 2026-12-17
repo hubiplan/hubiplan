@@ -32,7 +32,7 @@ from access.catalog import (
     RESULTS_EDIT,
 )
 from access.modules import active_modules, module_on
-from access.permissions import organizations_for
+from access.permissions import organizations_for, paused_permissions
 from audit.log import current_via
 from core import change_context as tracking
 from core.ratelimit import TooMany, too_many
@@ -108,6 +108,17 @@ def admin_units(user) -> list[dict]:
                 }
             )
     return sorted(units, key=lambda u: u["name"].lower())
+
+
+def admin_rights_paused(user) -> bool:
+    """Ruhen Verwaltungsrechte, weil der zweite Faktor fehlt (UI-/UX-Audit 17.12. S4)? Dann
+    nennt die App diesen Grund, statt „nicht verfügbar“ zu melden."""
+    if getattr(user, "mfa_required_by", None) is None:
+        return False
+    return any(
+        paused_permissions(user, org, perms) & set(ADMIN_PERMISSIONS)
+        for org, perms in organizations_for(user)
+    )
 
 
 def admin_departments(user) -> list[dict]:

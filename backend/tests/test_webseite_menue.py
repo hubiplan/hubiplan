@@ -97,11 +97,15 @@ class TestVerwaltung:
         url = f"/api/orgs/{orgs['a'].pk}/website/"
         data = c.get(url).json()
         keys = [i["key"] for i in data["website"]["menu_items"]]
-        # „Mitglieder“ (Listen, Gedenken) steht ausgeschaltet nach dem Vorstand
-        assert keys[:4] == ["posts", "events", "board", "members"]
+        # „Verein“ fasst Vorstand, Untereinheiten und Dokumente zusammen (UI-/UX-Audit 17.12.
+        # V-02); „Mitglieder“ (Listen, Gedenken) steht ausgeschaltet nach dem Vorstand
+        assert keys[:5] == ["posts", "events", "group:club", "board", "members"]
         assert keys.index("units") > keys.index("members")
         assert f"page:{p.pk}" in keys and "social" not in keys
-        assert [n["key"] for n in data["website"]["menu"]][:3] == ["posts", "events", "board"]
+        menu_tree = data["website"]["menu"]
+        assert [n["key"] for n in menu_tree][:3] == ["posts", "events", "group:club"]
+        club = next(n for n in menu_tree if n["key"] == "group:club")
+        assert [c["key"] for c in club["children"]] == ["board", "units", "statutes"]
         # Kontakt nach vorn, Vorstand und Textseite unter Termine
         new = [
             {"key": "contact"},

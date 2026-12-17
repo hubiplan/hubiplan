@@ -9,7 +9,7 @@ Punkte kommen an ihren Standardplatz.
 Schlüssel: die Bausteine aus ``BLOCKS`` (ohne „social“), ``page:<id>`` für eigene
 Textseiten, ``dignity:<id>`` und ``honorary`` für die Unterpunkte von „Würdenträger“
 (einzeln ausschaltbar über ``blocks`` mit demselben Schlüssel) und ``group:history``
-für die Überschrift „Geschichte“, ``members`` mit ``membertype:<id>`` je Mitgliedsart
+für die Überschriften „Verein“ und „Geschichte“, ``members`` mit ``membertype:<id>`` je Mitgliedsart
 und ``memorial`` (Ralf 05.11.) sowie ``heading:<n>`` für frei benannte Überschriften
 (Name in ``Website.block_names``) und ``link:<n>`` für Links nach außen (Name in
 ``block_names``, Adresse in ``Website.menu_links``, Ralf 10.11.). Ein Hauptpunkt kann als
@@ -28,7 +28,12 @@ NOT_IN_MENU = {"social", "search"}
 # Platz eines Hauptpunkts außer dem Hauptmenü (Webseite #75): nur im Fuß, Hauptmenü und Fuß
 PLACES = ("footer", "both")
 # Überschriften ohne eigene Seite: Schlüssel → (Bezeichnung, Standard-Unterpunkte)
-HEADINGS = {"group:history": ("Geschichte", ("history", "offices"))}
+# „Verein“ fasst Vorstand, Untereinheiten und Dokumente zusammen, damit das Vorgabemenü in eine
+# Zeile passt (UI-/UX-Audit 17.12.2026, V-02); gespeicherte Anordnungen bleiben, wie sie sind.
+HEADINGS = {
+    "group:club": ("Verein", ("board", "units", "statutes")),
+    "group:history": ("Geschichte", ("history", "offices")),
+}
 # Textseite „Geschichte“ ist der Baustein „history“, kein eigener Menüpunkt
 HISTORY_SLUG = "geschichte"
 # Textseite „In Gedenken“ ist die Einleitung des Bausteins „memorial“ (Ralf 05.11.)

@@ -2,6 +2,7 @@
 import type { PlanStatus } from '../../api/helpers.ts'
 import { locale, t } from '../../i18n/index.ts'
 import './helpers.css'
+import { shortDay } from '../../components/calendar/time.ts'
 
 export const ZONE = 'Europe/Berlin'
 
@@ -12,12 +13,7 @@ export function statusLabel(status: PlanStatus) {
 }
 
 export function dayText(value: string) {
-  return new Date(value).toLocaleDateString(locale(), {
-    timeZone: ZONE,
-    weekday: 'short',
-    day: '2-digit',
-    month: '2-digit',
-  })
+  return shortDay(value)
 }
 
 export function timeText(value: string) {

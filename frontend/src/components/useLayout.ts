@@ -15,6 +15,7 @@ import { calendarBase } from '../api/events.ts'
 import { leaveTo, ssoApi } from '../api/peering.ts'
 import type { SsoAccount } from '../api/peering.ts'
 import { useOrg } from '../org/OrgContext.tsx'
+import { modulePaused, moduleShown } from '../org/paused.ts'
 import { usePlatform } from '../theme/platform.ts'
 import { useUndo } from './undo.ts'
 import { alertDialog } from './dialog.ts'
@@ -340,7 +341,9 @@ export function useLayout() {
   const portalInPicker = portal.filter((p) => activeKey === `p:${p.id}`)
 
   const ws = { dept: activeDept, portal: activePortal }
-  const visible = modules.filter((m) => m.visible(active, ws))
+  // Menüpunkte mit ruhenden Rechten bleiben sichtbar und tragen „ruht“ (UI-/UX-Audit 17.12. S4)
+  const visible = modules.filter((m) => moduleShown(m, active, ws))
+  const pausedIds = new Set(visible.filter((m) => modulePaused(m, active, ws)).map((m) => m.id))
   const visiblePaths = visible.map((m) => m.path).join(' ')
   useEffect(() => {
     shownAreas.current = new Set(visiblePaths.split(' '))
@@ -535,6 +538,7 @@ export function useLayout() {
     portalInPicker,
     ws,
     visible,
+    pausedIds,
     bottomNav,
     menuLayout,
     nestedOf,

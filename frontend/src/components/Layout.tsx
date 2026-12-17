@@ -59,6 +59,7 @@ export function Layout() {
     personal,
     portalInPicker,
     ws,
+    pausedIds,
     bottomNav,
     areas,
     inModule,
@@ -344,6 +345,7 @@ export function Layout() {
                                   >
                                     {m.icon}
                                     <span>{moduleLabel(m)}</span>
+                                    {pausedIds.has(m.id) && <PausedMark />}
                                   </NavLink>
                                   {inModule(m) && (
                                     <SubNavList
@@ -500,6 +502,7 @@ export function Layout() {
                                     onClick={choseInNav}
                                   >
                                     <span>{moduleLabel(m)}</span>
+                                    {pausedIds.has(m.id) && <PausedMark />}
                                   </NavLink>
                                   {inModule(m) && (
                                     <SubNavList
@@ -659,5 +662,14 @@ function MfaNotice({ by, overdue }: { by: string; overdue: boolean }) {
         </p>
       </details>
     </div>
+  )
+}
+
+/** Kennzeichen „ruht“ an Menüpunkten, deren Recht bis zur Zwei-Faktor-Anmeldung ruht (S4). */
+function PausedMark() {
+  return (
+    <span className="nav-paused" title={t('Ruht bis zur Zwei-Faktor-Anmeldung')}>
+      {t('ruht')}
+    </span>
   )
 }

@@ -49,3 +49,38 @@ def test_mit_zweitem_faktor_ruht_nichts(orgs, api):
     summary = _summary(api, board, club)
     assert CIRCULARS_EDIT in summary["permissions"]
     assert summary["paused_permissions"] == []
+
+
+def test_nach_der_frist_ruhen_alle_eigenen_rechte(orgs, api):
+    """S4: Nach Ablauf der Frist meldet der Server alle eigenen Rechte als ruhend."""
+    import datetime
+
+    from django.utils import timezone
+
+    club = orgs["a"]
+    board = make_user("frist-abgelaufen@example.org")
+    give_role(board, club)
+    User.objects.filter(pk=board.pk).update(
+        mfa_required_by=timezone.now() - datetime.timedelta(days=1)
+    )
+    board = User.objects.get(pk=board.pk)
+    summary = _summary(api, board, club)
+    assert summary["permissions"] == []
+    assert {CIRCULARS_EDIT, "members.view", "events.edit"} <= set(summary["paused_permissions"])
+
+
+def test_app_meldet_ruhende_verwaltung(orgs):
+    """S4: Die App erfährt, dass Verwaltungsrechte nur ruhen, und nennt den Grund."""
+    from devices.admin_api import admin_rights_paused
+
+    club = orgs["a"]
+    board = make_user("app-frist@example.org")
+    give_role(board, club)
+    # Frist beginnt mit dem ersten Abruf der Rechte
+    from access.permissions import permissions_in
+
+    permissions_in(board, club)
+    board = User.objects.get(pk=board.pk)
+    assert admin_rights_paused(board) is True
+    helper = make_user("app-ohne-rechte@example.org")
+    assert admin_rights_paused(helper) is False

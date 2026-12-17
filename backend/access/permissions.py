@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from accounts.mfa_policy import IMMEDIATE_PERMISSIONS, gate, has_mfa, overdue
 from organizations.models import Organization
 
 from .catalog import (
@@ -38,7 +39,6 @@ def own_permissions_in(user, org: Organization) -> set[str]:
         return set()
     if org.is_remote:
         return set()  # Platzhalter einer Einheit auf einer anderen Instanz: hier arbeitet niemand
-    from accounts.mfa_policy import gate
 
     platform = org.type == Organization.Type.PLATFORM
     return gate(user, _ungated(user, org), platform=platform)
@@ -58,10 +58,29 @@ def _ungated(user, org: Organization) -> set[str]:
 
 def ungated_permissions(user, org: Organization) -> set[str]:
     """Eigene Rechte ohne Sperre durch den zweiten Faktor (nur zum Anzeigen ruhender Rechte,
-    ``access.views.paused_permissions``; für Prüfungen gilt ``permissions_in``)."""
+    ``paused_permissions``; für Prüfungen gilt ``permissions_in``)."""
     if not user.is_authenticated or not org.is_active or org.is_remote:
         return set()
     return _ungated(user, org)
+
+
+def paused_permissions(user, org: Organization, perms: set[str]) -> set[str]:
+    """Rechte, die nur ruhen, weil der zweite Faktor fehlt (UI-/UX-Audit 17.12. W-02, S4).
+
+    In der Frist ruhen die folgenreichsten Rechte (``IMMEDIATE_PERMISSIONS``), nach Ablauf der
+    Frist alle. Die Oberfläche zeigt die betroffenen Funktionen weiter an, kennzeichnet sie
+    als „ruht“ und führt zur Einrichtung, statt sie still verschwinden zu lassen.
+    ``perms``: die wirksamen Rechte (``permissions_in``)."""
+    if (
+        getattr(user, "mfa_required_by", None) is None
+        or org.type == Organization.Type.PLATFORM
+        or has_mfa(user)
+    ):
+        return set()
+    ungated = ungated_permissions(user, org)
+    if overdue(user):
+        return ungated - perms
+    return (ungated & IMMEDIATE_PERMISSIONS) - perms
 
 
 def allowed_codes(org_type: str) -> set[str]:

@@ -91,6 +91,17 @@ export function monthGrid(month: string): string[] {
   return days
 }
 
+/**
+ * Kurzdatum mit Wochentag ohne Punkt: „So 27.12.“ (englisch „Sun 27/12“), ein Format für die
+ * ganze Oberfläche (UI-/UX-Audit 17.12. X-02). `value`: Tag (2026-12-27) oder Zeitpunkt, der in
+ * Berliner Zeit gelesen wird.
+ */
+export function shortDay(value: string): string {
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : berlin(value).date
+  const [, m, d] = date.split('-')
+  return `${WEEKDAYS[weekday(date)]} ${lang() === 'en' ? `${d}/${m}` : `${d}.${m}.`}`
+}
+
 export function formatDay(date: string, withWeekday = true): string {
   const [y, m, d] = date.split('-')
   // W-12: auf Englisch wie überall britisch (31/10/2026)

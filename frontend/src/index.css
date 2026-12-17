@@ -1083,6 +1083,19 @@ body:has(.app-shell) {
   font-weight: 500;
 }
 
+/* Recht ruht bis zur Zwei-Faktor-Anmeldung (UI-/UX-Audit 17.12. S4): Menüpunkt bleibt sichtbar */
+.nav-paused {
+  margin-left: auto;
+  padding: 0 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
 .sidebar-link:hover,
 .sidebar-link.active {
   background: var(--sidebar-active-bg);
