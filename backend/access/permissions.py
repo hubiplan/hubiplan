@@ -41,14 +41,39 @@ def own_permissions_in(user, org: Organization) -> set[str]:
     from accounts.mfa_policy import gate
 
     platform = org.type == Organization.Type.PLATFORM
-    if user.is_superuser and platform:
-        return gate(user, allowed_codes(org.type), platform=True)
+    return gate(user, _ungated(user, org), platform=platform)
+
+
+def _ungated(user, org: Organization) -> set[str]:
+    """Eigene Rechte vor der Sperre durch den zweiten Faktor."""
+    if user.is_superuser and org.type == Organization.Type.PLATFORM:
+        return allowed_codes(org.type)
     if org.type == Organization.Type.UNIT and not _workspace_open(org):
         return set()
     perms = _assigned(user, org)
     if org.type == Organization.Type.UNIT:
         perms |= inherited_permissions(user, org)
-    return gate(user, perms & effective(enabled_codes_for(org)), platform=platform)
+    return perms & effective(enabled_codes_for(org))
+
+
+def paused_permissions(user, org: Organization, perms: set[str]) -> set[str]:
+    """Rechte, die in der Frist für den zweiten Faktor ruhen (UI-/UX-Audit 17.12. W-02).
+
+    Die Oberfläche zeigt damit Rundschreiben, Exporte und Buchen weiter an und nennt den
+    Grund, statt den Menüpunkt still verschwinden zu lassen. Nach Ablauf der Frist ruhen alle
+    Rechte; das zeigt die Oberfläche über ``mfa_overdue``."""
+    from accounts.mfa_policy import IMMEDIATE_PERMISSIONS, has_mfa
+
+    if (
+        not getattr(user, "pk", None)
+        or getattr(user, "mfa_required_by", None) is None
+        or org.type == Organization.Type.PLATFORM
+        or org.is_remote
+        or not org.is_active
+        or has_mfa(user)
+    ):
+        return set()
+    return (_ungated(user, org) & IMMEDIATE_PERMISSIONS) - perms
 
 
 def allowed_codes(org_type: str) -> set[str]:

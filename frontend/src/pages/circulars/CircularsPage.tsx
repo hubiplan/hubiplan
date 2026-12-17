@@ -18,7 +18,8 @@ import { PageHeader } from '../../components/PageHeader.tsx'
 import { LetterheadPage } from '../LetterheadPage.tsx'
 import { useOrg } from '../../org/OrgContext.tsx'
 import { useTerms } from '../../org/terms.ts'
-import { canWriteCirculars, receivesCirculars } from './access.ts'
+import { canWriteCirculars, circularsPaused, receivesCirculars } from './access.ts'
+import { MfaCircularsNotice } from '../../components/MfaBookingNotice.tsx'
 import { t } from '../../i18n/index.ts'
 import { NoAccessPage } from '../NoticePages.tsx'
 
@@ -43,6 +44,15 @@ export function CircularsPage() {
     base = circularBase.dept(activeDept.id)
     write = true
   }
+  const paused = circularsPaused(active)
+  // Verfassen ruht in der Frist für die Zwei-Faktor-Anmeldung: Grund nennen (W-02)
+  if (paused && !receive)
+    return (
+      <section>
+        <PageHeader />
+        <MfaCircularsNotice />
+      </section>
+    )
   // Keine stille Umleitung auf die Startseite (UX-Audit 16.11. VW-35)
   if (!base || (!write && !receive))
     return <NoAccessPage reason={active || activeDept ? 'right' : 'workspace'} />
@@ -59,6 +69,7 @@ export function CircularsPage() {
   return (
     <section>
       <PageHeader />
+      {paused && <MfaCircularsNotice />}
       {tabs.length > 1 && <Tabs items={tabs} />}
       <Routes>
         {receive ? (

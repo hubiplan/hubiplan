@@ -1,6 +1,6 @@
 ---
 key: page.finance_categories
-titel: Finance › Set up › Categories
+titel: Finance › Setup › Categories
 modul: finance
 rechte: [finance.edit]
 routen: [/finanzen/einrichtung/kategorien]

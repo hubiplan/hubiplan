@@ -1,6 +1,6 @@
 ---
 key: page.finance_rates
-titel: Finanzen › Einrichten › Beitragssätze
+titel: Finanzen › Einrichtung › Beitragssätze
 modul: billing
 rechte: [billing.edit]
 routen: [/finanzen/einrichtung/beitraege]

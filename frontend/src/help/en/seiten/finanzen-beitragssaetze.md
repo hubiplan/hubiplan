@@ -1,6 +1,6 @@
 ---
 key: page.finance_rates
-titel: Finance › Set up › Fee rates
+titel: Finance › Setup › Fee rates
 modul: billing
 rechte: [billing.edit]
 routen: [/finanzen/einrichtung/beitraege]

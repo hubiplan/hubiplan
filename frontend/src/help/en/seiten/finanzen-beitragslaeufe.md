@@ -13,6 +13,6 @@ Good to know: an honour with a fixed fee never makes the fee higher; if the norm
 
 ## In detail
 
-Whoever joins or leaves during the period pays, depending on the setting under Finance › Set up › Fee rates › Billing and invoice, the full fee or pro rata per started month, quarter or half-year, counted from the start of the financial year; the invoice shows the share, e.g. “pro rata 1/2 half-years”. With monthly instalments HUBIplan puts remaining cents on the first instalments, so the total can differ by a few cents from a pro-rata annual invoice. A run can only be deleted while it contains drafts only; finalised invoices are also protected against deletion in the database.
+Whoever joins or leaves during the period pays, depending on the setting under Finance › Setup › Fee rates › Billing and invoice, the full fee or pro rata per started month, quarter or half-year, counted from the start of the financial year; the invoice shows the share, e.g. “pro rata 1/2 half-years”. With monthly instalments HUBIplan puts remaining cents on the first instalments, so the total can differ by a few cents from a pro-rata annual invoice. A run can only be deleted while it contains drafts only; finalised invoices are also protected against deletion in the database.
 
 Members with **Fee via the household** and a payer do not get their own invoice in the run; they appear together on one invoice to the payer of the household or company, with the family or company fee as a separate line. The preview lists these invoices with the reduction.

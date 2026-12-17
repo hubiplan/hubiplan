@@ -16,6 +16,7 @@ import {
   DARK_BG,
   DARK_SURFACE,
   linkColorDark,
+  DARK_NOTICE_BGS,
   themeVars,
 } from '../theme/theme.ts'
 import { AppearanceCard } from '../pages/settings/AppearanceCard.tsx'
@@ -117,6 +118,17 @@ describe('X-02 Farben gegen dunklen Grund', () => {
     const link = linkColorDark(primary)
     expect(contrastRatio(link, DARK_BG)).toBeGreaterThanOrEqual(4.5)
     expect(contrastRatio(link, DARK_SURFACE)).toBeGreaterThanOrEqual(4.5)
+  })
+
+  // UI-/UX-Audit 17.12. W-06: „Jetzt einrichten“ im Hinweiskasten lag bei 4,38 : 1
+  it.each([...ALLE, '#14365d'])('%s: Links 4,5 : 1 in Hinweiskästen', (primary) => {
+    const link = linkColorDark(primary)
+    for (const bg of DARK_NOTICE_BGS) expect(contrastRatio(link, bg)).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('Hinweiskästen in theme.css sind die geprüften Flächen', () => {
+    for (const name of ['info', 'success', 'warning', 'error'])
+      expect(DARK_NOTICE_BGS).toContain(darkToken(`--color-${name}-bg`))
   })
 
   it.each(ALLE)('%s: Aktionsknöpfe heben sich ab, Schrift bleibt lesbar', (primary) => {

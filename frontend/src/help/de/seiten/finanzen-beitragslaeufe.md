@@ -9,7 +9,7 @@ stichworte: [Beitragslauf, Jahresbeitrag, Sollstellung]
 
 Ein Beitragslauf erstellt für alle Mitglieder eines Zeitraums die Beitragsrechnungen nach den Beitragssätzen. Vor dem Lauf zeigt eine Vorschau Summen und eine Prüfliste; erst mit deiner Bestätigung entstehen die Rechnungen.
 
-Gut zu wissen: Eine Ehrung mit festem Beitrag verteuert nie; liegt der normale Beitrag darunter, gilt er. Gehört ein Mitglied, das nicht selbst zahlt, zu mehreren Untereinheiten, geht die Rechnung an die mit dem frühesten Beginn; die Prüfliste nennt die Anzahl. Wer im laufenden Zeitraum eintritt oder austritt, zahlt je nach Einstellung unter Finanzen › Einrichten › Beitragssätze › Abrechnung und Rechnung den vollen Beitrag oder anteilig je angefangenem Monat, Quartal oder Halbjahr, gezählt ab Beginn des Geschäftsjahres; die Rechnung nennt den Anteil, z. B. „anteilig 1/2 Halbjahre“.
+Gut zu wissen: Eine Ehrung mit festem Beitrag verteuert nie; liegt der normale Beitrag darunter, gilt er. Gehört ein Mitglied, das nicht selbst zahlt, zu mehreren Untereinheiten, geht die Rechnung an die mit dem frühesten Beginn; die Prüfliste nennt die Anzahl. Wer im laufenden Zeitraum eintritt oder austritt, zahlt je nach Einstellung unter Finanzen › Einrichtung › Beitragssätze › Abrechnung und Rechnung den vollen Beitrag oder anteilig je angefangenem Monat, Quartal oder Halbjahr, gezählt ab Beginn des Geschäftsjahres; die Rechnung nennt den Anteil, z. B. „anteilig 1/2 Halbjahre“.
 
 ## Im Einzelnen
 

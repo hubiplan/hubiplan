@@ -39,6 +39,7 @@ from .permissions import (
     inherited_permissions,
     organizations_for,
     own_permissions_in,
+    paused_permissions,
     permissions_in,
 )
 from .serializers import AssignmentSerializer, RoleSerializer
@@ -587,6 +588,12 @@ def my_organizations(request: Request) -> Response:
     result = []
     for org, perms in entries:
         summary = organization_summary(org, perms)
+        # Ruhende Rechte nur für eigene Rechte, nicht während der Ansicht als Rolle
+        summary["paused_permissions"] = (
+            []
+            if current and current.org_id == org.pk
+            else sorted(paused_permissions(request.user, org, perms))
+        )
         own = perms
         active = None
         if current and current.org_id == org.pk:

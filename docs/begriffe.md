@@ -8,7 +8,12 @@ für dieselbe Sache. Die englischen Entsprechungen stehen in [glossar-en.md](glo
 - **Menüpunkt = Überschrift.** Ein Unterpunkt im Menü heißt genauso wie die
   Überschrift der Seite. Die Überschrift nennt die Unterseite, darüber steht der Pfad aus dem
   Menü (`PageHeader` in `frontend/src/components/PageHeader.tsx`); der Browser-Tab heißt
-  „Unterseite · Bereich“.
+  „Unterseite · Bereich“. Steht ein Menüpunkt nicht selbst im Menü, sondern nur seine
+  Unterpunkte (Mitglieder, Finanzen), nennt der Unterpunkt mit demselben Pfad die Seite
+  („Mitgliederliste“). Ausnahme „Übersicht“: Sie ist die Seite des Bereichs und trägt dessen Namen.
+  Reiter im Inhalt sind Unterseiten: Die Überschrift nennt den Reiter, der Menüpunkt steht
+  darüber im Pfad. `frontend/src/test/UiUxAudit1217.test.ts` und `SeitenkopfRundgang.test.tsx`
+  prüfen das.
 - **Menüpfade in Texten** schreiben wir als „Bereich › Punkt“ mit den Wörtern aus dem Menü.
   `frontend/src/test/Hilfe.test.tsx` prüft das für die Hilfe.
 - **Eigene Bezeichnungen des Vereins** (z. B. Korps, Zug, Sparte) ersetzen „Untereinheit“ überall.

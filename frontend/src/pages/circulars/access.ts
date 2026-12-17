@@ -9,6 +9,16 @@ export function canWriteCirculars(org: OrgSummary | null): boolean {
   return org.type === 'federation' || org.type === 'club'
 }
 
+/**
+ * Rundschreiben verfassen ruht, bis die Zwei-Faktor-Anmeldung eingerichtet ist (UI-/UX-Audit
+ * 17.12. W-02): Der Menüpunkt bleibt, die Seite nennt den Grund und führt zur Einrichtung.
+ */
+export function circularsPaused(org: OrgSummary | null): boolean {
+  if (!org || canWriteCirculars(org)) return false
+  if (org.type !== 'federation' && org.type !== 'club') return false
+  return (org.paused_permissions ?? []).includes(PERM.circularsEdit)
+}
+
 /** Reiter „Empfangen“: nur ein Verein mit Dachverband bekommt dessen Rundschreiben. */
 export function receivesCirculars(org: OrgSummary | null): boolean {
   // ältere Server ohne Angabe: wie bisher jeder Verein
@@ -20,6 +30,7 @@ export function circularsVisible(org: OrgSummary | null, dept: DeptSummary | nul
   if (org) {
     return (
       canWriteCirculars(org) ||
+      circularsPaused(org) ||
       (org.permissions.includes(PERM.circularsView) && receivesCirculars(org))
     )
   }

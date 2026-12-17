@@ -573,6 +573,11 @@ button.tab.active {
 .logo-wordmark-light {
   font-weight: 300;
 }
+/* Dunkelmodus: Instanzfarbe ist auf dunklem Grund oft kaum lesbar (UI-/UX-Audit 17.12. W-06,
+   Wortmarke lag bei 1,35 : 1); die Linkfarbe ist gegen den dunklen Grund gerechnet */
+:root[data-theme='dark'] .logo-wordmark {
+  color: var(--color-link);
+}
 
 .page-loading {
   padding: 2rem;

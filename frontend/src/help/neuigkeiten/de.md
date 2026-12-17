@@ -65,6 +65,7 @@ Dezember 2026:
 - **Module selbst einschalten** unter Einstellungen › Module, mit Zusatzfunktionen darunter und Vorschau, was beim Ausschalten gespeichert bleibt.
 - **Große Bildschirme**: Akte kompakt, Hilfe neben der Seite, Tabellen und Karten nutzen die Breite.
 - Anrede überall „du“.
+- **Klarer bedienen**: Beim Aufnehmen ist bei möglichen Treffern nichts mehr vorausgewählt. In der Frist für die Zwei-Faktor-Anmeldung bleibt Rundschreiben im Menü und nennt den Grund. Das Menü Einstellungen zeigt jeden Eintrag einmal, Mannschaften lädt wieder, Links in Hinweiskästen sind im Dunkelmodus besser lesbar. Die Überschrift der Mitgliederliste heißt wie ihr Menüpunkt, und in Finanzen heißt die Gruppe „Einrichtung“ wie in allen Bereichen.
 
 November 2026:
 

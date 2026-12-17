@@ -102,6 +102,11 @@ export interface OrgSummary {
   /** Wechselanfragen möglich: Dachverband (auch gekoppelt) oder frühere Anfragen */
   transfers_enabled?: boolean
   permissions: string[]
+  /**
+   * Rechte, die in der Frist für die Zwei-Faktor-Anmeldung ruhen (Rundschreiben verfassen,
+   * Exporte, Buchen). Die Oberfläche zeigt die Seiten weiter und nennt den Grund.
+   */
+  paused_permissions?: string[]
   modules: string[]
   department_label: string
   department_label_plural: string

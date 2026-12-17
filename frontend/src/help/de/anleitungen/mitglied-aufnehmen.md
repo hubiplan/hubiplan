@@ -16,6 +16,7 @@ Vorher: Es gibt mindestens eine Mitgliedsart (Mitglieder › Einrichtung › Mit
    sucht HUBIplan nur unter den eigenen Mitgliedern nach gleichem Namen, und Altersstufen beim
    Beitrag, Geburtstage und Altersangaben entfallen für diese Person.
 3. Gibt es **Mögliche Treffer**, wähle die richtige Person oder **Keine davon – neue Person anlegen**.
+   Vorausgewählt ist nichts: Erst nach deiner Wahl geht es mit den Angaben zur Mitgliedschaft weiter.
 4. Wähle die **Mitgliedsart** und das Datum für den **Eintritt**. Die Mitgliedsnummer ist
    freiwillig: Lässt du sie leer, vergibt HUBIplan die nächste freie Nummer (höchste vorhandene
    Zahl im Verein plus 1, ehemalige Mitglieder zählen mit; Nummern mit Buchstaben zählen nicht).

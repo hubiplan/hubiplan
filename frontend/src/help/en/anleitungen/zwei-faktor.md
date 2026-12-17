@@ -43,4 +43,5 @@ Platform administration has no transition period: without two-factor authenticat
 rights are paused until you set it up here. Anyone else with a permission in a club or
 department has 3 days; the deadline is shown at the top of every page. During that time,
 circulars, exports and posting in the treasury are already paused, afterwards all permissions.
-Your own member area does not need a second factor.
+The pages stay in the menu and give the reason, for example Circulars, with the button
+**Set up two-factor sign-in**. Your own member area does not need a second factor.

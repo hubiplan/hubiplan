@@ -83,7 +83,11 @@ export function buildNavTree(
   const groups = registered
     .filter((g) => g.length > 0)
     .sort((a, b) => a[0].to.length - b[0].to.length)
+  // Eine angemeldete Gruppe, deren Punkte das Menü schon fest führt (z. B. die Reiter der
+  // Einstellungen), nicht noch einmal unter ihrem ersten Punkt einhängen (UI-/UX-Audit 17.12. W-03)
+  const fixedTos = new Set(fixed.map((c) => c.to))
   for (const group of groups) {
+    if (group.every((g) => fixedTos.has(g.to))) continue
     const first = group[0].to
     let anchor = root
     for (;;) {

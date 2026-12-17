@@ -7,8 +7,8 @@ routen: [/finanzen/einrichtung/rechnung]
 stichworte: [online bezahlen, PayPal, Stripe, Mollie, Kreditkarte, Spende, Spendenseite]
 ---
 
-1. Lege unter [Finanzen › Einrichten › Bankkonten und Kassen](/finanzen/einrichtung/konten) ein Konto für den Anbieter ohne IBAN an, etwa „PayPal“.
-2. Öffne [Finanzen › Einrichten › Rechnungen](/finanzen/einrichtung/rechnung) und wähle unter **Online-Bezahlung** den Anbieter: Mollie, Stripe oder PayPal.
+1. Lege unter [Finanzen › Einrichtung › Bankkonten und Kassen](/finanzen/einrichtung/konten) ein Konto für den Anbieter ohne IBAN an, etwa „PayPal“.
+2. Öffne [Finanzen › Einrichtung › Rechnungen](/finanzen/einrichtung/rechnung) und wähle unter **Online-Bezahlung** den Anbieter: Mollie, Stripe oder PayPal.
 3. Trage die Zugangsdaten deines eigenen Kontos beim Anbieter ein und wähle das **Konto in der Kasse**.
 4. Klicke auf **Zugangsdaten hinterlegen und prüfen**; HUBIplan sagt dir, ob es ein Test- oder ein Echtkonto ist.
 5. Schalte **Online-Bezahlung im Mitgliederbereich anbieten** ein.

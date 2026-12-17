@@ -15,7 +15,7 @@ stichworte: [Kontoauszug, CAMT, Bank, Umsätze, Zuordnung, PayPal, CSV]
 
 ## PayPal-Konto
 
-Lege unter [Finanzen › Einrichten › Bankkonten und Kassen](/finanzen/einrichtung/konten) ein Bankkonto „PayPal“ ohne IBAN an. In
+Lege unter [Finanzen › Einrichtung › Bankkonten und Kassen](/finanzen/einrichtung/konten) ein Bankkonto „PayPal“ ohne IBAN an. In
 PayPal lädst du unter Aktivitäten › Kontoauszüge › Aktivitäten herunterladen die Umsätze als
 CSV herunter (nur Euro, nur abgeschlossene Zahlungen werden übernommen). Beim Einlesen wählst du
 unter **Konto** das PayPal-Konto. Jede Zahlung kommt mit dem vollen Betrag herein, das

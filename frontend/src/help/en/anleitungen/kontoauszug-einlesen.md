@@ -15,7 +15,7 @@ stichworte: [bank statement, CAMT, bank, transactions, matching, PayPal, CSV]
 
 ## PayPal account
 
-Under [Finance › Set up › Bank accounts and cash](/finanzen/einrichtung/konten), create a bank account "PayPal" without an IBAN.
+Under [Finance › Setup › Bank accounts and cash](/finanzen/einrichtung/konten), create a bank account "PayPal" without an IBAN.
 In PayPal, download the transactions as CSV under Activity › Statements › Activity download
 (only euro and only completed payments are taken over). When importing, choose the PayPal
 account under **Account**. Each payment comes in with its full amount; the PayPal fee appears

@@ -26,3 +26,24 @@ export function MfaBookingNotice() {
     </div>
   )
 }
+
+/**
+ * Rundschreiben verfassen ruht ohne Zwei-Faktor-Anmeldung (UI-/UX-Audit 17.12. W-02): Statt
+ * eines verschwundenen Menüpunkts nennt die Seite den Grund und den Weg zur Einrichtung.
+ */
+export function MfaCircularsNotice() {
+  return (
+    <div className="alert alert-info" role="status" data-testid="rundschreiben-ruht">
+      <p>
+        {t(
+          'Ohne Zwei-Faktor-Anmeldung ruht das Verfassen von Rundschreiben: Sie schützt alle Empfänger, falls ein Passwort in falsche Hände gerät. Das Einrichten dauert zwei Minuten; danach kannst du sofort wieder Rundschreiben verfassen.',
+        )}
+      </p>
+      <div className="button-row">
+        <Link to="/mein-konto/anmeldung#zwei-faktor" className="button button-primary">
+          {t('Zwei-Faktor-Anmeldung einrichten')}
+        </Link>
+      </div>
+    </div>
+  )
+}

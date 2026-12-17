@@ -41,7 +41,7 @@ Bearbeiten zwei Personen dieselbe Buchung, gilt die zuerst gespeicherte Änderun
 
 **Aufwandsvergütung an eine Person**: Zahlt der Verein einer Übungsleiterin oder einem Ehrenamtlichen eine Pauschale, wählst du bei der Ausgabe Übungsleiterfreibetrag oder Ehrenamtspauschale und trägst das Mitglied oder den Empfänger ein. Die Summen je Person stehen unter Finanzen › Pauschalen. Das Feld gibt es mit dem Modul Steuern & Gemeinnützigkeit.
 
-**Umsatzsteuer im Betrag**: Ist der Verein umsatzsteuerpflichtig, wählst du bei Einnahmen und Ausgaben den Steuersatz (19 %, 7 %, steuerfrei oder keine). Der Betrag bleibt brutto; Netto und Steuer rechnet HUBIplan aus. Neue Buchungen übernehmen die Vorgabe der Kategorie (Einrichten › Kategorien, Spalte **Umsatzsteuer**). Bei gemischt genutzten Ausgaben trägst du unter **Vorsteuer abziehbar (%)** den unternehmerischen Anteil ein. Die Summen stehen unter Finanzen › Steuern › Umsatzsteuer.
+**Umsatzsteuer im Betrag**: Ist der Verein umsatzsteuerpflichtig, wählst du bei Einnahmen und Ausgaben den Steuersatz (19 %, 7 %, steuerfrei oder keine). Der Betrag bleibt brutto; Netto und Steuer rechnet HUBIplan aus. Neue Buchungen übernehmen die Vorgabe der Kategorie (Einrichtung › Kategorien, Spalte **Umsatzsteuer**). Bei gemischt genutzten Ausgaben trägst du unter **Vorsteuer abziehbar (%)** den unternehmerischen Anteil ein. Die Summen stehen unter Finanzen › Steuern › Umsatzsteuer.
 
 **Als Anlage erfassen**: Bei einer Ausgabe ab 250 € übernimmt dieser Knopf Betrag, Datum und Text in das Anlagenverzeichnis (Finanzen › Anlagegüter) und verknüpft die Anlage mit der Buchung.
 

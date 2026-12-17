@@ -322,12 +322,19 @@ export const DARK_SURFACE = '#1a201d'
  * ist auf dunklem Grund zusammen damit nicht erreichbar; Links bleiben dort wie im Hellen
  * am Fettdruck und in fetter Umgebung am „ ›“ erkennbar (W-16).
  */
+/**
+ * Hinweiskästen im Dunkelmodus (theme.css --color-info-bg usw.): Links darin brauchen ebenfalls
+ * 4,5 : 1 (UI-/UX-Audit 17.12. W-06, „Jetzt einrichten“ lag bei 4,38 : 1).
+ */
+export const DARK_NOTICE_BGS = ['#18263a', '#15302a', '#3a2c10', '#3b1714']
+
 export function linkColorDark(primary: string): string {
   const ok = (c: string) =>
     Math.min(
       contrastRatio(c, DARK_BG),
       contrastRatio(c, DARK_SURFACE),
       contrastRatio(c, brandSoft(primary, DARK_SURFACE)),
+      ...DARK_NOTICE_BGS.map((bg) => contrastRatio(c, bg)),
     ) >= 4.5
   if (ok(primary)) return primary
   for (let step = 1; step <= 100; step++) {

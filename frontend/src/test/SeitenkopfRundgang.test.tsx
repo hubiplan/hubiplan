@@ -61,7 +61,11 @@ function pages() {
   for (const m of modules.filter((mod) => mod.visible(org, ws))) {
     if (m.path === '/') continue
     const modLabel = m.labelFor?.(org, ws) ?? m.label
-    list.push({ to: m.linkFor?.(org, ws) ?? m.path, label: modLabel })
+    // Steht der Menüpunkt nicht selbst im Menü, nennt sein Unterpunkt mit demselben Pfad die
+    // Seite (UI-/UX-Audit 17.12. X-01), außer „Übersicht“
+    const own = (m.children?.(org, ws) ?? []).find((c) => c.to === m.path)
+    const flat = (!!m.flat || m.id === m.area) && own && own.label !== 'Übersicht'
+    list.push({ to: m.linkFor?.(org, ws) ?? m.path, label: flat ? own.label : modLabel })
     for (const c of m.children?.(org, ws) ?? []) {
       if (c.to !== m.path) list.push({ to: c.to, label: c.label })
     }
