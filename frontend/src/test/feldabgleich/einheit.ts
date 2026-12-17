@@ -2420,7 +2420,7 @@ export const einheit: (OrgDetail)[] = [
   "fiscal_start_month": 1,
   "founding_year": 1823,
   "id": 2,
-  "imprint_key": "UcEOOXf7",
+  "imprint_key": "YZxLeIQ0",
   "jubilee_years": [
    10,
    25,
@@ -2435,8 +2435,8 @@ export const einheit: (OrgDetail)[] = [
   "label_genitive": "Vereins",
   "label_plural": "Vereine",
   "label_plural_en": "",
-  "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-  "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+  "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+  "logo_url": "/media/logos/organisationen/2-20261217103617.png",
   "member_cancellation_enabled": true,
   "member_portal_enabled": true,
   "minutes_four_eyes": false,
@@ -2566,8 +2566,8 @@ export const farben: (ThemeSettings)[] = [
     "colors": "Schützenverein Musterstadt 1823 e.V.",
     "logo": "Schützenverein Musterstadt 1823 e.V."
    },
-   "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-   "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+   "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+   "logo_url": "/media/logos/organisationen/2-20261217103617.png",
    "on_accent": "#1d2421",
    "on_primary": "#ffffff",
    "palette": [
@@ -2609,8 +2609,8 @@ export const farben: (ThemeSettings)[] = [
    }
   ],
   "has_icon": false,
-  "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-  "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+  "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+  "logo_url": "/media/logos/organisationen/2-20261217103617.png",
   "palette_roles": {},
   "palette_roles_in_app": false,
   "primary_color": "#14365d",
@@ -2622,10 +2622,10 @@ export const farben: (ThemeSettings)[] = [
 export const kette: (AuditChain)[] = [
  {
   "check": {
-   "checked_at": "2026-12-14T10:36:30.023626Z",
+   "checked_at": "2026-12-17T10:36:17.573977Z",
    "cleared": 0,
    "entries": 71,
-   "head_hash": "5aa1b405db7a585a40a20195282ff082f119a6046882ce795cd96d0d0e83e308",
+   "head_hash": "02cfb46718dc22505031704527f456091d4a73e58d9c923d01cb50e9ed74ccbb",
    "head_seq": 71,
    "ok": true,
    "problems": []
@@ -2864,7 +2864,7 @@ export const meine: (OrgSummary[])[] = [
    "has_federation": false,
    "home_focus": [],
    "id": 2,
-   "imprint_key": "UcEOOXf7",
+   "imprint_key": "YZxLeIQ0",
    "label": "Verein",
    "label_plural": "Vereine",
    "lsb_report_enabled": false,
@@ -2962,6 +2962,7 @@ export const meine: (OrgSummary[])[] = [
    "name": "Schützenverein Musterstadt 1823 e.V.",
    "parent_display_name": null,
    "parent_name": null,
+   "paused_permissions": [],
    "permissions": [
     "api.manage",
     "audit.view",
@@ -3076,8 +3077,8 @@ export const meine: (OrgSummary[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -3336,7 +3337,7 @@ export const offen: (OpenTaskList)[] = [
   "items": [
    {
     "area": "members",
-    "created_at": "2026-12-14T10:36:30.613715Z",
+    "created_at": "2026-12-17T10:36:18.049459Z",
     "detail": "2 abgelaufen",
     "highlight": true,
     "kind": "qualifications_due",
@@ -3346,7 +3347,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "members",
-    "created_at": "2026-12-14T10:36:30.613729Z",
+    "created_at": "2026-12-17T10:36:18.049477Z",
     "detail": "2 abgelaufen",
     "highlight": true,
     "kind": "qualifications_due",
@@ -3356,7 +3357,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "members",
-    "created_at": "2026-12-14T10:36:30.613738Z",
+    "created_at": "2026-12-17T10:36:18.049486Z",
     "detail": "1 abgelaufen",
     "highlight": true,
     "kind": "qualifications_due",
@@ -3366,7 +3367,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "members",
-    "created_at": "2026-12-14T10:36:22.282273Z",
+    "created_at": "2026-12-17T10:36:09.529452Z",
     "detail": "möchte eigene Daten ändern",
     "kind": "change_request",
     "kind_label": "Datenänderung",
@@ -3377,7 +3378,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "members",
-    "created_at": "2026-12-14T10:36:17.141668Z",
+    "created_at": "2026-12-17T10:36:04.671269Z",
     "detail": "bereit zur Aufnahme",
     "kind": "application",
     "kind_label": "Mitgliedsantrag",
@@ -3387,7 +3388,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "members",
-    "created_at": "2026-12-14T10:36:17.143906Z",
+    "created_at": "2026-12-17T10:36:04.673049Z",
     "detail": "bereit zur Aufnahme",
     "kind": "application",
     "kind_label": "Mitgliedsantrag",
@@ -3397,7 +3398,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "members",
-    "created_at": "2026-12-14T10:36:30.615110Z",
+    "created_at": "2026-12-17T10:36:18.051240Z",
     "detail": "für ermäßigte Beiträge",
     "highlight": false,
     "kind": "fee_proofs_review",
@@ -3407,7 +3408,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "members",
-    "created_at": "2026-12-14T10:36:30.625570Z",
+    "created_at": "2026-12-17T10:36:18.061569Z",
     "detail": "Ermäßigung beenden?",
     "highlight": false,
     "kind": "fee_proofs_stale",
@@ -3426,7 +3427,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "finance",
-    "created_at": "2026-12-14",
+    "created_at": "2026-12-17",
     "detail": "Lastschriftlauf anlegen",
     "kind": "debits_ready",
     "kind_label": "Lastschriften",
@@ -3444,7 +3445,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "finance",
-    "created_at": "2026-12-04T10:36:15.897116Z",
+    "created_at": "2026-12-07T10:36:03.672102Z",
     "detail": " · 34,90 € · Druckerpatronen Geschäftsstelle",
     "kind": "expense",
     "kind_label": "Auslage prüfen",
@@ -3454,7 +3455,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "finance",
-    "created_at": "2026-12-04T10:36:15.897116Z",
+    "created_at": "2026-12-07T10:36:03.672102Z",
     "detail": " · 0,00 € · Fahrt zur Bezirksversammlung",
     "kind": "expense",
     "kind_label": "Auslage prüfen",
@@ -3464,7 +3465,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "finance",
-    "created_at": "2026-12-14T10:36:30.579077Z",
+    "created_at": "2026-12-17T10:36:18.025185Z",
     "detail": "Freigegebene Auslagen warten auf die Auszahlung",
     "kind": "expense_pay",
     "kind_label": "Auslagen auszahlen",
@@ -3473,7 +3474,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "meetings",
-    "created_at": "2026-12-14T10:36:22.926424Z",
+    "created_at": "2026-12-17T10:36:10.352438Z",
     "detail": "aufnehmen oder ablehnen",
     "kind": "meeting_motions",
     "kind_label": "Versammlung",
@@ -3482,8 +3483,8 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "obligations",
-    "created_at": "2026-12-14T10:36:13.845578Z",
-    "detail": "Frist 08.01.2027",
+    "created_at": "2026-12-17T10:36:01.679802Z",
+    "detail": "Frist 11.01.2027",
     "highlight": false,
     "kind": "obligation",
     "kind_label": "Fristenkalender",
@@ -3493,7 +3494,7 @@ export const offen: (OpenTaskList)[] = [
    },
    {
     "area": "privacy",
-    "created_at": "2026-12-14T10:36:30.601019Z",
+    "created_at": "2026-12-17T10:36:18.034723Z",
     "detail": "Noch keine Fassung freigegeben",
     "highlight": false,
     "kind": "privacy_concept",
@@ -3505,9 +3506,9 @@ export const offen: (OpenTaskList)[] = [
    {
     "area": "todos",
     "can_edit": true,
-    "created_at": "2026-12-14T10:36:23.090062Z",
-    "detail": "19.12.2026",
-    "due_label": "2026-12-19",
+    "created_at": "2026-12-17T10:36:10.645437Z",
+    "detail": "22.12.2026",
+    "due_label": "2026-12-22",
     "highlight": false,
     "kind": "todo",
     "kind_label": "Aufgabe",
@@ -3520,9 +3521,9 @@ export const offen: (OpenTaskList)[] = [
    {
     "area": "todos",
     "can_edit": true,
-    "created_at": "2026-12-14T10:36:10.203725Z",
-    "detail": "28.12.2026",
-    "due_label": "2026-12-28",
+    "created_at": "2026-12-17T10:35:58.308863Z",
+    "detail": "31.12.2026",
+    "due_label": "2026-12-31",
     "highlight": false,
     "kind": "todo",
     "kind_label": "Aufgabe",
@@ -3535,9 +3536,9 @@ export const offen: (OpenTaskList)[] = [
    {
     "area": "todos",
     "can_edit": true,
-    "created_at": "2026-12-14T10:36:10.356861Z",
-    "detail": "04.01.2027",
-    "due_label": "2027-01-04",
+    "created_at": "2026-12-17T10:35:58.466887Z",
+    "detail": "07.01.2027",
+    "due_label": "2027-01-07",
     "highlight": false,
     "kind": "todo",
     "kind_label": "Aufgabe",
@@ -3550,9 +3551,9 @@ export const offen: (OpenTaskList)[] = [
    {
     "area": "todos",
     "can_edit": true,
-    "created_at": "2026-12-14T10:36:10.296930Z",
-    "detail": "13.01.2027",
-    "due_label": "2027-01-13",
+    "created_at": "2026-12-17T10:35:58.407144Z",
+    "detail": "16.01.2027",
+    "due_label": "2027-01-16",
     "highlight": false,
     "kind": "todo",
     "kind_label": "Aufgabe",
@@ -3565,9 +3566,9 @@ export const offen: (OpenTaskList)[] = [
    {
     "area": "todos",
     "can_edit": true,
-    "created_at": "2026-12-14T10:36:10.456347Z",
-    "detail": "28.01.2027",
-    "due_label": "2027-01-28",
+    "created_at": "2026-12-17T10:35:58.552681Z",
+    "detail": "31.01.2027",
+    "due_label": "2027-01-31",
     "highlight": false,
     "kind": "todo",
     "kind_label": "Aufgabe",
@@ -3605,13 +3606,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "bis": [
       null,
-      "2027-12-14"
+      "2027-12-17"
      ]
     },
     "id": 73,
     "object_repr": "Rollenzuordnung 1",
     "object_type": "Rollenzuordnung",
-    "timestamp": "2026-12-14T11:36:30.101693+01:00",
+    "timestamp": "2026-12-17T11:36:17.653161+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3628,9 +3629,9 @@ export const protokoll: (AuditPage)[] = [
     "id": 72,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-14T11:36:29.930345+01:00",
+    "timestamp": "2026-12-17T11:36:17.468481+01:00",
     "undo": {
-     "change_set": "93aa46ff-bbda-42f9-a82c-8e243b5bb626",
+     "change_set": "12b87f41-f7d1-467e-9fb3-7ba8024ac2de",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -3644,13 +3645,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Vorschaubild der Homepage": [
       "",
-      "homepages/3-20261214103629.jpg"
+      "homepages/3-20261217103617.jpg"
      ]
     },
     "id": 71,
     "object_repr": "Grenadierkorps",
     "object_type": "Korps",
-    "timestamp": "2026-12-14T11:36:29.871321+01:00",
+    "timestamp": "2026-12-17T11:36:17.420087+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3661,13 +3662,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Logo/Wappen für den Dunkelmodus": [
       "",
-      "logos/abteilungen/3-dunkel-20261214103629.png"
+      "logos/abteilungen/3-dunkel-20261217103617.png"
      ]
     },
     "id": 70,
     "object_repr": "Grenadierkorps",
     "object_type": "Korps",
-    "timestamp": "2026-12-14T11:36:29.829713+01:00",
+    "timestamp": "2026-12-17T11:36:17.368672+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3678,13 +3679,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Logo/Wappen": [
       "",
-      "logos/abteilungen/3-20261214103629.png"
+      "logos/abteilungen/3-20261217103617.png"
      ]
     },
     "id": 69,
     "object_repr": "Grenadierkorps",
     "object_type": "Korps",
-    "timestamp": "2026-12-14T11:36:29.783754+01:00",
+    "timestamp": "2026-12-17T11:36:17.312767+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3717,9 +3718,9 @@ export const protokoll: (AuditPage)[] = [
     "id": 68,
     "object_repr": "Grenadierkorps",
     "object_type": "Korps",
-    "timestamp": "2026-12-14T11:36:29.706733+01:00",
+    "timestamp": "2026-12-17T11:36:17.230337+01:00",
     "undo": {
-     "change_set": "3a17d4c7-43a7-4b32-bfdb-0c8b875e7d2e",
+     "change_set": "a6e53d79-675f-4fae-a3fa-b3fda9239386",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -3733,13 +3734,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Logo/Wappen für den Dunkelmodus": [
       "",
-      "logos/organisationen/2-dunkel-20261214103629.png"
+      "logos/organisationen/2-dunkel-20261217103617.png"
      ]
     },
     "id": 67,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-14T11:36:29.544763+01:00",
+    "timestamp": "2026-12-17T11:36:17.100149+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3750,13 +3751,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Logo/Wappen": [
       "",
-      "logos/organisationen/2-20261214103629.png"
+      "logos/organisationen/2-20261217103617.png"
      ]
     },
     "id": 66,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-14T11:36:29.500979+01:00",
+    "timestamp": "2026-12-17T11:36:17.059954+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3789,9 +3790,9 @@ export const protokoll: (AuditPage)[] = [
     "id": 65,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-14T11:36:29.193113+01:00",
+    "timestamp": "2026-12-17T11:36:17.007567+01:00",
     "undo": {
-     "change_set": "a37a8b43-4990-4aa6-9a5c-abe0770214ad",
+     "change_set": "b1ca112a-beb8-4c56-bd7a-fb97c5c0b166",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -3811,7 +3812,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 63,
     "object_repr": "match 8",
     "object_type": "match",
-    "timestamp": "2026-12-14T11:36:28.778299+01:00",
+    "timestamp": "2026-12-17T11:36:16.576763+01:00",
     "undo": null,
     "user_email": "",
     "via": ""
@@ -3828,7 +3829,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 62,
     "object_repr": "match 7",
     "object_type": "match",
-    "timestamp": "2026-12-14T11:36:28.757203+01:00",
+    "timestamp": "2026-12-17T11:36:16.551750+01:00",
     "undo": null,
     "user_email": "",
     "via": ""
@@ -3845,7 +3846,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 61,
     "object_repr": "availability poll 1",
     "object_type": "availability poll",
-    "timestamp": "2026-12-14T11:36:28.726387+01:00",
+    "timestamp": "2026-12-17T11:36:16.518859+01:00",
     "undo": null,
     "user_email": "",
     "via": ""
@@ -3862,7 +3863,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 60,
     "object_repr": "match 6",
     "object_type": "match",
-    "timestamp": "2026-12-14T11:36:28.705563+01:00",
+    "timestamp": "2026-12-17T11:36:16.500925+01:00",
     "undo": null,
     "user_email": "",
     "via": ""
@@ -3883,7 +3884,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 59,
     "object_repr": "Meldung Kreisvergleichsschießen",
     "object_type": "Meldung",
-    "timestamp": "2026-12-14T11:36:28.608972+01:00",
+    "timestamp": "2026-12-17T11:36:16.401551+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3932,7 +3933,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 58,
     "object_repr": "gemeldete Person 1",
     "object_type": "gemeldete Person",
-    "timestamp": "2026-12-14T11:36:28.533626+01:00",
+    "timestamp": "2026-12-17T11:36:16.295984+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -3961,7 +3962,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 57,
     "object_repr": "SV Musterstadt I",
     "object_type": "gemeldete Mannschaft",
-    "timestamp": "2026-12-14T11:36:28.490017+01:00",
+    "timestamp": "2026-12-17T11:36:16.230201+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4002,7 +4003,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 56,
     "object_repr": "Meldung Kreisvergleichsschießen",
     "object_type": "Meldung",
-    "timestamp": "2026-12-14T11:36:28.477037+01:00",
+    "timestamp": "2026-12-17T11:36:16.213918+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4031,7 +4032,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 55,
     "object_repr": "Mannschaften",
     "object_type": "Baustein der Ausschreibung",
-    "timestamp": "2026-12-14T11:36:28.448298+01:00",
+    "timestamp": "2026-12-17T11:36:16.176173+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4075,7 +4076,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 54,
     "object_repr": "Mannschaften",
     "object_type": "Baustein der Ausschreibung",
-    "timestamp": "2026-12-14T11:36:28.411652+01:00",
+    "timestamp": "2026-12-17T11:36:16.135108+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4110,7 +4111,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "Datum des Anlasses": [
       null,
-      "2027-02-12"
+      "2027-02-15"
      ],
      "E-Mail des Veranstalters": [
       null,
@@ -4122,7 +4123,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "Meldeschluss": [
       null,
-      "2027-01-23"
+      "2027-01-26"
      ],
      "Ort": [
       null,
@@ -4156,7 +4157,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 53,
     "object_repr": "Kreisvergleichsschießen",
     "object_type": "Ausschreibung",
-    "timestamp": "2026-12-14T11:36:28.402928+01:00",
+    "timestamp": "2026-12-17T11:36:16.123986+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4185,7 +4186,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 52,
     "object_repr": "discount assignment 1",
     "object_type": "discount assignment",
-    "timestamp": "2026-12-14T11:36:28.002756+01:00",
+    "timestamp": "2026-12-17T11:36:14.856237+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4250,7 +4251,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 51,
     "object_repr": "Studierende",
     "object_type": "Ermäßigung mit Nachweis",
-    "timestamp": "2026-12-14T11:36:27.968817+01:00",
+    "timestamp": "2026-12-17T11:36:14.824966+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4261,13 +4262,13 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Protokoll freigegeben": [
       null,
-      "f8aa06d7b4a6c6be1480745a3a2be98fbdb421264da74b27bf68b2d79e10a367"
+      "6ae28e978d98e2650db1631830f04352213795e9ec7234ccd66e6cc544c7f38d"
      ]
     },
     "id": 50,
     "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-14T11:36:27.694192+01:00",
+    "timestamp": "2026-12-17T11:36:14.601320+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4284,7 +4285,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 49,
     "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-14T11:36:27.617435+01:00",
+    "timestamp": "2026-12-17T11:36:14.551125+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4301,7 +4302,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 48,
     "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-14T11:36:27.577497+01:00",
+    "timestamp": "2026-12-17T11:36:14.513473+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4326,7 +4327,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 47,
     "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-14T11:36:27.539745+01:00",
+    "timestamp": "2026-12-17T11:36:14.478426+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4351,7 +4352,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 46,
     "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-14T11:36:27.496184+01:00",
+    "timestamp": "2026-12-17T11:36:14.440667+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4408,9 +4409,9 @@ export const protokoll: (AuditPage)[] = [
     "id": 45,
     "object_repr": "meeting 4",
     "object_type": "meeting",
-    "timestamp": "2026-12-14T11:36:27.442656+01:00",
+    "timestamp": "2026-12-17T11:36:14.388006+01:00",
     "undo": {
-     "change_set": "5afa92b8-4972-4e96-b06b-8eb382657846",
+     "change_set": "24ccbf31-802f-4ae5-802e-00a2e1ca14ff",
      "is_undo": false,
      "reason": "Lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4430,9 +4431,9 @@ export const protokoll: (AuditPage)[] = [
     "id": 44,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-14T11:36:27.355120+01:00",
+    "timestamp": "2026-12-17T11:36:14.306810+01:00",
     "undo": {
-     "change_set": "f3301c0b-7929-4e4e-8536-69b0b82e06df",
+     "change_set": "9c40fbef-2abb-4bee-8440-26bca90011b3",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4452,7 +4453,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 43,
     "object_repr": "Kündigung 1",
     "object_type": "Kündigung",
-    "timestamp": "2026-12-14T11:36:27.311116+01:00",
+    "timestamp": "2026-12-17T11:36:14.261817+01:00",
     "undo": null,
     "user_email": "major.jaeger@sv-musterstadt.test",
     "via": ""
@@ -4469,7 +4470,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 42,
     "object_repr": "Kündigung 1",
     "object_type": "Kündigung",
-    "timestamp": "2026-12-14T11:36:27.280635+01:00",
+    "timestamp": "2026-12-17T11:36:14.236480+01:00",
     "undo": null,
     "user_email": "major.jaeger@sv-musterstadt.test",
     "via": ""
@@ -4486,9 +4487,9 @@ export const protokoll: (AuditPage)[] = [
     "id": 41,
     "object_repr": "Schützenverein Musterstadt 1823 e.V.",
     "object_type": "Organisation",
-    "timestamp": "2026-12-14T11:36:27.229570+01:00",
+    "timestamp": "2026-12-17T11:36:14.183763+01:00",
     "undo": {
-     "change_set": "124e84e3-b5f5-415b-87fa-49f8acd04d3b",
+     "change_set": "ea3369f6-6b8f-4caf-acaf-ede4c5792e4c",
      "is_undo": false,
      "reason": "Sammeländerung, lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4508,7 +4509,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 40,
     "object_repr": "Einladung zum Sommerfest",
     "object_type": "Rundschreiben",
-    "timestamp": "2026-12-14T11:36:26.939344+01:00",
+    "timestamp": "2026-12-17T11:36:13.915672+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4525,7 +4526,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 39,
     "object_repr": "Einladung zum Sommerfest",
     "object_type": "Rundschreiben",
-    "timestamp": "2026-12-14T11:36:25.973691+01:00",
+    "timestamp": "2026-12-17T11:36:13.019929+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4546,7 +4547,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 38,
     "object_repr": "helper plan 4",
     "object_type": "helper plan",
-    "timestamp": "2026-12-14T11:36:25.906743+01:00",
+    "timestamp": "2026-12-17T11:36:12.940706+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4599,7 +4600,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 37,
     "object_repr": "helper plan 4",
     "object_type": "helper plan",
-    "timestamp": "2026-12-14T11:36:25.831186+01:00",
+    "timestamp": "2026-12-17T11:36:12.863178+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4616,9 +4617,9 @@ export const protokoll: (AuditPage)[] = [
     "id": 36,
     "object_repr": "expense claim 5",
     "object_type": "expense claim",
-    "timestamp": "2026-12-14T11:36:25.645111+01:00",
+    "timestamp": "2026-12-17T11:36:12.226343+01:00",
     "undo": {
-     "change_set": "fa40fcbe-7e9e-441b-a332-f5d035c12480",
+     "change_set": "6c7c7f59-1b15-46f5-be40-2a38fc949639",
      "is_undo": false,
      "reason": "Betrifft Belege (Dateien).",
      "state": "blocked"
@@ -4638,7 +4639,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 35,
     "object_repr": "SEPA-Mandat 1",
     "object_type": "SEPA-Mandat",
-    "timestamp": "2026-12-14T11:36:24.777277+01:00",
+    "timestamp": "2026-12-17T11:36:11.859529+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4655,7 +4656,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 34,
     "object_repr": "Rechnung 28",
     "object_type": "Rechnung",
-    "timestamp": "2026-12-14T11:36:24.700924+01:00",
+    "timestamp": "2026-12-17T11:36:11.798709+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4672,9 +4673,9 @@ export const protokoll: (AuditPage)[] = [
     "id": 33,
     "object_repr": "Rechnung 28",
     "object_type": "Rechnung",
-    "timestamp": "2026-12-14T11:36:24.578902+01:00",
+    "timestamp": "2026-12-17T11:36:11.696710+01:00",
     "undo": {
-     "change_set": "c64b8980-d43e-4c7a-94c2-21bca91e0f8d",
+     "change_set": "3c2ef713-f701-42e1-92ce-6b4ff8d3ce7f",
      "is_undo": false,
      "reason": "",
      "state": "possible"
@@ -4694,9 +4695,9 @@ export const protokoll: (AuditPage)[] = [
     "id": 32,
     "object_repr": "Aufgabe",
     "object_type": "Aufgabe",
-    "timestamp": "2026-12-14T11:36:24.122570+01:00",
+    "timestamp": "2026-12-17T11:36:11.355744+01:00",
     "undo": {
-     "change_set": "e20b527d-ca12-44f6-a37f-0c89efd70ad1",
+     "change_set": "5ffd6674-53f7-4731-843f-d8960b9ca563",
      "is_undo": false,
      "reason": "Freigaben lassen sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4714,7 +4715,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "edited at": [
       null,
-      "2026-12-14T10:36:23.060841+00:00"
+      "2026-12-17T10:36:10.609610+00:00"
      ],
      "version": [
       1,
@@ -4724,7 +4725,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 31,
     "object_repr": "notice 6",
     "object_type": "notice",
-    "timestamp": "2026-12-14T11:36:23.069167+01:00",
+    "timestamp": "2026-12-17T11:36:10.619761+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4735,7 +4736,7 @@ export const protokoll: (AuditPage)[] = [
     "changes": {
      "Anzeigen bis": [
       null,
-      "2026-12-23"
+      "2026-12-26"
      ],
      "Text": [
       null,
@@ -4765,7 +4766,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 30,
     "object_repr": "notice 6",
     "object_type": "notice",
-    "timestamp": "2026-12-14T11:36:23.027287+01:00",
+    "timestamp": "2026-12-17T11:36:10.561342+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4822,9 +4823,9 @@ export const protokoll: (AuditPage)[] = [
     "id": 29,
     "object_repr": "meeting 3",
     "object_type": "meeting",
-    "timestamp": "2026-12-14T11:36:22.949547+01:00",
+    "timestamp": "2026-12-17T11:36:10.390608+01:00",
     "undo": {
-     "change_set": "d71f760b-0e22-4942-a953-990d10258be4",
+     "change_set": "6c37d3c9-db85-4da3-8ec6-e77a4c6729dc",
      "is_undo": false,
      "reason": "Lässt sich nicht rückgängig machen.",
      "state": "blocked"
@@ -4844,7 +4845,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 28,
     "object_repr": "survey 3",
     "object_type": "survey",
-    "timestamp": "2026-12-14T11:36:22.458516+01:00",
+    "timestamp": "2026-12-17T11:36:09.706247+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4859,7 +4860,7 @@ export const protokoll: (AuditPage)[] = [
      ],
      "Ende": [
       null,
-      "2026-12-21T11:36:21.807806+01:00"
+      "2026-12-24T11:36:09.208334+01:00"
      ],
      "Titel": [
       null,
@@ -4909,7 +4910,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 27,
     "object_repr": "survey 3",
     "object_type": "survey",
-    "timestamp": "2026-12-14T11:36:22.420202+01:00",
+    "timestamp": "2026-12-17T11:36:09.662768+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4926,7 +4927,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 26,
     "object_repr": "Vereinsmitgliedschaft 31",
     "object_type": "Mitgliedschaft",
-    "timestamp": "2026-12-14T11:36:22.364533+01:00",
+    "timestamp": "2026-12-17T11:36:09.608484+01:00",
     "undo": null,
     "user_email": "vorstand@sv-musterstadt.test",
     "via": ""
@@ -4941,13 +4942,13 @@ export const protokoll: (AuditPage)[] = [
      ],
      "Foto-Einwilligung": [
       null,
-      "14.12.2026 (Mitglied, App)"
+      "17.12.2026 (Mitglied, App)"
      ]
     },
     "id": 25,
     "object_repr": "Vereinsmitgliedschaft 31",
     "object_type": "Mitgliedschaft",
-    "timestamp": "2026-12-14T11:36:22.329008+01:00",
+    "timestamp": "2026-12-17T11:36:09.576382+01:00",
     "undo": null,
     "user_email": "major.jaeger@sv-musterstadt.test",
     "via": ""
@@ -4964,7 +4965,7 @@ export const protokoll: (AuditPage)[] = [
     "id": 24,
     "object_repr": "Änderungsmeldung 1",
     "object_type": "Datenänderung",
-    "timestamp": "2026-12-14T11:36:22.288491+01:00",
+    "timestamp": "2026-12-17T11:36:09.534463+01:00",
     "undo": null,
     "user_email": "major.jaeger@sv-musterstadt.test",
     "via": ""
@@ -4981,9 +4982,9 @@ export const protokoll: (AuditPage)[] = [
     "id": 23,
     "object_repr": "Vereinsmitgliedschaft 31",
     "object_type": "Mitgliedschaft",
-    "timestamp": "2026-12-14T11:36:22.236547+01:00",
+    "timestamp": "2026-12-17T11:36:09.497619+01:00",
     "undo": {
-     "change_set": "0877b215-3c61-4771-96eb-4ddaf1fd5dad",
+     "change_set": "b752683c-d050-46b3-b678-c2cbbd660a62",
      "is_undo": false,
      "reason": "",
      "state": "possible"
@@ -6493,8 +6494,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Grenadierkorps"
     },
-    "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/abteilungen/3-20261214103629.png",
+    "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/abteilungen/3-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -6547,8 +6548,8 @@ export const untereinheiten: (Department[])[] = [
    "label_gender": "n",
    "label_plural": "Korps",
    "label_plural_en": "Corps",
-   "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261214103629.png",
-   "logo_url": "/media/logos/abteilungen/3-20261214103629.png",
+   "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261217103617.png",
+   "logo_url": "/media/logos/abteilungen/3-20261217103617.png",
    "member_count": 0,
    "name": "Grenadierkorps",
    "own_website": false,
@@ -6647,7 +6648,7 @@ export const untereinheiten: (Department[])[] = [
    ],
    "website": "",
    "website_image_custom": true,
-   "website_image_url": "/media/homepages/3-20261214103629.jpg",
+   "website_image_url": "/media/homepages/3-20261217103617.jpg",
    "website_on_site": false
   },
   {
@@ -6690,8 +6691,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Grenadierkorps"
     },
-    "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/abteilungen/3-20261214103629.png",
+    "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/abteilungen/3-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -6873,8 +6874,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Grenadierkorps"
     },
-    "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/abteilungen/3-20261214103629.png",
+    "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/abteilungen/3-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -7056,8 +7057,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Grenadierkorps"
     },
-    "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/abteilungen/3-20261214103629.png",
+    "logo_dark_url": "/media/logos/abteilungen/3-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/abteilungen/3-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -7232,8 +7233,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -7415,8 +7416,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -7598,8 +7599,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -7774,8 +7775,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -7957,8 +7958,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -8140,8 +8141,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -8323,8 +8324,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -8506,8 +8507,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -8689,8 +8690,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -8872,8 +8873,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -9055,8 +9056,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -9238,8 +9239,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -9421,8 +9422,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -9604,8 +9605,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -9787,8 +9788,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -9970,8 +9971,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -10153,8 +10154,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -10336,8 +10337,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -10519,8 +10520,8 @@ export const untereinheiten: (Department[])[] = [
      "colors": "Schützenverein Musterstadt 1823 e.V.",
      "logo": "Schützenverein Musterstadt 1823 e.V."
     },
-    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261214103629.png",
-    "logo_url": "/media/logos/organisationen/2-20261214103629.png",
+    "logo_dark_url": "/media/logos/organisationen/2-dunkel-20261217103617.png",
+    "logo_url": "/media/logos/organisationen/2-20261217103617.png",
     "on_accent": "#1d2421",
     "on_primary": "#ffffff",
     "palette": [
@@ -10651,7 +10652,7 @@ export const zuweisungen: (Assignment[])[] = [
    "user_email": "vorstand@sv-musterstadt.test",
    "user_name": "Vera Vorstand",
    "valid_from": "2020-01-01",
-   "valid_until": "2027-12-14"
+   "valid_until": "2027-12-17"
   }
  ]
 ]

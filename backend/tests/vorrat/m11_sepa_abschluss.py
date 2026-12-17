@@ -93,7 +93,9 @@ def open_invoice(c, base, member, amount="60.00"):
 
 
 def next_workday(days: int) -> datetime.date:
+    """Bankarbeitstag in mindestens ``days`` Tagen: ohne Wochenende und TARGET2-Feiertage
+    (sonst schlägt der Test um Weihnachten und Neujahr fehl, der Server lehnt den 25.12. ab)."""
     d = timezone.localdate() + datetime.timedelta(days=days)
-    while d.weekday() >= 5:
+    while not sepa.bank_day(d):
         d += datetime.timedelta(days=1)
     return d

@@ -56,24 +56,12 @@ def _ungated(user, org: Organization) -> set[str]:
     return perms & effective(enabled_codes_for(org))
 
 
-def paused_permissions(user, org: Organization, perms: set[str]) -> set[str]:
-    """Rechte, die in der Frist für den zweiten Faktor ruhen (UI-/UX-Audit 17.12. W-02).
-
-    Die Oberfläche zeigt damit Rundschreiben, Exporte und Buchen weiter an und nennt den
-    Grund, statt den Menüpunkt still verschwinden zu lassen. Nach Ablauf der Frist ruhen alle
-    Rechte; das zeigt die Oberfläche über ``mfa_overdue``."""
-    from accounts.mfa_policy import IMMEDIATE_PERMISSIONS, has_mfa
-
-    if (
-        not getattr(user, "pk", None)
-        or getattr(user, "mfa_required_by", None) is None
-        or org.type == Organization.Type.PLATFORM
-        or org.is_remote
-        or not org.is_active
-        or has_mfa(user)
-    ):
+def ungated_permissions(user, org: Organization) -> set[str]:
+    """Eigene Rechte ohne Sperre durch den zweiten Faktor (nur zum Anzeigen ruhender Rechte,
+    ``access.views.paused_permissions``; für Prüfungen gilt ``permissions_in``)."""
+    if not user.is_authenticated or not org.is_active or org.is_remote:
         return set()
-    return (_ungated(user, org) & IMMEDIATE_PERMISSIONS) - perms
+    return _ungated(user, org)
 
 
 def allowed_codes(org_type: str) -> set[str]:
