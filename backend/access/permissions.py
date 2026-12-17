@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from accounts.mfa_policy import IMMEDIATE_PERMISSIONS, gate, has_mfa, overdue
 from organizations.models import Organization
 
 from .catalog import (
@@ -38,7 +39,6 @@ def own_permissions_in(user, org: Organization) -> set[str]:
         return set()
     if org.is_remote:
         return set()  # Platzhalter einer Einheit auf einer anderen Instanz: hier arbeitet niemand
-    from accounts.mfa_policy import gate
 
     platform = org.type == Organization.Type.PLATFORM
     return gate(user, _ungated(user, org), platform=platform)
@@ -71,8 +71,6 @@ def paused_permissions(user, org: Organization, perms: set[str]) -> set[str]:
     Frist alle. Die Oberfläche zeigt die betroffenen Funktionen weiter an, kennzeichnet sie
     als „ruht“ und führt zur Einrichtung, statt sie still verschwinden zu lassen.
     ``perms``: die wirksamen Rechte (``permissions_in``)."""
-    from accounts.mfa_policy import IMMEDIATE_PERMISSIONS, has_mfa, overdue
-
     if (
         getattr(user, "mfa_required_by", None) is None
         or org.type == Organization.Type.PLATFORM
