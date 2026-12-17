@@ -67,15 +67,15 @@ describe('X-02 Umfang D2: alle Seiten', () => {
     '/terminplan',
   ])('%s darf dunkel sein', (path) => expect(darkAllowed(path)).toBe(true))
 
-  it('ohne eigene Wahl bleibt es hell, auch wenn das Gerät dunkel ist (Ralf 14.11.)', () => {
+  it('ohne eigene Wahl folgt es dem Gerät wie die Apps (UI-/UX-Audit 17.12. X-03)', () => {
     localStorage.removeItem('hubiplan.darstellung')
-    expect(colorSchemeChoice()).toBe('light')
-    expect(resolveScheme(colorSchemeChoice(), '/termine', true)).toBe('light')
-    // „Hell“ ist die Vorgabe und braucht keinen Eintrag; „Wie Gerät“ merkt sich der Browser
     setColorSchemeChoice('auto')
-    expect(localStorage.getItem('hubiplan.darstellung')).toBe('auto')
-    setColorSchemeChoice('light')
+    expect(colorSchemeChoice()).toBe('auto')
+    expect(resolveScheme(colorSchemeChoice(), '/termine', true)).toBe('dark')
+    // „Wie Gerät“ ist die Vorgabe und braucht keinen Eintrag; „Hell“ merkt sich der Browser
     expect(localStorage.getItem('hubiplan.darstellung')).toBeNull()
+    setColorSchemeChoice('light')
+    expect(localStorage.getItem('hubiplan.darstellung')).toBe('light')
   })
 
   it('folgt dem Gerät nur mit „Wie Gerät“', () => {

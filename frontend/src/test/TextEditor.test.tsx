@@ -68,17 +68,17 @@ describe('Editor für Webseitentexte', () => {
     const onChange = vi.fn()
     render(<Harness initial="Festfolge" onChange={onChange} />)
     const user = userEvent.setup()
-    await user.click(screen.getByRole('button', { name: 'Überschrift' }))
+    await user.click(screen.getByRole('button', { name: 'Ü1: Überschrift' }))
     expect(onChange).toHaveBeenLastCalledWith('## Festfolge')
-    expect(screen.getByRole('button', { name: 'Überschrift' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Ü1: Überschrift' })).toHaveAttribute(
       'aria-pressed',
       'true',
     )
-    await user.click(screen.getByRole('button', { name: 'Überschrift' }))
+    await user.click(screen.getByRole('button', { name: 'Ü1: Überschrift' }))
     expect(onChange).toHaveBeenLastCalledWith('Festfolge')
-    await user.click(screen.getByRole('button', { name: 'Aufzählung' }))
+    await user.click(screen.getByRole('button', { name: '• Liste: Aufzählung' }))
     expect(onChange).toHaveBeenLastCalledWith('- Festfolge')
-    await user.click(screen.getByRole('button', { name: 'Nummerierte Liste' }))
+    await user.click(screen.getByRole('button', { name: '1. Liste: Nummerierte Liste' }))
     expect(onChange).toHaveBeenLastCalledWith('1. Festfolge')
     // Rückgängig nimmt schnell aufeinanderfolgende Schritte zusammen zurück
     await user.click(screen.getByRole('button', { name: 'Rückgängig (Strg+Z)' }))
@@ -156,7 +156,7 @@ describe('Editor für Webseitentexte', () => {
     render(<Harness initial={table} />)
     expect(screen.getByRole('status')).toHaveTextContent(/nicht anzeigen kann/)
     expect(screen.getByRole('textbox', { name: 'Text' })).toHaveValue(table)
-    expect(screen.queryByRole('button', { name: 'Fett (Strg+B)' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'F: Fett (Strg+B)' })).toBeNull()
   })
 
   it('übernimmt einen von außen geänderten Text', async () => {
@@ -178,7 +178,7 @@ describe('Editor für Webseitentexte', () => {
     const user = userEvent.setup()
     tabbable[0].focus()
     await user.keyboard('{ArrowRight}')
-    expect(document.activeElement).toHaveAccessibleName('Kursiv (Strg+I)')
+    expect(document.activeElement).toHaveAccessibleName('K: Kursiv (Strg+I)')
     await user.keyboard('{End}')
     expect(document.activeElement).toHaveAccessibleName('Markdown anzeigen')
   })

@@ -79,8 +79,10 @@ export function TodoMenu({ org }: { org: OrgSummary }) {
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path d="M4 5h16v15H4zM8 12l3 3 5-7" />
+          {/* Eingangsfach wie in den Apps; ein Haken las sich wie „erledigt“ (UI-/UX-Audit 17.12. W-12) */}
+          <path d="M3 13h5l1.5 3h5L16 13h5M5.5 5h13L21 13v6H3v-6z" />
         </svg>
+        <span className="todo-menu-label">{t('Zu erledigen')}</span>
         {count > 0 && (
           <span className="todo-menu-count" aria-hidden="true">
             {count > 99 ? '99+' : count}

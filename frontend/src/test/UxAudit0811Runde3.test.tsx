@@ -65,7 +65,7 @@ describe('W-12 Kategorie im Monatskalender', () => {
       </MemoryRouter>,
     )
     const item = await screen.findByRole('button', {
-      name: /Jahreshauptversammlung · Hubertusverein · Versammlung/,
+      name: /Jahreshauptversammlung Hubertusverein Versammlung/,
     })
     expect(item).toHaveAttribute('title', expect.stringContaining('Versammlung'))
     const legend = screen.getByRole('list', { name: 'Kategorien' })

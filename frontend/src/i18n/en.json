@@ -7308,7 +7308,7 @@
   "{taken} von {needed}": "{taken} of {needed}",
   "Absage nur über die Verwaltung": "Cancellation only via the administration",
   "Absagen bis Tage vorher": "Cancel up to days before",
-  "Absagen: {shift}": "Cancel: {shift}",
+  "Dienst absagen: {shift}": "Cancel duty: {shift}",
   "Aktion": "Action",
   "Der Plan ist abgeschlossen.": "The roster is closed.",
   "Der Plan steht im Mitgliederbereich.": "The roster is shown in the member area.",
@@ -7318,7 +7318,7 @@
   "Eingetragene sehen, wer noch in ihrer Schicht ist": "People signed up see who else is on their shift",
   "Einstellungen des Plans": "Roster settings",
   "Einstellungen speichern": "Save settings",
-  "Eintragen: {shift}": "Sign up: {shift}",
+  "Mich eintragen: {shift}": "Sign me up: {shift}",
   "Erinnerung Tage vorher": "Reminder days before",
   "Frei": "Free",
   "Für Dienste eintragen und eigene Dienste sehen": "Sign up for duties and see your own duties",
@@ -7937,7 +7937,6 @@
   "Guten Tag, {name}": "Hello, {name}",
   "Guten Abend": "Good evening",
   "Guten Abend, {name}": "Good evening, {name}",
-  "Kurzübersicht": "Summary",
   "Zu diesem Termin": "For this event",
   "Zur Versammlung": "Go to meeting",
   "Dienstplan: {title}": "Duty roster: {title}",
@@ -12307,5 +12306,7 @@
   "Wähle oben die passende Person oder „Keine davon“, dann geht es weiter.": "Choose the matching person above, or “None of these”, to continue.",
   "Ohne Zwei-Faktor-Anmeldung ruht das Verfassen von Rundschreiben: Sie schützt alle Empfänger, falls ein Passwort in falsche Hände gerät. Das Einrichten dauert zwei Minuten; danach kannst du sofort wieder Rundschreiben verfassen.": "Without two-factor sign-in, writing circulars is paused: it protects all recipients if a password falls into the wrong hands. Setting it up takes two minutes; afterwards you can write circulars again right away.",
   "Deine Rechte ruhen, weil die Frist für die Zwei-Faktor-Anmeldung abgelaufen ist. Sobald du sie eingerichtet hast, gelten sie wieder.": "Your permissions are paused because the deadline for two-factor sign-in has passed. As soon as you set it up, they apply again.",
-  "Vielleicht ruht das Recht nur: Ohne Zwei-Faktor-Anmeldung ruhen Rundschreiben, Exporte und das Buchen in der Kasse. Sobald du sie eingerichtet hast, gelten sie wieder.": "The permission may only be paused: without two-factor sign-in, circulars, exports and booking in the treasury are paused. As soon as you set it up, they apply again."
+  "Vielleicht ruht das Recht nur: Ohne Zwei-Faktor-Anmeldung ruhen Rundschreiben, Exporte und das Buchen in der Kasse. Sobald du sie eingerichtet hast, gelten sie wieder.": "The permission may only be paused: without two-factor sign-in, circulars, exports and booking in the treasury are paused. As soon as you set it up, they apply again.",
+  "Alle {n} ansehen": "View all {n}",
+  "Nach Art": "By type"
 }

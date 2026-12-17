@@ -371,26 +371,30 @@ export function HomeBoard({
               )}
             </p>
           )}
-          <div className="button-row push-right">
-            {editing && own && (
+          {/* „Startseite anpassen“ ist selten: als Textlink am Seitenende statt als Knopf neben
+              der Begrüßung (UI-/UX-Audit 17.12., W-13); beim Anpassen stehen die Knöpfe oben */}
+          {editing && (
+            <div className="button-row push-right">
+              {own && (
+                <button
+                  type="button"
+                  className="button"
+                  disabled={busy}
+                  onClick={() => void save({ layout: { [scope]: null } })}
+                >
+                  {t('Standard wiederherstellen')}
+                </button>
+              )}
               <button
                 type="button"
-                className="button"
-                disabled={busy}
-                onClick={() => void save({ layout: { [scope]: null } })}
+                className="button button-primary"
+                aria-pressed={true}
+                onClick={() => setEditing(false)}
               >
-                {t('Standard wiederherstellen')}
+                {t('Fertig')}
               </button>
-            )}
-            <button
-              type="button"
-              className={editing ? 'button button-primary' : 'button'}
-              aria-pressed={editing}
-              onClick={() => setEditing(!editing)}
-            >
-              {editing ? t('Fertig') : t('Startseite anpassen')}
-            </button>
-          </div>
+            </div>
+          )}
         </div>
       )}
       {error && <Alert kind="error">{error}</Alert>}
@@ -587,6 +591,18 @@ export function HomeBoard({
       {/* Weitere Karten (z. B. „Übersicht“) stehen unter dem Raster: im feinen Raster hätten sie
           nur eine Zeile (0,5 rem) und lägen über der Fußzeile */}
       {children && <div className="home-board-extra">{children}</div>}
+      {available.length > 0 && !editing && (
+        <p className="home-board-foot">
+          <button
+            type="button"
+            className="link-button"
+            aria-pressed={false}
+            onClick={() => setEditing(true)}
+          >
+            {t('Startseite anpassen')}
+          </button>
+        </p>
+      )}
     </>
   )
 }

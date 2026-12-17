@@ -61,14 +61,15 @@ class User(AbstractUser):
     language = models.CharField(
         "Sprache", max_length=5, choices=settings.LANGUAGES, default="de", db_default="de"
     )
-    # Darstellung der Web-App (X-02): hell, dunkel oder wie das Gerät. Vorgabe ist hell; dunkel
-    # gibt es nur auf eigenen Wunsch. Im Konto gespeichert, damit sie auf allen Geräten gilt.
+    # Darstellung der Web-App (X-02): hell, dunkel oder wie das Gerät. Vorgabe für neue Konten
+    # ist „wie das Gerät“ wie in den Apps (UI-/UX-Audit 17.12. X-03); bestehende Konten behalten
+    # ihre Einstellung. Im Konto gespeichert, damit sie auf allen Geräten gilt.
     color_scheme = models.CharField(
         "Darstellung",
         max_length=5,
         choices=[("auto", "Wie Gerät"), ("light", "Hell"), ("dark", "Dunkel")],
-        default="light",
-        db_default="light",
+        default="auto",
+        db_default="auto",
     )
     # Startseite (S-04): ausgeblendete Schnellaktionen, Schlüssel wie im Frontend; "*" blendet
     # den ganzen Block aus. Reine Anzeigepräferenz, null = alle zeigen.

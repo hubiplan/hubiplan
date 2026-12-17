@@ -7,11 +7,11 @@
 ;(function () {
   try {
     var root = document.documentElement
-    // Darstellung wie src/theme/colorScheme.ts (Vorgabe hell)
+    // Darstellung wie src/theme/colorScheme.ts (Vorgabe: wie das Gerät)
     var choice = localStorage.getItem('hubiplan.darstellung')
     var dark =
       choice === 'dark' ||
-      (choice === 'auto' &&
+      (choice !== 'light' &&
         !!window.matchMedia &&
         window.matchMedia('(prefers-color-scheme: dark)').matches)
     if (dark) root.setAttribute('data-theme', 'dark')

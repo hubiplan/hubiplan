@@ -478,9 +478,16 @@ export function useLayout() {
       )
     : null
   const memberCurrent = memberNav ? currentMemberArea(memberNav, pathname) : null
+  // Die Bereichsleiste führt zur Übersicht des Bereichs, nicht in eine seiner Seiten (UI-/UX-Audit
+  // 17.12. W-04). Hat der Bereich eine eigene Hauptseite (Mitglieder, Finanzen, Webseite) oder nur
+  // eine Seite, führt sie dorthin.
+  const areaLink = (a: (typeof areas)[number]) =>
+    a.items.length > 1 && a.items[0].id !== a.id && a.id !== 'finanzen'
+      ? `/bereich/${a.id}`
+      : moduleLink(a.items[0])
   const railItems = memberNav
     ? memberNav.map((a) => ({ id: a.id, label: a.label, icon: a.icon, to: a.links[0].to }))
-    : areas.map((a) => ({ id: a.id, label: a.label, icon: a.icon, to: moduleLink(a.items[0]) }))
+    : areas.map((a) => ({ id: a.id, label: a.label, icon: a.icon, to: areaLink(a) }))
   const railCurrent = memberNav ? memberCurrent?.id : currentArea?.id
   const hasMenu = memberNav ? (memberCurrent?.links.length ?? 0) > 1 : areaHasMenu
   const menuTitle = memberNav ? memberCurrent?.label : currentArea?.label

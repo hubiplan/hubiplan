@@ -66,6 +66,7 @@ December 2026:
 - **Large screens**: compact member file, help next to the page, tables and cards use the width.
 - Informal address (“du”) everywhere in German.
 - **Clearer to use**: when admitting a member, nothing is preselected among possible matches any more. During the deadline for two-factor sign-in, Circulars stays in the menu and gives the reason. The Settings menu shows each entry once, Teams loads again, and links in notice boxes are easier to read in dark mode. The member list heading matches its menu entry, and in Finance the group is called “Setup” as in all areas.
+- **Calmer to work with**: a click on an area opens its overview. “To do” on the home page shows one row per kind, **Customise home page** is at the end. The member list keeps its filters under Filters on large screens too. Without a choice of your own, the appearance follows your device, disabled buttons are visibly fainter, and **Undo** and **To do** are labelled at the top.
 
 November 2026:
 

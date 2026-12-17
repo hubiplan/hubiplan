@@ -13,7 +13,8 @@ export function TaskTileRow({
 }: {
   title: string
   link: string
-  kind: string
+  /** Art des Eintrags; fehlt, wenn die Zeile schon unter ihrer Art steht */
+  kind?: string
   detail?: string
   due?: string
   overdue?: boolean
@@ -32,10 +33,12 @@ export function TaskTileRow({
         </label>
       )}
       <div className="task-overview-content">
-        <div className="task-overview-meta">
-          <span>{kind}</span>
-          {due && <span className="task-overview-due">{due}</span>}
-        </div>
+        {(kind || due) && (
+          <div className="task-overview-meta">
+            {kind && <span>{kind}</span>}
+            {due && <span className="task-overview-due">{due}</span>}
+          </div>
+        )}
         <Link className="task-overview-title" to={link}>
           {title}
         </Link>
