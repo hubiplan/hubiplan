@@ -15,6 +15,7 @@ import { PaymentForm } from './PaymentForm.tsx'
 import { InvoiceForm } from './InvoiceForm.tsx'
 import { useRowSearch } from '../../components/RowSearch.tsx'
 import { useRowSort } from '../../components/RowSort.tsx'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export function InvoiceDetail({
   id,
@@ -248,7 +249,7 @@ export function InvoiceDetail({
         <thead>
           <tr>
             {lineSort.head('text', collective ? t('Mitglied') : t('Posten'))}
-            <th />
+            <HiddenTh label={t('Angaben')} />
             {lineSort.head('amount', t('Betrag'), { className: 'num' })}
           </tr>
         </thead>
@@ -268,13 +269,13 @@ export function InvoiceDetail({
         <tfoot>
           <tr>
             <th>{t('Gesamt')}</th>
-            <th />
+            <td />
             <th className="num">{euro(inv.total)}</th>
           </tr>
           {Number(inv.prepaid ?? 0) > 0 && (
             <tr>
               <th>{t('Angerechnete Anzahlungen')}</th>
-              <th />
+              <td />
               <th className="num">−{euro(inv.prepaid!)}</th>
             </tr>
           )}
@@ -292,7 +293,7 @@ export function InvoiceDetail({
           {(Number(inv.paid) > 0 || Number(inv.prepaid ?? 0) > 0) && (
             <tr>
               <th>{t('noch offen')}</th>
-              <th />
+              <td />
               <th className="num">{euro(inv.outstanding)}</th>
             </tr>
           )}

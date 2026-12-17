@@ -238,7 +238,7 @@ export function SharingPanel({ base }: { base: CalendarBase }) {
       {nothing && <p className="muted">{t('Hier gibt es keine Einheit darüber oder darunter.')}</p>}
       {(data.up_possible || data.down_possible) && (
         <fieldset disabled={busy || !data.editable} className="stack-sm">
-          <h3>{t('Eigene Termine')}</h3>
+          <h2>{t('Eigene Termine')}</h2>
           {data.up_possible && (
             <Checkbox
               label={t('Nach oben weitergeben (im Kalender der übergeordneten Einheit)')}
@@ -264,9 +264,9 @@ export function SharingPanel({ base }: { base: CalendarBase }) {
       )}
       {data.units.length > 0 && (
         <div className="stack-sm">
-          <h3>
+          <h2>
             {t('Termine der')} {tm.pl}
-          </h3>
+          </h2>
           <p className="small muted">
             {t('Ohne eigene Verwaltung des Kalenders entscheidest du hier für sie.')}
           </p>

@@ -9,6 +9,7 @@ import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { useTerms } from '../../org/terms.ts'
 import { StatusBadge } from './StatusBadge.tsx'
 import { t } from '../../i18n/index.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export function ReceivedPage() {
   const org = useActiveOrg()
@@ -56,7 +57,7 @@ export function ReceivedPage() {
                 {sorting.head('status', t('Status'))}
                 {sorting.head('total', t('Betrag'), { className: 'num' })}
                 {sorting.head('open', t('offen'), { className: 'num' })}
-                <th />
+                <HiddenTh />
               </tr>
             </thead>
             <tbody>

@@ -375,7 +375,7 @@ export function EvaluationPage() {
                 <th className="num">{euro(tm.start)}</th>
                 <th className="num">{euro(tm.income)}</th>
                 <th className="num">{euro(tm.expense)}</th>
-                <th />
+                <td />
                 <th className="num">{euro(tm.end)}</th>
               </tr>
             </tfoot>

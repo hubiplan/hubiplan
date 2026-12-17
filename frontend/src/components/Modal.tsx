@@ -117,12 +117,16 @@ export function Modal({
         >
           <div className="modal-head">
             <h2 id={titleId}>{title}</h2>
+            {/* Oben nur das Zeichen ×, unten steht in Formularen „Abbrechen“: ein sichtbarer
+                Text-Schließweg je Dialog (UI-/UX-Audit 17.12., W-15) */}
             <button
               type="button"
-              className="button button-ghost"
+              className="button button-ghost modal-close"
+              aria-label={t('Schließen')}
+              title={t('Schließen')}
               onClick={() => void requestClose()}
             >
-              {t('Schließen')}
+              <span aria-hidden="true">×</span>
             </button>
           </div>
           {children}

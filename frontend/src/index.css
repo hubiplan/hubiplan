@@ -3271,6 +3271,13 @@ button.tab.active {
 .modal-head > button {
   flex: 0 0 auto;
 }
+.modal-head > .modal-close {
+  min-width: var(--control-height, 2.75rem);
+  min-height: var(--control-height, 2.75rem);
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
 /* W-09 (UX-Audit 08.11.): Termin-Dialog mit festem Kopf und fester Fußleiste, Inhalt scrollt innen */
 .modal:has(.event-form) {
   box-sizing: border-box;
@@ -6233,6 +6240,14 @@ label:has(> .file-input:focus-visible) {
   margin-top: var(--space-4);
 }
 /* Seltene Aktion „Startseite anpassen“ als Textlink am Ende (UI-/UX-Audit 17.12., W-13) */
+/* Klickziele auf der Startseite mindestens 24 px hoch (UI-/UX-Audit 17.12., W-17) */
+.home-tile-actions a:not(.button),
+.mfa-hint a,
+.home-block .tile > p:last-child > a:only-child {
+  display: inline-block;
+  min-height: 1.5rem;
+  padding-block: 0.125rem;
+}
 .home-board-foot {
   margin: var(--space-5) 0 0;
   text-align: end;
@@ -7952,6 +7967,14 @@ html {
 .topbar-search > .quick-search-button kbd {
   margin-left: auto;
   background: var(--color-surface);
+  /* Das Kürzel bleibt ganz, „Schnellsuche“ weicht mit Auslassung (UI-/UX-Audit 17.12., W-18) */
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.topbar-search > .quick-search-button > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 /* „Neu“ bleibt der eine gefüllte Knopf der Kopfzeile; die übrigen dort sind leicht */
 .topbar-user > .new-menu > .new-menu-button {

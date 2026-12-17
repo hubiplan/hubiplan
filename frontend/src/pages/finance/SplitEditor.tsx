@@ -7,6 +7,7 @@ import { errorMessage } from '../../components/forms.ts'
 import { Alert } from '../../components/ui.tsx'
 import { Why } from '../../learning/Aids.tsx'
 import { t } from '../../i18n/index.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 interface Row {
   category: string
@@ -97,7 +98,7 @@ export function SplitEditor({
               <th className="num">{t('Betrag')}</th>
               {projects.length > 0 && <th>{t('Veranstaltung')}</th>}
               <th>{t('Buchungstext (optional)')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

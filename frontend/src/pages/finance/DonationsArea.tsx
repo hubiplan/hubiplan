@@ -13,6 +13,7 @@ import { t } from '../../i18n/index.ts'
 import { DonationsList } from './DonationsList.tsx'
 import { thisYear, yearOptions } from './donationsHelpers.ts'
 import { PageNav } from './PageNav.tsx'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export function DonationsArea({ canEdit }: { canEdit: boolean }) {
   return (
@@ -102,7 +103,7 @@ function StatementsList({ canEdit }: { canEdit: boolean }) {
               <th>{t('Zuwendender')}</th>
               <th>{t('Art')}</th>
               <th className="num">{t('Betrag')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>
@@ -208,7 +209,7 @@ function EarmarksList({ canEdit }: { canEdit: boolean }) {
               <th className="num">{t('Spenden')}</th>
               <th className="num">{t('verwendet')}</th>
               <th className="num">{t('Rest')}</th>
-              {canEdit && <th />}
+              {canEdit && <HiddenTh />}
             </tr>
           </thead>
           <tbody>

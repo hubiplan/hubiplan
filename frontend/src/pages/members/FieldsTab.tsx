@@ -4,6 +4,7 @@ import type { FieldType, FieldValue, MemberField, Scalar, Subfield } from '../..
 import { useAutoSave, useLoad } from '../../components/forms.ts'
 import { Alert, SaveStatus, Loading } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 type LoadValues = (org: number, id: number) => Promise<MemberField[]>
 type SaveValues = (
@@ -256,7 +257,7 @@ function RepeatableInput({
               {subfields.map((s) => (
                 <th key={s.key}>{s.label}</th>
               ))}
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

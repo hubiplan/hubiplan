@@ -7,6 +7,7 @@ import { Alert, Field, Loading } from '../../components/ui.tsx'
 import { HowTo, Term, Why } from '../../learning/Aids.tsx'
 import { t } from '../../i18n/index.ts'
 import { useOrgBillingSettings } from './rulesHelpers.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export function DunningLevelsPage() {
   const { org, settings } = useOrgBillingSettings()
@@ -76,7 +77,7 @@ function DunningLevelsCard({ orgId, canEdit }: { orgId: number; canEdit: boolean
               <th>{t('Stufe')}</th>
               <th>{t('fällig nach')}</th>
               <th className="num">{t('Gebühr')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

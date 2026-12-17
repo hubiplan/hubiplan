@@ -23,6 +23,7 @@ import { auditCloseChecks } from '../../learning/checks.ts'
 import { t } from '../../i18n/index.ts'
 import { EmptyList } from '../../components/EmptyList.tsx'
 import { useFinanceSettings } from '../../components/masterData.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 function resultOptions(): { value: AuditResult; label: string }[] {
   return [
@@ -630,7 +631,7 @@ function AuditDetail({ id, onBack }: { id: number; onBack: () => void }) {
               <th className="num">{t('Nachweis')}</th>
               <th className="num">{t('Differenz')}</th>
               <th>{t('Anmerkung')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

@@ -13,6 +13,7 @@ import { HowTo, Term, Why } from '../../learning/Aids.tsx'
 import { t } from '../../i18n/index.ts'
 import { EmptyList } from '../../components/EmptyList.tsx'
 import { useFinanceAccounts, useFinanceCategories } from '../../components/masterData.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 function todayIso(): string {
   const d = new Date()
@@ -102,7 +103,7 @@ export function CashCountsPage({ canEdit }: { canEdit: boolean }) {
               <th>{t('Art')}</th>
               <th className="num">{t('gezählt')}</th>
               <th className="num">{t('Ergebnis')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

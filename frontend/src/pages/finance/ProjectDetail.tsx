@@ -13,6 +13,7 @@ import { ProjectForm } from './ProjectForm.tsx'
 import { period } from './projectsHelpers.ts'
 import { AssignBookings } from './AssignBookings.tsx'
 import { ProjectResult } from './ProjectResult.tsx'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export function ProjectDetail() {
   const org = useActiveOrg()
@@ -260,7 +261,7 @@ export function ProjectDetail() {
                   <th>{t('Text')}</th>
                   <th>{t('Kategorie')}</th>
                   <th className="num">{t('Betrag')}</th>
-                  {canEdit && <th />}
+                  {canEdit && <HiddenTh />}
                 </tr>
               </thead>
               <tbody>

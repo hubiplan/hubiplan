@@ -15,6 +15,7 @@ import { confirmDialog } from '../../components/dialog.ts'
 import { useOrg } from '../../org/OrgContext.tsx'
 import { useTerms } from '../../org/terms.ts'
 import { t } from '../../i18n/index.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export function DeptInvoices({ deptId }: { deptId: number }) {
   const { data, error } = useLoad(() => portalBillingApi.deptInvoices(deptId), [deptId])
@@ -51,7 +52,7 @@ export function DeptInvoices({ deptId }: { deptId: number }) {
             <thead>
               <tr>
                 <th>{t('Mitglied')}</th>
-                <th />
+                <HiddenTh label={t('Angaben')} />
                 <th className="num">{t('Beitrag')}</th>
               </tr>
             </thead>
@@ -67,13 +68,13 @@ export function DeptInvoices({ deptId }: { deptId: number }) {
             <tfoot>
               <tr>
                 <th>{t('Gesamt')}</th>
-                <th />
+                <td />
                 <th className="num">{euro(inv.total)}</th>
               </tr>
               {Number(inv.paid) > 0 && (
                 <tr>
                   <th>{t('bezahlt')}</th>
-                  <th />
+                  <td />
                   <th className="num">{euro(inv.paid)}</th>
                 </tr>
               )}

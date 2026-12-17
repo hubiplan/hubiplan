@@ -9,6 +9,7 @@ import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { PERM } from '../../api/orgs.ts'
 import { Term, Why } from '../../learning/Aids.tsx'
 import { t } from '../../i18n/index.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export function DunningsPage() {
   const org = useActiveOrg()
@@ -86,7 +87,7 @@ export function DunningsPage() {
             <table className="table">
               <thead>
                 <tr>
-                  <th />
+                  <HiddenTh label={t('Auswahl')} />
                   <th>{t('Rechnung')}</th>
                   <th>{t('Empfänger')}</th>
                   <th>

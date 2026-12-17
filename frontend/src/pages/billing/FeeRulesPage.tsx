@@ -12,6 +12,7 @@ import { HouseholdFeeRulesCard } from './HouseholdFeeRules.tsx'
 import { FeeProofDiscountsCard } from './FeeProofDiscounts.tsx'
 import { locale, t } from '../../i18n/index.ts'
 import { useOrgBillingSettings } from './rulesHelpers.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 /** Beitragssätze: je Mitgliedsart (Verein) bzw. je gemeldetem Mitglied (Dachverband) und Altersstufen. */
 export function FeeRulesPage() {
@@ -197,7 +198,7 @@ function AgeRatesCard({
               <th>{t('Alter')}</th>
               <th>{t('gilt für')}</th>
               <th>{t('Beitrag')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>
@@ -370,7 +371,7 @@ function SizeRatesCard({ orgId, canEdit }: { orgId: number; canEdit: boolean }) 
               <th>{t('Größe')}</th>
               <th>{t('gilt für')}</th>
               <th>{t('Beitrag')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

@@ -11,6 +11,7 @@ import { Why } from '../../learning/Aids.tsx'
 import { t } from '../../i18n/index.ts'
 import { useFinanceCategories, useFinanceSettings } from '../../components/masterData.ts'
 import { CategoryTemplates } from './CategoryTemplates.tsx'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 const CATEGORY_KIND = {
   both: t('Einnahmen und Ausgaben'),
@@ -187,7 +188,7 @@ export function CategoriesPage() {
               {vatOn && <th>{t('Umsatzsteuer')}</th>}
               {datevOn && <th>{t('DATEV-Konto')}</th>}
               <th className="num">{t('Buchungen')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

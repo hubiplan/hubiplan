@@ -12,6 +12,7 @@ import { HowTo, Term, Why } from '../../learning/Aids.tsx'
 import { t } from '../../i18n/index.ts'
 import { EmptyList } from '../../components/EmptyList.tsx'
 import { useFinanceSettings } from '../../components/masterData.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 function todayIso(): string {
   const d = new Date()
@@ -367,7 +368,7 @@ function ReserveCard({
               <th>{t('Datum')}</th>
               <th>{t('Bewegung')}</th>
               <th className="num">{t('Betrag')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

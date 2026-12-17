@@ -92,6 +92,9 @@ export function QuickSearch({
         className="button quick-search-button"
         aria-haspopup="dialog"
         aria-keyshortcuts={mac ? 'Meta+K' : 'Control+K'}
+        // Wird das Kürzel bei engem Platz oder großen Textabständen abgeschnitten, nennt es der
+        // Tooltip (UI-/UX-Audit 17.12., W-18)
+        title={`${t('Schnellsuche')} (${mac ? MAC_SHORTCUT : t('Strg K')})`}
         onClick={() => setOpen(true)}
       >
         <svg

@@ -181,14 +181,16 @@ describe('W-08: Pflichtfelder und Fehler am Feld', () => {
     // Abgefangen: keine Blase des Browsers
     expect(invalid.defaultPrevented).toBe(true)
     expect(name).toHaveAttribute('aria-invalid', 'true')
-    expect(name).toHaveAccessibleDescription('Bitte fülle dieses Feld aus.')
-    expect(title).toHaveAccessibleDescription('Bitte fülle dieses Feld aus.')
+    // Mit Feldname (UI-/UX-Audit 17.12., W-14)
+    expect(name).toHaveAccessibleDescription('Bitte fülle „Nachname“ aus.')
+    expect(title).toHaveAccessibleDescription('Bitte fülle „Titel“ aus.')
     expect(document.activeElement).toBe(name)
 
     // Nach der Eingabe verschwindet die Meldung
     fireEvent.change(name, { target: { value: 'Muster' } })
     fireEvent.input(name)
     expect(name).toHaveAttribute('aria-invalid', 'false')
-    expect(screen.getAllByText('Bitte fülle dieses Feld aus.')).toHaveLength(1)
+    expect(screen.queryByText('Bitte fülle „Nachname“ aus.')).toBeNull()
+    expect(screen.getAllByText('Bitte fülle „Titel“ aus.')).toHaveLength(1)
   })
 })

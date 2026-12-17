@@ -9,6 +9,7 @@ import { useLoad } from '../../components/forms.ts'
 import { t, tn } from '../../i18n/index.ts'
 import { PlatformOrgForm } from './PlatformOrgForm.tsx'
 import { ACCESS_LABELS } from './platformHelpers.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 /** Freigeschaltete Module als Kennzeichen mit Zählung, aufklappbar (UX-Audit 08.11., W-20 e). */
 function ModuleChips({ ids, labels }: { ids: string[]; labels: { id: string; label: string }[] }) {
@@ -99,7 +100,7 @@ export function PlatformOrgsPage() {
           <tr>
             <th>{t('Einheit')}</th>
             <th>{t('Freigaben')}</th>
-            <th />
+            <HiddenTh />
           </tr>
         </thead>
         <tbody>

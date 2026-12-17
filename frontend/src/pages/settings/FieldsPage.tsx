@@ -14,6 +14,7 @@ import { useTerms } from '../../org/terms.ts'
 import { t } from '../../i18n/index.ts'
 import { Why } from '../../learning/Aids.tsx'
 import { EmptyList } from '../../components/EmptyList.tsx'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 const typeLabel = (tmx: FieldType) => FIELD_TYPES.find((x) => x.value === tmx)?.label ?? tmx
 
@@ -227,7 +228,7 @@ export function FieldsAdmin({
             <tr>
               <th>{t('Feld')}</th>
               <th>{t('Typ')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

@@ -22,6 +22,7 @@ import { Checklist } from '../../learning/Checklist.tsx'
 import { debitChecks } from '../../learning/checks.ts'
 import { t } from '../../i18n/index.ts'
 import { useBillingSettings } from '../../components/masterData.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 /** So viele Läufe zeigt die Seite zunächst; ältere erst auf Wunsch. */
 const RUNS_SHOWN = 10
@@ -155,7 +156,7 @@ function NewRun({
             <table className="table">
               <thead>
                 <tr>
-                  <th />
+                  <HiddenTh label={t('Auswahl')} />
                   <th>{t('Rechnung')}</th>
                   <th>
                     <Term k="payer">{t('Zahler')}</Term>
@@ -558,7 +559,7 @@ function MandatesCard({ orgId, canEdit }: { orgId: number; canEdit: boolean }) {
                 </th>
                 <th>{t('erteilt')}</th>
                 <th>{t('Status')}</th>
-                <th />
+                <HiddenTh />
               </tr>
             </thead>
             <tbody>

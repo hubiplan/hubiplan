@@ -8,6 +8,7 @@ import { errorMessage, formatDate, useLoad } from '../../components/forms.ts'
 import { Alert } from '../../components/ui.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export function InvoiceList({ coupling, onChange }: { coupling: Coupling; onChange: () => void }) {
   const [open, setOpen] = useState<number | null>(null)
@@ -23,7 +24,7 @@ export function InvoiceList({ coupling, onChange }: { coupling: Coupling; onChan
             <th>{t('fällig')}</th>
             <th className="num">{t('Betrag')}</th>
             <th>{t('Stand')}</th>
-            <th />
+            <HiddenTh />
           </tr>
         </thead>
         <tbody>

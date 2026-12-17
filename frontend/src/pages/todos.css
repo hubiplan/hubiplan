@@ -89,9 +89,10 @@
   outline-offset: 2px;
 }
 
+/* 24 px wie WCAG 2.5.8 verlangt; die ganze Fläche darum ist ohnehin anklickbar (W-17) */
 .task-overview-check input {
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 1.5rem;
+  height: 1.5rem;
   margin: 0;
 }
 

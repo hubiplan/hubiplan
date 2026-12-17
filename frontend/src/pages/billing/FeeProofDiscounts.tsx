@@ -14,6 +14,7 @@ import { t } from '../../i18n/index.ts'
 import { useOptionalOrg } from '../../org/OrgContext.tsx'
 import { Why } from '../../learning/Aids.tsx'
 import { useMemberTypes } from '../../components/masterData.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 const DEFAULT_KINDS = [
   'Immatrikulationsbescheinigung',
@@ -181,7 +182,7 @@ export function FeeProofDiscountsCard({ orgId, canEdit }: { orgId: number; canEd
               <th>{t('Beitrag')}</th>
               <th>{t('Frist')}</th>
               <th>{t('gilt für')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

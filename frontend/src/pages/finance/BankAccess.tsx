@@ -15,6 +15,7 @@ import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t, tn } from '../../i18n/index.ts'
 import { Why } from '../../learning/Aids.tsx'
 import { PayeeCheckForm } from './PayeeCheckForm.tsx'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 type Kind = 'setup' | 'fetch'
 type Open =
@@ -80,7 +81,7 @@ export function BankAccessCard({
               <th>{t('Bankzugang')}</th>
               <th>{t('Konten')}</th>
               <th>{t('Stand')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

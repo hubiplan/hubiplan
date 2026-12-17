@@ -20,17 +20,47 @@ function isControl(el: EventTarget | null): el is Control {
   )
 }
 
+/**
+ * Name des Felds für die Meldung: die sichtbare Beschriftung ohne Zusätze wie „(Pflicht)“ oder
+ * „(optional)“, sonst aria-label. Leer, wenn es keinen kurzen Namen gibt (UI-/UX-Audit 17.12.,
+ * W-14: „Bitte fülle „Nachname“ aus.“ statt nur „Bitte fülle dieses Feld aus.“).
+ */
+export function fieldName(el: Control): string {
+  const label = el.labels?.[0]
+  let text = ''
+  if (label) {
+    // Nur der Text der Beschriftung selbst, ohne Feld, Hinweise oder Hilfeknöpfe darin
+    const copy = label.cloneNode(true) as HTMLElement
+    for (const x of Array.from(
+      copy.querySelectorAll('input, select, textarea, button, small, .field-hint, .sr-only'),
+    ))
+      x.remove()
+    text = copy.textContent ?? ''
+  }
+  if (!text.trim()) text = el.getAttribute('aria-label') ?? ''
+  text = text
+    .replace(/\s+/g, ' ')
+    .replace(/\((Pflicht|optional|required)[^)]*\)/gi, '')
+    .replace(/[*:]+\s*$/, '')
+    .trim()
+  return text.length > 0 && text.length <= 60 ? text : ''
+}
+
 /** Text der Meldung für ein ungültiges Feld, in der Sprache der Oberfläche. */
 export function validityMessage(el: Control): string {
   const v = el.validity
   const type = el instanceof HTMLInputElement ? el.type : el.tagName.toLowerCase()
   if (v.customError && el.validationMessage) return el.validationMessage
   if (v.valueMissing) {
-    if (type === 'select') return t('Bitte wähle etwas aus.')
+    const name = fieldName(el)
+    if (type === 'select')
+      return name
+        ? t('Bitte wähle bei „{feld}“ etwas aus.', { feld: name })
+        : t('Bitte wähle etwas aus.')
     if (type === 'checkbox') return t('Bitte setze dieses Häkchen.')
     if (type === 'radio') return t('Bitte wähle eine Möglichkeit aus.')
     if (type === 'file') return t('Bitte wähle eine Datei aus.')
-    return t('Bitte fülle dieses Feld aus.')
+    return name ? t('Bitte fülle „{feld}“ aus.', { feld: name }) : t('Bitte fülle dieses Feld aus.')
   }
   if (v.typeMismatch) {
     if (type === 'email') return t('Bitte gib eine gültige E-Mail-Adresse ein.')

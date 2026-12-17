@@ -16,6 +16,7 @@ import { t } from '../../i18n/index.ts'
 import { PageNav } from './PageNav.tsx'
 import { thisYear, yearOptions } from './donationsHelpers.ts'
 import { DonationForm } from './DonationForm.tsx'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export function DonationsList({ canEdit }: { canEdit: boolean }) {
   const org = useActiveOrg()
@@ -320,7 +321,7 @@ export function DonationsList({ canEdit }: { canEdit: boolean }) {
               <th>{t('Art')}</th>
               <th className="num">{t('Betrag')}</th>
               <th>{t('Bestätigung')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

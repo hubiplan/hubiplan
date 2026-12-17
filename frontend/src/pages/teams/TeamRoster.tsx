@@ -11,6 +11,7 @@ import { useRowSort } from '../../components/RowSort.tsx'
 import { errorMessage } from '../../components/forms.ts'
 import { Alert, Field, SelectField } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export interface RosterActions {
   search: (q: string) => Promise<{ members: Candidate[] }>
@@ -79,7 +80,7 @@ export function TeamRoster({
                 {sorting.head('role', t('Rolle'))}
                 <th>{t('Position')}</th>
                 {showYear && <th className="num">{t('Jahrgang')}</th>}
-                {canManage && <th />}
+                {canManage && <HiddenTh />}
               </tr>
             </thead>
             <tbody>
