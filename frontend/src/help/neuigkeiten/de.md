@@ -66,6 +66,7 @@ Dezember 2026:
 - **Große Bildschirme**: Akte kompakt, Hilfe neben der Seite, Tabellen und Karten nutzen die Breite.
 - Anrede überall „du“.
 - **Klarer bedienen**: Beim Aufnehmen ist bei möglichen Treffern nichts mehr vorausgewählt. In der Frist für die Zwei-Faktor-Anmeldung bleibt Rundschreiben im Menü und nennt den Grund. Das Menü Einstellungen zeigt jeden Eintrag einmal, Mannschaften lädt wieder, Links in Hinweiskästen sind im Dunkelmodus besser lesbar. Die Überschrift der Mitgliederliste heißt wie ihr Menüpunkt, und in Finanzen heißt die Gruppe „Einrichtung“ wie in allen Bereichen.
+- **Ruhiger arbeiten**: Ein Klick auf einen Bereich öffnet seine Übersicht. „Zu erledigen“ auf der Startseite zeigt je Art eine Zeile, **Startseite anpassen** steht am Ende. Die Mitgliederliste zeigt ihre Filter auch am großen Bildschirm unter **Filter**. Ohne eigene Wahl folgt die Darstellung dem Gerät, gesperrte Knöpfe sind sichtbar blasser, und **Rückgängig** und **Zu erledigen** sind oben beschriftet.
 
 November 2026:
 

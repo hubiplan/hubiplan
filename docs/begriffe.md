@@ -47,6 +47,8 @@ für dieselbe Sache. Die englischen Entsprechungen stehen in [glossar-en.md](glo
 | Wechselanfragen und Datenänderungen zusammen | **Mitglieder › Änderungen und Wechsel** | Members › Changes and transfers | „Anfragen“ als Menüpunkt |
 | Blättern in Listen | **Vorherige Seite / Nächste Seite** | Previous page / Next page | „Zurück / Weiter“ |
 | Aufgabe für Mitglieder | **Aufgabe** | Task | „To-do“ |
+| Online-Antrag auf Mitgliedschaft (Web und App-Verwaltung) | **Mitgliedsantrag**, **Mitgliedsanträge**; in der App steht die Handlung als Untertitel („prüfen, zustimmen, aufnehmen“) | Membership application(s) | „Beitrittsantrag“ |
+| Bereiche der App-Verwaltung, die es auch im Browser gibt | Name des Menüpunkts: **Belegung**, **Versammlungen**, **Fristenkalender**; die Handlung steht als Untertitel | Bookings, Meetings, Deadline calendar | „Belegung freigeben“, „Versammlung leiten“, „Fristen“ als Bereichsname |
 | Aufgaben anlegen und verteilen (App-Bereich Verwaltung) | **Aufgaben verteilen** | Assign tasks | „Aufgaben“ allein (so heißt der Reiter mit den eigenen) |
 | Funktion in einer Einheit (Kassierer, Zugführer), mit oder ohne Rechte | **Rolle** | Role | „Funktion“ in der Oberfläche |
 | Was eine Rolle darf; Seite in den Einstellungen | **Rechte**, **Einstellungen › Rollen und Rechte** | Permissions, Settings › Roles and permissions | „Rechte für Zugänge“, „Rollen & Benutzer“ |

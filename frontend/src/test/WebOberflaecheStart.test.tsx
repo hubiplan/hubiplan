@@ -6,7 +6,8 @@ import { AuthProvider } from '../auth/AuthContext.tsx'
 import { OrgProvider } from '../org/OrgContext.tsx'
 import { fakeApi, testOrg, testUser } from './fakeApi.ts'
 
-// Web-Oberfläche W10: Begrüßung mit Datum und Kurzübersicht „Zu erledigen“ auf der Startseite
+// Web-Oberfläche W10: Begrüßung mit Datum und Kurzübersicht „Zu erledigen“ auf der Startseite;
+// UI-/UX-Audit 17.12. W-13: je Art eine Zeile, „Startseite anpassen“ am Seitenende
 const SESSION = 'GET /_allauth/browser/v1/auth/session'
 
 function task(kind: string, label: string, title: string, link: string) {
@@ -49,9 +50,20 @@ describe('Startseite der Verwaltung', () => {
       </MemoryRouter>,
     )
     expect(await screen.findByText(/^(Guten Morgen|Guten Tag|Guten Abend), Petra$/)).toBeVisible()
-    const summary = await screen.findByRole('list', { name: 'Kurzübersicht' })
-    const links = within(summary).getAllByRole('link')
-    expect(links.map((l) => l.textContent)).toEqual(['Mitgliedsantrag 2', 'Datenänderung 1'])
-    expect(links[1]).toHaveAttribute('href', '/mitglieder/anfragen/aenderungen')
+    // Je Art eine aufklappbare Zeile mit Zähler (UI-/UX-Audit 17.12., W-13)
+    const groups = await screen.findByRole('list', { name: 'Nach Art' })
+    const rows = within(groups).getAllByRole('group')
+    expect(rows.map((r) => r.querySelector('summary')?.textContent)).toEqual([
+      'Mitgliedsantrag2',
+      'Datenänderung1',
+    ])
+    expect(
+      within(rows[1]).getByRole('link', { name: 'Erika Muster', hidden: true }),
+    ).toHaveAttribute('href', '/mitglieder/anfragen/aenderungen')
+    // Die Art steht nicht noch einmal in jeder Zeile
+    expect(
+      within(rows[0]).queryByText('Mitgliedsantrag', { selector: 'span:not(.task-group-label)' }),
+    ).toBeNull()
+    expect(screen.getByRole('button', { name: 'Alle 3 ansehen' })).toBeVisible()
   })
 })

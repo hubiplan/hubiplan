@@ -201,6 +201,10 @@ type ToolKey =
   | 'image'
   | 'source'
 
+/** Name eines Werkzeugknopfs: sichtbarer Text vorn, dann die Erklärung („Ü1: Überschrift“). */
+const toolName = (tm: { label: string; short?: string }) =>
+  tm.short ? `${tm.short}: ${tm.label}` : tm.label
+
 export function TextEditor({
   label,
   value,
@@ -418,6 +422,8 @@ export function TextEditor({
     key: ToolKey
     label: string
     text: ReactNode
+    /** Sichtbarer Text als Wort, wenn er nicht schon vorn in label steht (Ü1, F, • Liste) */
+    short?: string
     pressed?: boolean
     disabled?: boolean
     gapBefore?: boolean
@@ -440,6 +446,7 @@ export function TextEditor({
           key: 'h2',
           label: t('Überschrift'),
           text: t('Ü1'),
+          short: t('Ü1'),
           pressed: !!state && blockLevel(state) === 2,
           gapBefore: true,
         },
@@ -447,12 +454,14 @@ export function TextEditor({
           key: 'h3',
           label: t('Zwischenüberschrift'),
           text: t('Ü2'),
+          short: t('Ü2'),
           pressed: !!state && blockLevel(state) === 3,
         },
         {
           key: 'strong',
           label: t('Fett (Strg+B)'),
           text: <strong>{tc('Knopf fett', 'F')}</strong>,
+          short: tc('Knopf fett', 'F'),
           pressed: !!state && markActive(state, m.strong),
           gapBefore: true,
         },
@@ -460,12 +469,14 @@ export function TextEditor({
           key: 'em',
           label: t('Kursiv (Strg+I)'),
           text: <em>{tc('Knopf kursiv', 'K')}</em>,
+          short: tc('Knopf kursiv', 'K'),
           pressed: !!state && markActive(state, m.em),
         },
         {
           key: 'bullet',
           label: t('Aufzählung'),
           text: t('• Liste'),
+          short: t('• Liste'),
           pressed: !!state && listType(state) === n.bullet_list,
           gapBefore: true,
         },
@@ -473,6 +484,7 @@ export function TextEditor({
           key: 'ordered',
           label: t('Nummerierte Liste'),
           text: t('1. Liste'),
+          short: t('1. Liste'),
           pressed: !!state && listType(state) === n.ordered_list,
         },
         {
@@ -548,7 +560,8 @@ export function TextEditor({
             type="button"
             data-tool={tm.key}
             className={tm.gapBefore ? 'texteditor-gap' : undefined}
-            aria-label={tm.label}
+            // Der sichtbare Text steht vorn im Namen (WCAG 2.5.3, UI-/UX-Audit 17.12. W-10)
+            aria-label={toolName(tm)}
             title={tm.label}
             aria-pressed={tm.pressed === undefined ? undefined : tm.pressed}
             disabled={tm.disabled}

@@ -114,7 +114,9 @@ export function UndoControls({
           title={t('Rückgängig (Strg+Z)')}
           aria-label={t('Letzte Änderung rückgängig machen')}
         >
-          ↶
+          {/* Beschriftet: Rückgängig ist eine Sicherheitsfunktion (UI-/UX-Audit 17.12. W-12) */}
+          <span aria-hidden="true">↶</span>
+          <span className="undo-label">{t('Rückgängig')}</span>
         </button>
         <button
           type="button"

@@ -12,6 +12,7 @@ from django.utils.translation import gettext, ngettext
 
 from access.modules import module_on
 from billing import workhours
+from core.satz import satzende
 from registrations.member_filter import models_q_member
 from registrations.models import Registration
 from registrations.services import module_on as reg_on
@@ -88,8 +89,10 @@ def _workhours(ctx: PortalContext) -> Content:
             "Fehlen am {date} noch Stunden, kostet jede {amount}, zurzeit zusammen {total}."
         ).format(date=day_text(end), amount=euro(b.rate), total=euro(b.amount))
         if (end - day).days < WORKHOURS_LAST_DAYS:
-            c.reason = gettext("Bis {date} fehlen dir noch {hours}.").format(
-                date=day_text(end), hours=hours(b.missing)
+            c.reason = satzende(
+                gettext("Bis {date} fehlen dir noch {hours}.").format(
+                    date=day_text(end), hours=hours(b.missing)
+                )
             )
     else:
         c.text = gettext("Dein Soll für {year} ist erfüllt.").format(year=org.fiscal_label(year))

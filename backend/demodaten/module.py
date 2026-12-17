@@ -1112,9 +1112,29 @@ def _partner_details(name: str, address: dict) -> dict:
 
 def _admission(club) -> None:
     """Online-Aufnahmeantrag mit zwei offenen Anträgen (Zusatzfunktion von Mitglieder)."""
+    form = form_for(club)
+    # Wählbare Arten mit Beitrag, damit „Mitglied werden“ auf der Webseite zeigt, was es kostet
+    # (UI-/UX-Audit 17.12.2026, V-01)
+    if not form.types:
+        offered = [
+            ("aktiv", "Aktives Mitglied", "Active member", "Schießen, Training, Schützenfest"),
+            ("passiv", "Förderndes Mitglied", "Supporting member", ""),
+            ("Jungschütze", "Jungschütze", "Young shooter", ""),
+        ]
+        types = {t.name: t.pk for t in MemberType.objects.filter(organization=club)}
+        ApplicationForm.objects.filter(pk=form.pk).update(
+            types=[
+                {
+                    "id": types[name],
+                    "label": {"de": de, "en": en},
+                    "text": {"de": text, "en": "Shooting, training, festival"} if text else {},
+                }
+                for name, de, en, text in offered
+                if name in types
+            ]
+        )
     if Application.objects.filter(organization=club).exists():
         return
-    form = form_for(club)
     if not form.enabled:
         ApplicationForm.objects.filter(pk=form.pk).update(enabled=True)
     member_type = MemberType.objects.filter(organization=club, name="aktiv").first()

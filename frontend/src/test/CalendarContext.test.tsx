@@ -45,8 +45,8 @@ describe('Kalenderkontext', () => {
         ends_at: '2026-11-20T22:00:00+01:00',
       }),
     ])
-    const first = await screen.findByRole('button', { name: /Zugabend · Erster Zug/ })
-    const second = screen.getByRole('button', { name: /Zugabend · Zweiter Zug/ })
+    const first = await screen.findByRole('button', { name: /Zugabend Erster Zug/ })
+    const second = screen.getByRole('button', { name: /Zugabend Zweiter Zug/ })
     expect(within(first).getByText('Erster Zug')).toBeInTheDocument()
     expect(within(second).getByText('Zweiter Zug')).toBeInTheDocument()
     expect(first).toHaveAccessibleName(/20:00 – 22:00 Uhr/)

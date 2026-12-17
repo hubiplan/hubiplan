@@ -72,11 +72,13 @@ function eventColor(o: Occurrence): string {
 }
 
 function eventName(o: Occurrence, day?: string): string {
+  // Vorn der sichtbare Text in seiner Reihenfolge (Zeit, Titel, Kalender, Kategorie), damit
+  // Sprachsteuerung den Eintrag beim Namen findet (WCAG 2.5.3, UI-/UX-Audit 17.12. W-10)
+  const shown = [day ? dayTime(o, day) : '', o.title, calendarContext(o), o.category?.name ?? '']
+    .filter(Boolean)
+    .join(' ')
   return [
-    o.title,
-    calendarContext(o),
-    o.category?.name ?? '',
-    day ? dayTime(o, day) : '',
+    shown,
     formatRange(o.starts_at, o.ends_at, o.all_day),
     o.is_cancelled ? tc('event-status', 'abgesagt') : '',
   ]

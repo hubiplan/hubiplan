@@ -29,7 +29,7 @@ The home page is your workplace in the selected unit. Without a layout of your o
 
 On the left is the area bar in your club's colour. The areas provided are **Home**, **Members**, **Sub-units** (under the name your club uses for them), **Planning**, **Practice and matches** (training, rehearsals and teams), **Equipment** (equipment & rooms and bookings), **Divisions** (such as music and sheet music), **Club life**, **Communication**, **Website**, **Finances** and **Settings** (with GDPR); your unit can arrange them differently under Settings › Menu, rename them or turn a menu item into an area of its own.
 
-You only see the areas in which you have rights. A click opens the area; next to it, the light area menu shows only the pages of that area, for example Events, Meetings, Volunteer duties and Tasks under Planning. **Menu** at the bottom of the area bar collapses the area menu when a list needs more room, and opens it again; **Help** is below it.
+You only see the areas in which you have rights. A click opens the area, with its area overview if it has several pages; next to it, the light area menu shows only the pages of that area, for example Events, Meetings, Volunteer duties and Tasks under Planning. **Menu** at the bottom of the area bar collapses the area menu when a list needs more room, and opens it again; **Help** is below it.
 
 If a page has only a few sub-pages, they appear as tabs at the top of the content, for example in the members setup. The name of the area above the area menu opens the area overview: all pages of the area with a short note on what you do there and what is waiting there.
 
@@ -43,17 +43,17 @@ At the top, **Help on this page** opens help for the current page; on narrow scr
 
 **Quick search** at the top centre (or Ctrl+K, on a Mac ⌘K) jumps straight to a page: type a few letters, such as “remind” for Finance › Reminders, choose with the arrow keys and open with Enter. If you may see the club's members, you also find members there by name or membership number and land in the member record. Only what you can reach in the menu is found. On a phone, quick search is at the top of the menu (“More”).
 
-The bar at the bottom of a phone shows Start and two areas that suit your role, such as Finance for the treasurer or Meetings for the secretary; everything else is under “More”. Events from the calendar are found there by their title too, such as “meeting” for the general meeting; upcoming ones come first. With ↶ and ↷ at the top you undo or redo your latest changes; the arrow ▾ next to them shows your steps in this browser window. Older changes are listed under Settings › Log.
+The bar at the bottom of a phone shows Start and two areas that suit your role, such as Finance for the treasurer or Meetings for the secretary; everything else is under “More”. Events from the calendar are found there by their title too, such as “meeting” for the general meeting; upcoming ones come first. With **Undo** and ↷ at the top you undo or redo your latest changes; the arrow ▾ next to them shows your steps in this browser window. Older changes are listed under Settings › Log.
 
-Buttons have their own opaque background, including subtle actions, disabled buttons and file pickers. Selected views also use a distinct fill. Very light club colours are darkened for action buttons to keep them recognisable; the club logo and the remaining brand colour are preserved.
+Buttons have their own opaque background, including subtle actions and file pickers. Buttons that are not available right now are empty, with a dashed border and faint text. Selected views also use a distinct fill. Very light club colours are darkened for action buttons to keep them recognisable; the club logo and the remaining brand colour are preserved.
 
 ## To do
 
-Above all tiles you see the date and a greeting. When **To do** holds several kinds of entry, a summary at the top of the tile counts them, for example “2 Membership application”; a click opens the first entry of that kind.
+Above all tiles you see the date and a greeting. When **To do** holds several kinds of entry, each kind has one row with its count, for example “Membership application 2”; a click expands the entries of that kind. The tile shows at most five rows; “View all …” with the total expands everything.
 
 The **To do** tile comes first and collects tasks, approvals, requests, overdue invoices, open booking requests, held contact form messages, your own circular drafts untouched for a week, meeting invitations from two weeks before the invitation deadline, received motions and open minutes, open helper places in the next two weeks, queries and close entry deadlines, received invoices to review, invoice drafts, due reminders and direct debits, expired account invitations, bookings without a receipt in the current financial year, bank accounts whose statement for the previous month is still missing from the 5th, and missing required items of the [setup](/einstellungen/einrichtung); each entry only appears with the matching permission.
 
-The tick sign in the header shows the same number on every page; a click opens the first entries. Finance › Overview shows the same entries where they concern finance. The count is shown beside its heading. **New task** at the bottom of the tile opens the task dialog. **All tasks** beside it opens the overview. Each row separates its type, title and details; tasks that are due also show a due-date notice. Use the checkbox to complete a task if you have permission. Its title opens the details.
+**To do** in the header, with an inbox sign, shows the same number on every page; a click opens the first entries. Finance › Overview shows the same entries where they concern finance. The count is shown beside its heading. **New task** at the bottom of the tile opens the task dialog. **All tasks** beside it opens the overview. Each row separates its title and details, and its type when the entries are not split by type; tasks that are due also show a due-date notice. Use the checkbox to complete a task if you have permission. Its title opens the details.
 
 ## Quick actions
 
@@ -73,7 +73,7 @@ The **Notices** card collects what is not urgent: missing details in the legal n
 
 ## Customise the home page
 
-**Customise home page** at the top right lets you put the home page together the way you like. Each block then gets a dashed frame and a bar with **Show**, **Width** and **Height to fit content**. Grab a block anywhere and drag it to its new place; with the keyboard, use the handle and the arrow keys. Drag the corner at the bottom right to change width and height; with the keyboard, the left and right arrow keys there change the width and up and down the height.
+**Customise home page** at the end of the home page lets you put it together the way you like. Each block then gets a dashed frame and a bar with **Show**, **Width** and **Height to fit content**. Grab a block anywhere and drag it to its new place; with the keyboard, use the handle and the arrow keys. Drag the corner at the bottom right to change width and height; with the keyboard, the left and right arrow keys there change the width and up and down the height.
 
 The home page uses a grid of twelve columns and fine rows: a block moves up into the next gap that is wide enough, including below a shorter block next to it. You choose the width as ¼, ⅓, ½, ⅔, ¾ or full, and at the corner also in twelfths. If a block has a fixed height, its content scrolls inside the card; **Height to fit content** makes it as tall as needed again. Hidden blocks stay faintly visible while customising so you can switch them back on. On large screens, half-width blocks are shown as thirds, three side by side; while customising you see the width you set.
 

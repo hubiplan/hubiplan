@@ -251,26 +251,27 @@ export function MemberListPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        {/* Kurzer Platzhalter, Erklärung als Hilfetext: bricht um, statt gekürzt zu werden (VW-45) */}
-        <p id="member-search-hint" className="filters-hint muted small">
-          {t('Sucht nach Name, E-Mail, Mitglieds- oder Verbandsnummer.')}
-        </p>
         <button
           type="button"
-          className="button button-ghost member-mobile-toggle"
+          className="button button-ghost member-filter-toggle"
           aria-expanded={showFilters}
           aria-controls="member-filter-options"
           onClick={() => setShowFilters((v) => !v)}
         >
           {t('Filter ({count})', { count: filters })}
         </button>
-        <span className="member-mobile-toggle muted small">
+        <span className="member-filter-toggle muted small">
           {params.status === 'ehemalig'
             ? t('ehemalige Mitglieder')
             : params.status === 'alle'
               ? t('alle Mitglieder')
               : t('aktuelle Mitglieder')}
         </span>
+        {/* Kurzer Platzhalter, Erklärung als Hilfetext: bricht um, statt gekürzt zu werden (VW-45);
+            Suche und „Filter“ stehen in einer Zeile (UI-/UX-Audit 17.12., W-08) */}
+        <p id="member-search-hint" className="filters-hint muted small">
+          {t('Sucht nach Name, E-Mail, Mitglieds- oder Verbandsnummer.')}
+        </p>
         <div
           id="member-filter-options"
           className={`member-filter-options${showFilters ? ' is-expanded' : ''}`}

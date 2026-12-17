@@ -56,7 +56,7 @@ export function PortalHelpers({ accessId }: { accessId: number }) {
           type="button"
           className="button button-ghost"
           disabled={busy}
-          aria-label={t('Absagen: {shift}', { shift: label })}
+          aria-label={t('Dienst absagen: {shift}', { shift: label })}
           onClick={() => cancel(shift.mine!, label)}
         >
           {t('Dienst absagen')}
@@ -70,7 +70,7 @@ export function PortalHelpers({ accessId }: { accessId: number }) {
         type="button"
         className="button"
         disabled={busy}
-        aria-label={t('Eintragen: {shift}', { shift: label })}
+        aria-label={t('Mich eintragen: {shift}', { shift: label })}
         onClick={() => run(() => portalHelperApi.signup(accessId, shift.id))}
       >
         {t('Mich eintragen')}

@@ -10,7 +10,7 @@ ob HUBIplan dir Lernhilfen zeigt. Die Einstellungen gelten in allen Einheiten, i
 
 ## Im Einzelnen
 
-Unter **Darstellung** wählst du **Hell**, **Dunkel** oder **Wie Gerät**. Ohne eigene Wahl ist HUBIplan hell. Das gilt für alle Seiten, auch für die Verwaltung (etwa Mitglieder oder Finanzen). Mit **Wie Gerät** folgt HUBIplan der Einstellung deines Telefons oder Rechners. Die Wahl gilt auf allen Geräten, an denen du angemeldet bist. Die Vereinsfarben passt HUBIplan im Dunkeln so an, dass Links und Knöpfe gut lesbar bleiben. Mit **Dichte** wählst du **Bequem** oder **Kompakt**: Kompakt zeigt mehr Zeilen und kleinere Felder und gilt nur in diesem Browser.
+Unter **Darstellung** wählst du **Hell**, **Dunkel** oder **Wie Gerät**. Ohne eigene Wahl folgt HUBIplan dem Gerät, wie die App. Das gilt für alle Seiten, auch für die Verwaltung (etwa Mitglieder oder Finanzen). Mit **Wie Gerät** folgt HUBIplan der Einstellung deines Telefons oder Rechners. Die Wahl gilt auf allen Geräten, an denen du angemeldet bist. Die Vereinsfarben passt HUBIplan im Dunkeln so an, dass Links und Knöpfe gut lesbar bleiben. Mit **Dichte** wählst du **Bequem** oder **Kompakt**: Kompakt zeigt mehr Zeilen und kleinere Felder und gilt nur in diesem Browser.
 
 Darunter schaltest du mit **Taste „?“ öffnet die Hilfe zu dieser Seite** das Tastenkürzel ab, etwa wenn du mit Spracheingabe arbeitest; das gilt in diesem Browser.
 

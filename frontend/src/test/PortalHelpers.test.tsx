@@ -74,9 +74,11 @@ describe('Helferdienste im Mitgliederbereich', () => {
       await screen.findByText('Du bist zurzeit für keinen Dienst eingetragen.'),
     ).toBeInTheDocument()
     expect(screen.getByText(/Höchstens 1 Schichten je Person/)).toBeInTheDocument()
-    const buttons = screen.getAllByRole('button', { name: /^Eintragen: Kasse/ })
+    const buttons = screen.getAllByRole('button', { name: /^Mich eintragen: Kasse/ })
     await userEvent.click(buttons[0])
-    expect(await screen.findByRole('button', { name: /^Absagen: Kasse/ })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('button', { name: /^Dienst absagen: Kasse/ }),
+    ).toBeInTheDocument()
     const mine = screen.getByRole('heading', { name: 'Meine Dienste' }).closest('section')!
     expect(within(mine).getByText('Kasse')).toBeInTheDocument()
     expect(

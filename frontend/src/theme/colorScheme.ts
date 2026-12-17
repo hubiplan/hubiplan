@@ -1,7 +1,7 @@
 // Dunkelmodus der Web-App (UX-Audit 08.11. X-02; Stufe D2 mit Design „Frisch“ D8).
 //
-// Dunkel gibt es auf allen Seiten, auch in der Verwaltung, aber nur auf eigenen Wunsch: Vorgabe
-// ist „Hell“ (Ralf 14.11.). Die Wahl „Hell / Dunkel / Wie Gerät“ steht im Konto (gilt auf allen
+// Dunkel gibt es auf allen Seiten, auch in der Verwaltung. Vorgabe ist „Wie Gerät“ wie in den
+// Apps (UI-/UX-Audit 17.12. X-03; vorher „Hell“, Ralf 14.11.). Die Wahl „Hell / Dunkel / Wie Gerät“ steht im Konto (gilt auf allen
 // Geräten); der Browser merkt sie sich zusätzlich, damit die Anmeldeseite schon vor dem Laden
 // des Kontos passt.
 import { setThemeScheme } from './theme.ts'
@@ -12,8 +12,8 @@ export type { ColorSchemeChoice }
 
 const KEY = 'hubiplan.darstellung'
 const CHOICES: readonly ColorSchemeChoice[] = ['auto', 'light', 'dark']
-/** Ohne eigene Wahl bleibt HUBIplan hell */
-const DEFAULT_CHOICE: ColorSchemeChoice = 'light'
+/** Ohne eigene Wahl folgt HUBIplan dem Gerät, wie die Apps */
+const DEFAULT_CHOICE: ColorSchemeChoice = 'auto'
 
 /** Seiten, die immer hell bleiben (eigene, feste Farbwelt). Zurzeit keine. */
 const LIGHT_PATHS: RegExp[] = []

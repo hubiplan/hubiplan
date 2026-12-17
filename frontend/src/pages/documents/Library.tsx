@@ -164,16 +164,11 @@ export function Library({
   function fixedCard(entry: (typeof fixed)[number]) {
     return (
       <li key={entry.key}>
-        <button
-          type="button"
-          className="doc-folder-card"
-          aria-label={`${entry.name} ${t('fester Ordner')}`}
-          onClick={() => navigate(entry.key)}
-        >
+        <button type="button" className="doc-folder-card" onClick={() => navigate(entry.key)}>
           <FolderIcon />
           <span className="doc-folder-caption">
-            <strong>{entry.name}</strong>
-            <span className="badge">{t('fester Ordner')}</span>
+            {/* Name = sichtbarer Text (WCAG 2.5.3, UI-/UX-Audit 17.12. W-10) */}
+            <strong>{entry.name}</strong> <span className="badge">{t('fester Ordner')}</span>
           </span>
         </button>
       </li>
