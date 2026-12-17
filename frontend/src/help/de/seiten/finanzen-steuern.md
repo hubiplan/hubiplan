@@ -16,7 +16,7 @@ stichworte:
   ]
 ---
 
-Der Punkt **Steuern** zeigt die steuerliche Auswertung eines Geschäftsjahres. Er gehört zum Modul Steuern & Gemeinnützigkeit. Außerdem müssen die Kategorien steuerlichen Bereichen zugeordnet sein (Einrichten › Kategorien). Du siehst:
+Der Punkt **Steuern** zeigt die steuerliche Auswertung eines Geschäftsjahres. Er gehört zum Modul Steuern & Gemeinnützigkeit. Außerdem müssen die Kategorien steuerlichen Bereichen zugeordnet sein (Einrichtung › Kategorien). Du siehst:
 
 ## Im Einzelnen
 

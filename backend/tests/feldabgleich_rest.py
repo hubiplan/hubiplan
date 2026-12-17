@@ -422,6 +422,8 @@ OHNE_BEISPIEL: dict[str, dict[str, str]] = {
         "meine[][].home_focus": "kein Beispiel im Demoverein",
         "meine[][].parent_display_name": "Untereinheit",
         "meine[][].parent_name": "Untereinheit",
+        # ruhende Rechte nur in der Frist für die Zwei-Faktor-Anmeldung (Abrufkonto hat sie)
+        "meine[][].paused_permissions": "Frist für die Zwei-Faktor-Anmeldung",
         "meine[][].role_preview.active": "kein Beispiel im Demoverein",
         "protokoll[].results[].changes.Angaben je Person[]": "Protokoll: vorher und nachher leer",
         "protokoll[].results[].changes.Untereinheiten[]": "Protokoll: vorher und nachher leer",

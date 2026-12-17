@@ -415,7 +415,7 @@ export interface PollAnswersInput {
   membership?: number
 }
 
-const base = (org: number) => `/orgs/${org}/teams/`
+const base = (org: number) => `/api/orgs/${org}/teams/`
 
 export const teamsApi = {
   overview: (org: number, season?: string) =>
@@ -490,7 +490,7 @@ export interface PortalTeam extends Team {
   polls: Poll[]
 }
 
-const portalBase = (access: number) => `/portal/${access}/teams/`
+const portalBase = (access: number) => `/api/portal/${access}/teams/`
 
 export const portalTeamsApi = {
   list: (access: number) =>

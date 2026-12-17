@@ -46,16 +46,32 @@ function Teams({ orgId }: { orgId: number }) {
   const [nextSeason, setNextSeason] = useState(false)
   // Nach dem Bearbeiten lädt die geöffnete Mannschaft neu
   const [revision, setRevision] = useState(0)
-  if (error) return <LoadError message={error} onRetry={reload} />
-  if (!data) return <Loading />
+  // Überschrift auch beim Laden und im Fehlerfall (UI-/UX-Audit 17.12. W-07)
+  const header = (
+    <PageHeader
+      subtitle={t(
+        'Mannschaften je Saison mit Kader, Trainern und Trainingszeiten. Trainer pflegen den Kader ihrer Mannschaft auch im Mitgliederbereich.',
+      )}
+    />
+  )
+  if (error)
+    return (
+      <div className="stack">
+        {header}
+        <LoadError message={error} onRetry={reload} />
+      </div>
+    )
+  if (!data)
+    return (
+      <div className="stack">
+        {header}
+        <Loading />
+      </div>
+    )
   const shown = season || data.season?.start || ''
   return (
     <div className="stack">
-      <PageHeader
-        subtitle={t(
-          'Mannschaften je Saison mit Kader, Trainern und Trainingszeiten. Trainer pflegen den Kader ihrer Mannschaft auch im Mitgliederbereich.',
-        )}
-      />
+      {header}
       {data.seasons.length > 1 && (
         <SelectField
           label={t('Saison')}

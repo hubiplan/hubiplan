@@ -10,7 +10,7 @@ stichworte: [Beitragserhöhung, Beitrag ändern, neuer Beitrag, Beitragsanpassun
 
 Vorher: Das laut Satzung zuständige Organ, meist die Mitgliederversammlung, hat den neuen Beitrag beschlossen.
 
-1. Öffne [Finanzen › Einrichten › Beitragssätze](/finanzen/einrichtung/beitraege).
+1. Öffne [Finanzen › Einrichtung › Beitragssätze](/finanzen/einrichtung/beitraege).
 2. Ändere unter **Jahresbeitrag je Mitgliedsart** den Betrag. Altersstufen und Ermäßigungen passt du darunter an.
 3. Rechne den nächsten Beitragslauf mit **Vorschau berechnen** und vergleiche die Summe mit dem Vorjahr.
 4. Kündige den neuen Beitrag den Mitgliedern an, etwa mit einem [Rundschreiben](/hilfe/rundschreiben-verschicken).

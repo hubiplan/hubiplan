@@ -16,7 +16,7 @@ stichworte:
   ]
 ---
 
-1. Richte unter [Finanzen › Einrichten › Bankkonten und Kassen](/finanzen/einrichtung/konten) die Sachkonten ein, falls noch nicht geschehen.
+1. Richte unter [Finanzen › Einrichtung › Bankkonten und Kassen](/finanzen/einrichtung/konten) die Sachkonten ein, falls noch nicht geschehen.
 2. Öffne [Bilanz](/finanzen/auswertung/bilanz) in der Auswertung und wähle das Geschäftsjahr.
 3. Trage unter **Abschlussposten** Rückstellungen und Rechnungsabgrenzungen zum Jahresende ein.
 4. Prüfe **Aktiva** und **Passiva** und die Gewinn- und Verlustrechnung darunter.

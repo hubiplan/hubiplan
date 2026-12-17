@@ -963,8 +963,8 @@ describe('Dachverband', () => {
     })
     renderAt('/mitglieder')
     expect(await screen.findByText('Muster, Erika')).toBeInTheDocument()
-    // h1 = Menüpunkt (Seitenkopf S-05)
-    expect(screen.getByRole('heading', { level: 1, name: 'Mitglieder' })).toBeInTheDocument()
+    // h1 = Menüpunkt (Seitenkopf S-05, UI-/UX-Audit 17.12. X-01)
+    expect(screen.getByRole('heading', { level: 1, name: 'Mitgliederliste' })).toBeInTheDocument()
     expect(screen.getByText(/nur lesen/)).toBeInTheDocument()
   })
 

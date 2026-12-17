@@ -6,6 +6,7 @@ import { useOrg } from '../org/OrgContext.tsx'
 import { usePageTitle } from '../components/pageTitle.ts'
 import { t } from '../i18n/index.ts'
 import { AppOpenLink } from '../components/AppOpenLink.tsx'
+import { useAuthOptional } from '../auth/AuthContext.tsx'
 
 /**
  * Eine Karte für jeden Fall von „kein Zugriff“ (UX-Audit 16.11. VW-09, VW-35): fehlendes Recht,
@@ -28,6 +29,9 @@ export function NoAccessPage({
   usePageTitle(embedded ? null : t('Kein Zugriff'))
   const Heading = embedded ? 'h2' : 'h1'
   const { active, activeDept, activePortal, orgs, departments, select, refresh } = useOrg()
+  // Recht ruht (Zwei-Faktor-Anmeldung fehlt) oder fehlt ganz? (UI-/UX-Audit 17.12. W-02)
+  const user = useAuthOptional()?.user
+  const mfaPaused = reason === 'right' && !!user?.mfa_required_by
   // Wie beim Wechsel oben rechts: Die Ansicht als Rolle gilt nur in ihrer Einheit
   // (Sicherheitsprüfung 13.12.2026, L-11)
   const switchTo = async (key: string) => {
@@ -67,6 +71,24 @@ export function NoAccessPage({
           : t('Diese Seite gehört zu einer anderen Einheit.')}
         {current && t(' Aktuell gewählt: {current}.', { current })}
       </p>
+      {mfaPaused && (
+        <div className="alert alert-info" role="status" data-testid="recht-ruht">
+          <p>
+            {user?.mfa_overdue
+              ? t(
+                  'Deine Rechte ruhen, weil die Frist für die Zwei-Faktor-Anmeldung abgelaufen ist. Sobald du sie eingerichtet hast, gelten sie wieder.',
+                )
+              : t(
+                  'Vielleicht ruht das Recht nur: Ohne Zwei-Faktor-Anmeldung ruhen Rundschreiben, Exporte und das Buchen in der Kasse. Sobald du sie eingerichtet hast, gelten sie wieder.',
+                )}
+          </p>
+          <div className="button-row">
+            <Link to="/mein-konto/anmeldung#zwei-faktor" className="button button-primary">
+              {t('Zwei-Faktor-Anmeldung einrichten')}
+            </Link>
+          </div>
+        </div>
+      )}
       <p className="muted">
         {targets.length > 0
           ? t('In diesen Einheiten darfst du die Seite öffnen:')

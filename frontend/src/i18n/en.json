@@ -12302,5 +12302,10 @@
   "Vereine": "Clubs",
   "Vereinssuche anbieten": "Offer the club search",
   "Öffentliche Seite /vereine mit den Einheiten, die sich unter Webseite › Übersicht selbst eintragen. Ausgeschaltet nennt sie keine Einheit mehr.": "Public page /vereine with the units that list themselves under Website › Overview. Switched off, it no longer names any unit.",
-  "Diese HUBIplan-Instanz bietet keine Vereinssuche an.": "This HUBIplan instance does not offer a club search."
+  "Diese HUBIplan-Instanz bietet keine Vereinssuche an.": "This HUBIplan instance does not offer a club search.",
+  "Wähle oben die passende Organisation oder „Keine davon“, dann geht es weiter.": "Choose the matching organization above, or “None of these”, to continue.",
+  "Wähle oben die passende Person oder „Keine davon“, dann geht es weiter.": "Choose the matching person above, or “None of these”, to continue.",
+  "Ohne Zwei-Faktor-Anmeldung ruht das Verfassen von Rundschreiben: Sie schützt alle Empfänger, falls ein Passwort in falsche Hände gerät. Das Einrichten dauert zwei Minuten; danach kannst du sofort wieder Rundschreiben verfassen.": "Without two-factor sign-in, writing circulars is paused: it protects all recipients if a password falls into the wrong hands. Setting it up takes two minutes; afterwards you can write circulars again right away.",
+  "Deine Rechte ruhen, weil die Frist für die Zwei-Faktor-Anmeldung abgelaufen ist. Sobald du sie eingerichtet hast, gelten sie wieder.": "Your permissions are paused because the deadline for two-factor sign-in has passed. As soon as you set it up, they apply again.",
+  "Vielleicht ruht das Recht nur: Ohne Zwei-Faktor-Anmeldung ruhen Rundschreiben, Exporte und das Buchen in der Kasse. Sobald du sie eingerichtet hast, gelten sie wieder.": "The permission may only be paused: without two-factor sign-in, circulars, exports and booking in the treasury are paused. As soon as you set it up, they apply again."
 }

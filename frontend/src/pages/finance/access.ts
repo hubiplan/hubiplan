@@ -165,7 +165,7 @@ export function financeGroups(
     },
     setup: {
       key: 'einrichten',
-      label: t('Einrichten'),
+      label: t('Einrichtung'),
       to: '/finanzen/einrichtung',
       text:
         full || a.feeRuns

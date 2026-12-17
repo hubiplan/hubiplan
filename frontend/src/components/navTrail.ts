@@ -32,7 +32,7 @@ const covers = (parent: string, path: string) => path === parent || path.startsW
  */
 export function navTrail(
   pathname: string,
-  mod: { path: string; label: string; link?: string } | null,
+  mod: { path: string; label: string; link?: string; flat?: boolean } | null,
   fixed: SubNavItem[],
   registered: SubNavItem[][],
 ): TrailItem[] {
@@ -58,6 +58,13 @@ export function navTrail(
     trail.push({ to: next.to, label: next.label })
     parent = next.to
     nodes = next.children
+  }
+  // Steht der Menüpunkt nicht selbst im Menü (flat), nennt der Unterpunkt mit seinem Pfad die
+  // Seite (z. B. „Mitgliederliste“ unter Mitglieder, UI-/UX-Audit 17.12. X-01). „Übersicht“ ist
+  // die Seite des Bereichs selbst und behält dessen Namen (docs/begriffe.md).
+  if (mod.flat && parent === mod.path && path === mod.path) {
+    const own = fixed.find((c) => c.to === mod.path)
+    if (own && own.label !== t('Übersicht')) trail.push({ to: own.to, label: own.label })
   }
   // Dritte Ebene, die der Baum nicht einhängt: tiefster angemeldeter Unterpunkt (W-02)
   const deep = registered

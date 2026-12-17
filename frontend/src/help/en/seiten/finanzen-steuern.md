@@ -8,7 +8,7 @@ siehe: [guide.vat_return, guide.year_closing]
 stichworte: [Taxes, exemption limit, charitable status, commercial operation, tax adviser]
 ---
 
-The **Taxes** item shows the tax report for a financial year. It belongs to the Tax & charitable status module. It also needs categories assigned to tax areas (Set up › Categories). You see:
+The **Taxes** item shows the tax report for a financial year. It belongs to the Tax & charitable status module. It also needs categories assigned to tax areas (Setup › Categories). You see:
 
 ## In detail
 

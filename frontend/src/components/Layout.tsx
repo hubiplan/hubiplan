@@ -124,6 +124,7 @@ export function Layout() {
         {
           path: currentModule.path,
           link: currentModule.linkFor?.(active, ws),
+          flat: flat(currentModule),
           label:
             currentModule.id === 'abteilung' && activeDept
               ? activeDept.label

@@ -42,5 +42,6 @@ nicht eingerichtet hat, bestätigt in der Übergangsfrist mit dem Passwort.
 Die Plattform-Verwaltung hat keine Übergangsfrist: Ohne Zwei-Faktor-Anmeldung ruhen ihre
 Rechte, bis du sie hier einrichtest. Wer sonst ein Recht in Verein oder Abteilung hat, hat
 3 Tage Zeit; die Frist steht oben auf jeder Seite. Schon in der Frist ruhen Rundschreiben,
-Exporte und das Buchen in der Kasse, danach alle Rechte. Der eigene Mitgliederbereich braucht
-keinen zweiten Faktor.
+Exporte und das Buchen in der Kasse, danach alle Rechte. Die Seiten bleiben im Menü und nennen
+den Grund, etwa Rundschreiben, mit dem Knopf **Zwei-Faktor-Anmeldung einrichten**. Der eigene
+Mitgliederbereich braucht keinen zweiten Faktor.

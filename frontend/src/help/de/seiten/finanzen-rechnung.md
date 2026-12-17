@@ -1,6 +1,6 @@
 ---
 key: page.finance_invoice_settings
-titel: Finanzen › Einrichten › Rechnung & Zahlung
+titel: Finanzen › Einrichtung › Rechnung & Zahlung
 modul: billing
 rechte: [billing.edit]
 routen: [/finanzen/einrichtung/rechnung]

@@ -65,6 +65,7 @@ December 2026:
 - **Switch modules on yourself** under Settings › Modules, with additional functions below and a preview of what stays stored when you switch one off.
 - **Large screens**: compact member file, help next to the page, tables and cards use the width.
 - Informal address (“du”) everywhere in German.
+- **Clearer to use**: when admitting a member, nothing is preselected among possible matches any more. During the deadline for two-factor sign-in, Circulars stays in the menu and gives the reason. The Settings menu shows each entry once, Teams loads again, and links in notice boxes are easier to read in dark mode. The member list heading matches its menu entry, and in Finance the group is called “Setup” as in all areas.
 
 November 2026:
 

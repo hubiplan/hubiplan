@@ -41,14 +41,27 @@ def own_permissions_in(user, org: Organization) -> set[str]:
     from accounts.mfa_policy import gate
 
     platform = org.type == Organization.Type.PLATFORM
-    if user.is_superuser and platform:
-        return gate(user, allowed_codes(org.type), platform=True)
+    return gate(user, _ungated(user, org), platform=platform)
+
+
+def _ungated(user, org: Organization) -> set[str]:
+    """Eigene Rechte vor der Sperre durch den zweiten Faktor."""
+    if user.is_superuser and org.type == Organization.Type.PLATFORM:
+        return allowed_codes(org.type)
     if org.type == Organization.Type.UNIT and not _workspace_open(org):
         return set()
     perms = _assigned(user, org)
     if org.type == Organization.Type.UNIT:
         perms |= inherited_permissions(user, org)
-    return gate(user, perms & effective(enabled_codes_for(org)), platform=platform)
+    return perms & effective(enabled_codes_for(org))
+
+
+def ungated_permissions(user, org: Organization) -> set[str]:
+    """Eigene Rechte ohne Sperre durch den zweiten Faktor (nur zum Anzeigen ruhender Rechte,
+    ``access.views.paused_permissions``; für Prüfungen gilt ``permissions_in``)."""
+    if not user.is_authenticated or not org.is_active or org.is_remote:
+        return set()
+    return _ungated(user, org)
 
 
 def allowed_codes(org_type: str) -> set[str]:

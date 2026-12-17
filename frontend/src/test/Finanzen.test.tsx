@@ -107,7 +107,7 @@ describe('Finanzen', () => {
       'Zahlungen',
       'Buchen',
       'Auswerten & abschließen',
-      'Einrichten',
+      'Einrichtung',
     ])
       expect(nav.getByRole('button', { name: `Einträge von ${name}` })).toHaveAttribute(
         'aria-expanded',
@@ -209,9 +209,11 @@ describe('Finanzen', () => {
         },
       }),
     })
-    // /finanzen/einrichtung ist die Gruppenseite „Einrichten“ (Konzept S-01, F2)
+    // /finanzen/einrichtung ist die Gruppenseite „Einrichtung“ (Konzept S-01, F2)
     renderApp('/finanzen/einrichtung')
-    expect(await screen.findByRole('heading', { level: 1, name: 'Einrichten' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Einrichtung' }),
+    ).toBeInTheDocument()
     expect(screen.getByText('Bankkonten und Barkassen')).toBeInTheDocument()
     const nav = subnav()
     const user = userEvent.setup()
@@ -220,8 +222,8 @@ describe('Finanzen', () => {
     )
     expect(await screen.findByText('nur lesen')).toBeInTheDocument()
     expect(screen.getByTestId('where')).toHaveTextContent('/finanzen/einrichtung/konten')
-    // Nur Einträge mit Recht; „Einrichten“ ist offen, weil die Seite darin liegt
-    expect(nav.getByRole('button', { name: 'Einträge von Einrichten' })).toHaveAttribute(
+    // Nur Einträge mit Recht; „Einrichtung“ ist offen, weil die Seite darin liegt
+    expect(nav.getByRole('button', { name: 'Einträge von Einrichtung' })).toHaveAttribute(
       'aria-expanded',
       'true',
     )

@@ -1,6 +1,6 @@
 ---
 key: page.finance_donation_settings
-titel: Finanzen › Einrichten › Zuwendungen
+titel: Finanzen › Einrichtung › Zuwendungen
 modul: donations
 rechte: [finance.view]
 routen: [/finanzen/einrichtung/zuwendungen]

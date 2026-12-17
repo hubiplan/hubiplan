@@ -1,6 +1,6 @@
 ---
 key: page.finance_dunning_levels
-titel: Finanzen › Einrichten › Mahnstufen
+titel: Finanzen › Einrichtung › Mahnstufen
 modul: billing
 rechte: [billing.edit]
 routen: [/finanzen/einrichtung/mahnstufen]
