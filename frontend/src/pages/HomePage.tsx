@@ -141,15 +141,22 @@ export function HomePage() {
   return <OrgHome org={active} />
 }
 
+/**
+ * Gruß nach Tageszeit, in Verwaltung und Mitgliederbereich gleich („Guten Morgen, Malte“,
+ * UI-/UX-Audit 17.12. X-02).
+ */
+function greetingFor(hour: number, first: string): string {
+  if (hour < 11) return first ? t('Guten Morgen, {name}', { name: first }) : t('Guten Morgen')
+  if (hour < 18) return first ? t('Guten Tag, {name}', { name: first }) : t('Guten Tag')
+  return first ? t('Guten Abend, {name}', { name: first }) : t('Guten Abend')
+}
+
 /** Datum und Begrüßung über der Startseite (Web-Oberfläche W10, wie „Mein Verein“). */
 function HomeGreeting({ name }: { name?: string }) {
   const [now] = useState(() => new Date())
   const hour = now.getHours()
   const first = name && !name.includes('@') ? name.trim().split(/\s+/)[0] : ''
-  let greeting: string
-  if (hour < 11) greeting = first ? t('Guten Morgen, {name}', { name: first }) : t('Guten Morgen')
-  else if (hour < 18) greeting = first ? t('Guten Tag, {name}', { name: first }) : t('Guten Tag')
-  else greeting = first ? t('Guten Abend, {name}', { name: first }) : t('Guten Abend')
+  const greeting = greetingFor(hour, first)
   return (
     <div className="home-greeting">
       <p className="home-date muted small">
@@ -301,6 +308,7 @@ function MemberHomePage() {
   const { activePortal, activeDept } = useOrg()
   const entry = activePortal as PortalEntry
   const tiles = useLoad(() => homeTilesApi.portal(entry.id), [entry.id])
+  const [now] = useState(() => new Date())
   return (
     <section>
       {/* Design „Frisch“ D5: Datum über der Begrüßung */}
@@ -310,11 +318,9 @@ function MemberHomePage() {
           day: 'numeric',
           month: 'long',
           year: 'numeric',
-        }).format(new Date())}
+        }).format(now)}
       </p>
-      <h1>
-        {t('Hallo')} {entry.first_name}
-      </h1>
+      <h1>{greetingFor(now.getHours(), entry.first_name?.trim().split(/\s+/)[0] ?? '')}</h1>
       <OpenInvoiceNotice access={entry.id} />
       <HomeBoard
         scope={`p${entry.id}`}

@@ -149,3 +149,30 @@ describe('W-14 Pflichtfeld nennt das Feld', () => {
     document.body.innerHTML = ''
   })
 })
+
+// Strukturelle Punkte: ruhende Rechte (S4) und Kurzdatum (X-02).
+describe('S4 Ruhende Rechte', () => {
+  it('zeigt Menüpunkte mit ruhendem Recht und kennzeichnet sie', async () => {
+    const { moduleShown, modulePaused, rightPaused } = await import('../org/paused.ts')
+    const org = testOrg({
+      modules: ALL_MODULES,
+      permissions: [PERM.circularsView],
+      paused_permissions: [PERM.circularsEdit, PERM.financeEdit],
+    }) as unknown as OrgSummary
+    const circulars = modules.find((m) => m.id === 'rundschreiben')!
+    expect(moduleShown(circulars, org, NO_WS)).toBe(true)
+    expect(modulePaused(circulars, org, NO_WS)).toBe(true)
+    expect(rightPaused(org, [PERM.financeEdit])).toBe(true)
+    expect(rightPaused(org, [PERM.financeEdit, PERM.circularsView])).toBe(false)
+    expect(rightPaused(org, [PERM.membersEdit])).toBe(false)
+  })
+})
+
+describe('X-02 Kurzdatum', () => {
+  it('Wochentag ohne Punkt, Tag und Monat in Berliner Zeit', async () => {
+    const { shortDay } = await import('../components/calendar/time.ts')
+    expect(shortDay('2026-12-27')).toBe('So 27.12.')
+    expect(shortDay('2026-12-27T08:58:00Z')).toBe('So 27.12.')
+    expect(shortDay('2026-12-26T23:30:00Z')).toBe('So 27.12.')
+  })
+})

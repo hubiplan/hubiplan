@@ -35,7 +35,7 @@ Anyone who objected to publishing their name is still left out. “In memoriam�
 
 ## Custom headings
 
-“Add heading” creates a menu item without its own page, for example “Band”. Drag sections onto it and they become its sub-items. Without sub-items the heading does not appear. If you leave the name empty, it is removed when saved.
+“Add heading” creates a menu item without its own page, for example “Band”. Drag sections onto it and they become its sub-items. Without sub-items the heading does not appear. If you leave the name empty, it is removed when saved. Without an arrangement of your own, board, sub-units and documents sit under “Club”, chronicle and offices under “History”, so the menu fits on one line.
 
 ## External links
 
@@ -43,7 +43,7 @@ Anyone who objected to publishing their name is still left out. “In memoriam�
 
 ## Button
 
-Under “Highlight a menu item as a button” you choose one main item that appears in the menu as a coloured button, such as “Contact” or a link “Become a member”. There is at most one button; headings and items with sub-items are not possible.
+Under “Highlight a menu item as a button” you choose one main item that appears in the menu as a coloured button, such as “Contact” or “Become a member”; new websites already highlight “Become a member”. There is at most one button; headings and items with sub-items are not possible.
 
 ## Menu items in the footer
 

@@ -5,6 +5,7 @@ import { bookingApi } from '../../api/bookings.ts'
 import type { BookableItem, Booking, Occurrence } from '../../api/bookings.ts'
 import { errorMessage, useLoad } from '../../components/forms.ts'
 import { locale, t, tn } from '../../i18n/index.ts'
+import { shortDay } from '../../components/calendar/time.ts'
 import { useOrg } from '../../org/OrgContext.tsx'
 import { PageHeader } from '../../components/PageHeader.tsx'
 import './bookings.css'
@@ -210,12 +211,7 @@ function Bookings({ base }: { base: string }) {
                 {days.map((d) => (
                   <th scope="col" key={d} className={d === today ? 'booking-today' : ''}>
                     {view === 'woche'
-                      ? noon(d).toLocaleDateString(locale(), {
-                          timeZone: 'UTC',
-                          weekday: 'short',
-                          day: 'numeric',
-                          month: 'numeric',
-                        })
+                      ? shortDay(d)
                       : noon(d).toLocaleDateString(locale(), {
                           timeZone: 'UTC',
                           weekday: 'narrow',

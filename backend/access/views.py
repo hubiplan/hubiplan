@@ -16,7 +16,7 @@ from access.catalog import ROLES_VIEW
 from access.reorder import reorder_response
 from accounts import step_up
 from accounts.invitations import send_invitation
-from accounts.mfa_policy import IMMEDIATE_PERMISSIONS, has_mfa
+from accounts.mfa_policy import has_mfa
 from accounts.models import User
 from accounts.tokens import is_invitation
 from audit import undo
@@ -39,8 +39,8 @@ from .permissions import (
     inherited_permissions,
     organizations_for,
     own_permissions_in,
+    paused_permissions,
     permissions_in,
-    ungated_permissions,
 )
 from .serializers import AssignmentSerializer, RoleSerializer
 
@@ -563,21 +563,6 @@ def _sepa_enabled(org: Organization) -> bool:
 
     with tenant_context(org.pk):
         return extra_on(org, EXTRA_BY_ID["sepa"])
-
-
-def paused_permissions(user, org: Organization, perms: set[str]) -> set[str]:
-    """Rechte, die in der Frist für den zweiten Faktor ruhen (UI-/UX-Audit 17.12. W-02).
-
-    Die Oberfläche zeigt damit Rundschreiben, Exporte und Buchen weiter an und nennt den
-    Grund, statt den Menüpunkt still verschwinden zu lassen. Nach Ablauf der Frist ruhen alle
-    Rechte; das zeigt die Oberfläche über ``mfa_overdue``."""
-    if (
-        getattr(user, "mfa_required_by", None) is None
-        or org.type == Organization.Type.PLATFORM
-        or has_mfa(user)
-    ):
-        return set()
-    return (ungated_permissions(user, org) & IMMEDIATE_PERMISSIONS) - perms
 
 
 @api_view(["GET"])

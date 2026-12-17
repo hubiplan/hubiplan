@@ -7,16 +7,12 @@ import { confirmDialog } from '../../components/dialog.ts'
 import { errorMessage, useLoad } from '../../components/forms.ts'
 import { LoadError, Loading } from '../../components/ui.tsx'
 import { locale, t } from '../../i18n/index.ts'
+import { shortDay } from '../../components/calendar/time.ts'
 
 const ZONE = 'Europe/Berlin'
 
 function when(row: { starts_at: string; ends_at: string }) {
-  const day = new Date(row.starts_at).toLocaleDateString(locale(), {
-    timeZone: ZONE,
-    weekday: 'short',
-    day: '2-digit',
-    month: '2-digit',
-  })
+  const day = shortDay(row.starts_at)
   const time = (v: string) =>
     new Date(v).toLocaleTimeString(locale(), { timeZone: ZONE, hour: '2-digit', minute: '2-digit' })
   return `${day} ${time(row.starts_at)}–${time(row.ends_at)}`

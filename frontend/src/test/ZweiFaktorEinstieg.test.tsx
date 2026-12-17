@@ -37,7 +37,7 @@ describe('Einstieg in die Zwei-Faktor-Anmeldung', () => {
     show('/')
     await waitFor(() => expect(window.localStorage.getItem('hubiplan.2fa-gefuehrt:41')).toBe('1'))
     // Nicht mehr auf der Startseite: Die Begrüßung fehlt
-    await waitFor(() => expect(screen.queryByText(/Hallo Karla/)).toBeNull())
+    await waitFor(() => expect(screen.queryByText(/Guten (Morgen|Tag|Abend), Karla/)).toBeNull())
   })
 
   it('liest das Konto nach dem Laden der Einheiten neu, weil die Frist erst dann entsteht', async () => {

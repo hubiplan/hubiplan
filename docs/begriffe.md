@@ -22,6 +22,16 @@ für dieselbe Sache. Die englischen Entsprechungen stehen in [glossar-en.md](glo
 - **Modul-Einstellungen** heißen in jedem Bereich „Einrichtung“ und stehen als letzter Unterpunkt.
   „Einstellungen“ ist nur der Bereich für die ganze Einheit.
 - Links werden nie unterstrichen; sie sind an Farbe und Schriftstärke erkennbar.
+- **Anrede:** Web-Oberfläche, Apps und Hilfe duzen („Du meldest dich an …“), wie im Verein
+  üblich. Die Produktseite siezt („So fangen Sie an“), weil sie sich an Vorstände richtet, die
+  HUBIplan noch nicht kennen. Die Vereinswebseite spricht Besucher so an, wie der Verein es in
+  seinen Texten wählt. Gruß auf der Startseite in Verwaltung und Mitgliederbereich gleich:
+  „Guten Morgen, Malte“ (UI-/UX-Audit 17.12.2026, X-02).
+- **Kurzdatum:** Wochentag ohne Punkt, dann Tag und Monat: „So 27.12.“, mit Uhrzeit
+  „So 27.12. 09:58“ (`shortDay` in `frontend/src/components/calendar/time.ts`; englisch
+  „Sun 27/12“). Ganze Daten bleiben „27.12.2026“.
+- **Ruhende Rechte:** Fehlt die Zwei-Faktor-Anmeldung, „ruht“ ein Recht (nicht „fehlt“): Der
+  Menüpunkt bleibt mit dem Kennzeichen „ruht“, die Seite nennt den Grund und führt zur Einrichtung.
 
 ## Verbindliche Begriffe
 

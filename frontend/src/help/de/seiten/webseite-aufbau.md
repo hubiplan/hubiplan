@@ -32,7 +32,7 @@ Die Überschrift „Mitglieder“ hat eine Liste je Mitgliedsart, zum Beispiel �
 
 ## Eigene Überschriften
 
-„Überschrift hinzufügen“ legt einen Menüpunkt ohne eigene Seite an, zum Beispiel „Kapelle“. Zieht Bereiche darauf, dann werden sie seine Unterpunkte. Ohne Unterpunkte erscheint die Überschrift nicht. Lässt du den Namen leer, wird sie beim Speichern entfernt.
+„Überschrift hinzufügen“ legt einen Menüpunkt ohne eigene Seite an, zum Beispiel „Kapelle“. Zieht Bereiche darauf, dann werden sie seine Unterpunkte. Ohne Unterpunkte erscheint die Überschrift nicht. Lässt du den Namen leer, wird sie beim Speichern entfernt. Ohne eigene Anordnung stehen Vorstand, {pl} und Dokumente unter „Verein“ und Chronik und Ämter unter „Geschichte“, damit das Menü in eine Zeile passt.
 
 ## Links nach außen
 
@@ -40,7 +40,7 @@ Die Überschrift „Mitglieder“ hat eine Liste je Mitgliedsart, zum Beispiel �
 
 ## Knopf
 
-Unter „Menüpunkt als Knopf hervorheben“ wählst du einen Hauptpunkt, der im Menü als farbiger Knopf erscheint, etwa „Kontakt“ oder einen Link „Mitglied werden“. Es gibt höchstens einen Knopf; Überschriften und Punkte mit Unterpunkten gehen nicht.
+Unter „Menüpunkt als Knopf hervorheben“ wählst du einen Hauptpunkt, der im Menü als farbiger Knopf erscheint, etwa „Kontakt“ oder „Mitglied werden“; neue Webseiten heben „Mitglied werden“ schon hervor. Es gibt höchstens einen Knopf; Überschriften und Punkte mit Unterpunkten gehen nicht.
 
 ## Menüpunkte im Fuß
 
