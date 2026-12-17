@@ -23,6 +23,7 @@ import { t } from '../../i18n/index.ts'
 import { Why } from '../../learning/Aids.tsx'
 import { PrecheckInfo } from '../feeproofs/parts.tsx'
 import { ProspectsPage } from './ProspectsPage.tsx'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 const FILTERS = [
   { value: 'offen', label: () => t('offen') },
@@ -172,7 +173,7 @@ function ApplicationList() {
           <table className="table">
             <thead>
               <tr>
-                {bulk && <th aria-label={t('Auswahl')} />}
+                {bulk && <HiddenTh label={t('Auswahl')} />}
                 {sorting.head('number', t('Antrag'))}
                 {sorting.head('name', t('Name'))}
                 {sorting.head('type', t('Mitgliedsart'))}

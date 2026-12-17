@@ -14,6 +14,7 @@ import { Alert, Checkbox, Field } from './ui.tsx'
 import { SortHint } from './Sortable.tsx'
 import { useSortable } from './useSortable.tsx'
 import { t } from '../i18n/index.ts'
+import { HiddenTh } from './HiddenTh.tsx'
 
 /** Angaben einer Rolle; nicht jede Einheit kennt alle. */
 function holderText(holders: number | string[]): ReactNode {
@@ -269,7 +270,7 @@ export function RoleTable({
             <th className={roles.some((r) => typeof r.holders !== 'number') ? '' : 'num'}>
               {holderLabel}
             </th>
-            <th />
+            <HiddenTh />
           </tr>
         </thead>
         <tbody>

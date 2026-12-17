@@ -13,6 +13,7 @@ import { t } from '../../i18n/index.ts'
 import { EmptyList } from '../../components/EmptyList.tsx'
 import { useFinanceAccounts, useFinanceSettings } from '../../components/masterData.ts'
 import { ChartSuggestionsCard } from './ChartSuggestions.tsx'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 /** Aktuelles Jahr, beim Öffnen eines Formulars ermittelt (nicht beim Laden der Seite). */
 function thisYear() {
@@ -88,7 +89,7 @@ export function AccountsPage() {
                 <Term k="opening_balance_term">{t('Anfangsbestand')}</Term>
               </th>
               <th className="num">{t('Bestand heute')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

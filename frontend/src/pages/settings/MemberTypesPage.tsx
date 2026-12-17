@@ -13,6 +13,7 @@ import { SortHint } from '../../components/Sortable.tsx'
 import { useSortable } from '../../components/useSortable.tsx'
 import { t } from '../../i18n/index.ts'
 import { useMemberTypes } from '../../components/masterData.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export function MemberTypesPage() {
   const org = useActiveOrg()
@@ -185,7 +186,7 @@ export function MemberTypesPage() {
             <th>
               <Term k="membership_duration">{t('zählt für Dauer')}</Term>
             </th>
-            <th />
+            <HiddenTh />
           </tr>
         </thead>
         <tbody>

@@ -29,6 +29,7 @@ import { useDepartmentChoices } from '../../components/masterData.ts'
 import { AddPeriod } from './AddPeriod.tsx'
 import { MemberFileSection } from './MemberFileSection.tsx'
 import { AddWithDate } from './AddWithDate.tsx'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export function MembershipTab({
   org,
@@ -103,7 +104,7 @@ export function MembershipTab({
               <th>{t('Eintritt')}</th>
               <th>{t('Austritt')}</th>
               <th>{t('Grund')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

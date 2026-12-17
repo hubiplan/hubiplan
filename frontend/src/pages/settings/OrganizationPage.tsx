@@ -347,7 +347,7 @@ function OrganizationForm({
             )}
             {!isPlatform && (
               <>
-                <h3>{t('Bezeichnung dieser Einheit')}</h3>
+                <h2>{t('Bezeichnung dieser Einheit')}</h2>
                 <p className="muted small">
                   {t(
                     'Wie heißt diese Einheit in den Texten der App? Zum Beispiel Verein, Club, Gesellschaft oder Dachverband.',
@@ -382,7 +382,7 @@ function OrganizationForm({
             )}
             {(detail.type === 'club' || detail.type === 'federation') && (
               <>
-                <h3>{t('Bezeichnung der Untereinheiten')}</h3>
+                <h2>{t('Bezeichnung der Untereinheiten')}</h2>
                 <p className="muted small">
                   {detail.type === 'club'
                     ? t(

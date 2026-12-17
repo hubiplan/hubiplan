@@ -20,6 +20,7 @@ import { useTerms } from '../../org/terms.ts'
 import { t } from '../../i18n/index.ts'
 import { Term } from '../../learning/Aids.tsx'
 import { useFinanceCategories } from '../../components/masterData.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 interface Draft extends BudgetLineInput {
   key: string
@@ -256,17 +257,19 @@ export function BudgetPage({ canEdit }: { canEdit: boolean }) {
         <th>{label}</th>
         <th className="num">{euro(planShown)}</th>
         {!future && <th className="num">{euro(totals.actual ?? 0)}</th>}
-        {!future && (
-          <th className="num">
-            {kind !== 'result' && (
+        {/* Beim Ergebnis gibt es keine Abweichung: leere Zelle statt leerem Kopf (W-11) */}
+        {!future &&
+          (kind === 'result' ? (
+            <td className="num" />
+          ) : (
+            <th className="num">
               <Deviation kind={kind} plan={planShown} actual={num(totals.actual)} />
-            )}
-          </th>
-        )}
+            </th>
+          ))}
         {current && <th className="num">{euro(totals.forecast ?? 0)}</th>}
         <th className="num">{euro(totals.previous_plan)}</th>
         <th className="num">{euro(totals.previous_actual)}</th>
-        {editing && <th />}
+        {editing && <td />}
       </tr>
     )
   }
@@ -315,7 +318,7 @@ export function BudgetPage({ canEdit }: { canEdit: boolean }) {
                 {current && <th className="num">{t('Hochrechnung')}</th>}
                 <th className="num">{t('Plan {y}', { y: r.previous_label })}</th>
                 <th className="num">{t('Ist {y}', { y: r.previous_label })}</th>
-                {editing && <th className="actions" />}
+                {editing && <HiddenTh className="actions" />}
               </tr>
             </thead>
             <tbody>
@@ -643,11 +646,11 @@ export function BudgetPage({ canEdit }: { canEdit: boolean }) {
                     <th>{t('Ergebnis')}</th>
                     <th className="num">{t('Plan {y}', { y: r.label })}</th>
                     {!future && <th className="num">{t('Ist {y}', { y: r.label })}</th>}
-                    {!future && <th className="num" />}
+                    {!future && <th className="num">{t('Abweichung')}</th>}
                     {current && <th className="num">{t('Hochrechnung')}</th>}
                     <th className="num">{t('Plan {y}', { y: r.previous_label })}</th>
                     <th className="num">{t('Ist {y}', { y: r.previous_label })}</th>
-                    {editing && <th />}
+                    {editing && <HiddenTh />}
                   </tr>
                 </thead>
                 <tfoot>{totalsRow('result', t('Einnahmen minus Ausgaben'), r.totals.result)}</tfoot>

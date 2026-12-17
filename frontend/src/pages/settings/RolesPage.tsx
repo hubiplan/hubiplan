@@ -17,6 +17,7 @@ import { RoleForm, RoleTable } from '../../components/RoleEditor.tsx'
 import { ALL_ROLE_FIELDS } from '../../components/roles.ts'
 import { t, tn } from '../../i18n/index.ts'
 import { Term, Why } from '../../learning/Aids.tsx'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 const INVITATION_DAYS = 7
 
@@ -226,7 +227,7 @@ export function UsersCard({
             <th>{t('Konto')}</th>
             <th>{t('Rolle')}</th>
             <th>{t('Zeitraum')}</th>
-            <th />
+            <HiddenTh />
           </tr>
         </thead>
         <tbody>

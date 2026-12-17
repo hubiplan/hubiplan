@@ -7,6 +7,7 @@ import { Alert, Loading } from '../../components/ui.tsx'
 import { useActiveOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
 import { useFinanceSettings } from '../../components/masterData.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export function UseOfFundsPage() {
   const org = useActiveOrg()
@@ -62,7 +63,7 @@ export function UseOfFundsPage() {
         <table className="table">
           <thead>
             <tr>
-              <th />
+              <HiddenTh label={t('Posten')} />
               {d.years.map((y) => (
                 <th key={y.year} className="num">
                   {y.label}

@@ -12,6 +12,7 @@ import { Checklist } from '../../learning/Checklist.tsx'
 import { closingChecks } from '../../learning/checks.ts'
 import { t } from '../../i18n/index.ts'
 import { useFinanceSettings } from '../../components/masterData.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 function todayIso(): string {
   const d = new Date()
@@ -233,7 +234,7 @@ export function ClosingsPage() {
     <div className="card card-wide">
       {settings.data && (
         <section className="subcard">
-          <h3>{t('Festschreibung')}</h3>
+          <h2>{t('Festschreibung')}</h2>
           <p className="muted small">
             {t(
               'Buchungen werden automatisch festgeschrieben, sobald der Folgemonat vorbei ist; danach lassen sie sich nur noch stornieren. Nachträglich erfasste Buchungen bleiben bis zum Ende des Folgemonats ihrer Erfassung änderbar.',
@@ -326,7 +327,7 @@ export function ClosingsPage() {
               <Term k="fiscal_year_term">{t('Geschäftsjahr')}</Term>
             </th>
             <th>{t('Stand')}</th>
-            <th />
+            <HiddenTh />
           </tr>
         </thead>
         <tbody>

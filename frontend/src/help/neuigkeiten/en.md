@@ -67,6 +67,7 @@ December 2026:
 - Informal address (“du”) everywhere in German.
 - **Clearer to use**: when admitting a member, nothing is preselected among possible matches any more. During the deadline for two-factor sign-in, Circulars stays in the menu and gives the reason. The Settings menu shows each entry once, Teams loads again, and links in notice boxes are easier to read in dark mode. The member list heading matches its menu entry, and in Finance the group is called “Setup” as in all areas.
 - **Calmer to work with**: a click on an area opens its overview. “To do” on the home page shows one row per kind, **Customise home page** is at the end. The member list keeps its filters under Filters on large screens too. Without a choice of your own, the appearance follows your device, disabled buttons are visibly fainter, and **Undo** and **To do** are labelled at the top.
+- **Forms and tables**: when a required entry is missing, the message names the field. When admitting a member, the heading shows “Step 1 of 2”, and **Cancel** is available in the first step. Dialogs close with the large × at the top right. Small links on the home page and on the website are easier to hit, and screen readers find every table column. In the app, badges and counters are slightly larger.
 
 November 2026:
 

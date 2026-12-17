@@ -140,13 +140,13 @@ describe('Aufnahme', () => {
       .mockResolvedValueOnce([])
     const user = userEvent.setup()
     renderAt('/mitglieder/neu')
-    await user.type(await screen.findByLabelText('Name'), 'Muster')
+    await user.type(await screen.findByLabelText('Nachname'), 'Muster')
     await screen.findByText(
       'Untereinheiten konnten nicht geladen werden. Deine Eingaben bleiben erhalten.',
     )
     await user.click(screen.getByRole('button', { name: 'Erneut laden' }))
     await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument())
-    expect(screen.getByLabelText('Name')).toHaveValue('Muster')
+    expect(screen.getByLabelText('Nachname')).toHaveValue('Muster')
   })
 
   it('schlägt Dublette vor und verknüpft', async () => {
@@ -172,7 +172,7 @@ describe('Aufnahme', () => {
     })
     renderAt('/mitglieder/neu')
     const user = userEvent.setup()
-    await user.type(await screen.findByLabelText('Name'), 'Muster')
+    await user.type(await screen.findByLabelText('Nachname'), 'Muster')
     await user.type(screen.getByLabelText('Vorname'), 'Erika')
     await user.type(screen.getByLabelText('Geburtsdatum'), '1980-05-17')
     await user.click(screen.getByRole('button', { name: 'Weiter' }))
@@ -226,7 +226,7 @@ describe('Aufnahme', () => {
     await user.selectOptions(screen.getByLabelText('Rechtsform (optional)'), 'gmbh')
     await user.click(screen.getByRole('button', { name: 'Weiter' }))
 
-    await screen.findByRole('heading', { name: '2. Mitgliedschaft und Kontakt' })
+    await screen.findByRole('heading', { name: 'Schritt 2 von 2: Mitgliedschaft und Kontakt' })
     await user.selectOptions(screen.getByLabelText('Mitgliedsart'), '3')
     await user.type(screen.getByLabelText('USt-IdNr.'), 'DE123456789')
     await user.type(screen.getByLabelText('Straße und Hausnummer'), 'Musterstraße 1')
@@ -1052,7 +1052,7 @@ describe('Aufnahme mit nachvollziehbarem Fokus und Feldgruppen', () => {
     })
     renderAt('/mitglieder/neu')
     const user = userEvent.setup()
-    await user.type(await screen.findByLabelText('Name'), 'Muster')
+    await user.type(await screen.findByLabelText('Surname'), 'Muster')
     await user.type(screen.getByLabelText('First name'), 'Erika')
     await user.type(screen.getByLabelText('Date of birth'), '1980-05-17')
     await user.click(screen.getByRole('button', { name: 'Next' }))
@@ -1060,7 +1060,7 @@ describe('Aufnahme mit nachvollziehbarem Fokus und Feldgruppen', () => {
   })
   async function firstStep() {
     const user = userEvent.setup()
-    await user.type(await screen.findByLabelText('Name'), 'Muster')
+    await user.type(await screen.findByLabelText('Nachname'), 'Muster')
     await user.type(screen.getByLabelText('Vorname'), 'Erika')
     await user.type(screen.getByLabelText('Geburtsdatum'), '1980-05-17')
     await user.click(screen.getByRole('button', { name: 'Weiter' }))
@@ -1071,13 +1071,13 @@ describe('Aufnahme mit nachvollziehbarem Fokus und Feldgruppen', () => {
     renderAt('/mitglieder/neu')
     const user = await firstStep()
     expect(
-      await screen.findByRole('heading', { name: '2. Mitgliedschaft und Kontakt' }),
+      await screen.findByRole('heading', { name: 'Schritt 2 von 2: Mitgliedschaft und Kontakt' }),
     ).toHaveFocus()
     await user.tab()
     expect(screen.getByRole('button', { name: 'ändern' })).toHaveFocus()
     await user.click(screen.getByRole('button', { name: 'ändern' }))
-    expect(screen.getByLabelText('Name')).toHaveFocus()
-    expect(screen.getByLabelText('Name')).toHaveValue('Muster')
+    expect(screen.getByLabelText('Nachname')).toHaveFocus()
+    expect(screen.getByLabelText('Nachname')).toHaveValue('Muster')
     expect(screen.getByLabelText('Vorname')).toHaveValue('Erika')
   })
   it('verbindet Gruppenname und Serverfehler mit den Untereinheiten und fokussiert die Fehlergruppe', async () => {

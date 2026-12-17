@@ -144,7 +144,10 @@ export function AdmitPage() {
 
       {step === 'person' ? (
         <form ref={personForm} className="card card-wide" onSubmit={checkPerson}>
-          <h2>{organization ? t('1. Organisation') : t('1. Person')}</h2>
+          {/* Schritt mit Gesamtzahl (UI-/UX-Audit 17.12., W-14) */}
+          <h2>
+            {organization ? t('Schritt 1 von 2: Organisation') : t('Schritt 1 von 2: Person')}
+          </h2>
           <fieldset className="field">
             <legend>{t('Mitglied ist')}</legend>
             <Segmented
@@ -208,7 +211,7 @@ export function AdmitPage() {
           ) : (
             <div className="grid-4">
               <Field
-                label={t('Name')}
+                label={t('Nachname')}
                 required
                 value={v.last_name}
                 onChange={(ev) => form.set('last_name', ev.target.value)}
@@ -243,9 +246,15 @@ export function AdmitPage() {
             </div>
           )}
           {checkError && <Alert kind="error">{checkError}</Alert>}
-          <button type="submit" className="button button-primary" disabled={checking}>
-            {t('Weiter')}
-          </button>
+          <div className="button-row">
+            <button type="submit" className="button button-primary" disabled={checking}>
+              {t('Weiter')}
+            </button>
+            {/* Abbrechen schon im ersten Schritt (W-14) */}
+            <Link to="/mitglieder" className="button button-ghost">
+              {t('Abbrechen')}
+            </Link>
+          </div>
         </form>
       ) : (
         <form className="stack" onSubmit={save}>
@@ -334,7 +343,7 @@ export function AdmitPage() {
             <>
               <div className="card card-wide">
                 <h2 ref={duplicates.length === 0 ? stepHeading : undefined} tabIndex={-1}>
-                  {t('2. Mitgliedschaft und Kontakt')}
+                  {t('Schritt 2 von 2: Mitgliedschaft und Kontakt')}
                 </h2>
                 <p className="muted small">
                   {summary}{' '}

@@ -15,7 +15,9 @@ Symbole. Was sie mit HUBIplan sprechen, steht in [app.md](app.md).
 - **Neues:** Mitteilungen, Pinnwand und Umfragen in einem Reiter.
 - **Ich:** Ausweis und Mein Bereich in vier Gruppen (Geld, Mitmachen, Verein, Meine Daten).
 - **Verwaltung:** Arbeitsplatz mit „Ausweis prüfen“, „Neu“, „Zu erledigen“ und den Bereichen in
-  den Gruppen des Hauptmenüs im Browser (Planen, Verein, Vereinsleben, Verwaltung), mit Suche.
+  den Hauptmenüpunkten der Einheit (vom Server, Menü frei anordnen), mit Suche. Ohne Angabe vom
+  Server gelten feste Gruppen wie die Bereiche im Browser (Planung, Verein, Vereinsleben, Finanzen).
+  Abzeichen und Zähler in 13 sp/pt (Stufe „marke“).
 - **Formulare:** angefangene Eingaben sind geschützt; Zurück und Reiterwechsel fragen nach.
   Datum und Uhrzeit kommen aus der Auswahl des Systems.
 - **Darstellung:** wie das Gerät, hell oder dunkel.

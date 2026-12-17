@@ -15,6 +15,7 @@ import { berlin, formatDay } from './time.ts'
 import { confirmDialog } from '../dialog.ts'
 import { useTerms } from '../../org/terms.ts'
 import { t, tc, tn } from '../../i18n/index.ts'
+import { HiddenTh } from '../HiddenTh.tsx'
 
 const STATUS_LABEL: Record<ResponseStatus, string> = {
   get yes() {
@@ -370,7 +371,7 @@ export function ResponsesPanel({
                 <th>{tm.sg}</th>
                 <th>{t('Rückmeldung')}</th>
                 <th>{t('Bemerkung')}</th>
-                {canEnter && <th />}
+                {canEnter && <HiddenTh />}
               </tr>
             </thead>
             <tbody>

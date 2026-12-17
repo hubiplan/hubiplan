@@ -112,3 +112,40 @@ describe('X-01 Menüpunkt = Überschrift', () => {
     expect(trail.map((i) => i.label)).toEqual(['Finanzen'])
   })
 })
+
+// P3: leere Tabellenköpfe (W-11) und Pflichtfeld-Meldungen mit Feldnamen (W-14).
+const TSX = import.meta.glob(['../**/*.tsx', '!../test/**'], {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>
+
+describe('W-11 Tabellenköpfe haben einen Namen', () => {
+  it('kein leerer oder nur per aria-label benannter Tabellenkopf', () => {
+    const funde: string[] = []
+    for (const [file, src] of Object.entries(TSX)) {
+      if (/<th\b[^>]*\/>/.test(src)) funde.push(`${file}: <th />`)
+      if (/<th\b[^>]*>\s*<\/th>/.test(src)) funde.push(`${file}: <th></th>`)
+      if (/<th\b[^>]*aria-label=/.test(src)) funde.push(`${file}: <th aria-label>`)
+    }
+    expect(funde).toEqual([])
+  })
+})
+
+describe('W-14 Pflichtfeld nennt das Feld', () => {
+  it('nimmt den Text der Beschriftung ohne Hinweise und Sternchen', async () => {
+    const { fieldName, validityMessage } = await import('../components/formValidation.ts')
+    document.body.innerHTML =
+      '<label>Nachname * <small>wie im Ausweis</small><input required></label>' +
+      '<label>Abteilung<select required><option value="">–</option></select></label>' +
+      '<input aria-label="Betrag" required>'
+    const [name, select, betrag] = Array.from(document.querySelectorAll('input, select')) as (
+      HTMLInputElement | HTMLSelectElement
+    )[]
+    expect(fieldName(name)).toBe('Nachname')
+    expect(validityMessage(name)).toBe('Bitte fülle „Nachname“ aus.')
+    expect(validityMessage(select)).toBe('Bitte wähle bei „Abteilung“ etwas aus.')
+    expect(fieldName(betrag)).toBe('Betrag')
+    document.body.innerHTML = ''
+  })
+})

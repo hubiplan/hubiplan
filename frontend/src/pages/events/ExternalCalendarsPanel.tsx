@@ -166,7 +166,7 @@ function AddExternal({
 
   return (
     <form className="card card-wide stack-sm" onSubmit={submit}>
-      <h3>{t('Fremden Kalender hinzufügen')}</h3>
+      <h2>{t('Fremden Kalender hinzufügen')}</h2>
       <Why k="external_calendar" />
       {fail && <Alert kind="error">{fail}</Alert>}
       <div className="grid-2">

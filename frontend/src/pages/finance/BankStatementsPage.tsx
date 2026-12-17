@@ -20,6 +20,7 @@ import { HowTo, Term } from '../../learning/Aids.tsx'
 import { t } from '../../i18n/index.ts'
 import { BankAccessCard } from './BankAccess.tsx'
 import { useFinanceAccounts, useFinanceCategories } from '../../components/masterData.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 type Message = { kind: 'success' | 'error'; text: string } | null
 
@@ -439,7 +440,7 @@ function LinesCard({
               </th>
               <th className="num">{t('Betrag')}</th>
               <th>{t('Vorschlag bzw. Stand')}</th>
-              <th />
+              <HiddenTh />
             </tr>
           </thead>
           <tbody>

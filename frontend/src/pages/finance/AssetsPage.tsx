@@ -16,6 +16,7 @@ import { Term, Why } from '../../learning/Aids.tsx'
 import { t } from '../../i18n/index.ts'
 import { EmptyList } from '../../components/EmptyList.tsx'
 import { useFinanceSettings } from '../../components/masterData.ts'
+import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 function methodOptions(): { value: AssetMethod; label: string }[] {
   return [
@@ -356,7 +357,7 @@ export function AssetsPage({ canEdit }: { canEdit: boolean }) {
                 <th className="num">
                   <Term k="book_value">{t('Buchwert')}</Term> {t('am Jahresende')}
                 </th>
-                <th />
+                <HiddenTh />
               </tr>
             </thead>
             <tbody>
@@ -405,7 +406,7 @@ export function AssetsPage({ canEdit }: { canEdit: boolean }) {
                 <th colSpan={4}>{t('Summe')}</th>
                 <th className="num">{euro(data.totals.depreciation)}</th>
                 <th className="num">{euro(data.totals.book_end)}</th>
-                <th />
+                <td />
               </tr>
             </tbody>
           </table>
