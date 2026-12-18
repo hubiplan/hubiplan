@@ -16,6 +16,9 @@ class BookingsConfig(AppConfig):
         material.register()
         loeschung.register()
         open_tasks.register()
+        from . import uebernahme
+
+        uebernahme.register()
         from django.db.models.signals import post_save
 
         from .signals import competition_saved, event_saved

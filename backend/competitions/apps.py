@@ -16,6 +16,9 @@ class CompetitionsConfig(AppConfig):
         ortsangaben.register()
         loeschung.register()
         termin.register()
+        from . import uebernahme
+
+        uebernahme.register()
         from organizations import facts
 
         facts.register("competitions.facilities", _facilities)

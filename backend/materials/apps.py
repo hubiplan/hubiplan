@@ -16,6 +16,9 @@ class MaterialsConfig(AppConfig):
 
         aufgaben.register()
         auskunft.register()
+        from . import uebernahme
+
+        uebernahme.register()
         from django.utils.translation import gettext_lazy
 
         from . import anschluesse
