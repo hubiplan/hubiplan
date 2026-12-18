@@ -21,6 +21,7 @@ direkt im Menü.
 
 from __future__ import annotations
 
+from . import event_page
 from .models import BLOCK_HINTS, BLOCKS, Website, blocks_without_module, is_renamable
 
 # Bausteine, die kein Menüpunkt sind
@@ -42,6 +43,106 @@ MEMORIAL_SLUG = "in-gedenken"
 
 def _block_keys() -> list[str]:
     return [k for k in BLOCKS if k not in NOT_IN_MENU]
+
+
+class _Punkte(dict):
+    """Menüpunkte in der Reihenfolge des Anlegens (siehe ``items``)."""
+
+    def __init__(self, website: Website):
+        super().__init__()
+        self.website = website
+
+    def add(self, key, label, *, hint="", toggle=None, heading=False, parent=None, **extra):
+        renamable = is_renamable(key)
+        self[key] = {
+            "label": (self.website.block_name(key) if renamable else "") or label,
+            "default_label": label,
+            "renamable": renamable,
+            "hint": hint,
+            "toggle": toggle,
+            "heading": heading,
+            "parent": parent,
+            **extra,
+        }
+
+
+def _eigene_seiten(punkte: _Punkte, pages, site) -> None:
+    """Eigene Textseiten (vor „Dokumente“), sichtbar nur veröffentlicht und im Menü."""
+    for p in pages:
+        state = []
+        if p.published_at is None:
+            state.append("noch nicht veröffentlicht")
+        if not p.show_in_menu:
+            state.append("unter Webseite › Texte aus dem Menü genommen")
+        # Veranstaltungsseite (A4): Menüpunkt nur bis zum Ende der Veranstaltung
+        current = event_page.in_menu(p, site.today)
+        if not current:
+            state.append("Veranstaltung vorbei")
+        kind = "Veranstaltungsseite" if p.event_id else "eigene Textseite"
+        punkte.add(
+            f"page:{p.pk}",
+            p.title or p.published_title or p.slug,
+            hint=kind + (f" · {', '.join(state)}" if state else ""),
+            slug=p.slug,
+            visible=p.published_at is not None and p.show_in_menu and current,
+            event_page=p.event_id is not None,
+            public_label=p.published_title or p.slug,
+        )
+
+
+def _wuerdentraeger(punkte: _Punkte, site, off: set) -> None:
+    """Überschrift „Würdenträger“ mit den Würden und Ehrungen; bleibt für die Ehrungen,
+    auch wenn das Modul der Würden aus ist."""
+    website = punkte.website
+    honors_on = "honors" not in off
+    honorary = [] if "honorary" in off else site.honorary()
+    if not honors_on and not honorary:
+        return
+    punkte.add(
+        "honors",
+        "Würdenträger",
+        hint="Überschrift mit den Würden und Ehrungen",
+        toggle="honors" if honors_on else None,
+        heading=True,
+    )
+    for qs, _view, _owner, origins in site.dignity_sources() if honors_on else ():
+        for d in site._with_reigns(qs, origins):
+            punkte.add(
+                f"dignity:{d.pk}",
+                d.plural if d.reign_count > 1 else d.name,
+                hint="Würde",
+                toggle=f"dignity:{d.pk}",
+                parent="honors",
+                id=site.token("dignity", d.pk),
+                visible=website.block_on("honors") and website.block_on(f"dignity:{d.pk}"),
+            )
+    if honorary:
+        punkte.add(
+            "honorary",
+            honorary[0]["heading"] if len(honorary) == 1 else "Ehrungen",
+            hint="Ehrungen und ihre Träger",
+            toggle="honorary",
+            parent="honors",
+            visible=website.block_on("honorary"),
+        )
+
+
+def _mitglieder(punkte: _Punkte, site, label: str) -> None:
+    """Überschrift mit einer Liste je Mitgliedsart (Ralf 05.11.); jede einzeln an."""
+    website = punkte.website
+    punkte.add("members", label, hint=BLOCK_HINTS["members"], toggle="members", heading=True)
+    for mt, slug in site.member_type_slugs().items():
+        punkte.add(
+            f"membertype:{mt.pk}",
+            mt.name,
+            hint="Mitgliederliste dieser Mitgliedsart",
+            toggle=f"membertype:{mt.pk}",
+            parent="members",
+            id=slug,
+            visible=website.block_on("members")
+            and website.block_on(f"membertype:{mt.pk}")
+            and bool(site.member_list(mt)),
+        )
 
 
 def items(
@@ -66,7 +167,6 @@ def items(
 
     org = website.organization
     site = public_site or SiteView(website)
-    result: dict[str, dict] = {}
     heading_of = {child: key for key, (_l, children) in HEADINGS.items() for child in children}
     off = blocks_without_module(org)
     if names is not None or links is not None:
@@ -77,22 +177,7 @@ def items(
             menu_links=website.menu_links if links is None else links,
             blocks=website.blocks,
         )
-
-    def add(key, label, *, hint="", toggle=None, heading=False, parent=None, **extra):
-        renamable = is_renamable(key)
-        result[key] = {
-            "label": (website.block_name(key) if renamable else "") or label,
-            "default_label": label,
-            "renamable": renamable,
-            "hint": hint,
-            "toggle": toggle,
-            "heading": heading,
-            "parent": parent,
-            **extra,
-        }
-
-    from . import event_page
-
+    punkte = _Punkte(website)
     pages = list(
         WebsiteText.objects.filter(website=website, kind=WebsiteText.Kind.PAGE)
         .exclude(slug__in=(HISTORY_SLUG, MEMORIAL_SLUG))
@@ -100,97 +185,35 @@ def items(
         .order_by("menu_position", "title", "pk")
     )
     for key in _block_keys():
-        if key in heading_of and heading_of[key] not in result:
+        if key in heading_of and heading_of[key] not in punkte:
             label, _children = HEADINGS[heading_of[key]]
-            add(heading_of[key], label, hint="Überschrift ohne eigene Seite", heading=True)
+            punkte.add(heading_of[key], label, hint="Überschrift ohne eigene Seite", heading=True)
         if key == "statutes":
-            # Eigene Textseiten stehen vor „Dokumente“
-            for p in pages:
-                state = []
-                if p.published_at is None:
-                    state.append("noch nicht veröffentlicht")
-                if not p.show_in_menu:
-                    state.append("unter Webseite › Texte aus dem Menü genommen")
-                # Veranstaltungsseite (A4): Menüpunkt nur bis zum Ende der Veranstaltung
-                current = event_page.in_menu(p, site.today)
-                if not current:
-                    state.append("Veranstaltung vorbei")
-                kind = "Veranstaltungsseite" if p.event_id else "eigene Textseite"
-                add(
-                    f"page:{p.pk}",
-                    p.title or p.published_title or p.slug,
-                    hint=kind + (f" · {', '.join(state)}" if state else ""),
-                    slug=p.slug,
-                    visible=p.published_at is not None and p.show_in_menu and current,
-                    event_page=p.event_id is not None,
-                    public_label=p.published_title or p.slug,
-                )
-        # Bausteine abgeschalteter Module fehlen; „Würdenträger“ bleibt für die Ehrungen
-        if key in off and key != "honors":
+            _eigene_seiten(punkte, pages, site)
+        if key == "honors":
+            _wuerdentraeger(punkte, site, off)
+            continue
+        # Bausteine abgeschalteter Module fehlen
+        if key in off:
             continue
         label = BLOCKS[key]
         if key == "units":
             label = org.department_label_plural or label
-        if key == "honors":
-            honors_on = "honors" not in off
-            honorary = [] if "honorary" in off else site.honorary()
-            if not honors_on and not honorary:
-                continue
-            add(
-                "honors",
-                "Würdenträger",
-                hint="Überschrift mit den Würden und Ehrungen",
-                toggle="honors" if honors_on else None,
-                heading=True,
-            )
-            for qs, _view, _owner, origins in site.dignity_sources() if honors_on else ():
-                for d in site._with_reigns(qs, origins):
-                    add(
-                        f"dignity:{d.pk}",
-                        d.plural if d.reign_count > 1 else d.name,
-                        hint="Würde",
-                        toggle=f"dignity:{d.pk}",
-                        parent="honors",
-                        id=site.token("dignity", d.pk),
-                        visible=website.block_on("honors") and website.block_on(f"dignity:{d.pk}"),
-                    )
-            if honorary:
-                add(
-                    "honorary",
-                    honorary[0]["heading"] if len(honorary) == 1 else "Ehrungen",
-                    hint="Ehrungen und ihre Träger",
-                    toggle="honorary",
-                    parent="honors",
-                    visible=website.block_on("honorary"),
-                )
-            continue
         if key == "members":
-            # Überschrift mit einer Liste je Mitgliedsart (Ralf 05.11.); jede einzeln an
-            add("members", label, hint=BLOCK_HINTS["members"], toggle="members", heading=True)
-            for mt, slug in site.member_type_slugs().items():
-                add(
-                    f"membertype:{mt.pk}",
-                    mt.name,
-                    hint="Mitgliederliste dieser Mitgliedsart",
-                    toggle=f"membertype:{mt.pk}",
-                    parent="members",
-                    id=slug,
-                    visible=website.block_on("members")
-                    and website.block_on(f"membertype:{mt.pk}")
-                    and bool(site.member_list(mt)),
-                )
-            continue
-        if key == "memorial":
-            add(key, label, hint=BLOCK_HINTS[key], toggle=key, parent="members")
-            continue
-        add(key, label, hint=BLOCK_HINTS.get(key, ""), toggle=key, parent=heading_of.get(key))
+            _mitglieder(punkte, site, label)
+        elif key == "memorial":
+            punkte.add(key, label, hint=BLOCK_HINTS[key], toggle=key, parent="members")
+        else:
+            punkte.add(
+                key, label, hint=BLOCK_HINTS.get(key, ""), toggle=key, parent=heading_of.get(key)
+            )
     # Freie Überschriften (Ralf 05.11.): ohne festen Platz, neue stehen am Ende
     for key, name in website.headings().items():
-        add(key, name, hint="eigene Überschrift ohne eigene Seite", heading=True)
+        punkte.add(key, name, hint="eigene Überschrift ohne eigene Seite", heading=True)
     # Links nach außen (Ralf 10.11.): neue stehen am Ende
     for key, (name, url) in website.links().items():
-        add(key, name, hint=f"Link nach außen · {url}", url=url, visible=True)
-    return result
+        punkte.add(key, name, hint=f"Link nach außen · {url}", url=url, visible=True)
+    return dict(punkte)
 
 
 def _clean(value) -> list[dict]:
