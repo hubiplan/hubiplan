@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import datetime
 import io
 import re
 
@@ -10,6 +9,7 @@ from django.core.files.base import ContentFile
 from django.db import transaction
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from django.utils.translation import gettext
 from PIL import Image
 from rest_framework import serializers, status, viewsets
@@ -183,7 +183,7 @@ class CertificatePreviewView(_Mixin, APIView):
         comp = Competition(
             organization=self.org,
             title="Vereinsmeisterschaft",
-            date=datetime.date.today(),
+            date=timezone.localdate(),
             location=tpl.place_line or "Musterstadt",
         )
         values = {

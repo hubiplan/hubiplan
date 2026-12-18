@@ -24,6 +24,7 @@ import re
 from decimal import Decimal
 from xml.sax.saxutils import escape
 
+from django.utils import timezone
 from django.utils.translation import gettext, gettext_lazy
 
 # Länder: (Name, Stellen im Format des Bescheids, Vorsatz im Bundesschema, Ziffern, die vorne
@@ -119,7 +120,7 @@ def _text(value: str) -> str:
 def ustva_xml(org, report: dict, number13: str, today: datetime.date | None = None) -> bytes:
     """Nutzdaten ``Anmeldungssteuern`` für den Import in Mein ELSTER. ``report`` ist das
     Ergebnis von ``vat.report``; ``org`` liefert Name und Anschrift für den DatenLieferant."""
-    today = today or datetime.date.today()
+    today = today or timezone.localdate()
     year = report["year"]
     code = period_code(report["period"], report["index"])
     lines = {line["code"]: line for line in report["lines"]}

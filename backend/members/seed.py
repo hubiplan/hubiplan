@@ -6,6 +6,7 @@ import datetime
 import random
 
 from django.db import models
+from django.utils import timezone
 
 from access.models import Role, RoleAssignment
 from accounts.models import User
@@ -136,7 +137,7 @@ def _assign_zug_roles(club) -> None:
     Person zwei Rollen (Spieß und Kassierer, Leutnant und Schriftführer), in
     manchen bleibt der Schriftführer frei.
     """
-    on = datetime.date.today()
+    on = timezone.localdate()
     for index, zug in enumerate(
         Department.objects.filter(organization=club).order_by("sort_order")
     ):

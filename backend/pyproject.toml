@@ -34,12 +34,14 @@ target-version = "py312"
 extend-exclude = ["*/migrations/*"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "BLE"]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "BLE", "DTZ003", "DTZ004", "DTZ005", "DTZ011", "DTZ012"]
+# DTZ: „heute“ und „jetzt“ immer in der Zeitzone der Einstellungen (timezone.localdate/now);
+# der Rechner läuft in UTC. strptime für reine Datumsangaben bleibt erlaubt.
 ignore = []
 
 [tool.ruff.lint.per-file-ignores]
 # F811: Fixtures aus tests/vorrat/ werden importiert und als gleichnamige Parameter angefordert
-"tests/**" = ["S101", "S105", "S106", "F811"]
+"tests/**" = ["S101", "S105", "S106", "F811", "DTZ"]
 "config/settings.py" = ["S105"]
 "core/rls.py" = ["S608"]  # SQL aus festen Bausteinen, keine Benutzereingaben
 "letterhead/docx.py" = ["E501"]  # feste OOXML-Bausteine (Word-Formatvorlagen, Design)

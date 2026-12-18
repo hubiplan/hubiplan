@@ -13,6 +13,7 @@ from decimal import Decimal, InvalidOperation
 
 from django.core.exceptions import ValidationError
 from django.db.models import Sum
+from django.utils import timezone
 from django.utils.translation import gettext
 
 from . import services
@@ -136,7 +137,7 @@ def delete_movement(org, movement: ReserveMovement) -> None:
 
 def overview(org) -> dict:
     """Rücklagen heute und die Mittel auf den Konten (heute)."""
-    today = datetime.date.today()
+    today = timezone.localdate()
     reserves = list(Reserve.objects.filter(organization=org))
     by_id = balances(org)
     funds = sum(services.balances(org.pk).values(), ZERO)

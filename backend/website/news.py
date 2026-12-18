@@ -6,6 +6,7 @@ from __future__ import annotations
 import datetime
 import re
 
+from django.utils import timezone
 from django.utils.translation import gettext
 
 from .content_models import MAX_TITLE, SLUG_RE, WebsiteImage
@@ -97,7 +98,7 @@ def clean_date(value) -> datetime.date:
             date = datetime.date.fromisoformat(str(value or "").strip())
         except ValueError:
             raise Invalid("date", gettext("Bitte ein Datum angeben (JJJJ-MM-TT).")) from None
-    if date < MIN_DATE or date > datetime.date.today() + datetime.timedelta(days=366):
+    if date < MIN_DATE or date > timezone.localdate() + datetime.timedelta(days=366):
         raise Invalid("date", gettext("Bitte ein Datum angeben (JJJJ-MM-TT)."))
     return date
 
@@ -175,7 +176,7 @@ def create(website, data: dict, user=None) -> NewsPost:
         organization=website.organization,
         website=website,
         title="",
-        date=datetime.date.today(),
+        date=timezone.localdate(),
         updated_by=user,
     )
     apply(post, {k: v for k, v in data.items() if k != "slug"})
