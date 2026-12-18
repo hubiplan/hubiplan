@@ -11,19 +11,17 @@ from django.db.models import Count, Q, Sum
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from django.utils.translation import gettext, gettext_lazy
+from django.utils.translation import gettext, gettext_lazy, gettext_noop
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status, viewsets
 from rest_framework.decorators import action
-from rest_framework.exceptions import NotFound
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
 from access.catalog import BILLING_EDIT, BILLING_VIEW
-from access.modules import module_on
 from audit.log import diff, record, snapshot
 from core import idempotency
 from core.versioning import check_request, lock_and_check
@@ -67,11 +65,8 @@ class BillingMixin(OrgScopedMixin):
         Organization.Type.UNIT,
     )
     WITHOUT_UNITS = (Organization.Type.CLUB, Organization.Type.FEDERATION)
-
-    def initial(self, request, *args, **kwargs):
-        super().initial(request, *args, **kwargs)
-        if not module_on(self.org, "billing"):
-            raise NotFound(gettext("Beiträge und Rechnungen sind hier nicht freigeschaltet."))
+    module = "billing"
+    module_text = gettext_noop("Beiträge und Rechnungen sind hier nicht freigeschaltet.")
 
     @property
     def is_federation(self) -> bool:

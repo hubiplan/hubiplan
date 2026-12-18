@@ -149,11 +149,7 @@ class UniformImageView(OrgScopedMixin, APIView):
     read_permission = "music.view"
     write_permission = "music.edit"
     allowed_org_types = ("club", "federation")
-
-    def initial(self, request, *args, **kwargs):
-        super().initial(request, *args, **kwargs)
-        if not module_on(self.org, "performances"):
-            raise NotFound()
+    module = "performances"
 
     def uniform(self, pk, lock=False):
         qs = Uniform.objects.filter(organization=self.org)

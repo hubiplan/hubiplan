@@ -144,3 +144,27 @@ def test_testdateien_importieren_nicht_aus_anderen_testdateien():
         "Testdateien importieren aus anderen Testdateien (Fixture oder Helfer nach "
         f"tests/vorrat/ verschieben): {gefunden}"
     )
+
+
+def test_bereichszugang_nur_ueber_zugang():
+    """Eine ``<bereich>/access.py`` lädt Einheit und Rechte nicht selbst, sondern ruft
+    ``memberaccess.bereich.zugang`` auf: So gilt überall dieselbe Reihenfolge (fremde Einheit
+    404, Modul aus 404, Recht fehlt 403, dann Zeilenschutz)."""
+    selbst = {"permissions_in", "department_contexts", "set_rls"}
+    gefunden = []
+    for datei in sorted(architektur.BACKEND.glob("*/access.py")):
+        if datei.parent.name in {"access", "memberaccess"}:
+            continue
+        baum = architektur.ast.parse(datei.read_text(encoding="utf-8"))
+        for knoten in architektur.ast.walk(baum):
+            if isinstance(knoten, architektur.ast.FunctionDef) and knoten.name == "scope_for":
+                namen = {
+                    n.id if isinstance(n, architektur.ast.Name) else n.attr
+                    for n in architektur.ast.walk(knoten)
+                    if isinstance(n, architektur.ast.Name | architektur.ast.Attribute)
+                }
+                if namen & selbst:
+                    gefunden.append(datei.parent.name)
+    assert not gefunden, (
+        f"access.py prüft selbst statt über memberaccess.bereich.zugang: {gefunden}"
+    )

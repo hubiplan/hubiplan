@@ -12,6 +12,7 @@ from rest_framework import serializers
 from rest_framework.exceptions import NotFound, PermissionDenied
 
 from access.catalog import effective, enabled_codes_for
+from access.modules import module_on
 from access.permissions import allowed_codes, permissions_in
 from audit.log import diff, record, snapshot
 from core.tenancy import federation_access, scope_of, set_rls
@@ -49,11 +50,16 @@ class OrgScopedMixin:
     2. Lesen: ``read_permission`` (None = jede Rolle der Organisation genügt).
        Schreiben: ``write_permission``. Ein Tupel heißt: eines davon genügt.
     3. Erst dann die RLS-Variable ``app.org_id`` setzen.
+
+    ``module``: Ist dieses Modul aus, antwortet die Ansicht vor der Rechteprüfung mit 404
+    (``module_text`` als Hinweis), wie ``memberaccess.bereich.zugang``.
     """
 
     read_permission: str | tuple[str, ...] | None = None
     write_permission: str | tuple[str, ...] | None = None
     allowed_org_types: tuple[str, ...] | None = None
+    module: str | None = None
+    module_text: str | None = None
 
     org: Organization
     org_permissions: set[str]
@@ -66,6 +72,8 @@ class OrgScopedMixin:
             raise NotFound()
         if self.allowed_org_types and org.type not in self.allowed_org_types:
             raise NotFound(gettext("Für diese Art von Organisation nicht verfügbar."))
+        if self.module and not module_on(org, self.module):
+            raise NotFound(self.module_text and gettext(self.module_text))
         needed = (
             self.read_permission
             if request.method in ("GET", "HEAD", "OPTIONS")

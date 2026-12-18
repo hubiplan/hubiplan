@@ -14,7 +14,6 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
-from access.modules import module_on
 from core import idempotency
 from events import recurrence
 
@@ -129,11 +128,7 @@ class PracticeOverview(OrgScopedMixin, APIView):
     allowed_org_types = ("club", "federation")
     read_permission = "music.view"
     write_permission = "music.edit"
-
-    def initial(self, request, *args, **kwargs):
-        super().initial(request, *args, **kwargs)
-        if not module_on(self.org, "music"):
-            raise NotFound()
+    module = "music"
 
     def get(self, request, org_id):
         rehearsals = with_programs(

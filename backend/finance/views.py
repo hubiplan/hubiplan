@@ -6,17 +6,15 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Count, ProtectedError, Q
 from django.http import HttpResponse
-from django.utils.translation import gettext, gettext_lazy
+from django.utils.translation import gettext, gettext_lazy, gettext_noop
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status, viewsets
 from rest_framework.decorators import action
-from rest_framework.exceptions import NotFound
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 
 from access.api_base import AuditMixin, OrgScopedMixin, revalidate
 from access.catalog import FINANCE_EDIT, FINANCE_VIEW
-from access.modules import module_on
 from audit.log import diff, record, snapshot
 from members.personsearch import name_ids
 from organizations.models import Organization
@@ -67,11 +65,8 @@ class FinanceMixin(OrgScopedMixin):
         Organization.Type.FEDERATION,
         Organization.Type.UNIT,
     )
-
-    def initial(self, request, *args, **kwargs):
-        super().initial(request, *args, **kwargs)
-        if not module_on(self.org, "finance"):
-            raise NotFound(gettext("Die Kasse ist für diese Organisation nicht freigeschaltet."))
+    module = "finance"
+    module_text = gettext_noop("Die Kasse ist für diese Organisation nicht freigeschaltet.")
 
     def get_serializer_context(self):
         ctx = super().get_serializer_context()

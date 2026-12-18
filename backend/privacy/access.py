@@ -6,10 +6,9 @@ abschaltbares Modul: Das Verzeichnis braucht jeder Verein mit Mitgliederdaten.
 
 from dataclasses import dataclass
 
-from rest_framework.exceptions import NotFound, PermissionDenied
+from rest_framework.exceptions import PermissionDenied
 
-from access.permissions import permissions_in
-from core.tenancy import scope_of, set_rls
+from memberaccess.bereich import VEREIN_UND_DACHVERBAND, zugang
 from organizations.models import Organization
 
 VIEW = "privacy.view"
@@ -20,6 +19,7 @@ EDIT = "privacy.edit"
 class Scope:
     org: Organization
     permissions: set[str]
+    department_id: int | None = None
 
     @property
     def can_edit(self) -> bool:
@@ -27,16 +27,14 @@ class Scope:
 
 
 def scope_for(user, org_id) -> Scope:
-    org = Organization.objects.filter(pk=org_id, type__in=["club", "federation"]).first()
-    if org is None:
-        raise NotFound()
-    scope = Scope(org, set(permissions_in(user, org)))
-    if not scope.permissions:
-        raise NotFound()
-    if VIEW not in scope.permissions:
-        raise PermissionDenied()
-    set_rls(org.pk, user.pk, scope_id=scope_of(org.pk))
-    return scope
+    return zugang(
+        user,
+        Scope,
+        org_id=org_id,
+        needed=VIEW,
+        org_types=VEREIN_UND_DACHVERBAND,
+        departments=False,
+    )
 
 
 def require_edit(scope: Scope) -> None:

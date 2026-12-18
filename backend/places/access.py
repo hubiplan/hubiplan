@@ -8,10 +8,9 @@ löschen kann man Orte nur im Verein bzw. Dachverband selbst.
 
 from dataclasses import dataclass
 
-from rest_framework.exceptions import NotFound, PermissionDenied
+from rest_framework.exceptions import PermissionDenied
 
-from access.permissions import permissions_in
-from core.tenancy import scope_of, set_rls
+from memberaccess.bereich import VEREIN_UND_DACHVERBAND, zugang
 from organizations.models import Organization
 
 EDITORS = frozenset(
@@ -42,22 +41,8 @@ class Scope:
 
 
 def scope_for(user, org_id=None, dept_id=None) -> Scope:
-    if dept_id is not None:
-        from memberaccess.services import department_contexts
-
-        ctx = department_contexts(user).get(int(dept_id))
-        if ctx is None:
-            raise NotFound()
-        scope = Scope(ctx.club, ctx.department.pk, set(ctx.permissions))
-    else:
-        org = Organization.objects.filter(pk=org_id, type__in=["club", "federation"]).first()
-        if org is None:
-            raise NotFound()
-        scope = Scope(org, None, set(permissions_in(user, org)))
-    if not scope.permissions:
-        raise NotFound()
-    set_rls(scope.org.pk, user.pk, scope_id=scope_of(scope.org.pk))
-    return scope
+    # Lesen: jede Rolle der Einheit
+    return zugang(user, Scope, org_id=org_id, dept_id=dept_id, org_types=VEREIN_UND_DACHVERBAND)
 
 
 def require_edit(scope: Scope) -> None:
