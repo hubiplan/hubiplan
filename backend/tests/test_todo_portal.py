@@ -43,7 +43,8 @@ def test_portal_sieht_nur_ausdruecklich_zugewiesene_aufgabe(api, board_a, orgs):
     assert api(user).get(portal_url(access, private["id"])).status_code == 404
     assert api(other).get(portal_url(other_access)).json()["items"] == []
     assert api(other).get(portal_url(access)).status_code == 404
-    assert api(user).get(url(orgs["a"])).status_code == 403
+    # ohne Rolle in der Einheit: 404 wie überall (verrät nicht, ob es sie gibt)
+    assert api(user).get(url(orgs["a"])).status_code == 404
     done = change(api, user, access, rows[0], status="done")
     assert done.status_code == 200, done.content
     assert done.json()["status"] == "done"
