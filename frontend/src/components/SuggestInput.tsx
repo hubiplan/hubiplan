@@ -127,6 +127,8 @@ export function SuggestInput({
       >
         {expanded &&
           shown.map((s, i) => (
+            // Tastatur läuft über das Eingabefeld (aria-activedescendant), nicht über die Option
+            // oxlint-disable-next-line jsx-a11y/click-events-have-key-events
             <li
               key={`${s.value}\u0000${i}`}
               id={optionId(i)}

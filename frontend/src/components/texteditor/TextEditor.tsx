@@ -547,6 +547,8 @@ export function TextEditor({
   return (
     <div className={`field texteditor${error ? ' field-invalid' : ''}`}>
       <span id={labelId}>{label}</span>
+      {/* Fokus wandert durch die Knöpfe der Leiste (roving tabindex), nicht auf die Leiste selbst */}
+      {/* oxlint-disable-next-line jsx-a11y/interactive-supports-focus */}
       <div
         className="texteditor-toolbar"
         role="toolbar"

@@ -1,10 +1,14 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import axe from 'axe-core'
+import { useState } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import App from '../App.tsx'
 import { AuthProvider } from '../auth/AuthContext.tsx'
 import { DataTable } from '../components/DataTable.tsx'
+import { Modal } from '../components/Modal.tsx'
+import { Field } from '../components/ui.tsx'
 import { OrgProvider } from '../org/OrgContext.tsx'
 import { contrastRatio } from '../theme/contrast.ts'
 import { buttonColors, hoverColor, linkColor, PAGE_BG } from '../theme/theme.ts'
@@ -93,5 +97,94 @@ describe('Navigation', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     expect(toggle).toHaveFocus()
     expect(document.getElementById('inhalt')).not.toHaveAttribute('inert')
+  })
+})
+
+// Prüft gerenderte Bausteine mit axe-core. Farbkontraste kann jsdom nicht berechnen
+// (dafür die Theme-Tests oben); alles andere (Namen, Rollen, ARIA-Bezüge) zählt.
+async function verstoesse() {
+  const result = await axe.run(document.body, { rules: { 'color-contrast': { enabled: false } } })
+  return result.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target).join(', ')})`)
+}
+
+function VorschlagFeld() {
+  const [value, setValue] = useState('')
+  return (
+    <Field
+      label="Ort"
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      suggestions={[{ value: 'Musterstadt', detail: 'Hauptstraße 1' }, { value: 'Musterdorf' }]}
+    />
+  )
+}
+
+describe('Barrierefreiheit gemeinsamer Bausteine (axe)', () => {
+  it('Tabelle mit Suche, Sortierung und Aktionen', async () => {
+    render(
+      <main>
+        <h1>Züge</h1>
+        <DataTable
+          label="Züge"
+          rows={[
+            { id: 1, name: 'Herolde', count: 16 },
+            { id: 2, name: 'Adler', count: 3 },
+          ]}
+          rowKey={(r) => r.id}
+          columns={[
+            { key: 'name', label: 'Zug', value: (r) => r.name, sortable: true },
+            { key: 'count', label: 'Mitglieder', value: (r) => r.count, numeric: true },
+          ]}
+          actions={(r) => <button type="button">{`${r.name} bearbeiten`}</button>}
+        />
+      </main>,
+    )
+    expect(await verstoesse()).toEqual([])
+  })
+
+  it('Dialog mit Formular', async () => {
+    render(
+      <main>
+        <h1>Seite</h1>
+        <Modal title="Zug anlegen" onClose={() => undefined}>
+          <form>
+            <Field label="Name" defaultValue="" />
+            <button type="submit">Speichern</button>
+          </form>
+        </Modal>
+      </main>,
+    )
+    expect(screen.getByRole('dialog', { name: 'Zug anlegen' })).toBeInTheDocument()
+    expect(await verstoesse()).toEqual([])
+  })
+
+  it('Eingabefeld mit geöffneter Vorschlagsliste', async () => {
+    render(
+      <main>
+        <h1>Seite</h1>
+        <VorschlagFeld />
+      </main>,
+    )
+    await userEvent.setup().type(screen.getByLabelText('Ort'), 'Muster')
+    expect(screen.getByRole('listbox')).toBeVisible()
+    expect(await verstoesse()).toEqual([])
+  })
+
+  it('Grundgerüst nach der Anmeldung', async () => {
+    fakeApi({
+      [SESSION]: loggedIn,
+      'GET /api/me/organizations/': () => ({ status: 200, body: [testOrg()] }),
+    })
+    render(
+      <MemoryRouter initialEntries={['/einstellungen/xyz']}>
+        <AuthProvider>
+          <OrgProvider>
+            <App />
+          </OrgProvider>
+        </AuthProvider>
+      </MemoryRouter>,
+    )
+    await screen.findByRole('button', { name: 'Navigation öffnen' })
+    expect(await verstoesse()).toEqual([])
   })
 })

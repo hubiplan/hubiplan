@@ -258,6 +258,8 @@ function QuickSearchDialog({
         </div>
         <ul role="group" aria-labelledby={`${listId}-g${offset}`}>
           {items.map((hit, i) => (
+            // Tastatur läuft über das Suchfeld (aria-activedescendant), nicht über die Option
+            // oxlint-disable-next-line jsx-a11y/click-events-have-key-events
             <li
               key={hit.key}
               id={optionId(offset + i)}
