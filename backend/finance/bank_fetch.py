@@ -237,6 +237,30 @@ def begin(
         return _after_step(org, access, task, user, step)
 
 
+def order_access(org, account):
+    """Bankzugang des Kontos, über den Aufträge gehen können; sonst None."""
+    access = account.bank_access if account is not None else None
+    if access is None or not access.ready or not enabled(org):
+        return None
+    return access
+
+
+def order_obstacle(access, created_by_id: int | None, user) -> str:
+    """Gemeinsame Hürden vor jedem Zahlungsauftrag (Lastschrift, Überweisung): ein
+    eingerichteter Bankzugang und das Vier-Augen-Prinzip. Leer, wenn nichts im Weg steht."""
+    if access is None:
+        return gettext(
+            "Das Konto ist mit keinem eingerichteten Bankzugang verbunden "
+            "(Finanzen › Kontoauszüge › Bankzugang)."
+        )
+    if access.four_eyes and user is not None and created_by_id == user.pk:
+        return gettext(
+            "Vier-Augen-Prinzip: Den Lauf reicht eine andere Person ein als die, die ihn "
+            "angelegt hat."
+        )
+    return ""
+
+
 def begin_order(
     org,
     access: BankAccess,

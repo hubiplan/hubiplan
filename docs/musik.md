@@ -154,7 +154,8 @@ Die neuen Tabellen sind im allgemeinen Datenexport enthalten und haben RLS. Rüc
 ## Ergänzende Arbeitsabläufe
 
 - Sammelauszahlungen: unveränderliche, verschlüsselte Zahlungsläufe reservieren freigegebene
-  Restvergütungen. pain.001.001.09 wird gegen das mitgelieferte GBIC-5-Schema geprüft.
+  Restvergütungen. pain.001.001.09 entsteht im gemeinsamen Baustein `finance/ueberweisung.py`
+  (wie bei Auslagen) und wird gegen das ISO-Schema und die DK-Regeln im Code geprüft.
   Der Download ist reproduzierbar und führt keine Zahlung aus. Tatsächliche Einzelbuchungen
   werden unter derselben Kassen-Sperre abgeglichen; Stornos bleiben sichtbar.
 - Proben-Gastzugänge gelten genau für eine Einladung und einen ursprünglichen Einzeltermin.

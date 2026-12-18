@@ -15,11 +15,11 @@ from audit.log import record
 from core import idempotency
 from finance.models import Account
 from finance.services import lock_bank_sources
+from finance.ueberweisung import Payee, xml
 
 from .guest import NoStore
 from .models import MusicianClaim, PayoutRun
-from .payout_runs import create_run
-from .sepa_transfer import Payee, xml
+from .payout_runs import create_run, remittance
 from .settlement import SettlementView
 from .settlement_actions import paid_amount, total
 from .views import PerformanceViewSet
@@ -176,7 +176,7 @@ class PayoutRunAction(NoStore, SettlementView):
                 raise serializers.ValidationError(
                     gettext("Die Zahlungen haben sich geändert. Bitte den Zahlungslauf prüfen.")
                 )
-        content = xml(run)
+        content = xml(run, remittance)
         if not run.exported_at:
             run.exported_at = timezone.now()
             run.save(update_fields=["exported_at"])

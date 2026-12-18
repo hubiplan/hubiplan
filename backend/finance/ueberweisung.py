@@ -1,4 +1,8 @@
-"""Sammelüberweisung als SEPA-Datei (pain.001): Empfängerangaben, Aufbau und Prüfung."""
+"""Sammelüberweisung als SEPA-Datei (pain.001): Empfängerangaben, Aufbau und Prüfung.
+
+Gemeinsamer Baustein für die Auszahlungen der Musik (``music/payout_runs.py``) und die
+Erstattung von Auslagen (``expenses/transfer_runs.py``); der Verwendungszweck je Posten kommt
+vom Bereich."""
 
 from __future__ import annotations
 
@@ -10,8 +14,8 @@ from django.utils.translation import gettext
 from lxml import etree
 from rest_framework import serializers
 
-from billing.sepa import clean_iban, sepa_text
-from finance.models import iban_valid
+from .models import iban_valid
+from .sepa_zeichen import clean_iban, sepa_text
 
 NS = "urn:iso:std:iso:20022:tech:xsd:pain.001.001.09"
 
@@ -37,13 +41,9 @@ class Payee(serializers.Serializer):
         return value
 
 
-def _music_text(item, reference: str) -> str:
-    return f"Musikverguetung {item.claim_id} / {reference[:12]}"
-
-
-def xml(run, remittance=_music_text, *, instant=False):
-    """pain.001 einer Sammelüberweisung; ``remittance`` liefert den Verwendungszweck je Posten
-    (auch für Auslagen, expenses/transfer.py). ``instant`` kennzeichnet eine
+def xml(run, remittance, *, instant=False):
+    """pain.001 einer Sammelüberweisung; ``remittance(posten, referenz)`` liefert den
+    Verwendungszweck je Posten. ``instant`` kennzeichnet eine
     Echtzeitüberweisung (Lokalinstrument INST nach DK-Anlage 3)."""
     root = etree.Element(f"{{{NS}}}Document", nsmap={None: NS})
 

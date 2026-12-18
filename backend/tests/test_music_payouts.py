@@ -5,8 +5,8 @@ from django.utils import timezone
 from lxml import etree
 
 from core.tenancy import tenant_context
+from finance import ueberweisung as sepa_transfer
 from finance.models import Account, Booking
-from music import sepa_transfer
 from music.models import PayoutRun
 from tests.vorrat.m9_billing import JSON, c, club  # noqa: F401
 from tests.vorrat.music import music  # noqa: F401
@@ -113,9 +113,7 @@ def test_iso_schema_und_dk_regeln(c, club, approved):
     """Lizenzaudit 10.11., L04: ISO-Originalschema statt der DK-Datei, DK-Regeln im Code."""
     from pathlib import Path
 
-    from music import payouts
-
-    schemas = Path(payouts.__file__).parent / "schemas"
+    schemas = Path(sepa_transfer.__file__).parent / "schemas"
     assert sepa_transfer.SCHEMA.is_file()
     assert not (schemas / "pain.001.001.09_GBIC_5.xsd").exists()
     base, values, *_ = approved

@@ -12,10 +12,15 @@ from rest_framework.exceptions import NotFound
 
 from audit.log import record
 from finance.models import Account
+from finance.ueberweisung import Payee, xml
 
 from .models import MusicianClaim, PayoutItem, PayoutRun
-from .sepa_transfer import Payee, xml
 from .settlement_actions import paid_amount, total
+
+
+def remittance(item, reference: str) -> str:
+    """Verwendungszweck je Auszahlung in der Sammelüberweisung."""
+    return f"Musikverguetung {item.claim_id} / {reference[:12]}"
 
 
 def create_run(org, user, values: dict, visible) -> PayoutRun:
@@ -70,6 +75,6 @@ def create_run(org, user, values: dict, visible) -> PayoutRun:
                 )
             )
         PayoutItem.objects.create(organization=org, run=run, claim=claim, amount=amount, payee=row)
-    xml(run)  # Fail atomically before a run can be offered for download.
+    xml(run, remittance)  # Fail atomically before a run can be offered for download.
     record(org, user, "create", run, {"Zahlungslauf": [None, str(run.reference)]})
     return run
