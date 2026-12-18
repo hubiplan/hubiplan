@@ -14,6 +14,8 @@ import logging
 import re
 from decimal import Decimal, InvalidOperation
 
+from django.utils import timezone
+
 logger = logging.getLogger(__name__)
 
 PROZESS_SEKUNDEN = 60
@@ -171,7 +173,7 @@ def iban(text: str) -> str:
 
 def auswerten(text: str, heute: datetime.date | None = None) -> dict:
     """Vorschlag aus dem Belegtext; leere Felder, wo nichts sicher erkennbar ist."""
-    heute = heute or datetime.date.today()
+    heute = heute or timezone.localdate()
     zeilen = [re.sub(r"\s+", " ", z).strip() for z in text[:MAX_TEXT].splitlines()]
     zeilen = [z for z in zeilen if z]
     wert = betrag(zeilen)

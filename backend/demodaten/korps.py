@@ -504,7 +504,7 @@ def _users(club, password: str, reset: bool) -> dict:
 
 def _unit_roles(club) -> None:
     """Ämter in Korps und Zügen besetzen (wiederholbar, besetzte bleiben)."""
-    on = datetime.date.today()
+    on = timezone.localdate()
     taken: set[int] = set(
         DepartmentRoleHolder.objects.filter(organization=club).values_list(
             "membership_id", flat=True
