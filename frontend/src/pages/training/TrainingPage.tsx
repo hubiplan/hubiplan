@@ -211,7 +211,7 @@ function Sessions({ base }: { base: string }) {
 
 function Report({ base }: { base: string }) {
   const [von, setVon] = useState(monthsBack(12))
-  const [bis, setBis] = useState(isoDate(new Date()))
+  const [bis, setBis] = useState(() => isoDate(new Date()))
   const [error, setError] = useState('')
   const {
     data,

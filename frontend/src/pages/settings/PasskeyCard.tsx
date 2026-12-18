@@ -29,6 +29,8 @@ export function PasskeyCard() {
   }, [])
 
   useEffect(() => {
+    // Laden ist das äußere System; „lädt“ wird beim Start der Abfrage gesetzt
+    // oxlint-disable-next-line react/set-state-in-effect
     void load()
   }, [load])
 

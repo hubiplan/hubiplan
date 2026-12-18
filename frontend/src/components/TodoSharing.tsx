@@ -45,18 +45,21 @@ export function TodoSharing({
     [base],
   )
   const [shares, setShares] = useState<TodoShare[]>(todo.shares ?? [])
-  const baseline = useRef(JSON.stringify(todo.shares ?? []))
+  // Stand des Servers, gegen den Änderungen gemessen werden (Zustand, weil das Rendern ihn liest)
+  const [baseline, setBaseline] = useState(() => JSON.stringify(todo.shares ?? []))
   const version = useRef(todo.version)
   useEffect(() => {
     if (todo.version < version.current) return
     const incoming = JSON.stringify(todo.shares ?? [])
-    if (incoming === baseline.current) version.current = todo.version
-    else if (JSON.stringify(shares) === baseline.current) {
-      baseline.current = incoming
+    if (incoming === baseline) version.current = todo.version
+    else if (JSON.stringify(shares) === baseline) {
+      // Abgleich mit dem Serverstand: fremde Änderung nur übernehmen, wenn hier nichts geändert ist
+      // oxlint-disable-next-line react/set-state-in-effect
+      setBaseline(incoming)
       version.current = todo.version
       setShares(todo.shares ?? [])
     }
-  }, [todo, shares])
+  }, [todo, shares, baseline])
   const [recipient, setRecipient] = useState('')
   const [unitKey, setUnitKey] = useState('')
   const hasForeign = (todo.shares ?? []).some((entry) => foreign(entry, todo))
@@ -87,9 +90,7 @@ export function TodoSharing({
     : []
   const [message, setMessage] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  useDraftGuard(JSON.stringify(shares) !== baseline.current, () =>
-    setShares(JSON.parse(baseline.current)),
-  )
+  useDraftGuard(JSON.stringify(shares) !== baseline, () => setShares(JSON.parse(baseline)))
   function append(rows: TodoShare[]) {
     const same = (a: TodoShare, b: TodoShare) =>
       (a.user ?? null) === (b.user ?? null) &&
@@ -121,7 +122,7 @@ export function TodoSharing({
         following,
         ...(foreignShares || hasForeign ? { per_unit: perUnit } : {}),
       })
-      baseline.current = JSON.stringify(updated.shares ?? [])
+      setBaseline(JSON.stringify(updated.shares ?? []))
       version.current = updated.version
       onSaved()
       setMessage(t('Gespeichert.'))

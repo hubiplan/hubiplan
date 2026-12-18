@@ -1,7 +1,7 @@
 // Ein Spiel: Anpfiff, Treffpunkt und Ort, eigene Zu- oder Absage (auch für das eigene Kind),
 // Antworten des Kaders mit Ampel und für Trainer und Verwaltung Nominierung, Aufstellung und
 // Hinweis auf fehlende Spielberechtigung.
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type {
   Match,
   MatchAnswer,
@@ -54,9 +54,12 @@ export function MatchDetail({
   const [match, setMatch] = useState<Match | null>(null)
   const [editing, setEditing] = useState(false)
   const [problem, setProblem] = useState('')
-  useEffect(() => {
-    if (loaded.data) setMatch(loaded.data)
-  }, [loaded.data])
+  // Frisch geladen: übernehmen (beim Rendern, nicht in einem Effekt)
+  const [seen, setSeen] = useState<Match | null>(null)
+  if (loaded.data && seen !== loaded.data) {
+    setSeen(loaded.data)
+    setMatch(loaded.data)
+  }
   const manage = canManage || !!match?.can_manage
 
   async function run(step: () => Promise<Match>) {
@@ -352,7 +355,11 @@ function Squad({
   onPublish: () => Promise<void>
 }) {
   const [draft, setDraft] = useState<SquadDraft>(() => draftOf(match))
-  useEffect(() => setDraft(draftOf(match)), [match])
+  const [seen, setSeen] = useState(match)
+  if (seen !== match) {
+    setSeen(match)
+    setDraft(draftOf(match))
+  }
   const missing = new Set(match.pass_missing ?? [])
   const players = match.replies.filter((r) => r.role === 'player')
 

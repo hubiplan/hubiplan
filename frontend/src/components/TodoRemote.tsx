@@ -113,6 +113,8 @@ function RemoteGrant({
     if (incoming === baseline) currentVersion.current = version
     else if (!dirty) {
       const saved = JSON.parse(incoming)
+      // Abgleich mit dem Serverstand: fremde Änderung nur übernehmen, wenn hier nichts geändert ist
+      // oxlint-disable-next-line react/set-state-in-effect
       setActive(saved.active)
       setMode(saved.mode)
       setComplete(saved.complete)

@@ -16,7 +16,7 @@ import type {
 import { formatDay } from '../i18n/format.ts'
 import { t } from '../i18n/index.ts'
 import { useOptionalOrg } from '../org/OrgContext.tsx'
-import { errorMessage } from './forms.ts'
+import { errorMessage, useQueryLoad } from './forms.ts'
 import { Modal } from './Modal.tsx'
 import { Alert, Checkbox, SelectField } from './ui.tsx'
 
@@ -285,23 +285,18 @@ function PickDialog({
   onClose: () => void
 }) {
   const [path, setPath] = useState('')
-  const [entries, setEntries] = useState<NextcloudEntry[] | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  // Liste gehört immer zum aktuellen Ordner; alte Einträge verschwinden beim Wechsel sofort
+  const listing = useQueryLoad(() => nextcloudFilesApi.list(org, path), [org, path])
+  const entries = listing.data
+  const [failure, setError] = useState<string | null>(null)
+  const error = failure ?? listing.error
   const [busy, setBusy] = useState<string | null>(null)
   const [taken, setTaken] = useState<string[]>([])
 
-  useEffect(() => {
-    let alive = true
-    setEntries(null)
+  function goTo(next: string) {
     setError(null)
-    nextcloudFilesApi
-      .list(org, path)
-      .then((list) => alive && setEntries(list))
-      .catch((e: unknown) => alive && setError(errorMessage(e)))
-    return () => {
-      alive = false
-    }
-  }, [org, path])
+    setPath(next)
+  }
 
   async function take(entry: NextcloudEntry) {
     setError(null)
@@ -340,7 +335,7 @@ function PickDialog({
       <ul className="plain-list">
         {path && (
           <li>
-            <button type="button" className="button button-ghost" onClick={() => setPath(up)}>
+            <button type="button" className="button button-ghost" onClick={() => goTo(up)}>
               {t('Eine Ebene höher')}
             </button>
           </li>
@@ -348,7 +343,7 @@ function PickDialog({
         {shown.map((e) => (
           <li key={e.path}>
             {e.is_dir ? (
-              <button type="button" className="button button-ghost" onClick={() => setPath(e.path)}>
+              <button type="button" className="button button-ghost" onClick={() => goTo(e.path)}>
                 {t('Ordner')}: {e.name}
               </button>
             ) : (

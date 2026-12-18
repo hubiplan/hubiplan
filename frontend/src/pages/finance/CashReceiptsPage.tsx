@@ -175,6 +175,8 @@ function CashReceiptForm({
 
   // Einzige Barkasse vorwählen
   useEffect(() => {
+    // Vorwahl erst, wenn die Kassen geladen sind; danach entscheidet die Eingabe
+    // oxlint-disable-next-line react/set-state-in-effect
     if (v.account === null && cash.length === 1) set('account', cash[0].id)
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [cash.length])

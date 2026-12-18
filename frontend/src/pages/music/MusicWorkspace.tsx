@@ -40,6 +40,7 @@ export function MusicWorkspace() {
   const [instrumentFilter, setInstrumentFilter] = useState('')
   // Vergangene Auftritte sind zunächst ausgeblendet und lassen sich einblenden
   const [showPast, setShowPast] = useState(false)
+  const [now] = useState(() => Date.now())
   const [notice, setNotice] = useState('')
   const base = `/api/orgs/${org.id}/music/`
   const load = useLoad(async () => {
@@ -311,7 +312,6 @@ export function MusicWorkspace() {
       .filter((s) => s.musician === musician)
       .sort((a, b) => Number(b.primary) - Number(a.primary))
       .map((s) => String(s.instrument))
-  const now = Date.now()
   const pastIds = new Set(
     d.performances
       .filter((p) => {

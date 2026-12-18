@@ -35,14 +35,14 @@ export function AppUnlockPage() {
   }, [])
   const [device, setDevice] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [failure, setError] = useState<string | null>(null)
+  const error = ticket
+    ? failure
+    : t('Die Freischaltung ist abgelaufen. Bitte in der App noch einmal beginnen.')
 
   useEffect(() => {
+    if (!ticket) return
     let active = true
-    if (!ticket) {
-      setError(t('Die Freischaltung ist abgelaufen. Bitte in der App noch einmal beginnen.'))
-      return
-    }
     devicesApi
       .browserUnlock(ticket, false)
       .then((res) => active && setDevice(res.device))

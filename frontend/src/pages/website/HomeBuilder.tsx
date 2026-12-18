@@ -2,7 +2,7 @@
 // Startseite aus Abschnitten zusammenstellen. Die festen Bausteine gibt es je einmal, eigene
 // Abschnitte (Text, Banner, Kacheln …) beliebig oft. Jeder Abschnitt hat Hintergrund und
 // Breite, im Design „Zeitung“ auch die Spalte. Alles landet im Entwurf der Gestaltung (G2).
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { websiteApi } from '../../api/website.ts'
 import type {
   HomeKind,
@@ -103,11 +103,13 @@ export function HomeBuilder({
       )
     : []
   const [editing, setEditing] = useState<string | null>(null)
-  useEffect(() => {
-    // Nur Abschnitte, die es hier gibt (die Vorschau kann einen älteren Stand zeigen)
+  // Neuer Sprung aus der Vorschau: beim Rendern übernehmen, nur Abschnitte, die es hier gibt
+  // (die Vorschau kann einen älteren Stand zeigen)
+  const [seenOpen, setSeenOpen] = useState<number | null | undefined>(null)
+  if (seenOpen !== open?.n) {
+    setSeenOpen(open?.n)
     if (open && value.some((s) => s.key === open.key)) setEditing(open.key)
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [open?.n])
+  }
   // Neu gewählter Abschnitt: erst mit „Übernehmen“ Teil der Seite; Abbrechen verwirft ihn
   // (UX-Audit WS-17: kein leerer Abschnitt, kein Speichern vor der ersten Eingabe)
   const [pending, setPending] = useState<HomeSection | null>(null)

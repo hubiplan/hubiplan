@@ -83,6 +83,8 @@ function PublicationEditor({
     })
     if (incoming === baseline) version.current = data.version
     else if (JSON.stringify({ active, mode, following, recipients }) === baseline) {
+      // Abgleich mit dem Serverstand: fremde Änderung nur übernehmen, wenn hier nichts geändert ist
+      // oxlint-disable-next-line react/set-state-in-effect
       setBaseline(incoming)
       version.current = data.version
       setActive(data.active)

@@ -71,8 +71,12 @@ export function StandEnd({
     () =>
       queuedShootoffApi(
         api,
+        // Rückruf liest den Ref erst beim Aufruf, nicht beim Rendern
+        // oxlint-disable-next-line react/refs
         () => localRef.current,
+        // oxlint-disable-next-line react/refs
         (op) => pushRef.current(op),
+        // oxlint-disable-next-line react/refs
         () => localRef.current.standings?.scorings ?? [],
       ),
     [api],
