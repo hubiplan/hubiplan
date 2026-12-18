@@ -7,11 +7,14 @@ from dataclasses import dataclass
 
 from django.core.files.base import ContentFile
 from django.db import transaction
+from django.utils import timezone
 from django.utils.translation import gettext
 from PIL import Image, ImageOps
 from rest_framework.exceptions import ValidationError
 
 from core.filecheck import BILD_FEHLER, JPEG_FORMATS, heic_message, is_heic
+from core.i18n import date_text, language_of_org, org_language
+from outbox import mail
 
 from .photo_models import MemberPhoto
 
@@ -268,3 +271,35 @@ def withdraw(org, user, m) -> None:
             },
             person=m.person,
         )
+
+
+def send_link_mail(org, membership, address: str, link, url: str) -> None:
+    """Bitte um ein Foto mit dem persönlichen Hochladelink, in der Vereinssprache."""
+    with language_of_org(org):
+        values = {
+            "verein": org.name,
+            "vorname": membership.person.first_name,
+            "bis": date_text(timezone.localtime(link.expires_at)),
+            "url": url,
+        }
+        subject = gettext("Ihr Foto für {verein}").format(**values)
+        body = gettext(
+            "Hallo {vorname},\n\n"
+            "{verein} bittet Sie um ein Foto für die Mitgliederverwaltung.\n"
+            "Über diesen persönlichen Link können Sie es hochladen und zuschneiden "
+            "(gültig bis {bis}, einmal nutzbar):\n\n"
+            "{url}\n\n"
+            "{verein} verwendet das Foto in der Mitgliederverwaltung und auf Ihrem "
+            "digitalen Mitgliedsausweis. Wer den QR-Code oder Link Ihres Ausweises "
+            "öffnet, sieht dort auch das Foto. Sie können Ihre Einwilligung jederzeit "
+            "beim Vorstand widerrufen; das Foto wird dann gelöscht.\n"
+        ).format(**values)
+    mail.send(
+        address,
+        subject,
+        body,
+        organization=org,
+        kind="foto",
+        from_name=org.name,
+        language=org_language(org),
+    )

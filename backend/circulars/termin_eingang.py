@@ -47,7 +47,7 @@ from audit.log import record
 from core import crypto, virenscan
 from core.privatefiles import private_storage, read_private
 from core.tenancy import rls_bypass
-from events import imip, rsvp
+from events import aenderung, imip, rsvp
 from events import video as video_rooms
 from events.models import (
     MAX_ATTACHMENT_BYTES,
@@ -464,6 +464,7 @@ def apply(entry, rsvp: bool | None = None, video: bool | None = None) -> Event:
         if action != NEW and event is None:
             raise serializers.ValidationError(gettext("Den Termin gibt es nicht mehr."))
         before = {}
+        vorher = aenderung.merke(event) if action != NEW else None
         if action == NEW:
             event = Event(
                 organization=ml.organization,
@@ -492,6 +493,8 @@ def apply(entry, rsvp: bool | None = None, video: bool | None = None) -> Event:
         except ValidationError as exc:
             raise serializers.ValidationError(_message(exc)) from exc
         event.save()
+        if vorher is not None:
+            aenderung.geaendert(event, vorher, entry.user)
         _attach(event, data.get("files") or [], entry.user)
         record(
             event.organization,

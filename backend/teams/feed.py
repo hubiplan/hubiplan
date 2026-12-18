@@ -35,7 +35,7 @@ from rest_framework.exceptions import ValidationError
 from access.modules import module_on
 from accounts.mfa import decrypt, encrypt
 from core.tenancy import rls_bypass, unit_context
-from events import external
+from events import aenderung, external
 
 from . import home_games, matches, notify
 from .models import Match, MatchChange, Team
@@ -213,6 +213,7 @@ def _create(team: Team, item: external.Item, names: list[str]) -> Match:
 def _update(match: Match, item: external.Item) -> bool:
     """Anpfiff, Ort und Absage vom Verband übernehmen; zurück: ob sich etwas geändert hat."""
     event = match.event
+    vorher = aenderung.merke(event)
     kinds: list[str] = []
     if item.starts_at != event.starts_at:
         _note(match, MatchChange.Kind.TIME, _when(event.starts_at), _when(item.starts_at))
@@ -241,6 +242,7 @@ def _update(match: Match, item: external.Item) -> bool:
     event.changed_at = timezone.now()
     event.version += 1
     event.save()
+    aenderung.geaendert(event, vorher, None)
     match.version += 1
     match.save()
     home_games.sync(match)

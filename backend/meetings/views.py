@@ -345,7 +345,7 @@ class DetailView(Base):
         data = ser.validated_data
         if "version" in data and data["version"] != meeting.version:
             raise conflict()
-        changes = meeting_changes.apply(meeting, data, self.kinds())
+        changes = meeting_changes.apply(meeting, data, self.kinds(), request.user)
         if changes:
             record(self.scope.org, request.user, "update", meeting, changes)
         return Response(meeting_data(meeting, self.scope, full=True))

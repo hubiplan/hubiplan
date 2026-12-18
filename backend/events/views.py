@@ -33,6 +33,7 @@ from organizations.terms import fill
 from organizations.tree import UnitTree
 
 from . import (
+    aenderung,
     anschluesse,
     external,
     notify,
@@ -276,6 +277,7 @@ class _EventDetail(APIView):
         before = snapshot(event)
         tracked = {f: getattr(event, f) for f in TRACKED}
         was_cancelled, old_start = event.is_cancelled, event.starts_at
+        vorher = aenderung.merke(event)
         department = self.chosen_unit(request.data, event.department)
         data = EventWriteSerializer(
             event,
@@ -289,16 +291,9 @@ class _EventDetail(APIView):
         if moved:
             event.changed_at = timezone.now()
             event.save(update_fields=["changed_at"])
-        if event.starts_at != old_start and not event.is_series:
-            # Verknüpfte Wettbewerbe bekommen das neue Datum (Ralf 2026-11-09)
-            anschluesse.moved(request.user, event)
-        if event.starts_at != old_start and event.reminded_at:
-            # Neuer Zeitpunkt: Erinnerung noch einmal
-            event.reminded_at = None
-            event.save(update_fields=["reminded_at"])
-        if event.is_cancelled and not was_cancelled and not event.is_series:
-            # Abgesagt: Anmeldungen kostenfrei stornieren, Rechnungen gutschreiben (A3)
-            anschluesse.cancelled(event, request.user)
+        # Verknüpfte Wettbewerbe ziehen mit (Ralf 2026-11-09), die Erinnerung geht noch einmal,
+        # abgesagt: Anmeldungen kostenfrei stornieren, Rechnungen gutschreiben (A3)
+        aenderung.geaendert(event, vorher, request.user)
         if data.notify:
             if event.is_cancelled and not was_cancelled:
                 mails(event, notify.CANCEL)
