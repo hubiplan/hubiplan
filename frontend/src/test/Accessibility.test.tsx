@@ -104,7 +104,9 @@ describe('Navigation', () => {
 // (dafür die Theme-Tests oben); alles andere (Namen, Rollen, ARIA-Bezüge) zählt.
 async function verstoesse() {
   const result = await axe.run(document.body, { rules: { 'color-contrast': { enabled: false } } })
-  return result.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target).join(', ')})`)
+  return result.violations.map(
+    (v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target).join(', ')})`,
+  )
 }
 
 function VorschlagFeld() {
