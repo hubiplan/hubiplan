@@ -239,7 +239,12 @@ zeigen (eigenes Foto, Mitgliederentwicklung der Abteilung).
 Termine sind die Grundlage für Anmeldungen, Versammlungen, Dienstpläne, Wettbewerbe und Umfragen.
 Was diese am Termin zeigen oder bei einer Änderung anstoßen (Stand der Anmeldung, Sperren für
 Zusagen und Löschen, Folgen einer Verschiebung oder Absage), melden sie in
-`<bereich>/termin.py` bei `events/anschluesse.py` an. Den Videoraum am Termin liefert ein
+`<bereich>/termin.py` bei `events/anschluesse.py` an. Wer Beginn oder Absage eines Termins
+ändert (Terminansicht, Partner-Schnittstelle, Spielplan und Verbandsabgleich, Termine aus dem
+Mailprogramm, Versammlungen), merkt sich vorher den Stand (`events.aenderung.merke`) und ruft
+nach dem Speichern `events.aenderung.geaendert` auf: Dort wird erkannt, ob verschoben oder
+abgesagt wurde, die Erinnerung geht noch einmal, und die angemeldeten Bereiche erfahren es.
+Den Videoraum am Termin liefert ein
 angemeldeter Anbieter (`events/video.py`, heute Nextcloud Talk in `oidc/nc_talk.py`).
 Qualifikationen gehören zu den Stammdaten nach den Mitgliedern und melden sich wie die
 Fachmodule an.
@@ -264,6 +269,20 @@ Einheit und Mitgliedschaft) schon verweist, holt es das Modell über diesen Verw
 Abhängigkeit, die schon in den Migrationen steht; ein Import käme nur hinzu. Abläufe des höheren
 Moduls (etwas buchen, versenden, prüfen) kommen dagegen immer über eine Anmeldung.
 
+Django-Signale (`post_save`, `post_delete` …) nur für Technisches, das bei *jedem* Speichern
+gelten muss, auch nach „Rückgängig“ oder einer Übernahme: Dateien löschen, Zwischenspeicher
+leeren, Webhooks der Partner-Schnittstelle, Werte vereinheitlichen, Belegungen als Spiegel der
+Zeiten ihres Termins (`bookings/signals.py`). Fachliche Folgen mit einer handelnden Person
+(stornieren, gutschreiben, benachrichtigen) laufen über Anmeldungen und werden ausdrücklich
+aufgerufen.
+
+Mails gehen nur über `outbox.mail.send`: Nur dort bekommen sie Einheit, Art, Sprache der
+Fußzeile und Absendernamen und erscheinen im Postausgang der Einheit.
+
+Zustandswechsel mit Vorbedingung („nur eine abgegebene Meldung lässt sich bestätigen“) stehen
+einmal im Fachmodul, lesen die Zeile unter Sperre frisch und prüfen dann (Beispiel
+`entries/zustand.py` mit einer Tabelle der erlaubten Wechsel); Ansichten rufen sie nur auf.
+
 ### Wächter
 
 `backend/tests/test_architektur.py` schlägt bei jedem Import gegen die Schichtrichtung fehl; es
@@ -273,7 +292,9 @@ begründeten Ausnahmen steht, oder wenn eine Ausnahme nicht mehr nötig ist. Er 
 fehl, wenn ein Fachmodul keinen Platz in `FACHMODULE` hat, wenn ein Import gegen die Reihenfolge
 der Fachmodule dazukommt, wenn mehr Importe zwischen Bereichen in Funktionen stehen als im
 Bestand, oder wenn der Bestand kleiner geworden ist und die Datei noch nicht nachgezogen wurde
-(Ratsche: Der Bestand darf nur schrumpfen).
+(Ratsche: Der Bestand darf nur schrumpfen). Er schlägt außerdem fehl, wenn außerhalb von
+`outbox` eine Mail gebaut oder gesendet wird oder wenn eine Datei Beginn oder Absage eines
+Termins setzt, ohne `events.aenderung.geaendert` aufzurufen.
 `backend/tests/test_schicht_anmeldungen.py` hält fest, dass jede Anmeldung
 einer höheren Schicht bei einer tieferen vorhanden ist: Fehlte eine, fiele eine Prüfung still weg.
 

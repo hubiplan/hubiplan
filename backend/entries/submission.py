@@ -68,7 +68,7 @@ def submit(org, user, entry, d) -> None:
 
     from audit.log import record
 
-    from . import services
+    from . import services, zustand
     from .models import Entry
 
     if entry.status == Entry.Status.WITHDRAWN:
@@ -88,10 +88,8 @@ def submit(org, user, entry, d) -> None:
                 )
         if entry.status == Entry.Status.RETURNED and not entry.changed and not withdraw:
             # Rückfrage ohne Änderung beantwortet
-            entry.status = Entry.Status.SUBMITTED
-            entry.question = ""
-            entry.save(update_fields=["status", "question", "updated_at"])
-            record(org, user, "update", entry, {"Zustand": ["Rückfrage", "abgegeben"]})
+            zustand.wechsle(org, user, entry, "rueckfrage_beantwortet", question="")
+            entry.refresh_from_db()
             return
     elif channel == EntryVersion.Channel.HUBIPLAN:
         raise ValidationError({"channel": gettext("Bitte einen Meldeweg wählen.")})

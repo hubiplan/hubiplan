@@ -185,3 +185,15 @@ def test_testdateien_heissen_nach_ihrem_thema():
         "Umbenannt oder gelöscht, bitte aus tests/data/testnamen_nach_pruefung.txt streichen: "
         f"{sorted(bestand - gefunden)}"
     )
+
+
+def test_mails_nur_ueber_den_postausgang():
+    """Mails gehen über ``outbox.mail.send`` (Einheit, Art, Sprache, Absendername)."""
+    gefunden = architektur.mailversand_am_postausgang_vorbei()
+    assert not gefunden, f"Mails am Postausgang vorbei (outbox.mail.send nutzen): {gefunden}"
+
+
+def test_terminaenderungen_melden_ihre_folgen():
+    """Wer Beginn oder Absage eines Termins ändert, ruft ``events.aenderung.geaendert``."""
+    gefunden = architektur.terminaenderung_ohne_folgen()
+    assert not gefunden, f"Termin geändert ohne events.aenderung.geaendert: {gefunden}"

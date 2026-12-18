@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import datetime
 
-from django.conf import settings
-from django.core.mail import send_mail
 from django.db import transaction
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404
@@ -253,23 +251,7 @@ class PhotoLinkView(_PhotoView):
                 raise serializers.ValidationError(
                     gettext("Für dieses Mitglied ist keine E-Mail-Adresse hinterlegt.")
                 )
-            send_mail(
-                f"Ihr Foto für {self.org.name}",
-                (
-                    f"Hallo {membership.person.first_name},\n\n"
-                    f"{self.org.name} bittet Sie um ein Foto für die Mitgliederverwaltung.\n"
-                    f"Über diesen persönlichen Link können Sie es hochladen und zuschneiden "
-                    f"(gültig bis {timezone.localtime(link.expires_at):%d.%m.%Y}, "
-                    f"einmal nutzbar):\n\n"
-                    f"{url}\n\n"
-                    f"{self.org.name} verwendet das Foto in der Mitgliederverwaltung und auf "
-                    f"Ihrem digitalen Mitgliedsausweis. Wer den QR-Code oder Link Ihres "
-                    f"Ausweises öffnet, sieht dort auch das Foto. Sie können Ihre Einwilligung "
-                    f"jederzeit beim Vorstand widerrufen; das Foto wird dann gelöscht.\n"
-                ),
-                settings.DEFAULT_FROM_EMAIL,
-                [contact.email],
-            )
+            photos.send_link_mail(self.org, membership, contact.email, link, url)
             link.sent_to = contact.email
             link.save(update_fields=["sent_to"])
         record(

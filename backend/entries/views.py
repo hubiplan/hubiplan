@@ -43,7 +43,7 @@ from organizations.models import Department, Organization
 from organizations.platform_public import instance_name
 from outbox import mail
 
-from . import documents, services, submission
+from . import documents, services, submission, zustand
 from .models import Call, CallBlock, Entry, EntryAnswer, EntryPerson, EntryTeam, EntryVersion
 from .submission import _signer
 
@@ -1052,26 +1052,26 @@ class ConfirmView(_Mixin, APIView):
 
     @transaction.atomic
     def post(self, request, org_id: int, call_id: int):
-        entry = self._entry(call_id)
-        if entry.status != Entry.Status.SUBMITTED:
-            raise ValidationError(gettext("Bestätigen lässt sich nur eine abgegebene Meldung."))
-        entry.status = Entry.Status.CONFIRMED
-        entry.confirmed_note = str(request.data.get("note", "") or "").strip()[:300]
-        entry.save(update_fields=["status", "confirmed_note", "updated_at"])
-        record(self.org, request.user, "update", entry, {"Zustand": ["abgegeben", "bestätigt"]})
+        entry = zustand.wechsle(
+            self.org,
+            request.user,
+            self._entry(call_id),
+            "bestaetigen",
+            confirmed_note=str(request.data.get("note", "") or "").strip()[:300],
+        )
         if entry.call.internal:
             services.sync_internal(entry)
         return Response(_entry_detail(self, entry))
 
     @transaction.atomic
     def delete(self, request, org_id: int, call_id: int):
-        entry = self._entry(call_id)
-        if entry.status != Entry.Status.CONFIRMED:
-            raise ValidationError(gettext("Die Meldung ist nicht als bestätigt vermerkt."))
-        entry.status = Entry.Status.SUBMITTED
-        entry.confirmed_note = ""
-        entry.save(update_fields=["status", "confirmed_note", "updated_at"])
-        record(self.org, request.user, "update", entry, {"Zustand": ["bestätigt", "abgegeben"]})
+        entry = zustand.wechsle(
+            self.org,
+            request.user,
+            self._entry(call_id),
+            "bestaetigung_zuruecknehmen",
+            confirmed_note="",
+        )
         return Response(_entry_detail(self, entry))
 
 
@@ -1083,22 +1083,11 @@ class ReturnView(_Mixin, APIView):
     def post(self, request, org_id: int, call_id: int):
         if self.unit_side or self.department is None:
             raise PermissionDenied(gettext("Zurückgeben kann nur der Veranstalter."))
-        entry = self.entry(call_id)
-        if entry.status not in (Entry.Status.SUBMITTED, Entry.Status.CONFIRMED):
-            raise ValidationError(gettext("Zurückgeben lässt sich nur eine abgegebene Meldung."))
         question = str(request.data.get("question", "") or "").strip()[:500]
         if not question:
             raise ValidationError({"question": gettext("Bitte die Rückfrage angeben.")})
-        before = entry.get_status_display()
-        entry.status = Entry.Status.RETURNED
-        entry.question = question
-        entry.save(update_fields=["status", "question", "updated_at"])
-        record(
-            self.org,
-            request.user,
-            "update",
-            entry,
-            {"Zustand": [before, "Rückfrage"], "Rückfrage": [None, question]},
+        entry = zustand.wechsle(
+            self.org, request.user, self.entry(call_id), "zurueckgeben", question=question
         )
         to = services.unit_contacts(self.org, self.department)
         call = entry.call
@@ -1276,17 +1265,15 @@ class EntryReopenView(_Mixin, APIView):
 
     @transaction.atomic
     def post(self, request, org_id: int, call_id: int):
-        entry = self.entry(call_id)
-        if entry.status != Entry.Status.WITHDRAWN:
-            raise ValidationError(
-                gettext("Nur eine zurückgezogene Meldung lässt sich wieder öffnen.")
-            )
-        entry.status = Entry.Status.DRAFT
-        entry.changed = False
-        entry.confirmed_note = ""
-        entry.question = ""
-        entry.save(update_fields=["status", "changed", "confirmed_note", "question", "updated_at"])
-        record(self.org, request.user, "update", entry, {"Zustand": ["zurückgezogen", "Entwurf"]})
+        entry = zustand.wechsle(
+            self.org,
+            request.user,
+            self.entry(call_id),
+            "wieder_oeffnen",
+            changed=False,
+            confirmed_note="",
+            question="",
+        )
         return Response(_entry_detail(self, entry))
 
 

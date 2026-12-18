@@ -522,3 +522,74 @@ def testnamen_nach_pruefung() -> set[str]:
 def testnamen_bestand() -> set[str]:
     zeilen = TESTNAMEN_BESTAND.read_text(encoding="utf-8").splitlines()
     return {z.strip() for z in zeilen if z.strip() and not z.startswith("#")}
+
+
+MAILVERSAND = {
+    "send_mail",
+    "send_mass_mail",
+    "mail_admins",
+    "mail_managers",
+    "EmailMessage",
+    "EmailMultiAlternatives",
+}
+
+
+def mailversand_am_postausgang_vorbei() -> list[str]:
+    """Dateien außerhalb von ``outbox``, die Mails selbst bauen oder senden.
+
+    Nur ``outbox.mail.send`` setzt Einheit, Art, Sprache der Fußzeile und Absendernamen; eine
+    Mail daran vorbei fehlt im Postausgang der Einheit (Bericht Entwurfsmuster M-2)."""
+    gefunden = []
+    for bereich in bereiche():
+        if bereich == "outbox":
+            continue
+        for datei in _dateien(bereich):
+            for knoten in ast.walk(ast.parse(datei.read_text(encoding="utf-8"))):
+                if (
+                    isinstance(knoten, ast.ImportFrom)
+                    and knoten.module == "django.core.mail"
+                    and {a.name for a in knoten.names} & MAILVERSAND
+                ) or (
+                    isinstance(knoten, ast.ImportFrom)
+                    and knoten.module == "django.core"
+                    and any(a.name == "mail" for a in knoten.names)
+                ):
+                    gefunden.append(str(datei.relative_to(BACKEND)))
+    return sorted(set(gefunden))
+
+
+def _setzt_termin(knoten: ast.AST) -> bool:
+    """``event.starts_at = …`` oder ``event.is_cancelled = …`` (auch ``x.event.…``)."""
+    if not isinstance(knoten, ast.Assign | ast.AugAssign):
+        return False
+    ziele = knoten.targets if isinstance(knoten, ast.Assign) else [knoten.target]
+    for ziel in ziele:
+        if isinstance(ziel, ast.Attribute) and ziel.attr in {"starts_at", "is_cancelled"}:
+            obj = ziel.value
+            name = obj.id if isinstance(obj, ast.Name) else getattr(obj, "attr", "")
+            if name == "event":
+                return True
+    return False
+
+
+def terminaenderung_ohne_folgen() -> list[str]:
+    """Dateien außerhalb von ``events``, die Beginn oder Absage eines Termins ändern, ohne
+    ``events.aenderung.geaendert`` aufzurufen (Bericht Entwurfsmuster M-1). Sonst bekämen
+    Wettbewerbe, Anmeldungen und die Erinnerung die Änderung nicht mit."""
+    gefunden = []
+    for bereich in bereiche():
+        if bereich in {"events", "demodaten"}:
+            continue
+        for datei in _dateien(bereich):
+            baum = ast.parse(datei.read_text(encoding="utf-8"))
+            if not any(_setzt_termin(k) for k in ast.walk(baum)):
+                continue
+            ruft = any(
+                isinstance(k, ast.Call)
+                and isinstance(k.func, ast.Attribute)
+                and k.func.attr == "geaendert"
+                for k in ast.walk(baum)
+            )
+            if not ruft:
+                gefunden.append(str(datei.relative_to(BACKEND)))
+    return sorted(gefunden)

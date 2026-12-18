@@ -15,6 +15,7 @@ from django.utils.translation import gettext, gettext_noop
 
 from core import verbund as verbund_fehler
 from core.i18n import datetime_text
+from outbox import mail
 
 from . import crypto, identity, packets, transport
 from .models import Coupling, CouplingCode, Message, Peer
@@ -1415,7 +1416,6 @@ def _mail(unit, subject: str, text: str, /, **params) -> None:
     ``subject`` und ``text`` sind die deutschen Schlüssel (``gettext_noop``); Werte in
     ``params`` dürfen Funktionen sein, die erst in der Sprache der Empfänger rechnen.
     """
-    from django.core.mail import send_mail
     from django.utils import translation
 
     from core.i18n import user_language
@@ -1430,11 +1430,13 @@ def _mail(unit, subject: str, text: str, /, **params) -> None:
     for language, emails in by_language.items():
         with translation.override(language):
             values = {k: v() if callable(v) else v for k, v in params.items()}
-            send_mail(
+            mail.send(
+                sorted(emails),
                 gettext(subject).format(**values),
                 gettext(text).format(**values),
-                None,
-                sorted(emails),
+                organization=unit,
+                kind="verbund",
+                language=language,
             )
 
 

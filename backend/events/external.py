@@ -35,6 +35,7 @@ from accounts.mfa import decrypt
 from core import safehttp
 from core.i18n import user_language
 from core.tenancy import rls_bypass, unit_context
+from outbox import mail
 
 from .models import Event, ExternalCalendar
 
@@ -614,7 +615,6 @@ def _managers(org) -> list:
 
 
 def _notify_stale(pk: int) -> None:
-    from django.core.mail import send_mail
     from django.utils import translation
 
     with rls_bypass():
@@ -637,11 +637,13 @@ def _notify_stale(pk: int) -> None:
     for language, emails in by_language.items():
         with translation.override(language):
             values = {"name": cal.name, "unit": cal.organization.name, "error": cal.last_error}
-            send_mail(
+            mail.send(
+                sorted(emails),
                 gettext(subject).format(**values),
                 gettext(text).format(**values),
-                None,
-                sorted(emails),
+                organization=cal.organization,
+                kind="kalender",
+                language=language,
             )
 
 
