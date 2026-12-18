@@ -216,7 +216,10 @@ def test_neues_konto_bekommt_einladung_statt_startpasswort(api, orgs, board_a):
     assert not user.has_usable_password()
     body = mail.outbox[-1].body
     assert "gültig 7 Tage" in body
-    token = body.split("/")[-1].split()[0].split("-", 1)[1]
+    # Der Link steht in der Zeile nach dem Hinweis auf die Frist (danach folgt die Fußzeile)
+    lines = body.splitlines()
+    link = lines[next(i for i, line in enumerate(lines) if "gültig 7 Tage" in line) + 1]
+    token = link.rstrip("/").rsplit("/", 1)[1].split("-", 1)[1]
     gen = InvitationTokenGenerator()
     assert gen.check_token(user, token)
     # Nach 6 Tagen gilt die Einladung noch, nach 8 nicht mehr
