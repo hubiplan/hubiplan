@@ -168,3 +168,20 @@ def test_bereichszugang_nur_ueber_zugang():
     assert not gefunden, (
         f"access.py prüft selbst statt über memberaccess.bereich.zugang: {gefunden}"
     )
+
+
+def test_testdateien_heissen_nach_ihrem_thema():
+    """Neue Testdateien heißen nach Bereich oder Ablauf (``test_auslagen_sammelueberweisung.py``),
+    nicht nach der Prüfung, aus der sie stammen (``test_audit0511_gobd.py``). Die Prüfkennung
+    steht als Kommentar im Test. Der Bestand in tests/data/testnamen_nach_pruefung.txt darf nur
+    schrumpfen."""
+    gefunden = architektur.testnamen_nach_pruefung()
+    bestand = architektur.testnamen_bestand()
+    assert not gefunden - bestand, (
+        "Testdatei nach ihrem Thema benennen, nicht nach Prüfung oder Datum: "
+        f"{sorted(gefunden - bestand)}"
+    )
+    assert not bestand - gefunden, (
+        "Umbenannt oder gelöscht, bitte aus tests/data/testnamen_nach_pruefung.txt streichen: "
+        f"{sorted(bestand - gefunden)}"
+    )
