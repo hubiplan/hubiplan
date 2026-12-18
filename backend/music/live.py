@@ -20,7 +20,6 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import AuditMixin, OrgScopedMixin
-from access.modules import module_on
 from access.permissions import permissions_in
 from core.tenancy import tenant_context
 from memberaccess.access import _portal_access
@@ -182,11 +181,7 @@ class MusicLeaderViewSet(OrgScopedMixin, AuditMixin, viewsets.ModelViewSet):
     allowed_org_types = ("club", "federation")
     pagination_class = None
     http_method_names = ["get", "post", "delete", "head", "options"]
-
-    def initial(self, request, *args, **kwargs):
-        super().initial(request, *args, **kwargs)
-        if not module_on(self.org, "music"):
-            raise NotFound()
+    module = "music"
 
     def get_queryset(self):
         qs = MusicLeader.objects.filter(organization=self.org).select_related(

@@ -8,9 +8,10 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 
 from access import preview
 from access.models import RoleAssignment
-from access.permissions import own_permissions_in, permissions_in
+from access.permissions import own_permissions_in
 from changes import tracking
-from core.tenancy import scope_of, set_rls, tenant_context
+from core.tenancy import tenant_context
+from memberaccess.bereich import zugang
 from organizations.models import Organization
 
 from .models import Todo, TodoShare
@@ -25,37 +26,31 @@ class Scope:
 
 
 def scope_for(user, org_id=None, dept_id=None):
-    if dept_id is not None:
-        from memberaccess.services import department_contexts
+    return zugang(
+        user,
+        Scope,
+        org_id=org_id,
+        dept_id=dept_id,
+        needed="todos.view",
+        org_types=None,
+        rls=lambda scope: {
+            "todo_role_id": _preview_role(user, scope),
+            "todo_department_id": scope.department_id,
+        },
+    )
 
-        ctx = department_contexts(user).get(int(dept_id))
-        if ctx is None:
-            raise NotFound()
-        result = Scope(ctx.club, ctx.department.pk, ctx.permissions)
-    else:
-        org = Organization.objects.filter(pk=org_id).first()
-        if org is None:
-            raise NotFound()
-        result = Scope(org, None, permissions_in(user, org))
-    if "todos.view" not in result.permissions:
-        raise PermissionDenied()
+
+def _preview_role(user, scope) -> int | None:
+    """Rolle der eingeschränkten „Ansicht als Rolle“ für private Aufgaben, sonst None."""
     selected = preview.current()
-    role_id = None
     if (
         selected is not None
-        and selected.org_id == result.org.pk
+        and selected.org_id == scope.org.pk
         and selected.user_id == user.pk
-        and "roles.preview" in own_permissions_in(user, result.org)
+        and "roles.preview" in own_permissions_in(user, scope.org)
     ):
-        role_id = selected.role_id
-    set_rls(
-        result.org.pk,
-        user.pk,
-        scope_id=scope_of(result.org.pk),
-        todo_role_id=role_id,
-        todo_department_id=result.department_id,
-    )
-    return result
+        return selected.role_id
+    return None
 
 
 def visible(user, scope, *, deleted=False):

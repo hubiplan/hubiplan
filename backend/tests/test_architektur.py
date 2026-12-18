@@ -144,3 +144,44 @@ def test_testdateien_importieren_nicht_aus_anderen_testdateien():
         "Testdateien importieren aus anderen Testdateien (Fixture oder Helfer nach "
         f"tests/vorrat/ verschieben): {gefunden}"
     )
+
+
+def test_bereichszugang_nur_ueber_zugang():
+    """Eine ``<bereich>/access.py`` lädt Einheit und Rechte nicht selbst, sondern ruft
+    ``memberaccess.bereich.zugang`` auf: So gilt überall dieselbe Reihenfolge (fremde Einheit
+    404, Modul aus 404, Recht fehlt 403, dann Zeilenschutz)."""
+    selbst = {"permissions_in", "department_contexts", "set_rls"}
+    gefunden = []
+    for datei in sorted(architektur.BACKEND.glob("*/access.py")):
+        if datei.parent.name in {"access", "memberaccess"}:
+            continue
+        baum = architektur.ast.parse(datei.read_text(encoding="utf-8"))
+        for knoten in architektur.ast.walk(baum):
+            if isinstance(knoten, architektur.ast.FunctionDef) and knoten.name == "scope_for":
+                namen = {
+                    n.id if isinstance(n, architektur.ast.Name) else n.attr
+                    for n in architektur.ast.walk(knoten)
+                    if isinstance(n, architektur.ast.Name | architektur.ast.Attribute)
+                }
+                if namen & selbst:
+                    gefunden.append(datei.parent.name)
+    assert not gefunden, (
+        f"access.py prüft selbst statt über memberaccess.bereich.zugang: {gefunden}"
+    )
+
+
+def test_testdateien_heissen_nach_ihrem_thema():
+    """Neue Testdateien heißen nach Bereich oder Ablauf (``test_auslagen_sammelueberweisung.py``),
+    nicht nach der Prüfung, aus der sie stammen (``test_audit0511_gobd.py``). Die Prüfkennung
+    steht als Kommentar im Test. Der Bestand in tests/data/testnamen_nach_pruefung.txt darf nur
+    schrumpfen."""
+    gefunden = architektur.testnamen_nach_pruefung()
+    bestand = architektur.testnamen_bestand()
+    assert not gefunden - bestand, (
+        "Testdatei nach ihrem Thema benennen, nicht nach Prüfung oder Datum: "
+        f"{sorted(gefunden - bestand)}"
+    )
+    assert not bestand - gefunden, (
+        "Umbenannt oder gelöscht, bitte aus tests/data/testnamen_nach_pruefung.txt streichen: "
+        f"{sorted(bestand - gefunden)}"
+    )

@@ -27,6 +27,7 @@ from django.utils.translation import gettext
 from access.modules import module_on
 from audit.log import record
 from finance import belegerkennung
+from finance.sepa_zeichen import clean_iban, sepa_text
 
 from .models import (
     ExpenseClaim,
@@ -221,7 +222,6 @@ def _date(value, field: str) -> datetime.date | None:
 def _payee(data) -> dict:
     if not data:
         return {}
-    from billing.sepa import clean_iban, sepa_text
     from finance.models import iban_valid
 
     holder = _clean_text(data.get("holder"), 70)

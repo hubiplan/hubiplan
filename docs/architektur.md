@@ -105,8 +105,15 @@ gemeinsam gespeichert werden oder gar nicht. Dienste prüfen keine Rechte; sie b
 Organisation übergeben und werden nur von Stellen aufgerufen, die Rechte und Zeilenschutz
 schon geprüft haben.
 
-Jede Anfrage innerhalb einer Organisation läuft über `access/api_base.py` (`OrgScopedMixin`):
-Organisation laden, Rechte prüfen, erst dann den Zeilenschutz der Datenbank setzen.
+Jede Anfrage innerhalb einer Organisation läuft über einen von zwei Einstiegen mit derselben
+Reihenfolge: Einheit laden, fremde Einheit 404, abgeschaltetes Modul 404, fehlendes Recht 403,
+erst dann den Zeilenschutz der Datenbank setzen.
+
+- `access/api_base.py` (`OrgScopedMixin`): Angaben `read_permission`, `write_permission` und
+  `module` an der View.
+- `memberaccess/bereich.py` (`zugang()`): für Bereiche mit eigener `access.py`, die Verein und
+  Untereinheit gleich behandeln (Pinnwand, Training, Versammlungen …). Eine `access.py` lädt
+  Einheit und Rechte nicht selbst (Wächter `test_bereichszugang_nur_ueber_zugang`).
 
 Der Weg einer Anfrage durch einen Bereich:
 

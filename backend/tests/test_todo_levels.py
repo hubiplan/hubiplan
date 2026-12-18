@@ -64,7 +64,8 @@ def test_gemeinsame_aufgabe_aus_zielkontext_mit_rls_und_ruecknahme(
     received = listed(api, board_a, target)
     assert [row["id"] for row in received] == [todo["id"]]
     assert listed(api, board_b, orgs["b"]) == []
-    assert api(board_a).get(url(source, todo["id"])).status_code == 403
+    # ohne Rolle in der Einheit: 404 wie überall (verrät nicht, ob es sie gibt)
+    assert api(board_a).get(url(source, todo["id"])).status_code == 404
     response = patch(api, board_a, target, received[0], status="done")
     assert response.status_code == 200, response.content
     assert response["X-Change-Task"] == str(todo["id"])

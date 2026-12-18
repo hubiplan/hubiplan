@@ -82,10 +82,7 @@ def blocks(xml: str) -> list[dict]:
 
 
 def _access(run: DebitRun):
-    access = run.account.bank_access if run.account_id else None
-    if access is None or not access.ready or not bank_fetch.enabled(run.organization):
-        return None
-    return access
+    return bank_fetch.order_access(run.organization, run.account if run.account_id else None)
 
 
 def connected(run: DebitRun) -> bool:
@@ -105,17 +102,9 @@ def obstacle(run: DebitRun, user) -> str:
         return gettext("Nur offene Läufe lassen sich einreichen.")
     if run.bank_submitted_at:
         return gettext("Der Lauf ist schon bei der Bank eingereicht.")
-    access = _access(run)
-    if access is None:
-        return gettext(
-            "Das Einzugskonto ist mit keinem eingerichteten Bankzugang verbunden "
-            "(Finanzen › Kontoauszüge › Bankzugang)."
-        )
-    if access.four_eyes and user is not None and run.created_by_id == user.pk:
-        return gettext(
-            "Vier-Augen-Prinzip: Den Lauf reicht eine andere Person ein als die, die ihn "
-            "erstellt hat."
-        )
+    reason = bank_fetch.order_obstacle(_access(run), run.created_by_id, user)
+    if reason:
+        return reason
     if not latest_collection_ok(run):
         return gettext(
             "Das Einzugsdatum ist zu nah, die Bank braucht den Auftrag mindestens einen "

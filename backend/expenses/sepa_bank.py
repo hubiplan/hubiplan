@@ -1,6 +1,6 @@
 """Sammelüberweisung der Auslagen direkt bei der Bank einreichen (Bankanbindung FT3, FinTS).
 
-Eingereicht wird genau die Datei des Laufs (pain.001, ``music.sepa_transfer.xml``) als ein
+Eingereicht wird genau die Datei des Laufs (pain.001, ``finance.ueberweisung.xml``) als ein
 Sammelauftrag. Vorher prüft die Bank Name und IBAN jedes Empfängers (Empfängerüberprüfung,
 ``finance.payee_check``); das Ergebnis sieht der Nutzer und bestätigt es, erst dann folgt die
 Freigabe mit TAN. Das bestätigte Ergebnis steht mit der Auftragsnummer der Bank in
@@ -23,7 +23,7 @@ from audit.log import record
 from finance import bank_fetch
 from finance.bankweg import BankError
 from finance.services import lock_bank_sources
-from music.sepa_transfer import xml
+from finance.ueberweisung import xml
 
 from .models import TransferRun
 from .transfer_runs import book_run, changed, remittance
@@ -36,10 +36,9 @@ BLOCK = "1"
 
 
 def _access(run: TransferRun):
-    access = run.bank_account.bank_access if run.bank_account_id else None
-    if access is None or not access.ready or not bank_fetch.enabled(run.organization):
-        return None
-    return access
+    return bank_fetch.order_access(
+        run.organization, run.bank_account if run.bank_account_id else None
+    )
 
 
 def connected(run: TransferRun) -> bool:
@@ -53,17 +52,9 @@ def obstacle(run: TransferRun, user) -> str:
         return gettext("Der Lauf ist aufgehoben.")
     if run.bank_submitted_at:
         return gettext("Der Lauf ist schon bei der Bank eingereicht.")
-    access = _access(run)
-    if access is None:
-        return gettext(
-            "Das Konto ist mit keinem eingerichteten Bankzugang verbunden "
-            "(Finanzen › Kontoauszüge › Bankzugang)."
-        )
-    if access.four_eyes and user is not None and run.created_by_id == user.pk:
-        return gettext(
-            "Vier-Augen-Prinzip: Den Lauf reicht eine andere Person ein als die, die ihn "
-            "angelegt hat."
-        )
+    reason = bank_fetch.order_obstacle(_access(run), run.created_by_id, user)
+    if reason:
+        return reason
     if run.execution_date < timezone.localdate():
         return gettext(
             "Der Ausführungstag liegt in der Vergangenheit. Bitte den Lauf aufheben und neu "

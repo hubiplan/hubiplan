@@ -113,4 +113,5 @@ def test_rollenwechsel_kurz_nach_mitternacht(api, board_a, orgs):
         response = change(api, board_a, org, todo, shares=[{"role": alt.role_id, "level": "edit"}])
         assert response.status_code == 200, response.content
         assert api(successor).get(url(org, todo["id"])).status_code == 200
-        assert api(reader).get(url(org, todo["id"])).status_code == 403
+        # ohne Rolle in der Einheit: 404 wie überall (verrät nicht, ob es sie gibt)
+        assert api(reader).get(url(org, todo["id"])).status_code == 404

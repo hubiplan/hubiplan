@@ -10,12 +10,10 @@ from django.db import transaction
 from django.http import HttpResponse
 from django.utils.translation import gettext
 from rest_framework import serializers
-from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.api_base import OrgScopedMixin
-from access.modules import module_on
 from audit.log import record
 from core import idempotency
 from organizations.models import Organization
@@ -221,11 +219,7 @@ class CatalogueImportView(OrgScopedMixin, APIView):
     read_permission = "scores.view"
     write_permission = "scores.edit"
     allowed_org_types = ("club", "federation")
-
-    def initial(self, request, *args, **kwargs):
-        super().initial(request, *args, **kwargs)
-        if not module_on(self.org, "scores"):
-            raise NotFound()
+    module = "scores"
 
     def get(self, request, org_id):
         output = io.StringIO()

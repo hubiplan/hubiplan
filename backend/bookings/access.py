@@ -7,42 +7,28 @@
 - Freigeben und für andere eintragen: ``bookings.edit`` oder Bearbeitungsrecht auf das Objekt.
 """
 
-from django.shortcuts import get_object_or_404
-from rest_framework.exceptions import NotFound, PermissionDenied
+from rest_framework.exceptions import PermissionDenied
 
 from access.modules import active_modules, module_on
-from access.permissions import permissions_in
-from core.tenancy import scope_of, set_rls
 from materials.access import AREAS
 from materials.models import MaterialItem
-from organizations.models import Organization
+from memberaccess.bereich import VEREIN_UND_DACHVERBAND, zugang
 from todos.access import Scope
 
 MODULES = {"material", "infrastructure"}
 
 
 def scope_for(user, org_id=None, dept_id=None):
-    if dept_id is not None:
-        from memberaccess.services import department_contexts
-
-        ctx = department_contexts(user).get(int(dept_id))
-        if ctx is None:
-            raise NotFound()
-        scope = Scope(ctx.club, ctx.department.pk, ctx.permissions)
-    else:
-        org = get_object_or_404(Organization, pk=org_id, type__in=["club", "federation"])
-        scope = Scope(org, None, permissions_in(user, org))
-    if not module_on(scope.org, "bookings") or not MODULES & active_modules(scope.org):
-        raise NotFound()
-    if not kinds(scope):
-        raise PermissionDenied()
-    set_rls(
-        scope.org.pk,
-        user.pk,
-        scope_id=scope_of(scope.org.pk),
-        todo_department_id=scope.department_id,
+    return zugang(
+        user,
+        Scope,
+        org_id=org_id,
+        dept_id=dept_id,
+        module=lambda org: module_on(org, "bookings") and bool(MODULES & active_modules(org)),
+        needed=lambda scope: bool(kinds(scope)),
+        org_types=VEREIN_UND_DACHVERBAND,
+        rls=lambda scope: {"todo_department_id": scope.department_id},
     )
-    return scope
 
 
 def _module(scope, kind):

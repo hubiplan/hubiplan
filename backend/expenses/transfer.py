@@ -1,6 +1,6 @@
 """Sammelüberweisung freigegebener Auslagen (A3): eine pain.001-Datei fürs Onlinebanking.
 
-Die Datei entsteht mit demselben Baustein wie bei den Musikern (``music.sepa_transfer.xml``, ISO-
+Die Datei entsteht mit demselben Baustein wie bei den Musikern (``finance.ueberweisung.xml``, ISO-
 Schema und DK-Regeln). Beim ersten Herunterladen bucht HUBIplan jede Auslage als Ausgabe am
 Ausführungstag; vorher lässt sich der Lauf aufheben. Danach korrigiert nur ein Storno der
 Buchung (die Auslage ist dann wieder freigegeben).

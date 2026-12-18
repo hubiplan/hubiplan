@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import datetime
 import re
-import unicodedata
 import uuid
 from decimal import Decimal
 from xml.etree import ElementTree as ET
@@ -21,6 +20,7 @@ from django.utils.translation import gettext
 
 from core.i18n import date_text
 from finance.models import iban_valid
+from finance.sepa_zeichen import clean_iban, sepa_text
 
 from .models import DebitItem, DebitRun, Invoice, Mandate
 from .services import ZERO, add_payment, settings_for
@@ -29,25 +29,8 @@ NS = "urn:iso:std:iso:20022:tech:xsd:pain.008.001.08"
 # Mandate verfallen, wenn 36 Monate keine Lastschrift darauf eingezogen wurde
 EXPIRY_MONTHS = 36
 
-_TRANSLIT = str.maketrans(
-    {"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss"}
-)
-_ALLOWED = re.compile(r"[^A-Za-z0-9/?:().,'+\- ]")
-
 # Ort der Lastschrift-Einstellungen in der Oberfläche (für Fehlermeldungen)
 SETTINGS_PATH = "Finanzen › Einrichtung › Rechnung & Zahlung"
-
-
-def sepa_text(text: str, length: int) -> str:
-    """Auf den SEPA-Zeichensatz bringen (Umlaute umschreiben, Rest weglassen)."""
-    text = (text or "").translate(_TRANSLIT)
-    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
-    text = _ALLOWED.sub(" ", text.replace("\n", " "))
-    return re.sub(r"\s+", " ", text).strip()[:length]
-
-
-def clean_iban(value: str) -> str:
-    return (value or "").replace(" ", "").upper()
 
 
 def creditor_id_valid(value: str) -> bool:

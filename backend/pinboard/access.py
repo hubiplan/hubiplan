@@ -6,11 +6,9 @@ Untereinheit (z. B. Zug): dieselben Codes aus den Rollen der Untereinheit.
 
 from dataclasses import dataclass
 
-from rest_framework.exceptions import NotFound, PermissionDenied
+from rest_framework.exceptions import PermissionDenied
 
-from access.modules import module_on
-from access.permissions import permissions_in
-from core.tenancy import scope_of, set_rls
+from memberaccess.bereich import VEREIN, zugang
 from organizations.models import Organization
 
 MODULE = "pinboard"
@@ -30,27 +28,15 @@ class Scope:
 
 
 def scope_for(user, org_id=None, dept_id=None) -> Scope:
-    if dept_id is not None:
-        from memberaccess.services import department_contexts
-
-        ctx = department_contexts(user).get(int(dept_id))
-        if ctx is None:
-            raise NotFound()
-        scope = Scope(ctx.club, ctx.department.pk, set(ctx.permissions))
-    else:
-        org = Organization.objects.filter(pk=org_id, type="club").first()
-        if org is None:
-            raise NotFound()
-        scope = Scope(org, None, set(permissions_in(user, org)))
-    # Fremde Einheit: immer 404, bevor der Modulzustand etwas verrät
-    if not scope.permissions:
-        raise NotFound()
-    if not module_on(scope.org, MODULE):
-        raise NotFound()
-    if VIEW not in scope.permissions and EDIT not in scope.permissions:
-        raise PermissionDenied()
-    set_rls(scope.org.pk, user.pk, scope_id=scope_of(scope.org.pk))
-    return scope
+    return zugang(
+        user,
+        Scope,
+        org_id=org_id,
+        dept_id=dept_id,
+        module=MODULE,
+        needed=(VIEW, EDIT),
+        org_types=VEREIN,
+    )
 
 
 def require_edit(scope: Scope) -> None:

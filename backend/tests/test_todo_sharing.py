@@ -60,7 +60,8 @@ def test_rollenfreigabe_folgt_aktiven_rolleninhabern(api, board_a, orgs, reader)
     RoleAssignment.objects.create(organization=org, role=assignment.role, user=successor)
     assignment.valid_until = timezone.localdate() - datetime.timedelta(days=1)
     assignment.save()
-    assert api(reader).get(url(org, todo["id"])).status_code == 403
+    # ohne Rolle in der Einheit: 404 wie überall (verrät nicht, ob es sie gibt)
+    assert api(reader).get(url(org, todo["id"])).status_code == 404
     assert api(successor).get(url(org, todo["id"])).status_code == 200
 
 

@@ -1,10 +1,5 @@
-from django.shortcuts import get_object_or_404
-from rest_framework.exceptions import NotFound, PermissionDenied
-
 from access.modules import module_on
-from access.permissions import permissions_in
-from core.tenancy import scope_of, set_rls
-from organizations.models import Organization
+from memberaccess.bereich import VEREIN_UND_DACHVERBAND, zugang
 from todos.access import Scope
 
 # Bestandsart → (Modul, Rechtebereich)
@@ -12,28 +7,18 @@ AREAS = {"material": ("material", "material"), "facility": ("infrastructure", "i
 
 
 def scope_for(user, org_id=None, dept_id=None, *, write=False, kind="material"):
-    if dept_id is not None:
-        from memberaccess.services import department_contexts
-
-        ctx = department_contexts(user).get(int(dept_id))
-        if ctx is None:
-            raise NotFound()
-        scope = Scope(ctx.club, ctx.department.pk, ctx.permissions)
-    else:
-        org = get_object_or_404(Organization, pk=org_id, type__in=["club", "federation"])
-        scope = Scope(org, None, permissions_in(user, org))
     module, area = AREAS[kind]
-    if not module_on(scope.org, module):
-        raise NotFound()
-    if (f"{area}.edit" if write else f"{area}.view") not in scope.permissions:
-        raise PermissionDenied()
-    scope.kind = kind
-    set_rls(
-        scope.org.pk,
-        user.pk,
-        scope_id=scope_of(scope.org.pk),
-        todo_department_id=scope.department_id,
+    scope = zugang(
+        user,
+        Scope,
+        org_id=org_id,
+        dept_id=dept_id,
+        module=module,
+        needed=f"{area}.edit" if write else f"{area}.view",
+        org_types=VEREIN_UND_DACHVERBAND,
+        rls=lambda scope: {"todo_department_id": scope.department_id},
     )
+    scope.kind = kind
     if "todos.view" in scope.permissions:
         # Auch die eingeschränkte „Ansicht als Rolle“ für private Aufgaben übernehmen.
         from todos.access import scope_for as todo_scope

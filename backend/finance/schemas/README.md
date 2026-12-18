@@ -1,4 +1,5 @@
-The SEPA credit transfer exporter (`music/payouts.py`) validates pain.001.001.09 in two steps:
+The SEPA credit transfer exporter (`finance/ueberweisung.py`, used for music payouts and
+expense refunds) validates pain.001.001.09 in two steps:
 
 1. Against the unmodified ISO 20022 original schema `pain.001.001.09.xsd`
    (Customer Credit Transfer Initiation V09) from the ISO 20022 message catalogue,
@@ -7,7 +8,7 @@ The SEPA credit transfer exporter (`music/payouts.py`) validates pain.001.001.09
    Downloaded 2026-11-10 from https://www.iso20022.org/message/14346/download,
    SHA-256 de038b373e47b0077b1832ddd81f4b2f1eb25d35721f62da1e38b7f5a09fda24.
 2. Against the stricter rules of the German banking industry (DK, GBIC 5) in code:
-   `music.payouts.dk_rules` (SEPA character set and lengths, EUR only with two decimals,
+   `finance.ueberweisung.dk_rules` (SEPA character set and lengths, EUR only with two decimals,
    service level SEPA, charge bearer SLEV, consistent counts and control sums).
 
 The DK technical validation subset (GBIC 5) itself is no longer part of the repository,

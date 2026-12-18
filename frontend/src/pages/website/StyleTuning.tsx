@@ -168,6 +168,7 @@ export function StyleTuning(props: StyleTuningProps) {
             type="checkbox"
             role="switch"
             aria-labelledby={labelId}
+            aria-checked={switchValue(value, key)}
             checked={switchValue(value, key)}
             onChange={(e) => setKey(key, e.target.checked)}
           />
@@ -604,6 +605,7 @@ export function StyleTuning(props: StyleTuningProps) {
             <input
               type="checkbox"
               role="switch"
+              aria-checked={showAll}
               checked={showAll}
               onChange={(e) => toggleShowAll(e.target.checked)}
             />

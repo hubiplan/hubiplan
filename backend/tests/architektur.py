@@ -503,3 +503,22 @@ def testdateien_aus_testdateien() -> list[str]:
                 if name.startswith("test_"):
                     gefunden.append(f"{datei.relative_to(tests)} -> {name}")
     return gefunden
+
+
+TESTNAMEN_BESTAND = BACKEND / "tests" / "data" / "testnamen_nach_pruefung.txt"
+_PRUEFNAME = re.compile(r"(?i)audit|fachfrage|(?<![0-9])[0-9]{4}(?![0-9])")
+
+
+def testnamen_nach_pruefung() -> set[str]:
+    """Testdateien, deren Name eine Prüfung nennt (Datum wie 0511/1217, Audit, Fachfragen)
+    statt eines Themas. Wer die Tests eines Bereichs sucht, findet sie sonst nicht."""
+    return {
+        str(datei.relative_to(BACKEND))
+        for datei in BACKEND.glob("**/test_*.py")
+        if "node_modules" not in datei.parts and _PRUEFNAME.search(datei.name)
+    }
+
+
+def testnamen_bestand() -> set[str]:
+    zeilen = TESTNAMEN_BESTAND.read_text(encoding="utf-8").splitlines()
+    return {z.strip() for z in zeilen if z.strip() and not z.startswith("#")}

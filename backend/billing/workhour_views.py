@@ -6,9 +6,8 @@ from decimal import Decimal
 
 from django.db import transaction
 from django.utils import timezone
-from django.utils.translation import gettext
+from django.utils.translation import gettext, gettext_noop
 from rest_framework import serializers
-from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -32,11 +31,8 @@ class WorkHoursMixin(OrgScopedMixin):
     read_permission = MEMBERS_VIEW
     write_permission = MEMBERS_EDIT
     allowed_org_types = (Organization.Type.CLUB,)
-
-    def initial(self, request, *args, **kwargs):
-        super().initial(request, *args, **kwargs)
-        if not module_on(self.org, "workhours"):
-            raise NotFound(gettext("Arbeitsstunden sind hier nicht eingeschaltet."))
+    module = "workhours"
+    module_text = gettext_noop("Arbeitsstunden sind hier nicht eingeschaltet.")
 
 
 class WorkHoursView(WorkHoursMixin, APIView):

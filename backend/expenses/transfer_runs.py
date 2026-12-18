@@ -12,7 +12,7 @@ from rest_framework import serializers
 
 from audit.log import record
 from finance.models import Account
-from music.sepa_transfer import Payee, xml
+from finance.ueberweisung import Payee, xml
 
 from . import services
 from .data import drf_errors
