@@ -1056,6 +1056,15 @@ Rücksicherungstest in `/tmp` im Arbeitsspeicher ab; wächst die Datenbank über
 `BACKUP_TMP_SIZE` und `BACKUP_MEM_LIMIT` erhöhen. Wird ein Dienst an seiner Grenze
 beendet, startet Docker ihn neu (`restart: unless-stopped`); die anderen laufen weiter.
 
+## Grundbegrenzung offener Aufrufe
+
+Anfragen ohne Anmeldung an die Schnittstelle sind je Adresse auf 600 in der Minute begrenzt
+(`core/grundbegrenzung.py`, danach 429 mit `Retry-After`). Angemeldete Aufrufe, die App mit
+Geräteschlüssel und die Gesundheitsprüfung im Container zählen nicht; Besucher der
+Vereinswebseite zählen einzeln. `OFFENE_ANFRAGEN_JE_MINUTE` in der `.env` ändert die Grenze,
+`0` schaltet sie ab. Engere Grenzen einzelner Schritte (Anmeldelinks, Anträge, Uploads) gelten
+unabhängig davon.
+
 ## Firewall für die Docker-Netze
 
 Docker-Brückennetze sind vom Server aus geroutet: Jeder Prozess auf dem Server, auch der einer
