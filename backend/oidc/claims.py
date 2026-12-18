@@ -100,14 +100,19 @@ def _counts(user, assignment) -> bool:
     return not perms or bool(gate(user, perms))
 
 
-def profile(client: Client, user) -> Profile:
-    """Angaben für den Dienst; ``NotAllowed``, wenn der Benutzer nicht hinein darf."""
-    org = client.organization
-    if not user.is_active or not org.is_active or not client.is_active:
-        raise NotAllowed(
-            gettext("Die Anmeldung bei diesem Dienst ist nicht möglich."), REASON_INACTIVE
-        )
-    on = today()
+@dataclass
+class Bindung:
+    """Was den Benutzer mit der Einheit des Dienstes verbindet (Stichtag heute)."""
+
+    roles: list = field(default_factory=list)
+    unit_roles: list = field(default_factory=list)
+    units: list = field(default_factory=list)
+    access: PortalAccess | None = None
+    membership: object | None = None
+
+
+def bindung(org, user, on) -> Bindung:
+    """Aktive Rollen, Mitgliederzugang mit laufender Mitgliedschaft, eigene Einheiten und Ämter."""
     with tenant_context(org.pk, user.pk):
         roles = list(
             RoleAssignment.objects.filter(user=user, organization=org)
@@ -124,13 +129,12 @@ def profile(client: Client, user) -> Profile:
         membership = access.membership if access else None
         if membership is not None and membership.current_period(on) is None:
             membership = None
-        units: list = []
-        unit_roles: list = []
+        result = Bindung(roles=roles, access=access, membership=membership)
         # Einheiten und Ämter gehören dem Mitglied selbst: Ansprechpartner und
         # Erziehungsberechtigte erben sie nicht (wie portal.services.department_contexts,
         # Sicherheitsprüfung 29.11.2026, H-03)
         if membership is not None and access.contact_person_id is None:
-            units = [
+            result.units = [
                 dm.department
                 for dm in DepartmentMembership.objects.filter(
                     membership=membership, valid_from__lte=on, department__is_active=True
@@ -138,25 +142,39 @@ def profile(client: Client, user) -> Profile:
                 .filter(Q(valid_until__isnull=True) | Q(valid_until__gte=on))
                 .select_related("department")
             ]
-            unit_roles = list(
+            result.unit_roles = list(
                 DepartmentRoleHolder.objects.filter(
                     membership=membership, role__department__is_active=True
                 )
                 .active(on)
                 .select_related("role__department")
             )
+    return result
 
+
+def darf_hinein(client: Client, user, b: Bindung) -> Bindung:
+    """Entscheidet, ob der Benutzer hinein darf; ``NotAllowed`` mit Grund, sonst die Bindung
+    mit den Rollen, die zählen.
+
+    Zählen nur Rollen, deren Rechte die Zwei-Faktor-Regel gewährt; Ämter in Untereinheiten
+    nicht bei Diensten „nur Rollen dieser Einheit“; die Mitgliedschaft nur bei Diensten für
+    Mitglieder."""
+    org = client.organization
+    if not user.is_active or not org.is_active or not client.is_active:
+        raise NotAllowed(
+            gettext("Die Anmeldung bei diesem Dienst ist nicht möglich."), REASON_INACTIVE
+        )
+    unit_roles = b.unit_roles
     if client.audience == Client.Audience.ROLES:
         # Nur Rollen dieser Einheit: Ämter in Untereinheiten zählen nicht, auch nicht als Gruppe
         unit_roles = []
     # Gäbe es Zugang, wenn die Zwei-Faktor-Regel die Rechte nicht ruhen ließe? (für den Grund)
-    resting = bool(roles) or bool(unit_roles)
-    roles = [a for a in roles if _counts(user, a)]
+    resting = bool(b.roles) or bool(unit_roles)
+    roles = [a for a in b.roles if _counts(user, a)]
     unit_roles = [h for h in unit_roles if _counts(user, h)]
-    is_member = membership is not None
     allowed = bool(roles) or bool(unit_roles)
     if client.audience == Client.Audience.MEMBERS:
-        allowed = allowed or is_member
+        allowed = allowed or b.membership is not None
     if not allowed:
         raise NotAllowed(
             gettext("Dein Konto hat bei {org} keinen Zugang zu „{name}“.").format(
@@ -164,9 +182,19 @@ def profile(client: Client, user) -> Profile:
             ),
             REASON_MFA if resting else REASON_NONE,
         )
+    return Bindung(
+        roles=roles,
+        unit_roles=unit_roles,
+        units=b.units,
+        access=b.access,
+        membership=b.membership,
+    )
 
+
+def gruppen(client: Client, b: Bindung) -> list[str]:
+    """Gruppen für den Dienst aus den Rollen, die zählen (``darf_hinein``)."""
     groups: list[str] = []
-    if client.groups_board and any(a.role.is_board for a in roles):
+    if client.groups_board and any(a.role.is_board for a in b.roles):
         groups.append(BOARD_GROUP)
     # Frei benannte Gruppen (Rollen- und Einheitsnamen) dürfen keine feste Gruppe ergeben: Eine
     # Untereinheit „Vorstand“ gäbe sonst allen ihren Mitgliedern die Vorstandsgruppe, eine Rolle
@@ -188,8 +216,8 @@ def profile(client: Client, user) -> Profile:
             groups.append(name)
 
     # Zugeordnete Gruppen gehen immer mit; Rollen ohne Zuordnung nur mit „je Rolle eine Gruppe“
-    named = [(a.role_id, a.role.name) for a in roles]
-    named += [(h.role_id, f"{h.role.name} ({h.role.department.name})") for h in unit_roles]
+    named = [(a.role_id, a.role.name) for a in b.roles]
+    named += [(h.role_id, f"{h.role.name} ({h.role.department.name})") for h in b.unit_roles]
     for role_id, role_name in named:
         mapped = client.groups_for_role(role_id)
         if mapped:
@@ -197,9 +225,9 @@ def profile(client: Client, user) -> Profile:
         elif client.groups_roles:
             free(role_name)
     if client.groups_units:
-        for u in units:
+        for u in b.units:
             free(u.name, functional)
-    if client.groups_members and is_member:
+    if client.groups_members and b.membership is not None:
         groups.append(MEMBERS_GROUP)
     # Gruppe aller Konten über HUBIplan: Ihr Gruppen-Admin (Dienstkonto) kann sie deaktivieren
     if client.account_group:
@@ -211,29 +239,45 @@ def profile(client: Client, user) -> Profile:
         if g and g not in seen and g.casefold() not in NEVER_GROUPS:
             seen.add(g)
             unique.append(g)
+    return unique
 
-    person = membership.person if membership is not None else None
+
+def namen(org, user, b: Bindung) -> tuple[str, str, str]:
+    """Anzeigename, Vor- und Nachname: Mitglied, sonst Ansprechpartner, sonst Person der Rolle."""
+    person = b.membership.person if b.membership is not None else None
     contact_names = None
-    if access is not None and access.contact_person_id is not None:
+    if b.access is not None and b.access.contact_person_id is not None:
         # Ansprechpartner: eigener Name, nicht der Name der Organisation
         from portal.services import contact_names as names_of
 
         person = None
         with tenant_context(org.pk, user.pk):
-            contact_names = names_of(access.contact_person)
+            contact_names = names_of(b.access.contact_person)
     if person is None and contact_names is None:
-        person = next((a.person for a in roles if a.person_id), None)
+        person = next((a.person for a in b.roles if a.person_id), None)
     if contact_names is not None:
         given, family = (n.strip() for n in contact_names)
     else:
         given = (getattr(person, "first_name", "") or user.first_name or "").strip()
         family = (getattr(person, "last_name", "") or user.last_name or "").strip()
     name = " ".join(p for p in (given, family) if p) or user.email.split("@")[0]
+    return name, given, family
+
+
+def profile(client: Client, user) -> Profile:
+    """Angaben für den Dienst; ``NotAllowed``, wenn der Benutzer nicht hinein darf."""
+    org = client.organization
+    if not user.is_active or not org.is_active or not client.is_active:
+        raise NotAllowed(
+            gettext("Die Anmeldung bei diesem Dienst ist nicht möglich."), REASON_INACTIVE
+        )
+    b = darf_hinein(client, user, bindung(org, user, today()))
+    name, given, family = namen(org, user, b)
     return Profile(
         name=name,
         given_name=given,
         family_name=family,
         email=user.email,
         username=client.username_map().get(user.email.lower(), ""),
-        groups=unique,
+        groups=gruppen(client, b),
     )
