@@ -28,14 +28,16 @@ def test_bereiche_melden_ihre_besonderheiten_an():
 def test_load_tables_nennt_keine_tabellen_beim_namen():
     """Sonderfälle gehören in ``<bereich>/uebernahme.py``, nicht in den Sammler.
 
-    Ausgenommen: Anhänge, die auf die Ablage verweisen (gilt für zwei Bereiche gleich)."""
+    Ausgenommen: Anhänge, die auf die Ablage verweisen (gilt für zwei Bereiche gleich), und
+    Verweise auf Benutzerkonten (allgemein, kein Sonderfall eines Bereichs)."""
     baum = ast.parse(textwrap.dedent(inspect.getsource(tables.load_tables)))
     namen = {
         k.value
         for k in ast.walk(baum)
         if isinstance(k, ast.Constant) and isinstance(k.value, str) and TABELLE.match(k.value)
     }
-    assert namen <= {"todos.todoattachment", "events.eventattachment"}
+    # Benutzerkonten werden nie übernommen (Verweise darauf entfallen)
+    assert namen <= {"todos.todoattachment", "events.eventattachment", "accounts.user"}
 
 
 def test_reihenfolge_vor_verweisen_auf_die_eigene_tabelle():
