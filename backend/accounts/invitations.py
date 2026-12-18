@@ -7,13 +7,12 @@ import logging
 from allauth.account import app_settings as account_settings
 from allauth.account.utils import user_pk_to_url_str
 from django.conf import settings
-from django.core.mail import send_mail
 from django.utils.translation import gettext as _
 
-from core.i18n import language_of
+from core.i18n import language_of, user_language
 from organizations.addresses import base_url, rebase
 from organizations.platform_public import instance_name
-from outbox.mail import from_address
+from outbox import mail
 
 logger = logging.getLogger(__name__)
 
@@ -52,7 +51,14 @@ def send_invitation(user, organization, role_name: str) -> bool:
             instanz=instance_name(), org=organization.name
         )
     try:
-        send_mail(subject, body, from_address(), [user.email])
+        mail.send(
+            user.email,
+            subject,
+            body,
+            organization=organization,
+            kind="konto",
+            language=user_language(user),
+        )
     except Exception:  # noqa: BLE001 – Versandfehler dürfen die Zuordnung nicht verhindern
         logger.exception("Einladung an %s konnte nicht gesendet werden", user.email)
         return False
@@ -75,7 +81,7 @@ def send_password_link(user) -> bool:
         ).format(instanz=instance_name(), days=days, link=password_link(user), email=user.email)
         subject = _("{instanz}: Passwort festlegen").format(instanz=instance_name())
     try:
-        send_mail(subject, body, from_address(), [user.email])
+        mail.send(user.email, subject, body, kind="konto", language=user_language(user))
     except Exception:  # noqa: BLE001 – ein Versandfehler soll die übrigen nicht aufhalten
         logger.exception("Passwort-Link an %s konnte nicht gesendet werden", user.email)
         return False

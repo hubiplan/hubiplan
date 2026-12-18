@@ -19,6 +19,7 @@ from django.utils.translation import gettext as _
 from rest_framework.exceptions import APIException, ValidationError
 
 from audit.log import diff, record, snapshot
+from events import aenderung
 from events.models import Event
 from events.services import register_visibility
 from qualifications.models import Qualification
@@ -197,12 +198,14 @@ def update_match(match: Match, user, data) -> Match:
     if "version" in data and str(data["version"]) != str(match.version):
         raise Conflict()
     event = match.event
+    vorher = aenderung.merke(event)
     before = snapshot(match) | {"title": event.title, "starts_at": _when(event.starts_at)}
     changed = _apply(match, event, data, partial=True)
     if changed & {"time", "place"}:
         event.changed_at = timezone.now()
     event.version += 1
     event.save()
+    aenderung.geaendert(event, vorher, user)
     match.version += 1
     match.save()
     after = snapshot(match) | {"title": event.title, "starts_at": _when(event.starts_at)}

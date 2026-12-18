@@ -35,6 +35,7 @@ from circulars.views import CircularWriteSerializer
 from competitions.models import Competition, Scoring
 from core import change_context as tracking
 from core.tenancy import org_context
+from events import aenderung
 from events.models import Event
 from events.serializers import EventWriteSerializer
 from members.models import Membership, MembershipPeriod
@@ -370,7 +371,7 @@ class EventView(WriteMixin, PartnerView):
                 data["ends_at"] = data["starts_at"] + (event.ends_at - event.starts_at)
             before = snapshot(event)
             moved_from = (event.starts_at, event.ends_at, event.all_day, event.location)
-            was_cancelled, old_start = event.is_cancelled, event.starts_at
+            vorher = aenderung.merke(event)
             write = EventWriteSerializer(
                 event,
                 data={k: data[k] for k in EVENT_FIELDS if k in data},
@@ -383,19 +384,9 @@ class EventView(WriteMixin, PartnerView):
             if moved_from != (event.starts_at, event.ends_at, event.all_day, event.location):
                 event.changed_at = timezone.now()
                 fields.append("changed_at")
-            if event.starts_at != old_start and event.reminded_at:
-                event.reminded_at = None
-                fields.append("reminded_at")
             if fields:
                 event.save(update_fields=fields)
-            if event.starts_at != old_start:
-                from events import anschluesse
-
-                anschluesse.moved(None, event)
-            if event.is_cancelled and not was_cancelled:
-                from events import anschluesse
-
-                anschluesse.cancelled(event, None)
+            aenderung.geaendert(event, vorher, None)
             changes = diff(before, snapshot(event))
             if changes:
                 record(self.org, None, "update", event, changes)

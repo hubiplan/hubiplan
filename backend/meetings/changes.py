@@ -6,6 +6,7 @@ from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 
 from audit.log import snapshot
+from events import aenderung
 
 MAX_AGENDA = 60
 
@@ -30,7 +31,7 @@ def unconfirm(meeting) -> None:
     meeting.chair_confirmed_at = meeting.taker_confirmed_at = None
 
 
-def apply(meeting, data: dict, kinds) -> dict:
+def apply(meeting, data: dict, kinds, user=None) -> dict:
     """Geprüfte Eingaben an Versammlung und Termin übernehmen und speichern.
 
     ``kinds`` sind die wählbaren Arten. Rückgabe: die Änderungen fürs Protokoll."""
@@ -39,6 +40,7 @@ def apply(meeting, data: dict, kinds) -> dict:
     from .models import Meeting
 
     event = meeting.event
+    vorher = aenderung.merke(event)
     # Der Termin gehört zur Versammlung: Titel, Zeit und Ort stehen im Protokoll. Ändert sich
     # davon etwas, gelten Bestätigungen und Protokolleintrag wie bei der Versammlung selbst
     # (Sicherheitsprüfung 13.12.2026, H-03)
@@ -75,6 +77,7 @@ def apply(meeting, data: dict, kinds) -> dict:
         meeting.status = data["status"]
         event.is_cancelled = meeting.status == Meeting.Status.CANCELLED
     event.save()
+    aenderung.geaendert(event, vorher, user)
     changes = diff(before, {**snapshot(meeting), **event_snapshot(event)})
     if changes and meeting.status == Meeting.Status.MINUTES:
         # Bestätigt wurde der alte Stand: Die Bestätigungen gelten nicht mehr
