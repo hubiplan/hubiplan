@@ -24,6 +24,8 @@ Unten (auf dem Tablet links) stehen für alle dieselben fünf Reiter: „Start�
 
 „Start“ zeigt deinen nächsten Termin mit „Zusagen“ und „Absagen“, darunter was auf dich wartet (etwa Termine ohne Rückmeldung, neue Mitteilungen, offene Rechnungen) und die Kacheln, die dein Verein auf der Startseite zeigt. „Termine“ ordnet die Termine nach Monaten; der Schalter „ohne Rückmeldung“ zeigt nur, was noch eine Antwort braucht. „Neues“ fasst Mitteilungen, Pinnwand und Umfragen zusammen; oben wechselst du zwischen ihnen.
 
+Oben auf „Start“ findet „In der App suchen“ ab zwei Zeichen Bereiche der App, auch über Stichworte wie „Protokoll“ für Versammlungen oder „Beitrag“ für Rechnungen, dazu Termine und Mitteilungen, die schon auf dem Gerät liegen. Auf dem Telefon öffnen Termin und Mitteilung als Blatt über der Liste; nach unten wischen oder Zurück schließt es.
+
 „Verein“ zeigt unter „Mitmachen“ deine Aufgaben mit den Helferdiensten, Training mit Punktekarten, Mannschaften mit Spielen, Zu- und Absagen, Wettbewerbe, Abwesenheit, Belegung und die Noten, darunter „Versammlungen und Dokumente“ (Versammlungen mit Tagesordnung, Anträgen und Protokollen). Unter „Ich“ steht oben dein Mitgliedsausweis (auch ohne Netz, Tippen zeigt ihn groß), darunter „Geld“ (Rechnungen, Lastschriftmandat, Beitragsnachweise, Bestellungen, Auslagen, Verzehrkonto) und „Meine Daten“ (Anschrift, Telefon, Foto, Kündigung). Offene Rechnungen bezahlst du dort online, wenn dein Verein das anbietet.
 
 An einem Termin bietest du unter „Fahrgemeinschaften“ eine Fahrt an oder fährst mit.
