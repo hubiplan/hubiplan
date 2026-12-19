@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import defaultdict
+from dataclasses import dataclass
 from decimal import Decimal
 
 from django.db.models import Q
@@ -255,7 +256,22 @@ def _performance(rows, group):
     }
 
 
-def competition_statistics(org, *, person_id=None, year=None, form="", group_id=""):
+@dataclass
+class _Auswahl:
+    """Starts und Ergebnisse nach Filtern (Form, Gruppe, Jahr), ohne Doppelte."""
+
+    starts: list
+    results: list
+    all_results: list  # alle Jahre, für Vorjahr und Auszeichnungen
+    skipped: list
+    guests: list
+    options: list
+    years: list
+    selected: dict | None
+    members: dict
+
+
+def _filtern(org, person_id, year, form, group_id) -> _Auswahl:
     starts, results, groups, members, skipped = _load(org, person_id)
     if form:
         starts = [s for s in starts if s["form"] == form]
@@ -291,34 +307,44 @@ def competition_statistics(org, *, person_id=None, year=None, form="", group_id=
         if group_id
         else (groups[next(iter(current_groups))] if len(current_groups) == 1 else None)
     )
-    performance = _performance(results, selected) if selected else None
-    if performance is not None:
-        valid = [r for r in all_results if r["group"] == selected["id"] and r["value"] is not None]
-        previous_year = (
-            year if year is not None else max((int(r["date"][:4]) for r in valid), default=0)
-        ) - 1
-        previous = _mean([r["value"] for r in valid if int(r["date"][:4]) == previous_year])
-        current = _mean([r["value"] for r in valid if int(r["date"][:4]) == previous_year + 1])
-        performance.update(
-            previous_year=previous_year,
-            previous_average=_number(previous),
-            change=_number(current - previous)
-            if current is not None and previous is not None
-            else None,
-        )
-    per_group = []
-    for g in options:
-        rs = [r for r in results if r["group"] == g["id"]]
-        if rs:
-            per_group.append({**g, **_performance(rs, g)})
-    by_member = []
-    for pid in sorted({s["person"] for s in starts}, key=lambda p: members[p]["name"].casefold()):
-        rs = [r for r in results if r["person"] == pid]
-        ss = [s for s in starts if s["person"] == pid]
-        p = _performance(rs, selected) if selected else None
-        by_member.append(
+    return _Auswahl(
+        starts, results, all_results, skipped, guests, options, years, selected, members
+    )
+
+
+def _leistung(a: _Auswahl, year) -> dict | None:
+    """Leistung der gewählten Gruppe mit Vergleich zum Vorjahr."""
+    selected = a.selected
+    performance = _performance(a.results, selected) if selected else None
+    if performance is None:
+        return None
+    valid = [r for r in a.all_results if r["group"] == selected["id"] and r["value"] is not None]
+    previous_year = (
+        year if year is not None else max((int(r["date"][:4]) for r in valid), default=0)
+    ) - 1
+    previous = _mean([r["value"] for r in valid if int(r["date"][:4]) == previous_year])
+    current = _mean([r["value"] for r in valid if int(r["date"][:4]) == previous_year + 1])
+    performance.update(
+        previous_year=previous_year,
+        previous_average=_number(previous),
+        change=_number(current - previous)
+        if current is not None and previous is not None
+        else None,
+    )
+    return performance
+
+
+def _je_mitglied(a: _Auswahl) -> list[dict]:
+    rows = []
+    for pid in sorted(
+        {s["person"] for s in a.starts}, key=lambda p: a.members[p]["name"].casefold()
+    ):
+        rs = [r for r in a.results if r["person"] == pid]
+        ss = [s for s in a.starts if s["person"] == pid]
+        p = _performance(rs, a.selected) if a.selected else None
+        rows.append(
             {
-                **members[pid],
+                **a.members[pid],
                 "starts": len(ss),
                 "wins": sum(r["place"] == 1 for r in rs),
                 "podiums": sum(r["place"] is not None and r["place"] <= 3 for r in rs),
@@ -328,12 +354,16 @@ def competition_statistics(org, *, person_id=None, year=None, form="", group_id=
                 "best": p["best"] if p else None,
             }
         )
+    return rows
+
+
+def _je_jahr(a: _Auswahl) -> list[dict]:
     buckets = []
-    for y in sorted({int(s["date"][:4]) for s in starts}):
-        ss = [s for s in starts if int(s["date"][:4]) == y]
-        gs = sum(int(g["date"][:4]) == y for g in guests)
-        rs = [r for r in results if int(r["date"][:4]) == y]
-        p = _performance(rs, selected) if selected else None
+    for y in sorted({int(s["date"][:4]) for s in a.starts}):
+        ss = [s for s in a.starts if int(s["date"][:4]) == y]
+        gs = sum(int(g["date"][:4]) == y for g in a.guests)
+        rs = [r for r in a.results if int(r["date"][:4]) == y]
+        p = _performance(rs, a.selected) if a.selected else None
         buckets.append(
             {
                 "year": y,
@@ -345,6 +375,11 @@ def competition_statistics(org, *, person_id=None, year=None, form="", group_id=
                 "average": p["average"] if p else None,
             }
         )
+    return buckets
+
+
+def _auszeichnungen(org, a: _Auswahl, *, person_id, year, form, group_id):
+    """Bestätigte Auszeichnungen; zurück: Jahre (mit Auszeichnungsjahren) und Zeilen."""
     awards = AwardGrant.objects.filter(
         organization=org,
         membership__organization=org,
@@ -356,55 +391,77 @@ def competition_statistics(org, *, person_id=None, year=None, form="", group_id=
     if form:
         awards = awards.filter(competition__form=form)
     if group_id:
-        awards = awards.filter(award__scoring_id__in={r["scoring_id"] for r in all_results})
-    years = sorted(set(years) | set(awards.values_list("year", flat=True)), reverse=True)
+        awards = awards.filter(award__scoring_id__in={r["scoring_id"] for r in a.all_results})
+    years = sorted(set(a.years) | set(awards.values_list("year", flat=True)), reverse=True)
     if year is not None:
         awards = awards.filter(year=year)
-    award_rows = [
+    rows = [
         {
-            "id": a.pk,
-            "year": a.year,
-            "name": a.name,
-            "title": a.full_title or (a.trophy.name if a.trophy_id else a.item),
-            "competition": a.competition_id,
-            "competition_title": a.competition.title if a.competition_id else "",
+            "id": g.pk,
+            "year": g.year,
+            "name": g.name,
+            "title": g.full_title or (g.trophy.name if g.trophy_id else g.item),
+            "competition": g.competition_id,
+            "competition_title": g.competition.title if g.competition_id else "",
         }
-        for a in awards.select_related("competition", "trophy").order_by("-year", "-pk")
+        for g in awards.select_related("competition", "trophy").order_by("-year", "-pk")
     ]
-    public_results = []
-    for r in results:
-        public_results.append(
-            {
-                k: _number(v) if k == "value" else v
-                for k, v in r.items()
-                if k not in ("person", "starter", "prizes")
-            }
-        )
-    for s in starts:
-        if s["form"] == Competition.Form.BIRD:
-            public_results.append({k: v for k, v in s.items() if k not in ("person", "starter")})
+    return years, rows
+
+
+def _oeffentliche_ergebnisse(a: _Auswahl) -> list[dict]:
+    """Ergebnisse ohne Personenbezug (Vogelschießen: die Starts)."""
+    rows = [
+        {
+            k: _number(v) if k == "value" else v
+            for k, v in r.items()
+            if k not in ("person", "starter", "prizes")
+        }
+        for r in a.results
+    ]
+    rows += [
+        {k: v for k, v in s.items() if k not in ("person", "starter")}
+        for s in a.starts
+        if s["form"] == Competition.Form.BIRD
+    ]
+    return sorted(rows, key=lambda r: r["date"], reverse=True)
+
+
+def competition_statistics(org, *, person_id=None, year=None, form="", group_id=""):
+    """Statistik in drei Schritten: filtern, auswerten, ausgeben."""
+    a = _filtern(org, person_id, year, form, group_id)
+    per_group = []
+    for g in a.options:
+        rs = [r for r in a.results if r["group"] == g["id"]]
+        if rs:
+            per_group.append({**g, **_performance(rs, g)})
+    by_member = _je_mitglied(a)
+    years, award_rows = _auszeichnungen(
+        org, a, person_id=person_id, year=year, form=form, group_id=group_id
+    )
     return {
         "years": years,
-        "groups": options,
-        "selected_group": selected,
+        "groups": a.options,
+        "selected_group": a.selected,
         "summary": {
-            "competitions": len({s["competition"] for s in starts}),
+            "competitions": len({s["competition"] for s in a.starts}),
             "members": len(by_member),
             # Alle gewerteten Starts einschließlich Gästen; Mitglieder stehen unter „members“.
-            "starts": len(starts) + len(guests),
-            "guests": len(guests),
+            "starts": len(a.starts) + len(a.guests),
+            "guests": len(a.guests),
             "wins": sum(m["wins"] for m in by_member),
             "podiums": sum(m["podiums"] for m in by_member),
             "prizes": sum(m["prizes"] for m in by_member),
             "awards": len(award_rows),
             "not_counted": {
-                k: sum(s["reason"] == k for s in skipped) for k in ("out_of_competition", "absent")
+                k: sum(s["reason"] == k for s in a.skipped)
+                for k in ("out_of_competition", "absent")
             },
         },
-        "performance": performance,
+        "performance": _leistung(a, year),
         "group_summary": per_group,
-        "buckets": buckets,
+        "buckets": _je_jahr(a),
         "members": by_member,
-        "results": sorted(public_results, key=lambda r: r["date"], reverse=True),
+        "results": _oeffentliche_ergebnisse(a),
         "awards": award_rows,
     }

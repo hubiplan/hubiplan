@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from types import SimpleNamespace
 
@@ -11,8 +12,9 @@ from django.db import IntegrityError, models, transaction
 from django.db.models.deletion import ProtectedError, RestrictedError
 
 from audit.log import diff, record, snapshot
+from core.tenancy import tenant_context
 
-from . import tracking
+from . import kasse, tracking
 from .models import ChangeRecord, ChangeSet
 
 
@@ -61,52 +63,164 @@ def undo(change_set: ChangeSet, org, user, *, force: bool = False) -> None:
         _undo(change_set, org, user, force=force)
 
 
-def _invariant_problems(records) -> list[str]:
-    """Fachregeln über mehrere Zeilen nach dem Zurückspielen erneut prüfen.
+# Besonderheiten der Bereiche bei der Rücknahme, angemeldet aus ihrer ``apps.py`` bzw.
+# ``register()``: ``sperren(records)`` vor dem Zurückspielen (gleiche Sperrreihenfolge wie
+# normale Änderungen), ``nachpruefen(records) -> [Meldung]`` danach (Fachregeln über mehrere
+# Zeilen), ``protokoll_im_zeilenschutz``: Protokolleinträge im Zeilenschutz der Einheit.
+@dataclass(frozen=True)
+class Rueckregel:
+    sperren: Callable[[list], None] | None = None
+    nachpruefen: Callable[[list], list[str]] | None = None
+    protokoll_im_zeilenschutz: bool = False
 
-    Rückgängig speichert Modelle direkt; Regeln wie „Barkasse nie unter null“ und
-    „Rücklage nie unter null“ prüfen sonst nur die normalen Schnittstellen
-    (Gesamtaudit 01.11., GA-S08).
-    """
-    import datetime
 
-    from django.core.exceptions import ValidationError
+_regeln: dict[str, Rueckregel] = {}
 
-    account_ids: set[int] = set()
-    reserve_ids: set[int] = set()
-    since: datetime.date | None = None
-    for rec in records:
-        rows = [r for r in (rec.before, rec.after) if r]
-        if rec.model == "finance.booking":
-            for row in rows:
-                account_ids.update(
-                    v for v in (row.get("account_id"), row.get("to_account_id")) if v
-                )
-                if row.get("date"):
-                    day = datetime.date.fromisoformat(str(row["date"])[:10])
-                    since = day if since is None else min(since, day)
-        elif rec.model == "finance.account":
-            account_ids.add(rec.object_id)
-            since = datetime.date.min
-        elif rec.model == "finance.reservemovement":
-            reserve_ids.update(row["reserve_id"] for row in rows if row.get("reserve_id"))
-    problems: list[str] = []
+
+def register_undo(
+    app_label: str,
+    *,
+    sperren: Callable[[list], None] | None = None,
+    nachpruefen: Callable[[list], list[str]] | None = None,
+    protokoll_im_zeilenschutz: bool = False,
+) -> None:
+    _regeln[app_label] = Rueckregel(sperren, nachpruefen, protokoll_im_zeilenschutz)
+
+
+# Die Kasse liegt unter dieser Schicht und meldet sich daher nicht selbst an (changes/kasse.py)
+register_undo("finance", sperren=kasse.sperren, nachpruefen=kasse.nachpruefen)
+
+
+def _betroffen(records) -> list[Rueckregel]:
+    labels = {r.model.split(".", 1)[0] for r in records}
+    return [regel for app, regel in _regeln.items() if app in labels]
+
+
+@dataclass
+class _Ergebnis:
+    """Was beim Zurückspielen auffiel: ``hard`` verhindert, ``soft`` nur mit „trotzdem“."""
+
+    soft: list[str] = field(default_factory=list)
+    hard: list[str] = field(default_factory=list)
+    audit: list[tuple[str, models.Model, dict, int | None]] = field(default_factory=list)
+
+
+def _geaendert(model, obj, rec, skip) -> bool:
+    current = tracking.dump(obj)
+    return any(current.get(k) != v for k, v in (rec.after or {}).items() if k not in skip)
+
+
+def _zuruecksetzen(model, manager, rec, skip, out: _Ergebnis) -> None:
+    """Änderung rückgängig: alte Werte wieder eintragen."""
+    obj = manager.filter(pk=rec.object_id).first()
+    if obj is None:
+        out.hard.append(
+            f"{_label(model, _build(model, rec.before or {}))} wurde inzwischen gelöscht."
+        )
+        return
+    if _geaendert(model, obj, rec, skip):
+        out.soft.append(f"{_label(model, obj)} wurde inzwischen erneut geändert.")
+    before_snap = snapshot(obj)
+    for f in model._meta.concrete_fields:
+        if f.attname in (rec.before or {}):
+            setattr(obj, f.attname, tracking.from_json(f, rec.before[f.attname]))
     try:
-        if account_ids:
-            from finance.models import Account
-            from finance.services import ensure_cash_ok
-
-            accounts = list(Account._base_manager.filter(pk__in=account_ids))
-            ensure_cash_ok(accounts, since or datetime.date.min)
-        if reserve_ids:
-            from finance.models import Reserve
-            from finance.reserves import _never_negative
-
-            for reserve in Reserve._base_manager.filter(pk__in=reserve_ids).order_by("pk"):
-                _never_negative(reserve, [])
+        with transaction.atomic():
+            obj.save()
     except ValidationError as exc:
-        problems.extend(exc.messages)
-    return problems
+        out.hard.extend(exc.messages)
+        return
+    except IntegrityError:
+        out.hard.append(f"{_label(model, obj)} lässt sich nicht zurücksetzen.")
+        return
+    out.audit.append(("update", obj, diff(before_snap, snapshot(obj)), rec.person_id))
+
+
+def _entfernen(model, manager, rec, skip, out: _Ergebnis) -> None:
+    """Anlegen rückgängig: wieder löschen."""
+    obj = manager.filter(pk=rec.object_id).first()
+    if obj is None:
+        return  # schon weg – Ziel erreicht
+    if _geaendert(model, obj, rec, skip):
+        out.soft.append(f"{_label(model, obj)} wurde seit dem Anlegen geändert.")
+    before_snap = snapshot(obj)
+    label = _label(model, obj)
+    try:
+        with transaction.atomic():
+            obj.delete()
+    except (ProtectedError, RestrictedError, IntegrityError):
+        out.hard.append(f"{label} wird inzwischen an anderer Stelle verwendet.")
+        return
+    obj.pk = rec.object_id
+    out.audit.append(("delete", obj, diff(before_snap, {}), rec.person_id))
+
+
+def _wiederherstellen(model, manager, rec, skip, out: _Ergebnis) -> None:
+    """Löschen rückgängig: mit alten Werten und Zeitstempeln neu anlegen."""
+    if manager.filter(pk=rec.object_id).exists():
+        out.hard.append(f"{_label(model, None)} existiert bereits wieder.")
+        return
+    obj = _build(model, rec.before or {})
+    try:
+        with transaction.atomic():
+            obj.save(force_insert=True)
+            # Zeitstempel wie vor dem Löschen
+            fixed = {
+                f.attname: tracking.from_json(f, rec.before[f.attname])
+                for f in model._meta.concrete_fields
+                if f.attname in skip and f.attname in (rec.before or {})
+            }
+            if fixed:
+                with tracking.internal():
+                    manager.filter(pk=obj.pk).update(**fixed)
+    except IntegrityError:
+        out.hard.append(
+            f"{_label(model, obj)} lässt sich nicht wiederherstellen, "
+            "weil inzwischen ein gleicher Eintrag existiert."
+        )
+        return
+    out.audit.append(("create", obj, diff({}, snapshot(obj)), rec.person_id))
+
+
+_GEGENTEIL = {"update": _zuruecksetzen, "create": _entfernen, "delete": _wiederherstellen}
+
+
+def _zurueckspielen(rec, out: _Ergebnis) -> None:
+    model = apps.get_model(rec.model)
+    manager = model._base_manager
+    current_row = manager.filter(pk=rec.object_id).first()
+    locked = tracking.lock_reason(
+        model, tracking.dump(current_row) if current_row else None
+    ) or tracking.lock_reason(model, rec.before)
+    if locked:
+        out.hard.append(locked)
+        return
+    _GEGENTEIL[rec.operation](model, manager, rec, tracking.volatile(model), out)
+
+
+def _mehr_als_erwartet(records, ctx, first_seq) -> str | None:
+    """Hat das Zurückspielen mehr bewirkt als erwartet (z. B. mitgelöschte Daten, die erst
+    später entstanden sind)?"""
+    expected = {_expected(r) for r in records}
+    done = ChangeRecord.objects.filter(change_set_id=ctx.set_id, seq__gt=first_seq)
+    for model_label, object_id, operation in done.values_list("model", "object_id", "operation"):
+        if (model_label, object_id, operation) not in expected:
+            model = apps.get_model(model_label)
+            return (
+                f"Dabei wären auch später angelegte Daten betroffen ({model._meta.verbose_name})."
+            )
+    return None
+
+
+def _protokollieren(org, user, audit) -> None:
+    im_zeilenschutz = {app for app, regel in _regeln.items() if regel.protokoll_im_zeilenschutz}
+    for action, obj, changes, person_id in audit:
+        person = SimpleNamespace(pk=person_id) if person_id else None
+        if obj._meta.app_label in im_zeilenschutz:
+            with tenant_context(org.pk, user.pk):
+                record(org, user, action, obj, changes, person=person)
+        else:
+            record(org, user, action, obj, changes, person=person)
 
 
 def _undo(change_set: ChangeSet, org, user, *, force: bool) -> None:
@@ -122,133 +236,30 @@ def _undo(change_set: ChangeSet, org, user, *, force: bool) -> None:
         raise UndoProblem(["Für diese Änderung sind keine Daten mehr vorhanden."])
 
     ctx.reverts = change_set.pk
-    soft: list[str] = []
-    hard: list[str] = []
-    audit: list[tuple[str, models.Model, dict, int | None]] = []
+    out = _Ergebnis()
     first_seq = ctx.seq
+    regeln = _betroffen(records)
 
     with transaction.atomic():
-        # Gleiche Reihenfolge wie normale Buchungsänderungen: erst Buchung, dann
-        # Zuwendung. Nach dem Warten muss der aktuelle Bestätigungsstatus gelten.
-        from finance.models import Booking
-
-        booking_ids = [r.object_id for r in records if r.model == "finance.booking"]
-        list(
-            Booking._base_manager.select_for_update()
-            .filter(pk__in=booking_ids)
-            .order_by("pk")
-            .values_list("pk", flat=True)
-        )
+        for regel in regeln:
+            if regel.sperren:
+                regel.sperren(records)
         for rec in records:
-            model = apps.get_model(rec.model)
-            manager = model._base_manager
-            skip = tracking.volatile(model)
-            current_row = manager.filter(pk=rec.object_id).first()
-            locked = tracking.lock_reason(
-                model, tracking.dump(current_row) if current_row else None
-            ) or tracking.lock_reason(model, rec.before)
-            if locked:
-                hard.append(locked)
-                continue
-            if rec.operation == "update":
-                obj = manager.filter(pk=rec.object_id).first()
-                if obj is None:
-                    hard.append(
-                        f"{_label(model, _build(model, rec.before or {}))} "
-                        "wurde inzwischen gelöscht."
-                    )
-                    continue
-                current = tracking.dump(obj)
-                if any(current.get(k) != v for k, v in (rec.after or {}).items() if k not in skip):
-                    soft.append(f"{_label(model, obj)} wurde inzwischen erneut geändert.")
-                before_snap = snapshot(obj)
-                for f in model._meta.concrete_fields:
-                    if f.attname in (rec.before or {}):
-                        setattr(obj, f.attname, tracking.from_json(f, rec.before[f.attname]))
-                try:
-                    with transaction.atomic():
-                        obj.save()
-                except ValidationError as exc:
-                    hard.extend(exc.messages)
-                    continue
-                except IntegrityError:
-                    hard.append(f"{_label(model, obj)} lässt sich nicht zurücksetzen.")
-                    continue
-                audit.append(("update", obj, diff(before_snap, snapshot(obj)), rec.person_id))
-            elif rec.operation == "create":
-                obj = manager.filter(pk=rec.object_id).first()
-                if obj is None:
-                    continue  # schon weg – Ziel erreicht
-                current = tracking.dump(obj)
-                if any(current.get(k) != v for k, v in (rec.after or {}).items() if k not in skip):
-                    soft.append(f"{_label(model, obj)} wurde seit dem Anlegen geändert.")
-                before_snap = snapshot(obj)
-                label = _label(model, obj)
-                try:
-                    with transaction.atomic():
-                        obj.delete()
-                except (ProtectedError, RestrictedError, IntegrityError):
-                    hard.append(f"{label} wird inzwischen an anderer Stelle verwendet.")
-                    continue
-                obj.pk = rec.object_id
-                audit.append(("delete", obj, diff(before_snap, {}), rec.person_id))
-            else:  # delete → wiederherstellen
-                if manager.filter(pk=rec.object_id).exists():
-                    hard.append(f"{_label(model, None)} existiert bereits wieder.")
-                    continue
-                obj = _build(model, rec.before or {})
-                try:
-                    with transaction.atomic():
-                        obj.save(force_insert=True)
-                        # Zeitstempel wie vor dem Löschen
-                        fixed = {
-                            f.attname: tracking.from_json(f, rec.before[f.attname])
-                            for f in model._meta.concrete_fields
-                            if f.attname in skip and f.attname in (rec.before or {})
-                        }
-                        if fixed:
-                            with tracking.internal():
-                                manager.filter(pk=obj.pk).update(**fixed)
-                except IntegrityError:
-                    hard.append(
-                        f"{_label(model, obj)} lässt sich nicht wiederherstellen, "
-                        "weil inzwischen ein gleicher Eintrag existiert."
-                    )
-                    continue
-                audit.append(("create", obj, diff({}, snapshot(obj)), rec.person_id))
-
-        # Hat das Zurückspielen mehr bewirkt als erwartet (z. B. mitgelöschte
-        # Daten, die erst später entstanden sind)?
-        expected = {_expected(r) for r in records}
-        done = ChangeRecord.objects.filter(change_set_id=ctx.set_id, seq__gt=first_seq)
-        for model_label, object_id, operation in done.values_list(
-            "model", "object_id", "operation"
-        ):
-            if (model_label, object_id, operation) not in expected:
-                model = apps.get_model(model_label)
-                hard.append(
-                    "Dabei wären auch später angelegte Daten betroffen "
-                    f"({model._meta.verbose_name})."
-                )
-                break
+            _zurueckspielen(rec, out)
+        if mehr := _mehr_als_erwartet(records, ctx, first_seq):
+            out.hard.append(mehr)
         if ctx.blocked:
-            hard.append(ctx.blocked)
-        if not hard:
-            hard.extend(_invariant_problems(records))
+            out.hard.append(ctx.blocked)
+        if not out.hard:
+            for regel in regeln:
+                if regel.nachpruefen:
+                    out.hard.extend(regel.nachpruefen(records))
 
-        if hard or (soft and not force):
-            messages = hard + soft
-            raise UndoProblem(list(dict.fromkeys(messages)), can_force=not hard)
+        if out.hard or (out.soft and not force):
+            messages = out.hard + out.soft
+            raise UndoProblem(list(dict.fromkeys(messages)), can_force=not out.hard)
 
-        for action, obj, changes, person_id in audit:
-            person = SimpleNamespace(pk=person_id) if person_id else None
-            if obj._meta.app_label == "todos":
-                from core.tenancy import tenant_context
-
-                with tenant_context(org.pk, user.pk):
-                    record(org, user, action, obj, changes, person=person)
-            else:
-                record(org, user, action, obj, changes, person=person)
+        _protokollieren(org, user, out.audit)
         ChangeSet.objects.filter(pk=change_set.pk).update(reverted_by=ctx.set_id)
         if change_set.reverts:
             # Rückgängig des Rückgängig: das ursprüngliche Paket gilt wieder

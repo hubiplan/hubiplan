@@ -13,6 +13,10 @@ class TodosConfig(AppConfig):
         from . import uebernahme
 
         uebernahme.register()
+        from changes.undo import register_undo
+
+        # Protokoll der Rücknahme im Zeilenschutz der Einheit (Aufgaben sind zeilengeschützt)
+        register_undo("todos", protokoll_im_zeilenschutz=True)
         from documents import speicher
 
         speicher.register_usage("todos", "todos.TodoAttachment", kind="file")

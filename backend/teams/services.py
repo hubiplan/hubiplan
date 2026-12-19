@@ -12,6 +12,7 @@ import datetime
 from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_noop
 from rest_framework.exceptions import APIException, ValidationError
 
 from audit.log import diff, record, snapshot
@@ -70,85 +71,107 @@ NUMBER_FIELDS = {
 }
 
 
+# Eingaben der Mannschaft: je Feld eine Prüfung ``(org, roher Wert, Feld) -> Wert``.
+# Neue Felder bekommen hier eine Zeile; clean_team selbst kennt keine Felder.
+
+
+def _text(limit: int, *, pflicht: bool = False):
+    def pruefe(org, raw, key):
+        value = str(raw or "").strip()
+        if len(value) > limit:
+            raise ValidationError({key: _("Höchstens {n} Zeichen.").format(n=limit)})
+        if pflicht and not value:
+            raise ValidationError({key: _("Bitte eine Bezeichnung angeben.")})
+        return value
+
+    return pruefe
+
+
+def _auswahl(choices, default: str = ""):
+    def pruefe(org, raw, key):
+        value = str(raw or default)
+        if value not in choices:
+            raise ValidationError({key: _("Unbekannte Angabe.")})
+        return value
+
+    return pruefe
+
+
+def _zahl(low: int, high: int, default: int | None):
+    def pruefe(org, raw, key):
+        if raw in (None, ""):
+            if default is None:
+                return None
+            raw = default
+        try:
+            value = int(raw)
+        except (TypeError, ValueError):
+            raise ValidationError({key: _("Bitte eine Zahl angeben.")}) from None
+        if not low <= value <= high:
+            raise ValidationError(
+                {key: _("Bitte eine Zahl von {a} bis {b} angeben.").format(a=low, b=high)}
+            )
+        return value
+
+    return pruefe
+
+
+def _eintrag(model, meldung: str):
+    """Verweis auf eine Zeile der eigenen Einheit; leer ist erlaubt."""
+
+    def pruefe(org, raw, key):
+        if raw in (None, ""):
+            return None
+        row = model.objects.filter(organization=org, pk=raw if str(raw).isdigit() else 0).first()
+        if row is None:
+            raise ValidationError({key: _(meldung)})
+        return row
+
+    return pruefe
+
+
+def _ja_nein(org, raw, key):
+    return bool(raw)
+
+
+def _tag(org, raw, key):
+    return parse_day(raw, key)
+
+
+def _jahrgang(org, raw, key):
+    return _year(raw, key)
+
+
+def _heimspielort(org, raw, key):
+    return home_games.check_venue(org, raw)
+
+
+TEAM_REGELN = {
+    **{key: _text(limit, pflicht=key == "name") for key, limit in TEXT_FIELDS.items()},
+    "gender": _auswahl(Team.Gender.values),
+    "season_start": _tag,
+    "season_end": _tag,
+    "birth_year_from": _jahrgang,
+    "birth_year_to": _jahrgang,
+    "matches_public": _ja_nein,
+    "score_mode": _auswahl(Team.ScoreMode.values, Team.ScoreMode.AUTO),
+    "website": _ja_nein,
+    "player_vote": _ja_nein,
+    "feed_portal": _auswahl(Team.Portal.values, Team.Portal.AUTO),
+    **{key: _zahl(*grenzen) for key, grenzen in NUMBER_FIELDS.items()},
+    "pass_kind": _eintrag(QualificationType, gettext_noop("Unbekannte Qualifikation.")),
+    "home_venue": _heimspielort,
+    "department": _eintrag(Department, gettext_noop("Unbekannte Abteilung.")),
+}
+
+
 def clean_team(org, data, *, partial=False) -> dict:
-    out: dict = {}
-    for key, limit in TEXT_FIELDS.items():
-        if not partial or key in data:
-            value = str(data.get(key) or "").strip()
-            if len(value) > limit:
-                raise ValidationError({key: _("Höchstens {n} Zeichen.").format(n=limit)})
-            out[key] = value
-    if "name" in out and not out["name"]:
-        raise ValidationError({"name": _("Bitte eine Bezeichnung angeben.")})
-    if not partial or "gender" in data:
-        gender = str(data.get("gender") or "")
-        if gender not in Team.Gender.values:
-            raise ValidationError({"gender": _("Unbekannte Angabe.")})
-        out["gender"] = gender
-    for key in ("season_start", "season_end"):
-        if not partial or key in data:
-            out[key] = parse_day(data.get(key), key)
-    for key in ("birth_year_from", "birth_year_to"):
-        if not partial or key in data:
-            out[key] = _year(data.get(key), key)
-    if not partial or "matches_public" in data:
-        out["matches_public"] = bool(data.get("matches_public"))
-    if not partial or "score_mode" in data:
-        how = str(data.get("score_mode") or Team.ScoreMode.AUTO)
-        if how not in Team.ScoreMode.values:
-            raise ValidationError({"score_mode": _("Unbekannte Angabe.")})
-        out["score_mode"] = how
-    if not partial or "website" in data:
-        out["website"] = bool(data.get("website"))
-    if not partial or "player_vote" in data:
-        out["player_vote"] = bool(data.get("player_vote"))
-    if not partial or "feed_portal" in data:
-        portal = str(data.get("feed_portal") or Team.Portal.AUTO)
-        if portal not in Team.Portal.values:
-            raise ValidationError({"feed_portal": _("Unbekannte Angabe.")})
-        out["feed_portal"] = portal
-    for key, (low, high, default) in NUMBER_FIELDS.items():
-        if not partial or key in data:
-            raw = data.get(key)
-            if raw in (None, ""):
-                if default is None:
-                    out[key] = None
-                    continue
-                raw = default
-            try:
-                value = int(raw)
-            except (TypeError, ValueError):
-                raise ValidationError({key: _("Bitte eine Zahl angeben.")}) from None
-            if not low <= value <= high:
-                raise ValidationError(
-                    {key: _("Bitte eine Zahl von {a} bis {b} angeben.").format(a=low, b=high)}
-                )
-            out[key] = value
-    if not partial or "pass_kind" in data:
-        raw = data.get("pass_kind")
-        if raw in (None, ""):
-            out["pass_kind"] = None
-        else:
-            kind = QualificationType.objects.filter(
-                organization=org, pk=raw if str(raw).isdigit() else 0
-            ).first()
-            if kind is None:
-                raise ValidationError({"pass_kind": _("Unbekannte Qualifikation.")})
-            out["pass_kind"] = kind
-    if not partial or "home_venue" in data:
-        out["home_venue"] = home_games.check_venue(org, data.get("home_venue"))
-    if not partial or "department" in data:
-        raw = data.get("department")
-        if raw in (None, ""):
-            out["department"] = None
-        else:
-            dept = Department.objects.filter(
-                organization=org, pk=raw if str(raw).isdigit() else 0
-            ).first()
-            if dept is None:
-                raise ValidationError({"department": _("Unbekannte Abteilung.")})
-            out["department"] = dept
-    return out
+    """Geprüfte Werte der Mannschaft; ``partial``: nur die mitgeschickten Felder."""
+    return {
+        key: pruefe(org, data.get(key), key)
+        for key, pruefe in TEAM_REGELN.items()
+        if not partial or key in data
+    }
 
 
 def _check(team: Team) -> None:

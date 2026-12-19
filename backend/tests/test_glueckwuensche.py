@@ -18,8 +18,15 @@ from tests.vorrat.m12_events import JSON, cal, member_with_access  # noqa: F401
 from .factories import make_member
 
 pytestmark = pytest.mark.django_db
-# Ortszeit wie der Server: zwischen 0 und 1 Uhr MEZ wäre date.today() (UTC) noch gestern
-TODAY = timezone.localdate()
+
+
+def heute() -> datetime.date:
+    """Ortszeit wie der Server, erst beim Test berechnet.
+
+    Zwischen 0 und 1 Uhr MEZ wäre date.today() (UTC) noch gestern. Beim Laden der Datei
+    berechnet, lag „heute“ in Läufen über Mitternacht einen Tag hinter dem Server.
+    """
+    return timezone.localdate()
 
 
 def url(org) -> str:
@@ -27,7 +34,7 @@ def url(org) -> str:
 
 
 def born(days_from_now: int, age: int) -> datetime.date:
-    day = TODAY + datetime.timedelta(days=days_from_now)
+    day = heute() + datetime.timedelta(days=days_from_now)
     return day.replace(year=day.year - age)
 
 
@@ -68,8 +75,8 @@ def test_entwuerfe_vorschau_und_auswahl(cal, board_a, people, api):
     assert names == {("Anna Adler", 50), ("Clara Christ", 85), ("Dora Dachs", 60)}
     # Entwürfe nur für die nächsten 7 Tage: heute (Clara) und in drei Tagen (Anna)
     assert sorted((b["date"], b["count"], b["status"]) for b in data["batches"]) == [
-        (TODAY.isoformat(), 1, "draft"),
-        ((TODAY + datetime.timedelta(days=3)).isoformat(), 1, "draft"),
+        (heute().isoformat(), 1, "draft"),
+        ((heute() + datetime.timedelta(days=3)).isoformat(), 1, "draft"),
     ]
     circular = Circular.objects.get(pk=data["batches"][0]["circular"])
     assert circular.kind == Circular.Kind.GREETING
@@ -87,7 +94,7 @@ def test_entwuerfe_vorschau_und_auswahl(cal, board_a, people, api):
     )
     assert resp.status_code == 400
     # Brief an Clara ohne E-Mail lässt sich vorher drucken
-    clara = next(b for b in data["batches"] if b["date"] == TODAY.isoformat())
+    clara = next(b for b in data["batches"] if b["date"] == heute().isoformat())
     pdf = c.get(clara["letters_url"])
     assert pdf.status_code == 200 and pdf.content.startswith(b"%PDF")
 
@@ -104,15 +111,15 @@ def test_versand_am_tag_mit_alter(
         details.email = "clara@example.org"
         details.save()
     turn_on(c, cal["a"], send_hour=6)
-    services.prepare(cal["a"], TODAY)
-    noon = timezone.make_aware(datetime.datetime.combine(TODAY, datetime.time(12)))
+    services.prepare(cal["a"], heute())
+    noon = timezone.make_aware(datetime.datetime.combine(heute(), datetime.time(12)))
     with django_capture_on_commit_callbacks(execute=True):
         assert services.send_due(cal["a"], noon) == 1
     mails = [m for m in djmail.outbox if m.to == ["clara@example.org"]]
     assert len(mails) == 1
     assert "85. Geburtstag" in mails[0].body
     assert "Abmelden" not in mails[0].body  # keine Abmeldezeile wie bei Informationen
-    batch = GreetingBatch.objects.get(organization=cal["a"], date=TODAY)
+    batch = GreetingBatch.objects.get(organization=cal["a"], date=heute())
     assert batch.circular.status != Circular.Status.DRAFT
     # Ein zweiter Lauf schickt nichts doppelt
     with django_capture_on_commit_callbacks(execute=True):
@@ -122,10 +129,10 @@ def test_versand_am_tag_mit_alter(
 def test_freigabe_und_vor_der_uhrzeit_nichts_von_selbst(cal, board_a, people, api):
     c = api(board_a)
     turn_on(c, cal["a"], approval=True)
-    early = timezone.make_aware(datetime.datetime.combine(TODAY, datetime.time(23)))
+    early = timezone.make_aware(datetime.datetime.combine(heute(), datetime.time(23)))
     assert services.send_due(cal["a"], early) == 0
     turn_on(c, cal["a"], approval=False, send_hour=20)
-    morning = timezone.make_aware(datetime.datetime.combine(TODAY, datetime.time(7)))
+    morning = timezone.make_aware(datetime.datetime.combine(heute(), datetime.time(7)))
     assert services.send_due(cal["a"], morning) == 0
 
 
