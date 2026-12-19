@@ -146,6 +146,8 @@ export function useStandStore(
       setStorageFailed(true)
     } else if (valid()) {
       saveStandCache(api.key, 'local', local, lifetime.current)
+      // Ergebnis des Schreibens in den Gerätespeicher, erst im Effekt bekannt
+      // oxlint-disable-next-line react/set-state-in-effect
       setStorageFailed(false)
     }
   }, [api.key, local])

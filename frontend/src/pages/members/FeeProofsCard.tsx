@@ -29,7 +29,8 @@ export function FeeProofsCard({
   const [ending, setEnding] = useState<number | null>(null)
   const [endDate, setEndDate] = useState('')
   const [discount, setDiscount] = useState('')
-  const [from, setFrom] = useState(todayIso())
+  const [from, setFrom] = useState(todayIso)
+  const [endOfYear] = useState(() => `${new Date().getFullYear()}-12-31`)
 
   // Ohne eingerichtete Ermäßigung bleibt die Karte weg
   if (!discounts.data || discounts.data.length === 0) return null
@@ -70,8 +71,6 @@ export function FeeProofsCard({
     )
     if (ok) setDiscount('')
   }
-
-  const endOfYear = `${new Date().getFullYear()}-12-31`
 
   return (
     <div className="card card-wide">

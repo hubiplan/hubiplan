@@ -153,10 +153,7 @@ function AddMember({
   const [problem, setProblem] = useState('')
 
   useEffect(() => {
-    if (term.trim().length < 2) {
-      setFound([])
-      return
-    }
+    if (term.trim().length < 2) return
     let current = true
     const timer = window.setTimeout(() => {
       actions
@@ -202,7 +199,7 @@ function AddMember({
           ))}
         </SelectField>
       </div>
-      {found.length > 0 && (
+      {term.trim().length >= 2 && found.length > 0 && (
         <ul className="plain-list">
           {found.map((c) => (
             <li key={c.membership}>

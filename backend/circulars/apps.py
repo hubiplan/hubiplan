@@ -15,6 +15,9 @@ class CircularsConfig(AppConfig):
         auskunft.register()
         loeschung.register()
         open_tasks.register()
+        from . import uebernahme
+
+        uebernahme.register()
         from outbox import rate
 
         from .services import pending_recipients

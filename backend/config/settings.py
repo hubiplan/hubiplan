@@ -300,7 +300,12 @@ REST_FRAMEWORK = {
     # als Wahl der Ausgabe lesen und ohne passenden Renderer mit 404 antworten.
     "URL_FORMAT_OVERRIDE": None,
     "DEFAULT_SCHEMA_CLASS": "core.schema.AutoSchema",
+    # Grundbegrenzung für Anfragen ohne Anmeldung (core/grundbegrenzung.py); engere Grenzen
+    # einzelner Schritte bleiben, wo sie sind.
+    "DEFAULT_THROTTLE_CLASSES": ["core.grundbegrenzung.OffeneAnfragen"],
 }
+# Anfragen ohne Anmeldung je Adresse und Minute; 0 schaltet die Grundbegrenzung ab.
+OFFENE_ANFRAGEN_JE_MINUTE = int(os.environ.get("OFFENE_ANFRAGEN_JE_MINUTE", "600"))
 SPECTACULAR_SETTINGS = {
     "TITLE": "HUBIplan API",
     "DESCRIPTION": (

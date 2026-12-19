@@ -16,6 +16,9 @@ class WebsiteConfig(AppConfig):
         loeschung.register()
         open_tasks.register()
         termin.register()
+        from . import uebernahme
+
+        uebernahme.register()
         from organizations import facts
 
         facts.register("website.domain_taken", _domain_taken)

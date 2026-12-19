@@ -1,7 +1,7 @@
 // Ergebnis eines Spiels (Stufe 4): Anzeige für alle, Eintragen für Trainer und Verwaltung. Die
 // Art kommt von der Mannschaft: Tore oder Punkte (mit Torschützen aus dem Kader), Sätze (je Satz
 // eigene und gegnerische Punkte) oder nur der Endstand. Der Server rechnet die Satzzahl selbst.
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type { Match, ResultInput } from '../../api/teams.ts'
 import { confirmDialog } from '../../components/dialog.ts'
 import { t } from '../../i18n/index.ts'
@@ -47,7 +47,8 @@ export function MatchResult({
   manage: boolean
   onSave: (data: ResultInput) => Promise<void>
 }) {
-  const started = new Date(match.starts_at).getTime() <= Date.now() + 60 * 60 * 1000
+  const [now] = useState(() => Date.now())
+  const started = new Date(match.starts_at).getTime() <= now + 60 * 60 * 1000
   const canEnter = manage && started && match.status !== 'cancelled'
   const [editing, setEditing] = useState(false)
   if (!match.result && !canEnter) return null
@@ -126,7 +127,12 @@ function ResultForm({
   const [note, setNote] = useState(match.result?.note ?? '')
   const [scorers, setScorers] = useState<Record<number, string>>(() => scorersOf(match))
   const [busy, setBusy] = useState(false)
-  useEffect(() => setScorers(scorersOf(match)), [match])
+  // Neuer Spielstand von außen: Torschützen beim Rendern nachziehen
+  const [seen, setSeen] = useState(match)
+  if (seen !== match) {
+    setSeen(match)
+    setScorers(scorersOf(match))
+  }
   const players = match.replies.filter((r) => r.role === 'player')
 
   async function submit() {

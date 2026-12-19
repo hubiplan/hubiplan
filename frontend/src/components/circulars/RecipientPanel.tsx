@@ -252,10 +252,7 @@ export function RecipientPanel({
   }, [circularId, version])
 
   useEffect(() => {
-    if (query.trim().length < 2) {
-      setHits([])
-      return
-    }
+    if (query.trim().length < 2) return
     let alive = true
     const timer = setTimeout(() => {
       circularApi
@@ -297,7 +294,7 @@ export function RecipientPanel({
       )
     : items
   const shown = showAll ? matching : matching.slice(0, RECIPIENTS_SHOWN)
-  const year = new Date().getFullYear()
+  const [year] = useState(() => new Date().getFullYear())
 
   return (
     <div className="card card-wide">
@@ -538,7 +535,7 @@ export function RecipientPanel({
                   onChange={(e) => setQuery(e.target.value)}
                 />
               </label>
-              {hits.length > 0 && (
+              {query.trim().length >= 2 && hits.length > 0 && (
                 <ul className="chips">
                   {hits.map((h) => {
                     const already = items.some((c) => c.key === h.key && !c.excluded)

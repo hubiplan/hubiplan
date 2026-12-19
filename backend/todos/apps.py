@@ -10,6 +10,9 @@ class TodosConfig(AppConfig):
         from . import datenschutz
 
         datenschutz.register()
+        from . import uebernahme
+
+        uebernahme.register()
         from documents import speicher
 
         speicher.register_usage("todos", "todos.TodoAttachment", kind="file")

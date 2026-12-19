@@ -19,8 +19,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext
 
-from circulars import inbound
-from circulars.models import LOCAL_PART_MAX
+from core import uebernahme
 from core.filecheck import sniff
 from documents.models import Folder
 from events.models import CalendarPublication
@@ -1030,44 +1029,6 @@ def _binary(value) -> bytes:
         return b""
 
 
-def _is_jpeg(content) -> bool:
-
-    return bool(content) and sniff(bytes(content)) == "image/jpeg"
-
-
-def fix_mailing_list(obj) -> None:
-    """Adressen von Verteilern sind auf der ganzen Instanz eindeutig. Ist eine am Ziel schon
-    vergeben oder ungültig, bekommt der Verteiler eine freie und bleibt aus, bis jemand
-    die Adresse geprüft hat."""
-    from rest_framework import serializers
-
-    def free(value) -> str | None:
-        try:
-            return inbound.clean_local_part(value) if isinstance(value, str) else None
-        except serializers.ValidationError:
-            return None
-
-    wanted = free(obj.local_part)
-    if wanted is None:
-        base = inbound.plain_local(obj.local_part if isinstance(obj.local_part, str) else "")
-        if not inbound.LOCAL_RE.match(base) or ".." in base or base in inbound.RESERVED:
-            base = "verteiler"
-        base = base[: LOCAL_PART_MAX - 4].rstrip("._-") or "verteiler"
-        wanted = next((c for n in range(2, 1000) if (c := free(f"{base}-{n}"))), None)
-        if wanted is None:
-            raise ValidationError(
-                gettext("Für den Verteiler „{name}“ ist keine Adresse frei.").format(name=obj.name)
-            )
-        obj.is_active = False
-    obj.local_part = wanted
-    aliases = []
-    for value in obj.aliases if isinstance(obj.aliases, list) else []:
-        local = free(value)
-        if local and local != wanted and local not in aliases:
-            aliases.append(local)
-    obj.aliases = aliases[: inbound.MAX_ALIASES]
-
-
 def _menu_key(ids: IdMap):
     """Menüpunkte verweisen mit ``dignity:<Nummer>`` auf Würden und mit
     ``membertype:<Nummer>`` auf Mitgliedsarten: neue Nummern, sonst None."""
@@ -1547,26 +1508,8 @@ def load_tables(
         fields = row_fields(model)
         keep_dates = KEEP_DATES.get(name, ())
         drop_key = DROP_IF_MISSING.get(name)
-        if name == "website.galleryalbum":
-            # Oberalben zuerst, damit Unteralben ihr Oberalbum finden
-            rows = sorted(rows, key=lambda r: isinstance(r, dict) and r.get("parent") is not None)
-        if name == "places.place":
-            # Gebäude vor ihren Räumen (Verweis auf die eigene Tabelle)
-            rows = sorted(rows, key=lambda r: isinstance(r, dict) and r.get("parent") is not None)
-        if name == "meetings.attendance":
-            # Vertretene nach ihren Vertretern (Verweis auf die eigene Tabelle)
-            rows = sorted(
-                rows, key=lambda r: isinstance(r, dict) and r.get("represented_by") is not None
-            )
-        if name == "materials.materialitem":
-            # Infrastruktur vor Material, Gebäude vor ihren Bereichen (Verweise auf sich selbst)
-            rows = sorted(
-                rows,
-                key=lambda r: (
-                    isinstance(r, dict) and r.get("kind", "material") != "facility",
-                    isinstance(r, dict) and r.get("location_kind") == "facility",
-                ),
-            )
+        # Verweise auf die eigene Tabelle: der Bereich nennt die Reihenfolge
+        rows = uebernahme.ordnen(name, rows)
         for row in rows:
             if drop_key:
                 field = model._meta.get_field(drop_key)
@@ -1599,37 +1542,11 @@ def load_tables(
                 setattr(obj, field_name, make())
             fix_website_keys(name, obj, ids)
             fix_json_ids(name, obj, ids)
-            if name == "circulars.mailinglist":
-                fix_mailing_list(obj)
-            if name == "competitions.photosample" and not _is_jpeg(obj.image):
-                continue  # kein Bild: Ausschnitt fällt weg
-            if name.startswith("materials."):
-                if name == "materials.materialitem":
-                    if obj.location_kind == "member" and not obj.member_id:
-                        obj.location_kind = "unknown"
-                    if obj.location_kind != "member":
-                        obj.member_id = None
-                    if obj.location_kind == "facility" and not obj.facility_id:
-                        obj.location_kind = "unknown"
-                    if obj.location_kind != "facility":
-                        obj.facility_id = None
-                elif not getattr(obj, "item_id", None):
-                    continue
             if hasattr(obj, "created_by_id") and user is not None:
                 obj.created_by_id = user.pk
-            if name == "todos.todo":
-                # Übernahme erhält Inhalt, aber keine Freigaben der Quelle.
-                obj.owner_id = user.pk if user is not None else None
-                obj.shared = False
-                if obj.local_note:
-                    obj.description = (
-                        f"{obj.description}\n\n{gettext('Lokale Notiz')}:\n{obj.local_note}".strip()
-                    )
-                    obj.local_note = ""
-            if name == "todos.todoseries":
-                obj.owner_id = user.pk if user is not None else None
-                obj.active = False
-                obj.kind = "sequence"
+            # Besonderheiten des Bereichs (<bereich>/uebernahme.py); False: Zeile entfällt
+            if not uebernahme.nachbearbeiten(name, obj, user):
+                continue
             for field_name, path in pending_files:
                 content = files.read(path)
                 if content is not None:
@@ -1657,13 +1574,7 @@ def load_tables(
                 model.objects.filter(pk=obj.pk).update(**dates)
             ids.set(name, row.get("id"), obj.pk)
             count += 1
-    if (tables or {}).get("bookings.booking"):
-        from bookings.models import Booking
-        from bookings.services import rebuild
-
-        # Belegungen werden nicht übertragen, sondern neu ausgerechnet
-        for booking in Booking.objects.filter(
-            pk__in=ids.maps.get("bookings.booking", {}).values()
-        ).select_related("item"):
-            rebuild(booking, strict=False)
+    for name, rows in (tables or {}).items():
+        if rows:
+            uebernahme.danach(name, ids.maps.get(name, {}).values())
     return count

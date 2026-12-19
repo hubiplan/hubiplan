@@ -12,3 +12,6 @@ class PlacesConfig(AppConfig):
         from . import setup
 
         setup_status.register("places", setup.points)
+        from . import uebernahme
+
+        uebernahme.register()

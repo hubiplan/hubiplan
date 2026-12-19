@@ -1,6 +1,6 @@
 // Webseite › Internetadresse: Server, von denen ein KI-Assistent Bilder per Adresse holen darf
 // (KI-Schnittstelle W3, docs/mcp.md). Leer = keine; gespeichert wird beim Verlassen des Felds.
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Field } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
 
@@ -17,7 +17,12 @@ export function ImageHosts({
 }) {
   const joined = value.join(', ')
   const [text, setText] = useState(joined)
-  useEffect(() => setText(joined), [joined])
+  // Neuer Wert von außen: Text beim Rendern nachziehen statt in einem Effekt
+  const [seen, setSeen] = useState(joined)
+  if (seen !== joined) {
+    setSeen(joined)
+    setText(joined)
+  }
 
   function commit() {
     const next = text

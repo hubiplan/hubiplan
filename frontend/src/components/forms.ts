@@ -45,6 +45,8 @@ export function useLoad<T>(loader: () => Promise<T>, deps: unknown[]) {
   const reload = run
 
   useEffect(() => {
+    // Laden ist das äußere System; „lädt“ wird beim Start der Abfrage gesetzt
+    // oxlint-disable-next-line react/set-state-in-effect
     void run()
     return () => {
       // Gewollt: Zähler beim Wechsel erhöhen, damit Antworten danach verworfen werden
@@ -83,6 +85,8 @@ export function useQueryLoad<T>(loader: () => Promise<T>, deps: unknown[], enabl
     }
   }, [enabled, key, load])
   useEffect(() => {
+    // Laden ist das äußere System; „lädt“ wird beim Start der Abfrage gesetzt
+    // oxlint-disable-next-line react/set-state-in-effect
     void run()
     return () => {
       // oxlint-disable-next-line react-hooks/exhaustive-deps
@@ -292,6 +296,8 @@ export function useAutoSave<T extends object>(
     if (!enabled) return
     if (Object.keys(changes()).length === 0) return
     // Nach einem Fehler bleibt die Meldung stehen, bis neu gespeichert wird
+    // Anzeige „wird gespeichert“ gehört zum Zeitgeber, den dieser Effekt startet
+    // oxlint-disable-next-line react/set-state-in-effect
     setState((s) => (s === 'error' ? s : 'pending'))
     if (timer.current) clearTimeout(timer.current)
     timer.current = setTimeout(() => void flush(), delay)

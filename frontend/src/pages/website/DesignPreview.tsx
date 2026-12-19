@@ -363,6 +363,8 @@ export function PreviewFrame({
     if (!base) return
     if (isConnected(website)) {
       const ziel = focus?.target === 'unterseite' || focus?.target === 'termine' ? focus.target : ''
+      // Verbindung zur Vorschau der Webseite ist das äußere System
+      // oxlint-disable-next-line react/set-state-in-effect
       post(`${base}vorschau/design/`, ziel ? { ziel } : {})
     } else void connect()
     // nur beim Öffnen der Seite
@@ -384,10 +386,12 @@ export function PreviewFrame({
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [stamp])
 
-  // Handymenü verstellt: gleich die Handyansicht zeigen
-  useEffect(() => {
+  // Handymenü verstellt (auch beim Öffnen): gleich die Handyansicht zeigen
+  const [seenFocus, setSeenFocus] = useState<typeof focus | null>(null)
+  if (seenFocus !== focus) {
+    setSeenFocus(focus)
     if (focus?.device === 'phone') setDevice('phone')
-  }, [focus])
+  }
 
   useLayoutEffect(() => {
     const el = pane.current

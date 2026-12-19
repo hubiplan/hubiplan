@@ -15,6 +15,9 @@ class MeetingsConfig(AppConfig):
         auskunft.register()
         open_tasks.register()
         termin.register()
+        from . import uebernahme
+
+        uebernahme.register()
         from django.db.models.signals import post_save
 
         from .signals import circular_saved
