@@ -340,6 +340,11 @@ Verwaltungsrechte hat, sieht in der App den Reiter „Verwaltung“.
   der App freigeschaltet, ab 3 Fehlversuchen beim Freischalten in einer Stunde (dann auch Alarm an
   den Betreiber).
 - `GET /api/app/v1/admin/u/<Einheit>/tasks/`: offene Aufgaben wie auf der Startseite.
+- `GET /api/app/v1/admin/u/<Einheit>/today/`: Anlasskarten oben in „Zu tun“ (höchstens 3): Termine
+  der Einheit, die heute noch laufen oder beginnen (`event_id`, `original_start` bei Serien,
+  `starts_at`, `ends_at`, `all_day`, `running`) mit den erlaubten Schritten: `meeting_id`
+  (Versammlung leiten, `kind` `meeting`), `checkin` (Einlass bei Anmeldung) und `till` (Kasse:
+  Kassenbuch bearbeiten und Anmeldung oder öffentlicher Termin). Ohne Terminrechte leer.
 - Mein Konto › App & andere Instanzen › App auf dem Telefon zeigt „Verwaltung freigeschaltet bis …“ mit
   „Verwaltung sperren“ (`DELETE /api/app/v1/devices/<id>/admin/`); das Gerät bleibt angemeldet.
 

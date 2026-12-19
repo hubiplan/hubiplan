@@ -26,7 +26,7 @@ from members.open_tasks import member_tasks
 from portal.open_tasks import request_tasks
 from todos.open_tasks import todo_tasks
 
-from . import browser_unlock
+from . import anlaesse, browser_unlock
 from .admin_api import (
     UNLOCK_LIMIT,
     AdminScopedMixin,
@@ -214,3 +214,11 @@ class AdminTasksView(AdminScopedMixin, APIView):
         items += todo_tasks(request.user, org, perms)
         items.sort(key=lambda item: not item.get("highlight", False))
         return Response({"items": items})
+
+
+class AdminTodayView(AdminScopedMixin, APIView):
+    """Anlasskarten oben in „Zu tun“: was heute ansteht und welcher Schritt dazu erlaubt ist."""
+
+    @extend_schema(responses=dict)
+    def get(self, request, org_id: int):
+        return Response({"items": anlaesse.heute(request.user, self.org, self.org_permissions)})

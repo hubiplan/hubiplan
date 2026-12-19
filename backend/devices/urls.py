@@ -47,6 +47,11 @@ urlpatterns = [
         admin_api_views.AdminTasksView.as_view(),
         name="app-admin-tasks",
     ),
+    path(
+        "admin/u/<int:org_id>/today/",
+        admin_api_views.AdminTodayView.as_view(),
+        name="app-admin-today",
+    ),
     # Kacheln der Startseite als Übersicht in der App (gleiche Antwort wie im Browser)
     path(
         "admin/u/<int:org_id>/home-tiles/",
