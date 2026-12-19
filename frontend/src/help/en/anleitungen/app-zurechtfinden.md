@@ -36,6 +36,8 @@ Only items your club has switched on appear. The app opens invoices and minutes 
 
 The first administration tab, “My work”, shows “Check card” and “New” at the top (receipt, booking, event or task, depending on your rights), then “To do” with a count (data changes, photos and events waiting for you) and the areas you have rights for, in the areas of the main menu in the browser, such as “Planning”, “Club life”, “Finances” and “Settings”. With many areas, “Find a section” narrows the list. The arrow at the top left or the Back button takes you back to this overview.
 
+At events, “till mode” helps: in the administration “Receipt” and “Admission” views it switches to full screen without the tab bar and keeps the screen on. After each receipt, “Done” starts the next one right away; “End till mode” at the top ends it with one tap. After 5 minutes without use the administration locks as usual, and till mode ends.
+
 Forms you have started are protected: Back or switching tabs asks before an entry is lost. You pick date and time with the device's own pickers.
 
 With the matching rights you also find “Membership applications” (review, approve, accept or reject), “Approve bookings” (confirm or reject open requests for the clubhouse, range or equipment) and “Run meeting”: record attendance, scan membership cards at the entrance, open check-in via the app and show the changing QR code on the phone or tablet, create, start and close votes and apply the result. Preparing, inviting and the minutes stay in the browser.
