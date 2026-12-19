@@ -26,11 +26,13 @@ At the bottom (on a tablet, on the left) everyone has the same five tabs: “Hom
 
 At the top of “Home”, “Search the app” finds areas of the app from two characters on, also by keywords such as “minutes” for meetings or “fee” for invoices, plus events and messages already on the device. On a phone, events and messages open as a sheet over the list; swipe down or press Back to close it.
 
+You can put two widgets on your phone's home screen: “Next event” shows your next event, and while a reply is still open you accept or decline right there (on an iPhone the app asks once more first). “Card” opens your membership card with one tap; the widget shows neither your name nor your number.
+
 “Club” shows under “Taking part” your tasks with volunteer duties, training with punch cards, teams with matches, acceptances and declines, competitions, absence, bookings and sheet music, and below it “Meetings and documents” (meetings with agenda, motions and minutes). “Me” shows your membership card at the top (also offline; tap it to show it large), then “Money” (invoices, direct debit mandate, fee proofs, orders, expenses, tab) and “My data” (address, phone, photo, cancellation). You pay open invoices online there if your club offers it.
 
 At an event you offer a ride or ride along under “Car pools”.
 
-Only items your club has switched on appear. The app opens invoices and minutes only online and does not store them. Long-press the app icon and “Show ID card” opens your card directly. Open “My account” with the icon at the top right; under “Appearance” you choose whether the app is light, dark or follows the device. The Back button takes you from sheet music and tasks to “Club” and from any other tab to “Home”; only there does it close the app.
+Only items your club has switched on appear. The app opens invoices and minutes only online and does not store them. Long-press the app icon and “Show ID card” opens your card directly. Open “My account” with the icon at the top right; under “Appearance” you choose whether the app is light, dark or follows the device, and “Large view” makes text and buttons larger, on top of the device's text size. The Back button takes you from sheet music and tasks to “Club” and from any other tab to “Home”; only there does it close the app.
 
 The first administration tab, “My work”, shows “Check card” and “New” at the top (receipt, booking, event or task, depending on your rights), then “To do” with a count (data changes, photos and events waiting for you) and the areas you have rights for, in the areas of the main menu in the browser, such as “Planning”, “Club life”, “Finances” and “Settings”. With many areas, “Find a section” narrows the list. The arrow at the top left or the Back button takes you back to this overview.
 
