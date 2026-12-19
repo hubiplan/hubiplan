@@ -6,6 +6,104 @@ Deutsch: [CHANGELOG.md](CHANGELOG.md).
 
 <!-- Neue Versionen hier einfügen (scripts/release.sh) -->
 
+## 2026.12.0 (2026-12-20)
+
+The third release sums up almost four weeks of development since 2026.11.1 (226 pull requests).
+The main changes are listed here by area; every single change is described in its pull request on
+GitHub.
+
+### New
+
+- **Teams and matches:** teams per season with squad, coaches and season change; matches with
+  availability replies (parents answer for their children), traffic light, selection and line-up;
+  fixtures from the association via calendar link, including postponements and cancellations;
+  results suited to the sport with season statistics, "player of the match" and date polls; home
+  matches book the hall or pitch automatically. New website sections show teams and the weekend's
+  matches.
+- **Training and courses:** training groups and courses for a whole season, attendance per course
+  day, coach hours with pay, tax allowance and collective payout of allowances; prospects and trial
+  training with reminder and invitation to the online application.
+- **New modules:** punch cards, consumption account (tally sheet billed by invoice), car pools,
+  grants and funding with proof of use.
+- **Money online and at the bank:** members and guests pay invoices, participation fees and tickets
+  online (Mollie, Stripe or PayPal, money goes straight to the club); donations through the
+  website. Direct debits (including B2B), bulk and instant transfers go to the bank via FinTS with
+  TAN, with payee name check. PayPal accounts can be kept like a bank account.
+- **Bookkeeping:** receipt recognition from photo or PDF on your own server, invoices without a
+  booking in the invoice inbox, balance sheet and profit and loss statement, SKR 42/49 accounts for
+  the DATEV export, VAT advance return as a file for Mein ELSTER, splitting costs among members.
+  HUBIplan can also be set up as a plain cash book.
+- **Members:** membership report to the state sports federation (DOSB interface), instant booking in
+  the members' area, public club search, read receipts for circulars.
+- **Data protection:** automatically generated data protection concept with measures, deletion
+  concept, rights per role and approval with two-factor sign-in; confidentiality commitment; for
+  operators a processor record and a data processing agreement template.
+- **Menu and website:** arrange the menu yourself (Settings › Menu), also for the apps; website
+  sections with a look from a gallery, side by side, with anchors, sidebar and table of contents,
+  your own designs to share and a festival-time design; own posts under "News", name format per
+  area, likes and comments from Instagram and Facebook.
+- **Music:** performance types, uniforms with checklist, multi-day festivals with a contract and a
+  fixed instrument list per unit.
+- **Apps:** connection for accounts with a single role, phone notices for new tasks, today's events
+  at the top of "To do" with the matching step (run meeting, admission, till).
+
+### Improved
+
+- **Menu reorganised:** own areas for website, sub-units, training and matches, equipment and
+  divisions; "Club" is now "Settings" with every setting directly in the menu. Modules are grouped
+  the same way under Settings › Modules and Platform › Modules; switched-off modules also disappear
+  from the website and apps.
+- **Simultaneous editing:** if two people save the same entry, the second no longer silently
+  overwrites the first; HUBIplan reports the change instead. This applies to almost all areas.
+- **Calmer and clearer:** editing opens right at the entry, form fields line up, messages name the
+  missing field, menu items without two-factor sign-in stay visible as "paused", HUBIplan uses the
+  informal "du" throughout, and on large screens the interface is centred and uses the width.
+- **Faster:** the administration starts faster, especially on phones, and large cash books, letter
+  templates and tasks open more quickly.
+- **Help:** new guides and learning aids for all new modules and the new areas of the apps;
+  screenshots with made-up sample data.
+
+### Fixed
+
+- Table headers no longer hide rows, pages with menu or task changes in the log no longer crash,
+  the recipient list of circulars loads quickly again, and reloading no longer flashes other colours.
+- Shortly after midnight, reserves, the ELSTER file and messages show the correct day.
+- Nextcloud: signing out also takes effect in HUBIplan, and account sync gives the reason for
+  deactivated accounts.
+- Generated privacy notices name the person or company from Platform › Imprint as operator. Please
+  regenerate and publish the texts.
+- Postponed or cancelled matches and events send reminders again and handle registrations
+  correctly.
+
+### Security
+
+- Results of several security reviews: email on sign-in from a new device, passwords with Argon2id,
+  `security.txt`, honeypot data for operators, fresh confirmation for important account changes,
+  stricter rights for contact persons and organisations, encrypted personal data in change requests
+  and direct debit files, protection against very many requests.
+- Cash book and minutes: closed years, locked entries and approved minutes are also protected
+  against changes in the database; minutes and one's own shooting record entries are confirmed by a
+  second person (four-eyes principle).
+- Post-quantum methods for exchange between connected instances and for the apps' device keys;
+  HTTPS certificates with RSA 4096; Django 5.2.20.
+- Short messages from the app now require unlocked administration; please update the app.
+- The database, web server and backup now run with updated packages that close known security vulnerabilities.
+
+### For operators
+
+- **Existing links between HUBIplan instances must be set up again** (post-quantum methods).
+- Platform administrators see the changes of all new releases before a self-update, can skip the
+  backup beforehand and can go back to the previous version for seven days.
+- Deployments check pending migrations, health and unencrypted legacy data. restic error mails go to
+  the configured address.
+- Receipt recognition brings Tesseract in the backend image. New and optional in `.env`:
+  `OFFENE_ANFRAGEN_JE_MINUTE`. The bank list for FinTS is uploaded under Platform › Settings.
+- The Caddy web server is now rebuilt with a fixed Go version during deployment. The first time this takes about two
+  minutes longer, and the server needs access to proxy.golang.org and sum.golang.org.
+
+Database migrations: 124
+
+
 ## 2026.11.1 (2026-11-22)
 
 The second release sums up almost three weeks of development since 2026.11.0 (562 pull requests).
