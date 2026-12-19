@@ -6,6 +6,109 @@ English: [CHANGELOG.en.md](CHANGELOG.en.md).
 
 <!-- Neue Versionen hier einfügen (scripts/release.sh) -->
 
+## 2026.12.0 (2026-12-19)
+
+Das dritte Release fasst knapp vier Wochen Entwicklung seit 2026.11.1 zusammen (224 Pull Requests).
+Die wichtigsten Änderungen stehen hier nach Bereichen; jede einzelne Änderung ist im zugehörigen
+Pull Request auf GitHub beschrieben.
+
+### Neu
+
+- **Mannschaften und Spielbetrieb:** Mannschaften je Saison mit Kader, Trainern und Saisonwechsel;
+  Spiele mit Zu- und Absagen (Eltern antworten für ihre Kinder), Ampel, Nominierung und Aufstellung;
+  Spielplan vom Verband per Kalenderlink mit Verlegungen und Absagen; Ergebnisse passend zur
+  Sportart mit Saisonstatistik, „Spieler des Spiels“ und Terminabfragen; Heimspiele buchen Halle
+  oder Platz von selbst. Neue Webseiten-Abschnitte zeigen Mannschaften und die Spiele am Wochenende.
+- **Training und Kurse:** Trainingsgruppen und Kurse über eine ganze Saison, Anwesenheit je Kurstag,
+  Übungsleiterstunden mit Vergütung, Freibetrag und gesammelter Auszahlung der Pauschalen;
+  Interessenten und Probetraining mit Erinnerung und Einladung zum Online-Antrag.
+- **Neue Module:** Punktekarten, Verzehrkonto (Strichliste mit Abrechnung per Rechnung),
+  Fahrgemeinschaften, Zuschüsse und Fördermittel mit Verwendungsnachweis.
+- **Geld online und bei der Bank:** Mitglieder und Gäste bezahlen Rechnungen, Teilnahmegebühren und
+  Eintrittskarten online (Mollie, Stripe oder PayPal, das Geld geht direkt an den Verein); Spenden
+  über die Webseite. Lastschriften (auch Firmenlastschrift), Sammelüberweisungen und
+  Echtzeitüberweisungen gehen per FinTS mit TAN direkt an die Bank, mit Prüfung der
+  Empfängernamen. PayPal-Konten lassen sich wie ein Bankkonto führen.
+- **Buchhaltung:** Belegerkennung aus Foto oder PDF auf dem eigenen Server, Rechnungen ohne Buchung
+  im Rechnungseingang, Bilanz und Gewinn- und Verlustrechnung, Sachkonten nach SKR 42/49 für den
+  DATEV-Export, Umsatzsteuer-Voranmeldung als Datei für Mein ELSTER, Kosten auf Mitglieder aufteilen.
+  HUBIplan lässt sich auch als reines Kassenbuch einrichten.
+- **Mitglieder:** Bestandsmeldung an den Landessportbund (DOSB-Schnittstelle), Belegung zum
+  sofortigen Buchen im Mitgliederbereich, öffentliche Vereinssuche, Lesebestätigung für
+  Rundschreiben.
+- **Datenschutz:** automatisch erzeugtes Datenschutzkonzept mit Maßnahmen, Löschkonzept, Rechten je
+  Rolle und Freigabe mit Zwei-Faktor-Anmeldung; Verpflichtung auf Vertraulichkeit; für Betreiber
+  Verzeichnis als Auftragsverarbeiter und Vertragsmuster.
+- **Menü und Webseite:** Menü selbst anordnen (Einstellungen › Menü), auch für die Apps;
+  Webseiten-Abschnitte mit Aussehen aus einer Galerie, nebeneinander, mit Sprungmarken,
+  Randspalte und Inhaltsverzeichnis, eigene Designs zum Weitergeben und eine Festzeit-Gestaltung;
+  eigene Beiträge unter „Aktuelles“, Namensform je Bereich, Likes und Kommentare von Instagram
+  und Facebook.
+- **Musik:** Auftrittsarten, Uniformen mit Checkliste, mehrtägige Feste mit Vertrag und eine feste
+  Instrumentenliste je Einheit.
+- **Apps:** Verbindung auch für Konten mit nur einer Rolle, Hinweise aufs Telefon bei neuen Aufgaben,
+  die heutigen Termine oben in „Zu tun“ mit passendem Schritt (Versammlung leiten, Einlass, Kasse).
+
+### Verbessert
+
+- **Menü neu gegliedert:** eigene Bereiche für Webseite, Untereinheiten, Übungs- und Spielbetrieb,
+  Ausstattung und Sparten; „Verein“ heißt jetzt „Einstellungen“ mit allen Einstellungen direkt im
+  Menü. Module sind unter Einstellungen › Module und Plattform › Module genauso gruppiert;
+  ausgeschaltete Module verschwinden auch aus Webseite und Apps.
+- **Gleichzeitiges Bearbeiten:** Speichern zwei Personen denselben Eintrag, überschreibt die zweite
+  nicht mehr unbemerkt die erste, sondern HUBIplan meldet die Änderung. Das gilt für fast alle
+  Bereiche.
+- **Ruhiger und klarer:** Bearbeiten öffnet direkt am Eintrag, Formulare stehen bündig, Meldungen
+  nennen das fehlende Feld, Menüpunkte ohne Zwei-Faktor-Anmeldung bleiben mit „ruht“ sichtbar,
+  HUBIplan spricht überall mit „du“, und auf großen Bildschirmen steht die Oberfläche mittig und
+  nutzt die Breite.
+- **Schneller:** Die Verwaltung startet schneller, vor allem am Handy, und große Kassenbücher,
+  Briefvorlagen und Aufgaben öffnen zügiger.
+- **Hilfe:** neue Anleitungen und Lernhilfen für alle neuen Module und die neuen Bereiche der Apps;
+  Bilder mit erfundenen Beispieldaten.
+
+### Behoben
+
+- Tabellenköpfe verdecken keine Zeilen mehr, Seiten mit Menü- oder Aufgabenänderungen im Protokoll
+  stürzen nicht mehr ab, die Empfängerliste von Rundschreiben lädt wieder schnell, und beim
+  Neuladen blitzen keine fremden Farben mehr auf.
+- Kurz nach Mitternacht zeigen Rücklagen, ELSTER-Datei und Nachrichten den richtigen Tag.
+- Nextcloud: Abmelden wirkt auch in HUBIplan, und der Kontenabgleich nennt den Grund für
+  deaktivierte Konten.
+- Die erzeugten Datenschutzhinweise nennen als Betreiber die Person oder Firma aus
+  Plattform › Impressum. Texte bitte neu erzeugen und veröffentlichen.
+- Verlegte oder abgesagte Spiele und Termine schicken Erinnerungen neu und behandeln Anmeldungen
+  richtig.
+
+### Sicherheit
+
+- Ergebnisse mehrerer Sicherheitsprüfungen: Mail bei Anmeldung auf einem neuen Gerät, Passwörter
+  mit Argon2id, `security.txt`, Köderdaten für Betreiber, frische Bestätigung bei wichtigen
+  Kontoänderungen, strengere Rechte für Ansprechpartner und Organisationen, verschlüsselte
+  persönliche Angaben in Meldungen und Lastschriftdateien, Schutz gegen sehr viele Anfragen.
+- Kasse und Protokolle: abgeschlossene Jahre, Festschreibung und freigegebene Protokolle sind auch
+  in der Datenbank gegen Änderungen geschützt; Protokolle und eigene Schießbuch-Einträge bestätigt
+  eine zweite Person (Vier-Augen-Prinzip).
+- Post-Quanten-Verfahren für den Austausch zwischen verbundenen Instanzen und für die Geräteschlüssel
+  der Apps; HTTPS-Zertifikate mit RSA 4096; Django 5.2.20.
+- Kurzmitteilungen aus der App gehen nur noch mit entsperrter Verwaltung; dafür die App
+  aktualisieren.
+
+### Für Betreiber
+
+- **Bestehende Kopplungen zwischen HUBIplan-Instanzen müssen neu eingerichtet werden**
+  (Post-Quanten-Verfahren).
+- Plattformverwalter sehen vor dem Selbstupdate die Änderungen aller neuen Releases, können die
+  Sicherung vorher abwählen und sieben Tage lang zur vorigen Version zurück.
+- Beim Ausrollen prüft HUBIplan offene Migrationen, Gesundheit und unverschlüsselte Altdaten.
+  Fehlermeldungen von restic gehen an die eingestellte Adresse.
+- Die Belegerkennung bringt Tesseract im Backend-Image mit. Neu und freiwillig in der `.env`:
+  `OFFENE_ANFRAGEN_JE_MINUTE`. Die Bankenliste für FinTS lädt die Plattformverwaltung unter
+  Plattform › Einstellungen hoch.
+
+Datenbank-Migrationen: 124
+
+
 ## 2026.11.1 (2026-11-22)
 
 Das zweite Release fasst knapp drei Wochen Entwicklung seit 2026.11.0 zusammen (562 Pull Requests).
