@@ -16,7 +16,7 @@ from .models import Invoice, Payment
 ZERO = Decimal("0.00")
 
 
-def receivables(org, last: datetime.date) -> dict:
+def receivables(org, last: datetime.date) -> tuple[Decimal, int]:
     """Offene Rechnungen an Mitglieder und Geschäftspartner zum Stichtag (nur Summen)."""
     invoices = list(
         Invoice.objects.filter(organization=org, date__lte=last).exclude(
