@@ -4,16 +4,31 @@ titel: Finding your way around the app
 routen: [/mein-konto/app]
 reihe: 41
 stichworte:
-  [app, phone, Android, iPhone, administration, home, me, news, offline, dark mode, accessibility]
+  [
+    app,
+    phone,
+    Android,
+    iPhone,
+    administration,
+    home,
+    me,
+    club,
+    news,
+    offline,
+    dark mode,
+    accessibility,
+  ]
 ---
 
-At the bottom (on a tablet, on the left) there are five destinations: “Home”, “Events”, “News”, “Me” and a fifth one depending on your role: “Administration” with administration rights, otherwise “Sheet music” or “Tasks”. You choose which under “My account” › “Settings” › “Fifth tab”; everything else is on “Home” under “Quick access”. After the redesign, “Home” shows the card “How to find your way around” once; “Got it” closes it.
+At the bottom (on a tablet, on the left) everyone has the same five tabs: “Home”, “Events”, “News”, “Club” and “Me”. With administration rights you open “Administration” with the icon at the top in the Android app and under “Me” on the iPhone. After the redesign, “Home” shows the card “How to find your way around” once; “Got it” closes it.
 
 “Home” shows your next event with buttons to accept or decline, below it what is waiting for you (for example events without a reply, new messages, open invoices) and the tiles your club shows on the start page. “Events” groups the events by month; the switch “without a reply” shows only what still needs an answer. “News” brings together messages, the notice board and surveys; switch between them at the top.
 
-“Me” shows your membership card at the top (also offline; tap it to show it large), and below it, as in [My area](/mein-bereich), four groups: “Money” (invoices, direct debit mandate, fee proofs, orders, expenses, tab), “Taking part” (such as volunteer duties, training with punch cards, teams with matches, acceptances and declines, my results, absence, bookings), “Club” (meetings with agenda, motions and minutes, documents) and “My data” (address, phone, photo, cancellation). You pay open invoices online there if your club offers it, and at an event you offer a ride or ride along under “Car pools”.
+“Club” shows under “Taking part” your tasks with volunteer duties, training with punch cards, teams with matches, acceptances and declines, competitions, absence, bookings and sheet music, and below it “Meetings and documents” (meetings with agenda, motions and minutes). “Me” shows your membership card at the top (also offline; tap it to show it large), then “Money” (invoices, direct debit mandate, fee proofs, orders, expenses, tab) and “My data” (address, phone, photo, cancellation). You pay open invoices online there if your club offers it.
 
-Only items your club has switched on appear. The app opens invoices and minutes only online and does not store them. Long-press the app icon and “Show ID card” opens your card directly. Open “My account” with the icon at the top right; under “Appearance” you choose whether the app is light, dark or follows the device. The Back button first takes you to “Home” from any area; only there does it close the app.
+At an event you offer a ride or ride along under “Car pools”.
+
+Only items your club has switched on appear. The app opens invoices and minutes only online and does not store them. Long-press the app icon and “Show ID card” opens your card directly. Open “My account” with the icon at the top right; under “Appearance” you choose whether the app is light, dark or follows the device. The Back button takes you from sheet music and tasks to “Club” and from any other tab to “Home”; only there does it close the app.
 
 “Administration” starts as a workspace: “Check card” and “New” at the top (receipt, booking, event or task, depending on your rights), then “To do” with a count (data changes, photos and events waiting for you) and the areas you have rights for, in the areas of the main menu in the browser, such as “Planning”, “Club life”, “Finances” and “Settings”. With many areas, “Find a section” narrows the list. The arrow at the top left or the Back button takes you back to this overview.
 

@@ -12,6 +12,7 @@ stichworte:
     Verwaltung,
     Start,
     Ich,
+    Verein,
     Neues,
     ohne Netz,
     Dunkelmodus,
@@ -19,13 +20,15 @@ stichworte:
   ]
 ---
 
-Unten (auf dem Tablet links) stehen fünf Ziele: „Start“, „Termine“, „Neues“, „Ich“ und ein fünftes je nach Rolle: „Verwaltung“ mit Verwaltungsrechten, sonst „Noten“ oder „Aufgaben“. Welches das ist, wählst du unter „Mein Konto“ › „Einstellungen“ › „Fünfter Reiter“; alles andere erreichst du auf „Start“ unter „Schnell erreichbar“. Nach dem Umbau zeigt „Start“ einmal die Karte „So findest du dich zurecht“; „Verstanden“ schließt sie.
+Unten (auf dem Tablet links) stehen für alle dieselben fünf Reiter: „Start“, „Termine“, „Neues“, „Verein“ und „Ich“. Die „Verwaltung“ öffnest du mit Verwaltungsrechten in der Android-App über das Symbol oben, auf dem iPhone unter „Ich“. Nach dem Umbau zeigt „Start“ einmal die Karte „So findest du dich zurecht“; „Verstanden“ schließt sie.
 
 „Start“ zeigt deinen nächsten Termin mit „Zusagen“ und „Absagen“, darunter was auf dich wartet (etwa Termine ohne Rückmeldung, neue Mitteilungen, offene Rechnungen) und die Kacheln, die dein Verein auf der Startseite zeigt. „Termine“ ordnet die Termine nach Monaten; der Schalter „ohne Rückmeldung“ zeigt nur, was noch eine Antwort braucht. „Neues“ fasst Mitteilungen, Pinnwand und Umfragen zusammen; oben wechselst du zwischen ihnen.
 
-Unter „Ich“ steht oben dein Mitgliedsausweis (auch ohne Netz, Tippen zeigt ihn groß), darunter wie in [Mein Bereich](/mein-bereich) vier Gruppen: „Geld“ (Rechnungen, Lastschriftmandat, Beitragsnachweise, Bestellungen, Auslagen, Verzehrkonto), „Mitmachen“ (etwa Helferdienste, Training mit Punktekarten, Mannschaften mit Spielen, Zu- und Absagen, Meine Ergebnisse, Abwesenheit, Belegung), „Verein“ (Versammlungen mit Tagesordnung, Anträgen und Protokollen, Dokumente) und „Meine Daten“ (Anschrift, Telefon, Foto, Kündigung). Offene Rechnungen bezahlst du dort online, wenn dein Verein das anbietet, und an einem Termin bietest du unter „Fahrgemeinschaften“ eine Fahrt an oder fährst mit.
+„Verein“ zeigt unter „Mitmachen“ deine Aufgaben mit den Helferdiensten, Training mit Punktekarten, Mannschaften mit Spielen, Zu- und Absagen, Wettbewerbe, Abwesenheit, Belegung und die Noten, darunter „Versammlungen und Dokumente“ (Versammlungen mit Tagesordnung, Anträgen und Protokollen). Unter „Ich“ steht oben dein Mitgliedsausweis (auch ohne Netz, Tippen zeigt ihn groß), darunter „Geld“ (Rechnungen, Lastschriftmandat, Beitragsnachweise, Bestellungen, Auslagen, Verzehrkonto) und „Meine Daten“ (Anschrift, Telefon, Foto, Kündigung). Offene Rechnungen bezahlst du dort online, wenn dein Verein das anbietet.
 
-Es erscheinen nur Punkte, die dein Verein eingeschaltet hat. Rechnungen und Protokolle öffnet die App nur online und speichert sie nicht. Drückst du lange auf das App-Symbol, öffnet „Ausweis zeigen“ den Ausweis direkt. „Mein Konto“ öffnest du über das Symbol oben rechts; dort stellst du unter „Darstellung“ ein, ob die App hell, dunkel oder wie das Gerät erscheint. Die Zurück-Taste führt aus jedem Bereich zuerst zu „Start“; erst dort schließt sie die App.
+An einem Termin bietest du unter „Fahrgemeinschaften“ eine Fahrt an oder fährst mit.
+
+Es erscheinen nur Punkte, die dein Verein eingeschaltet hat. Rechnungen und Protokolle öffnet die App nur online und speichert sie nicht. Drückst du lange auf das App-Symbol, öffnet „Ausweis zeigen“ den Ausweis direkt. „Mein Konto“ öffnest du über das Symbol oben rechts; dort stellst du unter „Darstellung“ ein, ob die App hell, dunkel oder wie das Gerät erscheint. Die Zurück-Taste führt aus Noten und Aufgaben zu „Verein“, aus jedem anderen Reiter zu „Start“; erst dort schließt sie die App.
 
 Die „Verwaltung“ beginnt als Arbeitsplatz: oben „Ausweis prüfen“ und „Neu“ (je nach Rechten Quittung, Buchung, Termin oder Aufgabe), darunter „Zu erledigen“ mit Anzahl (Datenänderungen, Fotos und Termine, die auf dich warten) und die Bereiche, für die du Rechte hast, in den Bereichen des Hauptmenüs im Browser, etwa „Planung“, „Vereinsleben“, „Finanzen“ und „Einstellungen“. Bei vielen Bereichen schränkt „Bereich suchen“ die Liste ein. Mit dem Pfeil oben links oder der Zurück-Taste kommst du wieder zu dieser Übersicht.
 
