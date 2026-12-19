@@ -5,6 +5,15 @@ beschreibt, wie HUBIplan die Pflichten aus der eigenen Lizenz und aus den Lizenz
 verwendeten Bibliotheken erfüllt. Es beruht auf den Lizenzaudits vom 29.10.2026, 31.10.2026 und
 10.11.2026 (Berichte im Projektordner unter `audit/`) und ist keine anwaltliche Prüfung.
 
+## Maschinenlesbare Angaben (REUSE)
+
+Für jede Datei im Repository sind Rechteinhaber und Lizenz maschinenlesbar angegeben, nach der
+[REUSE-Spezifikation 3.3](https://reuse.software/spec-3.3/): `REUSE.toml` im Hauptordner, die
+Lizenztexte in `LICENSES/`. Eigene Dateien stehen unter AGPL-3.0-or-later; fremde Dateien
+(Schriften, Hestia-Vorlagen, der FinTS-Testserver, gesammelte Lizenztexte) sind darunter einzeln
+eingetragen. Wer eine fremde Datei aufnimmt, ergänzt `REUSE.toml` und prüft mit
+`reuse lint` (z. B. `pipx run reuse lint`).
+
 ## Was die Nutzer sehen
 
 Jede Seite hat in der Fußzeile den Link **„Lizenzen“** (`/lizenz`). Dort stehen:
