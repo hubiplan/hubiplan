@@ -5,8 +5,8 @@
 #
 #   1. Geheimnisse im Stand (gitleaks): Schlüssel, Tokens und Passwörter, die versehentlich
 #      eingecheckt wurden. Bewusste Musterwerte stehen in .gitleaks.toml.
-#   2. Bekannte Lücken in den Systempaketen der Abbilder (trivy): das gebaute Backend-Abbild
-#      und die fremden Abbilder aus den Dockerfiles und docker-compose.server.yml. Bewusst
+#   2. Bekannte Lücken in den Systempaketen der Abbilder (trivy): die gebauten Abbilder für
+#      Backend, Backup und Webserver und die fremden aus docker-compose.server.yml. Bewusst
 #      hingenommene Lücken stehen mit Begründung und Datum in .trivyignore.
 #
 #   scripts/sicherheitspruefung.sh [Git-Referenz] [--nur geheimnisse|abbilder]
@@ -63,8 +63,9 @@ CPUS="--cpus=${SICHERHEIT_KERNE:-2}"
 WORK=$(mktemp -d)
 IMG="hubiplan-sicherheit-$$"
 BACKUP_IMG="hubiplan-sicherheit-backup-$$"
+WEB_IMG="hubiplan-sicherheit-web-$$"
 aufraeumen() {
-    docker image rm -f "$IMG" "$BACKUP_IMG" > /dev/null 2>&1 || true
+    docker image rm -f "$IMG" "$BACKUP_IMG" "$WEB_IMG" > /dev/null 2>&1 || true
     rm -rf "$WORK" 2> /dev/null || true
 }
 trap aufraeumen EXIT
@@ -96,13 +97,11 @@ if [ -z "$NUR" ] || [ "$NUR" = abbilder ]; then
     # Das Backup-Abbild bringt eigene Pakete mit (openssl, rsync, ssh, age, python3): gebaut
     # prüfen, nicht nur sein Basis-Abbild (Sicherheitsprüfung 29.11.2026, M-16)
     docker build -q -t "$BACKUP_IMG" "$WORK/deploy/backup" > /dev/null
-    # Fremde Abbilder: letzte Stufe der Dockerfiles (was wirklich läuft) und die Compose-Dienste
-    mapfile -t FREMD < <({
-        for f in deploy/web.Dockerfile deploy/backup/Dockerfile; do
-            grep -oE '^FROM [^ ]+' "$WORK/$f" | tail -1 | cut -d' ' -f2
-        done
-        grep -oE '^\s+image: [^ ]+@sha256:[0-9a-f]+' "$WORK/docker-compose.server.yml" | awk '{print $2}'
-    } | sort -u)
+    # Webserver: nur die Stufe mit Caddy und den nachgezogenen Paketen, ohne Frontend-Bau
+    docker build -q -t "$WEB_IMG" --target webserver - < "$WORK/deploy/web.Dockerfile" > /dev/null
+    # Fremde Abbilder: die Compose-Dienste, die unverändert laufen
+    mapfile -t FREMD < <(grep -oE '^\s+image: [^ ]+@sha256:[0-9a-f]+' "$WORK/docker-compose.server.yml" |
+        awk '{print $2}' | sort -u)
     # gosu im PostgreSQL-Abbild bleibt außen vor: Es ist mit einer älteren Go-Fassung gebaut,
     # trivy meldet dafür jede Lücke der Go-Standardbibliothek. gosu läuft nur beim Start des
     # Datenbank-Containers, wechselt den Benutzer und endet; es liest nichts aus dem Netz und
@@ -124,6 +123,7 @@ if [ -z "$NUR" ] || [ "$NUR" = abbilder ]; then
     # Das eigene Abbild liegt nur lokal vor: trivy liest es über den Docker-Socket
     pruefe "Backend ($SHA)" "$IMG" -v /var/run/docker.sock:/var/run/docker.sock:ro
     pruefe "Backup ($SHA)" "$BACKUP_IMG" -v /var/run/docker.sock:/var/run/docker.sock:ro
+    pruefe "Webserver ($SHA)" "$WEB_IMG" -v /var/run/docker.sock:/var/run/docker.sock:ro
     for bild in "${FREMD[@]}"; do
         pruefe "${bild%%@*}" "$bild"
     done
