@@ -22,7 +22,7 @@ stichworte:
 
 At the bottom (on a tablet, on the left) everyone has the same five tabs: “Home”, “Events”, “News”, “Club” and “Me”. With administration rights, “Administration” (the icon at the top in the Android app, under “Me” on the iPhone) switches to the administration workspace: the bar then shows “My work”, your areas and “Member”, which takes you back. After the redesign, “Home” shows the card “How to find your way around” once; “Got it” closes it.
 
-“Home” shows your next event with buttons to accept or decline, below it what is waiting for you (for example events without a reply, new messages, open invoices) and the tiles your club shows on the start page. “Events” groups the events by month; the switch “without a reply” shows only what still needs an answer. “News” brings together messages, the notice board and surveys; switch between them at the top.
+“Home” greets you with the date and your first name and shows your next event large in your club's colour, with buttons to accept or decline right on it; tap the card to open the event. Below it is what is waiting for you (for example events without a reply, new messages, open invoices) and the tiles your club shows on the start page. “Events” groups the events by month; the switch “without a reply” shows only what still needs an answer. “News” brings together messages, the notice board and surveys; switch between them at the top.
 
 At the top of “Home”, “Search the app” finds areas of the app from two characters on, also by keywords such as “minutes” for meetings or “fee” for invoices, plus events and messages already on the device. On a phone, events and messages open as a sheet over the list; swipe down or press Back to close it.
 
@@ -48,7 +48,7 @@ Pull lists such as events, messages, tasks and the administration areas down to 
 
 In the Android app, changed administration forms and short messages ask before discarding input. System Back, visible Back, tab changes and unit changes use the same decision. Booking text, amount, account, category and an already selected receipt photo are restored during Android state restoration; an unfinished receipt signature adapts to its new field size. Server errors are shown at the affected fields. Failed booking and sub-unit member details can be reloaded directly. In line with the privacy policy, private task drafts remain in memory only.
 
-In the event list your reply is shown with an icon and plain text: “Attending”, “Not attending” or “Not answered yet”. In dark mode the app tones down light club colours in the top bar so they do not dazzle in the evening.
+In the event list your reply is shown with an icon and plain text: “Attending”, “Not attending” or “Not answered yet”. The background and surfaces of the app are lightly tinted in your club's colour. In dark mode the app tones down light club colours on the next-event card so they do not dazzle in the evening.
 
 Android dropdowns expose their expanded or collapsed state in the selected language. The current circular is also marked as selected for accessibility services. Success messages for profile changes and circulars are exposed as polite status messages.
 

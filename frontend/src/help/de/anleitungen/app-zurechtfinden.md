@@ -22,7 +22,7 @@ stichworte:
 
 Unten (auf dem Tablet links) stehen für alle dieselben fünf Reiter: „Start“, „Termine“, „Neues“, „Verein“ und „Ich“. Mit Verwaltungsrechten wechselst du über „Verwaltung“ (in der Android-App das Symbol oben, auf dem iPhone unter „Ich“) in den Arbeitsbereich Verwaltung: Die Leiste zeigt dann „Zu tun“, deine Bereiche und „Mitglied“, das dich zurückbringt. Nach dem Umbau zeigt „Start“ einmal die Karte „So findest du dich zurecht“; „Verstanden“ schließt sie.
 
-„Start“ zeigt deinen nächsten Termin mit „Zusagen“ und „Absagen“, darunter was auf dich wartet (etwa Termine ohne Rückmeldung, neue Mitteilungen, offene Rechnungen) und die Kacheln, die dein Verein auf der Startseite zeigt. „Termine“ ordnet die Termine nach Monaten; der Schalter „ohne Rückmeldung“ zeigt nur, was noch eine Antwort braucht. „Neues“ fasst Mitteilungen, Pinnwand und Umfragen zusammen; oben wechselst du zwischen ihnen.
+„Start“ begrüßt dich mit Datum und Vornamen und zeigt deinen nächsten Termin groß in der Farbe deines Vereins, mit „Zusagen“ und „Absagen“ gleich darin; ein Tipp auf die Karte öffnet den Termin. Darunter steht, was auf dich wartet (etwa Termine ohne Rückmeldung, neue Mitteilungen, offene Rechnungen), dazu die Kacheln, die dein Verein auf der Startseite zeigt. „Termine“ ordnet die Termine nach Monaten; der Schalter „ohne Rückmeldung“ zeigt nur, was noch eine Antwort braucht. „Neues“ fasst Mitteilungen, Pinnwand und Umfragen zusammen; oben wechselst du zwischen ihnen.
 
 Oben auf „Start“ findet „In der App suchen“ ab zwei Zeichen Bereiche der App, auch über Stichworte wie „Protokoll“ für Versammlungen oder „Beitrag“ für Rechnungen, dazu Termine und Mitteilungen, die schon auf dem Gerät liegen. Auf dem Telefon öffnen Termin und Mitteilung als Blatt über der Liste; nach unten wischen oder Zurück schließt es.
 
@@ -50,6 +50,6 @@ In der Android-App fragen geänderte Verwaltungsformulare und Kurzmitteilungen v
 
 Kurzmitteilungen an alle Mitglieder sendet die App nur bei entsperrter Verwaltung. Ist sie gesperrt, zeigt die App das an; nach dem Entsperren unter „Verwaltung“ geht es mit dem begonnenen Text weiter. Ältere App-Versionen können nicht mehr senden und müssen aktualisiert werden.
 
-In der Terminliste steht deine Rückmeldung mit Symbol und Klartext: „Zugesagt“, „Nicht dabei“ oder „Noch offen“. Im Dunkelmodus zeigt die App helle Vereinsfarben in der Kopfleiste gedämpft, damit sie abends nicht blenden.
+In der Terminliste steht deine Rückmeldung mit Symbol und Klartext: „Zugesagt“, „Nicht dabei“ oder „Noch offen“. Hintergrund und Flächen der App sind leicht in der Farbe deines Vereins getönt. Im Dunkelmodus zeigt die App helle Vereinsfarben auf der Karte des nächsten Termins gedämpft, damit sie abends nicht blenden.
 
 Auswahllisten der Android-App melden ihren geöffneten oder geschlossenen Zustand in der gewählten Sprache. In der Mitteilungsliste ist die aktuelle Auswahl auch für Bedienungshilfen markiert. Erfolgsnachrichten für Profiländerungen und Mitteilungen werden als höfliche Statusmeldungen bereitgestellt.
