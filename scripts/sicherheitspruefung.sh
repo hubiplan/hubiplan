@@ -98,7 +98,7 @@ if [ -z "$NUR" ] || [ "$NUR" = abbilder ]; then
     # prüfen, nicht nur sein Basis-Abbild (Sicherheitsprüfung 29.11.2026, M-16)
     docker build -q -t "$BACKUP_IMG" "$WORK/deploy/backup" > /dev/null
     # Webserver: nur die Stufe mit Caddy und den nachgezogenen Paketen, ohne Frontend-Bau
-    docker build -q -t "$WEB_IMG" --target webserver -f "$WORK/deploy/web.Dockerfile" "$WORK" > /dev/null
+    docker build -q -t "$WEB_IMG" --target webserver - < "$WORK/deploy/web.Dockerfile" > /dev/null
     # Fremde Abbilder: die Compose-Dienste, die unverändert laufen
     mapfile -t FREMD < <(grep -oE '^\s+image: [^ ]+@sha256:[0-9a-f]+' "$WORK/docker-compose.server.yml" |
         awk '{print $2}' | sort -u)

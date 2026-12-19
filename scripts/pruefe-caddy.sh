@@ -19,7 +19,8 @@ set -euo pipefail
 
 SRC="$1"
 shift || true
-IMG=$(grep -m1 -oE '^FROM caddy:[^ ]+' "$SRC/deploy/web.Dockerfile" | cut -d' ' -f2)
+# Stufe „webserver“: das Caddy, das wirklich läuft; ohne Bau-Kontext, weil sie keine Dateien braucht
+IMG=$(docker build -q --target webserver - < "$SRC/deploy/web.Dockerfile")
 ID="pruefe-caddy-$$-$RANDOM"
 GEHEIM=00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff
 TMP=$(mktemp -d)

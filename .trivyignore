@@ -2,12 +2,15 @@
 # Je Zeile eine Kennung, davor als Kommentar: betroffenes Abbild, warum HUBIplan nicht
 # betroffen ist, Datum. Einträge wieder entfernen, sobald das Basis-Abbild korrigiert ist.
 
-# caddy:2-alpine, golang.org/x/net (html-Zerleger): quadratischer Aufwand beim Zerlegen von
-# fremdem HTML. Caddy zerlegt bei HUBIplan kein HTML (kein „templates“, nur Weiterleitung und
-# Dateien ausliefern). 22.11.2026
-CVE-2026-78661
+# postgres:18-alpine und redis:8-alpine, busybox (wget): Überlauf beim Fortsetzen eines
+# FTP-Downloads von einem bösartigen Server. Beide Dienste rufen wget nie auf. 19.12.2026
+CVE-2026-124747
 
-# postgres:18-alpine, libxml2 (XInclude): XInclude-Aufrufe geben die Zerlegeschalter nicht
-# weiter. PostgreSQL nutzt libxml2 nur für den Datentyp xml und xpath, ohne XInclude und ohne
-# eigenen Lader mit Netzzugriff; die Datenbank erreicht nur das Backend. 22.11.2026
-CVE-2026-86144
+# redis:8-alpine, busybox (httpd): Webserver ohne festes Verzeichnis, nur beim OpenRC-Dienst aus
+# dem Paket busybox-extras-openrc. Das Paket fehlt im Abbild, httpd läuft nicht. 19.12.2026
+CVE-2026-140044
+
+# redis:8-alpine, busybox (ash): Überlauf beim Zerlegen präparierter Shell-Eingaben. Die Shell
+# führt nur den festen Startbefehl und die Gesundheitsprüfung aus docker-compose.server.yml aus,
+# nie Eingaben von Anwendern. 19.12.2026
+CVE-2026-38754

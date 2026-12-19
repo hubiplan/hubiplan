@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Prüft die Webserver-Konfiguration (Teil von scripts/test.sh; gleiche Datei in
 # hubiplan und hubiplan-website):
-# - beide Caddyfiles mit dem Caddy-Image aus deploy/web.Dockerfile (caddy validate), falls da
+# - beide Caddyfiles mit der Stufe „webserver“ aus deploy/web.Dockerfile (caddy validate), falls da
 # - die nginx-Vorlagen für HestiaCP (deploy/hestia/*.tpl, *.stpl) mit nginx -t,
 #   Hestia-Platzhalter durch Beispielwerte ersetzt, ohne Zertifikate
 # - kein Pfad, den Caddy an einen anderen Dienst gibt, verdeckt einen Bereich der Oberfläche
@@ -17,7 +17,7 @@ NGINX_IMAGE=nginx:stable-alpine
 # Caddy nur in HUBIplan (die Vereinswebseite hat keinen eigenen)
 CADDY_IMAGE=""
 if [ -f "$SRC/deploy/web.Dockerfile" ]; then
-    CADDY_IMAGE=$(grep -m1 -oE '^FROM caddy:[^ ]+' "$SRC/deploy/web.Dockerfile" | cut -d' ' -f2)
+    CADDY_IMAGE=$(docker build -q --target webserver - < "$SRC/deploy/web.Dockerfile")
 fi
 for datei in ${CADDY_IMAGE:+Caddyfile Caddyfile.proxy}; do
     docker run --rm "$@" -e SITE_HOST=hubiplan.example.org -v "$SRC/deploy:/etc/caddy:ro" \
