@@ -6,9 +6,9 @@ Deutsch: [CHANGELOG.md](CHANGELOG.md).
 
 <!-- Neue Versionen hier einfügen (scripts/release.sh) -->
 
-## 2026.12.0 (2026-12-19)
+## 2026.12.0 (2026-12-20)
 
-The third release sums up almost four weeks of development since 2026.11.1 (224 pull requests).
+The third release sums up almost four weeks of development since 2026.11.1 (226 pull requests).
 The main changes are listed here by area; every single change is described in its pull request on
 GitHub.
 
@@ -87,6 +87,7 @@ GitHub.
 - Post-quantum methods for exchange between connected instances and for the apps' device keys;
   HTTPS certificates with RSA 4096; Django 5.2.20.
 - Short messages from the app now require unlocked administration; please update the app.
+- The database, web server and backup now run with updated packages that close known security vulnerabilities.
 
 ### For operators
 
@@ -97,6 +98,8 @@ GitHub.
   the configured address.
 - Receipt recognition brings Tesseract in the backend image. New and optional in `.env`:
   `OFFENE_ANFRAGEN_JE_MINUTE`. The bank list for FinTS is uploaded under Platform › Settings.
+- The Caddy web server is now rebuilt with a fixed Go version during deployment. The first time this takes about two
+  minutes longer, and the server needs access to proxy.golang.org and sum.golang.org.
 
 Database migrations: 124
 

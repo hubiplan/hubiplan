@@ -6,9 +6,9 @@ English: [CHANGELOG.en.md](CHANGELOG.en.md).
 
 <!-- Neue Versionen hier einfügen (scripts/release.sh) -->
 
-## 2026.12.0 (2026-12-19)
+## 2026.12.0 (2026-12-20)
 
-Das dritte Release fasst knapp vier Wochen Entwicklung seit 2026.11.1 zusammen (224 Pull Requests).
+Das dritte Release fasst knapp vier Wochen Entwicklung seit 2026.11.1 zusammen (226 Pull Requests).
 Die wichtigsten Änderungen stehen hier nach Bereichen; jede einzelne Änderung ist im zugehörigen
 Pull Request auf GitHub beschrieben.
 
@@ -93,6 +93,7 @@ Pull Request auf GitHub beschrieben.
   der Apps; HTTPS-Zertifikate mit RSA 4096; Django 5.2.20.
 - Kurzmitteilungen aus der App gehen nur noch mit entsperrter Verwaltung; dafür die App
   aktualisieren.
+- Datenbank, Webserver und Backup laufen mit aktualisierten Paketen, die bekannte Sicherheitslücken schließen.
 
 ### Für Betreiber
 
@@ -105,6 +106,8 @@ Pull Request auf GitHub beschrieben.
 - Die Belegerkennung bringt Tesseract im Backend-Image mit. Neu und freiwillig in der `.env`:
   `OFFENE_ANFRAGEN_JE_MINUTE`. Die Bankenliste für FinTS lädt die Plattformverwaltung unter
   Plattform › Einstellungen hoch.
+- Der Webserver Caddy wird beim Ausrollen mit korrigiertem Go neu gebaut. Das dauert beim ersten Mal rund zwei Minuten
+  länger, und der Server braucht dafür Zugriff auf proxy.golang.org und sum.golang.org.
 
 Datenbank-Migrationen: 124
 
