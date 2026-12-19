@@ -35,6 +35,10 @@ willkommen. Contributions in English are welcome as well.
 Hinweise zum Stil:
 
 - Oberfläche, Dokumentation und Commit-Nachrichten sind **deutsch**, in einfacher Sprache.
+- Namen im Code: **Fachbegriffe deutsch**, wie Vereine sie sagen (`auskunft`, `beitragslauf`,
+  `ueberweisung`), **technische Begriffe englisch** (`view`, `serializer`, `cache`, `retry`).
+  Das gilt für neue Namen; bestehende werden nicht eigens umbenannt, nur wenn ohnehin an der
+  Stelle gearbeitet wird.
 - Neue Funktionen allgemein halten: HUBIplan soll für Vereine jeder Art passen, nicht nur
   für eine Vereinsform. Besonderheiten gehören hinter Schalter oder Einstellungen.
 - Fachlogik gehört im Backend in `services.py` oder ein Fachmodul, nicht in Views; Bereiche
