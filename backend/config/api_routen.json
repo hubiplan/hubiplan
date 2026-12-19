@@ -223,6 +223,7 @@
 "^api/app/v1/admin/u/([0-9]+)/obligations/$",
 "^api/app/v1/admin/u/([0-9]+)/qualifications/$",
 "^api/app/v1/admin/u/([0-9]+)/tasks/$",
+"^api/app/v1/admin/u/([0-9]+)/today/$",
 "^api/app/v1/admin/u/([0-9]+)/todos/$",
 "^api/app/v1/admin/u/([0-9]+)/todos/([0-9]+)/$",
 "^api/app/v1/admin/u/([0-9]+)/todos/([0-9]+)/attachments/$",

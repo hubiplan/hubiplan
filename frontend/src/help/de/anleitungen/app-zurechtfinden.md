@@ -20,7 +20,7 @@ stichworte:
   ]
 ---
 
-Unten (auf dem Tablet links) stehen für alle dieselben fünf Reiter: „Start“, „Termine“, „Neues“, „Verein“ und „Ich“. Mit Verwaltungsrechten wechselst du über „Verwaltung“ (in der Android-App das Symbol oben, auf dem iPhone unter „Ich“) in den Arbeitsbereich Verwaltung: Die Leiste zeigt dann „Zu tun“, deine Bereiche und „Mitglied“, das dich zurückbringt. Nach dem Umbau zeigt „Start“ einmal die Karte „So findest du dich zurecht“; „Verstanden“ schließt sie.
+Unten (auf dem Tablet links) stehen für alle dieselben fünf Reiter: „Start“, „Termine“, „Neues“, „Verein“ und „Ich“. Mit Verwaltungsrechten wechselst du über „Verwaltung“ (in der Android-App das Symbol oben, auf dem iPhone unter „Ich“) in den Arbeitsbereich Verwaltung: Die Leiste zeigt dann „Zu tun“, deine Bereiche und „Mitglied“, das dich zurückbringt. Die Verwaltung öffnet im Reiter, den du dort zuletzt gewählt hast; das merkt sich die App je Einheit. Nach dem Umbau zeigt „Start“ einmal die Karte „So findest du dich zurecht“; „Verstanden“ schließt sie.
 
 „Start“ begrüßt dich mit Datum und Vornamen und zeigt deinen nächsten Termin groß in der Farbe deines Vereins, mit „Zusagen“ und „Absagen“ gleich darin; ein Tipp auf die Karte öffnet den Termin. Darunter steht, was auf dich wartet (etwa Termine ohne Rückmeldung, neue Mitteilungen, offene Rechnungen), dazu die Kacheln, die dein Verein auf der Startseite zeigt. „Termine“ ordnet die Termine nach Monaten; der Schalter „ohne Rückmeldung“ zeigt nur, was noch eine Antwort braucht. „Neues“ fasst Mitteilungen, Pinnwand und Umfragen zusammen; oben wechselst du zwischen ihnen.
 
@@ -34,7 +34,11 @@ An einem Termin bietest du unter „Fahrgemeinschaften“ eine Fahrt an oder fä
 
 Es erscheinen nur Punkte, die dein Verein eingeschaltet hat. Rechnungen und Protokolle öffnet die App nur online und speichert sie nicht. Drückst du lange auf das App-Symbol, öffnet „Ausweis zeigen“ den Ausweis direkt. „Mein Konto“ öffnest du über das Symbol oben rechts; dort stellst du unter „Darstellung“ ein, ob die App hell, dunkel oder wie das Gerät erscheint, und „Große Ansicht“ macht Schrift und Knöpfe größer, zusätzlich zur Schriftgröße des Geräts. Die Zurück-Taste führt aus Noten und Aufgaben zu „Verein“, aus jedem anderen Reiter zu „Start“; erst dort schließt sie die App.
 
-Der erste Reiter der Verwaltung, „Zu tun“, zeigt oben „Ausweis prüfen“ und „Neu“ (je nach Rechten Quittung, Buchung, Termin oder Aufgabe), darunter „Zu erledigen“ mit Anzahl (Datenänderungen, Fotos und Termine, die auf dich warten) und die Bereiche, für die du Rechte hast, in den Bereichen des Hauptmenüs im Browser, etwa „Planung“, „Vereinsleben“, „Finanzen“ und „Einstellungen“. Bei vielen Bereichen schränkt „Bereich suchen“ die Liste ein. Mit dem Pfeil oben links oder der Zurück-Taste kommst du wieder zu dieser Übersicht.
+Der erste Reiter der Verwaltung, „Zu tun“, zeigt oben „Ausweis prüfen“ und „Neu“ (je nach Rechten Quittung, Buchung, Termin oder Aufgabe).
+
+Darunter steht unter „Was heute ansteht“ jeder Termin deiner Einheit, der heute noch läuft oder beginnt, höchstens drei: Ein Tipp öffnet den Termin oder, bei einer Versammlung, „Versammlung leiten“. Mit Anmeldung gibt es den Knopf „Einlass“, und wer das Kassenbuch bearbeiten darf, öffnet bei öffentlichen Terminen und Terminen mit Anmeldung über „Kasse öffnen“ gleich eine Quittung im Kassenmodus.
+
+Danach folgen „Zu erledigen“ mit Anzahl (Datenänderungen, Fotos und Termine, die auf dich warten) und die Bereiche, für die du Rechte hast, in den Bereichen des Hauptmenüs im Browser, etwa „Planung“, „Vereinsleben“, „Finanzen“ und „Einstellungen“. Bei vielen Bereichen schränkt „Bereich suchen“ die Liste ein. Mit dem Pfeil oben links oder der Zurück-Taste kommst du wieder zu dieser Übersicht.
 
 Am Fest hilft der „Kassenmodus“: In „Quittung“ und „Einlass“ der Verwaltung schaltet er ein Vollbild ohne Reiterleiste ein, und der Bildschirm bleibt an. Nach jeder Quittung geht es mit „Fertig“ gleich mit der nächsten weiter; „Kassenmodus beenden“ oben beendet ihn mit einem Tipp. Nach 5 Minuten ohne Bedienung sperrt sich die Verwaltung wie sonst, und der Kassenmodus endet.
 
