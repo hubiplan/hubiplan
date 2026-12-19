@@ -116,8 +116,8 @@ wird nur mit defusedxml gelesen, derselbe Test hält das fest.
 `scripts/sicherheitspruefung.sh [ref]` ergänzt den Testlauf (ruff mit den Sicherheitsregeln,
 pip-audit, npm audit) um zwei Prüfungen mit fremden Werkzeugen: **gitleaks** sucht im Stand nach
 eingecheckten Schlüsseln, Tokens und Passwörtern (Funde ohne den Wert), **trivy** sucht in den
-Abbildern nach bekannten Lücken der Systempakete, im gebauten Backend-Abbild und in den fremden
-Abbildern aus den Dockerfiles und `docker-compose.server.yml` (hoch und kritisch, nur mit
+Abbildern nach bekannten Lücken der Systempakete, in den gebauten Abbildern für Backend, Backup
+und Webserver und in den fremden aus `docker-compose.server.yml` (hoch und kritisch, nur mit
 verfügbarer Korrektur). `--nur geheimnisse` oder `--nur abbilder` prüft einen Teil. Bewusste
 Musterwerte stehen in `.gitleaks.toml`, hingenommene Lücken mit Begründung und Datum in
 `.trivyignore`. Das Hilfsprogramm `gosu` im PostgreSQL-Abbild prüft trivy nicht mit (es läuft nur
