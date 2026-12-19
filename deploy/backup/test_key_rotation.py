@@ -23,9 +23,9 @@ def main():
     from django.core.management import call_command
 
     from core import crypto
-    from core.keyrotation import Rotation, file_key_id
     from core.models import DataKey, DataKeyRotation
     from core.tenancy import rls_bypass
+    from datakeys.keyrotation import Rotation, file_key_id
     from exchange.models import ImportJob
     from members.models import Person
     from members.personmarks import values
@@ -82,7 +82,7 @@ def main():
             return
         org = Organization.objects.get(name="Rotations-Testverein")
         if mode == "retire":
-            from core.keyinventory import KeyInventory
+            from datakeys.keyinventory import KeyInventory
 
             report = KeyInventory(org.pk).read()
             key = next(k["id"] for k in report["keys"] if k["eligible"])
