@@ -36,6 +36,8 @@ Es erscheinen nur Punkte, die dein Verein eingeschaltet hat. Rechnungen und Prot
 
 Der erste Reiter der Verwaltung, „Zu tun“, zeigt oben „Ausweis prüfen“ und „Neu“ (je nach Rechten Quittung, Buchung, Termin oder Aufgabe), darunter „Zu erledigen“ mit Anzahl (Datenänderungen, Fotos und Termine, die auf dich warten) und die Bereiche, für die du Rechte hast, in den Bereichen des Hauptmenüs im Browser, etwa „Planung“, „Vereinsleben“, „Finanzen“ und „Einstellungen“. Bei vielen Bereichen schränkt „Bereich suchen“ die Liste ein. Mit dem Pfeil oben links oder der Zurück-Taste kommst du wieder zu dieser Übersicht.
 
+Am Fest hilft der „Kassenmodus“: In „Quittung“ und „Einlass“ der Verwaltung schaltet er ein Vollbild ohne Reiterleiste ein, und der Bildschirm bleibt an. Nach jeder Quittung geht es mit „Fertig“ gleich mit der nächsten weiter; „Kassenmodus beenden“ oben beendet ihn mit einem Tipp. Nach 5 Minuten ohne Bedienung sperrt sich die Verwaltung wie sonst, und der Kassenmodus endet.
+
 Angefangene Formulare sind geschützt: Zurück oder ein Wechsel des Reiters fragt nach, bevor eine Eingabe verloren geht. Datum und Uhrzeit wählst du über die Auswahl des Geräts.
 
 Mit den passenden Rechten gibt es dort auch „Beitrittsanträge“ (prüfen, zustimmen, annehmen oder ablehnen), „Belegung freigeben“ (offene Anfragen für Schützenhaus, Stand oder Material bestätigen oder ablehnen) und „Versammlung leiten“: Anwesenheit eintragen, am Eingang Ausweise scannen, die Anmeldung per App öffnen und den wechselnden QR-Code auf dem Telefon oder Tablet zeigen, Abstimmungen anlegen, starten, beenden und das Ergebnis übernehmen. Vorbereiten, Einladen und das Protokoll bleiben im Browser.
