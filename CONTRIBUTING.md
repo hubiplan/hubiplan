@@ -61,6 +61,8 @@ Hinweise zum Stil:
 - Neue Abhängigkeiten müssen mit der AGPL-3.0 verträglich sein (z. B. MIT, BSD, Apache-2.0,
   LGPL, MPL-2.0). Nicht möglich: GPL-2.0-only, SSPL, „nur nicht-kommerziell“, proprietär.
   Siehe [docs/lizenzen.md](docs/lizenzen.md).
+- Fremde Dateien (Schriften, Bilder, übernommener Code) mit Rechteinhaber und Lizenz in
+  `REUSE.toml` eintragen; `reuse lint` prüft das ([docs/lizenzen.md](docs/lizenzen.md)).
 - Python-Pakete stehen mit Prüfsummen fest: neue oder geänderte Pakete in `backend/requirements.in`
   bzw. `backend/requirements-dev.in` eintragen und `scripts/pakete-sperren.sh` laufen lassen;
   `scripts/test.sh` prüft die Pakete zusätzlich mit `pip-audit`.
