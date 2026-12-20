@@ -351,6 +351,15 @@ if [ -n "$DIENSTE_NEU" ]; then
     if ! $COMPOSE up -d --no-deps --wait --wait-timeout 300 $DIENSTE_NEU < /dev/null; then
         echo "FEHLER:$DIENSTE_NEU starten mit dem neuen Abbild nicht." >&2
         $COMPOSE logs --tail 40 $DIENSTE_NEU >&2 || true
+        # Der Ordner der bisherigen Fassung nennt noch die bisherigen Abbilder: Datenbank und
+        # Redis damit zurückholen, sonst liefe die bisherige Fassung ohne sie weiter.
+        if [ "$NEU" != "$ZIEL" ] && [ -f "$ZIEL/docker-compose.server.yml" ]; then
+            echo "Zurück zum bisherigen Abbild für$DIENSTE_NEU …" >&2
+            # shellcheck disable=SC2086
+            (cd "$ZIEL" && $COMPOSE up -d --no-deps --wait --wait-timeout 300 $DIENSTE_NEU) \
+                > /dev/null < /dev/null \
+                || echo "FEHLER:$DIENSTE_NEU laufen auch mit dem bisherigen Abbild nicht – bitte von Hand prüfen." >&2
+        fi
         images_zurueck
         wieder_starten
         exit 1
