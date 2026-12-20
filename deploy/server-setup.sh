@@ -288,10 +288,34 @@ if [ -n "$($COMPOSE ps -q --status running postgres)" ] \
     && [ -n "$($COMPOSE ps -q --status running redis)" ]; then
     OHNE_ABH="--no-deps"
 fi
+# Bringt die neue Fassung andere Abbilder für Datenbank oder Redis mit (z. B. ein
+# Sicherheitsupdate), werden beide getauscht, solange die bisherige Fassung angehalten ist,
+# also vor dem neuen Backend. Sonst startete starten() sie erst neu, wenn das neue Backend
+# schon Anfragen bediente, und es gab einzelne Serverfehler (Echtserver 20.12.2026, ~35 s).
+# So sehen Nutzer in der Zeit die Seite „Wird gerade aktualisiert“ wie bei Migrationen.
+DIENSTE_NEU=""
+for service in postgres redis; do
+    container=$($COMPOSE ps -q --status running "$service" 2> /dev/null | head -n1)
+    [ -n "$container" ] || continue
+    soll=$($COMPOSE config --images "$service" 2> /dev/null || true)
+    ist=$(docker inspect -f '{{.Config.Image}}' "$container" 2> /dev/null || true)
+    if [ -n "$soll" ] && [ "$soll" != "$ist" ]; then
+        DIENSTE_NEU="$DIENSTE_NEU $service"
+    fi
+done
+if [ -n "$DIENSTE_NEU" ]; then
+    echo "Neue Abbilder für$DIENSTE_NEU, lade sie vorab …"
+    # shellcheck disable=SC2086
+    if ! $COMPOSE pull -q $DIENSTE_NEU < /dev/null; then
+        echo "FEHLER: Abbilder für$DIENSTE_NEU nicht geladen. Die laufende Fassung bleibt unverändert." >&2
+        images_zurueck
+        exit 1
+    fi
+fi
 # Stehen keine Migrationen an, läuft die bisherige Fassung bis zum Austausch weiter
 # (die Prüfung liest nur). Im Zweifel (Fehler bei der Prüfung) wird angehalten.
 # shellcheck disable=SC2086,SC2016
-if [ -n "$OHNE_ABH" ] && $COMPOSE run -T --rm --no-deps --entrypoint sh backend -c \
+if [ -n "$OHNE_ABH" ] && [ -z "$DIENSTE_NEU" ] && $COMPOSE run -T --rm --no-deps --entrypoint sh backend -c \
     'DATABASE_URL="${MIGRATE_DATABASE_URL:-$DATABASE_URL}" DATABASE_APP_ROLE= python manage.py migrate --check --noinput > /dev/null 2>&1'; then
     echo "Keine offenen Migrationen, die bisherige Fassung läuft bis zum Austausch weiter."
     ANHALTEN=""
@@ -316,6 +340,26 @@ if [ -n "$ANGEHALTEN" ]; then
     # shellcheck disable=SC2086
     if ! docker stop -t 60 $ANGEHALTEN > /dev/null; then
         echo "FEHLER: Anhalten fehlgeschlagen." >&2
+        images_zurueck
+        wieder_starten
+        exit 1
+    fi
+fi
+if [ -n "$DIENSTE_NEU" ]; then
+    echo "Tausche$DIENSTE_NEU …"
+    # shellcheck disable=SC2086
+    if ! $COMPOSE up -d --no-deps --wait --wait-timeout 300 $DIENSTE_NEU < /dev/null; then
+        echo "FEHLER:$DIENSTE_NEU starten mit dem neuen Abbild nicht." >&2
+        $COMPOSE logs --tail 40 $DIENSTE_NEU >&2 || true
+        # Der Ordner der bisherigen Fassung nennt noch die bisherigen Abbilder: Datenbank und
+        # Redis damit zurückholen, sonst liefe die bisherige Fassung ohne sie weiter.
+        if [ "$NEU" != "$ZIEL" ] && [ -f "$ZIEL/docker-compose.server.yml" ]; then
+            echo "Zurück zum bisherigen Abbild für$DIENSTE_NEU …" >&2
+            # shellcheck disable=SC2086
+            (cd "$ZIEL" && $COMPOSE up -d --no-deps --wait --wait-timeout 300 $DIENSTE_NEU) \
+                > /dev/null < /dev/null \
+                || echo "FEHLER:$DIENSTE_NEU laufen auch mit dem bisherigen Abbild nicht – bitte von Hand prüfen." >&2
+        fi
         images_zurueck
         wieder_starten
         exit 1

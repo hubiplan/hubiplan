@@ -1546,7 +1546,15 @@ erreichbar. API-Aufrufe wartet Caddy bis zu 30 Sekunden ab und zeigt danach die 
 wiederholt Anfragen bei 502/503/504 von selbst. Die Vereinswebseite zeigt in dieser Zeit
 ihren letzten guten Stand (hubiplan-website, `STALE_IF_ERROR_SECONDS`).
 
-Stehen keine Migrationen an (`migrate --check`), entfällt das Anhalten. Das neue Backend
+Bringt die neue Fassung andere Abbilder für PostgreSQL oder Redis mit (etwa ein
+Sicherheitsupdate), lädt `server-setup.sh` sie vorab, hält die bisherige Fassung wie bei
+Migrationen an und tauscht Datenbank und Redis vor dem neuen Backend. In dieser Zeit sehen
+Nutzer die Seite „Wird gerade aktualisiert“ statt einzelner Serverfehler. Starten Datenbank
+oder Redis mit dem neuen Abbild nicht, kommen die bisherigen Abbilder zurück und die bisherige
+Fassung startet wieder.
+
+Stehen keine Migrationen an (`migrate --check`) und bleiben die Abbilder von Datenbank und
+Redis gleich, entfällt das Anhalten. Das neue Backend
 startet dann neben dem bisherigen; erst wenn es „healthy“ ist, wird das alte sanft gestoppt
 (laufende Anfragen werden fertig). Caddy und die Webseite erreichen beide unter `backend`,
 es gibt also keine Lücke. Die Container heißen danach abwechselnd `hubiplan-backend-1` und
