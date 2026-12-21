@@ -1,7 +1,7 @@
 // Zugänge: Abteilungsbereich, Mitgliederbereich, Anmeldelinks, Postausgang.
 import type { DatePrecision, DeptTerms, MenuLayout } from './typen.ts'
 import { t } from '../i18n/index.ts'
-import { api, listParams, request } from './client.ts'
+import { api, listParams, request, requestBlob } from './client.ts'
 import type { ListQuery, Paged } from './client.ts'
 import type { CatalogModule, EffectiveTheme } from './orgs.ts'
 import type { MemberRow, Page } from './members.ts'
@@ -332,6 +332,8 @@ export const portalApi = {
 
   // Mitgliederbereich
   portal: (access: number) => api.get<PortalDetail>(`/api/portal/${access}/`),
+  /** „Kontakt speichern“ in der Kontaktkarte: der Verein als vCard-Datei */
+  clubVcard: (access: number) => requestBlob('GET', `/api/portal/${access}/club.vcf`),
   requestChange: (access: number, data: Record<string, string>) =>
     api.post<{ applied: Record<string, string>; request: ChangeRequest | null }>(
       `/api/portal/${access}/change-requests/`,

@@ -1,4 +1,4 @@
-import { sendingVersion } from '../../api/client.ts'
+import { saveBlob, sendingVersion } from '../../api/client.ts'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { financeApi } from '../../api/finance.ts'
@@ -21,6 +21,7 @@ import { PartnerDocuments } from './PartnerDocuments.tsx'
 import { kindLabel, partnerAccess, roleLabel } from './access.ts'
 import { useRevealFocus } from '../../components/revealFocus.ts'
 import { Contacts } from './Contacts.tsx'
+import { vcardName } from '../../components/vcard.ts'
 import { PERM } from '../../api/orgs.ts'
 
 const emptyPartner = (): PartnerInput => ({
@@ -402,6 +403,22 @@ export function PartnerForm({
         >
           {t('Schließen')}
         </button>
+        {partner && (
+          <button
+            type="button"
+            className="button button-ghost"
+            disabled={busy}
+            onClick={() => {
+              setError('')
+              partnerApi
+                .vcard(org.id, partner.id)
+                .then((blob) => saveBlob(blob, vcardName(partner.name)))
+                .catch((err: unknown) => setError(errorMessage(err)))
+            }}
+          >
+            {t('Kontakt speichern')}
+          </button>
+        )}
         {canEdit && partner && (
           <button
             type="button"

@@ -10,6 +10,8 @@ import datetime
 
 from django.utils import timezone
 
+from core.vcard import fold as _fold
+
 from .recurrence import Occurrence
 
 
@@ -22,20 +24,6 @@ def _escape(text: str) -> str:
         .replace("\r\n", "\\n")
         .replace("\n", "\\n")
     )
-
-
-def _fold(line: str) -> list[str]:
-    """Zeilen nach höchstens 75 Bytes umbrechen (Folgezeilen beginnen mit Leerzeichen)."""
-    out, current = [], ""
-    for char in line:
-        limit = 75 if not out else 74
-        if len((current + char).encode()) > limit:
-            out.append(current)
-            current = char
-        else:
-            current += char
-    out.append(current)
-    return [out[0], *(" " + part for part in out[1:])]
 
 
 def _utc(value: datetime.datetime) -> str:

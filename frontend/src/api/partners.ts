@@ -257,6 +257,8 @@ export const partnerApi = {
   removeDocument: (org: number, partner: number, id: number) =>
     api.del(`${base(org)}${partner}/documents/${id}/`),
   downloadDocument: (url: string) => requestBlob('GET', url),
+  /** „Kontakt speichern“: Partner und Ansprechpartner als vCard-Datei */
+  vcard: (org: number, id: number) => requestBlob('GET', `${base(org)}${id}/vcard/`),
   mailing: (org: number, role: string, kind: string) =>
     api.get<MailingRow[]>(`${base(org)}mailing/?${new URLSearchParams({ role, kind }).toString()}`),
   letters: (org: number, value: { role: string; kind: string; subject: string; text: string }) =>

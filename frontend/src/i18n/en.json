@@ -12313,5 +12313,9 @@
   "Bitte wähle bei „{feld}“ etwas aus.": "Please choose something for “{feld}”.",
   "Ruht bis zur Zwei-Faktor-Anmeldung": "Paused until two-factor sign-in",
   "Diese Funktion ruht, weil die Frist für die Zwei-Faktor-Anmeldung abgelaufen ist. Sobald du sie eingerichtet hast, gilt dein Recht sofort wieder.": "This function is paused because the deadline for two-factor sign-in has passed. As soon as you have set it up, your right applies again.",
-  "Diese Funktion ruht, bis du die Zwei-Faktor-Anmeldung eingerichtet hast. Sie schützt den Verein, falls ein Passwort in falsche Hände gerät. Das Einrichten dauert etwa zwei Minuten; danach gilt dein Recht sofort.": "This function is paused until you set up two-factor sign-in. It protects the club if a password falls into the wrong hands. Setting it up takes about two minutes; your right applies straight away afterwards."
+  "Diese Funktion ruht, bis du die Zwei-Faktor-Anmeldung eingerichtet hast. Sie schützt den Verein, falls ein Passwort in falsche Hände gerät. Das Einrichten dauert etwa zwei Minuten; danach gilt dein Recht sofort.": "This function is paused until you set up two-factor sign-in. It protects the club if a password falls into the wrong hands. Setting it up takes about two minutes; your right applies straight away afterwards.",
+  "Kontakt speichern": "Save contact",
+  "In Kalender-App öffnen": "Open in calendar app",
+  "QR-Code für das Kalender-Abo": "QR code for the calendar subscription",
+  "Am iPhone mit der Kamera scannen, dann „Abonnieren“ tippen. Bei Android den Link kopieren und in Google Kalender im Browser unter „Andere Kalender“ › „Per URL“ einfügen. Google Kalender lädt Abos nur etwa einmal am Tag neu, die HUBIplan-App trägt Termine schneller in den Kalender des Handys ein.": "On an iPhone, scan it with the camera and tap “Subscribe”. On Android, copy the link and paste it in Google Calendar in the browser under “Other calendars” › “From URL”. Google Calendar refreshes subscriptions only about once a day; the HUBIplan app adds events to the phone’s calendar faster."
 }

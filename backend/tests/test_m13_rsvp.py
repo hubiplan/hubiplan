@@ -373,6 +373,22 @@ class TestKalenderAbo:
         assert Client().get(new).status_code == 404
         assert PersonalCalendar.objects.count() == 0
 
+    def test_persoenliches_abo_mit_etag(self, cal, board_a, zug, api):
+        # Kalender-Apps fragen oft nach; ohne Änderung nur 304 (Konzept CardDAV/CalDAV, C0)
+        _, user, access = member_with_access(cal["a"], "Erika", depts=[zug])
+        create(api(board_a), org_base(cal["a"]), title="JHV", starts_at=soon(), ends_at=soon(22))
+        url = api(user).put(f"{portal(access)}events/feed/").json()["ics_url"]
+        first = Client().get(url)
+        assert first.status_code == 200 and first["ETag"]
+        again = Client().get(url, HTTP_IF_NONE_MATCH=first["ETag"])
+        assert again.status_code == 304 and again.content == b""
+        create(api(board_a), org_base(cal["a"]), title="Fest", starts_at=soon(), ends_at=soon(22))
+        changed = Client().get(url, HTTP_IF_NONE_MATCH=first["ETag"])
+        assert changed.status_code == 200 and b"SUMMARY:Fest" in changed.content
+        # Auch mit passendem ETag prüft jeder Abruf zuerst den Zugang
+        access.delete()
+        assert Client().get(url, HTTP_IF_NONE_MATCH=changed["ETag"]).status_code == 404
+
     def test_vorstands_abo(self, cal, board_a, zug, api):
         # Eigener Link nur mit den Terminen „nur Vorstand“, nur für Vorstandsmitglieder,
         # Rolle bei jedem Abruf geprüft (Ralf 19.11.2026, Weg 3)

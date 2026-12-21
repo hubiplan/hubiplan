@@ -16,6 +16,7 @@ from access.api_base import AuditMixin
 from access.catalog import FINANCE_EDIT, FINANCE_VIEW, PARTNERS_EDIT, PARTNERS_VIEW
 from access.modules import module_on
 from audit.log import record
+from core import vcard
 from core.tabellen import ReadError, _check_zip
 from finance.models import Booking
 
@@ -32,10 +33,26 @@ from .services import (
     can_edit_money,
     can_see_money,
     next_number,
+    partner_vcards,
 )
 
 
-class PartnerViewSet(PartnerAccess, AuditMixin, viewsets.ModelViewSet):
+class _VcardMixin:
+    """„Kontakt speichern“ im Browser und in der App (gleiche Datei, gleicher Protokolleintrag)."""
+
+    @action(detail=True, methods=["get"])
+    def vcard(self, request, *args, **kwargs):
+        """Der Partner und seine Ansprechpartner als vCard-Datei.
+
+        Nur, was die Person am Partner ohnehin sieht; einzelne Karte auf Wunsch, kein
+        abonnierbares Adressbuch (Konzept CardDAV/CalDAV, 21.12.2026)."""
+        partner = self.get_object()
+        cards = partner_vcards(partner)
+        record(self.org, request.user, "view", partner, {"Kontakt gespeichert": [None, "vCard"]})
+        return vcard.response(cards, partner.name)
+
+
+class PartnerViewSet(_VcardMixin, PartnerAccess, AuditMixin, viewsets.ModelViewSet):
     serializer_class = PartnerSerializer
     http_method_names = ["get", "post", "patch", "delete", "head", "options"]
     pagination_class = None
@@ -304,7 +321,7 @@ class PartnerContactViewSet(PartnerAccess, AuditMixin, viewsets.ModelViewSet):
             self._one_primary(serializer.instance)
 
 
-class PartnerLookupViewSet(PartnerAccess, viewsets.ReadOnlyModelViewSet):
+class PartnerLookupViewSet(_VcardMixin, PartnerAccess, viewsets.ReadOnlyModelViewSet):
     """Kontaktsuche für die App (P5): aktive Partner mit Ansprechpartnern, nur lesen.
 
     ``?suche=`` findet Name, Nummer, Ort und Ansprechpartner; höchstens 200 Treffer."""

@@ -1,5 +1,6 @@
 // Zu- und Absagen: eigene Rückmeldung, Teilnehmerliste des Vorstands, Kalender-Abo.
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { QRCodeSVG } from 'qrcode.react'
 import { eventApi } from '../../api/events.ts'
 import type {
   CalendarBase,
@@ -12,6 +13,7 @@ import type {
 import { errorMessage, useLoad } from '../forms.ts'
 import { Alert, Field, Loading } from '../ui.tsx'
 import { berlin, formatDay } from './time.ts'
+import { webcalUrl } from './webcal.ts'
 import { confirmDialog } from '../dialog.ts'
 import { useTerms } from '../../org/terms.ts'
 import { t, tc, tn } from '../../i18n/index.ts'
@@ -552,6 +554,22 @@ function FeedCard({ base, board }: { base: CalendarBase; board: boolean }) {
               <p className="muted small">
                 {t(
                   'Kopiere den Link jetzt. Aus Sicherheitsgründen zeigen wir ihn nur dieses eine Mal an.',
+                )}
+              </p>
+              <div className="button-row">
+                <a className="button button-ghost" href={webcalUrl(data.ics_url)}>
+                  {t('In Kalender-App öffnen')}
+                </a>
+              </div>
+              <QRCodeSVG
+                value={webcalUrl(data.ics_url)}
+                size={180}
+                marginSize={2}
+                title={t('QR-Code für das Kalender-Abo')}
+              />
+              <p className="muted small">
+                {t(
+                  'Am iPhone mit der Kamera scannen, dann „Abonnieren“ tippen. Bei Android den Link kopieren und in Google Kalender im Browser unter „Andere Kalender“ › „Per URL“ einfügen. Google Kalender lädt Abos nur etwa einmal am Tag neu, die HUBIplan-App trägt Termine schneller in den Kalender des Handys ein.',
                 )}
               </p>
             </>
