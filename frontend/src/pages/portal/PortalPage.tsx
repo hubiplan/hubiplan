@@ -494,7 +494,7 @@ function PortalOverview({ entry }: { entry: PortalEntry }) {
         </Alert>
       )}
       {error && <Alert kind="error">{error}</Alert>}
-      {data && <ClubContact club={data.club} />}
+      {data && <ClubContact club={data.club} accessId={entry.id} />}
     </section>
   )
 }

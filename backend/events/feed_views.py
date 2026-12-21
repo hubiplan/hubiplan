@@ -29,7 +29,7 @@ from .models import (
     Event,
     PersonalCalendar,
 )
-from .public_views import _imprint_note
+from .public_views import _content_tag, _imprint_note
 from .recurrence import occurrences
 from .views import DeptCalendarMixin, OrgCalendarMixin, PortalCalendarMixin
 
@@ -159,8 +159,16 @@ def _feed_response(request, name: str, items, club) -> HttpResponse:
     body = ical.calendar(
         name, items, request.get_host().split(":")[0], description=_imprint_note(club)
     )
-    response = HttpResponse(body, content_type="text/calendar; charset=utf-8")
-    response["Content-Disposition"] = 'inline; filename="termine.ics"'
+    # Wie beim öffentlichen Abo: Kalender-Apps, die oft nachfragen, bekommen ohne Änderung
+    # nur 304 ohne Inhalt (Konzept CardDAV/CalDAV C0, 21.12.2026). Das ETag hängt nur am
+    # ausgelieferten Inhalt; die Prüfung des Zugangs läuft trotzdem bei jedem Abruf.
+    tag = '"' + _content_tag(body) + '"'
+    if tag in [t.strip() for t in request.headers.get("If-None-Match", "").split(",")]:
+        response = HttpResponse(status=304)
+    else:
+        response = HttpResponse(body, content_type="text/calendar; charset=utf-8")
+        response["Content-Disposition"] = 'inline; filename="termine.ics"'
+    response["ETag"] = tag
     response["Cache-Control"] = "private, max-age=300"
     return response
 

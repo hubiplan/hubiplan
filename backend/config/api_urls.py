@@ -1745,6 +1745,7 @@ urlpatterns = [
     path("me/contexts/", device_context_views.MyContextsView.as_view(), name="my-contexts"),
     path("orgs/<int:org_id>/", include(org_patterns)),
     path("depts/<int:dept_id>/", include(dept_patterns)),
+    path("portal/<int:access_id>/club.vcf", portal_member_views.PortalClubVcardView.as_view()),
     path("portal/<int:access_id>/", portal_member_views.PortalDetailView.as_view(), name="portal"),
     *entry_urls.portal_patterns,
     *competition_urls.portal_patterns,

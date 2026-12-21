@@ -23,6 +23,7 @@ from access.catalog import (
     PARTNERS_VIEW,
 )
 from audit.log import record
+from core import vcard
 from core.tenancy import rls_bypass
 from finance.models import BankLine, Booking, CashReceipt, Donation
 from finance.models.base import iban_valid
@@ -345,3 +346,53 @@ def _haystack(partner: BusinessPartner) -> str:
     parts = [partner.name, partner.number, details.get("city", ""), details.get("email", "")]
     parts += [f"{c.first_name} {c.last_name} {c.function}" for c in partner.contacts.all()]
     return " ".join(p for p in parts if p).casefold()
+
+
+def partner_vcards(partner: BusinessPartner) -> list[vcard.Card]:
+    """Karte des Partners und je Ansprechpartner eine Karte (Hauptansprechpartner zuerst).
+
+    Bei Privatpersonen ist der Partner selbst die Person; sonst erscheint er als Firma.
+    Bankdaten, Steuerangaben und Notizen kommen nie in die Karte.
+    """
+    details = partner.details or {}
+    name = (details.get("name") or partner.name or "").strip()
+    country = (details.get("country") or "").strip()
+    address = vcard.Address(
+        street=details.get("street", ""),
+        postal_code=details.get("postcode", ""),
+        city=details.get("city", ""),
+        country="" if country == "DE" else country,
+    )
+    person = partner.kind == BusinessPartner.Kind.PERSON
+    first, last = "", ""
+    if person:
+        first, _, last = name.rpartition(" ")
+    cards = [
+        vcard.Card(
+            name=name,
+            first_name=first,
+            last_name=last or name,
+            company=not person,
+            emails=[details.get("email", "")],
+            phones=[details.get("phone", "")],
+            address=address or None,
+            url=details.get("website", "") or partner.website_url,
+        )
+    ]
+    contacts = sorted(partner.contacts.all(), key=lambda c: (not c.is_primary, c.pk))
+    for contact in contacts:
+        full = " ".join(p for p in (contact.first_name, contact.last_name) if p).strip()
+        if not full:
+            continue
+        cards.append(
+            vcard.Card(
+                name=full,
+                first_name=contact.first_name,
+                last_name=contact.last_name,
+                organization="" if person else name,
+                title=contact.function,
+                emails=[contact.email],
+                phones=[contact.phone],
+            )
+        )
+    return cards

@@ -10,6 +10,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from access.modules import active_modules, any_module_on, module_on
+from core import vcard
 from core.tenancy import tenant_context
 from memberaccess.models import PortalAccess
 from members.models import (
@@ -280,6 +281,31 @@ class PortalDetailView(APIView):
             ]
             data["cancellation"] = cancellation.info(club, membership)
         return Response(data)
+
+
+class PortalClubVcardView(APIView):
+    """„Kontakt speichern“ in der Kontaktkarte: Anschrift und Kontaktwege des Vereins als vCard.
+
+    Nur Angaben der Einheit selbst (wie in der Karte „Kontakt“), keine Personen."""
+
+    def get(self, request, access_id: int):
+        access = _portal_access(request.user, access_id)
+        club = access.organization
+        address = vcard.Address(
+            extra=club.address_extra,
+            street=club.street,
+            postal_code=club.postal_code,
+            city=club.city,
+        )
+        card = vcard.Card(
+            name=club.name,
+            company=True,
+            emails=[club.contact_email],
+            phones=[club.contact_phone],
+            address=address or None,
+            url=club.website,
+        )
+        return vcard.response([card], club.name)
 
 
 class PortalChangeSerializer(serializers.Serializer):
