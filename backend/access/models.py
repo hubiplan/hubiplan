@@ -178,12 +178,20 @@ class RoleAssignmentQuerySet(models.QuerySet):
 
 
 class OrgAssignmentManager(models.Manager.from_queryset(RoleAssignmentQuerySet)):
-    """Zuordnungen zu Benutzerkonten bzw. Akten, ohne Inhaber von Untereinheiten-Rollen."""
+    """Zuordnungen zu Benutzerkonten bzw. Akten, ohne Inhaber von Untereinheiten-Rollen.
+
+    Auch Mitarbeitende mit einer Rolle einer Untereinheit fehlen hier: Ihre Rechte gelten nur
+    dort (``memberaccess.services.department_contexts``), nie in der ganzen Einheit."""
 
     use_in_migrations = True
 
     def get_queryset(self):
-        return super().get_queryset().filter(membership__isnull=True)
+        return (
+            super()
+            .get_queryset()
+            .filter(membership__isnull=True)
+            .exclude(employment__isnull=False, role__department__isnull=False)
+        )
 
 
 def protect_unit_holders(collector, field, sub_objs, using):

@@ -19,6 +19,11 @@ ausgeschaltet). Seite: Einstellungen › Mitarbeitende. Rechte: `roles.view` zum
 - `RoleAssignment.employment`: Rollen aus einer Beschäftigung. Sie folgen deren Zeitraum und enden
   mit ihr. Andere Rollen desselben Kontos (etwa als Kassenprüfer) bleiben unberührt.
 
+- Rollen von Untereinheiten: Eine Beschäftigung kann statt oder neben Tätigkeitsrollen auch Rollen
+  selbst verwalteter Untereinheiten haben. Sie geben Rechte nur dort und darunter
+  (`memberaccess.services.department_contexts`), nie in der ganzen Einheit; der Standardmanager
+  `RoleAssignment.objects` lässt sie deshalb aus.
+
 Eine Beschäftigung ist keine Mitgliedschaft: Sie zählt nicht in Statistiken, Beiträgen oder
 Bestandsmeldungen.
 
@@ -60,8 +65,8 @@ Rechte frei anpassen.
 
 ## Etappen
 
-1. Beschäftigung, Tätigkeitsrollen, Seite Mitarbeitende (dieser Stand).
-2. Rollen von Untereinheiten an Beschäftigungen.
+1. Beschäftigung, Tätigkeitsrollen, Seite Mitarbeitende (umgesetzt).
+2. Rollen von Untereinheiten an Beschäftigungen (umgesetzt).
 3. Leitung von Gruppen, Übungseinheiten, Mannschaften, Helferschichten und Kursen.
 4. Apps (Android und iOS).
 5. Vereinswebseite: Geschäftsstelle als Kontakt.

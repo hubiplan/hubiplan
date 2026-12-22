@@ -64,10 +64,7 @@ class StaffListView(_StaffBase):
         return Response(
             {
                 "employments": rows,
-                "roles": [
-                    {"id": r.pk, "name": r.name, "permissions": r.permissions}
-                    for r in staff.activity_roles(self.org)
-                ],
+                "roles": staff.role_choices(self.org),
                 "kinds": [
                     {"value": value, "label": str(label)}
                     for value, label in Employment.Kind.choices
@@ -139,6 +136,6 @@ class StaffTemplatesView(_StaffBase):
         step_up.require(request)
         role = staff.role_from_template(self.org, request.user, self._data().get("template"))
         return Response(
-            {"id": role.pk, "name": role.name, "permissions": role.permissions},
+            {"id": role.pk, "name": role.name, "unit": None, "permissions": role.permissions},
             status=status.HTTP_201_CREATED,
         )

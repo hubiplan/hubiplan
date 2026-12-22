@@ -1,5 +1,5 @@
 // Einstellungen › Mitarbeitende: Liste, Aufnahme mit Rolle aus Vorlage und Menüpunkt je Modul.
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
@@ -37,7 +37,9 @@ const employment = (id: number, name: string, extra = {}) => ({
 })
 
 function setup(modules = [...testOrg().modules, 'staff']) {
-  const roles: { id: number; name: string; permissions: string[] }[] = []
+  const roles: { id: number; name: string; unit: string | null; permissions: string[] }[] = [
+    { id: 5, name: 'Betreuung (Jugend)', unit: 'Jugend', permissions: [] },
+  ]
   const created: unknown[] = []
   fakeApi({
     [SESSION]: loggedIn,
@@ -58,8 +60,9 @@ function setup(modules = [...testOrg().modules, 'staff']) {
       body: [{ id: 'office', name: 'Geschäftsstelle', description: '', permissions: [] }],
     }),
     'POST /api/orgs/7/staff/templates/': () => {
-      roles.push({ id: 9, name: 'Geschäftsstelle', permissions: [] })
-      return { status: 201, body: roles[0] }
+      const role = { id: 9, name: 'Geschäftsstelle', unit: null, permissions: [] }
+      roles.push(role)
+      return { status: 201, body: role }
     },
     'POST /api/orgs/7/staff/': (init?: RequestInit) => {
       created.push(JSON.parse(String(init?.body)))
@@ -103,6 +106,8 @@ describe('Einstellungen › Mitarbeitende', () => {
     )
     await userEvent.click(screen.getByRole('button', { name: 'Rolle anlegen' }))
     expect(await screen.findByRole('checkbox', { name: 'Geschäftsstelle' })).toBeChecked()
+    const units = screen.getByRole('group', { name: 'Rollen in Untereinheiten' })
+    await userEvent.click(within(units).getByRole('checkbox', { name: 'Betreuung (Jugend)' }))
     await userEvent.click(screen.getByRole('button', { name: 'Speichern' }))
     await waitFor(() => expect(created).toHaveLength(1))
     expect(created[0]).toMatchObject({
@@ -110,7 +115,7 @@ describe('Einstellungen › Mitarbeitende', () => {
       last_name: 'Neu',
       email: 'p@example.org',
       activity: 'Büro',
-      roles: [9],
+      roles: [9, 5],
     })
     expect(
       await screen.findByText('Gespeichert. Die Einladung zum Konto ist unterwegs.'),

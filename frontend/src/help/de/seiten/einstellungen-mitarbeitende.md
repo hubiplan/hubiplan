@@ -26,6 +26,8 @@ Klicke auf „Mitarbeiterin oder Mitarbeiter hinzufügen“, trage Name, E-Mail-
 
 Tätigkeitsrollen sind Rollen der Art „Tätigkeit“. Du legst sie unter Einstellungen › Rollen und Rechte an oder direkt hier aus einer Vorlage (Geschäftsstelle, Buchhaltung, Hauswart, Theke und Kasse). Eine Tätigkeit ist nie Vorstand, steht nie im Impressum, auf dem Briefbogen oder in der Ämterchronik. Die Rollen gelten so lange wie die Beschäftigung; endet sie, enden auch diese Rollen.
 
+**Rollen in Untereinheiten**: Soll jemand nur in einer Untereinheit arbeiten, wähle statt einer Tätigkeitsrolle eine Rolle dieser Untereinheit. Sie gilt dort und in allem darunter, nicht im übrigen Verein. Zur Wahl stehen die Rollen von Untereinheiten, die sich selbst verwalten.
+
 Pflichten: Wer eine Beschäftigung hat, muss die Zwei-Faktor-Anmeldung einrichten und sich bei der ersten Anmeldung auf Vertraulichkeit verpflichten. Die Tabelle zeigt beides. Bei der Art „extern beauftragt“ braucht ihr zusätzlich einen Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).
 
 Beenden: Öffne die Beschäftigung und klicke auf „Beschäftigung beenden“. Vorher siehst du, welche Rollen damit enden. Rollen, die die Person aus einer Mitgliedschaft hat, bleiben. Ein Jahr nach dem Ende entfernt HUBIplan Telefon und Kontoangaben; es bleiben nur Name, Tätigkeit und Zeitraum.

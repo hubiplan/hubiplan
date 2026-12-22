@@ -99,7 +99,7 @@ def _gehoert_zu(user, unit) -> bool:
         return False
     with rls_bypass():
         ids = set(
-            RoleAssignment.objects.filter(user=user).values_list("organization_id", flat=True)
+            RoleAssignment.all_objects.filter(user=user).values_list("organization_id", flat=True)
         )
         ids |= member_access.org_ids(user)
         return any(unit in org.ancestors() for org in Organization.objects.filter(pk__in=ids))

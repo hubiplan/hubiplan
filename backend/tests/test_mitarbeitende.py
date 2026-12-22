@@ -10,9 +10,12 @@ from django.core import mail
 
 from access import staff
 from access.models import Employment, Role, RoleAssignment
-from access.permissions import assigned_permissions
+from access.permissions import assigned_permissions, organizations_for
+from accounts.deletion import with_access
 from accounts.models import User
-from core.tenancy import rls_bypass
+from core.tenancy import rls_bypass, tenant_context
+from memberaccess.services import department_contexts
+from organizations.models import Department, DepartmentRole
 from privacy import auskunft as privacy_auskunft
 from privacy import vertraulichkeit
 from privacy.models import PrivacySettings
@@ -242,3 +245,84 @@ def test_ohne_rollenrecht_kein_zugriff(api, club, office_role):
     user = make_user("leser@example.org")
     give_role(user, club, ["members.view"], name="Leser")
     assert api(user).get(url(club)).status_code == 403
+
+
+# --- Rollen von Untereinheiten ---
+
+
+@pytest.fixture
+def unit_role(club):
+    club.department_access_enabled = True
+    club.save()
+    with tenant_context(club.pk):
+        youth = Department.objects.create(
+            organization=club, name="Jugend", founding_year=1990, self_managed=True
+        )
+        Department.objects.create(
+            organization=club, parent=youth, name="Gruppe 1", founding_year=1995
+        )
+        Department.objects.create(
+            organization=club, name="Senioren", founding_year=1950, self_managed=True
+        )
+        return DepartmentRole.objects.create(
+            department=youth, name="Betreuung", permissions=["members.view", "todos.edit"]
+        )
+
+
+def test_rolle_einer_untereinheit_gilt_nur_dort(api, club, board_a, unit_role):
+    c = api(board_a)
+    choices = c.get(url(club)).json()["roles"]
+    assert [(r["name"], r["unit"]) for r in choices] == [("Betreuung (Jugend)", "Jugend")]
+    row = new_staff(c, club, unit_role).json()
+    assert [r["name"] for r in row["roles"]] == ["Betreuung (Jugend)"]
+    user = User.objects.get(email="petra@example.org")
+
+    # in der Einheit selbst kein einziges Recht
+    assert assigned_permissions(user, club) == set()
+    assert organizations_for(user) == []
+    # in der Untereinheit und darunter ja, in anderen Untereinheiten nicht
+    contexts = department_contexts(user)
+    assert {ctx.department.name for ctx in contexts.values()} == {"Jugend", "Gruppe 1"}
+    assert all("members.view" in ctx.permissions for ctx in contexts.values())
+
+    staff_client = api(user)
+    assert staff_client.get(f"/api/orgs/{club.pk}/members/").status_code in (403, 404)
+    dept = unit_role.department_id
+    assert staff_client.get(f"/api/depts/{dept}/members/").status_code == 200
+    assert staff_client.get(f"/api/depts/{dept}/todos/").status_code == 200
+    other = Department.objects.filter(name="Senioren").first()
+    assert other is None or staff_client.get(f"/api/depts/{other.pk}/members/").status_code == 404
+
+    # Das Konto gilt nicht als verwaist, und die Vertraulichkeit ist Pflicht
+    with rls_bypass():
+        assert with_access().filter(pk=user.pk).exists()
+        assert user.pk in vertraulichkeit.required_users(club)
+
+    c.post(url(club, f"{row['id']}/end/"), {"day": "2026-01-31"}, content_type=JSON)
+    assert department_contexts(user) == {}
+
+
+def test_untereinheit_nur_zur_wahl_wenn_selbst_verwaltet(api, club, board_a, unit_role):
+    c = api(board_a)
+    row = new_staff(c, club, unit_role).json()
+    with tenant_context(club.pk):
+        Department.objects.filter(pk=unit_role.department_id).update(self_managed=False)
+    user = User.objects.get(email="petra@example.org")
+    assert department_contexts(user) == {}
+    assert c.get(url(club)).json()["roles"] == []
+    # Andere Angaben lassen sich weiter ändern, die Rolle bleibt stehen
+    r = c.patch(
+        url(club, f"{row['id']}/"),
+        {"activity": "Betreuung", "roles": [unit_role.pk], "version": row["version"]},
+        content_type=JSON,
+    )
+    assert r.status_code == 200, r.content
+
+
+def test_rolle_eines_fremden_vereins_abgelehnt(api, orgs, club, board_a):
+    with tenant_context(orgs["b"].pk):
+        dept = Department.objects.create(
+            organization=orgs["b"], name="Fremd", founding_year=1990, self_managed=True
+        )
+        role = DepartmentRole.objects.create(department=dept, name="Leitung", permissions=[])
+    assert new_staff(api(board_a), club, role).status_code == 400

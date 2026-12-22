@@ -37,7 +37,7 @@ def _off(org) -> set[int]:
 
 
 def _assignments(org):
-    return RoleAssignment.objects.active().filter(
+    return RoleAssignment.all_objects.active().filter(
         organization=org, user__isnull=False, user__is_active=True
     )
 

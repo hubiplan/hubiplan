@@ -41,6 +41,8 @@ export interface Employment {
 export interface ActivityRole {
   id: number
   name: string
+  /** Name der Untereinheit; null: Tätigkeitsrolle der ganzen Einheit */
+  unit: string | null
   permissions: string[]
 }
 

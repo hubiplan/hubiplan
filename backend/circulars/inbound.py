@@ -243,6 +243,11 @@ def eligible_senders(ml: MailingList) -> list:
             .values_list("user_id", flat=True)
         )
         if ml.department_id:
+            unit_roles = RoleAssignment.all_objects.active().filter(
+                role__department_id=ml.department_id
+            )
+            # Mitarbeitende mit einer Rolle der Untereinheit
+            ids |= set(unit_roles.filter(user__isnull=False).values_list("user_id", flat=True))
             memberships = (
                 RoleAssignment.all_objects.active()
                 .filter(role__department_id=ml.department_id, membership__isnull=False)

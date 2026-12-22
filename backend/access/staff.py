@@ -142,6 +142,42 @@ def activity_roles(org) -> list[Role]:
     )
 
 
+def unit_roles(org) -> list[Role]:
+    """Rollen selbst verwalteter Untereinheiten: Sie geben Rechte nur dort und darunter.
+
+    Dieselben Bedingungen wie in ``memberaccess.services.department_contexts``; was dort keine
+    Rechte gibt, steht hier nicht zur Wahl."""
+    if not org.department_access_enabled:
+        return []
+    return list(
+        Role.all_objects.filter(
+            organization=org, department__is_active=True, department__self_managed=True
+        )
+        .select_related("department")
+        .order_by("department__sort_order", "department__name", "position", "name")
+    )
+
+
+def role_label(role: Role) -> str:
+    """Name der Rolle, bei Untereinheiten mit deren Namen: „Kassierer (Jugendabteilung)“."""
+    if role.department_id is None:
+        return role.name
+    return f"{role.name} ({role.department.display_name})"
+
+
+def role_choices(org) -> list[dict]:
+    """Rollen, die eine Beschäftigung haben kann; ``unit`` nennt die Untereinheit."""
+    return [
+        {
+            "id": r.pk,
+            "name": role_label(r),
+            "unit": r.department.display_name if r.department_id else None,
+            "permissions": r.permissions,
+        }
+        for r in [*activity_roles(org), *unit_roles(org)]
+    ]
+
+
 # --- Lesen ---
 
 # Wer die Verpflichtung auf Vertraulichkeit bestätigt hat: meldet der Datenschutz in seiner
@@ -168,7 +204,7 @@ def _roles_of(employment: Employment, day: datetime.date) -> list[dict]:
             {
                 "assignment": a.pk,
                 "id": a.role_id,
-                "name": a.role.name,
+                "name": role_label(a.role),
                 "valid_from": a.valid_from,
                 "valid_until": a.valid_until,
             }
@@ -211,7 +247,7 @@ def listing(org) -> list[Employment]:
     rows = list(
         Employment.objects.filter(organization=org)
         .select_related("user")
-        .prefetch_related("assignments__role")
+        .prefetch_related("assignments__role__department")
     )
     rows.sort(
         key=lambda e: (
@@ -259,7 +295,9 @@ def _kind(data: dict) -> str:
     return value
 
 
-def _role_ids(org, data: dict) -> list[Role] | None:
+def _role_ids(org, data: dict, employment: Employment | None = None) -> list[Role] | None:
+    """Gewählte Rollen. Was die Beschäftigung schon hat, darf bleiben, auch wenn es nicht mehr
+    zur Wahl steht (etwa weil die Untereinheit gerade nicht selbst verwaltet ist)."""
     if "roles" not in data:
         return None
     ids = data.get("roles")
@@ -267,11 +305,14 @@ def _role_ids(org, data: dict) -> list[Role] | None:
         isinstance(i, int) and not isinstance(i, bool) for i in ids
     ):
         raise serializers.ValidationError({"roles": gettext("Bitte Rollen auswählen.")})
-    roles = {r.pk: r for r in activity_roles(org)}
+    roles = {r.pk: r for r in [*activity_roles(org), *unit_roles(org)]}
+    if employment is not None:
+        for a in employment.assignments.select_related("role"):
+            roles.setdefault(a.role_id, a.role)
     unknown = [i for i in ids if i not in roles]
     if unknown:
         raise serializers.ValidationError(
-            {"roles": gettext("Nur Rollen der Art „Tätigkeit“ dieser Einheit.")}
+            {"roles": gettext("Nur Tätigkeitsrollen und Rollen selbst verwalteter Untereinheiten.")}
         )
     return [roles[i] for i in dict.fromkeys(ids)]
 
@@ -433,7 +474,7 @@ def update(org, actor, pk: int, data: dict) -> Employment:
     if "valid_until" in data:
         employment.valid_until = _date(data, "valid_until", required=False)
     _check_period(employment.valid_from, employment.valid_until)
-    roles = _role_ids(org, data)
+    roles = _role_ids(org, data, employment)
     employment.save()
     changes = diff(before, snapshot(employment))
     if changes:
@@ -465,18 +506,19 @@ def end_preview(org, employment: Employment, day: datetime.date) -> dict:
     und ohne Mitgliederbereich wird das Konto nach der üblichen Frist gelöscht
     (``accounts/deletion.py``)."""
     roles = [
-        a.role.name
-        for a in employment.assignments.select_related("role")
+        role_label(a.role)
+        for a in employment.assignments.select_related("role__department")
         if a.valid_until is None or a.valid_until > day
     ]
     other = []
     if employment.user_id:
-        other = list(
-            RoleAssignment.objects.filter(organization=org, user_id=employment.user_id)
+        other = [
+            role_label(a.role)
+            for a in RoleAssignment.all_objects.filter(organization=org, user_id=employment.user_id)
             .exclude(employment=employment)
             .filter(Q(valid_until__isnull=True) | Q(valid_until__gt=day))
-            .values_list("role__name", flat=True)
-        )
+            .select_related("role__department")
+        ]
     return {"day": day, "roles": roles, "other_roles": other}
 
 

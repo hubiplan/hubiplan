@@ -12354,5 +12354,7 @@
     "other": "Show ended employments ({n})"
   },
   "Tätigkeit: für Mitarbeitende ohne Mitgliedschaft; nie Vorstand, Impressum, Briefbogen oder Ämterchronik.": "Job: for staff without membership; never board, legal notice, letterhead or office chronicle.",
-  "Tätigkeit (Mitarbeitende)": "Job (staff)"
+  "Tätigkeit (Mitarbeitende)": "Job (staff)",
+  "Rollen in Untereinheiten": "Roles in units",
+  "Diese Rollen gelten nur in der genannten Untereinheit und allem darunter, nicht im übrigen Verein.": "These roles apply only in the named unit and everything below it, not in the rest of the club."
 }

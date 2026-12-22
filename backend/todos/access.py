@@ -113,9 +113,11 @@ def role_ids(user, scope):
             return set()
         dept = Department.objects.get(pk=scope.department_id)
         units = [node.pk for node in dept.ancestors() if node.type == "unit"]
-        assignments = assignments.filter(
-            membership_id=ctx.membership_id, role__department_id__in=units
-        )
+        # Als Mitglied über die Mitgliedschaft, als Mitarbeitende über die Beschäftigung
+        own = Q(user=user, employment__isnull=False)
+        if ctx.membership_id is not None:
+            own |= Q(membership_id=ctx.membership_id)
+        assignments = assignments.filter(own, role__department_id__in=units)
     return set(assignments.values_list("role_id", flat=True))
 
 

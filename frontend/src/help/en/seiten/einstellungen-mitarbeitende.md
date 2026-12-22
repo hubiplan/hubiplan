@@ -16,6 +16,8 @@ Click “Add staff member”, enter name, email address, job, type of employment
 
 Job roles are roles of the type “Job”. You create them under Settings › Roles and permissions or right here from a template (office, bookkeeping, caretaker, bar and till). A job is never board, never appears in the legal notice, on the letterhead or in the office chronicle. The roles last as long as the employment; when it ends, these roles end too.
 
+**Roles in units**: If someone should only work in one unit, choose a role of that unit instead of a job role. It applies there and in everything below, not in the rest of the club. You can choose roles of units that manage themselves.
+
 Obligations: Anyone with an employment must set up two-factor sign-in and pledge confidentiality at their first sign-in. The table shows both. For the type “external contractor” you additionally need a data processing agreement (Art. 28 GDPR).
 
 Ending: Open the employment and click “End employment”. Beforehand you see which roles end with it. Roles the person holds through a membership remain. One year after the end, HUBIplan removes phone and account details; only name, job and period remain.

@@ -42,9 +42,10 @@ def _active_roles(on: datetime.date | None = None):
 
     on = on or timezone.localdate()
     # Laufende und künftige Ämter: Wer ab nächstem Monat Kassenwart wird, braucht das Konto
-    return RoleAssignment.objects.filter(
-        user__isnull=False, valid_until__isnull=True
-    ) | RoleAssignment.objects.filter(user__isnull=False, valid_until__gte=on)
+    # Alle Rollen am Konto, auch die von Untereinheiten aus einer Beschäftigung
+    return RoleAssignment.all_objects.filter(user__isnull=False).filter(
+        Q(valid_until__isnull=True) | Q(valid_until__gte=on)
+    )
 
 
 def with_access():

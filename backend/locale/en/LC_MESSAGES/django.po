@@ -21200,8 +21200,8 @@ msgstr "{x} is missing."
 msgid "Bitte Rollen auswählen."
 msgstr "Please select roles."
 
-msgid "Nur Rollen der Art „Tätigkeit“ dieser Einheit."
-msgstr "Only roles of the type “Job” of this unit."
+msgid "Nur Tätigkeitsrollen und Rollen selbst verwalteter Untereinheiten."
+msgstr "Only job roles and roles of self-managed units."
 
 msgid "Für dieses Konto gibt es hier schon eine laufende Beschäftigung."
 msgstr "There is already an ongoing employment for this account here."

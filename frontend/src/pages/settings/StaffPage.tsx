@@ -275,6 +275,9 @@ function EmploymentForm({
   const [templateBusy, setTemplateBusy] = useState(false)
   const templates = useLoad(() => staffApi.templates(orgId), [orgId])
 
+  const clubRoles = list.roles.filter((r) => r.unit === null)
+  const unitRoles = list.roles.filter((r) => r.unit !== null)
+
   function toggleRole(id: number, on: boolean) {
     form.set('roles', on ? [...v.roles, id] : v.roles.filter((r) => r !== id))
   }
@@ -406,10 +409,10 @@ function EmploymentForm({
           )}
         </p>
         {form.errors.roles && <Alert kind="error">{form.errors.roles}</Alert>}
-        {list.roles.length === 0 && (
+        {clubRoles.length === 0 && (
           <p className="muted small">{t('Es gibt noch keine Tätigkeitsrollen.')}</p>
         )}
-        {list.roles.map((r) => (
+        {clubRoles.map((r) => (
           <Checkbox
             key={r.id}
             label={r.name}
@@ -443,6 +446,24 @@ function EmploymentForm({
           </div>
         )}
       </fieldset>
+      {unitRoles.length > 0 && (
+        <fieldset className="stack-sm">
+          <legend>{t('Rollen in Untereinheiten')}</legend>
+          <p className="muted small">
+            {t(
+              'Diese Rollen gelten nur in der genannten Untereinheit und allem darunter, nicht im übrigen Verein.',
+            )}
+          </p>
+          {unitRoles.map((r) => (
+            <Checkbox
+              key={r.id}
+              label={r.name}
+              checked={v.roles.includes(r.id)}
+              onChange={(on) => toggleRole(r.id, on)}
+            />
+          ))}
+        </fieldset>
+      )}
       <div className="button-row">
         <button type="submit" className="button button-primary" disabled={form.busy}>
           {t('Speichern')}
