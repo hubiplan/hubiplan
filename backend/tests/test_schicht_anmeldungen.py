@@ -56,6 +56,7 @@ def test_jeder_teil_der_auskunft_ist_angemeldet():
     assert set(auskunft._account_parts) == {
         "aufgaben",
         "andere_instanzen",
+        "beschaeftigung",
         "briefbogen",
         "geräte",
         "ki_assistenten",

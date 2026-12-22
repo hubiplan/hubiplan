@@ -249,6 +249,7 @@
 /api/app/v1/admin/u/<einheit>/staff/.employments[].person
 /api/app/v1/admin/u/<einheit>/staff/.employments[].roles[].valid_until
 /api/app/v1/admin/u/<einheit>/staff/.employments[].valid_until
+/api/app/v1/admin/u/<einheit>/staff/.employments[].website_consent_on
 /api/app/v1/admin/u/<einheit>/todos/.items[].deleted_at
 /api/app/v1/admin/u/<einheit>/todos/.items[].department
 /api/app/v1/admin/u/<einheit>/todos/.items[].series
