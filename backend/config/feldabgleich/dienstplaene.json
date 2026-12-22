@@ -3,27 +3,27 @@
   "antworten": [
    [
     {
-     "id": 310,
+     "id": 67,
      "name": "Ersthelfer"
     },
     {
-     "id": 309,
+     "id": 66,
      "name": "Standaufsicht"
     },
     {
-     "id": 311,
+     "id": 68,
      "name": "Jugendbasislizenz"
     },
     {
-     "id": 312,
+     "id": 69,
      "name": "Erweitertes Führungszeugnis"
     },
     {
-     "id": 313,
+     "id": 70,
      "name": "Spielerpass"
     },
     {
-     "id": 314,
+     "id": 71,
      "name": "Hygieneschulung"
     }
    ]
@@ -37,11 +37,11 @@
     "mine": [
      {
       "duty": "Theke",
-      "ends_at": "2026-12-29T17:00:00Z",
-      "id": 1776,
+      "ends_at": "2027-01-11T17:00:00Z",
+      "id": 431,
       "location": "",
       "plan": "Sommerfest",
-      "starts_at": "2026-12-29T13:00:00Z"
+      "starts_at": "2027-01-11T13:00:00Z"
      }
     ],
     "plans": [
@@ -50,7 +50,7 @@
       "duties": [
        {
         "description": "",
-        "id": 426,
+        "id": 107,
         "location": "Festzelt",
         "min_age": null,
         "name": "Theke",
@@ -59,7 +59,7 @@
          {
           "can_cancel": false,
           "ends_at": "2027-07-11T16:00:00Z",
-          "id": 849,
+          "id": 205,
           "mine": null,
           "names": [
            "Dennis Pseudonymer",
@@ -74,7 +74,7 @@
          {
           "can_cancel": false,
           "ends_at": "2027-07-11T20:00:00Z",
-          "id": 850,
+          "id": 206,
           "mine": null,
           "names": [],
           "needed": 4,
@@ -86,7 +86,7 @@
          {
           "can_cancel": false,
           "ends_at": "2027-07-12T00:00:00Z",
-          "id": 851,
+          "id": 207,
           "mine": null,
           "names": [],
           "needed": 4,
@@ -99,7 +99,7 @@
        },
        {
         "description": "",
-        "id": 427,
+        "id": 108,
         "location": "Eingang",
         "min_age": null,
         "name": "Kasse",
@@ -108,7 +108,7 @@
          {
           "can_cancel": false,
           "ends_at": "2027-07-11T16:00:00Z",
-          "id": 852,
+          "id": 208,
           "mine": null,
           "names": [
            "Robert Exemplarius",
@@ -123,7 +123,7 @@
          {
           "can_cancel": false,
           "ends_at": "2027-07-11T20:00:00Z",
-          "id": 853,
+          "id": 209,
           "mine": null,
           "names": [
            "Nils Modellhaus",
@@ -138,7 +138,7 @@
          {
           "can_cancel": false,
           "ends_at": "2027-07-12T00:00:00Z",
-          "id": 854,
+          "id": 210,
           "mine": null,
           "names": [
            "Theresa Musterkötter",
@@ -154,7 +154,7 @@
        },
        {
         "description": "",
-        "id": 428,
+        "id": 109,
         "location": "Festplatz",
         "min_age": null,
         "name": "Grill",
@@ -163,7 +163,7 @@
          {
           "can_cancel": false,
           "ends_at": "2027-07-11T16:00:00Z",
-          "id": 855,
+          "id": 211,
           "mine": null,
           "names": [],
           "needed": 3,
@@ -175,7 +175,7 @@
          {
           "can_cancel": false,
           "ends_at": "2027-07-11T20:00:00Z",
-          "id": 856,
+          "id": 212,
           "mine": null,
           "names": [
            "Ulrich Annahmer",
@@ -191,7 +191,7 @@
          {
           "can_cancel": false,
           "ends_at": "2027-07-12T00:00:00Z",
-          "id": 857,
+          "id": 213,
           "mine": null,
           "names": [],
           "needed": 3,
@@ -204,7 +204,7 @@
        },
        {
         "description": "",
-        "id": 429,
+        "id": 110,
         "location": "Festplatz",
         "min_age": null,
         "name": "Aufbau",
@@ -213,7 +213,7 @@
          {
           "can_cancel": false,
           "ends_at": "2027-07-10T12:00:00Z",
-          "id": 858,
+          "id": 214,
           "mine": null,
           "names": [
            "Ulrich Annahmer",
@@ -231,7 +231,7 @@
        }
       ],
       "event_title": "Schützenfest",
-      "id": 222,
+      "id": 59,
       "max_shifts": 3,
       "note": "Bitte tragt euch für mindestens eine Schicht ein.",
       "signup": "self",
@@ -243,7 +243,7 @@
       "duties": [
        {
         "description": "",
-        "id": 432,
+        "id": 113,
         "location": "",
         "min_age": 16,
         "name": "Theke",
@@ -251,35 +251,35 @@
         "shifts": [
          {
           "can_cancel": true,
-          "ends_at": "2026-12-29T17:00:00Z",
-          "id": 861,
-          "mine": 1776,
+          "ends_at": "2027-01-11T17:00:00Z",
+          "id": 217,
+          "mine": 431,
           "names": [
            "Mia Erdachtberg"
           ],
           "needed": 3,
           "note": "",
           "past": false,
-          "starts_at": "2026-12-29T13:00:00Z",
+          "starts_at": "2027-01-11T13:00:00Z",
           "taken": 1
          },
          {
           "can_cancel": false,
-          "ends_at": "2026-12-29T21:00:00Z",
-          "id": 862,
+          "ends_at": "2027-01-11T21:00:00Z",
+          "id": 218,
           "mine": null,
           "names": [],
           "needed": 3,
           "note": "",
           "past": false,
-          "starts_at": "2026-12-29T17:00:00Z",
+          "starts_at": "2027-01-11T17:00:00Z",
           "taken": 0
          }
         ]
        }
       ],
       "event_title": "",
-      "id": 225,
+      "id": 62,
       "max_shifts": 2,
       "note": "",
       "signup": "self",
@@ -296,95 +296,95 @@
   "antworten": [
    [
     {
-     "id": 1540,
+     "id": 6040,
      "name": "Batterie Donnerhall"
     },
     {
-     "id": 1527,
+     "id": 6027,
      "name": "Grenadierkorps"
     },
     {
-     "id": 1528,
+     "id": 6028,
      "name": "Grenadierzug Eichenlaub"
     },
     {
-     "id": 1532,
+     "id": 6032,
      "name": "Jägerzug Grünröcke"
     },
     {
-     "id": 1543,
+     "id": 6043,
      "name": "Reiterzug Steigbügel"
     },
     {
-     "id": 1537,
+     "id": 6037,
      "name": "Zug Fröhliche Runde"
     },
     {
-     "id": 1546,
+     "id": 6046,
      "name": "Zug Ins Schwarze"
     },
     {
-     "id": 1541,
+     "id": 6041,
      "name": "Batterie Pulverdampf"
     },
     {
-     "id": 1529,
+     "id": 6029,
      "name": "Grenadierzug Treue Kameraden"
     },
     {
-     "id": 1531,
+     "id": 6031,
      "name": "Jägerkorps"
     },
     {
-     "id": 1533,
+     "id": 6033,
      "name": "Jägerzug Waldeslust"
     },
     {
-     "id": 1544,
+     "id": 6044,
      "name": "Reiterzug Hufeisen"
     },
     {
-     "id": 1538,
+     "id": 6038,
      "name": "Zug Gut Schuss"
     },
     {
-     "id": 1547,
+     "id": 6047,
      "name": "Zug Zehner"
     },
     {
-     "id": 1530,
+     "id": 6030,
      "name": "Grenadierzug Frohsinn"
     },
     {
-     "id": 1534,
+     "id": 6034,
      "name": "Jägerzug Hörnerklang"
     },
     {
-     "id": 1536,
+     "id": 6036,
      "name": "Schützenlust"
     },
     {
-     "id": 1539,
+     "id": 6039,
      "name": "Artilleriekorps"
     },
     {
-     "id": 1535,
+     "id": 6035,
      "name": "Jägerzug Edelweiß"
     },
     {
-     "id": 1542,
+     "id": 6042,
      "name": "Reiterkorps"
     },
     {
-     "id": 1545,
+     "id": 6045,
      "name": "Scheibenschützen"
     },
     {
-     "id": 1548,
+     "id": 6048,
      "name": "Tambourkorps Musterstadt"
     },
     {
-     "id": 1549,
+     "id": 6049,
      "name": "Jugendgruppe"
     }
    ]
@@ -398,91 +398,91 @@
     "people": [
      {
       "external": false,
-      "membership": 14381,
+      "membership": 7560,
       "minutes": 240,
       "name": "Anke Annahmer",
       "shifts": 1
      },
      {
       "external": false,
-      "membership": 14311,
+      "membership": 7490,
       "minutes": 240,
       "name": "Dennis Pseudonymer",
       "shifts": 1
      },
      {
       "external": false,
-      "membership": 14309,
+      "membership": 7488,
       "minutes": 240,
       "name": "Ludwig Beispielhoff",
       "shifts": 1
      },
      {
       "external": false,
-      "membership": 14318,
+      "membership": 7497,
       "minutes": 240,
       "name": "Ludwig Skizzenbach",
       "shifts": 1
      },
      {
       "external": false,
-      "membership": 14308,
+      "membership": 7487,
       "minutes": 240,
       "name": "Nils Modellhaus",
       "shifts": 1
      },
      {
       "external": false,
-      "membership": 14307,
+      "membership": 7486,
       "minutes": 240,
       "name": "Nils Probst-Erfunden",
       "shifts": 1
      },
      {
       "external": false,
-      "membership": 14314,
+      "membership": 7493,
       "minutes": 240,
       "name": "Oskar Vorlagenberg",
       "shifts": 1
      },
      {
       "external": false,
-      "membership": 14312,
+      "membership": 7491,
       "minutes": 240,
       "name": "Paul Beispielhoff",
       "shifts": 1
      },
      {
       "external": false,
-      "membership": 14310,
+      "membership": 7489,
       "minutes": 240,
       "name": "Robert Exemplarius",
       "shifts": 1
      },
      {
       "external": false,
-      "membership": 14315,
+      "membership": 7494,
       "minutes": 240,
       "name": "Sven Exemplarius",
       "shifts": 1
      },
      {
       "external": false,
-      "membership": 14317,
+      "membership": 7496,
       "minutes": 240,
       "name": "Sven Musterkötter",
       "shifts": 1
      },
      {
       "external": false,
-      "membership": 14313,
+      "membership": 7492,
       "minutes": 240,
       "name": "Theresa Musterkötter",
       "shifts": 1
      },
      {
       "external": false,
-      "membership": 14316,
+      "membership": 7495,
       "minutes": 240,
       "name": "Timo Probandt",
       "shifts": 1
@@ -504,10 +504,10 @@
      "event": null,
      "event_starts_at": null,
      "event_title": "",
-     "id": 226,
+     "id": 63,
      "max_shifts": 2,
      "needed": 4,
-     "open": 3,
+     "open": 2,
      "remind_days": 1,
      "show_names": true,
      "signup": "self",
@@ -522,7 +522,7 @@
      "event": null,
      "event_starts_at": null,
      "event_title": "",
-     "id": 225,
+     "id": 62,
      "max_shifts": 2,
      "needed": 6,
      "open": 5,
@@ -537,10 +537,10 @@
      "can_callout": true,
      "can_edit": true,
      "cancel_days": 2,
-     "event": 1969,
+     "event": 855,
      "event_starts_at": "2027-05-23T10:00:00Z",
      "event_title": "Biwak",
-     "id": 224,
+     "id": 61,
      "max_shifts": null,
      "needed": 0,
      "open": 0,
@@ -555,10 +555,10 @@
      "can_callout": true,
      "can_edit": true,
      "cancel_days": 2,
-     "event": 1982,
-     "event_starts_at": "2026-10-30T08:00:00Z",
+     "event": 868,
+     "event_starts_at": "2026-11-12T08:00:00Z",
      "event_title": "Arbeitseinsatz Schützenhaus",
-     "id": 223,
+     "id": 60,
      "max_shifts": null,
      "needed": 12,
      "open": 0,
@@ -573,10 +573,10 @@
      "can_callout": true,
      "can_edit": true,
      "cancel_days": 2,
-     "event": 1965,
+     "event": 851,
      "event_starts_at": "2027-07-10T22:00:00Z",
      "event_title": "Schützenfest",
-     "id": 222,
+     "id": 59,
      "max_shifts": 3,
      "needed": 33,
      "open": 18,
@@ -597,52 +597,52 @@
    [
     {
      "first_name": "Anke",
-     "id": 14381,
+     "id": 7560,
      "last_name": "Annahmer"
     },
     {
      "first_name": "Carsten",
-     "id": 14467,
+     "id": 7646,
      "last_name": "Annahmer"
     },
     {
      "first_name": "Dennis",
-     "id": 14336,
+     "id": 7515,
      "last_name": "Annahmer"
     },
     {
      "first_name": "Emil",
-     "id": 14286,
+     "id": 7465,
      "last_name": "Annahmer"
     },
     {
      "first_name": "Hannes",
-     "id": 14371,
+     "id": 7550,
      "last_name": "Annahmer"
     },
     {
      "first_name": "Jakob",
-     "id": 14290,
+     "id": 7469,
      "last_name": "Annahmer"
     },
     {
      "first_name": "Kurt",
-     "id": 14390,
+     "id": 7569,
      "last_name": "Annahmer"
     },
     {
      "first_name": "Nils",
-     "id": 14345,
+     "id": 7524,
      "last_name": "Annahmer"
     },
     {
      "first_name": "Theresa",
-     "id": 14293,
+     "id": 7472,
      "last_name": "Annahmer"
     },
     {
      "first_name": "Ulrich",
-     "id": 14319,
+     "id": 7498,
      "last_name": "Annahmer"
     }
    ]
@@ -659,22 +659,36 @@
     "duties": [
      {
       "description": "",
-      "id": 433,
+      "id": 114,
       "location": "",
       "min_age": null,
       "name": "Ausschank",
       "position": 0,
-      "qualification": 314,
+      "qualification": 71,
       "qualification_name": "Hygieneschulung",
       "shifts": [
        {
         "assignments": [
          {
           "done": true,
+          "employment": null,
           "external": false,
-          "id": 1777,
-          "membership": 14381,
+          "id": 432,
+          "membership": 7560,
           "name": "Anke Annahmer",
+          "origin": "assigned",
+          "phone": "",
+          "qualification_issue": "",
+          "quota": null,
+          "status": "active"
+         },
+         {
+          "done": null,
+          "employment": 73,
+          "external": false,
+          "id": 433,
+          "membership": null,
+          "name": "Petra Beispiel",
           "origin": "assigned",
           "phone": "",
           "qualification_issue": "",
@@ -682,21 +696,21 @@
           "status": "active"
          }
         ],
-        "ends_at": "2026-12-08T13:00:00Z",
-        "id": 863,
+        "ends_at": "2026-12-21T13:00:00Z",
+        "id": 219,
         "needed": 4,
         "note": "",
         "quotas": [
          {
           "count": 2,
-          "department": 1540,
+          "department": 6040,
           "filled": 0,
           "id": 3,
           "unit": "Batterie Donnerhall"
          }
         ],
-        "starts_at": "2026-12-08T09:00:00Z",
-        "taken": 1
+        "starts_at": "2026-12-21T09:00:00Z",
+        "taken": 2
        }
       ]
      }
@@ -704,11 +718,11 @@
     "event": null,
     "event_starts_at": null,
     "event_title": "",
-    "id": 226,
+    "id": 63,
     "max_shifts": 2,
     "needed": 4,
     "note": "",
-    "open": 3,
+    "open": 2,
     "remind_days": 1,
     "show_names": true,
     "signup": "self",
@@ -723,7 +737,7 @@
     "duties": [
      {
       "description": "",
-      "id": 432,
+      "id": 113,
       "location": "",
       "min_age": 16,
       "name": "Theke",
@@ -735,9 +749,10 @@
         "assignments": [
          {
           "done": null,
+          "employment": null,
           "external": false,
-          "id": 1776,
-          "membership": 14306,
+          "id": 431,
+          "membership": 7485,
           "name": "Mia Erdachtberg",
           "origin": "self",
           "phone": "",
@@ -745,22 +760,22 @@
           "status": "active"
          }
         ],
-        "ends_at": "2026-12-29T17:00:00Z",
-        "id": 861,
+        "ends_at": "2027-01-11T17:00:00Z",
+        "id": 217,
         "needed": 3,
         "note": "",
         "quotas": [],
-        "starts_at": "2026-12-29T13:00:00Z",
+        "starts_at": "2027-01-11T13:00:00Z",
         "taken": 1
        },
        {
         "assignments": [],
-        "ends_at": "2026-12-29T21:00:00Z",
-        "id": 862,
+        "ends_at": "2027-01-11T21:00:00Z",
+        "id": 218,
         "needed": 3,
         "note": "",
         "quotas": [],
-        "starts_at": "2026-12-29T17:00:00Z",
+        "starts_at": "2027-01-11T17:00:00Z",
         "taken": 0
        }
       ]
@@ -769,7 +784,7 @@
     "event": null,
     "event_starts_at": null,
     "event_title": "",
-    "id": 225,
+    "id": 62,
     "max_shifts": 2,
     "needed": 6,
     "note": "",
@@ -786,10 +801,10 @@
     "can_edit": true,
     "cancel_days": 2,
     "duties": [],
-    "event": 1969,
+    "event": 855,
     "event_starts_at": "2027-05-23T10:00:00Z",
     "event_title": "Biwak",
-    "id": 224,
+    "id": 61,
     "max_shifts": null,
     "needed": 0,
     "note": "",
@@ -809,87 +824,97 @@
   "antworten": [
    [
     {
-     "id": 1981,
-     "starts_at": "2026-11-15T18:30:00Z",
+     "id": 867,
+     "starts_at": "2026-11-28T18:30:00Z",
      "title": "Vorstandssitzung"
     },
     {
-     "id": 1985,
-     "starts_at": "2026-11-18T18:30:00Z",
+     "id": 871,
+     "starts_at": "2026-12-01T18:30:00Z",
      "title": "LG 1 – SSV Beispielheim"
     },
     {
-     "id": 1993,
-     "starts_at": "2026-11-19T18:00:00Z",
+     "id": 879,
+     "starts_at": "2026-12-02T18:00:00Z",
      "title": "Jahreshauptversammlung"
     },
     {
-     "id": 1986,
-     "starts_at": "2026-12-02T18:30:00Z",
+     "id": 872,
+     "starts_at": "2026-12-15T18:30:00Z",
      "title": "Schützengilde Probstein – LG 1"
     },
     {
-     "id": 1995,
-     "starts_at": "2026-12-12T17:00:00Z",
+     "id": 883,
+     "starts_at": "2026-12-17T14:05:21.495467Z",
+     "title": "LG J – TV Beispieldorf"
+    },
+    {
+     "id": 882,
+     "starts_at": "2026-12-22T13:05:21.495467Z",
+     "title": "LG J – TV Beispieldorf"
+    },
+    {
+     "id": 881,
+     "starts_at": "2026-12-25T17:00:00Z",
      "title": "SV Beispielhausen – LG J"
     },
     {
-     "id": 1987,
-     "starts_at": "2026-12-16T18:30:00Z",
+     "id": 873,
+     "starts_at": "2026-12-29T18:30:00Z",
      "title": "LG 1 – SV Erfundenhausen"
     },
     {
-     "id": 1990,
-     "starts_at": "2026-12-29T18:00:00Z",
+     "id": 876,
+     "starts_at": "2027-01-11T18:00:00Z",
      "title": "Bezirksversammlung"
     },
     {
-     "id": 1994,
-     "starts_at": "2026-12-30T09:47:02.994318Z",
+     "id": 880,
+     "starts_at": "2027-01-12T14:05:21.382385Z",
      "title": "Platzkonzert"
     },
     {
-     "id": 1988,
-     "starts_at": "2026-12-30T18:30:00Z",
+     "id": 874,
+     "starts_at": "2027-01-12T18:30:00Z",
      "title": "BSV Musterbach – LG 1"
     },
     {
-     "id": 1984,
-     "starts_at": "2027-01-08T09:00:00Z",
+     "id": 870,
+     "starts_at": "2027-01-21T09:00:00Z",
      "title": "Bezirksschützenfest in Beispielheim"
     },
     {
-     "id": 1992,
-     "starts_at": "2027-01-08T18:00:00Z",
+     "id": 878,
+     "starts_at": "2027-01-21T18:00:00Z",
      "title": "Jahreshauptversammlung"
     },
     {
-     "id": 1989,
-     "starts_at": "2027-01-13T18:30:00Z",
+     "id": 875,
+     "starts_at": "2027-01-26T18:30:00Z",
      "title": "LG 1 – Schützenbruderschaft Testdorf"
     },
     {
-     "id": 1983,
-     "starts_at": "2027-01-23T10:00:00Z",
+     "id": 869,
+     "starts_at": "2027-02-05T10:00:00Z",
      "title": "Familienfest mit Kinderschützenfest"
     },
     {
-     "id": 1966,
+     "id": 852,
      "starts_at": "2027-03-06T18:00:00Z",
      "title": "Generalversammlung"
     },
     {
-     "id": 1969,
+     "id": 855,
      "starts_at": "2027-05-23T10:00:00Z",
      "title": "Biwak"
     },
     {
-     "id": 1967,
+     "id": 853,
      "starts_at": "2027-06-20T12:00:00Z",
      "title": "Königsschießen"
     },
     {
-     "id": 1965,
+     "id": 851,
      "starts_at": "2027-07-10T22:00:00Z",
      "title": "Schützenfest"
     }

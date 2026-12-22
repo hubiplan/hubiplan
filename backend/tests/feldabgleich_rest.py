@@ -243,6 +243,7 @@ def mitgliederbereich() -> dict[str, tuple[str, list]]:
         membership_id=access.membership_id, role__name="Major"
     )
     d = f"/api/depts/{amt.role.department_id}/"
+    fuelle.leitung(client, club, access)
     fuelle.kuendigung(client, mitglied, club, access)
     zeilen = _als(mitglied, f"{d}members/?page=1")
     return {
