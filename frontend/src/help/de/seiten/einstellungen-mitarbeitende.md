@@ -1,0 +1,33 @@
+---
+key: page.settings_staff
+titel: Einstellungen › Mitarbeitende
+modul: staff
+rechte: [roles.view, roles.edit]
+routen: [/einstellungen/mitarbeitende]
+stichworte:
+  [
+    Mitarbeitende,
+    Angestellte,
+    Geschäftsstelle,
+    Minijob,
+    Honorarkraft,
+    Hauswart,
+    Dienstleister,
+    Beschäftigung,
+    Tätigkeit,
+  ]
+---
+
+Hier tragt ihr Menschen ein, die für den Verein arbeiten, ohne Mitglied zu sein: Angestellte, Minijobber, Honorarkräfte, Freiwilligendienst und beauftragte Dienstleister. Jede Person bekommt ein eigenes Konto und sieht nur, was ihre Tätigkeitsrollen erlauben.
+
+Klicke auf „Mitarbeiterin oder Mitarbeiter hinzufügen“, trage Name, E-Mail-Adresse, Tätigkeit, Art der Beschäftigung und Beginn ein und hake die Tätigkeitsrollen an. Gibt es zur Adresse noch kein Konto, wird eines angelegt und eine Einladung verschickt.
+
+## Im Einzelnen
+
+Tätigkeitsrollen sind Rollen der Art „Tätigkeit“. Du legst sie unter Einstellungen › Rollen und Rechte an oder direkt hier aus einer Vorlage (Geschäftsstelle, Buchhaltung, Hauswart, Theke und Kasse). Eine Tätigkeit ist nie Vorstand, steht nie im Impressum, auf dem Briefbogen oder in der Ämterchronik. Die Rollen gelten so lange wie die Beschäftigung; endet sie, enden auch diese Rollen.
+
+Pflichten: Wer eine Beschäftigung hat, muss die Zwei-Faktor-Anmeldung einrichten und sich bei der ersten Anmeldung auf Vertraulichkeit verpflichten. Die Tabelle zeigt beides. Bei der Art „extern beauftragt“ braucht ihr zusätzlich einen Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).
+
+Beenden: Öffne die Beschäftigung und klicke auf „Beschäftigung beenden“. Vorher siehst du, welche Rollen damit enden. Rollen, die die Person aus einer Mitgliedschaft hat, bleiben. Ein Jahr nach dem Ende entfernt HUBIplan Telefon und Kontoangaben; es bleiben nur Name, Tätigkeit und Zeitraum.
+
+Die Mitarbeitenden stehen im Datenschutzkonzept als eigene Verarbeitung und in der Datenauskunft der Person.

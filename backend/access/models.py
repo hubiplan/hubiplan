@@ -9,7 +9,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
 from django.utils import timezone
-from django.utils.translation import gettext
+from django.utils.translation import gettext, gettext_lazy
 
 from core.encfields import EncryptedCharField
 from core.versioning import Versioned
@@ -50,9 +50,20 @@ class Role(Versioned):
         null=True,
         blank=True,
     )
+
+    class Kind(models.TextChoices):
+        # Amt: gewählt oder berufen, kann Vorstand sein (bisher die einzige Art)
+        OFFICE = "office", gettext_lazy("Amt")
+        # Tätigkeit: Rolle für Mitarbeitende (docs/mitarbeitende.md); nie
+        # Vorstand, nie Vertretung, nie Briefbogen oder Ämterchronik
+        ACTIVITY = "activity", gettext_lazy("Tätigkeit")
+
     position = models.PositiveSmallIntegerField("Reihenfolge", default=0)
     name = models.CharField("Name", max_length=100)
     description = models.CharField("Beschreibung", max_length=300, blank=True)
+    kind = models.CharField(
+        "Art", max_length=10, choices=Kind.choices, default=Kind.OFFICE, db_default=Kind.OFFICE
+    )
     permissions = models.JSONField("Berechtigungen", default=list, blank=True)
     is_board = models.BooleanField(
         "Vorstandsrolle",
@@ -121,6 +132,11 @@ class Role(Versioned):
             self.organization_id = self.department.organization_id
             if self._state.adding:
                 self.is_board = False
+        if self.kind == Role.Kind.ACTIVITY:
+            # Tätigkeiten vertreten den Verein nicht und stehen nicht in Impressum,
+            # Briefbogen oder Ämterchronik
+            self.is_board = self.represents = self.on_letterhead = self.in_chronicle = False
+        if self.department_id:
             siblings = Role.all_objects.filter(department_id=self.department_id)
         else:
             siblings = Role.all_objects.filter(
@@ -212,6 +228,15 @@ class RoleAssignment(Versioned):
         null=True,
         blank=True,
     )
+    # Rolle aus einer Beschäftigung (Mitarbeitende): endet mit ihr
+    employment = models.ForeignKey(
+        "access.Employment",
+        verbose_name="Beschäftigung",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="assignments",
+    )
     # Optional: Mitgliedsdatensatz der Person (Vorstandsrollen-Historie in der Akte)
     person = models.ForeignKey(
         "members.Person",
@@ -269,3 +294,80 @@ class RoleAssignment(Versioned):
     def is_active(self) -> bool:
         today = timezone.localdate()
         return self.valid_from <= today and (self.valid_until is None or self.valid_until >= today)
+
+
+class Employment(Versioned):
+    """Beschäftigung: Mitarbeitende eines Vereins oder Dachverbands ohne Mitgliedschaft
+    (Konzept „Zugang für hauptamtliche Mitarbeitende“, Ralf 22.12.2026, F1–F6 wie empfohlen).
+
+    Hauptamtliche, Minijobber, Honorarkräfte, Freiwilligendienst und extern Beauftragte
+    (Lohn- oder Steuerbüro). Sie zählen nirgends als Mitglied. Ihre Rechte kommen aus den
+    Rollen der Beschäftigung (``RoleAssignment.employment``); endet die Beschäftigung, enden
+    diese am selben Tag (``access/staff.py``). Gespeichert wird nur, was der Zugang braucht:
+    keine Verträge, Löhne oder Arbeitszeiten.
+    """
+
+    derived_fields = ("version", "reduced_at")
+
+    class Kind(models.TextChoices):
+        EMPLOYED = "employed", gettext_lazy("angestellt")
+        MINIJOB = "minijob", gettext_lazy("Minijob")
+        FEE = "fee", gettext_lazy("Honorarkraft")
+        VOLUNTEER = "volunteer", gettext_lazy("Freiwilligendienst")
+        EXTERNAL = "external", gettext_lazy("extern beauftragt")
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="employments"
+    )
+    # Konto der Person; bleibt leer, wenn das Konto gelöscht wurde (Historie bleibt)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="employments",
+    )
+    # Mitgliedsakte, falls die Person zugleich Mitglied ist (zwei getrennte Hüte)
+    person = models.ForeignKey(
+        "members.Person",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="employments",
+    )
+    first_name = EncryptedCharField("Vorname", max_length=150, strict=True)
+    last_name = EncryptedCharField("Name", max_length=150, strict=True)
+    activity = models.CharField("Tätigkeit", max_length=100)
+    kind = models.CharField("Art", max_length=10, choices=Kind.choices, default=Kind.EMPLOYED)
+    phone = EncryptedCharField("Telefon (dienstlich)", max_length=40, blank=True, strict=True)
+    valid_from = models.DateField("von", default=timezone.localdate)
+    valid_until = models.DateField("bis", null=True, blank=True)
+    # Ein Jahr nach dem Ende bleiben nur Name, Tätigkeit und Zeitraum (F6)
+    reduced_at = models.DateTimeField(null=True, blank=True, editable=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Beschäftigung"
+        verbose_name_plural = "Beschäftigungen"
+        # Namen sind verschlüsselt: sortiert wird in Python (staff.listing)
+        ordering = ["-valid_from", "pk"]
+        indexes = [models.Index(fields=["organization", "valid_until"])]
+
+    def __str__(self) -> str:
+        return f"{self.first_name} {self.last_name} – {self.activity}".strip()
+
+    @property
+    def name(self) -> str:
+        return f"{self.first_name} {self.last_name}".strip()
+
+    def is_active_on(self, day: datetime.date | None = None) -> bool:
+        day = day or timezone.localdate()
+        return self.valid_from <= day and (self.valid_until is None or self.valid_until >= day)
+
+    @property
+    def is_active(self) -> bool:
+        return self.is_active_on()
+
+    def clean(self) -> None:
+        if self.valid_until and self.valid_until < self.valid_from:
+            raise ValidationError({"valid_until": gettext("Das Ende liegt vor dem Beginn.")})

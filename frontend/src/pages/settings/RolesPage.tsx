@@ -14,7 +14,7 @@ import type { PickedMember } from '../../api/members.ts'
 import { confirmDialog } from '../../components/dialog.ts'
 import { useAuth } from '../../auth/AuthContext.tsx'
 import { RoleForm, RoleTable } from '../../components/RoleEditor.tsx'
-import { ALL_ROLE_FIELDS } from '../../components/roles.ts'
+import { ALL_ROLE_FIELDS, STAFF_ROLE_FIELDS } from '../../components/roles.ts'
 import { t, tn } from '../../i18n/index.ts'
 import { Term, Why } from '../../learning/Aids.tsx'
 import { HiddenTh } from '../../components/HiddenTh.tsx'
@@ -75,7 +75,7 @@ export function RolesPage() {
               key={editing === 'new' ? 'new' : editing.id}
               role={editing === 'new' ? null : { ...editing, holders: editing.assignment_count }}
               catalog={catalog.data}
-              fields={ALL_ROLE_FIELDS}
+              fields={org.modules.includes('staff') ? STAFF_ROLE_FIELDS : ALL_ROLE_FIELDS}
               hasWebsite={org.modules.includes('website')}
               readOnly={!canEdit}
               onSave={(data) =>

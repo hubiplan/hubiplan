@@ -11,6 +11,7 @@ from __future__ import annotations
 from django.utils import timezone
 from django.utils.translation import gettext, gettext_noop
 
+from access import staff
 from access.models import Role, RoleAssignment
 
 from .models import ConceptVersion, ConfidentialityPledge, PrivacySettings
@@ -46,10 +47,14 @@ def required_users(org) -> set[int]:
     für die sie nicht abgeschaltet ist."""
 
     off = _off(org)
+    # Rollen aus einer Beschäftigung (Mitarbeitende) verlangen sie immer; abschaltbar ist sie
+    # nur für Ämter (Konzept Mitarbeitende, Ralf 22.12.2026)
     return {
         uid
-        for uid, role_id in _assignments(org).values_list("user_id", "role_id")
-        if role_id not in off
+        for uid, role_id, employment_id in _assignments(org).values_list(
+            "user_id", "role_id", "employment_id"
+        )
+        if role_id not in off or employment_id is not None
     }
 
 
@@ -107,3 +112,8 @@ def roles(org) -> list[dict]:
             "position", "name"
         )
     ]
+
+
+def register() -> None:
+    """Einstellungen › Mitarbeitende zeigt, wer bestätigt hat (``access/staff.py``)."""
+    staff.register_pledges(confirmed_users)

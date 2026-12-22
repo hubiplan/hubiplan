@@ -1,7 +1,7 @@
 from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
-from access import module_views
+from access import module_views, staff_views
 from access import views as access_views
 from access.module_gate import gate, gate_names, needs_module
 from accounts import (
@@ -705,6 +705,10 @@ org_patterns = [
     path("members/<int:pk>/access/", portal_views.MemberAccessView.as_view(), name="member-access"),
     path("accounts/", accounts_view.AccountsView.as_view(), name="accounts"),
     path("accounts/resend/", accounts_view.AccountsResendView.as_view(), name="accounts-resend"),
+    path("staff/", staff_views.StaffListView.as_view(), name="staff"),
+    path("staff/templates/", staff_views.StaffTemplatesView.as_view(), name="staff-templates"),
+    path("staff/<int:pk>/", staff_views.StaffDetailView.as_view(), name="staff-detail"),
+    path("staff/<int:pk>/end/", staff_views.StaffEndView.as_view(), name="staff-end"),
     path("change-requests/", portal_views.ChangeRequestListView.as_view(), name="change-requests"),
     path("open-tasks/", open_task_views.OpenTasksView.as_view(), name="open-tasks"),
     path("home-tiles/", hometiles_views.OrgHomeTilesView.as_view(), name="home-tiles"),

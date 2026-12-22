@@ -21,6 +21,7 @@ from django.core.files.base import ContentFile
 from django.db import models
 from django.utils import timezone
 
+from access import staff
 from access.catalog import (
     AUDIT_VIEW,
     BILLING_EDIT,
@@ -38,7 +39,7 @@ from access.catalog import (
     SWITCHABLE_MODULES,
     codes_for,
 )
-from access.models import Role, RoleAssignment
+from access.models import Employment, Role, RoleAssignment
 from accounts.models import User
 from billing.models import FeeRate
 from billing.services import settings_for
@@ -231,10 +232,12 @@ USERS = [
 # Zugänge über den Mitgliederbereich (Inhaber von Korpsämtern und ein einfaches Mitglied)
 MAJOR_EMAIL = f"major.jaeger@{DOMAIN}"
 MEMBER_EMAIL = f"mitglied@{DOMAIN}"
+# Mitarbeiterin der Geschäftsstelle ohne Mitgliedschaft (Modul Mitarbeitende)
+STAFF_EMAIL = f"geschaeftsstelle@{DOMAIN}"
 
 
 def all_emails() -> list[str]:
-    return [u[0] for u in USERS] + [MAJOR_EMAIL, MEMBER_EMAIL]
+    return [u[0] for u in USERS] + [MAJOR_EMAIL, MEMBER_EMAIL, STAFF_EMAIL]
 
 
 def seed(password: str, reset: bool = False) -> dict:
@@ -248,6 +251,7 @@ def seed(password: str, reset: bool = False) -> dict:
     created = _users(club, password, reset)
     _unit_roles(club)
     _portal(club, password, reset, created)
+    _staff(club, password, reset, created)
     _fields(club, rnd)
     orgs = {"club": club}
     _finance(club)
@@ -500,6 +504,44 @@ def _users(club, password: str, reset: bool) -> dict:
             club.contact_role = role
             club.save()
     return {"count": count}
+
+
+def _staff(club, password: str, reset: bool, created: dict) -> None:
+    """Geschäftsstelle: angestellt, keine Mitgliedschaft, Tätigkeitsrolle aus der Vorlage."""
+    user, new = User.objects.get_or_create(
+        email=STAFF_EMAIL, defaults={"first_name": "Petra", "last_name": "Beispiel"}
+    )
+    if new or reset:
+        user.set_password(password)
+        user.save()
+        created["count"] += int(new)
+    if Employment.objects.filter(organization=club, user=user).exists():
+        return
+    template = staff.TEMPLATE_BY_ID["office"]
+    role, _ = Role.objects.get_or_create(
+        organization=club,
+        department=None,
+        name="Geschäftsstelle",
+        defaults={
+            "kind": Role.Kind.ACTIVITY,
+            "is_board": False,
+            "description": "Mitglieder, Termine, Anmeldungen, Belegung, Rundschreiben",
+            "permissions": staff.template_permissions(club, template),
+        },
+    )
+    employment = Employment.objects.create(
+        organization=club,
+        user=user,
+        first_name="Petra",
+        last_name="Beispiel",
+        activity="Leitung der Geschäftsstelle",
+        kind=Employment.Kind.EMPLOYED,
+        phone="0123 456789-0",
+        valid_from=datetime.date(2024, 4, 1),
+    )
+    RoleAssignment.objects.create(
+        role=role, user=user, employment=employment, valid_from=employment.valid_from
+    )
 
 
 def _unit_roles(club) -> None:

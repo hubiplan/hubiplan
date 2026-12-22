@@ -398,6 +398,10 @@ CELERY_BEAT_SCHEDULE = {
     "auslagen-aufraeumen": {"task": "expenses.tasks.daily", "schedule": taeglich(2, 45)},
     # Pinnwand: abgelaufene Beiträge löschen
     "pinnwand-aufraeumen": {"task": "pinboard.tasks.daily", "schedule": taeglich(3, 20)},
+    "mitarbeitende-aufraeumen": {
+        "task": "access.tasks.staff_daily",
+        "schedule": taeglich(3, 27),
+    },
     # Training: Anwesenheit und Schießbuch nach zehn Jahren löschen
     "training-aufraeumen": {"task": "training.tasks.daily", "schedule": taeglich(3, 35)},
     # Sammelbestellungen: zwei Jahre nach der Frist löschen

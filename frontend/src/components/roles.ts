@@ -2,9 +2,13 @@
 import type { CatalogModule } from '../api/orgs.ts'
 import { t } from '../i18n/index.ts'
 
+export type RoleKind = 'office' | 'activity'
+
 export interface RoleValues {
   name: string
   description: string
+  /** Amt (gewählt, Vorstand möglich) oder Tätigkeit (Mitarbeitende) */
+  kind: RoleKind
   is_board: boolean
   represents: boolean
   on_letterhead: boolean
@@ -37,6 +41,8 @@ const FULL: RoleField[] = [
 /** Angaben, die Rollen einer Untereinheit (Zuordnung über die Mitgliederakte) haben */
 export const UNIT_ROLE_FIELDS: RoleField[] = ['on_letterhead', 'contact_email', 'on_website']
 export const ALL_ROLE_FIELDS = FULL
+/** Mit dem Modul Mitarbeitende: dazu die Art (Amt oder Tätigkeit) */
+export const STAFF_ROLE_FIELDS: RoleField[] = [...FULL, 'kind']
 
 export type Level = 'none' | 'view' | 'edit'
 

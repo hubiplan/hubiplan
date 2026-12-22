@@ -26,6 +26,7 @@ class RoleSerializer(serializers.ModelSerializer):
             "id",
             "name",
             "description",
+            "kind",
             "permissions",
             "is_board",
             "represents",

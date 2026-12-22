@@ -371,6 +371,7 @@ const OrganizationDocumentsPage = lazyPage(
 )
 const RolesPage = lazyPage(() => import('./pages/settings/RolesPage.tsx'), 'RolesPage')
 const AccountsPage = lazyPage(() => import('./pages/settings/AccountsPage.tsx'), 'AccountsPage')
+const StaffPage = lazyPage(() => import('./pages/settings/StaffPage.tsx'), 'StaffPage')
 const SettingsLayout = lazyPage(
   () => import('./pages/settings/SettingsLayout.tsx'),
   'SettingsLayout',
@@ -824,6 +825,14 @@ export default function App() {
               element={
                 <RequireOrg permission={[PERM.rolesView, PERM.loginsView]}>
                   <AccountsPage />
+                </RequireOrg>
+              }
+            />
+            <Route
+              path="mitarbeitende"
+              element={
+                <RequireOrg permission={[PERM.rolesView, PERM.rolesEdit]} module="staff">
+                  <StaffPage />
                 </RequireOrg>
               }
             />
