@@ -65,6 +65,7 @@
   "items": {
     "start": "start",
     "mein-bereich": "start",
+    "leitung": "start",
     "termine": "planung",
     "versammlungen": "planung",
     "training": "uebungsbetrieb",
@@ -104,6 +105,10 @@
     "mein-bereich": [
       "Mein Bereich",
       "My area"
+    ],
+    "leitung": [
+      "Meine Leitung",
+      "What I lead"
     ],
     "termine": [
       "Termine",

@@ -5,6 +5,7 @@ import { registrationApi } from '../../api/registrations.ts'
 import type { CourseList } from '../../api/registrations.ts'
 import { errorMessage, useLoad } from '../forms.ts'
 import { Alert, Checkbox, Loading, SelectField } from '../ui.tsx'
+import { CourseLeaders } from './CourseLeaders.tsx'
 import { formatDay } from './time.ts'
 import { t } from '../../i18n/index.ts'
 
@@ -15,19 +16,28 @@ export function CoursePanel({ base, eventId }: { base: CalendarBase; eventId: nu
   )
   if (error) return <Alert kind="error">{error}</Alert>
   if (!data) return <Loading />
-  return <CourseDays base={base} eventId={eventId} data={data} onSaved={setData} />
+  return (
+    <div className="stack">
+      {data.leaders && (
+        <CourseLeaders base={base} eventId={eventId} data={data} onSaved={setData} />
+      )}
+      <CourseDays
+        data={data}
+        save={async (day, present) =>
+          setData(await registrationApi.setCourseDay(base, eventId, { day, present }))
+        }
+      />
+    </div>
+  )
 }
 
-function CourseDays({
-  base,
-  eventId,
+/** Kurstag wählen und Anwesenheit abhaken; auch für die Kursleitung unter „Meine Leitung“ */
+export function CourseDays({
   data,
-  onSaved,
+  save,
 }: {
-  base: CalendarBase
-  eventId: number
   data: CourseList
-  onSaved: (next: CourseList) => void
+  save: (day: string, present: number[]) => Promise<void>
 }) {
   const [day, setDay] = useState(data.today ?? data.days[0] ?? '')
   const [busy, setBusy] = useState(false)
@@ -42,7 +52,7 @@ function CourseDays({
     setBusy(true)
     setProblem(null)
     try {
-      onSaved(await registrationApi.setCourseDay(base, eventId, { day, present }))
+      await save(day, present)
     } catch (err) {
       setProblem(errorMessage(err))
     } finally {

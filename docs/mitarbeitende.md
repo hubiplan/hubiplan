@@ -34,6 +34,17 @@ Bestandsmeldungen.
   ist sie nur für Ämter (`privacy/vertraulichkeit.py`).
 - Bei Art `external` weist die Oberfläche auf den Vertrag zur Auftragsverarbeitung hin.
 - Rechte reichen nie weiter als die Rollen; Feldrechte gibt es nicht.
+- Leitung ohne Rolle: Trainingsgruppen (`GroupMember`), Trainings (`SessionLeader`), Mannschaften
+  (`TeamMember`, nie als Spieler), Kurse (`CourseLeader`) und Helferschichten (`ShiftAssignment`)
+  nennen entweder `membership` oder `employment`. Die Zuordnung ist das Recht (`access/leads.py`):
+  Sie öffnet genau diese Gruppen, solange die Beschäftigung läuft und das Modul an ist. Ein
+  Wächter in der Datenbank lehnt Beschäftigungen anderer Einheiten ab.
+- Mails (Erinnerung an Schichten, Nachrichten der Mannschaft) gehen an die Adresse des Kontos.
+- Das Ende einer Beschäftigung beendet Rollen und Leitungen am selben Tag. Die Fachmodule melden
+  dafür bei `leads.register` an, was endet (Vorschau) und was aufzuräumen ist: Künftige Trainings
+  verlieren die Leitung, künftige Schichten werden frei. Vergangenes bleibt als Nachweis.
+- Übungsleiterstunden zählen auch für Mitarbeitende; „Auszahlung anlegen“ lässt sie aus, weil sie
+  über ihren Vertrag bezahlt werden.
 - Ein Jahr nach dem Ende leert die tägliche Aufgabe `mitarbeitende-aufraeumen`
   (`access.tasks.staff_daily`) Telefon und Aktenverweis und setzt `reduced_at`. Danach bleiben
   nur Name, Tätigkeit und Zeitraum; die Beschäftigung lässt sich nicht mehr ändern. Das Konto
@@ -52,7 +63,7 @@ Rechte frei anpassen.
   Art. 6 Abs. 1 lit. b DSGVO und § 26 BDSG.
 - Auskunft nach Art. 15: Teil „beschaeftigung“ (`privacy/auskunft.py`).
 - Datenübernahme in eine andere Instanz: Beschäftigungen werden nicht übernommen, weil sie an
-  Konten hängen; Mitarbeitende am Ziel neu aufnehmen.
+  Konten hängen; Mitarbeitende am Ziel neu aufnehmen. Ihre Leitungen fehlen dort ebenso.
 
 ## Schnittstelle
 
@@ -62,11 +73,19 @@ Rechte frei anpassen.
 | `GET/PATCH /api/orgs/<id>/staff/<pk>/` | eine Beschäftigung; Ändern mit `version` |
 | `GET/POST /api/orgs/<id>/staff/<pk>/end/` | Vorschau (`?day=`) und Beenden zum Tag |
 | `GET/POST /api/orgs/<id>/staff/templates/` | Vorlagen; Rolle aus Vorlage anlegen |
+| `GET /api/me/contexts/` | `leading`: je Beschäftigung oder Mitgliedschaft mit Leitung `kind`, `base` und `areas` |
+| `/api/leading/<Beschäftigung>/training/manage/…` | geleitete Trainings: Anwesenheit und Einchecken wie im Mitgliederbereich |
+| `/api/leading/<Beschäftigung>/courses/…` | geleitete Kurse: Kurstage und Anwesenheit |
+| `/api/leading/<Beschäftigung>/teams/…` | geleitete Mannschaften, gleiche Wege wie im Mitgliederbereich |
+| `GET /api/leading/<Beschäftigung>/helpers/` | eigene Helferschichten |
+
+Im Browser zeigt „Meine Leitung“ (`/leitung`, `frontend/src/pages/leading/`) alles davon; Mitglieder
+sehen dort ihre Trainings und Kurse, Mannschaften und Dienste weiter unter „Mein Bereich“.
 
 ## Etappen
 
 1. Beschäftigung, Tätigkeitsrollen, Seite Mitarbeitende (umgesetzt).
 2. Rollen von Untereinheiten an Beschäftigungen (umgesetzt).
-3. Leitung von Gruppen, Übungseinheiten, Mannschaften, Helferschichten und Kursen.
+3. Leitung von Gruppen, Trainings, Mannschaften, Helferschichten und Kursen (umgesetzt).
 4. Apps (Android und iOS).
 5. Vereinswebseite: Geschäftsstelle als Kontakt.

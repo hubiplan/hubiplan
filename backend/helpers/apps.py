@@ -19,3 +19,7 @@ class HelpersConfig(AppConfig):
         open_tasks.register()
         termin.register()
         workhours.register()
+        # Leitung durch Mitarbeitende: Vorschau und Aufräumen beim Ende einer Beschäftigung
+        from . import services
+
+        services.register_leads()

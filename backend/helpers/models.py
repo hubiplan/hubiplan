@@ -141,6 +141,10 @@ class ShiftAssignment(models.Model):
     membership = models.ForeignKey(
         "members.Membership", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
     )
+    # Mitarbeitende (access/leads.py); ohne Mitgliedschaft und Beschäftigung: extern
+    employment = models.ForeignKey(
+        "access.Employment", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
     quota = models.ForeignKey(
         ShiftQuota, null=True, blank=True, on_delete=models.SET_NULL, related_name="assignments"
     )
@@ -162,7 +166,12 @@ class ShiftAssignment(models.Model):
                 fields=["shift", "membership"],
                 condition=models.Q(membership__isnull=False, status="active"),
                 name="assignment_once_per_member",
-            )
+            ),
+            models.UniqueConstraint(
+                fields=["shift", "employment"],
+                condition=models.Q(employment__isnull=False, status="active"),
+                name="assignment_once_per_staff",
+            ),
         ]
 
     def __str__(self):

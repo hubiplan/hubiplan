@@ -11,6 +11,10 @@ Kursmodell; Grundlage sind `Event.is_series` und die Termine der Serie (`registr
 - **Anwesenheit je Kurstag**: `GET/PUT /api/orgs/<Verein>/events/<id>/registration/course/`
   (`day`, `present`: Teilnehmer-IDs). Gespeichert in `Participant.attended` (Liste von Daten,
   Migration `registrations 0015`). Nur Kurstage bis heute.
+- **Kursleitung** (`registrations/leading.py`): Mitglieder oder Mitarbeitende als `CourseLeader`,
+  eingetragen über `PUT …/registration/course/leaders/` (`members`, `staff`). Sie führen die
+  Anwesenheit unter `/api/portal/<Zugang>/courses/` bzw. `/api/leading/<Beschäftigung>/courses/`
+  und sehen nur Namen, bis 30 Tage nach dem letzten Kurstag.
 - **Teilnahmebescheinigung**: nennt „an n von m Kurstagen“, sobald Anwesenheit erfasst ist;
   eine eingetragene Qualifikation bekommt das Datum des letzten Kurstags.
 - **Löschfristen**: Gastdaten werden erst nach dem letzten Kurstag (Ende der Serie) gelöscht, nicht

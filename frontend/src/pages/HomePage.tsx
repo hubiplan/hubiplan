@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { portalKann } from '../api/portal.ts'
 import { deptModuleOn } from '../api/portal.ts'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext.tsx'
 import { useOrg } from '../org/OrgContext.tsx'
 import { calendarBase } from '../api/events.ts'
@@ -61,7 +61,7 @@ function showsOpenTasks(org: OrgSummary): boolean {
 
 export function HomePage() {
   const { user } = useAuth()
-  const { active, activeDept, activePortal } = useOrg()
+  const { active, activeDept, activePortal, leading } = useOrg()
 
   if (!active && activeDept) {
     return (
@@ -116,6 +116,9 @@ export function HomePage() {
   if (!active && activePortal) {
     return <MemberHomePage />
   }
+
+  // Mitarbeitende ohne Rolle: Ihre Startseite ist das, was sie leiten
+  if (!active && leading.length > 0) return <Navigate to="/leitung" replace />
 
   if (!active) {
     return (

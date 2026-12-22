@@ -18,6 +18,7 @@ from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from core.constraints import member_or_staff
 from core.encfields import EncryptedCharField
 
 MAX_NOTE = 300
@@ -88,14 +89,24 @@ class GroupMember(models.Model):
         "organizations.Organization", on_delete=models.CASCADE, related_name="+"
     )
     group = models.ForeignKey(TrainingGroup, on_delete=models.CASCADE, related_name="members")
-    membership = models.ForeignKey("members.Membership", on_delete=models.CASCADE, related_name="+")
+    # Mitglied oder Mitarbeitende (access/leads.py), genau eins von beiden
+    membership = models.ForeignKey(
+        "members.Membership", null=True, blank=True, on_delete=models.CASCADE, related_name="+"
+    )
+    employment = models.ForeignKey(
+        "access.Employment", null=True, blank=True, on_delete=models.CASCADE, related_name="+"
+    )
     role = models.CharField(max_length=6, choices=Role.choices, default=Role.MEMBER)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ["group", "pk"]
         constraints = [
-            models.UniqueConstraint(fields=["group", "membership"], name="training_group_once")
+            models.UniqueConstraint(fields=["group", "membership"], name="training_group_once"),
+            models.UniqueConstraint(
+                fields=["group", "employment"], name="training_group_staff_once"
+            ),
+            member_or_staff("training_group_member_or_staff"),
         ]
         indexes = [models.Index(fields=["organization", "membership"])]
 
@@ -162,12 +173,22 @@ class SessionLeader(models.Model):
         "organizations.Organization", on_delete=models.CASCADE, related_name="+"
     )
     session = models.ForeignKey(TrainingSession, on_delete=models.CASCADE, related_name="leaders")
-    membership = models.ForeignKey("members.Membership", on_delete=models.CASCADE, related_name="+")
+    # Mitglied oder Mitarbeitende (access/leads.py), genau eins von beiden
+    membership = models.ForeignKey(
+        "members.Membership", null=True, blank=True, on_delete=models.CASCADE, related_name="+"
+    )
+    employment = models.ForeignKey(
+        "access.Employment", null=True, blank=True, on_delete=models.CASCADE, related_name="+"
+    )
 
     class Meta:
         ordering = ["session", "pk"]
         constraints = [
-            models.UniqueConstraint(fields=["session", "membership"], name="training_leader_once")
+            models.UniqueConstraint(fields=["session", "membership"], name="training_leader_once"),
+            models.UniqueConstraint(
+                fields=["session", "employment"], name="training_leader_staff_once"
+            ),
+            member_or_staff("training_leader_member_or_staff"),
         ]
         indexes = [models.Index(fields=["organization", "membership"])]
 

@@ -27,6 +27,8 @@ import type { SubNavItem } from './components/subnav.ts'
 export interface Workspace {
   dept: DeptSummary | null
   portal: PortalEntry | null
+  /** „Meine Leitung“ zeigen: Konto leitet etwas oder ist beschäftigt */
+  leading?: boolean
 }
 
 export type AreaId =
@@ -246,6 +248,17 @@ export const modules: AppModule[] = [
     icon: icon('M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8M4.5 21c.4-4 3.6-6.5 7.5-6.5s7.1 2.5 7.5 6.5'),
     visible: (_org, ws) => !!ws.portal,
     children: (_org, ws) => portalNav(ws?.portal ?? null),
+  },
+  {
+    id: 'leitung',
+    area: 'start',
+    label: t('Meine Leitung'),
+    text: t('Trainings, Kurse, Mannschaften und Dienste, die du leitest'),
+    path: '/leitung',
+    icon: icon(
+      'M9 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6M3 20c.3-3.6 2.7-6 6-6s5.7 2.4 6 6M15.5 10l2 2 4-4.5',
+    ),
+    visible: (_org, ws) => !!ws.leading,
   },
   // Planung: Termine und was daran hängt (Menüprüfung 2, N-01)
   {

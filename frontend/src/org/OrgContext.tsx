@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { orgApi } from '../api/orgs.ts'
 import type { OrgSummary } from '../api/orgs.ts'
 import { portalApi } from '../api/portal.ts'
-import type { DeptSummary, PortalEntry } from '../api/portal.ts'
+import type { DeptSummary, LeadingEntry, PortalEntry } from '../api/portal.ts'
 import { useAuth } from '../auth/AuthContext.tsx'
 import { ACTIVE_ORG_KEY } from '../auth/browserTraces.ts'
 import { applyTheme, clearEarlyTheme, rememberTheme } from '../theme/theme.ts'
@@ -21,6 +21,8 @@ interface OrgState {
   orgs: OrgSummary[]
   departments: DeptSummary[]
   portal: PortalEntry[]
+  /** „Meine Leitung“: eigene Leitungen, unabhängig von der gewählten Einheit */
+  leading: LeadingEntry[]
   activeKey: string | null
   active: OrgSummary | null
   activeDept: DeptSummary | null
@@ -64,14 +66,21 @@ interface Loaded {
   orgs: OrgSummary[]
   departments: DeptSummary[]
   portal: PortalEntry[]
+  leading: LeadingEntry[]
 }
 
 async function loadAll(userId: number): Promise<Loaded> {
   const [orgs, contexts] = await Promise.all([
     orgApi.mine(),
-    portalApi.contexts().catch(() => ({ departments: [], portal: [] })),
+    portalApi.contexts().catch(() => ({ departments: [], portal: [], leading: [] })),
   ])
-  return { userId, orgs, departments: contexts.departments, portal: contexts.portal }
+  return {
+    userId,
+    orgs,
+    departments: contexts.departments,
+    portal: contexts.portal,
+    leading: contexts.leading ?? [],
+  }
 }
 
 /** Bereich zu einem Schlüssel, nur wenn er (noch) erlaubt ist */
@@ -114,7 +123,9 @@ export function OrgProvider({ children }: { children: ReactNode }) {
     let alive = true
     loadAll(userId)
       .then((data) => alive && setLoaded(data))
-      .catch(() => alive && setLoaded({ userId, orgs: [], departments: [], portal: [] }))
+      .catch(
+        () => alive && setLoaded({ userId, orgs: [], departments: [], portal: [], leading: [] }),
+      )
     return () => {
       alive = false
     }
@@ -129,6 +140,7 @@ export function OrgProvider({ children }: { children: ReactNode }) {
             orgs: [] as OrgSummary[],
             departments: [] as DeptSummary[],
             portal: [] as PortalEntry[],
+            leading: [] as LeadingEntry[],
           },
     [loaded, userId],
   )
@@ -194,6 +206,7 @@ export function OrgProvider({ children }: { children: ReactNode }) {
       orgs: current.orgs,
       departments: current.departments,
       portal: current.portal,
+      leading: current.leading,
       activeKey: resolved.key,
       active,
       activeDept: resolved.dept,

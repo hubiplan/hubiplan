@@ -143,13 +143,17 @@ class DoneView(Base):
         ).select_related("shift")
         people: dict[tuple, dict] = {}
         for a in rows:
-            key = ("m", a.membership_id) if a.membership_id else ("x", a.name)
+            key = ("x", a.name)
+            if a.membership_id:
+                key = ("m", a.membership_id)
+            elif a.employment_id:
+                key = ("e", a.employment_id)
             entry = people.setdefault(
                 key,
                 {
                     "membership": a.membership_id,
                     "name": a.name,
-                    "external": a.membership_id is None,
+                    "external": a.membership_id is None and a.employment_id is None,
                     "shifts": 0,
                     "minutes": 0,
                 },

@@ -163,6 +163,7 @@ from portal import start as portal_start
 from portal import views as portal_views
 from privacy import views as privacy_views
 from qualifications import views as qualification_views
+from registrations import leading_views as registration_leading
 from registrations import public_views as registration_public
 from registrations import views as registration_views
 from statutes import views as statute_views
@@ -1036,6 +1037,11 @@ org_patterns = [
         name="event-registration-course",
     ),
     path(
+        "events/<int:pk>/registration/course/leaders/",
+        registration_views.CourseLeadersView.as_view(),
+        name="event-registration-course-leaders",
+    ),
+    path(
         "events/<int:pk>/registration/club/",
         registration_views.ClubRegistrationView.as_view(),
         name="event-registration-club",
@@ -1424,6 +1430,8 @@ urlpatterns = [
     path("portal/<int:access_id>/orders/", orders_portal.ListView.as_view()),
     path("portal/<int:access_id>/orders/<int:pk>/", orders_portal.DetailView.as_view()),
     path("portal/<int:access_id>/orders/<int:pk>/order/", orders_portal.OrderView.as_view()),
+    path("portal/<int:access_id>/courses/", registration_leading.CourseListView.as_view()),
+    path("portal/<int:access_id>/courses/<int:pk>/", registration_leading.LedCourseView.as_view()),
     path("portal/<int:access_id>/tabs/", tabs_portal.TabView.as_view()),
     path("portal/<int:access_id>/teams/", teams_portal.TeamsView.as_view()),
     path(
@@ -2026,4 +2034,18 @@ urlpatterns = [
         name="platform-dt-import-run",
     ),
     path("platform/", include(platform_router.urls)),
+]
+
+# Mitarbeitende als Leitung eigener Gruppen, Kurse und Mannschaften (access/leads.py): dieselben
+# Ansichten wie im Mitgliederbereich, nur über die Beschäftigung statt über den Zugang
+_PORTAL = "portal/<int:access_id>/"
+_LED = (f"{_PORTAL}teams/", f"{_PORTAL}courses/")
+urlpatterns += [
+    *(
+        path(f"leading/<int:employment_id>/{str(p.pattern).removeprefix(_PORTAL)}", p.callback)
+        for p in urlpatterns
+        if str(p.pattern).startswith(_LED)
+    ),
+    path("leading/<int:employment_id>/", include(training_urls.leading_patterns)),
+    path("leading/<int:employment_id>/helpers/", helper_portal.StaffShiftsView.as_view()),
 ]

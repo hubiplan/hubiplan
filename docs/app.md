@@ -106,6 +106,23 @@ Geräteschlüssel allein liest ein solches Konto nichts aus der Einheit; die Ver
 wie immer den Vorstandsschlüssel. Ältere Apps zeigen solchen Konten nach dem Verbinden nur den
 Hinweis auf den fehlenden Mitgliederbereich.
 
+### Leitung und Mitarbeitende (Funktion `app-leitung`)
+
+Auch Mitarbeitende mit laufender Beschäftigung ([mitarbeitende.md](mitarbeitende.md)) dürfen die App
+verbinden, selbst ohne Rolle und ohne Mitgliedschaft. `GET /api/app/v1/me/` nennt in `leading` je
+Beschäftigung und je Mitgliedschaft mit Leitung eine Zeile: `kind` (`staff` oder `member`), `id`,
+`org_id`, `org_name`, `activity`, `base` und `areas` (`training`, `courses`, `teams`, `helpers`;
+unbekannte überspringt die App). `base` ist der Anfang aller Adressen, `/api/leading/<id>/` oder
+`/api/portal/<id>/`; darunter liegen, mit dem Geräteschlüssel:
+
+- `training/manage/…`: Trainings leiten, dieselben Wege und Antworten wie im Mitgliederbereich
+- `courses/` (`event`, `title`, `location`, `next_day`, `days`) und `courses/<event>/` (`days`,
+  `today`, `date_today`, `participants` mit `id`, `name`, `attended`, `count`); `PUT` mit `day` und
+  `present` setzt die Anwesenheit eines Kurstags
+- `teams/…`: wie im Mitgliederbereich. Mitarbeitende stehen im Kader mit `membership` 0 und
+  `employment`; für sich selbst antworten sie nicht
+- `helpers/`: `mine`, die eigenen Dienste (nur Mitarbeitende)
+
 Höchstens 10 aktive Geräte je Konto; beim elften fällt das am längsten ungenutzte weg.
 
 ## Schlüsselpaare, Erneuerung und Kopien (Härtung H7)

@@ -408,12 +408,16 @@ export interface CourseList {
   /** Vorschlag: heute oder der letzte vergangene Kurstag */
   today: string | null
   can_edit: boolean
+  /** Kursleitung (nur in der Verwaltung) */
+  leaders?: { membership: number; name: string }[]
+  staff_leaders?: { employment: number; name: string; activity: string; active: boolean }[]
   participants: {
     id: number
     name: string
-    registration: string
-    price_name: string
-    member: boolean
+    /** Anmeldenummer und Tarif sieht nur die Verwaltung */
+    registration?: string
+    price_name?: string
+    member?: boolean
     attended: string[]
     count: number
   }[]
@@ -627,6 +631,16 @@ export const registrationApi = {
     api.get<CourseList>(`${url(base, eventId)}course/`),
   setCourseDay: (base: CalendarBase, eventId: number, data: { day: string; present: number[] }) =>
     api.put<CourseList>(`${url(base, eventId)}course/`, data),
+  courseLeaderChoices: (base: CalendarBase, eventId: number, q: string) =>
+    api.get<{
+      members: { membership: number; name: string }[]
+      staff: { employment: number; name: string; activity: string }[]
+    }>(`${url(base, eventId)}course/leaders/?q=${encodeURIComponent(q)}`),
+  setCourseLeaders: (
+    base: CalendarBase,
+    eventId: number,
+    data: { members: number[]; staff: number[] },
+  ) => api.put<CourseList>(`${url(base, eventId)}course/leaders/`, data),
   checkIns: (base: CalendarBase, eventId: number) =>
     api.get<CheckInList>(`${url(base, eventId)}checkin/`),
   checkIn: (

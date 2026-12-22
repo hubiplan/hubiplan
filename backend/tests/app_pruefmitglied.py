@@ -1113,3 +1113,110 @@ def _musik(club, access) -> None:
             starts_at=jetzt + datetime.timedelta(days=40),
             ends_at=jetzt + datetime.timedelta(days=47),
         )
+
+
+def fuelle_leitung(club):
+    """Eine Honorarkraft ohne Mitgliedschaft, die alles leitet, was die Apps zeigen: Gruppe mit
+    Training heute, Mannschaft, Kurs mit Anwesenheit und eine Helferschicht."""
+    from access.models import Employment
+    from accounts.models import User
+    from core.tenancy import rls_bypass
+    from events.models import Event
+    from helpers.models import Duty, HelperPlan, Shift, ShiftAssignment
+    from registrations.models import (
+        CourseLeader,
+        Participant,
+        PriceOption,
+        Registration,
+        RegistrationSetup,
+    )
+    from teams.models import Team, TeamMember
+    from training.models import GroupMember, SessionLeader, TrainingGroup, TrainingSession
+
+    heute = timezone.localdate()
+    beginn = timezone.make_aware(
+        datetime.datetime.combine(heute - datetime.timedelta(days=7), datetime.time(18))
+    )
+    with rls_bypass():
+        an = {"staff", "training", "teams", "registrations", "helpers"}
+        club.enabled_modules = sorted({*club.enabled_modules, *an})
+        club.save(update_fields=["enabled_modules"])
+        user = User.objects.create_user("petra.beispiel@example.org", "Test-Passwort-123")
+        petra = Employment.objects.create(
+            organization=club,
+            user=user,
+            first_name="Petra",
+            last_name="Beispiel",
+            activity="Übungsleiterin",
+            kind=Employment.Kind.FEE,
+            valid_from=heute - datetime.timedelta(days=90),
+        )
+        gemeinsam = {"organization": club, "employment": petra}
+        gruppe = TrainingGroup.objects.create(
+            organization=club,
+            name="Rückenkurs",
+            weekday=heute.weekday(),
+            starts_at=datetime.time(18),
+            ends_at=datetime.time(19, 30),
+            location="Turnhalle",
+            season_start=heute - datetime.timedelta(days=30),
+            season_end=heute + datetime.timedelta(days=90),
+        )
+        GroupMember.objects.create(group=gruppe, role="leader", **gemeinsam)
+        training = TrainingSession.objects.create(
+            organization=club,
+            group=gruppe,
+            date=heute,
+            starts_at=datetime.time(18),
+            ends_at=datetime.time(19, 30),
+            title="Rückenkurs",
+            kind="training",
+            location="Turnhalle",
+        )
+        SessionLeader.objects.create(session=training, **gemeinsam)
+        team = Team.objects.filter(organization=club).order_by("pk").first()
+        if team is not None:
+            TeamMember.objects.create(team=team, role="assistant", **gemeinsam)
+        kurs = Event.objects.create(
+            organization=club,
+            title="Yoga am Abend",
+            starts_at=beginn,
+            ends_at=beginn + datetime.timedelta(hours=1),
+            location="Vereinsheim",
+            repeat="weekly",
+            repeat_until=heute + datetime.timedelta(days=60),
+        )
+        setup = RegistrationSetup.objects.create(organization=club, event=kurs, closes_at=beginn)
+        CourseLeader.objects.create(setup=setup, **gemeinsam)
+        preis = PriceOption.objects.create(organization=club, setup=setup, name="Teilnahme")
+        anmeldung = Registration.objects.create(
+            organization=club,
+            setup=setup,
+            year=beginn.year,
+            number=9001,
+            name="Gerd Gast",
+            email="gast@example.org",
+        )
+        Participant.objects.create(
+            organization=club,
+            registration=anmeldung,
+            name="Gerd Gast",
+            amount=0,
+            price=preis,
+            attended=[beginn.date().isoformat()],
+        )
+        plan = HelperPlan.objects.create(
+            organization=club, title="Sommerfest", status=HelperPlan.Status.PUBLISHED
+        )
+        dienst = Duty.objects.create(
+            organization=club, plan=plan, name="Theke", location="Festzelt"
+        )
+        schicht = Shift.objects.create(
+            organization=club,
+            duty=dienst,
+            starts_at=beginn + datetime.timedelta(days=20),
+            ends_at=beginn + datetime.timedelta(days=20, hours=4),
+            needed=2,
+        )
+        ShiftAssignment.objects.create(shift=schicht, **gemeinsam)
+    return petra

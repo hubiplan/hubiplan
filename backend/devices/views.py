@@ -42,6 +42,7 @@ from portal.models import hash_token as link_hash
 from . import devicekey, notify, webpush
 from .access import NOTHING_FOR_APP, manages_in_app, may_connect
 from .auth import DeviceTokenAuthentication
+from .leading import leading_areas
 from .models import (
     CHALLENGE_PATTERN,
     PAIRING_MINUTES,
@@ -464,6 +465,7 @@ class MeView(APIView):
 
     def get(self, request):
         user = request.user
+        accesses = portal_services.portal_accesses(user)
         return Response(
             {
                 "user": {
@@ -474,10 +476,12 @@ class MeView(APIView):
                     "languages": available(),
                 },
                 "device": device_data(request.auth, request.auth),
-                "portal": [portal_summary(a) for a in portal_services.portal_accesses(user)],
+                "portal": [portal_summary(a) for a in accesses],
                 # Neu: Konto hat in der App etwas zu verwalten. Mit leerem ``portal`` zeigt die
                 # App dann nur die Verwaltung (Funktion „app-nur-verwaltung“)
                 "admin": manages_in_app(user),
+                # Eigene Leitungen, auch für Mitarbeitende ohne ``portal`` („app-leitung“)
+                "leading": leading_areas(user, accesses),
             }
         )
 

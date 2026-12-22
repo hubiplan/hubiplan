@@ -66,6 +66,10 @@ Nach Ablauf der Absagefrist geht eine Absage nur noch über die Verwaltung.
 Hat eine Rolle einer Untereinheit (etwa die Zugführung) das Recht dazu, plant
 sie eigene Dienste und teilt nur Mitglieder dieser Untereinheit ein.
 
+## Mitarbeitende
+
+Mit dem Modul Mitarbeitende wählst du beim Einteilen auch **Mitarbeitende** ohne Mitgliedschaft. Sie sehen ihre Dienste unter Meine Leitung und bekommen die Erinnerung per E-Mail.
+
 ## Kontingente
 
 In einem Plan des Vereins gibt **Kontingent** an einer Schicht einen Teil der

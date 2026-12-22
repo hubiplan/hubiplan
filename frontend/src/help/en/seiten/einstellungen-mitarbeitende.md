@@ -18,8 +18,10 @@ Job roles are roles of the type “Job”. You create them under Settings › Ro
 
 **Roles in units**: If someone should only work in one unit, choose a role of that unit instead of a job role. It applies there and in everything below, not in the rest of the club. You can choose roles of units that manage themselves.
 
+Leading without a role: Someone who only leads a group, a team or a course needs no role at all. Enter the person as leader there: in the training group or the training, in the team's squad as coach or team manager, for a course under **Course attendance** as course leader. Staff can also be assigned to volunteer shifts. They find all of this under What I lead.
+
 Obligations: Anyone with an employment must set up two-factor sign-in and pledge confidentiality at their first sign-in. The table shows both. For the type “external contractor” you additionally need a data processing agreement (Art. 28 GDPR).
 
-Ending: Open the employment and click “End employment”. Beforehand you see which roles end with it. Roles the person holds through a membership remain. One year after the end, HUBIplan removes phone and account details; only name, job and period remain.
+Ending: Open the employment and click “End employment”. Beforehand you see which roles and leading roles end with it. Future volunteer shifts become free again. Roles the person holds through a membership remain. One year after the end, HUBIplan removes phone and account details; only name, job and period remain.
 
 Staff appear in the privacy concept as a processing activity of their own and in the person's data access report.

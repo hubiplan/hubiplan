@@ -124,6 +124,11 @@ const PortalPage = lazyPage(
   'PortalPage',
   '/mein-bereich',
 )
+const LeadingPage = lazyPage(
+  () => import('./pages/leading/LeadingPage.tsx'),
+  'LeadingPage',
+  '/leitung',
+)
 const OutboxPage = lazyPage(() => import('./pages/settings/OutboxPage.tsx'), 'OutboxPage')
 const PeeringPage = lazyPage(() => import('./pages/settings/PeeringPage.tsx'), 'PeeringPage')
 const NextcloudPage = lazyPage(() => import('./pages/settings/NextcloudPage.tsx'), 'NextcloudPage')
@@ -680,6 +685,14 @@ export default function App() {
             element={
               <NoLearningAids>
                 <PortalPage />
+              </NoLearningAids>
+            }
+          />
+          <Route
+            path="leitung"
+            element={
+              <NoLearningAids>
+                <LeadingPage />
               </NoLearningAids>
             }
           />

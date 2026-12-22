@@ -44,7 +44,7 @@ def _assignments(org):
 
 def required_users(org) -> set[int]:
     """Konten, die die Verpflichtung bestätigen müssen: mit mindestens einer gültigen Rolle,
-    für die sie nicht abgeschaltet ist."""
+    für die sie nicht abgeschaltet ist, und alle Mitarbeitenden (auch nur mit Leitung)."""
 
     off = _off(org)
     # Rollen aus einer Beschäftigung (Mitarbeitende) verlangen sie immer; abschaltbar ist sie
@@ -55,7 +55,7 @@ def required_users(org) -> set[int]:
             "user_id", "role_id", "employment_id"
         )
         if role_id not in off or employment_id is not None
-    }
+    } | staff.active_user_ids(org)
 
 
 def asked(org) -> bool:
@@ -90,7 +90,7 @@ def state(user, org) -> dict:
 
 
 def has_role(user, org) -> bool:
-    return _assignments(org).filter(user=user).exists()
+    return _assignments(org).filter(user=user).exists() or user.pk in staff.active_user_ids(org)
 
 
 def confirm(user, org) -> ConfidentialityPledge:

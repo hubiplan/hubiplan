@@ -46,3 +46,6 @@ portal_patterns = [
     path("training/manage/<int:pk>/attendance/", portal.ManageAttendanceView.as_view()),
     path("training/manage/<int:pk>/checkin/", portal.ManageCheckinView.as_view()),
 ]
+
+# Leitung durch Mitarbeitende (``/api/leading/<Beschäftigung>/training/manage/…``)
+leading_patterns = [p for p in portal_patterns if str(p.pattern).startswith("training/manage/")]

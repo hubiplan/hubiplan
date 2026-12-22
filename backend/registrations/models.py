@@ -17,6 +17,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from core.constraints import member_or_staff
 from core.encfields import (
     EncryptedCharField,
     EncryptedDateField,
@@ -709,3 +710,34 @@ class CashTake(models.Model):
     def save(self, *args, **kwargs):
         self.organization_id = self.link.organization_id
         super().save(*args, **kwargs)
+
+
+class CourseLeader(models.Model):
+    """Leitung eines Kurses (Anmeldung an einem Serientermin): Mitglied oder Mitarbeitende.
+    Sie sieht die Teilnehmenden und führt die Anwesenheit (``registrations/leading.py``)."""
+
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE, related_name="+"
+    )
+    setup = models.ForeignKey(RegistrationSetup, on_delete=models.CASCADE, related_name="leaders")
+    membership = models.ForeignKey(
+        "members.Membership", null=True, blank=True, on_delete=models.CASCADE, related_name="+"
+    )
+    employment = models.ForeignKey(
+        "access.Employment", null=True, blank=True, on_delete=models.CASCADE, related_name="+"
+    )
+
+    class Meta:
+        verbose_name = _("Kursleitung")
+        verbose_name_plural = _("Kursleitungen")
+        ordering = ["setup", "pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["setup", "membership"], name="course_leader_once"),
+            models.UniqueConstraint(
+                fields=["setup", "employment"], name="course_leader_staff_once"
+            ),
+            member_or_staff("course_leader_member_or_staff"),
+        ]
+
+    def __str__(self) -> str:
+        return f"course leader {self.pk}"

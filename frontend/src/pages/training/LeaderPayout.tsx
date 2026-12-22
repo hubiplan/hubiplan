@@ -22,7 +22,7 @@ function amountText(value: string) {
 /** Knopf unter den Übungsleiterstunden; nur für die Kasse (Auslagen bearbeiten) im Verein */
 export function LeaderPayout({ orgId, data }: { orgId: number; data: LeaderHours }) {
   const [open, setOpen] = useState(false)
-  if (!data.people.some((p) => Number(p.amount) > 0)) return null
+  if (!data.people.some((p) => p.membership && Number(p.amount) > 0)) return null
   return (
     <>
       <div className="button-row">
@@ -58,12 +58,19 @@ function PayoutForm({
     }),
   )
   const [rows, setRows] = useState<Row[]>(() =>
-    data.people.map((p) => ({
-      membership: p.membership,
-      name: p.name,
-      amount: Number(p.amount) > 0 ? Number(p.amount).toFixed(2).replace('.', ',') : '',
-      chosen: Number(p.amount) > 0,
-    })),
+    // Mitarbeitende werden über ihren Vertrag bezahlt, nicht als Auslage
+    data.people.flatMap((p) =>
+      p.membership
+        ? [
+            {
+              membership: p.membership,
+              name: p.name,
+              amount: Number(p.amount) > 0 ? Number(p.amount).toFixed(2).replace('.', ',') : '',
+              chosen: Number(p.amount) > 0,
+            },
+          ]
+        : [],
+    ),
   )
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)

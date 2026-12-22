@@ -27,7 +27,7 @@ from . import devicekey
 from .models import ADMIN_PREFIX, TOKEN_PREFIX, Device, hash_token
 
 # Pfade, die die App mit dem Geräteschlüssel nutzen darf
-ALLOWED_PREFIXES = ("/api/app/v1/", "/api/portal/", "/api/me/contexts/")
+ALLOWED_PREFIXES = ("/api/app/v1/", "/api/portal/", "/api/leading/", "/api/me/contexts/")
 # Verwaltung (Schritt A8): nur mit dem Vorstandsschlüssel, nie mit dem Geräteschlüssel
 # u/: Einheiten mit Rollen; d/: Untereinheiten mit Rollen nur dort (z. B. Zugführung);
 # signature/: hinterlegte eigene Unterschrift für Quittungen; send/: Kurzmitteilung senden

@@ -25,6 +25,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.leads import staff_access
 from access.modules import module_on
 from access.permissions import permissions_in
 from audit.log import diff, record, snapshot
@@ -70,9 +71,12 @@ def targets(user, org) -> list[dict]:
 
 
 class Base(APIView):
+    def find_access(self, request, kwargs):
+        return portal_access(request.user, kwargs["access_id"])
+
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        self.access = portal_access(request.user, kwargs["access_id"])
+        self.access = self.find_access(request, kwargs)
         self.org = self.access.organization
         self.membership = self.access.membership
 
@@ -96,7 +100,8 @@ def open_checkins(org) -> list[dict]:
     return [services.session_data(s, count=0) for s in rows]
 
 
-def member_view(membership, user) -> dict:
+def member_view(portal, user) -> dict:
+    membership = portal.membership
     org = membership.organization
     on = services.today()
     start = services.add_months(on, -24) + datetime.timedelta(days=1)
@@ -113,9 +118,9 @@ def member_view(membership, user) -> dict:
         "shooting_enabled": access.shooting_on(org),
         "targets": targets(user, org),
         # Gruppen, die die Person als Übungsleiter leitet (leer: keine)
-        "groups": leading.group_rows(membership),
+        "groups": leading.group_rows(portal),
         # Leitet die Person Trainings (eigene Gruppe oder als Leitung eingetragen)?
-        "leads": leading.leads(membership),
+        "leads": leading.leads(portal),
         # Zehner- und Punktekarten (leer ohne Modul)
         "punch_cards": punchcards.member_cards(membership),
     }
@@ -131,7 +136,7 @@ def member_view(membership, user) -> dict:
 
 class OverviewView(Base):
     def get(self, request, **kwargs):
-        return Response(member_view(self.membership, request.user))
+        return Response(member_view(self.access, request.user))
 
 
 class CheckinView(Base):
@@ -158,7 +163,7 @@ class CheckinView(Base):
         services.check_in(
             session, self.membership, str(request.data.get("code") or ""), request.user
         )
-        return Response(member_view(self.membership, request.user))
+        return Response(member_view(self.access, request.user))
 
 
 class ShootingView(Base):
@@ -175,7 +180,7 @@ class ShootingView(Base):
                 self.org, self.membership, request.user, request.data, by_member=True
             )
             key.remember({"id": entry.pk})
-        return Response(member_view(self.membership, request.user), status=201)
+        return Response(member_view(self.access, request.user), status=201)
 
 
 class ShootingEntryView(ShootingView):
@@ -189,17 +194,25 @@ class ShootingEntryView(ShootingView):
             raise PermissionDenied()
         record(self.org, request.user, "delete", entry, diff(snapshot(entry), {}))
         entry.delete()
-        return Response(member_view(self.membership, request.user))
+        return Response(member_view(self.access, request.user))
 
 
 # --- Anwesenheit erfassen (Übungsleitung, Vorstand) -------------------------------------
 
 
 class ManageBase(Base):
+    """Mitglieder über ihren Zugang (``access_id``), Mitarbeitende über ihre Beschäftigung
+    (``employment_id``, ``access/leads.py``)."""
+
+    def find_access(self, request, kwargs):
+        if "employment_id" in kwargs:
+            return staff_access(request.user, kwargs["employment_id"], access.MODULE)
+        return super().find_access(request, kwargs)
+
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
         self.allowed = self.editable_departments()
-        self.leads = leading.leads(self.membership)
+        self.leads = leading.leads(self.access)
         if not self.allowed and not self.leads:
             raise PermissionDenied()
 
@@ -216,7 +229,7 @@ class ManageBase(Base):
     def sessions(self):
         q = self.full_rights()
         if self.leads:
-            q |= leading.led_sessions(self.membership)
+            q |= leading.led_sessions(self.access)
         return TrainingSession.objects.filter(q, organization=self.org)
 
     def session(self, pk, *, lock=False):
@@ -244,7 +257,7 @@ class ManageListView(ManageBase):
             {
                 "sessions": [services.session_data(s, count=s.n) for s in rows],
                 "targets": targets(request.user, self.org),
-                "groups": leading.group_rows(self.membership),
+                "groups": leading.group_rows(self.access),
                 "kinds": [
                     {"value": v, "label": str(lbl)} for v, lbl in TrainingSession.Kind.choices
                 ],

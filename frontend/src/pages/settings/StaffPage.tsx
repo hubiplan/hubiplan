@@ -81,6 +81,8 @@ export function StaffPage() {
           ? t('Diese Rollen enden mit: {roles}.', { roles: preview.roles.join(', ') })
           : t('Es enden keine Rollen.'),
       ]
+      if (preview.leads?.length)
+        lines.push(t('Diese Leitungen enden mit: {leads}.', { leads: preview.leads.join(', ') }))
       if (preview.other_roles.length > 0)
         lines.push(
           t('Weiter bestehen (nicht aus dieser Beschäftigung): {roles}.', {

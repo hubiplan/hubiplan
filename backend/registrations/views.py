@@ -10,7 +10,6 @@ import datetime
 import io
 from decimal import Decimal
 
-from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.http import HttpResponse
 from django.utils import timezone
@@ -22,6 +21,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access import leads
 from access.catalog import (
     BILLING_EDIT,
     MEMBERS_EDIT,
@@ -41,7 +41,7 @@ from members.services import contact_for
 from organizations.models import Organization
 from qualifications.models import QualificationType
 
-from . import course, materials, onsite, scanning, services, tickets
+from . import course, leading, materials, onsite, scanning, services, tickets
 from . import extras as ex
 from .member_filter import models_q_member
 from .models import (
@@ -820,41 +820,48 @@ class RegistrationTicketsView(RegistrationCancelView):
         raise NotFound()
 
 
-class CourseDayIn(serializers.Serializer):
-    day = serializers.DateField()
-    present = serializers.ListField(child=serializers.IntegerField(), max_length=2000)
-
-
 class CourseView(_OrgRegistrationMixin, APIView):
-    """Kurs (Anmeldung an einer Terminserie): GET Kurstage und Teilnehmende mit Anwesenheit ·
-    PUT ``{day, present}`` Anwesenheit eines Kurstags setzen."""
+    """Kurs (Anmeldung an einer Terminserie): GET Kurstage, Leitung und Teilnehmende mit
+    Anwesenheit · PUT ``{day, present}`` Anwesenheit eines Kurstags setzen."""
+
+    def payload_of(self, event, setup, *, can_edit: bool) -> dict:
+        return {**course.data(setup), **leading.leader_data(setup), "can_edit": can_edit}
 
     def get(self, request, pk: int, **kwargs):
         event = self.event(pk)
         setup = self.setup_for(event)
         can_edit = REGISTRATIONS_EDIT in self.viewer.perms and self.viewer.can_edit(event)
-        return Response({**course.data(setup), "can_edit": can_edit})
+        return Response(self.payload_of(event, setup, can_edit=can_edit))
 
     def put(self, request, pk: int, **kwargs):
         event = self.event(pk)
         self.require_edit(event)
         setup = self.setup_for(event)
-        data = CourseDayIn(data=request.data)
-        data.is_valid(raise_exception=True)
-        v = data.validated_data
-        with transaction.atomic():
-            try:
-                count = course.set_day(setup, v["day"], v["present"])
-            except DjangoValidationError as exc:
-                raise serializers.ValidationError(exc.message_dict) from exc
-            record(
-                self.org,
-                request.user,
-                "update",
-                event,
-                {gettext("Anwesenheit {day}").format(day=v["day"].isoformat()): [None, count]},
-            )
-        return Response({**course.data(setup), "can_edit": True})
+        leading.save_day(self.org, request.user, setup, request.data)
+        return Response(self.payload_of(event, setup, can_edit=True))
+
+
+class CourseLeadersView(CourseView):
+    """Kursleitung: GET ``?q=`` Mitglieder und Mitarbeitende zum Auswählen · PUT
+    ``{members, staff}`` Leitung ersetzen."""
+
+    def get(self, request, pk: int, **kwargs):
+        event = self.event(pk)
+        self.require_edit(event)
+        setup = self.setup_for(event)
+        return Response(
+            {
+                "members": leading.find_members(setup, str(request.query_params.get("q") or "")),
+                "staff": leads.choices(self.org),
+            }
+        )
+
+    def put(self, request, pk: int, **kwargs):
+        event = self.event(pk)
+        self.require_edit(event)
+        setup = self.setup_for(event)
+        leading.set_leaders(setup, request.data, request.user)
+        return Response(self.payload_of(event, setup, can_edit=True))
 
 
 class CheckInIn(serializers.Serializer):

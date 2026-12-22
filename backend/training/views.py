@@ -31,6 +31,7 @@ from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access import leads
 from access.modules import module_on
 from audit.log import diff, record, snapshot
 from events.models import Event
@@ -166,7 +167,7 @@ class ListView(Base):
             self.sessions()
             .filter(date__gte=start, date__lte=end)
             .select_related("department", "group")
-            .prefetch_related("leaders__membership__person")
+            .prefetch_related("leaders__membership__person", "leaders__employment")
             .annotate(n=Count("attendances"))[: services.LIST_LIMIT]
         )
         return Response(
@@ -204,6 +205,8 @@ class OptionsView(Base):
                 "disciplines": services.disciplines(self.scope.org)
                 if access.shooting_on(self.scope.org)
                 else [],
+                # Mitarbeitende, die als Leitung wählbar sind
+                "staff": leads.choices(self.scope.org) if self.scope.can_edit else [],
                 "events": event_suggestions(self.scope.org, self.scope.department_id, existing)
                 if self.scope.can_edit
                 else [],

@@ -15,6 +15,7 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404
 from rest_framework.response import Response
 
+from access import leads
 from audit.log import diff, record, snapshot
 
 from . import access, groups, services
@@ -39,6 +40,7 @@ class GroupBase(Base):
         data["can_edit"] = self.scope.can_edit
         if self.scope.can_edit:
             data["candidates"] = groups.candidate_rows(group)
+            data["staff_candidates"] = leads.choices(self.scope.org)
         return data
 
 
@@ -86,7 +88,10 @@ class GroupMembersView(GroupBase):
         access.require_edit(self.scope)
         group = self.group(pk, lock=True)
         role = str(request.data.get("role") or "")
-        groups.set_member(group, request.data.get("membership"), role, request.user)
+        if request.data.get("employment"):
+            groups.set_staff(group, request.data["employment"], role, request.user)
+        else:
+            groups.set_member(group, request.data.get("membership"), role, request.user)
         return Response(self.detail(group))
 
 

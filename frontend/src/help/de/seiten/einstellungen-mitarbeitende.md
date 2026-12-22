@@ -28,8 +28,10 @@ Tätigkeitsrollen sind Rollen der Art „Tätigkeit“. Du legst sie unter Einst
 
 **Rollen in Untereinheiten**: Soll jemand nur in einer Untereinheit arbeiten, wähle statt einer Tätigkeitsrolle eine Rolle dieser Untereinheit. Sie gilt dort und in allem darunter, nicht im übrigen Verein. Zur Wahl stehen die Rollen von Untereinheiten, die sich selbst verwalten.
 
+Leitung ohne Rolle: Wer nur eine Gruppe, eine Mannschaft oder einen Kurs leitet, braucht gar keine Rolle. Trage die Person dort als Leitung ein: in der Trainingsgruppe oder im Training, im Kader der Mannschaft als Trainer oder Betreuer, bei einem Kurs unter **Anwesenheit im Kurs** als Kursleitung. Auch in Helferschichten lassen sich Mitarbeitende einteilen. Sie finden das alles unter Meine Leitung.
+
 Pflichten: Wer eine Beschäftigung hat, muss die Zwei-Faktor-Anmeldung einrichten und sich bei der ersten Anmeldung auf Vertraulichkeit verpflichten. Die Tabelle zeigt beides. Bei der Art „extern beauftragt“ braucht ihr zusätzlich einen Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).
 
-Beenden: Öffne die Beschäftigung und klicke auf „Beschäftigung beenden“. Vorher siehst du, welche Rollen damit enden. Rollen, die die Person aus einer Mitgliedschaft hat, bleiben. Ein Jahr nach dem Ende entfernt HUBIplan Telefon und Kontoangaben; es bleiben nur Name, Tätigkeit und Zeitraum.
+Beenden: Öffne die Beschäftigung und klicke auf „Beschäftigung beenden“. Vorher siehst du, welche Rollen und Leitungen damit enden. Künftige Helferschichten werden wieder frei. Rollen, die die Person aus einer Mitgliedschaft hat, bleiben. Ein Jahr nach dem Ende entfernt HUBIplan Telefon und Kontoangaben; es bleiben nur Name, Tätigkeit und Zeitraum.
 
 Die Mitarbeitenden stehen im Datenschutzkonzept als eigene Verarbeitung und in der Datenauskunft der Person.

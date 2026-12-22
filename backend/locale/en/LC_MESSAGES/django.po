@@ -21214,3 +21214,54 @@ msgstr "The employment has been changed in the meantime. Please reload."
 
 msgid "Ungültige Angaben."
 msgstr "Invalid data."
+
+msgid "Bitte zuerst die Zwei-Faktor-Anmeldung einrichten."
+msgstr "Please set up two-factor sign-in first."
+
+msgid "Bitte eine laufende Beschäftigung wählen."
+msgstr "Please choose a current employment."
+
+#, python-brace-format
+msgid "Deine Dienste siehst du unter „Meine Leitung“: {url}"
+msgstr "You can see your shifts under “What I lead”: {url}"
+
+#, python-brace-format
+msgid "Helferschichten: {n}"
+msgstr "Volunteer shifts: {n}"
+
+msgid "Bitte höchstens 20 Personen wählen."
+msgstr "Please choose at most 20 people."
+
+#, python-brace-format
+msgid "Kurs „{name}“"
+msgstr "Course “{name}”"
+
+msgid "Kursleitung"
+msgstr "course leader"
+
+msgid "Kursleitungen"
+msgstr "course leaders"
+
+msgid "Mitarbeitende können nur Trainer, Co-Trainer oder Betreuer sein."
+msgstr "Staff can only be coach, assistant coach or team manager."
+
+msgid "Diese Person steht schon im Kader."
+msgstr "This person is already in the squad."
+
+#, python-brace-format
+msgid "Mannschaft „{name}“"
+msgstr "Team “{name}”"
+
+msgid "Mitarbeitende können eine Gruppe nur leiten."
+msgstr "Staff can only lead a group."
+
+#, python-brace-format
+msgid "Trainingsgruppe „{name}“"
+msgstr "Training group “{name}”"
+
+#, python-brace-format
+msgid "Leitung angelegter Trainings: {n}"
+msgstr "Leading scheduled trainings: {n}"
+
+msgid "Bitte höchstens 20 Mitarbeitende wählen."
+msgstr "Please choose at most 20 staff members."

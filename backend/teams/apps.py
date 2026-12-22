@@ -17,3 +17,7 @@ class TeamsConfig(AppConfig):
         auskunft.register()
         loeschung.register()
         matches.register()
+        # Leitung durch Mitarbeitende: Vorschau und Aufräumen beim Ende einer Beschäftigung
+        from . import services
+
+        services.register_leads()

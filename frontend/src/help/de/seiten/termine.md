@@ -104,7 +104,7 @@ Wer es abschickt, bekommt zuerst eine E-Mail mit einem Bestätigungslink, der 24
 
 Ein Kurs ist eine Anmeldung an einem Serientermin, etwa „Yoga, dienstags 18 Uhr, zehnmal“: Lege den Termin als Serie mit Ende an und richte die Anmeldung wie bei einem einzelnen Termin ein, mit Preis, Plätzen, Warteliste und auf Wunsch der öffentlichen Anmeldung für Nichtmitglieder. Eine Anmeldung gilt für alle Kurstage, mit einer Rechnung. Formular, Bestätigung und Kalenderdatei nennen alle Kurstage; abgesagte Termine der Serie zählen nicht mit.
 
-Mit **Anwesenheit im Kurs** hakst du je Kurstag ab, wer da war; neben jedem Namen steht, an wie vielen Kurstagen die Person da war. Sobald die Anwesenheit geführt wird, stehen unter **Teilnahmebescheinigungen (PDF)** nur Personen, die mindestens einmal da waren, und die Bescheinigung nennt die Zahl der Kurstage. Angaben von Gästen werden erst ein halbes Jahr nach dem letzten Kurstag anonymisiert.
+Mit **Anwesenheit im Kurs** hakst du je Kurstag ab, wer da war; neben jedem Namen steht, an wie vielen Kurstagen die Person da war. Oben trägst du die **Kursleitung** ein: Mitglieder oder Mitarbeitende führen die Anwesenheit dann selbst unter Meine Leitung, ohne Rolle in der Verwaltung und ohne Preise oder Kontaktdaten zu sehen. Sobald die Anwesenheit geführt wird, stehen unter **Teilnahmebescheinigungen (PDF)** nur Personen, die mindestens einmal da waren, und die Bescheinigung nennt die Zahl der Kurstage. Angaben von Gästen werden erst ein halbes Jahr nach dem letzten Kurstag anonymisiert.
 
 ## Anmeldung auf der Vereinswebseite
 

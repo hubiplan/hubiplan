@@ -31,6 +31,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 
+from access import leads
 from audit.log import diff, record, snapshot
 from circulars.recipients import club_base
 from core.tenancy import rls_bypass
@@ -95,6 +96,11 @@ def person_name(membership) -> str:
     if person.is_organization:
         return person.display_name
     return f"{person.first_name} {person.last_name}".strip()
+
+
+def holder_name(row) -> str:
+    """Name aus einer Zeile mit Mitgliedschaft oder Beschäftigung (``access/leads.py``)."""
+    return row.employment.name if row.employment_id else person_name(row.membership)
 
 
 def user_name(user, org) -> str:
@@ -265,6 +271,12 @@ def session_data(session: TrainingSession, *, count: int | None = None, groups=F
         data["leaders"] = [
             {"membership": r.membership_id, "name": person_name(r.membership)}
             for r in session.leaders.all()
+            if r.membership_id
+        ]
+        data["staff_leaders"] = [
+            {"employment": r.employment_id, "name": r.employment.name}
+            for r in session.leaders.all()
+            if r.employment_id
         ]
     return data
 
@@ -301,6 +313,8 @@ def update_session(session: TrainingSession, user, data) -> TrainingSession:
     session.save()
     if "leaders" in data:
         set_leaders(session, data.get("leaders"), user)
+    if "staff_leaders" in data:
+        set_staff_leaders(session, data.get("staff_leaders"), user)
     sync_shooting(session, user)
     changes = diff(before, snapshot(session))
     if changes:
@@ -316,13 +330,14 @@ def set_leaders(session: TrainingSession, raw, user) -> None:
         wanted = {int(x) for x in raw}
     except (TypeError, ValueError):
         raise ValidationError({"leaders": _("Bitte ein Mitglied wählen.")}) from None
-    have = set(session.leaders.values_list("membership_id", flat=True))
+    rows = session.leaders.filter(membership__isnull=False)
+    have = set(rows.values_list("membership_id", flat=True))
     allowed = set(candidates(session).filter(pk__in=wanted).values_list("pk", flat=True))
     if wanted - allowed - have:
         raise ValidationError({"leaders": _("Dieses Mitglied gehört nicht zu dieser Einheit.")})
     if wanted == have:
         return
-    session.leaders.exclude(membership_id__in=wanted).delete()
+    rows.exclude(membership_id__in=wanted).delete()
     SessionLeader.objects.bulk_create(
         SessionLeader(organization=session.organization, session=session, membership_id=pk)
         for pk in sorted(wanted - have)
@@ -337,6 +352,29 @@ def set_leaders(session: TrainingSession, raw, user) -> None:
 
 
 # --- Anwesenheit ------------------------------------------------------------------------
+
+
+def set_staff_leaders(session: TrainingSession, raw, user) -> None:
+    """Mitarbeitende als Leitung des Trainings; wer schon eingetragen ist, darf bleiben."""
+    if not isinstance(raw, list) or len(raw) > 20 or not all(str(x).isdigit() for x in raw):
+        raise ValidationError({"staff_leaders": _("Bitte höchstens 20 Mitarbeitende wählen.")})
+    rows = session.leaders.filter(employment__isnull=False)
+    have = set(rows.values_list("employment_id", flat=True))
+    wanted = {int(x) for x in raw}
+    new = [leads.require(session.organization, pk) for pk in sorted(wanted - have)]
+    if wanted == have:
+        return
+    rows.exclude(employment_id__in=wanted).delete()
+    SessionLeader.objects.bulk_create(
+        SessionLeader(organization=session.organization, session=session, employment=e) for e in new
+    )
+    record(
+        session.organization,
+        user,
+        "update",
+        session,
+        {"Leitung (Mitarbeitende)": [sorted(have), sorted(wanted)]},
+    )
 
 
 def candidates(session: TrainingSession):
@@ -828,7 +866,7 @@ def report(org, department_id, start: datetime.date, end: datetime.date) -> dict
             cancelled=False,
         )
         .select_related("department", "group")
-        .prefetch_related("leaders__membership__person")
+        .prefetch_related("leaders__membership__person", "leaders__employment")
         .order_by("date", "starts_at", "pk")
     )
     ids = [s.pk for s in sessions]

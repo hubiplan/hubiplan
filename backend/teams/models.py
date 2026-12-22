@@ -53,6 +53,8 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from core.constraints import member_or_staff
+
 
 class Team(models.Model):
     class Gender(models.TextChoices):
@@ -193,7 +195,13 @@ class TeamMember(models.Model):
         "organizations.Organization", on_delete=models.CASCADE, related_name="+"
     )
     team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="members")
-    membership = models.ForeignKey("members.Membership", on_delete=models.CASCADE, related_name="+")
+    # Mitglied oder Mitarbeitende (access/leads.py), genau eins von beiden
+    membership = models.ForeignKey(
+        "members.Membership", null=True, blank=True, on_delete=models.CASCADE, related_name="+"
+    )
+    employment = models.ForeignKey(
+        "access.Employment", null=True, blank=True, on_delete=models.CASCADE, related_name="+"
+    )
     role = models.CharField(max_length=10, choices=Role.choices, default=Role.PLAYER)
     number = models.CharField(_("Rückennummer"), max_length=3, blank=True)
     position = models.CharField(_("Position"), max_length=40, blank=True)
@@ -202,7 +210,9 @@ class TeamMember(models.Model):
     class Meta:
         ordering = ["team", "pk"]
         constraints = [
-            models.UniqueConstraint(fields=["team", "membership"], name="teams_member_once")
+            models.UniqueConstraint(fields=["team", "membership"], name="teams_member_once"),
+            models.UniqueConstraint(fields=["team", "employment"], name="teams_staff_once"),
+            member_or_staff("teams_member_or_staff"),
         ]
         indexes = [models.Index(fields=["organization", "membership"])]
 

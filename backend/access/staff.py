@@ -25,6 +25,7 @@ from accounts.tokens import is_invitation
 from audit.log import diff, record, snapshot
 from core.tenancy import rls_bypass
 
+from . import leads
 from .catalog import enabled_codes_for, normalize
 from .models import Employment, Role, RoleAssignment
 
@@ -496,6 +497,8 @@ def update(org, actor, pk: int, data: dict) -> Employment:
             record(org, actor, "update", a, diff(a_before, snapshot(a)))
     if roles is not None:
         _sync_roles(org, actor, employment, roles)
+    if employment.valid_until is not None:
+        leads.close_after(employment, employment.valid_until)
     return employment
 
 
@@ -519,12 +522,17 @@ def end_preview(org, employment: Employment, day: datetime.date) -> dict:
             .filter(Q(valid_until__isnull=True) | Q(valid_until__gt=day))
             .select_related("role__department")
         ]
-    return {"day": day, "roles": roles, "other_roles": other}
+    return {
+        "day": day,
+        "roles": roles,
+        "other_roles": other,
+        "leads": leads.led_after(employment, day),
+    }
 
 
 @transaction.atomic
 def end(org, actor, pk: int, day: datetime.date) -> Employment:
-    """Beschäftigung zum Tag ``day`` beenden; alle ihre Rollen enden am selben Tag."""
+    """Beschäftigung zum Tag ``day`` beenden; ihre Rollen und Leitungen enden am selben Tag."""
     employment = _locked(org, pk)
     if day < employment.valid_from:
         raise serializers.ValidationError({"day": gettext("Das Ende liegt vor dem Beginn.")})
@@ -534,6 +542,7 @@ def end(org, actor, pk: int, day: datetime.date) -> Employment:
     record(org, actor, "update", employment, diff(before, snapshot(employment)))
     for a in employment.assignments.select_related("role", "user"):
         _close(org, actor, a, day)
+    leads.close_after(employment, day)
     return employment
 
 

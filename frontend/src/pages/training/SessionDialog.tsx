@@ -62,6 +62,7 @@ function fromDetail(d: SessionDetail): SessionForm {
     permit_required: d.permit_required,
     cancelled: !!d.cancelled,
     leaders: (d.leaders ?? []).map((l) => l.membership),
+    staff_leaders: (d.staff_leaders ?? []).map((l) => l.employment),
     version: d.version,
   }
 }
@@ -77,6 +78,7 @@ export function SessionDialog({
   id,
   initial,
   options,
+  attendanceOnly = false,
   onClose,
   onCreated,
 }: {
@@ -84,8 +86,10 @@ export function SessionDialog({
   id: number | null
   initial?: Partial<SessionForm>
   options: TrainingOptions
+  /** Leitung ohne Verwaltungsrecht: Anwesenheit und Einchecken, aber nicht ändern oder löschen */
+  attendanceOnly?: boolean
   onClose: () => void
-  onCreated: (id: number) => void
+  onCreated?: (id: number) => void
 }) {
   const [detail, setDetail] = useState<SessionDetail | null>(null)
   const [form, setForm] = useState<SessionForm>(() => emptyForm(initial))
@@ -115,7 +119,7 @@ export function SessionDialog({
     try {
       if (id === null) {
         const created = await trainingApi.create(base, form)
-        onCreated(created.id)
+        onCreated?.(created.id)
       } else {
         const next = await trainingApi.update(base, id, form)
         setDetail(next)
@@ -236,6 +240,16 @@ export function SessionDialog({
               onChange={(v) => set('leaders', v)}
             />
           )}
+          {detail &&
+            ((options.staff ?? []).length > 0 || (detail.staff_leaders ?? []).length > 0) && (
+              <LeaderPicker
+                legend={t('Mitarbeitende als Leitung')}
+                label={t('Mitarbeitende hinzufügen')}
+                candidates={staffCandidates(options, detail)}
+                value={form.staff_leaders ?? []}
+                onChange={(v) => set('staff_leaders', v)}
+              />
+            )}
           {detail && (
             <Checkbox
               label={t('Fällt aus')}
@@ -318,6 +332,7 @@ export function SessionDialog({
             base={base}
             detail={detail}
             setDetail={setDetail}
+            attendanceOnly={attendanceOnly}
             onEdit={() => setEditing(true)}
             onRemove={remove}
           />
@@ -331,12 +346,14 @@ function SessionView({
   base,
   detail,
   setDetail,
+  attendanceOnly,
   onEdit,
   onRemove,
 }: {
   base: string
   detail: SessionDetail
   setDetail: (d: SessionDetail) => void
+  attendanceOnly: boolean
   onEdit: () => void
   onRemove: () => void
 }) {
@@ -365,6 +382,9 @@ function SessionView({
       setBusy(null)
     }
   }
+  const leaderNames = [...(detail.leaders ?? []), ...(detail.staff_leaders ?? [])].map(
+    (l) => l.name,
+  )
   const open = detail.attendance.filter((r) => r.shooting_open).length
   const present = detail.attendance.filter((r) => r.present).length
   const q = filter.trim().toLocaleLowerCase()
@@ -390,15 +410,15 @@ function SessionView({
           .join(' · ')}
       </p>
       {detail.cancelled && <p className="badge badge-cancelled">{t('Fällt aus')}</p>}
-      {detail.leaders && detail.leaders.length > 0 && (
+      {leaderNames.length > 0 && (
         <p className="muted small">
           {t('Übungsleiterstunden für: {names}', {
-            names: detail.leaders.map((l) => l.name).join(', '),
+            names: leaderNames.join(', '),
           })}
         </p>
       )}
       {detail.note && <p>{detail.note}</p>}
-      {detail.can_edit && (
+      {detail.can_edit && !attendanceOnly && (
         <div className="button-row">
           <button type="button" className="button button-secondary" onClick={onEdit}>
             {t('Bearbeiten')}
@@ -586,11 +606,22 @@ function CheckinCard({
 }
 
 /** Leitung als Mitglieder wählen: Grundlage der Übungsleiterstunden */
+/** Wählbare Mitarbeitende; wer schon eingetragen ist, behält seinen Namen auch nach dem Ende */
+function staffCandidates(options: TrainingOptions, detail: SessionDetail) {
+  const rows = new Map((detail.staff_leaders ?? []).map((s) => [s.employment, s.name]))
+  for (const s of options.staff ?? []) rows.set(s.employment, s.name)
+  return [...rows].map(([membership, name]) => ({ membership, name }))
+}
+
 function LeaderPicker({
+  legend = t('Übungsleiter für die Stunden'),
+  label = t('Übungsleiter hinzufügen'),
   candidates,
   value,
   onChange,
 }: {
+  legend?: string
+  label?: string
   candidates: { membership: number; name: string }[]
   value: number[]
   onChange: (v: number[]) => void
@@ -600,7 +631,7 @@ function LeaderPicker({
   const free = candidates.filter((c) => !value.includes(c.membership))
   return (
     <fieldset className="stack-sm">
-      <legend>{t('Übungsleiter für die Stunden')}</legend>
+      <legend>{legend}</legend>
       {value.length > 0 && (
         <ul className="plain-list">
           {value.map((id) => (
@@ -618,11 +649,7 @@ function LeaderPicker({
         </ul>
       )}
       <div className="button-row">
-        <SelectField
-          label={t('Übungsleiter hinzufügen')}
-          value={pick}
-          onChange={(e) => setPick(e.target.value)}
-        >
+        <SelectField label={label} value={pick} onChange={(e) => setPick(e.target.value)}>
           <option value="">{t('Bitte wählen')}</option>
           {free.map((c) => (
             <option key={c.membership} value={c.membership}>

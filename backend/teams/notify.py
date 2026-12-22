@@ -17,6 +17,8 @@ from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_noop
 
+from access import leads
+from access.modules import module_on
 from core.i18n import org_language
 from core.tenancy import rls_bypass
 from memberaccess.models import PortalAccess
@@ -67,7 +69,38 @@ def recipients(match: Match, kind: str) -> list[int]:
             .exclude(membership_id__in=answered)
             .values_list("membership_id", flat=True)
         )
-    return list(kader.values_list("membership_id", flat=True))
+    return list(kader.filter(membership__isnull=False).values_list("membership_id", flat=True))
+
+
+def staff_addresses(match: Match, kind: str) -> list[str]:
+    """Mitarbeitende als Trainer oder Betreuer: dieselben Nachrichten wie der ganze Kader, per
+    Mail an die Anmeldeadresse. Nominierung und Erinnerung betreffen nur die Spieler."""
+    if kind in (SQUAD, REMIND) or not module_on(match.organization, leads.MODULE):
+        return []
+    rows = TeamMember.objects.filter(
+        team_id=match.team_id, employment__isnull=False
+    ).select_related("employment__user")
+    found = (leads.staff_mail(r.employment) for r in rows if r.employment.is_active)
+    return [address for address in found if address]
+
+
+def deliver_staff(org, addresses: list[str], title: str, text: str, subject: str) -> int:
+    body = f"{title}\n{text}\n\n{_('Einzelheiten unter „Meine Leitung“.')}\n"
+    return sum(
+        int(
+            mail.send(
+                [address],
+                subject,
+                body,
+                organization=org,
+                kind="spiel",
+                fail_silently=True,
+                language=org_language(org),
+            )
+        )
+        for address in addresses
+        if rate.take()
+    )
 
 
 def text_of(match: Match) -> str:
@@ -168,9 +201,10 @@ def send(match_id: int, kind: str) -> int:
             text = text_of(match)
             hint = _("Antworten und Einzelheiten im Mitgliederbereich unter „Mannschaften“.")
         ids = recipients(match, kind)
-        reached = deliver(
-            org, ids, title, text, hint, f"{title}: {match.event.title}"[:200], f"Spiel {match_id}"
-        )
+        subject = f"{title}: {match.event.title}"[:200]
+        reached = deliver(org, ids, title, text, hint, subject, f"Spiel {match_id}")
+        with translation.override(org_language(org)):
+            reached += deliver_staff(org, staff_addresses(match, kind), title, text, subject)
     logger.info("Spiel %s: %s Kaderpersonen erreicht (%s)", match_id, reached, kind)
     return reached
 

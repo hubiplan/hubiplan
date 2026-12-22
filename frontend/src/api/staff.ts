@@ -76,6 +76,8 @@ export interface EndPreview {
   day: string
   roles: string[]
   other_roles: string[]
+  /** Gruppen, Mannschaften, Kurse und Schichten, deren Leitung endet */
+  leads?: string[]
 }
 
 const base = (org: number) => `/api/orgs/${org}/staff/`

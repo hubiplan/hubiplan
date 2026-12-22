@@ -2,7 +2,13 @@
 // aufnehmen, Kaderplatz ändern oder austragen. Gemeinsam für die Verwaltung und für Trainer im
 // Mitgliederbereich; die Aufrufe an den Server kommen von außen.
 import { useEffect, useState, type FormEvent } from 'react'
-import type { Candidate, Choice, MemberInput, TeamMemberRow } from '../../api/teams.ts'
+import type {
+  Candidate,
+  Choice,
+  MemberInput,
+  StaffCandidate,
+  TeamMemberRow,
+} from '../../api/teams.ts'
 import { confirmDialog } from '../../components/dialog.ts'
 import { EmptyList } from '../../components/EmptyList.tsx'
 import { Modal } from '../../components/Modal.tsx'
@@ -14,7 +20,7 @@ import { t } from '../../i18n/index.ts'
 import { HiddenTh } from '../../components/HiddenTh.tsx'
 
 export interface RosterActions {
-  search: (q: string) => Promise<{ members: Candidate[] }>
+  search: (q: string) => Promise<{ members: Candidate[]; staff?: StaffCandidate[] }>
   add: (data: MemberInput) => Promise<unknown>
   update: (member: number, data: MemberInput) => Promise<unknown>
   remove: (member: number) => Promise<unknown>
@@ -149,6 +155,7 @@ function AddMember({
 }) {
   const [term, setTerm] = useState('')
   const [found, setFound] = useState<Candidate[]>([])
+  const [staff, setStaff] = useState<StaffCandidate[]>([])
   const [role, setRole] = useState('player')
   const [problem, setProblem] = useState('')
 
@@ -159,7 +166,9 @@ function AddMember({
       actions
         .search(term)
         .then((r) => {
-          if (current) setFound(r.members)
+          if (!current) return
+          setFound(r.members)
+          setStaff(r.staff ?? [])
         })
         .catch(() => {})
     }, 250)
@@ -169,12 +178,13 @@ function AddMember({
     }
   }, [term, actions])
 
-  async function add(c: Candidate) {
+  async function add(who: Pick<MemberInput, 'membership' | 'employment'>) {
     setProblem('')
     try {
-      await actions.add({ membership: c.membership, role: role as MemberInput['role'] })
+      await actions.add({ ...who, role: role as MemberInput['role'] })
       setTerm('')
       setFound([])
+      setStaff([])
       await onAdded()
     } catch (err) {
       setProblem(errorMessage(err))
@@ -208,13 +218,50 @@ function AddMember({
               {c.in_team ? (
                 <span className="muted small"> · {t('schon im Kader')}</span>
               ) : (
-                <button type="button" className="button button-ghost" onClick={() => void add(c)}>
+                <button
+                  type="button"
+                  className="button button-ghost"
+                  onClick={() => void add({ membership: c.membership })}
+                >
                   {t('In den Kader')}
                 </button>
               )}
             </li>
           ))}
         </ul>
+      )}
+      {term.trim().length >= 2 && staff.length > 0 && (
+        <>
+          <h4>{t('Mitarbeitende')}</h4>
+          {role === 'player' && (
+            <p className="muted small">
+              {t(
+                'Mitarbeitende ohne Mitgliedschaft leiten nur. Wähle dafür bei „als“ eine andere Rolle.',
+              )}
+            </p>
+          )}
+          <ul className="plain-list">
+            {staff.map((c) => (
+              <li key={c.employment}>
+                {c.name}
+                {c.activity && <span className="muted small"> · {c.activity}</span>}
+                {c.in_team ? (
+                  <span className="muted small"> · {t('schon im Kader')}</span>
+                ) : (
+                  role !== 'player' && (
+                    <button
+                      type="button"
+                      className="button button-ghost"
+                      onClick={() => void add({ employment: c.employment })}
+                    >
+                      {t('In den Kader')}
+                    </button>
+                  )
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
       {problem && <Alert kind="error">{problem}</Alert>}
     </div>

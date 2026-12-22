@@ -13,6 +13,7 @@ from rest_framework.exceptions import APIException, NotFound, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access import leads
 from audit.log import diff, record, snapshot
 from core.i18n import date_text
 from events.models import Event
@@ -85,8 +86,9 @@ def assignment_data(a: ShiftAssignment, scope, *, issues=None) -> dict:
     data = {
         "id": a.pk,
         "membership": a.membership_id,
+        "employment": a.employment_id,
         "name": a.name,
-        "external": a.membership_id is None,
+        "external": a.membership_id is None and a.employment_id is None,
         "origin": a.origin,
         "status": a.status,
         "done": a.done,
@@ -476,12 +478,32 @@ class ShiftDetailView(Base):
 
 class AssignInput(serializers.Serializer):
     membership = serializers.IntegerField(min_value=1, required=False, allow_null=True)
+    employment = serializers.IntegerField(min_value=1, required=False, allow_null=True)
     name = serializers.CharField(max_length=200, required=False, allow_blank=True)
     phone = serializers.CharField(max_length=50, required=False, allow_blank=True)
     force = serializers.BooleanField(required=False, default=False)
 
 
 class AssignmentsView(Base):
+    def person(self, shift, data) -> tuple:
+        """Wer eingeteilt wird: Mitglied, Mitarbeitende oder extern (nur Name)."""
+        if data.get("membership"):
+            membership = get_object_or_404(
+                services.members(self.scope).select_related("person"), pk=data["membership"]
+            )
+            if services.active(shift.assignments.filter(membership=membership)).exists():
+                raise ValidationError({"membership": _("Die Person ist schon eingeteilt.")})
+            return membership, None, services.person_name(membership)
+        if data.get("employment"):
+            employment = leads.require(self.scope.org, data["employment"])
+            if services.active(shift.assignments.filter(employment=employment)).exists():
+                raise ValidationError({"employment": _("Die Person ist schon eingeteilt.")})
+            return None, employment, employment.name
+        name = (data.get("name") or "").strip()
+        if not name:
+            raise ValidationError({"name": _("Bitte einen Namen angeben.")})
+        return None, None, name
+
     @transaction.atomic
     def post(self, request, pk, **kwargs):
         """Person einteilen. Hinweise (voll, Überschneidung, Alter) erst bestätigen lassen."""
@@ -491,19 +513,10 @@ class AssignmentsView(Base):
         ser = AssignInput(data=request.data)
         ser.is_valid(raise_exception=True)
         data = ser.validated_data
-        membership = None
-        if data.get("membership"):
-            membership = get_object_or_404(
-                services.members(self.scope).select_related("person"), pk=data["membership"]
-            )
-            if services.active(shift.assignments.filter(membership=membership)).exists():
-                raise ValidationError({"membership": _("Die Person ist schon eingeteilt.")})
-            name = services.person_name(membership)
-        else:
-            name = (data.get("name") or "").strip()
-            if not name:
-                raise ValidationError({"name": _("Bitte einen Namen angeben.")})
+        membership, employment, name = self.person(shift, data)
         found = services.warnings(shift, membership)
+        if employment is not None:
+            found += services.staff_warnings(shift, employment.pk)
         if found and not data["force"]:
             raise ValidationError(
                 {
@@ -515,8 +528,9 @@ class AssignmentsView(Base):
             organization=self.scope.org,
             shift=shift,
             membership=membership,
+            employment=employment,
             name=name,
-            phone="" if membership else (data.get("phone") or "").strip(),
+            phone="" if membership or employment else (data.get("phone") or "").strip(),
             origin=ShiftAssignment.Origin.ASSIGNED,
             created_by=request.user,
         )
@@ -579,12 +593,15 @@ class MembersView(Base):
             return Response([])
         qs = filter_names(services.members(self.scope), term)
         rows = ordered(qs.select_related("person"), limit=10)
-        return Response(
-            [
-                {"id": m.pk, "first_name": m.person.first_name, "last_name": m.person.last_name}
-                for m in rows
-            ]
-        )
+        found = [
+            {"id": m.pk, "first_name": m.person.first_name, "last_name": m.person.last_name}
+            for m in rows
+        ]
+        if request.query_params.get("mitarbeitende") != "1":
+            return Response(found)
+        needle = term.casefold()
+        staff = [r for r in leads.choices(self.scope.org) if needle in r["name"].casefold()]
+        return Response({"members": found, "staff": staff[:10]})
 
 
 class QualificationsView(Base):

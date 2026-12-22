@@ -14,6 +14,7 @@ APP_FEATURES: dict[str, str] = {
     "app-sprache": "Sprache je Konto (me/language/)",
     "app-passkey": "Anmelden mit Passkey (passkey/begin/, passkey/; nutzbar laut passkey)",
     "app-nur-verwaltung": "App für Konten ohne Mitgliederbereich, die etwas verwalten (me/ admin)",
+    "app-leitung": "Eigene Leitungen, auch für Mitarbeitende (me/ leading, /api/leading/)",
     "app-push-verwaltung": "Push für die Verwaltung (t = admin, devices/current/push/admin/)",
     "app-pruefwert": "Verbindungscode mit Prüfwert der App (anmelden?challenge=, pair/ verifier)",
 }

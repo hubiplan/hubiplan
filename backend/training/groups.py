@@ -19,6 +19,7 @@ from decimal import Decimal, InvalidOperation
 from django.utils.translation import gettext as _
 from rest_framework.exceptions import APIException, ValidationError
 
+from access import leads
 from audit.log import diff, record, snapshot
 from circulars.recipients import club_base
 from finance.allowances import TRAINER, limits
@@ -26,7 +27,7 @@ from members.models import Membership
 from members.personsearch import ordered
 
 from .models import GroupMember, Kind, SessionLeader, TrainingGroup, TrainingSession
-from .services import _clean_date, _clean_time, _text, duration_hours, person_name
+from .services import _clean_date, _clean_time, _text, duration_hours, holder_name, person_name
 
 # Höchstens so viele Termine auf einmal erzeugen (gut zwei Saisons)
 MAX_GENERATE = 120
@@ -98,12 +99,29 @@ def _hours(group: TrainingGroup) -> float:
 
 
 def member_rows(group: TrainingGroup) -> list[dict]:
-    rows = list(group.members.select_related("membership__person"))
+    rows = list(group.members.filter(membership__isnull=False))
     by_id = {r.membership_id: r for r in rows}
     out = []
     for m in ordered(Membership.objects.filter(pk__in=by_id).select_related("person")):
         out.append({"membership": m.pk, "name": person_name(m), "role": by_id[m.pk].role})
     return out
+
+
+def staff_rows(group: TrainingGroup) -> list[dict]:
+    """Mitarbeitende als Übungsleitung der Gruppe."""
+    rows = group.members.filter(employment__isnull=False).select_related("employment")
+    return sorted(
+        (
+            {
+                "employment": r.employment_id,
+                "name": r.employment.name,
+                "activity": r.employment.activity,
+                "active": r.employment.is_active,
+            }
+            for r in rows
+        ),
+        key=lambda r: r["name"].casefold(),
+    )
 
 
 def group_data(group: TrainingGroup, *, detail: bool = False) -> dict:
@@ -130,6 +148,7 @@ def group_data(group: TrainingGroup, *, detail: bool = False) -> dict:
     }
     if detail:
         data["members"] = member_rows(group)
+        data["staff_leaders"] = staff_rows(group)
     return data
 
 
@@ -166,7 +185,7 @@ def candidates(group: TrainingGroup):
     department = group.department if group.department_id else None
     base = club_base(group.organization, department)
     ids = set(base.values_list("pk", flat=True)) | set(
-        group.members.values_list("membership_id", flat=True)
+        group.members.filter(membership__isnull=False).values_list("membership_id", flat=True)
     )
     return Membership.objects.filter(pk__in=ids, organization=group.organization)
 
@@ -205,6 +224,26 @@ def set_member(group: TrainingGroup, raw, role: str, user) -> None:
     record(group.organization, user, "update", group, {"Gruppe": [None, f"{pk}:{role}"]})
 
 
+def set_staff(group: TrainingGroup, raw, role: str, user) -> None:
+    """Mitarbeitende als Übungsleitung eintragen oder (``role`` leer) austragen."""
+    row = group.members.filter(employment_id=raw if str(raw).isdigit() else 0).first()
+    if not role:
+        if row is not None:
+            label = row.employment.name
+            row.delete()
+            record(group.organization, user, "update", group, {"Übungsleitung": [label, None]})
+        return
+    if role != GroupMember.Role.LEADER:
+        raise ValidationError({"role": _("Mitarbeitende können eine Gruppe nur leiten.")})
+    if row is not None:
+        return
+    employment = leads.require(group.organization, raw)
+    GroupMember.objects.create(
+        organization=group.organization, group=group, employment=employment, role=role
+    )
+    record(group.organization, user, "update", group, {"Übungsleitung": [None, employment.name]})
+
+
 def _weekly(group: TrainingGroup, start: datetime.date, end: datetime.date):
     day = max(start, group.season_start)
     last = min(end, group.season_end)
@@ -225,9 +264,11 @@ def generate(group: TrainingGroup, user, start: datetime.date, end: datetime.dat
         )
     existing = set(group.sessions.values_list("date", flat=True))
     leaders = list(
-        group.members.filter(role=GroupMember.Role.LEADER).select_related("membership__person")
+        group.members.filter(role=GroupMember.Role.LEADER).select_related(
+            "membership__person", "employment"
+        )
     )
-    leader_text = ", ".join(person_name(r.membership) for r in leaders)[:200]
+    leader_text = ", ".join(holder_name(r) for r in leaders)[:200]
     created = 0
     for day in days:
         if day in existing:
@@ -247,9 +288,14 @@ def generate(group: TrainingGroup, user, start: datetime.date, end: datetime.dat
         )
         SessionLeader.objects.bulk_create(
             SessionLeader(
-                organization=group.organization, session=session, membership_id=r.membership_id
+                organization=group.organization,
+                session=session,
+                membership_id=r.membership_id,
+                employment_id=r.employment_id,
             )
             for r in leaders
+            # Trainings nach dem Ende einer Beschäftigung haben diese Leitung nicht mehr
+            if r.employment_id is None or r.employment.is_active_on(day)
         )
         created += 1
     if created:
@@ -267,33 +313,41 @@ def leader_hours(org, department_id, start: datetime.date, end: datetime.date) -
             session__date__lte=end,
             session__cancelled=False,
         )
-        .select_related("session__group")
+        .select_related("session__group", "employment")
         .order_by("session__date", "pk")
     )
     per: dict[int, dict] = {}
+    staff: dict[int, dict] = {}
+    names: dict[int, str] = {}
     for lead in leads:
         session = lead.session
         hours = duration_hours(session) or 0.0
         rate = session.group.hourly_rate if session.group_id else None
-        row = per.setdefault(
-            lead.membership_id, {"sessions": 0, "hours": 0.0, "amount": Decimal("0")}
-        )
+        rows, key = (staff, lead.employment_id) if lead.employment_id else (per, lead.membership_id)
+        if lead.employment_id:
+            names[key] = lead.employment.name
+        row = rows.setdefault(key, {"sessions": 0, "hours": 0.0, "amount": Decimal("0")})
         row["sessions"] += 1
         row["hours"] += hours
         if rate is not None:
             row["amount"] += (Decimal(str(hours)) * rate).quantize(Decimal("0.01"))
     members = Membership.objects.filter(pk__in=per, organization=org).select_related("person")
+
+    def line(membership, employment, name, row) -> dict:
+        return {
+            "membership": membership,
+            "employment": employment,
+            "name": name,
+            "sessions": row["sessions"],
+            "hours": round(row["hours"], 2),
+            "amount": str(row["amount"]),
+        }
+
     people = sorted(
-        (
-            {
-                "membership": m.pk,
-                "name": person_name(m),
-                "sessions": per[m.pk]["sessions"],
-                "hours": round(per[m.pk]["hours"], 2),
-                "amount": str(per[m.pk]["amount"]),
-            }
-            for m in members
-        ),
+        [
+            *(line(m.pk, None, person_name(m), per[m.pk]) for m in members),
+            *(line(None, pk, names[pk], row) for pk, row in staff.items()),
+        ],
         key=lambda r: r["name"].lower(),
     )
     return {

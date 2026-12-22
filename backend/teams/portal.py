@@ -30,6 +30,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.leads import StaffAccess, holder, staff_access
 from access.modules import module_on
 from core.tenancy import scope_of, set_rls, user_view
 from memberaccess.access import _portal_access
@@ -55,15 +56,25 @@ def portal_access(user, access_id):
     return found
 
 
-def team_view(team: Team, membership_id, *, guardian: bool = False) -> dict:
-    staff = not guardian and services.is_staff(team, membership_id)
+def _row_for_apps(row: dict, own: dict) -> dict:
+    """Kaderzeile mit ``me``. Ausgelieferte Apps erwarten bei ``membership`` immer eine Zahl:
+    0 bei Mitarbeitenden (sie haben keine Mitgliedschaft)."""
+    me = bool(own["membership"] and row["membership"] == own["membership"]) or bool(
+        own["employment"] and row["employment"] == own["employment"]
+    )
+    return {**row, "membership": row["membership"] or 0, "me": me}
+
+
+def team_view(team: Team, access, *, guardian: bool = False) -> dict:
+    staff = not guardian and services.is_staff(team, access)
+    own = {
+        "membership": access.membership_id,
+        "employment": access.employment.pk if isinstance(access, StaffAccess) else None,
+    }
     data = services.team_data(team)
     # Heimspielstätte ist eine Angabe der Verwaltung (Buchung), nicht für Kader und Apps
     data.pop("home_venue", None)
-    data["members"] = [
-        {**row, "me": row["membership"] == membership_id}
-        for row in services.member_rows(team, private=staff)
-    ]
+    data["members"] = [_row_for_apps(row, own) for row in services.member_rows(team, private=staff)]
     data["trainings"] = services.trainings(team)
     data["can_manage"] = staff
     data["roles"] = (
@@ -72,35 +83,41 @@ def team_view(team: Team, membership_id, *, guardian: bool = False) -> dict:
     return data
 
 
-def my_teams(membership, *, guardian: bool = False) -> list[dict]:
-    """Mannschaften des Mitglieds (leer ohne Modul)."""
-    if not module_on(membership.organization, access.MODULE):
+def my_teams(found, *, guardian: bool = False) -> list[dict]:
+    """Mannschaften des Zugangs (leer ohne Modul)."""
+    if not module_on(found.organization, access.MODULE):
         return []
     return [
         {
-            **team_view(t, membership.pk, guardian=guardian),
+            **team_view(t, found, guardian=guardian),
             "next_matches": [
-                matches.match_data(m, staff=False, membership_id=membership.pk)
+                matches.match_data(m, staff=False, membership_id=found.membership_id)
                 for m in matches.matches_of(t, upcoming=True)[:3]
             ],
             "vote_matches": [
-                matches.match_data(m, staff=False, membership_id=membership.pk)
+                matches.match_data(m, staff=False, membership_id=found.membership_id)
                 for m in votes.recent_matches(t)
             ],
             "polls": [
-                polls.poll_data(p, staff=False, membership_id=membership.pk)
+                polls.poll_data(p, staff=False, membership_id=found.membership_id)
                 for p in polls.polls_of(t)[:5]
                 if polls.is_open(p)
             ],
         }
-        for t in services.teams_of([membership.pk])
+        for t in services.teams_led(found)
     ]
 
 
 class Base(APIView):
+    """Mitglieder über ihren Zugang (``access_id``), Mitarbeitende als Trainer oder Betreuer
+    über ihre Beschäftigung (``employment_id``, ``access/leads.py``)."""
+
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        self.access = portal_access(request.user, kwargs["access_id"])
+        if "employment_id" in kwargs:
+            self.access = staff_access(request.user, kwargs["employment_id"], access.MODULE)
+        else:
+            self.access = portal_access(request.user, kwargs["access_id"])
         self.org = self.access.organization
         self.membership = self.access.membership
         self.guardian = self.access.contact_person_id is not None
@@ -110,16 +127,22 @@ class Base(APIView):
         response.setdefault("Cache-Control", "private, no-store")
         return response
 
+    def own_membership(self) -> int:
+        """Eigene Antworten und Stimmen gibt nur ab, wer als Mitglied im Kader steht."""
+        if self.access.membership_id is None:
+            raise PermissionDenied()
+        return self.access.membership_id
+
     def managed(self, pk) -> Team:
-        team = services.teams_of([self.membership.pk]).filter(pk=pk).first()
+        team = services.teams_led(self.access).filter(pk=pk).first()
         if team is None:
             raise NotFound()
-        if self.guardian or not services.is_staff(team, self.membership.pk):
+        if self.guardian or not services.is_staff(team, self.access):
             raise PermissionDenied()
         return team
 
     def own(self, pk) -> Team:
-        team = services.teams_of([self.membership.pk]).filter(pk=pk).first()
+        team = services.teams_led(self.access).filter(pk=pk).first()
         if team is None:
             raise NotFound()
         return team
@@ -129,7 +152,7 @@ class Base(APIView):
         found = (
             Match.objects.select_related("event", "team")
             .prefetch_related("replies", "squad")
-            .filter(pk=pk, team__members__membership_id=self.membership.pk)
+            .filter(pk=pk, team__in=services.teams_led(self.access, current_only=False))
             .first()
         )
         if found is None:
@@ -146,7 +169,7 @@ class Base(APIView):
         return (
             not self.guardian
             and team.season_end >= services.today()
-            and services.is_staff(team, self.membership.pk)
+            and services.is_staff(team, self.access)
         )
 
     def poll(self, pk) -> AvailabilityPoll:
@@ -154,7 +177,7 @@ class Base(APIView):
         found = (
             AvailabilityPoll.objects.select_related("team")
             .prefetch_related("options__answers")
-            .filter(pk=pk, team__members__membership_id=self.membership.pk)
+            .filter(pk=pk, team__in=services.teams_led(self.access, current_only=False))
             .first()
         )
         if found is None:
@@ -167,13 +190,15 @@ class Base(APIView):
     def poll_out(self, poll: AvailabilityPoll) -> dict:
         found = self.poll(poll.pk)
         staff = self.poll_staff(found)
-        data = polls.poll_data(found, staff=staff, membership_id=self.membership.pk)
+        data = polls.poll_data(found, staff=staff, membership_id=self.access.membership_id)
         data["can_manage"] = staff
         return data
 
     def match_out(self, match: Match) -> dict:
         found = self.match(match.pk)
-        data = matches.match_data(found, staff=self.staff(found), membership_id=self.membership.pk)
+        data = matches.match_data(
+            found, staff=self.staff(found), membership_id=self.access.membership_id
+        )
         data["can_manage"] = self.staff(found)
         return data
 
@@ -182,7 +207,7 @@ class TeamsView(Base):
     def get(self, request, **kwargs):
         return Response(
             {
-                "teams": my_teams(self.membership, guardian=self.guardian),
+                "teams": my_teams(self.access, guardian=self.guardian),
                 "guardian": self.guardian,
                 **matches.choices(),
             }
@@ -193,7 +218,12 @@ class CandidatesView(Base):
     def get(self, request, pk, **kwargs):
         team = self.managed(pk)
         term = str(request.query_params.get("q") or "")
-        return Response({"members": services.find_members(self.org, team, term)})
+        return Response(
+            {
+                "members": services.find_members(self.org, team, term),
+                "staff": services.find_staff(self.org, team, term),
+            }
+        )
 
 
 class MembersView(Base):
@@ -201,30 +231,32 @@ class MembersView(Base):
     def post(self, request, pk, **kwargs):
         team = self.managed(pk)
         services.add_member(team, request.user, request.data)
-        return Response(team_view(team, self.membership.pk), status=201)
+        return Response(team_view(team, self.access), status=201)
 
 
 class MemberView(Base):
     def row(self, team, member) -> TeamMember:
         return get_object_or_404(
-            TeamMember.objects.select_related("membership__person"), team=team, pk=member
+            TeamMember.objects.select_related("membership__person", "employment"),
+            team=team,
+            pk=member,
         )
 
     @transaction.atomic
     def patch(self, request, pk, member, **kwargs):
         team = self.managed(pk)
         services.update_member(self.row(team, member), request.user, request.data)
-        return Response(team_view(team, self.membership.pk))
+        return Response(team_view(team, self.access))
 
     @transaction.atomic
     def delete(self, request, pk, member, **kwargs):
         team = self.managed(pk)
         row = self.row(team, member)
-        if row.membership_id == self.membership.pk:
+        if TeamMember.objects.filter(holder(self.access), pk=row.pk).exists():
             # Sich selbst austragen könnte die Mannschaft ohne Trainer lassen
             raise PermissionDenied()
         services.remove_member(row, request.user)
-        return Response(team_view(team, self.membership.pk))
+        return Response(team_view(team, self.access))
 
 
 class MatchListView(Base):
@@ -234,11 +266,11 @@ class MatchListView(Base):
         rows = matches.matches_of(team, upcoming=not past)
         if past:
             rows = rows.reverse()
-        staff = not self.guardian and services.is_staff(team, self.membership.pk)
+        staff = not self.guardian and services.is_staff(team, self.access)
         return Response(
             {
                 "matches": [
-                    matches.match_data(m, staff=staff, membership_id=self.membership.pk)
+                    matches.match_data(m, staff=staff, membership_id=self.access.membership_id)
                     for m in rows[:100]
                 ],
                 "can_manage": staff,
@@ -290,7 +322,7 @@ class MatchReplyView(Base):
     def post(self, request, match, **kwargs):
         found = self.match(match)
         target = request.data.get("membership")
-        if target not in (None, "") and str(target) != str(self.membership.pk):
+        if target not in (None, "") and str(target) != str(self.access.membership_id):
             # Trainer tragen Antworten für andere ein (etwa nach einem Anruf)
             if not self.staff(found):
                 raise PermissionDenied()
@@ -300,7 +332,7 @@ class MatchReplyView(Base):
                 raise ValidationError({"membership": _("Bitte ein Mitglied wählen.")}) from None
             by = MatchReply.By.STAFF
         else:
-            membership_id = self.membership.pk
+            membership_id = self.own_membership()
             by = MatchReply.By.GUARDIAN if self.guardian else MatchReply.By.SELF
         matches.set_reply(found, membership_id, request.data, by=by)
         return Response(self.match_out(found))
@@ -338,7 +370,7 @@ class MatchVoteView(Base):
 
     def post(self, request, match, **kwargs):
         found = self.match(match)
-        votes.cast(found, self.membership.pk, request.data.get("player"))
+        votes.cast(found, self.own_membership(), request.data.get("player"))
         return Response(self.match_out(found))
 
 
@@ -350,12 +382,12 @@ class StatsView(Base):
 class PollListView(Base):
     def get(self, request, pk, **kwargs):
         team = self.own(pk)
-        staff = not self.guardian and services.is_staff(team, self.membership.pk)
+        staff = not self.guardian and services.is_staff(team, self.access)
         rows = polls.polls_of(team, current=not (staff and request.query_params.get("alle") == "1"))
         return Response(
             {
                 "polls": [
-                    polls.poll_data(p, staff=staff, membership_id=self.membership.pk)
+                    polls.poll_data(p, staff=staff, membership_id=self.access.membership_id)
                     for p in rows[:50]
                 ],
                 "can_manage": staff,
@@ -392,7 +424,7 @@ class PollAnswersView(Base):
     def post(self, request, poll, **kwargs):
         found = self.poll(poll)
         target = request.data.get("membership")
-        if target not in (None, "") and str(target) != str(self.membership.pk):
+        if target not in (None, "") and str(target) != str(self.access.membership_id):
             if not self.poll_staff(found):
                 raise PermissionDenied()
             try:
@@ -401,7 +433,7 @@ class PollAnswersView(Base):
                 raise ValidationError({"membership": _("Bitte ein Mitglied wählen.")}) from None
             by = MatchReply.By.STAFF
         else:
-            membership_id = self.membership.pk
+            membership_id = self.own_membership()
             by = MatchReply.By.GUARDIAN if self.guardian else MatchReply.By.SELF
         polls.set_answers(found, membership_id, request.data.get("answers"), by=by)
         return Response(self.poll_out(found))

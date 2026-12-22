@@ -116,7 +116,13 @@ class CandidatesView(Base):
     def get(self, request, pk, **kwargs):
         access.require_edit(self.scope)
         term = str(request.query_params.get("q") or "")
-        return Response({"members": services.find_members(self.org, self.team(pk), term)})
+        team = self.team(pk)
+        return Response(
+            {
+                "members": services.find_members(self.org, team, term),
+                "staff": services.find_staff(self.org, team, term),
+            }
+        )
 
 
 class MembersView(Base):
@@ -131,7 +137,7 @@ class MembersView(Base):
 class MemberView(Base):
     def row(self, pk, member) -> TeamMember:
         return get_object_or_404(
-            TeamMember.objects.select_related("membership__person", "team"),
+            TeamMember.objects.select_related("membership__person", "employment", "team"),
             organization=self.org,
             team_id=pk,
             pk=member,
