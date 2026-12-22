@@ -186,12 +186,11 @@ class OrgAssignmentManager(models.Manager.from_queryset(RoleAssignmentQuerySet))
     use_in_migrations = True
 
     def get_queryset(self):
-        return (
-            super()
-            .get_queryset()
-            .filter(membership__isnull=True)
-            .exclude(employment__isnull=False, role__department__isnull=False)
-        )
+        rows = super().get_queryset().filter(membership__isnull=True)
+        # Ältere Migrationen nutzen diesen Manager mit einem Stand ohne ``employment``
+        if not any(f.name == "employment" for f in self.model._meta.fields):
+            return rows
+        return rows.exclude(employment__isnull=False, role__department__isnull=False)
 
 
 def protect_unit_holders(collector, field, sub_objs, using):
