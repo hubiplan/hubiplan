@@ -618,7 +618,7 @@ def training(vorstand: Client, mitglied: Client, club, access) -> None:
                 "ends_at": "21:00",
             },
         )
-    # Trainingsgruppe über eine Saison mit Übungsleiter; zwei Termine aus der Gruppe
+    # Trainingsgruppe über eine Saison mit Übungsleitung; zwei Termine aus der Gruppe
     gruppe = sende(
         "post",
         "training/groups/",
@@ -637,6 +637,11 @@ def training(vorstand: Client, mitglied: Client, club, access) -> None:
     if gruppe:
         url = f"training/groups/{gruppe['id']}/"
         sende("post", url + "members/", {"membership": access.membership_id, "role": "leader"})
+        # dazu eine Mitarbeitende des Vereins als Übungsleitung (docs/mitarbeitende.md)
+        mitarbeitende = (sende("get", "training/options/") or {}).get("staff") or []
+        for zeile in mitarbeitende[:1]:
+            daten = {"employment": zeile["employment"], "role": "leader"}
+            sende("post", url + "members/", daten)
         bis = heute + datetime.timedelta(days=13)
         sende("post", url + "sessions/", {"from": heute.isoformat(), "to": bis.isoformat()})
     eintrag = {

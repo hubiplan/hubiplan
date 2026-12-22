@@ -2,7 +2,7 @@
 // Trainingszeiten und Kader. Trainer, Co-Trainer und Betreuer pflegen hier den Kader.
 import { useMemo, useState } from 'react'
 import { portalTeamsApi } from '../../api/teams.ts'
-import type { MemberInput, PortalTeam } from '../../api/teams.ts'
+import type { MemberInput, PortalTeam, TeamsOwner } from '../../api/teams.ts'
 import { formatDate, useLoad } from '../../components/forms.ts'
 import { EmptyState, LoadError, Loading } from '../../components/ui.tsx'
 import { t } from '../../i18n/index.ts'
@@ -12,7 +12,7 @@ import type { MatchActions } from '../teams/matchText.ts'
 import { TeamRoster } from '../teams/TeamRoster.tsx'
 import { trainingText } from '../teams/teamText.ts'
 
-export function PortalTeams({ accessId }: { accessId: number }) {
+export function PortalTeams({ accessId }: { accessId: TeamsOwner }) {
   const { data, error, reload } = useLoad(() => portalTeamsApi.list(accessId), [accessId])
   if (error) return <LoadError message={error} onRetry={reload} />
   if (!data) return <Loading />
@@ -42,7 +42,7 @@ function PortalTeamCard({
   team,
   onChanged,
 }: {
-  accessId: number
+  accessId: TeamsOwner
   team: PortalTeam
   onChanged: () => void
 }) {
@@ -87,7 +87,8 @@ function PortalTeamCard({
     [accessId, team.id],
   )
   const [matchesKey, setMatchesKey] = useState(0)
-  const inSquad = team.members.some((m) => m.me)
+  // Mitarbeitende leiten nur: Für Spiele und Abfragen antworten Mitglieder
+  const own = team.members.find((m) => m.me)?.membership || undefined
   const facts = [team.league, team.age_group].filter(Boolean)
   return (
     <section className="card stack-sm">
@@ -117,7 +118,7 @@ function PortalTeamCard({
           <TeamPolls
             actions={pollActions}
             canManage={team.can_manage}
-            answering={inSquad}
+            answering={own !== undefined}
             onMatchCreated={() => setMatchesKey((k) => k + 1)}
           />
         </>
@@ -128,7 +129,7 @@ function PortalTeamCard({
         reloadKey={matchesKey}
         canManage={team.can_manage}
         feed={team.feed}
-        ownMembership={team.members.find((m) => m.me)?.membership}
+        ownMembership={own}
       />
       <h3>{t('Kader')}</h3>
       <TeamRoster

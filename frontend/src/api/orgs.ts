@@ -433,6 +433,8 @@ export interface Role {
   id: number
   name: string
   description: string
+  /** Amt oder Tätigkeit (Mitarbeitende) */
+  kind?: 'office' | 'activity'
   permissions: string[]
   is_board: boolean
   /** Inhaber erscheinen im Impressum als Vertretungsberechtigte */

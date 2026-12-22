@@ -46,6 +46,10 @@ Trainer, Co-Trainer und Betreuer pflegen den Kader ihrer Mannschaft auch selbst 
 Bereich › Mannschaften“, ohne dafür ein Recht in der Verwaltung zu brauchen. Spieler sehen dort
 ihre Mannschaft, die Trainingszeiten und die Namen im Kader.
 
+Mit dem Modul Mitarbeitende zeigt die Suche auch Beschäftigte ohne Mitgliedschaft. Sie können
+Trainer, Co-Trainer oder Betreuer sein, aber nicht Spieler, und finden die Mannschaft unter Meine
+Leitung.
+
 ## Spiele
 
 Unter **Spiele** stehen die kommenden und die gespielten Spiele der Mannschaft. Mit

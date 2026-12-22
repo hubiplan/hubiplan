@@ -30,6 +30,8 @@ from access.catalog import (
     MEMBERS_VIEW,
     PHOTOS_EDIT,
     RESULTS_EDIT,
+    ROLES_EDIT,
+    ROLES_VIEW,
 )
 from access.modules import active_modules, module_on
 from access.permissions import organizations_for, paused_permissions
@@ -69,6 +71,9 @@ ADMIN_PERMISSIONS = (
     "meetings.edit",
     # Kurzmitteilung aus der App senden: geht nur mit freigeschalteter Verwaltung
     CIRCULARS_EDIT,
+    # Mitarbeitende nachsehen (Modul ``staff``); macht allein noch keine Verwaltung in der App
+    ROLES_VIEW,
+    ROLES_EDIT,
 )
 # Untereinheiten (Rollen nur dort, z. B. Zugführung): Pfad /api/app/v1/admin/d/<Untereinheit>/
 DEPT_ADMIN_PERMISSIONS = (
@@ -82,7 +87,7 @@ DEPT_ADMIN_PERMISSIONS = (
     "meetings.edit",
     CIRCULARS_EDIT,
 )
-ONLY_READING = {EVENTS_VIEW}
+ONLY_READING = {EVENTS_VIEW, ROLES_VIEW, ROLES_EDIT}
 # Freischalten: höchstens 5 Versuche je Gerät in 15 Minuten
 UNLOCK_LIMIT = (5, 15 * 60)
 
@@ -116,7 +121,7 @@ def admin_rights_paused(user) -> bool:
     if getattr(user, "mfa_required_by", None) is None:
         return False
     return any(
-        paused_permissions(user, org, perms) & set(ADMIN_PERMISSIONS)
+        paused_permissions(user, org, perms) & (set(ADMIN_PERMISSIONS) - {ROLES_VIEW, ROLES_EDIT})
         for org, perms in organizations_for(user)
     )
 

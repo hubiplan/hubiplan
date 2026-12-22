@@ -131,7 +131,12 @@ def is_open(poll: AvailabilityPoll, now: datetime.datetime | None = None) -> boo
 
 
 def kader(team: Team):
-    return team.members.select_related("membership__person").order_by("pk")
+    # Mitarbeitende (Trainer ohne Mitgliedschaft) fragen, antworten aber nicht
+    return (
+        team.members.filter(membership__isnull=False)
+        .select_related("membership__person")
+        .order_by("pk")
+    )
 
 
 def polls_of(team: Team, *, current: bool = True):

@@ -171,6 +171,14 @@ def dienstplaene(vorstand: Client, club) -> None:
             )
             if einsatz:
                 sende("patch", f"helpers/assignments/{einsatz['id']}/", {"done": True})
+        # eine Mitarbeitende des Vereins hilft in derselben Schicht mit
+        mitarbeitende = (sende("get", "training/options/") or {}).get("staff") or []
+        for zeile in mitarbeitende[:1]:
+            sende(
+                "post",
+                f"helpers/shifts/{schicht}/assignments/",
+                {"employment": zeile["employment"]},
+            )
         einheiten = sende("get", "helpers/units/") or []
         if einheiten:
             sende(
@@ -178,6 +186,32 @@ def dienstplaene(vorstand: Client, club) -> None:
                 f"helpers/shifts/{schicht}/quotas/",
                 {"department": einheiten[0]["id"], "count": 2},
             )
+    sende.fertig()
+
+
+def leitung(vorstand: Client, club, access) -> None:
+    """Das Mitglied leitet eine Trainingsgruppe („Meine Leitung“ in den Apps)."""
+    sende = Sender(vorstand, club)
+    heute = timezone.localdate()
+    gruppe = sende(
+        "post",
+        "training/groups/",
+        {
+            "name": "Jugendtraining",
+            "kind": "training",
+            "weekday": heute.weekday(),
+            "starts_at": "18:00",
+            "ends_at": "19:30",
+            "season_start": heute.isoformat(),
+            "season_end": _tag(90),
+        },
+    )
+    if gruppe:
+        sende(
+            "post",
+            f"training/groups/{gruppe['id']}/members/",
+            {"membership": access.membership_id, "role": "leader"},
+        )
     sende.fertig()
 
 

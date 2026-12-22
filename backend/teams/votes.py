@@ -112,7 +112,9 @@ def winners(match: Match) -> list[dict]:
     best = max(counts.values())
     names = {
         row.membership_id: person_name(row.membership)
-        for row in match.team.members.select_related("membership__person")
+        for row in match.team.members.filter(membership__isnull=False).select_related(
+            "membership__person"
+        )
     }
     return sorted(
         (
@@ -142,7 +144,9 @@ def vote_data(match: Match, membership_id: int | None) -> dict | None:
     if open_now and may_vote(match, membership_id):
         names = {
             row.membership_id: person_name(row.membership)
-            for row in match.team.members.select_related("membership__person")
+            for row in match.team.members.filter(membership__isnull=False).select_related(
+                "membership__person"
+            )
         }
         data["can_vote"] = True
         data["my_choice"] = (

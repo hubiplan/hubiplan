@@ -7,6 +7,9 @@ import datetime
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from access import leads as staff_leads
+from access.leads import holder
+
 from .models import HelperPlan, Shift, ShiftAssignment, ShiftQuota
 
 
@@ -31,6 +34,35 @@ def age_on(birth_date: datetime.date | None, day: datetime.date) -> int | None:
     if birth_date is None:
         return None
     return day.year - birth_date.year - ((day.month, day.day) < (birth_date.month, birth_date.day))
+
+
+def staff_overlapping(shift: Shift, employment_id: int):
+    """Andere Schichten derselben Beschäftigung, die sich zeitlich überschneiden."""
+    return (
+        active(
+            ShiftAssignment.objects.filter(
+                organization_id=shift.organization_id,
+                employment_id=employment_id,
+                shift__starts_at__lt=shift.ends_at,
+                shift__ends_at__gt=shift.starts_at,
+            )
+        )
+        .exclude(shift__duty__plan__status=HelperPlan.Status.CLOSED)
+        .exclude(shift_id=shift.pk)
+        .select_related("shift__duty")
+    )
+
+
+def staff_warnings(shift: Shift, employment_id: int) -> list[dict]:
+    """Hinweise bei Mitarbeitenden: nur Überschneidungen (Alter und Qualifikationen führt
+    HUBIplan nur für Mitglieder)."""
+    return [
+        {
+            "code": "overlap",
+            "text": _("Überschneidet sich mit {shift}.").format(shift=shift_label(o.shift)),
+        }
+        for o in staff_overlapping(shift, employment_id)
+    ]
 
 
 def active(qs):
@@ -232,3 +264,52 @@ def set_quota(org, user, shift: Shift, unit, quota: ShiftQuota | None, count: in
             ]
         },
     )
+
+
+def mine_data(access, org) -> list[dict]:
+    """Eigene Dienste des Zugangs (Mitglied oder Mitarbeitende) in Plänen, die gelten."""
+    rows = (
+        ShiftAssignment.objects.filter(
+            holder(access),
+            organization=org,
+            status=ShiftAssignment.Status.ACTIVE,
+            shift__ends_at__gte=timezone.now() - datetime.timedelta(days=1),
+        )
+        .select_related("shift__duty__plan")
+        .order_by("shift__starts_at")
+    )
+    return [
+        {
+            "id": a.pk,
+            "plan": a.shift.duty.plan.title,
+            "duty": a.shift.duty.name,
+            "location": a.shift.duty.location,
+            "starts_at": a.shift.starts_at,
+            "ends_at": a.shift.ends_at,
+        }
+        for a in rows
+        if a.shift.duty.plan.status != HelperPlan.Status.DRAFT
+    ]
+
+
+def _shifts_after(employment, day: datetime.date):
+    return ShiftAssignment.objects.filter(
+        employment=employment,
+        status=ShiftAssignment.Status.ACTIVE,
+        shift__starts_at__date__gt=day,
+    )
+
+
+def led_by(employment, day: datetime.date) -> list[str]:
+    """Helferschichten einer Beschäftigung nach dem Tag."""
+    count = _shifts_after(employment, day).count()
+    return [_("Helferschichten: {n}").format(n=count)] if count else []
+
+
+def close_after(employment, day: datetime.date) -> None:
+    """Schichten nach dem Ende werden wieder frei."""
+    _shifts_after(employment, day).update(status=ShiftAssignment.Status.CANCELLED)
+
+
+def register_leads() -> None:
+    staff_leads.register(led_by, close_after)

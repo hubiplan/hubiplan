@@ -11,6 +11,7 @@ from __future__ import annotations
 from django.utils import timezone
 from django.utils.translation import gettext, gettext_noop
 
+from access import staff
 from access.models import Role, RoleAssignment
 
 from .models import ConceptVersion, ConfidentialityPledge, PrivacySettings
@@ -36,21 +37,25 @@ def _off(org) -> set[int]:
 
 
 def _assignments(org):
-    return RoleAssignment.objects.active().filter(
+    return RoleAssignment.all_objects.active().filter(
         organization=org, user__isnull=False, user__is_active=True
     )
 
 
 def required_users(org) -> set[int]:
     """Konten, die die Verpflichtung bestätigen müssen: mit mindestens einer gültigen Rolle,
-    für die sie nicht abgeschaltet ist."""
+    für die sie nicht abgeschaltet ist, und alle Mitarbeitenden (auch nur mit Leitung)."""
 
     off = _off(org)
+    # Rollen aus einer Beschäftigung (Mitarbeitende) verlangen sie immer; abschaltbar ist sie
+    # nur für Ämter (Konzept Mitarbeitende, Ralf 22.12.2026)
     return {
         uid
-        for uid, role_id in _assignments(org).values_list("user_id", "role_id")
-        if role_id not in off
-    }
+        for uid, role_id, employment_id in _assignments(org).values_list(
+            "user_id", "role_id", "employment_id"
+        )
+        if role_id not in off or employment_id is not None
+    } | staff.active_user_ids(org)
 
 
 def asked(org) -> bool:
@@ -85,7 +90,7 @@ def state(user, org) -> dict:
 
 
 def has_role(user, org) -> bool:
-    return _assignments(org).filter(user=user).exists()
+    return _assignments(org).filter(user=user).exists() or user.pk in staff.active_user_ids(org)
 
 
 def confirm(user, org) -> ConfidentialityPledge:
@@ -107,3 +112,8 @@ def roles(org) -> list[dict]:
             "position", "name"
         )
     ]
+
+
+def register() -> None:
+    """Einstellungen › Mitarbeitende zeigt, wer bestätigt hat (``access/staff.py``)."""
+    staff.register_pledges(confirmed_users)

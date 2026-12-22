@@ -70,7 +70,7 @@ a group, its sessions stay with their attendance.
 A group's trainers do not need a right in the administration for this: in the app they see their
 groups under Training and the groups' sessions under "Lead training sessions". There they tick off
 attendance and show the QR code for check-in. Creating or changing sessions still needs the right
-to edit training.
+to edit training. In the browser they find their sessions under What I lead. With the Staff module you can also choose employees without a membership as instructors.
 
 ## Trainer hours
 

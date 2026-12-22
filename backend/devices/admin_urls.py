@@ -8,6 +8,7 @@ abwärtskompatibel (neue Felder ja, umbenennen oder entfernen nein).
 from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
+from access import staff_views
 from access.module_gate import gate_names, needs_module
 from admission import views as admission_views
 from billing import rate_views as billing_rate_views
@@ -310,6 +311,8 @@ urlpatterns = [
         competition_stand_views.StandAccessView,
         "competition-stand-access",
     ),
+    # Mitarbeitende nachsehen (docs/mitarbeitende.md): nur lesen, gepflegt im Browser
+    path("staff/", for_app(staff_views.StaffListView, True).as_view(), name="app-admin-staff"),
     # B4: Kasse
     _p("finance/overview/", finance_report_views.OverviewView, "finance-overview"),
     path(

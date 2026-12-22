@@ -6,6 +6,7 @@ import type { PickedMember } from '../../api/members.ts'
 import { MemberPicker } from '../../components/MemberPicker.tsx'
 import { confirmDialog } from '../../components/dialog.ts'
 import { errorMessage } from '../../components/forms.ts'
+import { useOptionalOrg } from '../../org/OrgContext.tsx'
 import { t } from '../../i18n/index.ts'
 import './helpers.css'
 
@@ -24,16 +25,36 @@ export function AssignForm({
   membersOnly?: boolean
   onDone: (changed: boolean) => Promise<void>
 }) {
-  const [external, setExternal] = useState(false)
+  const org = useOptionalOrg()
+  const staffOn = !!(org?.active?.modules ?? org?.activeDept?.modules)?.includes('staff')
+  const [who, setWho] = useState<'member' | 'staff' | 'external'>('member')
+  const external = who === 'external'
   const [member, setMember] = useState<PickedMember | null>(null)
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const search = useCallback((term: string) => helperApi.members(base, term), [base])
+  const searchMembers = useCallback((term: string) => helperApi.members(base, term), [base])
+  const searchStaff = useCallback(
+    async (term: string): Promise<PickedMember[]> =>
+      (await helperApi.staff(base, term)).map((s) => ({
+        id: s.employment,
+        first_name: '',
+        last_name: s.name,
+      })),
+    [base],
+  )
+  const choose = (next: typeof who) => {
+    setWho(next)
+    setMember(null)
+  }
   const submit = async (e: FormEvent) => {
     e.preventDefault()
-    const data = external ? { name, phone } : { membership: member?.id }
+    const data = external
+      ? { name, phone }
+      : who === 'staff'
+        ? { employment: member?.id }
+        : { membership: member?.id }
     setBusy(true)
     setError('')
     try {
@@ -68,17 +89,27 @@ export function AssignForm({
         <div className="segmented" role="group" aria-label={t('Wer?')}>
           <button
             type="button"
-            className={`button button-ghost${!external ? ' is-active' : ''}`}
-            aria-pressed={!external}
-            onClick={() => setExternal(false)}
+            className={`button button-ghost${who === 'member' ? ' is-active' : ''}`}
+            aria-pressed={who === 'member'}
+            onClick={() => choose('member')}
           >
             {t('Mitglied')}
           </button>
+          {staffOn && (
+            <button
+              type="button"
+              className={`button button-ghost${who === 'staff' ? ' is-active' : ''}`}
+              aria-pressed={who === 'staff'}
+              onClick={() => choose('staff')}
+            >
+              {t('Mitarbeitende')}
+            </button>
+          )}
           <button
             type="button"
             className={`button button-ghost${external ? ' is-active' : ''}`}
             aria-pressed={external}
-            onClick={() => setExternal(true)}
+            onClick={() => choose('external')}
           >
             {t('Externe Person')}
           </button>
@@ -107,11 +138,12 @@ export function AssignForm({
         </>
       ) : (
         <MemberPicker
+          key={who}
           orgId={orgId}
           value={member}
           onChange={setMember}
-          label={t('Mitglied')}
-          search={search}
+          label={who === 'staff' ? t('Mitarbeitende') : t('Mitglied')}
+          search={who === 'staff' ? searchStaff : searchMembers}
         />
       )}
       {error && <p role="alert">{error}</p>}

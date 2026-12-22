@@ -21124,3 +21124,144 @@ msgstr ""
 "membership card. Anyone who opens the QR code or link of your card also "
 "sees the photo there. You can withdraw your consent at any time by "
 "contacting the board; the photo will then be deleted.\n"
+
+msgid "Mitarbeitende"
+msgstr "Staff"
+
+msgid "Zugang hauptamtlicher Mitarbeitender, Honorarkräfte und Beauftragter ohne Mitgliedschaft zur Verwaltung, mit festgelegten Rechten"
+msgstr "Access of employed staff, freelancers and contractors without membership to the administration, with defined permissions"
+
+msgid "Art. 6 Abs. 1 lit. b DSGVO, § 26 BDSG"
+msgstr "Art. 6(1)(b) GDPR, Section 26 BDSG"
+
+msgid "Mitarbeitende, Honorarkräfte, Freiwilligendienst, extern Beauftragte"
+msgstr "Staff, freelancers, voluntary service, external contractors"
+
+msgid "Name, dienstliche E-Mail-Adresse und Telefonnummer, Tätigkeit, Art, Zeitraum, Rollen; keine Verträge, Löhne oder Arbeitszeiten"
+msgstr "Name, work email address and phone number, job, type, period, roles; no contracts, wages or working hours"
+
+msgid "Rollenverwaltung des Vereins"
+msgstr "Role management of the club"
+
+msgid "Ein Jahr nach dem Ende bleiben nur Name, Tätigkeit und Zeitraum; das Konto wird ohne anderen Zugang nach der üblichen Frist gelöscht"
+msgstr "One year after the end, only name, job and period remain; without other access the account is deleted after the usual period"
+
+msgid "Tätigkeit"
+msgstr "Job"
+
+msgid "angestellt"
+msgstr "employed"
+
+msgid "Minijob"
+msgstr "Mini-job"
+
+msgid "Honorarkraft"
+msgstr "Freelancer"
+
+msgid "Freiwilligendienst"
+msgstr "Voluntary service"
+
+msgid "extern beauftragt"
+msgstr "External contractor"
+
+msgid "Hauptamtliche, Minijobber, Honorarkräfte und Beauftragte ohne Mitgliedschaft mit eigenem Konto und genau festgelegten Rechten"
+msgstr "Employees, mini-jobbers, freelancers and contractors without membership, with their own account and precisely defined permissions"
+
+msgid "Geschäftsstelle"
+msgstr "Office"
+
+msgid "Mitglieder, Termine, Anmeldungen, Belegung, Rundschreiben"
+msgstr "Members, events, registrations, bookings, circulars"
+
+msgid "Buchhaltung"
+msgstr "Bookkeeping"
+
+msgid "Kasse, Rechnungen, Beiträge, Auslagen, Geschäftspartner"
+msgstr "Cash, invoices, fees, expenses, business partners"
+
+msgid "Hauswart"
+msgstr "Caretaker"
+
+msgid "Belegung, Räume und Anlagen, Material"
+msgstr "Bookings, rooms and facilities, equipment"
+
+msgid "Theke und Kasse"
+msgstr "Bar and till"
+
+msgid "Verzehrkonto bei Veranstaltungen"
+msgstr "Tab account at events"
+
+msgid "Unbekannte Vorlage."
+msgstr "Unknown template."
+
+msgid "{x} fehlt."
+msgstr "{x} is missing."
+
+msgid "Bitte Rollen auswählen."
+msgstr "Please select roles."
+
+msgid "Nur Tätigkeitsrollen und Rollen selbst verwalteter Untereinheiten."
+msgstr "Only job roles and roles of self-managed units."
+
+msgid "Für dieses Konto gibt es hier schon eine laufende Beschäftigung."
+msgstr "There is already an ongoing employment for this account here."
+
+msgid "Diese Beschäftigung ist abgeschlossen und nur noch Historie."
+msgstr "This employment is closed and only kept as history."
+
+msgid "Die Beschäftigung wurde inzwischen geändert. Bitte neu laden."
+msgstr "The employment has been changed in the meantime. Please reload."
+
+msgid "Ungültige Angaben."
+msgstr "Invalid data."
+
+msgid "Bitte zuerst die Zwei-Faktor-Anmeldung einrichten."
+msgstr "Please set up two-factor sign-in first."
+
+msgid "Bitte eine laufende Beschäftigung wählen."
+msgstr "Please choose a current employment."
+
+#, python-brace-format
+msgid "Deine Dienste siehst du unter „Meine Leitung“: {url}"
+msgstr "You can see your shifts under “What I lead”: {url}"
+
+#, python-brace-format
+msgid "Helferschichten: {n}"
+msgstr "Volunteer shifts: {n}"
+
+msgid "Bitte höchstens 20 Personen wählen."
+msgstr "Please choose at most 20 people."
+
+#, python-brace-format
+msgid "Kurs „{name}“"
+msgstr "Course “{name}”"
+
+msgid "Kursleitung"
+msgstr "course leader"
+
+msgid "Kursleitungen"
+msgstr "course leaders"
+
+msgid "Mitarbeitende können nur Trainer, Co-Trainer oder Betreuer sein."
+msgstr "Staff can only be coach, assistant coach or team manager."
+
+msgid "Diese Person steht schon im Kader."
+msgstr "This person is already in the squad."
+
+#, python-brace-format
+msgid "Mannschaft „{name}“"
+msgstr "Team “{name}”"
+
+msgid "Mitarbeitende können eine Gruppe nur leiten."
+msgstr "Staff can only lead a group."
+
+#, python-brace-format
+msgid "Trainingsgruppe „{name}“"
+msgstr "Training group “{name}”"
+
+#, python-brace-format
+msgid "Leitung angelegter Trainings: {n}"
+msgstr "Leading scheduled trainings: {n}"
+
+msgid "Bitte höchstens 20 Mitarbeitende wählen."
+msgstr "Please choose at most 20 staff members."

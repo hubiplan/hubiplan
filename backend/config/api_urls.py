@@ -1,7 +1,7 @@
 from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
-from access import module_views
+from access import module_views, staff_views
 from access import views as access_views
 from access.module_gate import gate, gate_names, needs_module
 from accounts import (
@@ -163,6 +163,7 @@ from portal import start as portal_start
 from portal import views as portal_views
 from privacy import views as privacy_views
 from qualifications import views as qualification_views
+from registrations import leading_views as registration_leading
 from registrations import public_views as registration_public
 from registrations import views as registration_views
 from statutes import views as statute_views
@@ -705,6 +706,10 @@ org_patterns = [
     path("members/<int:pk>/access/", portal_views.MemberAccessView.as_view(), name="member-access"),
     path("accounts/", accounts_view.AccountsView.as_view(), name="accounts"),
     path("accounts/resend/", accounts_view.AccountsResendView.as_view(), name="accounts-resend"),
+    path("staff/", staff_views.StaffListView.as_view(), name="staff"),
+    path("staff/templates/", staff_views.StaffTemplatesView.as_view(), name="staff-templates"),
+    path("staff/<int:pk>/", staff_views.StaffDetailView.as_view(), name="staff-detail"),
+    path("staff/<int:pk>/end/", staff_views.StaffEndView.as_view(), name="staff-end"),
     path("change-requests/", portal_views.ChangeRequestListView.as_view(), name="change-requests"),
     path("open-tasks/", open_task_views.OpenTasksView.as_view(), name="open-tasks"),
     path("home-tiles/", hometiles_views.OrgHomeTilesView.as_view(), name="home-tiles"),
@@ -1030,6 +1035,11 @@ org_patterns = [
         "events/<int:pk>/registration/course/",
         registration_views.CourseView.as_view(),
         name="event-registration-course",
+    ),
+    path(
+        "events/<int:pk>/registration/course/leaders/",
+        registration_views.CourseLeadersView.as_view(),
+        name="event-registration-course-leaders",
     ),
     path(
         "events/<int:pk>/registration/club/",
@@ -1420,6 +1430,8 @@ urlpatterns = [
     path("portal/<int:access_id>/orders/", orders_portal.ListView.as_view()),
     path("portal/<int:access_id>/orders/<int:pk>/", orders_portal.DetailView.as_view()),
     path("portal/<int:access_id>/orders/<int:pk>/order/", orders_portal.OrderView.as_view()),
+    path("portal/<int:access_id>/courses/", registration_leading.CourseListView.as_view()),
+    path("portal/<int:access_id>/courses/<int:pk>/", registration_leading.LedCourseView.as_view()),
     path("portal/<int:access_id>/tabs/", tabs_portal.TabView.as_view()),
     path("portal/<int:access_id>/teams/", teams_portal.TeamsView.as_view()),
     path(
@@ -2022,4 +2034,18 @@ urlpatterns = [
         name="platform-dt-import-run",
     ),
     path("platform/", include(platform_router.urls)),
+]
+
+# Mitarbeitende als Leitung eigener Gruppen, Kurse und Mannschaften (access/leads.py): dieselben
+# Ansichten wie im Mitgliederbereich, nur über die Beschäftigung statt über den Zugang
+_PORTAL = "portal/<int:access_id>/"
+_LED = (f"{_PORTAL}teams/", f"{_PORTAL}courses/")
+urlpatterns += [
+    *(
+        path(f"leading/<int:employment_id>/{str(p.pattern).removeprefix(_PORTAL)}", p.callback)
+        for p in urlpatterns
+        if str(p.pattern).startswith(_LED)
+    ),
+    path("leading/<int:employment_id>/", include(training_urls.leading_patterns)),
+    path("leading/<int:employment_id>/helpers/", helper_portal.StaffShiftsView.as_view()),
 ]

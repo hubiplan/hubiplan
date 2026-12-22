@@ -12,6 +12,9 @@ class AccessConfig(AppConfig):
         from .models import RoleAssignment
 
         post_save.connect(_role_assigned, sender=RoleAssignment, dispatch_uid="alarm-rolle")
+        from . import datenschutz
+
+        datenschutz.register()
 
 
 def _role_assigned(sender, instance, created, **kwargs) -> None:

@@ -15,6 +15,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_noop
 from rest_framework.exceptions import APIException, ValidationError
 
+from access import leads
 from audit.log import diff, record, snapshot
 from circulars.recipients import club_base
 from members.models import Gender, Membership
@@ -33,6 +34,11 @@ TEXT_FIELDS = {"name": 100, "short_name": 20, "sport": 60, "age_group": 40, "lea
 
 def today() -> datetime.date:
     return timezone.localdate()
+
+
+def holder_name(row) -> str:
+    """Name aus einer Kaderzeile: Mitglied oder Mitarbeitende (``access/leads.py``)."""
+    return row.employment.name if row.employment_id else person_name(row.membership)
 
 
 def person_name(membership) -> str:
@@ -310,6 +316,19 @@ def find_members(org, team: Team, term: str, limit: int = 20) -> list[dict]:
     return rows
 
 
+def find_staff(org, team: Team, term: str) -> list[dict]:
+    """Mitarbeitende, die Trainer oder Betreuer werden können."""
+    term = term.strip().lower()
+    if len(term) < 2:
+        return []
+    taken = set(team.members.values_list("employment_id", flat=True))
+    return [
+        {**row, "in_team": row["employment"] in taken}
+        for row in leads.choices(org)
+        if term in row["name"].lower() or term in row["activity"].lower()
+    ]
+
+
 def _membership(org, raw) -> Membership:
     m = candidates(org).filter(pk=raw if str(raw).isdigit() else 0).first()
     if m is None:
@@ -333,7 +352,35 @@ def _member_fields(data, *, partial=False) -> dict:
     return out
 
 
+def _staff_role(role: str) -> None:
+    if role not in STAFF:
+        raise ValidationError(
+            {"role": _("Mitarbeitende können nur Trainer, Co-Trainer oder Betreuer sein.")}
+        )
+
+
+def _add_staff(team: Team, user, data) -> TeamMember:
+    employment = leads.require(team.organization, data.get("employment"))
+    if team.members.filter(employment=employment).exists():
+        raise ValidationError({"employment": _("Diese Person steht schon im Kader.")})
+    fields = _member_fields({"role": TeamMember.Role.COACH, **dict(data.items())})
+    _staff_role(fields["role"])
+    row = TeamMember.objects.create(
+        organization=team.organization, team=team, employment=employment, **fields
+    )
+    record(
+        team.organization,
+        user,
+        "update",
+        team,
+        {"Kader": [None, f"{employment.name} ({row.get_role_display()})"]},
+    )
+    return row
+
+
 def add_member(team: Team, user, data) -> TeamMember:
+    if data.get("employment"):
+        return _add_staff(team, user, data)
     membership = _membership(team.organization, data.get("membership"))
     if team.members.filter(membership=membership).exists():
         raise ValidationError({"membership": _("Dieses Mitglied steht schon im Kader.")})
@@ -352,22 +399,21 @@ def add_member(team: Team, user, data) -> TeamMember:
 
 def update_member(row: TeamMember, user, data) -> TeamMember:
     before = {"role": row.role, "number": row.number, "position": row.position}
-    for key, value in _member_fields(data, partial=True).items():
+    fields = _member_fields(data, partial=True)
+    if row.employment_id and "role" in fields:
+        _staff_role(fields["role"])
+    for key, value in fields.items():
         setattr(row, key, value)
     row.save()
     after = {"role": row.role, "number": row.number, "position": row.position}
-    changes = {
-        f"Kader {person_name(row.membership)}: {k}": v for k, v in diff(before, after).items()
-    }
+    changes = {f"Kader {holder_name(row)}: {k}": v for k, v in diff(before, after).items()}
     if changes:
         record(row.organization, user, "update", row.team, changes)
     return row
 
 
 def remove_member(row: TeamMember, user) -> None:
-    record(
-        row.organization, user, "update", row.team, {"Kader": [person_name(row.membership), None]}
-    )
+    record(row.organization, user, "update", row.team, {"Kader": [holder_name(row), None]})
     row.delete()
 
 
@@ -396,12 +442,13 @@ def member_rows(team: Team, *, private: bool = True) -> list[dict]:
     """Kader, Trainer zuerst. ``private``: mit Jahrgang (nur für die Verwaltung und Trainer)."""
     order = {role: i for i, role in enumerate([*STAFF, TeamMember.Role.PLAYER])}
     rows = []
-    for m in team.members.select_related("membership__person"):
-        birth = m.membership.person.birth_date
+    for m in team.members.select_related("membership__person", "employment"):
+        birth = m.membership.person.birth_date if m.membership_id else None
         row = {
             "id": m.pk,
             "membership": m.membership_id,
-            "name": person_name(m.membership),
+            "employment": m.employment_id,
+            "name": holder_name(m),
             "role": m.role,
             "role_label": m.get_role_display(),
             "number": m.number,
@@ -423,9 +470,9 @@ def member_rows(team: Team, *, private: bool = True) -> list[dict]:
 def team_data(team: Team, *, detail: bool = False) -> dict:
     players = team.members.filter(role=TeamMember.Role.PLAYER).count()
     coaches = [
-        person_name(m.membership)
+        holder_name(m)
         for m in team.members.filter(role=TeamMember.Role.COACH).select_related(
-            "membership__person"
+            "membership__person", "employment"
         )
     ]
     data = {
@@ -558,7 +605,14 @@ def next_season(org, user, data) -> list[Team]:
         )
         _check(new)
         new.save()
-        for row in old.members.select_related("membership__person"):
+        for row in old.members.select_related("membership__person", "employment"):
+            if row.employment_id:
+                # Mitarbeitende kommen mit, wenn sie am Saisonbeginn noch beschäftigt sind
+                if row.employment.is_active_on(new.season_start):
+                    TeamMember.objects.create(
+                        organization=org, team=new, employment=row.employment, role=row.role
+                    )
+                continue
             if row.membership_id not in current:
                 continue
             keep = row.role in STAFF or mode == "keep"
@@ -638,5 +692,28 @@ def teams_of(membership_ids, *, current_only: bool = True):
     return qs.order_by("season_start", "position", "name", "pk")
 
 
-def is_staff(team: Team, membership_id) -> bool:
-    return team.members.filter(membership_id=membership_id, role__in=STAFF).exists()
+def teams_led(access, *, current_only: bool = True):
+    """Mannschaften des Zugangs: Mitglied im Kader oder Mitarbeitende als Trainer/Betreuer."""
+    if access.membership_id is not None:
+        return teams_of([access.membership_id], current_only=current_only)
+    qs = Team.objects.filter(pk__in=TeamMember.objects.filter(leads.holder(access)).values("team"))
+    if current_only:
+        qs = qs.filter(season_end__gte=today())
+    return qs.order_by("season_start", "position", "name", "pk")
+
+
+def is_staff(team: Team, access) -> bool:
+    """Führt der Zugang die Mannschaft (Trainer, Co-Trainer, Betreuer)?"""
+    return team.members.filter(leads.holder(access), role__in=STAFF).exists()
+
+
+def led_by(employment, day: datetime.date) -> list[str]:
+    """Mannschaften, die eine Beschäftigung nach dem Tag noch trainiert oder betreut."""
+    names = TeamMember.objects.filter(employment=employment, team__season_end__gt=day)
+    return [
+        _("Mannschaft „{name}“").format(name=n) for n in names.values_list("team__name", flat=True)
+    ]
+
+
+def register_leads() -> None:
+    leads.register(led_by)

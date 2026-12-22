@@ -16,7 +16,9 @@ export interface TeamTraining {
 
 export interface TeamMemberRow {
   id: number
-  membership: number
+  /** 0 oder leer bei Mitarbeitenden */
+  membership: number | null
+  employment?: number | null
   name: string
   role: TeamRole
   role_label: string
@@ -211,9 +213,18 @@ export interface TeamInput {
 
 export interface MemberInput {
   membership?: number
+  /** Mitarbeitende ohne Mitgliedschaft, nur als Trainer oder Betreuer */
+  employment?: number
   role?: TeamRole
   number?: string
   position?: string
+}
+
+export interface StaffCandidate {
+  employment: number
+  name: string
+  activity: string
+  in_team: boolean
 }
 
 export interface Candidate {
@@ -425,7 +436,9 @@ export const teamsApi = {
   update: (org: number, id: number, data: TeamInput) => api.patch<Team>(`${base(org)}${id}/`, data),
   remove: (org: number, id: number) => api.del(`${base(org)}${id}/`),
   candidates: (org: number, id: number, q: string) =>
-    api.get<{ members: Candidate[] }>(`${base(org)}${id}/candidates/?q=${encodeURIComponent(q)}`),
+    api.get<{ members: Candidate[]; staff?: StaffCandidate[] }>(
+      `${base(org)}${id}/candidates/?q=${encodeURIComponent(q)}`,
+    ),
   addMember: (org: number, id: number, data: MemberInput) =>
     api.post<Team>(`${base(org)}${id}/members/`, data),
   updateMember: (org: number, id: number, member: number, data: MemberInput) =>
@@ -490,61 +503,65 @@ export interface PortalTeam extends Team {
   polls: Poll[]
 }
 
-const portalBase = (access: number) => `/api/portal/${access}/teams/`
+/** Zugang im Mitgliederbereich oder Adressanfang einer Leitung (`/api/leading/<id>/`) */
+export type TeamsOwner = number | string
+
+const portalBase = (owner: TeamsOwner) =>
+  typeof owner === 'string' ? `${owner}teams/` : `/api/portal/${owner}/teams/`
 
 export const portalTeamsApi = {
-  list: (access: number) =>
+  list: (access: TeamsOwner) =>
     api.get<{ teams: PortalTeam[]; guardian: boolean } & MatchChoices>(portalBase(access)),
-  candidates: (access: number, id: number, q: string) =>
-    api.get<{ members: Candidate[] }>(
+  candidates: (access: TeamsOwner, id: number, q: string) =>
+    api.get<{ members: Candidate[]; staff?: StaffCandidate[] }>(
       `${portalBase(access)}${id}/candidates/?q=${encodeURIComponent(q)}`,
     ),
-  addMember: (access: number, id: number, data: MemberInput) =>
+  addMember: (access: TeamsOwner, id: number, data: MemberInput) =>
     api.post<PortalTeam>(`${portalBase(access)}${id}/members/`, data),
-  updateMember: (access: number, id: number, member: number, data: MemberInput) =>
+  updateMember: (access: TeamsOwner, id: number, member: number, data: MemberInput) =>
     api.patch<PortalTeam>(`${portalBase(access)}${id}/members/${member}/`, data),
-  removeMember: (access: number, id: number, member: number) =>
+  removeMember: (access: TeamsOwner, id: number, member: number) =>
     api.delWith<PortalTeam>(`${portalBase(access)}${id}/members/${member}/`, {}),
-  matches: (access: number, team: number, past = false) =>
+  matches: (access: TeamsOwner, team: number, past = false) =>
     api.get<MatchList & { can_manage: boolean }>(
       `${portalBase(access)}${team}/matches/${past ? '?vergangen=1' : ''}`,
     ),
-  createMatch: (access: number, team: number, data: MatchInput) =>
+  createMatch: (access: TeamsOwner, team: number, data: MatchInput) =>
     api.post<Match>(`${portalBase(access)}${team}/matches/`, data),
-  importMatches: (access: number, team: number, text: string) =>
+  importMatches: (access: TeamsOwner, team: number, text: string) =>
     api.post<{ created: number }>(`${portalBase(access)}${team}/matches/import/`, { text }),
-  match: (access: number, id: number) => api.get<Match>(`${portalBase(access)}matches/${id}/`),
-  updateMatch: (access: number, id: number, data: MatchInput) =>
+  match: (access: TeamsOwner, id: number) => api.get<Match>(`${portalBase(access)}matches/${id}/`),
+  updateMatch: (access: TeamsOwner, id: number, data: MatchInput) =>
     api.patch<Match>(`${portalBase(access)}matches/${id}/`, data),
-  removeMatch: (access: number, id: number) => api.del(`${portalBase(access)}matches/${id}/`),
-  reply: (access: number, id: number, data: ReplyInput) =>
+  removeMatch: (access: TeamsOwner, id: number) => api.del(`${portalBase(access)}matches/${id}/`),
+  reply: (access: TeamsOwner, id: number, data: ReplyInput) =>
     api.post<Match>(`${portalBase(access)}matches/${id}/reply/`, data),
-  setSquad: (access: number, id: number, squad: SquadInput) =>
+  setSquad: (access: TeamsOwner, id: number, squad: SquadInput) =>
     api.put<Match>(`${portalBase(access)}matches/${id}/squad/`, { squad }),
-  publishSquad: (access: number, id: number) =>
+  publishSquad: (access: TeamsOwner, id: number) =>
     api.post<Match>(`${portalBase(access)}matches/${id}/squad/publish/`, {}),
-  syncFeed: (access: number, team: number) =>
+  syncFeed: (access: TeamsOwner, team: number) =>
     api.post<FeedResult>(`${portalBase(access)}${team}/feed/`, {}),
-  setResult: (access: number, id: number, data: ResultInput) =>
+  setResult: (access: TeamsOwner, id: number, data: ResultInput) =>
     api.put<Match>(`${portalBase(access)}matches/${id}/result/`, data),
-  vote: (access: number, id: number, player: number | null) =>
+  vote: (access: TeamsOwner, id: number, player: number | null) =>
     api.post<Match>(`${portalBase(access)}matches/${id}/vote/`, { player: player ?? '' }),
-  stats: (access: number, team: number) =>
+  stats: (access: TeamsOwner, team: number) =>
     api.get<TeamStats>(`${portalBase(access)}${team}/stats/`),
-  polls: (access: number, team: number, all = false) =>
+  polls: (access: TeamsOwner, team: number, all = false) =>
     api.get<PollList & { can_manage: boolean }>(
       `${portalBase(access)}${team}/polls/${all ? '?alle=1' : ''}`,
     ),
-  createPoll: (access: number, team: number, data: PollInput) =>
+  createPoll: (access: TeamsOwner, team: number, data: PollInput) =>
     api.post<Poll>(`${portalBase(access)}${team}/polls/`, data),
-  poll: (access: number, id: number) => api.get<Poll>(`${portalBase(access)}polls/${id}/`),
-  updatePoll: (access: number, id: number, data: PollInput) =>
+  poll: (access: TeamsOwner, id: number) => api.get<Poll>(`${portalBase(access)}polls/${id}/`),
+  updatePoll: (access: TeamsOwner, id: number, data: PollInput) =>
     api.patch<Poll>(`${portalBase(access)}polls/${id}/`, data),
-  removePoll: (access: number, id: number) => api.del(`${portalBase(access)}polls/${id}/`),
-  answerPoll: (access: number, id: number, data: PollAnswersInput) =>
+  removePoll: (access: TeamsOwner, id: number) => api.del(`${portalBase(access)}polls/${id}/`),
+  answerPoll: (access: TeamsOwner, id: number, data: PollAnswersInput) =>
     api.post<Poll>(`${portalBase(access)}polls/${id}/answers/`, data),
-  remindPoll: (access: number, id: number) =>
+  remindPoll: (access: TeamsOwner, id: number) =>
     api.post<Poll>(`${portalBase(access)}polls/${id}/remind/`, {}),
-  matchFromPoll: (access: number, id: number, data: MatchInput & { option: number }) =>
+  matchFromPoll: (access: TeamsOwner, id: number, data: MatchInput & { option: number }) =>
     api.post<Match>(`${portalBase(access)}polls/${id}/match/`, data),
 }

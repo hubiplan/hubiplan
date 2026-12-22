@@ -11,6 +11,7 @@ import io
 import pytest
 from django.core.management import call_command
 
+from access.models import Employment
 from access.modules import MODULES, module_counts
 from billing.models import Invoice, WorkHourRule
 from competitions.models import Competition
@@ -57,6 +58,7 @@ PROBES = {
     "grants": lambda c: Grant.objects.filter(organization=c).count(),
     "billing": lambda c: Invoice.objects.filter(organization=c).count(),
     "portal": lambda c: PortalAccess.objects.filter(organization=c).count(),
+    "staff": lambda c: Employment.objects.filter(organization=c).count(),
 }
 # Anbindungen: Zugangsschlüssel für KI und fremde Programme legt der Demoverein bewusst nicht an
 OHNE_DEMODATEN = {"mcp", "api"}

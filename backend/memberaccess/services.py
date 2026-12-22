@@ -9,9 +9,8 @@ from __future__ import annotations
 import datetime
 from dataclasses import dataclass, field
 
-from django.db.models import Q
-
 from access.catalog import effective_for
+from access.models import RoleAssignment
 from access.modules import module_on
 from accounts.mfa_policy import gate
 from core.tenancy import tenant_context
@@ -26,7 +25,8 @@ from .models import PortalAccess
 class DepartmentContext:
     department: Department
     club: Organization
-    membership_id: int
+    # None: das Amt hängt an einer Beschäftigung (Mitarbeitende), nicht an einer Mitgliedschaft
+    membership_id: int | None
     permissions: set[str] = field(default_factory=set)
 
 
@@ -44,10 +44,9 @@ def _is_current(membership: Membership, on: datetime.date) -> bool:
     return membership.current_period(on) is not None
 
 
-def department_contexts(user) -> dict[int, DepartmentContext]:
-    """Abteilungen, in denen der Benutzer über eine Abteilungsrolle Rechte hat."""
-    result: dict[int, DepartmentContext] = {}
-    on = today()
+def _member_offices(user) -> list[tuple[Organization, int]]:
+    """Vereine, in denen das Konto über die eigene Mitgliedschaft Ämter haben kann."""
+    rows = []
     for access in accesses_of(user):
         # Ämter gehören dem Mitglied selbst: Ansprechpartner und Erziehungsberechtigte
         # erben sie nicht (Sicherheitsprüfung 26.11.2026, A-H05)
@@ -56,44 +55,78 @@ def department_contexts(user) -> dict[int, DepartmentContext]:
         club = access.organization
         if club.type != Organization.Type.CLUB or not club.department_access_enabled:
             continue
+        rows.append((club, access.membership_id))
+    return rows
+
+
+def _staff_offices(user, on: datetime.date) -> list[Organization]:
+    """Vereine, in denen das Konto aus einer Beschäftigung Rollen von Untereinheiten hat."""
+    if not user.is_authenticated:
+        return []
+    ids = (
+        RoleAssignment.all_objects.active(on)
+        .filter(user=user, employment__isnull=False, role__department__isnull=False)
+        .values("organization_id")
+    )
+    return list(
+        Organization.objects.filter(
+            pk__in=ids,
+            is_active=True,
+            type=Organization.Type.CLUB,
+            department_access_enabled=True,
+        )
+    )
+
+
+def _add_offices(result: dict[int, DepartmentContext], club, membership_id, holders) -> None:
+    """Rechte aus den Rollen ``holders`` eintragen, samt aller Untereinheiten darunter."""
+    found: dict[int, set[str]] = {}
+    for holder in holders:
+        perms = effective_for(holder.role.permissions, club, dept=True)
+        if not perms:
+            continue
+        dept = holder.role.department
+        ctx = result.setdefault(dept.pk, DepartmentContext(dept, club, membership_id, set()))
+        ctx.permissions |= perms
+        found[dept.pk] = ctx.permissions
+    if not found:
+        return
+    # Eine Rolle gilt auch für alle Untereinheiten darunter
+    tree = UnitTree.of(club.pk)
+    for dept_id, perms in found.items():
+        for sub_id in tree.subtree(dept_id)[1:]:
+            if not tree.nodes[sub_id].is_active:
+                continue
+            sub = result.get(sub_id)
+            if sub is None:
+                sub = result[sub_id] = DepartmentContext(
+                    Department.objects.get(pk=sub_id), club, membership_id, set()
+                )
+            sub.permissions |= perms
+
+
+def department_contexts(user) -> dict[int, DepartmentContext]:
+    """Abteilungen, in denen der Benutzer über eine Abteilungsrolle Rechte hat: als Mitglied
+    über den Mitgliederzugang oder als Mitarbeitende über eine Beschäftigung."""
+    result: dict[int, DepartmentContext] = {}
+    on = today()
+    # Von oben verwaltete Untereinheiten: ihre Rollen sind reine Ämter
+    usable = {"role__department__is_active": True, "role__department__self_managed": True}
+    for club, membership_id in _member_offices(user):
         with tenant_context(club.pk, user.pk):
-            membership = Membership.objects.filter(pk=access.membership_id).first()
+            membership = Membership.objects.filter(pk=membership_id).first()
             if membership is None or not _is_current(membership, on):
                 continue
-            holders = (
-                DepartmentRoleHolder.objects.filter(
-                    membership=membership,
-                    valid_from__lte=on,
-                    role__department__is_active=True,
-                    # Von oben verwaltete Untereinheiten: ihre Rollen sind reine Ämter
-                    role__department__self_managed=True,
-                )
-                .filter(Q(valid_until__isnull=True) | Q(valid_until__gte=on))
-                .select_related("role__department")
+            holders = DepartmentRoleHolder.objects.active(on).filter(
+                membership=membership, **usable
             )
-            for holder in holders:
-                perms = effective_for(holder.role.permissions, club, dept=True)
-                if not perms:
-                    continue
-                dept = holder.role.department
-                ctx = result.setdefault(
-                    dept.pk, DepartmentContext(dept, club, membership.pk, set())
-                )
-                ctx.permissions |= perms
-            # Eine Rolle gilt auch für alle Untereinheiten darunter
-            tree = UnitTree.of(club.pk)
-            for dept_id, ctx in list(result.items()):
-                if ctx.club.pk != club.pk:
-                    continue
-                for sub_id in tree.subtree(dept_id)[1:]:
-                    if not tree.nodes[sub_id].is_active:
-                        continue
-                    sub = result.get(sub_id)
-                    if sub is None:
-                        sub = result[sub_id] = DepartmentContext(
-                            Department.objects.get(pk=sub_id), club, membership.pk, set()
-                        )
-                    sub.permissions |= ctx.permissions
+            _add_offices(result, club, membership.pk, holders.select_related("role__department"))
+    for club in _staff_offices(user, on):
+        with tenant_context(club.pk, user.pk):
+            holders = RoleAssignment.all_objects.active(on).filter(
+                organization=club, user=user, employment__isnull=False, **usable
+            )
+            _add_offices(result, club, None, holders.select_related("role__department"))
     # Pflicht-2FA: Rollenverwaltung ruht nach der Übergangsfrist ohne zweiten Faktor
 
     for ctx in result.values():

@@ -36,6 +36,8 @@ export interface TrainingSession {
   cancelled?: boolean
   /** Leitung als Mitglieder (Grundlage der Übungsleiterstunden) */
   leaders?: { membership: number; name: string }[]
+  /** Leitung durch Mitarbeitende ohne Mitgliedschaft */
+  staff_leaders?: { employment: number; name: string }[]
   version: number
 }
 
@@ -84,6 +86,14 @@ export interface TrainingOptions {
   shooting_enabled: boolean
   disciplines: Discipline[]
   events: EventSuggestion[]
+  /** Mitarbeitende, die ein Training leiten können (leer ohne Modul) */
+  staff?: StaffChoice[]
+}
+
+export interface StaffChoice {
+  employment: number
+  name: string
+  activity: string
 }
 
 export interface SessionDraft {
@@ -103,6 +113,7 @@ export interface SessionDraft {
   event?: number | null
   cancelled?: boolean
   leaders?: number[]
+  staff_leaders?: number[]
   version?: number
 }
 
@@ -131,9 +142,12 @@ export interface TrainingGroup {
 
 export interface GroupDetail extends TrainingGroup {
   members: { membership: number; name: string; role: 'member' | 'leader' }[]
+  /** Mitarbeitende als Übungsleitung */
+  staff_leaders?: (StaffChoice & { active: boolean })[]
   can_edit: boolean
   /** wer aufgenommen werden kann (nur mit Bearbeitungsrecht) */
   candidates?: { membership: number; name: string }[]
+  staff_candidates?: StaffChoice[]
   /** nach „Termine erzeugen“: so viele neu angelegt */
   created?: number
 }
@@ -155,7 +169,15 @@ export interface GroupDraft {
 export interface LeaderHours {
   start: string
   end: string
-  people: { membership: number; name: string; sessions: number; hours: number; amount: string }[]
+  people: {
+    /** leer bei Mitarbeitenden */
+    membership: number | null
+    employment?: number | null
+    name: string
+    sessions: number
+    hours: number
+    amount: string
+  }[]
   total_hours: number
   total_amount: string
   /** Übungsleiterfreibetrag des Jahres je Person (Richtwert) */
@@ -354,6 +376,8 @@ export const trainingApi = {
   removeGroup: (base: string, id: number) => api.del(`${base}groups/${id}/`),
   setGroupMember: (base: string, id: number, membership: number, role: '' | 'member' | 'leader') =>
     api.post<GroupDetail>(`${base}groups/${id}/members/`, { membership, role }),
+  setGroupStaff: (base: string, id: number, employment: number, role: '' | 'leader') =>
+    api.post<GroupDetail>(`${base}groups/${id}/members/`, { employment, role }),
   generate: (base: string, id: number, from: string, to: string) =>
     api.post<GroupDetail>(`${base}groups/${id}/sessions/`, { from, to }),
   leaderHours: (base: string, von?: string, bis?: string) =>
@@ -378,6 +402,24 @@ export const shootingApi = {
       'GET',
       `/api/orgs/${orgId}/members/${memberId}/shooting-log/pdf/${query({ von, bis, waffe })}`,
     ),
+}
+
+/** Trainings zum Leiten (`…/training/manage/`, Mitglied oder Mitarbeitende) */
+export interface LedTrainings {
+  sessions: TrainingSession[]
+  groups: {
+    id: number
+    name: string
+    department_name: string
+    weekday: number
+    starts_at: string
+    ends_at: string
+    location: string
+    next_date: string | null
+  }[]
+  kinds: { value: SessionKind; label: string }[]
+  shooting_enabled: boolean
+  disciplines: Discipline[]
 }
 
 export const portalTrainingApi = {

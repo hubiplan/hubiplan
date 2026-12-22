@@ -25,7 +25,14 @@ from members.models import Membership, today
 
 from . import extras as ex
 from .course import OPEN_END_DAYS
-from .models import Participant, PriceOption, PriceStep, Registration, RegistrationSetup
+from .models import (
+    CourseLeader,
+    Participant,
+    PriceOption,
+    PriceStep,
+    Registration,
+    RegistrationSetup,
+)
 
 ZERO = Decimal("0.00")
 MODULE = "registrations"
@@ -1221,6 +1228,7 @@ def forget_membership(membership: Membership) -> None:
     """Daten eines Mitglieds gelöscht: Anmeldungen bleiben gezählt, ohne Person."""
     Registration.objects.filter(membership=membership).update(membership=None)
     Participant.objects.filter(membership=membership).update(membership=None)
+    CourseLeader.objects.filter(membership=membership).delete()
 
 
 GUEST_KEEP_DAYS = 183

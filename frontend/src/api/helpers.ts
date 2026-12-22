@@ -8,6 +8,8 @@ export type PlanStatus = 'draft' | 'published' | 'closed'
 export interface Assignment {
   id: number
   membership: number | null
+  /** Mitarbeitende ohne Mitgliedschaft */
+  employment?: number | null
   name: string
   external: boolean
   origin: 'self' | 'assigned' | 'unit'
@@ -113,6 +115,13 @@ export const helperApi = {
   events: (base: string) => api.get<PlanEvent[]>(`${base}events/`),
   members: (base: string, term: string) =>
     api.get<PickedMember[]>(`${base}members/?suche=${encodeURIComponent(term)}`),
+  /** Mitarbeitende zum Einteilen (Modul Mitarbeitende) */
+  staff: (base: string, term: string) =>
+    api
+      .get<{ staff: { employment: number; name: string; activity: string }[] }>(
+        `${base}members/?suche=${encodeURIComponent(term)}&mitarbeitende=1`,
+      )
+      .then((r) => r.staff),
   addDuty: (base: string, plan: number, data: object) =>
     api.post<Duty>(`${base}${plan}/duties/`, data),
   updateDuty: (base: string, id: number, data: object) =>

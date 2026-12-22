@@ -38,6 +38,7 @@ NICHT = {
     "exchange.ExportJob": "Auftrag der alten Instanz",
     "exchange.ImportJob": "Auftrag der alten Instanz",
     "outbox.OutgoingMail": "Postausgang der alten Instanz",
+    "access.Employment": "Beschäftigungen hängen an Konten; Mitarbeitende am Ziel neu aufnehmen",
     "memberaccess.PortalAccess": (
         "Zugänge hängen an Konten; Mitglieder werden am Ziel neu eingeladen"
     ),

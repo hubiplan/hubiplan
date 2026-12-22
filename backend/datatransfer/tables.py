@@ -267,6 +267,7 @@ MODULE_MODELS = (
     "helpers.ShiftAssignment",
     # Anmeldungen nach Terminen und Rechnungen (eine Anmeldung verweist auf ihre Rechnung)
     "registrations.RegistrationSetup",
+    "registrations.CourseLeader",
     "registrations.PriceOption",
     "registrations.PriceStep",
     "registrations.AddOn",
@@ -601,6 +602,8 @@ DROP_IF_MISSING = {
     "training.shootingentry": "membership",
     "training.groupmember": "membership",
     "training.sessionleader": "membership",
+    "teams.teammember": "membership",
+    "registrations.courseleader": "membership",
     "events.eventresponse": "membership",
     # Empfänger in anderen Vereinen (Rundschreiben des Dachverbands) kommen nicht mit
     "circulars.circularrecipient": "club",
@@ -745,6 +748,17 @@ SKIP = {
     "recorded_by",
     "created_at",
     "updated_at",
+    # Beschäftigungen hängen an Konten und kommen nicht mit (docs/mitarbeitende.md)
+    "employment",
+}
+
+# Leitungen durch Mitarbeitende: Ohne Beschäftigung am Ziel fällt die Zeile weg. Schichten
+# (helpers.shiftassignment) bleiben mit dem Namen, wie bei Externen.
+STAFF_ROWS = {
+    "training.groupmember",
+    "training.sessionleader",
+    "teams.teammember",
+    "registrations.courseleader",
 }
 
 # Ziele von Fremdschlüsseln, die aus dem übrigen Export kommen
@@ -1243,6 +1257,8 @@ def dump_rows(model, org, packer, department=None) -> list[dict]:
     rows = []
     fields = row_fields(model)
     qs = model.objects.filter(organization=org)
+    if label(model) in STAFF_ROWS:
+        qs = qs.filter(membership__isnull=False)
     if model._meta.app_label == "materials":
         from materials.exports import rows as material_rows
 

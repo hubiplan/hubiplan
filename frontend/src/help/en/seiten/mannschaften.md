@@ -41,6 +41,9 @@ Coaches, assistant coaches and team managers also maintain their team's squad th
 “My area › Teams”, without needing a right in the administration. Players see their team, the
 training times and the names in the squad there.
 
+With the Staff module the search also shows employees without a membership. They can be coach,
+assistant coach or team manager, but not player, and find the team under What I lead.
+
 ## Matches
 
 Under **Matches** you find the team's upcoming and played matches. With **New match** you enter

@@ -450,6 +450,16 @@ MODULES: tuple[Module, ...] = (
         org_types=("club",),
     ),
     Module(
+        "staff",
+        gettext_noop("Mitarbeitende"),
+        "connections",
+        gettext_noop(
+            "Hauptamtliche, Minijobber, Honorarkräfte und Beauftragte ohne Mitgliedschaft mit "
+            "eigenem Konto und genau festgelegten Rechten"
+        ),
+        org_types=("federation", "club"),
+    ),
+    Module(
         "mcp",
         gettext_noop("KI-Assistenten"),
         "connections",

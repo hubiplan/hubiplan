@@ -15,3 +15,7 @@ class TrainingConfig(AppConfig):
 
         auskunft.register()
         loeschung.register()
+        # Leitung durch Mitarbeitende: Vorschau und Aufräumen beim Ende einer Beschäftigung
+        from . import leading
+
+        leading.register_leads()

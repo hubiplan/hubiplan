@@ -441,7 +441,9 @@ def set_squad(match: Match, user, rows) -> None:
     (``nominated``/``reserve``), ``starting``, ``number``, ``position``."""
     if not isinstance(rows, list) or len(rows) > 60:
         raise ValidationError({"squad": _("Ungültige Aufstellung.")})
-    kader = set(match.team.members.values_list("membership_id", flat=True))
+    kader = set(
+        match.team.members.filter(membership__isnull=False).values_list("membership_id", flat=True)
+    )
     wanted: dict[int, MatchSquad] = {}
     for row in rows:
         if not isinstance(row, dict):
@@ -540,7 +542,12 @@ def match_data(
         "score_mode": results.mode(match.team),
         "vote": votes.vote_data(match, membership_id),
     }
-    kader = list(match.team.members.select_related("membership__person").order_by("pk"))
+    # Antworten und Aufstellung gibt es nur für Mitglieder, nicht für Mitarbeitende als Trainer
+    kader = list(
+        match.team.members.filter(membership__isnull=False)
+        .select_related("membership__person")
+        .order_by("pk")
+    )
     replies = {r.membership_id: r for r in match.replies.all()}
     if membership_id is not None:
         mine = replies.get(membership_id)

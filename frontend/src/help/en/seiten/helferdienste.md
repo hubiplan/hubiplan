@@ -63,6 +63,10 @@ deadline, only the administration can cancel a shift.
 If a role of a unit (such as the platoon leadership) has the right, it plans its own
 duties and only assigns members of that unit.
 
+## Staff
+
+With the Staff module you can also choose **Staff** without a membership when assigning. They see their duties under What I lead and receive the reminder by email.
+
 ## Quotas
 
 In a club roster, **Quota** on a shift gives part of the places to a unit, for example

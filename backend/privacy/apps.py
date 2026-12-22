@@ -13,3 +13,7 @@ class PrivacyConfig(AppConfig):
         open_tasks.register()
         # Bestätigte Verpflichtung auf Vertraulichkeit gehört zur Auskunft über das Konto
         auskunft.register()
+        # Einstellungen › Mitarbeitende zeigt, wer die Verpflichtung bestätigt hat
+        from . import vertraulichkeit
+
+        vertraulichkeit.register()

@@ -151,6 +151,13 @@ export function baseSettingsItems(active: OrgSummary): SettingsItem[] {
     ...(!platform && !unit && (can(PERM.rolesView) || can(PERM.loginsView))
       ? [{ to: '/einstellungen/konten', label: t('Konten'), section: access }]
       : []),
+    // Mitarbeitende ohne Mitgliedschaft (Modul „staff“, docs/mitarbeitende.md)
+    ...(!platform &&
+    !unit &&
+    active.modules.includes('staff') &&
+    (can(PERM.rolesView) || can(PERM.rolesEdit))
+      ? [{ to: '/einstellungen/mitarbeitende', label: t('Mitarbeitende'), section: access }]
+      : []),
     ...(clubLike && can(PERM.peeringEdit)
       ? [{ to: '/einstellungen/verbund', label: t('Verbund'), section: access }]
       : []),

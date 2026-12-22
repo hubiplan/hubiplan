@@ -7,7 +7,7 @@ from django.db.models import Q
 from members import auskunft
 from members.auskunft import Anfrage, dump
 
-from .models import Registration
+from .models import CourseLeader, Registration
 
 
 def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
@@ -55,6 +55,15 @@ def teil(anfrage: Anfrage) -> dict[str, str | bytes]:
             .distinct()
             .select_related("setup__event", "invoice")
             .prefetch_related("participants")
+        ]
+    )
+    # Kurse, die das Mitglied leitet (Mitarbeitende: Teil „beschaeftigung“ am Konto)
+    files["kursleitungen.json"] = dump(
+        [
+            {"kurs": c.setup.event.title, "beginn": c.setup.event.starts_at}
+            for c in CourseLeader.objects.filter(membership=membership).select_related(
+                "setup__event"
+            )
         ]
     )
 

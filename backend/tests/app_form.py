@@ -223,6 +223,7 @@ VERWALTUNG_LISTEN = (
     "billing/invoices/?page=1",
     "billing/settings/",
     "billing/partners/",
+    "staff/",
     "competitions/",
     "admission/?status=offen",
     "bookings/?start={von}",
@@ -402,6 +403,38 @@ def untereinheit() -> list[tuple[str, str, object]]:
     return out
 
 
+def leitung(club) -> list[tuple[str, str, object]]:
+    """„Meine Leitung“ einer Honorarkraft ohne Mitgliedschaft (``/api/leading/…``)."""
+    from tests.vorrat.app_devices import app, pair, pairing_code
+
+    from . import app_pruefmitglied
+
+    petra = app_pruefmitglied.fuelle_leitung(club)
+    browser = Client()
+    browser.force_login(petra.user)
+    gekoppelt = pair(pairing_code(browser))
+    assert gekoppelt.status_code == 201, gekoppelt.content
+    out: list[tuple[str, str, object]] = []
+    hole = _holer(out, app(gekoppelt.json()["token"]))
+
+    hole("/api/app/v1/me/", "/api/app/v1/me/")
+    basis, muster = f"/api/leading/{petra.pk}/", "/api/leading/<beschaeftigung>/"
+    trainings = hole(muster + "training/manage/", basis + "training/manage/")
+    for t in trainings["sessions"][:JE_LISTE]:
+        hole(muster + "training/manage/<id>/", f"{basis}training/manage/{t['id']}/")
+    kurse = hole(muster + "courses/", basis + "courses/")
+    for k in kurse["courses"][:JE_LISTE]:
+        hole(muster + "courses/<id>/", f"{basis}courses/{k['event']}/")
+    teams = hole(muster + "teams/", basis + "teams/")
+    for team in teams["teams"][:1]:
+        spiele = hole(muster + "teams/<id>/matches/", f"{basis}teams/{team['id']}/matches/")
+        for spiel in spiele["matches"][:1]:
+            hole(muster + "teams/matches/<id>/", f"{basis}teams/matches/{spiel['id']}/")
+        hole(muster + "teams/<id>/polls/", f"{basis}teams/{team['id']}/polls/")
+    hole(muster + "helpers/", basis + "helpers/")
+    return out
+
+
 def alle_abrufe() -> list[tuple[str, str, str, object]]:
     beispiele = zugaenge()
     out = [
@@ -410,6 +443,8 @@ def alle_abrufe() -> list[tuple[str, str, str, object]]:
         for name, pfad, antwort in abrufe(access, client)
     ]
     club = beispiele[0][1].organization
+    # Vor der Verwaltung: legt die Honorarkraft an, die der Vorstand unter „Mitarbeitende“ sieht
+    geleitet = leitung(club)
     out += [
         (
             "demoverein-vorstand",
@@ -427,6 +462,15 @@ def alle_abrufe() -> list[tuple[str, str, str, object]]:
             antwort,
         )
         for name, pfad, antwort in untereinheit()
+    ]
+    out += [
+        (
+            "demoverein-leitung",
+            name,
+            re.sub(r"/leading/\d+/", "/leading/<beschaeftigung>/", pfad),
+            antwort,
+        )
+        for name, pfad, antwort in geleitet
     ]
     return out
 

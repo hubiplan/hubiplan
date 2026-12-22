@@ -106,7 +106,7 @@ Whoever submits it first receives an email with a confirmation link that is vali
 
 A course is a registration for a recurring event, for example “Yoga, Tuesdays 6 pm, ten times”: create the event as a series with an end and set up the registration as for a single event, with price, places, waiting list and, if you like, public registration for non-members. One registration covers all course days, with one invoice. Form, confirmation and calendar file list all course days; cancelled events of the series do not count.
 
-With **Course attendance** you tick off for each course day who was there; next to each name you see on how many course days the person attended. As soon as attendance is kept, **Certificates of attendance (PDF)** only covers people who attended at least once, and the certificate states the number of course days. Guests' details are anonymised only six months after the last course day.
+With **Course attendance** you tick off for each course day who was there; next to each name you see on how many course days the person attended. At the top you enter the **Course leaders**: members or staff then keep the attendance themselves under What I lead, without a role in the administration and without seeing prices or contact details. As soon as attendance is kept, **Certificates of attendance (PDF)** only covers people who attended at least once, and the certificate states the number of course days. Guests' details are anonymised only six months after the last course day.
 
 ## Registration on the club website
 

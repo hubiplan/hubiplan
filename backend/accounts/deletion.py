@@ -25,7 +25,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
 
-from access.models import RoleAssignment
+from access.models import Employment, RoleAssignment
 from core.change_context import suppress
 from core.i18n import date_text, language_of, user_language
 from core.tenancy import rls_bypass
@@ -42,13 +42,23 @@ def _active_roles(on: datetime.date | None = None):
 
     on = on or timezone.localdate()
     # Laufende und künftige Ämter: Wer ab nächstem Monat Kassenwart wird, braucht das Konto
-    return RoleAssignment.objects.filter(
-        user__isnull=False, valid_until__isnull=True
-    ) | RoleAssignment.objects.filter(user__isnull=False, valid_until__gte=on)
+    # Alle Rollen am Konto, auch die von Untereinheiten aus einer Beschäftigung
+    return RoleAssignment.all_objects.filter(user__isnull=False).filter(
+        Q(valid_until__isnull=True) | Q(valid_until__gte=on)
+    )
+
+
+def _active_employments(on: datetime.date | None = None):
+    """Laufende und künftige Beschäftigungen, auch ohne Rolle (etwa nur als Trainer)."""
+    on = on or timezone.localdate()
+    return Employment.objects.filter(user__isnull=False).filter(
+        Q(valid_until__isnull=True) | Q(valid_until__gte=on)
+    )
 
 
 def with_access():
-    """Konten mit Zugang: Superuser, Mitgliederzugang oder laufende bzw. künftige Rolle."""
+    """Konten mit Zugang: Superuser, Mitgliederzugang oder laufende bzw. künftige Rolle oder
+    Beschäftigung."""
     from . import member_access
     from .models import User
 
@@ -60,6 +70,7 @@ def with_access():
         | Q(is_staff=True)
         | member
         | Q(pk__in=_active_roles().values("user_id"))
+        | Q(pk__in=_active_employments().values("user_id"))
     )
 
 
@@ -73,7 +84,8 @@ def blockers(user) -> list[str]:
         names = sorted(
             {
                 a.organization.name
-                for a in _active_roles().filter(user=user).select_related("organization")
+                for rows in (_active_roles(), _active_employments())
+                for a in rows.filter(user=user).select_related("organization")
             }
         )
     return names

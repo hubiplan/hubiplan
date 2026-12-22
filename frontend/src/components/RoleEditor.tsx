@@ -10,7 +10,7 @@ import type { Level, RoleField, RoleLike, RoleValues } from './roles.ts'
 import { Why } from '../learning/Aids.tsx'
 import { confirmDialog } from './dialog.ts'
 import { useForm } from './forms.ts'
-import { Alert, Checkbox, Field } from './ui.tsx'
+import { Alert, Checkbox, Field, SelectField } from './ui.tsx'
 import { SortHint } from './Sortable.tsx'
 import { useSortable } from './useSortable.tsx'
 import { t } from '../i18n/index.ts'
@@ -348,6 +348,7 @@ export function RoleForm({
   const form = useForm<RoleValues>({
     name: role?.name ?? '',
     description: role?.description ?? '',
+    kind: role?.kind ?? 'office',
     is_board: role?.is_board ?? true,
     represents: role?.represents ?? false,
     on_letterhead: role?.on_letterhead ?? false,
@@ -361,7 +362,10 @@ export function RoleForm({
         : []),
   })
   const { values: v } = form
-  const has = (f: RoleField) => fields.includes(f)
+  // Tätigkeiten (Mitarbeitende) sind nie Vorstand, Vertretung, Briefbogen oder Ämterchronik
+  const activity = fields.includes('kind') && v.kind === 'activity'
+  const officeOnly: RoleField[] = ['is_board', 'represents', 'on_letterhead', 'in_chronicle']
+  const has = (f: RoleField) => fields.includes(f) && !(activity && officeOnly.includes(f))
   const web = hasWebsite && has('on_website')
 
   function toggle(code: string, on: boolean) {
@@ -441,6 +445,23 @@ export function RoleForm({
             />
           )}
         </div>
+        {has('kind') && (
+          <SelectField
+            label={t('Art')}
+            value={v.kind}
+            hint={
+              v.kind === 'activity'
+                ? t(
+                    'Tätigkeit: für Mitarbeitende ohne Mitgliedschaft; nie Vorstand, Impressum, Briefbogen oder Ämterchronik.',
+                  )
+                : undefined
+            }
+            onChange={(e) => form.set('kind', e.target.value as RoleValues['kind'])}
+          >
+            <option value="office">{t('Amt')}</option>
+            <option value="activity">{t('Tätigkeit (Mitarbeitende)')}</option>
+          </SelectField>
+        )}
         {has('is_board') && (
           <Checkbox
             label={t('Vorstandsrolle (kann Kontakt der Organisation sein)')}

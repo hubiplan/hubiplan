@@ -1,4 +1,5 @@
-"""Wer die App verbinden darf: Zugang zum Mitgliederbereich oder etwas zu verwalten.
+"""Wer die App verbinden darf: Zugang zum Mitgliederbereich, etwas zu verwalten oder eine
+laufende Beschäftigung (Leitung eigener Gruppen).
 
 Konten mit Rolle, aber ohne Mitgliederbereich (z. B. Kassierer in einer Einheit, die nur das
 Kassenbuch nutzt, oder ein Geschäftsführer ohne Mitgliedschaft) verbinden die App für die
@@ -9,6 +10,7 @@ from __future__ import annotations
 
 from django.utils.translation import gettext_noop
 
+from access.leads import employments_of
 from core.tenancy import user_view
 from memberaccess import services as portal_services
 
@@ -31,6 +33,11 @@ def manages_in_app(user) -> bool:
         return bool(admin_units(user)) or bool(admin_departments(user))
 
 
+def works_in_app(user) -> bool:
+    """Mitarbeitende mit laufender Beschäftigung, auch ohne Rolle (nur Leitung)."""
+    return bool(user is not None and user.is_active and employments_of(user))
+
+
 def may_connect(user) -> bool:
 
-    return bool(portal_services.portal_accesses(user)) or manages_in_app(user)
+    return bool(portal_services.portal_accesses(user)) or manages_in_app(user) or works_in_app(user)

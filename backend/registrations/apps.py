@@ -21,3 +21,7 @@ class RegistrationsConfig(AppConfig):
         from .services import on_invoice_paid
 
         billing_services.register_on_paid("registrations", on_invoice_paid)
+        # Leitung durch Mitarbeitende: Vorschau und Aufräumen beim Ende einer Beschäftigung
+        from . import leading
+
+        leading.register_leads()

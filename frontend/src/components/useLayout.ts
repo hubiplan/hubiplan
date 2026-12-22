@@ -38,6 +38,7 @@ export function useLayout() {
     orgs,
     departments,
     portal,
+    leading,
     active,
     activeKey,
     activeDept,
@@ -340,7 +341,7 @@ export function useLayout() {
   }))
   const portalInPicker = portal.filter((p) => activeKey === `p:${p.id}`)
 
-  const ws = { dept: activeDept, portal: activePortal }
+  const ws = { dept: activeDept, portal: activePortal, leading: leading.length > 0 }
   // Menüpunkte mit ruhenden Rechten bleiben sichtbar und tragen „ruht“ (UI-/UX-Audit 17.12. S4)
   const visible = modules.filter((m) => moduleShown(m, active, ws))
   const pausedIds = new Set(visible.filter((m) => modulePaused(m, active, ws)).map((m) => m.id))
@@ -478,6 +479,7 @@ export function useLayout() {
     ? memberAreas(
         activePortal,
         visible.some((m) => m.id === 'dokumente'),
+        ws.leading,
       )
     : null
   const memberCurrent = memberNav ? currentMemberArea(memberNav, pathname) : null

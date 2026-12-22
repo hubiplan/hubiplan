@@ -124,6 +124,11 @@ const PortalPage = lazyPage(
   'PortalPage',
   '/mein-bereich',
 )
+const LeadingPage = lazyPage(
+  () => import('./pages/leading/LeadingPage.tsx'),
+  'LeadingPage',
+  '/leitung',
+)
 const OutboxPage = lazyPage(() => import('./pages/settings/OutboxPage.tsx'), 'OutboxPage')
 const PeeringPage = lazyPage(() => import('./pages/settings/PeeringPage.tsx'), 'PeeringPage')
 const NextcloudPage = lazyPage(() => import('./pages/settings/NextcloudPage.tsx'), 'NextcloudPage')
@@ -371,6 +376,7 @@ const OrganizationDocumentsPage = lazyPage(
 )
 const RolesPage = lazyPage(() => import('./pages/settings/RolesPage.tsx'), 'RolesPage')
 const AccountsPage = lazyPage(() => import('./pages/settings/AccountsPage.tsx'), 'AccountsPage')
+const StaffPage = lazyPage(() => import('./pages/settings/StaffPage.tsx'), 'StaffPage')
 const SettingsLayout = lazyPage(
   () => import('./pages/settings/SettingsLayout.tsx'),
   'SettingsLayout',
@@ -682,6 +688,14 @@ export default function App() {
               </NoLearningAids>
             }
           />
+          <Route
+            path="leitung"
+            element={
+              <NoLearningAids>
+                <LeadingPage />
+              </NoLearningAids>
+            }
+          />
           <Route path="mein-konto" element={<AccountPage />} />
           <Route path="mein-konto/benachrichtigungen" element={<AccountNotificationsPage />} />
           <Route path="mein-konto/anmeldung" element={<AccountLoginPage />} />
@@ -824,6 +838,14 @@ export default function App() {
               element={
                 <RequireOrg permission={[PERM.rolesView, PERM.loginsView]}>
                   <AccountsPage />
+                </RequireOrg>
+              }
+            />
+            <Route
+              path="mitarbeitende"
+              element={
+                <RequireOrg permission={[PERM.rolesView, PERM.rolesEdit]} module="staff">
+                  <StaffPage />
                 </RequireOrg>
               }
             />

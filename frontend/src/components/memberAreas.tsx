@@ -34,7 +34,7 @@ const icon = (d: string) => (
 )
 
 /** Bereiche der Sicht „Mein Verein“ für den Zugang eines Mitglieds; leere Bereiche fehlen. */
-export function memberAreas(entry: PortalEntry, documents: boolean): MemberArea[] {
+export function memberAreas(entry: PortalEntry, documents: boolean, leading = false): MemberArea[] {
   const sections = portalNav(entry)
   const areas: MemberArea[] = [
     {
@@ -61,6 +61,7 @@ export function memberAreas(entry: PortalEntry, documents: boolean): MemberArea[
       icon: icon('M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8M4.5 21c.4-4 3.6-6.5 7.5-6.5s7.1 2.5 7.5 6.5'),
       links: [
         ...sections.filter((s) => !NEWS.includes(s.to)),
+        ...(leading ? [{ to: '/leitung', label: t('Meine Leitung') }] : []),
         ...(documents ? [{ to: '/dokumente', label: t('Dokumente') }] : []),
       ],
     },

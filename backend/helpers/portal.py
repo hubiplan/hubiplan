@@ -18,6 +18,7 @@ from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.leads import staff_access
 from access.modules import module_on
 from circulars.recipients import club_base
 from core.tenancy import scope_of, set_rls, user_view
@@ -109,35 +110,13 @@ def plan_data(plan: HelperPlan, membership_id: int, now) -> dict:
     }
 
 
-def mine_data(membership_id: int, org) -> list[dict]:
-    rows = (
-        ShiftAssignment.objects.filter(
-            organization=org,
-            membership_id=membership_id,
-            status=ShiftAssignment.Status.ACTIVE,
-            shift__ends_at__gte=timezone.now() - datetime.timedelta(days=1),
-        )
-        .select_related("shift__duty__plan")
-        .order_by("shift__starts_at")
-    )
-    return [
-        {
-            "id": a.pk,
-            "plan": a.shift.duty.plan.title,
-            "duty": a.shift.duty.name,
-            "location": a.shift.duty.location,
-            "starts_at": a.shift.starts_at,
-            "ends_at": a.shift.ends_at,
-        }
-        for a in rows
-        if a.shift.duty.plan.status != HelperPlan.Status.DRAFT
-    ]
-
-
 class Base(APIView):
+    def find_access(self, request, kwargs):
+        return portal_access(request.user, kwargs["access_id"])
+
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
-        self.access = portal_access(request.user, kwargs["access_id"])
+        self.access = self.find_access(request, kwargs)
         self.org = self.access.organization
 
     def finalize_response(self, request, response, *args, **kwargs):
@@ -153,7 +132,7 @@ class ListView(Base):
         return Response(
             {
                 "plans": [plan_data(p, member, now) for p in visible_plans(self.access)],
-                "mine": mine_data(member, self.org),
+                "mine": services.mine_data(self.access, self.org),
             }
         )
 
@@ -236,6 +215,16 @@ def _ics_text(value: str) -> str:
     return value.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
 
+class StaffShiftsView(Base):
+    """Eigene Schichten von Mitarbeitenden (``/api/leading/<Beschäftigung>/helpers/``)."""
+
+    def find_access(self, request, kwargs):
+        return staff_access(request.user, kwargs["employment_id"], "helpers")
+
+    def get(self, request, **kwargs):
+        return Response({"mine": services.mine_data(self.access, self.org)})
+
+
 class CalendarView(Base):
     """Eigene Dienste als Kalenderdatei (iCalendar)."""
 
@@ -247,7 +236,7 @@ class CalendarView(Base):
             "PRODID:-//HUBIplan//Helferdienste//DE",
             "CALSCALE:GREGORIAN",
         ]
-        for row in mine_data(self.access.membership_id, self.org):
+        for row in services.mine_data(self.access, self.org):
             start = row["starts_at"].astimezone(datetime.UTC).strftime("%Y%m%dT%H%M%SZ")
             end = row["ends_at"].astimezone(datetime.UTC).strftime("%Y%m%dT%H%M%SZ")
             lines += [

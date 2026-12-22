@@ -940,7 +940,12 @@ class ContactView(_Public):
         if not site.site.block_on("contact"):
             raise Http404
         response = self.respond(
-            {"recipients": site.recipients(), "challenge": formschutz.challenge(site.site)}, site
+            {
+                "recipients": site.recipients(),
+                "office": site.office(),
+                "challenge": formschutz.challenge(site.site),
+            },
+            site,
         )
         response["Cache-Control"] = "private, no-store"
         return response

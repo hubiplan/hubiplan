@@ -22,7 +22,7 @@ FILE_VIEW = re.compile(
     r"(Pdf|Ics|Download|Attachment|ErrorFile|Letters|ResponseExport|CardPhoto|Receipt|Version)View$"
 )
 WRITE_METHODS = {"POST", "PUT", "PATCH"}
-SCOPE_PARAMS = {"org_id", "dept_id", "access_id"}
+SCOPE_PARAMS = {"org_id", "dept_id", "access_id", "employment_id"}
 
 
 class AutoSchema(BaseAutoSchema):

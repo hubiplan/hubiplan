@@ -25,6 +25,7 @@ import { DocumentsPage } from './DocumentsPage.tsx'
 import { SocialPage } from './SocialPage.tsx'
 import { NewsPage } from './NewsPage.tsx'
 import { HeldCard } from './HeldCard.tsx'
+import { OfficeSettings } from './OfficeSettings.tsx'
 import { DomainsCard } from './DomainsCard.tsx'
 import { useWebsiteAdmin, type WebsiteAdminProps } from './useWebsiteAdmin.tsx'
 import { WebsiteStructure } from './WebsiteStructure.tsx'
@@ -381,6 +382,7 @@ export function WebsiteAdmin(props: WebsiteAdminProps) {
           onChange={(e) => set('contact_limit_per_hour', Number(e.target.value))}
         />,
       )}
+      {settings(t('Geschäftsstelle'), <OfficeSettings value={v} errors={errors} onChange={set} />)}
       {data.can_manage && <HeldCard />}
     </>
   )

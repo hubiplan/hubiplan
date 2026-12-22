@@ -109,11 +109,28 @@ export function portalKann(entry: PortalEntry | null | undefined, name: string):
   return !!entry?.kann?.includes(name)
 }
 
+/** „Meine Leitung“: was das Konto als Mitarbeitende oder als Mitglied selbst leitet */
+export type LeadingArea = 'training' | 'courses' | 'teams' | 'helpers'
+
+export interface LeadingEntry {
+  kind: 'staff' | 'member'
+  /** Beschäftigung oder Mitgliederzugang */
+  id: number
+  org_id: number
+  org_name: string
+  activity: string
+  /** Anfang aller Adressen dieser Leitung */
+  base: string
+  areas: LeadingArea[]
+}
+
 export interface Contexts {
   /** Anmeldung aus der App */
   app?: boolean
   departments: DeptSummary[]
   portal: PortalEntry[]
+  /** fehlt bei älteren Servern */
+  leading?: LeadingEntry[]
 }
 
 export interface AccessInfo {

@@ -41,7 +41,7 @@ from organizations.models import Department, DepartmentRole, Organization, Socia
 from organizations.serializers import effective_contact
 from organizations.tree import UnitTree, subtree_ids
 
-from . import content, services
+from . import content, office, services
 from .content_models import GALLERY_INTERVAL, TIMELINE_SLUG, WebsiteImage, WebsiteText
 from .models import PublicationConsent, Website, header_ids
 
@@ -1789,11 +1789,33 @@ class SiteView:
 
         return effective_contact(self.org).get("email") or ""
 
+    def office(self) -> dict | None:
+        """Geschäftsstelle für die Kontaktseite oder ``None`` (``office.py``)."""
+        if not office.shown(self.site):
+            return None
+        name_format = self.site.name_format_for("board")
+        return {
+            "name": office.name(),
+            "email": self.site.office_email or None,
+            "phone": self.site.office_phone.strip() or None,
+            "hours": self.site.office_hours.strip() or None,
+            "recipient": office.RECIPIENT if self.site.office_email else None,
+            "people": [
+                {
+                    "name": format_name(e.first_name, e.last_name, name_format),
+                    "activity": e.activity,
+                }
+                for e in office.staff(self.site, self.today)
+            ],
+        }
+
     def recipients(self) -> list[dict]:
         """Wählbare Empfänger im Kontaktformular."""
         result = []
         if self.general_email():
             result.append({"id": "allgemein", "name": f"{self.org.name} (allgemein)"})
+        if office.email(self.site):
+            result.append({"id": office.RECIPIENT, "name": office.name()})
         # Mehrere Rollen derselben Person(en) erscheinen als ein Empfänger
         found: list[tuple[str, tuple, str, str]] = []
         for role in self.own_roles().filter(on_website=True):
@@ -1829,6 +1851,9 @@ class SiteView:
         if rid == "allgemein":
             email = self.general_email()
             return (f"{self.org.name}", [email]) if email else None
+        if rid == office.RECIPIENT:
+            email = office.email(self.site)
+            return (office.name(), [email]) if email else None
         for role in self.own_roles().filter(on_website=True):
             if hmac.compare_digest(self.token("role", role.pk), rid):
                 emails = self.recipient_emails("role", role)

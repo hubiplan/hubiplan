@@ -2,10 +2,10 @@
  "sitzung": {
   "antworten": [
    {
-    "expires_in": 43190
+    "expires_in": 43199
    },
    {
-    "expires_in": 43190
+    "expires_in": 43199
    }
   ],
   "quelle": "../../api/session.ts",

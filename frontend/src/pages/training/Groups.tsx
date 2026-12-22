@@ -22,18 +22,7 @@ import {
 import { formatEuro } from '../../i18n/format.ts'
 import { t } from '../../i18n/index.ts'
 import { LeaderPayout } from './LeaderPayout.tsx'
-
-function weekdayLabel(day: number) {
-  return [
-    t('Montag'),
-    t('Dienstag'),
-    t('Mittwoch'),
-    t('Donnerstag'),
-    t('Freitag'),
-    t('Samstag'),
-    t('Sonntag'),
-  ][day]
-}
+import { weekdayLabel } from './weekday.ts'
 
 function isoDate(d: Date) {
   const pad = (n: number) => String(n).padStart(2, '0')
@@ -400,6 +389,12 @@ function GroupView({
   }
   const inGroup = new Set(group.members.map((m) => m.membership))
   const free = (group.candidates ?? []).filter((c) => !inGroup.has(c.membership))
+  const staff = group.staff_leaders ?? []
+  const freeStaff = (group.staff_candidates ?? []).filter(
+    (c) => !staff.some((s) => s.employment === c.employment),
+  )
+  // Auswahl „m<Mitglied>“ oder „e<Beschäftigung>“; Mitarbeitende leiten nur
+  const staffPicked = pick.startsWith('e')
   const leaders = group.members.filter((m) => m.role === 'leader')
   const members = group.members.filter((m) => m.role === 'member')
   return (
@@ -441,9 +436,34 @@ function GroupView({
         rows={leaders}
         canEdit={group.can_edit}
         busy={busy}
-        empty={t('Noch keine Übungsleiter.')}
+        empty={staff.length ? '' : t('Noch keine Übungsleiter.')}
         onRemove={(m) => void run(() => trainingApi.setGroupMember(base, group.id, m, ''))}
       />
+      {staff.length > 0 && (
+        <ul className="plain-list">
+          {staff.map((s) => (
+            <li key={s.employment}>
+              {s.name}
+              <span className="muted small">
+                {' '}
+                · {s.active ? s.activity || t('Mitarbeitende') : t('Beschäftigung beendet')}
+              </span>{' '}
+              {group.can_edit && (
+                <button
+                  type="button"
+                  className="button button-ghost"
+                  disabled={busy}
+                  onClick={() =>
+                    void run(() => trainingApi.setGroupStaff(base, group.id, s.employment, ''))
+                  }
+                >
+                  {t('Austragen')}
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
       <h3>{t('Teilnehmer: {n}', { n: members.length })}</h3>
       <MemberList
         rows={members}
@@ -458,21 +478,40 @@ function GroupView({
           onSubmit={(e) => {
             e.preventDefault()
             if (!pick) return
-            void run(() => trainingApi.setGroupMember(base, group.id, Number(pick), role))
+            const id = Number(pick.slice(1))
+            void run(() =>
+              staffPicked
+                ? trainingApi.setGroupStaff(base, group.id, id, 'leader')
+                : trainingApi.setGroupMember(base, group.id, id, role),
+            )
             setPick('')
           }}
         >
-          <SelectField label={t('Mitglied')} value={pick} onChange={(e) => setPick(e.target.value)}>
+          <SelectField
+            label={freeStaff.length ? t('Person') : t('Mitglied')}
+            value={pick}
+            onChange={(e) => setPick(e.target.value)}
+          >
             <option value="">{t('Bitte wählen')}</option>
             {free.map((c) => (
-              <option key={c.membership} value={c.membership}>
+              <option key={c.membership} value={`m${c.membership}`}>
                 {c.name}
               </option>
             ))}
+            {freeStaff.length > 0 && (
+              <optgroup label={t('Mitarbeitende')}>
+                {freeStaff.map((c) => (
+                  <option key={c.employment} value={`e${c.employment}`}>
+                    {[c.name, c.activity].filter(Boolean).join(', ')}
+                  </option>
+                ))}
+              </optgroup>
+            )}
           </SelectField>
           <SelectField
             label={t('als')}
-            value={role}
+            value={staffPicked ? 'leader' : role}
+            disabled={staffPicked}
             onChange={(e) => setRole(e.target.value as 'member' | 'leader')}
           >
             <option value="member">{t('Teilnehmer')}</option>
@@ -530,6 +569,7 @@ function MemberList({
   empty: string
   onRemove: (membership: number) => void
 }) {
+  if (rows.length === 0 && !empty) return null
   if (rows.length === 0) return <p className="muted small">{empty}</p>
   return (
     <ul className="plain-list">
@@ -662,8 +702,11 @@ export function LeaderHoursView({ base, payoutOrg }: { base: string; payoutOrg?:
               </thead>
               <tbody>
                 {sort.rows.map((r) => (
-                  <tr key={r.membership}>
-                    <td>{r.name}</td>
+                  <tr key={r.membership ?? `e${r.employment}`}>
+                    <td>
+                      {r.name}
+                      {r.employment && <span className="muted small"> · {t('Mitarbeitende')}</span>}
+                    </td>
                     <td className="num">{r.sessions}</td>
                     <td className="num">{r.hours.toLocaleString()}</td>
                     <td className="num">{formatEuro(Number(r.amount))}</td>

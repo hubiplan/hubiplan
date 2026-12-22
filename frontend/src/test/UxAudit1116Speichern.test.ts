@@ -11,6 +11,7 @@ const WITH_BUTTON: Record<string, string> = {
   // Rechte und Zugang
   'components/RoleEditor.tsx': 'Rollen und Rechte',
   'pages/settings/RolesPage.tsx': 'Rollen und Rechte',
+  'pages/settings/StaffPage.tsx': 'Beschäftigung mit Konto und Rechten',
   'pages/settings/ClientCard.tsx': 'Zugang: wer sich anmelden darf, Dienstkonto, Sperren',
   'pages/settings/ApiAccessPage.tsx':
     'API-Zugang: Bereiche und Ablauf gälten für das fremde Programm schon beim Ankreuzen',
