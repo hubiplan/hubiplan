@@ -32,6 +32,7 @@ function emptyInput(): EmploymentInput {
     valid_from: todayIso(),
     valid_until: null,
     roles: [],
+    website_consent: false,
   }
 }
 
@@ -269,6 +270,7 @@ function EmploymentForm({
           roles: employment.roles
             .filter((r) => r.valid_until === null || r.valid_until >= today)
             .map((r) => r.id),
+          website_consent: employment.website_consent,
         }
       : emptyInput(),
   )
@@ -403,6 +405,20 @@ function EmploymentForm({
           onChange={(e) => form.set('valid_until', e.target.value || null)}
         />
       </div>
+      <Checkbox
+        label={t('Name und Tätigkeit auf der Webseite nennen (Einwilligung liegt vor)')}
+        hint={
+          employment?.website_consent_on && v.website_consent
+            ? t('Eingetragen am {date}. Erscheint bei der Geschäftsstelle auf der Kontaktseite.', {
+                date: formatDate(employment.website_consent_on),
+              })
+            : t(
+                'Erscheint bei der Geschäftsstelle auf der Kontaktseite, nur während der Beschäftigung.',
+              )
+        }
+        checked={v.website_consent}
+        onChange={(on) => form.set('website_consent', on)}
+      />
       <fieldset className="stack-sm">
         <legend>{t('Tätigkeitsrollen')}</legend>
         <p className="muted small">

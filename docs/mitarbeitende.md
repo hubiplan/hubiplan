@@ -65,6 +65,15 @@ Rechte frei anpassen.
 - Datenübernahme in eine andere Instanz: Beschäftigungen werden nicht übernommen, weil sie an
   Konten hängen; Mitarbeitende am Ziel neu aufnehmen. Ihre Leitungen fehlen dort ebenso.
 
+## Vereinswebseite
+
+Webseite › Kontaktformular › Geschäftsstelle (`Website.office_*`, `website/office.py`): Funktionsadresse,
+Telefon und Öffnungszeiten stehen auf der Kontaktseite, das Formular kann an die Funktionsadresse
+schicken (Empfänger `geschaeftsstelle`). Name und Tätigkeit einer Person erscheinen nur mit
+eingetragener Einwilligung (`Employment.website_consent_on`), eingeschaltetem Modul und während der
+Beschäftigung. Der erzeugte Datenschutztext nennt sie dann. Öffentlich: Feld `office` in
+`GET /api/public/site/v1/<Schlüssel>/contact/`.
+
 ## Schnittstelle
 
 | Pfad | Zweck |
@@ -87,5 +96,5 @@ sehen dort ihre Trainings und Kurse, Mannschaften und Dienste weiter unter „Me
 1. Beschäftigung, Tätigkeitsrollen, Seite Mitarbeitende (umgesetzt).
 2. Rollen von Untereinheiten an Beschäftigungen (umgesetzt).
 3. Leitung von Gruppen, Trainings, Mannschaften, Helferschichten und Kursen (umgesetzt).
-4. Apps (Android und iOS).
-5. Vereinswebseite: Geschäftsstelle als Kontakt.
+4. Apps (Android und iOS): „Meine Leitung“ und Mitarbeitende zum Nachsehen (umgesetzt).
+5. Vereinswebseite: Geschäftsstelle als Kontakt (umgesetzt).

@@ -66,6 +66,11 @@ export interface WebsiteSettings {
   /** Sprache der festen Texte auf der Webseite (de, en); Vereinsdaten bleiben, wie sie sind */
   language?: string
   contact_limit_per_hour: number
+  /** Geschäftsstelle auf der Kontaktseite: Funktionsadresse, Telefon, Zeiten */
+  office_on: boolean
+  office_email: string
+  office_phone: string
+  office_hours: string
   /** Hinweisleiste oben auf allen Seiten (G6); leer = keine */
   notice_text?: string
   /** Ziel der Hinweisleiste wie bei Knöpfen; {} = keins */

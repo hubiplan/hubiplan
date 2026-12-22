@@ -482,6 +482,24 @@ class Website(models.Model):
     contact_limit_per_hour = models.PositiveSmallIntegerField(
         "höchstens Formularmails je Stunde", default=20
     )
+    # Geschäftsstelle auf der Seite „Kontakt“ (docs/mitarbeitende.md): Funktionsadresse und
+    # Zeiten; Namen nur aus Beschäftigungen mit eingetragener Einwilligung (office.py)
+    office_on = models.BooleanField(
+        "Geschäftsstelle auf der Kontaktseite zeigen", default=False, db_default=False
+    )
+    office_email = models.EmailField(
+        "E-Mail-Adresse der Geschäftsstelle", blank=True, default="", db_default=""
+    )
+    office_phone = models.CharField(
+        "Telefon der Geschäftsstelle", max_length=40, blank=True, default="", db_default=""
+    )
+    office_hours = models.TextField(
+        "Öffnungszeiten der Geschäftsstelle",
+        max_length=500,
+        blank=True,
+        default="",
+        db_default="",
+    )
     # Datenschutzhinweise der Webseite (eigener Text, getrennt von denen für Mitglieder)
     privacy_mode = models.CharField(
         "Datenschutzhinweise der Webseite",

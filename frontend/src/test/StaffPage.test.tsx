@@ -27,6 +27,8 @@ const employment = (id: number, name: string, extra = {}) => ({
   ended: false,
   reduced: false,
   person: null,
+  website_consent: false,
+  website_consent_on: null,
   roles: [],
   has_mfa: false,
   awaiting_password: false,
@@ -108,6 +110,7 @@ describe('Einstellungen › Mitarbeitende', () => {
     expect(await screen.findByRole('checkbox', { name: 'Geschäftsstelle' })).toBeChecked()
     const units = screen.getByRole('group', { name: 'Rollen in Untereinheiten' })
     await userEvent.click(within(units).getByRole('checkbox', { name: 'Betreuung (Jugend)' }))
+    await userEvent.click(screen.getByLabelText(/Name und Tätigkeit auf der Webseite nennen/))
     await userEvent.click(screen.getByRole('button', { name: 'Speichern' }))
     await waitFor(() => expect(created).toHaveLength(1))
     expect(created[0]).toMatchObject({
@@ -116,6 +119,7 @@ describe('Einstellungen › Mitarbeitende', () => {
       email: 'p@example.org',
       activity: 'Büro',
       roles: [9, 5],
+      website_consent: true,
     })
     expect(
       await screen.findByText('Gespeichert. Die Einladung zum Konto ist unterwegs.'),

@@ -12378,5 +12378,16 @@
   "Diese Leitungen enden mit: {leads}.": "These leading roles end as well: {leads}.",
   "Mitarbeitende ohne Mitgliedschaft leiten nur. Wähle dafür bei „als“ eine andere Rolle.": "Staff without a membership only lead. Choose another role under “as”.",
   "Mitarbeitende als Leitung": "Staff as leaders",
-  "Mitarbeitende hinzufügen": "Add staff"
+  "Mitarbeitende hinzufügen": "Add staff",
+  "Geschäftsstelle": "Office",
+  "Geschäftsstelle auf der Kontaktseite zeigen": "Show the office on the contact page",
+  "E-Mail-Adresse der Geschäftsstelle": "Office email address",
+  "Funktionsadresse; sie steht öffentlich auf der Webseite. Das Kontaktformular kann direkt dorthin schicken.": "Shared address; it is shown publicly on the website. The contact form can send directly to it.",
+  "Telefon der Geschäftsstelle": "Office phone",
+  "Öffnungszeiten": "Opening hours",
+  "Eine Zeile je Tag, zum Beispiel „Montag 9 bis 12 Uhr“.": "One line per day, for example “Monday 9 am to 12 noon”.",
+  "Namen erscheinen nur, wenn bei der Person unter Einstellungen › Mitarbeitende die Einwilligung für die Webseite eingetragen ist.": "Names only appear if consent for the website is recorded for that person under Settings › Staff.",
+  "Name und Tätigkeit auf der Webseite nennen (Einwilligung liegt vor)": "Show name and job on the website (consent given)",
+  "Eingetragen am {date}. Erscheint bei der Geschäftsstelle auf der Kontaktseite.": "Recorded on {date}. Appears with the office on the contact page.",
+  "Erscheint bei der Geschäftsstelle auf der Kontaktseite, nur während der Beschäftigung.": "Appears with the office on the contact page, only during employment."
 }

@@ -609,6 +609,18 @@ export const gruppen: (ModuleGroup[])[] = [
     },
     {
      "default": false,
+     "description": "Hauptamtliche, Minijobber, Honorarkräfte und Beauftragte ohne Mitgliedschaft mit eigenem Konto und genau festgelegten Rechten",
+     "id": "staff",
+     "label": "Mitarbeitende",
+     "org_types": [
+      "federation",
+      "club"
+     ],
+     "requires": [],
+     "requires_any": []
+    },
+    {
+     "default": false,
      "description": "KI-Assistenten mit HUBIplan verbinden, die Webseite als Entwurf bearbeiten (nur mit dem Zusatzrecht und Zwei-Faktor-Anmeldung)",
      "id": "mcp",
      "label": "KI-Assistenten",
@@ -658,7 +670,7 @@ export const verein: (OrgModules)[] = [
        {
         "id": "admission",
         "label": "Online-Aufnahmeantrag",
-        "on": false
+        "on": true
        },
        {
         "id": "photo_approval",
@@ -1324,6 +1336,17 @@ export const verein: (OrgModules)[] = [
       "requires": [
        "members"
       ],
+      "requires_any": []
+     },
+     {
+      "description": "Hauptamtliche, Minijobber, Honorarkräfte und Beauftragte ohne Mitgliedschaft mit eigenem Konto und genau festgelegten Rechten",
+      "enabled": true,
+      "extras": [],
+      "id": "staff",
+      "label": "Mitarbeitende",
+      "needed_by": [],
+      "released": true,
+      "requires": [],
       "requires_any": []
      },
      {

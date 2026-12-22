@@ -109,6 +109,29 @@ def grunddaten(website: Website) -> None:
         )
 
 
+def geschaeftsstelle(website: Website) -> None:
+    """Geschäftsstelle auf der Kontaktseite, eine Mitarbeiterin mit Einwilligung."""
+    from access.models import Employment
+
+    club = website.organization
+    club.enabled_modules = [*club.enabled_modules, "staff"]
+    club.save()
+    website.office_on = True
+    website.office_email = "geschaeftsstelle@example.org"
+    website.office_phone = "02131 123456"
+    website.office_hours = "Montag 9 bis 12 Uhr\nDonnerstag 16 bis 18 Uhr"
+    website.save()
+    heute = timezone.localdate()
+    Employment.objects.create(
+        organization=club,
+        first_name="Petra",
+        last_name="Beispiel",
+        activity="Leitung der Geschäftsstelle",
+        valid_from=heute,
+        website_consent_on=heute,
+    )
+
+
 def personen(website: Website) -> None:
     """Alle Mitglieder mit Einwilligungen, Foto und Kontaktdaten: So liefern Vorstand,
     Würden und Listen jedes Personenfeld."""
@@ -1019,6 +1042,7 @@ def menue(website: Website) -> None:
 def fuelle(website: Website) -> Website:
     grunddaten(website)
     personen(website)
+    geschaeftsstelle(website)
     einheiten(website)
     wuerden(website)
     termine(website)

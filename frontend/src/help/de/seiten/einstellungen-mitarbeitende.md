@@ -32,6 +32,8 @@ Leitung ohne Rolle: Wer nur eine Gruppe, eine Mannschaft oder einen Kurs leitet,
 
 Pflichten: Wer eine Beschäftigung hat, muss die Zwei-Faktor-Anmeldung einrichten und sich bei der ersten Anmeldung auf Vertraulichkeit verpflichten. Die Tabelle zeigt beides. Bei der Art „extern beauftragt“ braucht ihr zusätzlich einen Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).
 
+Auf der Webseite: Hat die Person eingewilligt, hake „Name und Tätigkeit auf der Webseite nennen (Einwilligung liegt vor)“ an. Dann steht sie bei der Geschäftsstelle auf der Kontaktseite, wenn ihr diese unter [Webseite › Kontaktformular](/webseite/kontakt) zeigt. Ohne Haken bleibt sie dort ungenannt.
+
 Beenden: Öffne die Beschäftigung und klicke auf „Beschäftigung beenden“. Vorher siehst du, welche Rollen und Leitungen damit enden. Künftige Helferschichten werden wieder frei. Rollen, die die Person aus einer Mitgliedschaft hat, bleiben. Ein Jahr nach dem Ende entfernt HUBIplan Telefon und Kontoangaben; es bleiben nur Name, Tätigkeit und Zeitraum.
 
 Die Mitarbeitenden stehen im Datenschutzkonzept als eigene Verarbeitung und in der Datenauskunft der Person.

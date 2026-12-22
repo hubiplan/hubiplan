@@ -6,9 +6,9 @@ import type { SessionInfo } from '../../api/session.ts'
 
 export const sitzung: (SessionInfo)[] = [
  {
-  "expires_in": 43190
+  "expires_in": 43199
  },
  {
-  "expires_in": 43190
+  "expires_in": 43199
  }
 ]

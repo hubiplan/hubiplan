@@ -31,11 +31,11 @@ export const alben: (GalleryListing)[] = [
   "albums": [
    {
     "children_order": "date_desc",
-    "cover": 1,
-    "cover_url": "/api/orgs/314/website/images/1/file/?v=0&size=small",
-    "date": "2026-12-14",
+    "cover": 80,
+    "cover_url": "/api/orgs/5893/website/images/80/file/?v=0&size=small",
+    "date": "2026-12-22",
     "description": "",
-    "id": 1,
+    "id": 22,
     "image_count": 2,
     "image_order": "taken",
     "parent": null,
@@ -44,7 +44,7 @@ export const alben: (GalleryListing)[] = [
     "show_captions": true,
     "slug": "schuetzenfest",
     "title": "Schützenfest",
-    "updated_at": "2026-12-14T09:37:16.660990Z",
+    "updated_at": "2026-12-22T13:08:23.163545Z",
     "version": 2
    },
    {
@@ -53,16 +53,16 @@ export const alben: (GalleryListing)[] = [
     "cover_url": null,
     "date": null,
     "description": "",
-    "id": 2,
+    "id": 23,
     "image_count": 0,
     "image_order": "taken",
-    "parent": 1,
+    "parent": 22,
     "position": 1,
     "published": false,
     "show_captions": true,
     "slug": "umzug",
     "title": "Umzug",
-    "updated_at": "2026-12-14T09:37:16.698939Z",
+    "updated_at": "2026-12-22T13:08:23.206134Z",
     "version": 1
    }
   ],
@@ -112,10 +112,10 @@ export const alben: (GalleryListing)[] = [
 export const album: (GalleryAlbum)[] = [
  {
   "children_order": "date_desc",
-  "cover": 1,
-  "date": "2026-12-14",
+  "cover": 80,
+  "date": "2026-12-22",
   "description": "",
-  "id": 1,
+  "id": 22,
   "image_count": 2,
   "image_order": "taken",
   "images": [
@@ -129,15 +129,15 @@ export const album: (GalleryAlbum)[] = [
     "department_name": null,
     "file_name": "foto.jpg",
     "height": 800,
-    "id": 1,
-    "key": "bNXN31aaeJl2rbBI",
-    "markdown": "![Schützenfest 1](bild:bNXN31aaeJl2rbBI)",
-    "original_url": "/api/orgs/314/website/images/1/file/?v=0&size=original",
-    "small_url": "/api/orgs/314/website/images/1/file/?v=0&size=small",
+    "id": 80,
+    "key": "W2Dr7Rr5z0GbOzR-",
+    "markdown": "![Schützenfest 1](bild:W2Dr7Rr5z0GbOzR-)",
+    "original_url": "/api/orgs/5893/website/images/80/file/?v=0&size=original",
+    "small_url": "/api/orgs/5893/website/images/80/file/?v=0&size=small",
     "taken_at": null,
-    "updated_at": "2026-12-14T09:37:16.482084Z",
-    "uploaded_at": "2026-12-14T09:37:16.482025Z",
-    "url": "/api/orgs/314/website/images/1/file/?v=0",
+    "updated_at": "2026-12-22T13:08:22.733132Z",
+    "uploaded_at": "2026-12-22T13:08:22.733122Z",
+    "url": "/api/orgs/5893/website/images/80/file/?v=0",
     "version": 0,
     "width": 600
    },
@@ -151,15 +151,15 @@ export const album: (GalleryAlbum)[] = [
     "department_name": null,
     "file_name": "foto.jpg",
     "height": 800,
-    "id": 2,
-    "key": "MCkhYZU11rVZyzPx",
-    "markdown": "![Schützenfest 2](bild:MCkhYZU11rVZyzPx)",
-    "original_url": "/api/orgs/314/website/images/2/file/?v=0&size=original",
-    "small_url": "/api/orgs/314/website/images/2/file/?v=0&size=small",
+    "id": 81,
+    "key": "1b8TZWYoftNTWY72",
+    "markdown": "![Schützenfest 2](bild:1b8TZWYoftNTWY72)",
+    "original_url": "/api/orgs/5893/website/images/81/file/?v=0&size=original",
+    "small_url": "/api/orgs/5893/website/images/81/file/?v=0&size=small",
     "taken_at": null,
-    "updated_at": "2026-12-14T09:37:16.541376Z",
-    "uploaded_at": "2026-12-14T09:37:16.541361Z",
-    "url": "/api/orgs/314/website/images/2/file/?v=0",
+    "updated_at": "2026-12-22T13:08:22.786900Z",
+    "uploaded_at": "2026-12-22T13:08:22.786889Z",
+    "url": "/api/orgs/5893/website/images/81/file/?v=0",
     "version": 0,
     "width": 600
    }
@@ -170,7 +170,7 @@ export const album: (GalleryAlbum)[] = [
   "show_captions": true,
   "slug": "schuetzenfest",
   "title": "Schützenfest",
-  "updated_at": "2026-12-14T09:37:16.660990Z",
+  "updated_at": "2026-12-22T13:08:23.163545Z",
   "version": 2
  },
  {
@@ -178,17 +178,17 @@ export const album: (GalleryAlbum)[] = [
   "cover": null,
   "date": null,
   "description": "",
-  "id": 2,
+  "id": 23,
   "image_count": 0,
   "image_order": "taken",
   "images": [],
-  "parent": 1,
+  "parent": 22,
   "position": 1,
   "published": false,
   "show_captions": true,
   "slug": "umzug",
   "title": "Umzug",
-  "updated_at": "2026-12-14T09:37:16.698939Z",
+  "updated_at": "2026-12-22T13:08:23.206134Z",
   "version": 1
  }
 ]
@@ -204,18 +204,18 @@ export const bild: (WebsiteImageDetail)[] = [
   "department_name": null,
   "file_name": "foto.jpg",
   "height": 800,
-  "id": 2,
-  "key": "MCkhYZU11rVZyzPx",
-  "markdown": "![Schützenfest 2](bild:MCkhYZU11rVZyzPx)",
-  "original_url": "/api/orgs/314/website/images/2/file/?v=0&size=original",
-  "small_url": "/api/orgs/314/website/images/2/file/?v=0&size=small",
+  "id": 81,
+  "key": "1b8TZWYoftNTWY72",
+  "markdown": "![Schützenfest 2](bild:1b8TZWYoftNTWY72)",
+  "original_url": "/api/orgs/5893/website/images/81/file/?v=0&size=original",
+  "small_url": "/api/orgs/5893/website/images/81/file/?v=0&size=small",
   "taken_at": null,
-  "updated_at": "2026-12-14T09:37:16.541376Z",
-  "uploaded_at": "2026-12-14T09:37:16.541361Z",
-  "url": "/api/orgs/314/website/images/2/file/?v=0",
+  "updated_at": "2026-12-22T13:08:22.786900Z",
+  "uploaded_at": "2026-12-22T13:08:22.786889Z",
+  "url": "/api/orgs/5893/website/images/81/file/?v=0",
   "usage": [
    {
-    "album": 1,
+    "album": 22,
     "label": "Galerie: Schützenfest",
     "places": [
      "Bild im Album"
@@ -249,15 +249,15 @@ export const bilder: (WebsiteImage[])[] = [
    "department_name": null,
    "file_name": "foto.jpg",
    "height": 800,
-   "id": 2,
-   "key": "MCkhYZU11rVZyzPx",
-   "markdown": "![Schützenfest 2](bild:MCkhYZU11rVZyzPx)",
-   "original_url": "/api/orgs/314/website/images/2/file/?v=0&size=original",
-   "small_url": "/api/orgs/314/website/images/2/file/?v=0&size=small",
+   "id": 81,
+   "key": "1b8TZWYoftNTWY72",
+   "markdown": "![Schützenfest 2](bild:1b8TZWYoftNTWY72)",
+   "original_url": "/api/orgs/5893/website/images/81/file/?v=0&size=original",
+   "small_url": "/api/orgs/5893/website/images/81/file/?v=0&size=small",
    "taken_at": null,
-   "updated_at": "2026-12-14T09:37:16.541376Z",
-   "uploaded_at": "2026-12-14T09:37:16.541361Z",
-   "url": "/api/orgs/314/website/images/2/file/?v=0",
+   "updated_at": "2026-12-22T13:08:22.786900Z",
+   "uploaded_at": "2026-12-22T13:08:22.786889Z",
+   "url": "/api/orgs/5893/website/images/81/file/?v=0",
    "used": true,
    "version": 0,
    "width": 600
@@ -272,15 +272,15 @@ export const bilder: (WebsiteImage[])[] = [
    "department_name": null,
    "file_name": "foto.jpg",
    "height": 800,
-   "id": 1,
-   "key": "bNXN31aaeJl2rbBI",
-   "markdown": "![Schützenfest 1](bild:bNXN31aaeJl2rbBI)",
-   "original_url": "/api/orgs/314/website/images/1/file/?v=0&size=original",
-   "small_url": "/api/orgs/314/website/images/1/file/?v=0&size=small",
+   "id": 80,
+   "key": "W2Dr7Rr5z0GbOzR-",
+   "markdown": "![Schützenfest 1](bild:W2Dr7Rr5z0GbOzR-)",
+   "original_url": "/api/orgs/5893/website/images/80/file/?v=0&size=original",
+   "small_url": "/api/orgs/5893/website/images/80/file/?v=0&size=small",
    "taken_at": null,
-   "updated_at": "2026-12-14T09:37:16.482084Z",
-   "uploaded_at": "2026-12-14T09:37:16.482025Z",
-   "url": "/api/orgs/314/website/images/1/file/?v=0",
+   "updated_at": "2026-12-22T13:08:22.733132Z",
+   "uploaded_at": "2026-12-22T13:08:22.733122Z",
+   "url": "/api/orgs/5893/website/images/80/file/?v=0",
    "used": true,
    "version": 0,
    "width": 600
@@ -303,7 +303,7 @@ export const chronik: (ChronicleState)[] = [
    "has_changes": true,
    "has_timeline": true,
    "hide_after_event": false,
-   "id": 16,
+   "id": 99,
    "image": null,
    "image_data": null,
    "is_published": false,
@@ -329,7 +329,7 @@ export const chronik: (ChronicleState)[] = [
    "timeline": [],
    "timeline_newest_first": false,
    "title": "Chronik",
-   "updated_at": "2026-12-14T09:37:17.474593Z",
+   "updated_at": "2026-12-22T13:08:23.972408Z",
    "version": 1
   },
   "website": true
@@ -354,14 +354,14 @@ export const einwilligungen: (ConsentList)[] = [
      {
       "ended_at": null,
       "ended_source": "",
-      "since": "2026-12-14",
+      "since": "2026-12-22",
       "source": "Vorstand"
      }
     ],
     "kind": "objection",
     "label": "Name mit Funktion",
     "published": false,
-    "since": "2026-12-14",
+    "since": "2026-12-22",
     "source": "board"
    },
    {
@@ -371,20 +371,20 @@ export const einwilligungen: (ConsentList)[] = [
      {
       "ended_at": null,
       "ended_source": "",
-      "since": "2026-12-14",
+      "since": "2026-12-22",
       "source": "Vorstand"
      },
      {
-      "ended_at": "2026-12-14",
+      "ended_at": "2026-12-22",
       "ended_source": "Vorstand",
-      "since": "2026-11-14",
+      "since": "2026-11-22",
       "source": "Papierformular"
      }
     ],
     "kind": "consent",
     "label": "Foto",
     "published": true,
-    "since": "2026-12-14",
+    "since": "2026-12-22",
     "source": "board"
    },
    {
@@ -486,114 +486,114 @@ export const neuigkeiten: (NewsList)[] = [
   "posts": [
    {
     "body": "Ein schöner Tag.",
-    "date": "2026-12-14",
+    "date": "2026-12-22",
     "department": null,
     "department_name": null,
     "has_changes": false,
-    "id": 1,
+    "id": 7,
     "images": [
-     1
+     80
     ],
     "is_published": true,
-    "published_at": "2026-12-14T09:37:16.770930Z",
+    "published_at": "2026-12-22T13:08:23.270315Z",
     "slug": "sommerfest",
     "title": "Sommerfest",
-    "updated_at": "2026-12-14T09:37:16.771129Z",
+    "updated_at": "2026-12-22T13:08:23.270458Z",
     "version": 2,
     "videos": []
    }
   ],
   "units": [
    {
-    "id": 327,
+    "id": 5906,
     "name": "Artilleriekorps"
    },
    {
-    "id": 328,
+    "id": 5907,
     "name": "Batterie Donnerhall"
    },
    {
-    "id": 329,
+    "id": 5908,
     "name": "Batterie Pulverdampf"
    },
    {
-    "id": 315,
+    "id": 5894,
     "name": "Grenadierkorps"
    },
    {
-    "id": 316,
+    "id": 5895,
     "name": "Grenadierzug Eichenlaub"
    },
    {
-    "id": 318,
+    "id": 5897,
     "name": "Grenadierzug Frohsinn"
    },
    {
-    "id": 317,
+    "id": 5896,
     "name": "Grenadierzug Treue Kameraden"
    },
    {
-    "id": 341,
+    "id": 5916,
     "name": "Jugendgruppe"
    },
    {
-    "id": 319,
+    "id": 5898,
     "name": "Jägerkorps"
    },
    {
-    "id": 323,
+    "id": 5902,
     "name": "Jägerzug Edelweiß"
    },
    {
-    "id": 320,
+    "id": 5899,
     "name": "Jägerzug Grünröcke"
    },
    {
-    "id": 322,
+    "id": 5901,
     "name": "Jägerzug Hörnerklang"
    },
    {
-    "id": 321,
+    "id": 5900,
     "name": "Jägerzug Waldeslust"
    },
    {
-    "id": 330,
+    "id": 5909,
     "name": "Reiterkorps"
    },
    {
-    "id": 332,
+    "id": 5911,
     "name": "Reiterzug Hufeisen"
    },
    {
-    "id": 331,
+    "id": 5910,
     "name": "Reiterzug Steigbügel"
    },
    {
-    "id": 333,
+    "id": 5912,
     "name": "Scheibenschützen"
    },
    {
-    "id": 324,
+    "id": 5903,
     "name": "Schützenlust"
    },
    {
-    "id": 336,
+    "id": 5915,
     "name": "Tambourkorps Musterstadt"
    },
    {
-    "id": 325,
+    "id": 5904,
     "name": "Zug Fröhliche Runde"
    },
    {
-    "id": 326,
+    "id": 5905,
     "name": "Zug Gut Schuss"
    },
    {
-    "id": 334,
+    "id": 5913,
     "name": "Zug Ins Schwarze"
    },
    {
-    "id": 335,
+    "id": 5914,
     "name": "Zug Zehner"
    }
   ]
@@ -605,32 +605,32 @@ export const social_beitraege: (SocialPost[])[] = [
   {
    "comment_count": null,
    "comments": [],
-   "feed": 9,
-   "id": 21,
+   "feed": 53,
+   "id": 134,
    "images": [
     {
      "alt_text": "Erfundenes Beispielbild",
      "height": 900,
-     "id": 21,
+     "id": 134,
      "is_video": false,
-     "small_url": "/api/orgs/314/website/social/images/21/file/?size=small",
-     "url": "/api/orgs/314/website/social/images/21/file/",
+     "small_url": "/api/orgs/5893/website/social/images/134/file/?size=small",
+     "url": "/api/orgs/5893/website/social/images/134/file/",
      "width": 1200
     },
     {
      "alt_text": "Erfundenes Beispielbild",
      "height": 900,
-     "id": 22,
+     "id": 135,
      "is_video": false,
-     "small_url": "/api/orgs/314/website/social/images/22/file/?size=small",
-     "url": "/api/orgs/314/website/social/images/22/file/",
+     "small_url": "/api/orgs/5893/website/social/images/135/file/?size=small",
+     "url": "/api/orgs/5893/website/social/images/135/file/",
      "width": 1200
     }
    ],
    "like_count": null,
    "media_type": "album",
    "permalink": "",
-   "published_at": "2026-12-13T09:37:00.102574Z",
+   "published_at": "2026-12-21T13:08:04.546630Z",
    "state": "visible",
    "state_label": "sichtbar",
    "text": "Was für ein Schützenfest! Danke an alle, die dabei waren."
@@ -638,23 +638,23 @@ export const social_beitraege: (SocialPost[])[] = [
   {
    "comment_count": null,
    "comments": [],
-   "feed": 9,
-   "id": 22,
+   "feed": 53,
+   "id": 135,
    "images": [
     {
      "alt_text": "Erfundenes Beispielbild",
      "height": 900,
-     "id": 23,
+     "id": 136,
      "is_video": false,
-     "small_url": "/api/orgs/314/website/social/images/23/file/?size=small",
-     "url": "/api/orgs/314/website/social/images/23/file/",
+     "small_url": "/api/orgs/5893/website/social/images/136/file/?size=small",
+     "url": "/api/orgs/5893/website/social/images/136/file/",
      "width": 1200
     }
    ],
    "like_count": null,
    "media_type": "image",
    "permalink": "",
-   "published_at": "2026-12-10T09:37:00.102574Z",
+   "published_at": "2026-12-18T13:08:04.546630Z",
    "state": "visible",
    "state_label": "sichtbar",
    "text": "Probe für den großen Umzug am Sonntag."
@@ -662,23 +662,23 @@ export const social_beitraege: (SocialPost[])[] = [
   {
    "comment_count": null,
    "comments": [],
-   "feed": 9,
-   "id": 23,
+   "feed": 53,
+   "id": 136,
    "images": [
     {
      "alt_text": "Erfundenes Beispielbild",
      "height": 900,
-     "id": 24,
+     "id": 137,
      "is_video": false,
-     "small_url": "/api/orgs/314/website/social/images/24/file/?size=small",
-     "url": "/api/orgs/314/website/social/images/24/file/",
+     "small_url": "/api/orgs/5893/website/social/images/137/file/?size=small",
+     "url": "/api/orgs/5893/website/social/images/137/file/",
      "width": 1200
     }
    ],
    "like_count": null,
    "media_type": "image",
    "permalink": "",
-   "published_at": "2026-12-07T09:37:00.102574Z",
+   "published_at": "2026-12-15T13:08:04.546630Z",
    "state": "visible",
    "state_label": "sichtbar",
    "text": "Unser neues Zelt steht."
@@ -686,13 +686,13 @@ export const social_beitraege: (SocialPost[])[] = [
   {
    "comment_count": null,
    "comments": [],
-   "feed": 10,
-   "id": 24,
+   "feed": 54,
+   "id": 137,
    "images": [],
    "like_count": null,
    "media_type": "text",
    "permalink": "",
-   "published_at": "2026-12-04T09:37:00.102574Z",
+   "published_at": "2026-12-12T13:08:04.546630Z",
    "state": "visible",
    "state_label": "sichtbar",
    "text": "Einladung zur Jahreshauptversammlung im Vereinsheim."
@@ -700,23 +700,23 @@ export const social_beitraege: (SocialPost[])[] = [
   {
    "comment_count": null,
    "comments": [],
-   "feed": 10,
-   "id": 25,
+   "feed": 54,
+   "id": 138,
    "images": [
     {
      "alt_text": "Erfundenes Beispielbild",
      "height": 900,
-     "id": 25,
+     "id": 138,
      "is_video": false,
-     "small_url": "/api/orgs/314/website/social/images/25/file/?size=small",
-     "url": "/api/orgs/314/website/social/images/25/file/",
+     "small_url": "/api/orgs/5893/website/social/images/138/file/?size=small",
+     "url": "/api/orgs/5893/website/social/images/138/file/",
      "width": 1200
     }
    ],
    "like_count": null,
    "media_type": "image",
    "permalink": "",
-   "published_at": "2026-12-01T09:37:00.102574Z",
+   "published_at": "2026-12-09T13:08:04.546630Z",
    "state": "visible",
    "state_label": "sichtbar",
    "text": "Frühschoppen mit Musik – schön war's."
@@ -745,7 +745,7 @@ export const social_kanaele: (SocialFeedList)[] = [
     "department": null,
     "department_name": null,
     "has_secret": false,
-    "id": 10,
+    "id": 54,
     "is_active": false,
     "kind": "facebook",
     "kind_label": "Facebook-Seite",
@@ -776,7 +776,7 @@ export const social_kanaele: (SocialFeedList)[] = [
     "department": null,
     "department_name": null,
     "has_secret": false,
-    "id": 9,
+    "id": 53,
     "is_active": false,
     "kind": "instagram",
     "kind_label": "Instagram",
@@ -801,95 +801,95 @@ export const social_kanaele: (SocialFeedList)[] = [
   "redirect_uri": "http://localhost:5173/api/website/social/callback/",
   "units": [
    {
-    "id": 315,
+    "id": 5894,
     "name": "Grenadierkorps"
    },
    {
-    "id": 316,
+    "id": 5895,
     "name": "Grenadierzug Eichenlaub"
    },
    {
-    "id": 317,
+    "id": 5896,
     "name": "Grenadierzug Treue Kameraden"
    },
    {
-    "id": 318,
+    "id": 5897,
     "name": "Grenadierzug Frohsinn"
    },
    {
-    "id": 319,
+    "id": 5898,
     "name": "Jägerkorps"
    },
    {
-    "id": 320,
+    "id": 5899,
     "name": "Jägerzug Grünröcke"
    },
    {
-    "id": 321,
+    "id": 5900,
     "name": "Jägerzug Waldeslust"
    },
    {
-    "id": 322,
+    "id": 5901,
     "name": "Jägerzug Hörnerklang"
    },
    {
-    "id": 323,
+    "id": 5902,
     "name": "Jägerzug Edelweiß"
    },
    {
-    "id": 324,
+    "id": 5903,
     "name": "Schützenlust"
    },
    {
-    "id": 325,
+    "id": 5904,
     "name": "Zug Fröhliche Runde"
    },
    {
-    "id": 326,
+    "id": 5905,
     "name": "Zug Gut Schuss"
    },
    {
-    "id": 327,
+    "id": 5906,
     "name": "Artilleriekorps"
    },
    {
-    "id": 328,
+    "id": 5907,
     "name": "Batterie Donnerhall"
    },
    {
-    "id": 329,
+    "id": 5908,
     "name": "Batterie Pulverdampf"
    },
    {
-    "id": 330,
+    "id": 5909,
     "name": "Reiterkorps"
    },
    {
-    "id": 331,
+    "id": 5910,
     "name": "Reiterzug Steigbügel"
    },
    {
-    "id": 332,
+    "id": 5911,
     "name": "Reiterzug Hufeisen"
    },
    {
-    "id": 333,
+    "id": 5912,
     "name": "Scheibenschützen"
    },
    {
-    "id": 334,
+    "id": 5913,
     "name": "Zug Ins Schwarze"
    },
    {
-    "id": 335,
+    "id": 5914,
     "name": "Zug Zehner"
    },
    {
-    "id": 336,
+    "id": 5915,
     "name": "Tambourkorps Musterstadt"
    },
    {
-    "id": 341,
+    "id": 5916,
     "name": "Jugendgruppe"
    }
   ]
@@ -909,14 +909,14 @@ export const text: (WebsiteText)[] = [
   "has_changes": false,
   "has_timeline": false,
   "hide_after_event": false,
-  "id": 13,
+  "id": 96,
   "image": null,
   "image_data": null,
   "is_published": true,
   "kind": "greeting",
   "kind_label": "Begrüßung (Startseite)",
   "menu_position": 0,
-  "published_at": "2026-12-14T09:37:00.097102Z",
+  "published_at": "2026-12-22T13:08:04.538787Z",
   "published_body": "Herzlich willkommen beim Schützenverein Musterstadt! Sieben Korps mit ihren Zügen tragen unser Schützenfest, vom Grenadierkorps bis zum Tambourkorps.\n\nHier findet ihr Termine, Vorstand, Korps und Züge, unsere Majestäten und die Ergebnisse des Korpspokals. *Alle Angaben auf dieser Testseite sind erfunden.*",
   "published_title": "Willkommen",
   "revisions": [],
@@ -935,7 +935,7 @@ export const text: (WebsiteText)[] = [
   "timeline": [],
   "timeline_newest_first": false,
   "title": "Willkommen",
-  "updated_at": "2026-12-14T09:37:00.098337Z",
+  "updated_at": "2026-12-22T13:08:04.540232Z",
   "version": 1
  },
  {
@@ -950,14 +950,14 @@ export const text: (WebsiteText)[] = [
   "has_changes": false,
   "has_timeline": false,
   "hide_after_event": false,
-  "id": 14,
+  "id": 97,
   "image": null,
   "image_data": null,
   "is_published": true,
   "kind": "page",
   "kind_label": "Textseite",
   "menu_position": 1,
-  "published_at": "2026-12-14T09:37:00.097102Z",
+  "published_at": "2026-12-22T13:08:04.538787Z",
   "published_body": "## Aus der Geschichte\n\nDer Verein wurde 1823 gegründet. Nach und nach entstanden die heutigen Korps.\n\nDiese Chronik ist ein **erfundener Beispieltext** für den Testserver.",
   "published_title": "Chronik",
   "revisions": [],
@@ -1067,7 +1067,7 @@ export const text: (WebsiteText)[] = [
   ],
   "timeline_newest_first": false,
   "title": "Chronik",
-  "updated_at": "2026-12-14T09:37:00.100148Z",
+  "updated_at": "2026-12-22T13:08:04.542629Z",
   "version": 1
  },
  {
@@ -1077,7 +1077,7 @@ export const text: (WebsiteText)[] = [
   "department_name": null,
   "event": {
    "ends_at": "2027-05-23T13:00:00Z",
-   "id": 174,
+   "id": 725,
    "is_public": true,
    "starts_at": "2027-05-23T10:00:00Z",
    "title": "Biwak"
@@ -1088,7 +1088,7 @@ export const text: (WebsiteText)[] = [
   "has_changes": true,
   "has_timeline": false,
   "hide_after_event": false,
-  "id": 15,
+  "id": 98,
   "image": null,
   "image_data": null,
   "is_published": false,
@@ -1114,7 +1114,7 @@ export const text: (WebsiteText)[] = [
   "timeline": [],
   "timeline_newest_first": false,
   "title": "Biwak",
-  "updated_at": "2026-12-14T09:37:09.141086Z",
+  "updated_at": "2026-12-22T13:08:14.918069Z",
   "version": 1
  }
 ]
@@ -1344,50 +1344,50 @@ export const texte: (WebsiteTextList)[] = [
    "home_choices": {
     "albums": [
      {
-      "id": 1,
+      "id": 22,
       "title": "Schützenfest"
      },
      {
-      "id": 2,
+      "id": 23,
       "title": "Umzug"
      }
     ],
     "categories": [
      {
-      "id": 22,
+      "id": 213,
       "name": "Fest"
      },
      {
-      "id": 25,
+      "id": 216,
       "name": "Geselliges"
      },
      {
-      "id": 24,
+      "id": 215,
       "name": "Schießen"
      },
      {
-      "id": 23,
+      "id": 214,
       "name": "Umzug"
      },
      {
-      "id": 21,
+      "id": 212,
       "name": "Versammlung"
      }
     ],
     "competitions": [
      {
-      "date": "2026-12-14",
-      "id": 20,
+      "date": "2026-12-22",
+      "id": 48,
       "title": "Vogelschießen"
      },
      {
       "date": "2026-05-16",
-      "id": 18,
+      "id": 46,
       "title": "Korpspokalschießen 2026"
      },
      {
       "date": "2025-05-16",
-      "id": 17,
+      "id": 45,
       "title": "Korpspokalschießen 2025"
      }
     ],
@@ -1395,19 +1395,19 @@ export const texte: (WebsiteTextList)[] = [
     "events": [
      {
       "external": false,
-      "id": 174,
+      "id": 725,
       "starts_at": "2027-05-23T10:00:00Z",
       "title": "Biwak"
      },
      {
       "external": false,
-      "id": 172,
+      "id": 723,
       "starts_at": "2027-06-20T12:00:00Z",
       "title": "Königsschießen"
      },
      {
       "external": false,
-      "id": 170,
+      "id": 721,
       "starts_at": "2027-07-10T22:00:00Z",
       "title": "Schützenfest"
      }
@@ -1419,138 +1419,138 @@ export const texte: (WebsiteTextList)[] = [
     },
     "places": [
      {
-      "id": 13,
+      "id": 56,
       "name": "Schützenhaus"
      },
      {
-      "id": 15,
+      "id": 58,
       "name": "Schützenhaus, Luftgewehrstand"
      },
      {
-      "id": 14,
+      "id": 57,
       "name": "Schützenhaus, Saal"
      }
     ],
     "roles": [
      {
-      "id": 501,
+      "id": 4090,
       "name": "Präsident"
      },
      {
-      "id": 502,
+      "id": 4091,
       "name": "Vizepräsident"
      },
      {
-      "id": 503,
+      "id": 4092,
       "name": "Oberst"
      },
      {
-      "id": 504,
+      "id": 4093,
       "name": "Geschäftsführer"
      },
      {
-      "id": 505,
+      "id": 4094,
       "name": "Schatzmeister"
      }
     ],
     "teams": [
      {
-      "id": 52,
+      "id": 26,
       "league": "Kreisoberliga",
       "name": "Luftgewehr 1"
      }
     ],
     "units": [
      {
-      "id": 315,
+      "id": 5894,
       "name": "Grenadierkorps"
      },
      {
-      "id": 316,
+      "id": 5895,
       "name": "Grenadierzug Eichenlaub"
      },
      {
-      "id": 317,
+      "id": 5896,
       "name": "Grenadierzug Treue Kameraden"
      },
      {
-      "id": 318,
+      "id": 5897,
       "name": "Grenadierzug Frohsinn"
      },
      {
-      "id": 319,
+      "id": 5898,
       "name": "Jägerkorps"
      },
      {
-      "id": 320,
+      "id": 5899,
       "name": "Jägerzug Grünröcke"
      },
      {
-      "id": 321,
+      "id": 5900,
       "name": "Jägerzug Waldeslust"
      },
      {
-      "id": 322,
+      "id": 5901,
       "name": "Jägerzug Hörnerklang"
      },
      {
-      "id": 323,
+      "id": 5902,
       "name": "Jägerzug Edelweiß"
      },
      {
-      "id": 324,
+      "id": 5903,
       "name": "Schützenlust"
      },
      {
-      "id": 325,
+      "id": 5904,
       "name": "Zug Fröhliche Runde"
      },
      {
-      "id": 326,
+      "id": 5905,
       "name": "Zug Gut Schuss"
      },
      {
-      "id": 327,
+      "id": 5906,
       "name": "Artilleriekorps"
      },
      {
-      "id": 328,
+      "id": 5907,
       "name": "Batterie Donnerhall"
      },
      {
-      "id": 329,
+      "id": 5908,
       "name": "Batterie Pulverdampf"
      },
      {
-      "id": 330,
+      "id": 5909,
       "name": "Reiterkorps"
      },
      {
-      "id": 331,
+      "id": 5910,
       "name": "Reiterzug Steigbügel"
      },
      {
-      "id": 332,
+      "id": 5911,
       "name": "Reiterzug Hufeisen"
      },
      {
-      "id": 333,
+      "id": 5912,
       "name": "Scheibenschützen"
      },
      {
-      "id": 334,
+      "id": 5913,
       "name": "Zug Ins Schwarze"
      },
      {
-      "id": 335,
+      "id": 5914,
       "name": "Zug Zehner"
      },
      {
-      "id": 336,
+      "id": 5915,
       "name": "Tambourkorps Musterstadt"
      },
      {
-      "id": 341,
+      "id": 5916,
       "name": "Jugendgruppe"
      }
     ]
@@ -1678,12 +1678,23 @@ export const texte: (WebsiteTextList)[] = [
      "url": null
     },
     {
+     "default_label": "Verein",
+     "heading": true,
+     "hint": "Überschrift ohne eigene Seite",
+     "key": "group:club",
+     "label": "Verein",
+     "parent": null,
+     "renamable": true,
+     "toggle": null,
+     "url": null
+    },
+    {
      "default_label": "Vorstand",
      "heading": false,
      "hint": "Vorstand und Ansprechpartner",
      "key": "board",
      "label": "Vorstand",
-     "parent": null,
+     "parent": "group:club",
      "renamable": true,
      "toggle": "board",
      "url": null
@@ -1703,44 +1714,44 @@ export const texte: (WebsiteTextList)[] = [
      "default_label": "aktiv",
      "heading": false,
      "hint": "Mitgliederliste dieser Mitgliedsart",
-     "key": "membertype:81",
+     "key": "membertype:1320",
      "label": "aktiv",
      "parent": "members",
      "renamable": true,
-     "toggle": "membertype:81",
+     "toggle": "membertype:1320",
      "url": null
     },
     {
      "default_label": "passiv",
      "heading": false,
      "hint": "Mitgliederliste dieser Mitgliedsart",
-     "key": "membertype:82",
+     "key": "membertype:1321",
      "label": "passiv",
      "parent": "members",
      "renamable": true,
-     "toggle": "membertype:82",
+     "toggle": "membertype:1321",
      "url": null
     },
     {
      "default_label": "Ehrenmitglied",
      "heading": false,
      "hint": "Mitgliederliste dieser Mitgliedsart",
-     "key": "membertype:83",
+     "key": "membertype:1322",
      "label": "Ehrenmitglied",
      "parent": "members",
      "renamable": true,
-     "toggle": "membertype:83",
+     "toggle": "membertype:1322",
      "url": null
     },
     {
      "default_label": "Jungschütze",
      "heading": false,
      "hint": "Mitgliederliste dieser Mitgliedsart",
-     "key": "membertype:84",
+     "key": "membertype:1323",
      "label": "Jungschütze",
      "parent": "members",
      "renamable": true,
-     "toggle": "membertype:84",
+     "toggle": "membertype:1323",
      "url": null
     },
     {
@@ -1760,7 +1771,7 @@ export const texte: (WebsiteTextList)[] = [
      "hint": "Seiten der Untereinheiten",
      "key": "units",
      "label": "Korps",
-     "parent": null,
+     "parent": "group:club",
      "renamable": true,
      "toggle": "units",
      "url": null
@@ -1780,33 +1791,33 @@ export const texte: (WebsiteTextList)[] = [
      "default_label": "Schützenkönige",
      "heading": false,
      "hint": "Würde",
-     "key": "dignity:41",
+     "key": "dignity:180",
      "label": "Schützenkönige",
      "parent": "honors",
      "renamable": false,
-     "toggle": "dignity:41",
+     "toggle": "dignity:180",
      "url": null
     },
     {
      "default_label": "Jungschützenkönige",
      "heading": false,
      "hint": "Würde",
-     "key": "dignity:42",
+     "key": "dignity:181",
      "label": "Jungschützenkönige",
      "parent": "honors",
      "renamable": false,
-     "toggle": "dignity:42",
+     "toggle": "dignity:181",
      "url": null
     },
     {
      "default_label": "Schülerprinz",
      "heading": false,
      "hint": "Würde",
-     "key": "dignity:43",
+     "key": "dignity:182",
      "label": "Schülerprinz",
      "parent": "honors",
      "renamable": false,
-     "toggle": "dignity:43",
+     "toggle": "dignity:182",
      "url": null
     },
     {
@@ -1912,7 +1923,7 @@ export const texte: (WebsiteTextList)[] = [
      "default_label": "Chronik",
      "heading": false,
      "hint": "eigene Textseite",
-     "key": "page:14",
+     "key": "page:97",
      "label": "Chronik",
      "parent": null,
      "renamable": false,
@@ -1923,7 +1934,7 @@ export const texte: (WebsiteTextList)[] = [
      "default_label": "Biwak",
      "heading": false,
      "hint": "Veranstaltungsseite · noch nicht veröffentlicht",
-     "key": "page:15",
+     "key": "page:98",
      "label": "Biwak",
      "parent": null,
      "renamable": false,
@@ -1936,7 +1947,7 @@ export const texte: (WebsiteTextList)[] = [
      "hint": "Satzung, Beitragsordnung, Gründungsurkunde und eigene Dokumente",
      "key": "statutes",
      "label": "Dokumente",
-     "parent": null,
+     "parent": "group:club",
      "renamable": true,
      "toggle": "statutes",
      "url": null
@@ -1980,95 +1991,95 @@ export const texte: (WebsiteTextList)[] = [
    ],
    "units": [
     {
-     "id": 315,
+     "id": 5894,
      "name": "Grenadierkorps"
     },
     {
-     "id": 316,
+     "id": 5895,
      "name": "Grenadierzug Eichenlaub"
     },
     {
-     "id": 317,
+     "id": 5896,
      "name": "Grenadierzug Treue Kameraden"
     },
     {
-     "id": 318,
+     "id": 5897,
      "name": "Grenadierzug Frohsinn"
     },
     {
-     "id": 319,
+     "id": 5898,
      "name": "Jägerkorps"
     },
     {
-     "id": 320,
+     "id": 5899,
      "name": "Jägerzug Grünröcke"
     },
     {
-     "id": 321,
+     "id": 5900,
      "name": "Jägerzug Waldeslust"
     },
     {
-     "id": 322,
+     "id": 5901,
      "name": "Jägerzug Hörnerklang"
     },
     {
-     "id": 323,
+     "id": 5902,
      "name": "Jägerzug Edelweiß"
     },
     {
-     "id": 324,
+     "id": 5903,
      "name": "Schützenlust"
     },
     {
-     "id": 325,
+     "id": 5904,
      "name": "Zug Fröhliche Runde"
     },
     {
-     "id": 326,
+     "id": 5905,
      "name": "Zug Gut Schuss"
     },
     {
-     "id": 327,
+     "id": 5906,
      "name": "Artilleriekorps"
     },
     {
-     "id": 328,
+     "id": 5907,
      "name": "Batterie Donnerhall"
     },
     {
-     "id": 329,
+     "id": 5908,
      "name": "Batterie Pulverdampf"
     },
     {
-     "id": 330,
+     "id": 5909,
      "name": "Reiterkorps"
     },
     {
-     "id": 331,
+     "id": 5910,
      "name": "Reiterzug Steigbügel"
     },
     {
-     "id": 332,
+     "id": 5911,
      "name": "Reiterzug Hufeisen"
     },
     {
-     "id": 333,
+     "id": 5912,
      "name": "Scheibenschützen"
     },
     {
-     "id": 334,
+     "id": 5913,
      "name": "Zug Ins Schwarze"
     },
     {
-     "id": 335,
+     "id": 5914,
      "name": "Zug Zehner"
     },
     {
-     "id": 336,
+     "id": 5915,
      "name": "Tambourkorps Musterstadt"
     },
     {
-     "id": 341,
+     "id": 5916,
      "name": "Jugendgruppe"
     }
    ]
@@ -2081,16 +2092,16 @@ export const texte: (WebsiteTextList)[] = [
     "event": null,
     "has_changes": false,
     "hide_after_event": false,
-    "id": 13,
+    "id": 96,
     "is_published": true,
     "kind": "greeting",
     "kind_label": "Begrüßung (Startseite)",
     "menu_position": 0,
-    "published_at": "2026-12-14T09:37:00.097102Z",
+    "published_at": "2026-12-22T13:08:04.538787Z",
     "show_in_menu": true,
     "slug": "",
     "title": "Willkommen",
-    "updated_at": "2026-12-14T09:37:00.098337Z",
+    "updated_at": "2026-12-22T13:08:04.540232Z",
     "version": 1
    },
    {
@@ -2100,16 +2111,16 @@ export const texte: (WebsiteTextList)[] = [
     "event": null,
     "has_changes": false,
     "hide_after_event": false,
-    "id": 14,
+    "id": 97,
     "is_published": true,
     "kind": "page",
     "kind_label": "Textseite",
     "menu_position": 1,
-    "published_at": "2026-12-14T09:37:00.097102Z",
+    "published_at": "2026-12-22T13:08:04.538787Z",
     "show_in_menu": true,
     "slug": "chronik",
     "title": "Chronik",
-    "updated_at": "2026-12-14T09:37:00.100148Z",
+    "updated_at": "2026-12-22T13:08:04.542629Z",
     "version": 1
    },
    {
@@ -2118,14 +2129,14 @@ export const texte: (WebsiteTextList)[] = [
     "department_name": null,
     "event": {
      "ends_at": "2027-05-23T13:00:00Z",
-     "id": 174,
+     "id": 725,
      "is_public": true,
      "starts_at": "2027-05-23T10:00:00Z",
      "title": "Biwak"
     },
     "has_changes": true,
     "hide_after_event": false,
-    "id": 15,
+    "id": 98,
     "is_published": false,
     "kind": "page",
     "kind_label": "Textseite",
@@ -2134,7 +2145,7 @@ export const texte: (WebsiteTextList)[] = [
     "show_in_menu": true,
     "slug": "biwak",
     "title": "Biwak",
-    "updated_at": "2026-12-14T09:37:09.141086Z",
+    "updated_at": "2026-12-22T13:08:14.918069Z",
     "version": 1
    }
   ],
@@ -2185,50 +2196,50 @@ export const texte: (WebsiteTextList)[] = [
    "home_choices": {
     "albums": [
      {
-      "id": 1,
+      "id": 22,
       "title": "Schützenfest"
      },
      {
-      "id": 2,
+      "id": 23,
       "title": "Umzug"
      }
     ],
     "categories": [
      {
-      "id": 22,
+      "id": 213,
       "name": "Fest"
      },
      {
-      "id": 25,
+      "id": 216,
       "name": "Geselliges"
      },
      {
-      "id": 24,
+      "id": 215,
       "name": "Schießen"
      },
      {
-      "id": 23,
+      "id": 214,
       "name": "Umzug"
      },
      {
-      "id": 21,
+      "id": 212,
       "name": "Versammlung"
      }
     ],
     "competitions": [
      {
-      "date": "2026-12-14",
-      "id": 20,
+      "date": "2026-12-22",
+      "id": 48,
       "title": "Vogelschießen"
      },
      {
       "date": "2026-05-16",
-      "id": 18,
+      "id": 46,
       "title": "Korpspokalschießen 2026"
      },
      {
       "date": "2025-05-16",
-      "id": 17,
+      "id": 45,
       "title": "Korpspokalschießen 2025"
      }
     ],
@@ -2236,19 +2247,19 @@ export const texte: (WebsiteTextList)[] = [
     "events": [
      {
       "external": false,
-      "id": 174,
+      "id": 725,
       "starts_at": "2027-05-23T10:00:00Z",
       "title": "Biwak"
      },
      {
       "external": false,
-      "id": 172,
+      "id": 723,
       "starts_at": "2027-06-20T12:00:00Z",
       "title": "Königsschießen"
      },
      {
       "external": false,
-      "id": 170,
+      "id": 721,
       "starts_at": "2027-07-10T22:00:00Z",
       "title": "Schützenfest"
      }
@@ -2260,138 +2271,138 @@ export const texte: (WebsiteTextList)[] = [
     },
     "places": [
      {
-      "id": 13,
+      "id": 56,
       "name": "Schützenhaus"
      },
      {
-      "id": 15,
+      "id": 58,
       "name": "Schützenhaus, Luftgewehrstand"
      },
      {
-      "id": 14,
+      "id": 57,
       "name": "Schützenhaus, Saal"
      }
     ],
     "roles": [
      {
-      "id": 501,
+      "id": 4090,
       "name": "Präsident"
      },
      {
-      "id": 502,
+      "id": 4091,
       "name": "Vizepräsident"
      },
      {
-      "id": 503,
+      "id": 4092,
       "name": "Oberst"
      },
      {
-      "id": 504,
+      "id": 4093,
       "name": "Geschäftsführer"
      },
      {
-      "id": 505,
+      "id": 4094,
       "name": "Schatzmeister"
      }
     ],
     "teams": [
      {
-      "id": 52,
+      "id": 26,
       "league": "Kreisoberliga",
       "name": "Luftgewehr 1"
      }
     ],
     "units": [
      {
-      "id": 315,
+      "id": 5894,
       "name": "Grenadierkorps"
      },
      {
-      "id": 316,
+      "id": 5895,
       "name": "Grenadierzug Eichenlaub"
      },
      {
-      "id": 317,
+      "id": 5896,
       "name": "Grenadierzug Treue Kameraden"
      },
      {
-      "id": 318,
+      "id": 5897,
       "name": "Grenadierzug Frohsinn"
      },
      {
-      "id": 319,
+      "id": 5898,
       "name": "Jägerkorps"
      },
      {
-      "id": 320,
+      "id": 5899,
       "name": "Jägerzug Grünröcke"
      },
      {
-      "id": 321,
+      "id": 5900,
       "name": "Jägerzug Waldeslust"
      },
      {
-      "id": 322,
+      "id": 5901,
       "name": "Jägerzug Hörnerklang"
      },
      {
-      "id": 323,
+      "id": 5902,
       "name": "Jägerzug Edelweiß"
      },
      {
-      "id": 324,
+      "id": 5903,
       "name": "Schützenlust"
      },
      {
-      "id": 325,
+      "id": 5904,
       "name": "Zug Fröhliche Runde"
      },
      {
-      "id": 326,
+      "id": 5905,
       "name": "Zug Gut Schuss"
      },
      {
-      "id": 327,
+      "id": 5906,
       "name": "Artilleriekorps"
      },
      {
-      "id": 328,
+      "id": 5907,
       "name": "Batterie Donnerhall"
      },
      {
-      "id": 329,
+      "id": 5908,
       "name": "Batterie Pulverdampf"
      },
      {
-      "id": 330,
+      "id": 5909,
       "name": "Reiterkorps"
      },
      {
-      "id": 331,
+      "id": 5910,
       "name": "Reiterzug Steigbügel"
      },
      {
-      "id": 332,
+      "id": 5911,
       "name": "Reiterzug Hufeisen"
      },
      {
-      "id": 333,
+      "id": 5912,
       "name": "Scheibenschützen"
      },
      {
-      "id": 334,
+      "id": 5913,
       "name": "Zug Ins Schwarze"
      },
      {
-      "id": 335,
+      "id": 5914,
       "name": "Zug Zehner"
      },
      {
-      "id": 336,
+      "id": 5915,
       "name": "Tambourkorps Musterstadt"
      },
      {
-      "id": 341,
+      "id": 5916,
       "name": "Jugendgruppe"
      }
     ]
@@ -2535,12 +2546,23 @@ export const texte: (WebsiteTextList)[] = [
      "url": null
     },
     {
+     "default_label": "Verein",
+     "heading": true,
+     "hint": "Überschrift ohne eigene Seite",
+     "key": "group:club",
+     "label": "Verein",
+     "parent": null,
+     "renamable": true,
+     "toggle": null,
+     "url": null
+    },
+    {
      "default_label": "Vorstand",
      "heading": false,
      "hint": "Vorstand und Ansprechpartner",
      "key": "board",
      "label": "Vorstand",
-     "parent": null,
+     "parent": "group:club",
      "renamable": true,
      "toggle": "board",
      "url": null
@@ -2560,44 +2582,44 @@ export const texte: (WebsiteTextList)[] = [
      "default_label": "aktiv",
      "heading": false,
      "hint": "Mitgliederliste dieser Mitgliedsart",
-     "key": "membertype:81",
+     "key": "membertype:1320",
      "label": "aktiv",
      "parent": "members",
      "renamable": true,
-     "toggle": "membertype:81",
+     "toggle": "membertype:1320",
      "url": null
     },
     {
      "default_label": "passiv",
      "heading": false,
      "hint": "Mitgliederliste dieser Mitgliedsart",
-     "key": "membertype:82",
+     "key": "membertype:1321",
      "label": "passiv",
      "parent": "members",
      "renamable": true,
-     "toggle": "membertype:82",
+     "toggle": "membertype:1321",
      "url": null
     },
     {
      "default_label": "Ehrenmitglied",
      "heading": false,
      "hint": "Mitgliederliste dieser Mitgliedsart",
-     "key": "membertype:83",
+     "key": "membertype:1322",
      "label": "Ehrenmitglied",
      "parent": "members",
      "renamable": true,
-     "toggle": "membertype:83",
+     "toggle": "membertype:1322",
      "url": null
     },
     {
      "default_label": "Jungschütze",
      "heading": false,
      "hint": "Mitgliederliste dieser Mitgliedsart",
-     "key": "membertype:84",
+     "key": "membertype:1323",
      "label": "Jungschütze",
      "parent": "members",
      "renamable": true,
-     "toggle": "membertype:84",
+     "toggle": "membertype:1323",
      "url": null
     },
     {
@@ -2617,7 +2639,7 @@ export const texte: (WebsiteTextList)[] = [
      "hint": "Seiten der Untereinheiten",
      "key": "units",
      "label": "Korps",
-     "parent": null,
+     "parent": "group:club",
      "renamable": true,
      "toggle": "units",
      "url": null
@@ -2637,33 +2659,33 @@ export const texte: (WebsiteTextList)[] = [
      "default_label": "Schützenkönige",
      "heading": false,
      "hint": "Würde",
-     "key": "dignity:41",
+     "key": "dignity:180",
      "label": "Schützenkönige",
      "parent": "honors",
      "renamable": false,
-     "toggle": "dignity:41",
+     "toggle": "dignity:180",
      "url": null
     },
     {
      "default_label": "Jungschützenkönige",
      "heading": false,
      "hint": "Würde",
-     "key": "dignity:42",
+     "key": "dignity:181",
      "label": "Jungschützenkönige",
      "parent": "honors",
      "renamable": false,
-     "toggle": "dignity:42",
+     "toggle": "dignity:181",
      "url": null
     },
     {
      "default_label": "Schülerprinz",
      "heading": false,
      "hint": "Würde",
-     "key": "dignity:43",
+     "key": "dignity:182",
      "label": "Schülerprinz",
      "parent": "honors",
      "renamable": false,
-     "toggle": "dignity:43",
+     "toggle": "dignity:182",
      "url": null
     },
     {
@@ -2769,7 +2791,7 @@ export const texte: (WebsiteTextList)[] = [
      "default_label": "Chronik",
      "heading": false,
      "hint": "eigene Textseite",
-     "key": "page:14",
+     "key": "page:97",
      "label": "Chronik",
      "parent": null,
      "renamable": false,
@@ -2780,7 +2802,7 @@ export const texte: (WebsiteTextList)[] = [
      "default_label": "Biwak",
      "heading": false,
      "hint": "Veranstaltungsseite · noch nicht veröffentlicht",
-     "key": "page:15",
+     "key": "page:98",
      "label": "Biwak",
      "parent": null,
      "renamable": false,
@@ -2793,7 +2815,7 @@ export const texte: (WebsiteTextList)[] = [
      "hint": "Satzung, Beitragsordnung, Gründungsurkunde und eigene Dokumente",
      "key": "statutes",
      "label": "Dokumente",
-     "parent": null,
+     "parent": "group:club",
      "renamable": true,
      "toggle": "statutes",
      "url": null
@@ -2837,190 +2859,190 @@ export const texte: (WebsiteTextList)[] = [
    ],
    "units": [
     {
-     "id": 315,
+     "id": 5894,
      "name": "Grenadierkorps"
     },
     {
-     "id": 316,
+     "id": 5895,
      "name": "Grenadierzug Eichenlaub"
     },
     {
-     "id": 317,
+     "id": 5896,
      "name": "Grenadierzug Treue Kameraden"
     },
     {
-     "id": 318,
+     "id": 5897,
      "name": "Grenadierzug Frohsinn"
     },
     {
-     "id": 319,
+     "id": 5898,
      "name": "Jägerkorps"
     },
     {
-     "id": 320,
+     "id": 5899,
      "name": "Jägerzug Grünröcke"
     },
     {
-     "id": 321,
+     "id": 5900,
      "name": "Jägerzug Waldeslust"
     },
     {
-     "id": 322,
+     "id": 5901,
      "name": "Jägerzug Hörnerklang"
     },
     {
-     "id": 323,
+     "id": 5902,
      "name": "Jägerzug Edelweiß"
     },
     {
-     "id": 324,
+     "id": 5903,
      "name": "Schützenlust"
     },
     {
-     "id": 325,
+     "id": 5904,
      "name": "Zug Fröhliche Runde"
     },
     {
-     "id": 326,
+     "id": 5905,
      "name": "Zug Gut Schuss"
     },
     {
-     "id": 327,
+     "id": 5906,
      "name": "Artilleriekorps"
     },
     {
-     "id": 328,
+     "id": 5907,
      "name": "Batterie Donnerhall"
     },
     {
-     "id": 329,
+     "id": 5908,
      "name": "Batterie Pulverdampf"
     },
     {
-     "id": 330,
+     "id": 5909,
      "name": "Reiterkorps"
     },
     {
-     "id": 331,
+     "id": 5910,
      "name": "Reiterzug Steigbügel"
     },
     {
-     "id": 332,
+     "id": 5911,
      "name": "Reiterzug Hufeisen"
     },
     {
-     "id": 333,
+     "id": 5912,
      "name": "Scheibenschützen"
     },
     {
-     "id": 334,
+     "id": 5913,
      "name": "Zug Ins Schwarze"
     },
     {
-     "id": 335,
+     "id": 5914,
      "name": "Zug Zehner"
     },
     {
-     "id": 336,
+     "id": 5915,
      "name": "Tambourkorps Musterstadt"
     },
     {
-     "id": 341,
+     "id": 5916,
      "name": "Jugendgruppe"
     }
    ]
   },
   "units": [
    {
-    "id": 315,
+    "id": 5894,
     "name": "Grenadierkorps"
    },
    {
-    "id": 316,
+    "id": 5895,
     "name": "Grenadierzug Eichenlaub"
    },
    {
-    "id": 317,
+    "id": 5896,
     "name": "Grenadierzug Treue Kameraden"
    },
    {
-    "id": 318,
+    "id": 5897,
     "name": "Grenadierzug Frohsinn"
    },
    {
-    "id": 319,
+    "id": 5898,
     "name": "Jägerkorps"
    },
    {
-    "id": 320,
+    "id": 5899,
     "name": "Jägerzug Grünröcke"
    },
    {
-    "id": 321,
+    "id": 5900,
     "name": "Jägerzug Waldeslust"
    },
    {
-    "id": 322,
+    "id": 5901,
     "name": "Jägerzug Hörnerklang"
    },
    {
-    "id": 323,
+    "id": 5902,
     "name": "Jägerzug Edelweiß"
    },
    {
-    "id": 324,
+    "id": 5903,
     "name": "Schützenlust"
    },
    {
-    "id": 325,
+    "id": 5904,
     "name": "Zug Fröhliche Runde"
    },
    {
-    "id": 326,
+    "id": 5905,
     "name": "Zug Gut Schuss"
    },
    {
-    "id": 327,
+    "id": 5906,
     "name": "Artilleriekorps"
    },
    {
-    "id": 328,
+    "id": 5907,
     "name": "Batterie Donnerhall"
    },
    {
-    "id": 329,
+    "id": 5908,
     "name": "Batterie Pulverdampf"
    },
    {
-    "id": 330,
+    "id": 5909,
     "name": "Reiterkorps"
    },
    {
-    "id": 331,
+    "id": 5910,
     "name": "Reiterzug Steigbügel"
    },
    {
-    "id": 332,
+    "id": 5911,
     "name": "Reiterzug Hufeisen"
    },
    {
-    "id": 333,
+    "id": 5912,
     "name": "Scheibenschützen"
    },
    {
-    "id": 334,
+    "id": 5913,
     "name": "Zug Ins Schwarze"
    },
    {
-    "id": 335,
+    "id": 5914,
     "name": "Zug Zehner"
    },
    {
-    "id": 336,
+    "id": 5915,
     "name": "Tambourkorps Musterstadt"
    },
    {
-    "id": 341,
+    "id": 5916,
     "name": "Jugendgruppe"
    }
   ]
@@ -3756,50 +3778,50 @@ export const webseite: (WebsiteData)[] = [
   "home_choices": {
    "albums": [
     {
-     "id": 1,
+     "id": 22,
      "title": "Schützenfest"
     },
     {
-     "id": 2,
+     "id": 23,
      "title": "Umzug"
     }
    ],
    "categories": [
     {
-     "id": 22,
+     "id": 213,
      "name": "Fest"
     },
     {
-     "id": 25,
+     "id": 216,
      "name": "Geselliges"
     },
     {
-     "id": 24,
+     "id": 215,
      "name": "Schießen"
     },
     {
-     "id": 23,
+     "id": 214,
      "name": "Umzug"
     },
     {
-     "id": 21,
+     "id": 212,
      "name": "Versammlung"
     }
    ],
    "competitions": [
     {
-     "date": "2026-12-14",
-     "id": 20,
+     "date": "2026-12-22",
+     "id": 48,
      "title": "Vogelschießen"
     },
     {
      "date": "2026-05-16",
-     "id": 18,
+     "id": 46,
      "title": "Korpspokalschießen 2026"
     },
     {
      "date": "2025-05-16",
-     "id": 17,
+     "id": 45,
      "title": "Korpspokalschießen 2025"
     }
    ],
@@ -3807,19 +3829,19 @@ export const webseite: (WebsiteData)[] = [
    "events": [
     {
      "external": false,
-     "id": 174,
+     "id": 725,
      "starts_at": "2027-05-23T10:00:00Z",
      "title": "Biwak"
     },
     {
      "external": false,
-     "id": 172,
+     "id": 723,
      "starts_at": "2027-06-20T12:00:00Z",
      "title": "Königsschießen"
     },
     {
      "external": false,
-     "id": 170,
+     "id": 721,
      "starts_at": "2027-07-10T22:00:00Z",
      "title": "Schützenfest"
     }
@@ -3831,138 +3853,138 @@ export const webseite: (WebsiteData)[] = [
    },
    "places": [
     {
-     "id": 13,
+     "id": 56,
      "name": "Schützenhaus"
     },
     {
-     "id": 15,
+     "id": 58,
      "name": "Schützenhaus, Luftgewehrstand"
     },
     {
-     "id": 14,
+     "id": 57,
      "name": "Schützenhaus, Saal"
     }
    ],
    "roles": [
     {
-     "id": 501,
+     "id": 4090,
      "name": "Präsident"
     },
     {
-     "id": 502,
+     "id": 4091,
      "name": "Vizepräsident"
     },
     {
-     "id": 503,
+     "id": 4092,
      "name": "Oberst"
     },
     {
-     "id": 504,
+     "id": 4093,
      "name": "Geschäftsführer"
     },
     {
-     "id": 505,
+     "id": 4094,
      "name": "Schatzmeister"
     }
    ],
    "teams": [
     {
-     "id": 52,
+     "id": 26,
      "league": "Kreisoberliga",
      "name": "Luftgewehr 1"
     }
    ],
    "units": [
     {
-     "id": 315,
+     "id": 5894,
      "name": "Grenadierkorps"
     },
     {
-     "id": 316,
+     "id": 5895,
      "name": "Grenadierzug Eichenlaub"
     },
     {
-     "id": 317,
+     "id": 5896,
      "name": "Grenadierzug Treue Kameraden"
     },
     {
-     "id": 318,
+     "id": 5897,
      "name": "Grenadierzug Frohsinn"
     },
     {
-     "id": 319,
+     "id": 5898,
      "name": "Jägerkorps"
     },
     {
-     "id": 320,
+     "id": 5899,
      "name": "Jägerzug Grünröcke"
     },
     {
-     "id": 321,
+     "id": 5900,
      "name": "Jägerzug Waldeslust"
     },
     {
-     "id": 322,
+     "id": 5901,
      "name": "Jägerzug Hörnerklang"
     },
     {
-     "id": 323,
+     "id": 5902,
      "name": "Jägerzug Edelweiß"
     },
     {
-     "id": 324,
+     "id": 5903,
      "name": "Schützenlust"
     },
     {
-     "id": 325,
+     "id": 5904,
      "name": "Zug Fröhliche Runde"
     },
     {
-     "id": 326,
+     "id": 5905,
      "name": "Zug Gut Schuss"
     },
     {
-     "id": 327,
+     "id": 5906,
      "name": "Artilleriekorps"
     },
     {
-     "id": 328,
+     "id": 5907,
      "name": "Batterie Donnerhall"
     },
     {
-     "id": 329,
+     "id": 5908,
      "name": "Batterie Pulverdampf"
     },
     {
-     "id": 330,
+     "id": 5909,
      "name": "Reiterkorps"
     },
     {
-     "id": 331,
+     "id": 5910,
      "name": "Reiterzug Steigbügel"
     },
     {
-     "id": 332,
+     "id": 5911,
      "name": "Reiterzug Hufeisen"
     },
     {
-     "id": 333,
+     "id": 5912,
      "name": "Scheibenschützen"
     },
     {
-     "id": 334,
+     "id": 5913,
      "name": "Zug Ins Schwarze"
     },
     {
-     "id": 335,
+     "id": 5914,
      "name": "Zug Zehner"
     },
     {
-     "id": 336,
+     "id": 5915,
      "name": "Tambourkorps Musterstadt"
     },
     {
-     "id": 341,
+     "id": 5916,
      "name": "Jugendgruppe"
     }
    ]
@@ -5115,117 +5137,117 @@ export const webseite: (WebsiteData)[] = [
   },
   "units": [
    {
-    "id": 315,
+    "id": 5894,
     "name": "Grenadierkorps",
     "parent": null
    },
    {
-    "id": 316,
+    "id": 5895,
     "name": "Grenadierzug Eichenlaub",
-    "parent": 315
+    "parent": 5894
    },
    {
-    "id": 317,
+    "id": 5896,
     "name": "Grenadierzug Treue Kameraden",
-    "parent": 315
+    "parent": 5894
    },
    {
-    "id": 318,
+    "id": 5897,
     "name": "Grenadierzug Frohsinn",
-    "parent": 315
+    "parent": 5894
    },
    {
-    "id": 319,
+    "id": 5898,
     "name": "Jägerkorps",
     "parent": null
    },
    {
-    "id": 320,
+    "id": 5899,
     "name": "Jägerzug Grünröcke",
-    "parent": 319
+    "parent": 5898
    },
    {
-    "id": 321,
+    "id": 5900,
     "name": "Jägerzug Waldeslust",
-    "parent": 319
+    "parent": 5898
    },
    {
-    "id": 322,
+    "id": 5901,
     "name": "Jägerzug Hörnerklang",
-    "parent": 319
+    "parent": 5898
    },
    {
-    "id": 323,
+    "id": 5902,
     "name": "Jägerzug Edelweiß",
-    "parent": 319
+    "parent": 5898
    },
    {
-    "id": 324,
+    "id": 5903,
     "name": "Schützenlust",
     "parent": null
    },
    {
-    "id": 325,
+    "id": 5904,
     "name": "Zug Fröhliche Runde",
-    "parent": 324
+    "parent": 5903
    },
    {
-    "id": 326,
+    "id": 5905,
     "name": "Zug Gut Schuss",
-    "parent": 324
+    "parent": 5903
    },
    {
-    "id": 327,
+    "id": 5906,
     "name": "Artilleriekorps",
     "parent": null
    },
    {
-    "id": 328,
+    "id": 5907,
     "name": "Batterie Donnerhall",
-    "parent": 327
+    "parent": 5906
    },
    {
-    "id": 329,
+    "id": 5908,
     "name": "Batterie Pulverdampf",
-    "parent": 327
+    "parent": 5906
    },
    {
-    "id": 330,
+    "id": 5909,
     "name": "Reiterkorps",
     "parent": null
    },
    {
-    "id": 331,
+    "id": 5910,
     "name": "Reiterzug Steigbügel",
-    "parent": 330
+    "parent": 5909
    },
    {
-    "id": 332,
+    "id": 5911,
     "name": "Reiterzug Hufeisen",
-    "parent": 330
+    "parent": 5909
    },
    {
-    "id": 333,
+    "id": 5912,
     "name": "Scheibenschützen",
     "parent": null
    },
    {
-    "id": 334,
+    "id": 5913,
     "name": "Zug Ins Schwarze",
-    "parent": 333
+    "parent": 5912
    },
    {
-    "id": 335,
+    "id": 5914,
     "name": "Zug Zehner",
-    "parent": 333
+    "parent": 5912
    },
    {
-    "id": 336,
+    "id": 5915,
     "name": "Tambourkorps Musterstadt",
     "parent": null
    },
    {
-    "id": 341,
+    "id": 5916,
     "name": "Jugendgruppe",
     "parent": null
    }
@@ -5495,15 +5517,15 @@ export const webseite: (WebsiteData)[] = [
    "domains": [
     {
      "hostname": "www.sv-musterstadt.test",
-     "id": 5,
+     "id": 74,
      "is_primary": true
     }
    ],
    "draft": {},
    "draft_content_only": false,
    "effective_state": "maintenance",
-   "header_image": 1,
-   "header_image_narrow": 2,
+   "header_image": 80,
+   "header_image_narrow": 81,
    "home_sections": [
     {
      "bg": "none",
@@ -5591,26 +5613,39 @@ export const webseite: (WebsiteData)[] = [
      "key": "events"
     },
     {
-     "children": [],
-     "key": "board"
+     "children": [
+      {
+       "children": [],
+       "key": "board"
+      },
+      {
+       "children": [],
+       "key": "units"
+      },
+      {
+       "children": [],
+       "key": "statutes"
+      }
+     ],
+     "key": "group:club"
     },
     {
      "children": [
       {
        "children": [],
-       "key": "membertype:81"
+       "key": "membertype:1320"
       },
       {
        "children": [],
-       "key": "membertype:82"
+       "key": "membertype:1321"
       },
       {
        "children": [],
-       "key": "membertype:83"
+       "key": "membertype:1322"
       },
       {
        "children": [],
-       "key": "membertype:84"
+       "key": "membertype:1323"
       },
       {
        "children": [],
@@ -5620,22 +5655,18 @@ export const webseite: (WebsiteData)[] = [
      "key": "members"
     },
     {
-     "children": [],
-     "key": "units"
-    },
-    {
      "children": [
       {
        "children": [],
-       "key": "dignity:41"
+       "key": "dignity:180"
       },
       {
        "children": [],
-       "key": "dignity:42"
+       "key": "dignity:181"
       },
       {
        "children": [],
-       "key": "dignity:43"
+       "key": "dignity:182"
       },
       {
        "children": [],
@@ -5679,15 +5710,11 @@ export const webseite: (WebsiteData)[] = [
     },
     {
      "children": [],
-     "key": "page:14"
+     "key": "page:97"
     },
     {
      "children": [],
-     "key": "page:15"
-    },
-    {
-     "children": [],
-     "key": "statutes"
+     "key": "page:98"
     },
     {
      "children": [],
@@ -5698,7 +5725,7 @@ export const webseite: (WebsiteData)[] = [
      "key": "join"
     }
    ],
-   "menu_button": "",
+   "menu_button": "join",
    "menu_items": [
     {
      "default_label": "Aktuelles",
@@ -5723,12 +5750,23 @@ export const webseite: (WebsiteData)[] = [
      "url": null
     },
     {
+     "default_label": "Verein",
+     "heading": true,
+     "hint": "Überschrift ohne eigene Seite",
+     "key": "group:club",
+     "label": "Verein",
+     "parent": null,
+     "renamable": true,
+     "toggle": null,
+     "url": null
+    },
+    {
      "default_label": "Vorstand",
      "heading": false,
      "hint": "Vorstand und Ansprechpartner",
      "key": "board",
      "label": "Vorstand",
-     "parent": null,
+     "parent": "group:club",
      "renamable": true,
      "toggle": "board",
      "url": null
@@ -5748,44 +5786,44 @@ export const webseite: (WebsiteData)[] = [
      "default_label": "aktiv",
      "heading": false,
      "hint": "Mitgliederliste dieser Mitgliedsart",
-     "key": "membertype:81",
+     "key": "membertype:1320",
      "label": "aktiv",
      "parent": "members",
      "renamable": true,
-     "toggle": "membertype:81",
+     "toggle": "membertype:1320",
      "url": null
     },
     {
      "default_label": "passiv",
      "heading": false,
      "hint": "Mitgliederliste dieser Mitgliedsart",
-     "key": "membertype:82",
+     "key": "membertype:1321",
      "label": "passiv",
      "parent": "members",
      "renamable": true,
-     "toggle": "membertype:82",
+     "toggle": "membertype:1321",
      "url": null
     },
     {
      "default_label": "Ehrenmitglied",
      "heading": false,
      "hint": "Mitgliederliste dieser Mitgliedsart",
-     "key": "membertype:83",
+     "key": "membertype:1322",
      "label": "Ehrenmitglied",
      "parent": "members",
      "renamable": true,
-     "toggle": "membertype:83",
+     "toggle": "membertype:1322",
      "url": null
     },
     {
      "default_label": "Jungschütze",
      "heading": false,
      "hint": "Mitgliederliste dieser Mitgliedsart",
-     "key": "membertype:84",
+     "key": "membertype:1323",
      "label": "Jungschütze",
      "parent": "members",
      "renamable": true,
-     "toggle": "membertype:84",
+     "toggle": "membertype:1323",
      "url": null
     },
     {
@@ -5805,7 +5843,7 @@ export const webseite: (WebsiteData)[] = [
      "hint": "Seiten der Untereinheiten",
      "key": "units",
      "label": "Korps",
-     "parent": null,
+     "parent": "group:club",
      "renamable": true,
      "toggle": "units",
      "url": null
@@ -5825,33 +5863,33 @@ export const webseite: (WebsiteData)[] = [
      "default_label": "Schützenkönige",
      "heading": false,
      "hint": "Würde",
-     "key": "dignity:41",
+     "key": "dignity:180",
      "label": "Schützenkönige",
      "parent": "honors",
      "renamable": false,
-     "toggle": "dignity:41",
+     "toggle": "dignity:180",
      "url": null
     },
     {
      "default_label": "Jungschützenkönige",
      "heading": false,
      "hint": "Würde",
-     "key": "dignity:42",
+     "key": "dignity:181",
      "label": "Jungschützenkönige",
      "parent": "honors",
      "renamable": false,
-     "toggle": "dignity:42",
+     "toggle": "dignity:181",
      "url": null
     },
     {
      "default_label": "Schülerprinz",
      "heading": false,
      "hint": "Würde",
-     "key": "dignity:43",
+     "key": "dignity:182",
      "label": "Schülerprinz",
      "parent": "honors",
      "renamable": false,
-     "toggle": "dignity:43",
+     "toggle": "dignity:182",
      "url": null
     },
     {
@@ -5957,7 +5995,7 @@ export const webseite: (WebsiteData)[] = [
      "default_label": "Chronik",
      "heading": false,
      "hint": "eigene Textseite",
-     "key": "page:14",
+     "key": "page:97",
      "label": "Chronik",
      "parent": null,
      "renamable": false,
@@ -5968,7 +6006,7 @@ export const webseite: (WebsiteData)[] = [
      "default_label": "Biwak",
      "heading": false,
      "hint": "Veranstaltungsseite · noch nicht veröffentlicht",
-     "key": "page:15",
+     "key": "page:98",
      "label": "Biwak",
      "parent": null,
      "renamable": false,
@@ -5981,7 +6019,7 @@ export const webseite: (WebsiteData)[] = [
      "hint": "Satzung, Beitragsordnung, Gründungsurkunde und eigene Dokumente",
      "key": "statutes",
      "label": "Dokumente",
-     "parent": null,
+     "parent": "group:club",
      "renamable": true,
      "toggle": "statutes",
      "url": null
@@ -6015,34 +6053,38 @@ export const webseite: (WebsiteData)[] = [
    "name_format": "full",
    "name_formats": {},
    "notice_button": "",
-   "notice_date": "2026-12-19",
-   "notice_from": "2026-12-14",
+   "notice_date": "2026-12-27",
+   "notice_from": "2026-12-22",
    "notice_icon": "auto",
    "notice_place": "below",
    "notice_style": "accent",
    "notice_target": {},
    "notice_text": "Schützenfest am Wochenende",
-   "notice_until": "2026-12-21",
+   "notice_until": "2026-12-29",
+   "office_email": "",
+   "office_hours": "",
+   "office_on": false,
+   "office_phone": "",
    "preview_links": [],
-   "privacy_generated_at": "2026-12-14T09:37:00.452487Z",
+   "privacy_generated_at": "2026-12-22T13:08:05.063778Z",
    "privacy_mode": "text",
-   "privacy_published_at": "2026-12-14T09:37:00.097102Z",
-   "privacy_published_text": "Datenschutzhinweise für die Webseite von Schützenverein Musterstadt 1823 e.V.\n\nDieser Text wurde von HUBIplan aus den Einstellungen der Webseite erzeugt. Bitte prüfen und ergänzen; er ersetzt keine rechtliche Beratung.\n\n## 1. Verantwortlich\n\nSchützenverein Musterstadt 1823 e.V., Am Schützenplatz 3, 12345 Musterstadt\\\nVertreten durch: Vera Vorstand (Vorstand)\\\nE-Mail: vorstand@sv-musterstadt.test, Telefon: 01234 000003\n\n## 2. Hosting\n\nDie Webseite und die Vereinsverwaltung HUBIplan, aus der sie ihre Inhalte bezieht, laufen bei deren Betreiber ([Name und Anschrift des Betreibers]) auf einem Server bei [Hosting-Anbieter, Standort des Rechenzentrums]. Mit dem Betreiber besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).\n\n## 3. Aufruf der Webseite\n\nBeim Aufruf verarbeitet der Server technisch notwendige Daten (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browserkennung), um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Zugriffsprotokolle werden nach [Anzahl] Tagen gelöscht. IP-Adressen werden außerdem kurzzeitig im Arbeitsspeicher gehalten, um zu viele Anfragen zu begrenzen.\n\n## 4. Cookies\n\nDie Webseite setzt keine Cookies für Besucher, keine Analyse- oder Werbe-Cookies und lädt keine Inhalte von Dritten (keine eingebetteten Videos, Karten oder Schriften fremder Anbieter). Ein Cookie gibt es nur für Personen, die eine nicht öffentliche Vorschau der Webseite ansehen (technisch notwendig, § 25 Abs. 2 TDDDG); es läuft nach wenigen Stunden ab.\n\n## 5. Kontakt\n\nÜber das Kontaktformular schicken Sie uns Name, E-Mail-Adresse, Betreff und Nachricht. Wir leiten sie per E-Mail an die gewählte Funktion weiter (die aktuelle Inhaberin bzw. den aktuellen Inhaber oder die Funktionsadresse) und beantworten Ihre Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO).\n\nZum Schutz vor Spam prüfen wir das Formular ohne Drittanbieter: mit einer kleinen Rechenaufgabe, die Ihr Browser löst, einer Zeitprüfung und einer Begrenzung je IP-Adresse. Auffällige Nachrichten werden höchstens 7 Tage zurückgehalten, bis sie geprüft sind. Die versandte Mail bleibt höchstens 7 Tage im Postausgang; danach liegt sie nur noch im Postfach der Empfänger.\n\n## 6. Termine und Kalender-Abo\n\nUnsere öffentlichen Termine können Sie als Kalender abonnieren. Ihr Kalender ruft die Kalenderdatei dann regelmäßig bei uns ab; dabei fallen nur die oben genannten Zugriffsdaten an. Eine Anmeldung ist nicht nötig. Entfernte oder geänderte Termine und Bilder verschwinden bei uns spätestens nach 15 Minuten; Kopien, die Ihr Kalender oder Dritte schon abgerufen haben, können wir nicht löschen.\n\n## 7. Personen auf dieser Webseite\n\n- Vorstand und Ansprechpartner (auch der Untereinheiten): Name und Funktion (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO); Foto, persönliche E-Mail-Adresse und Telefonnummer nur mit Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)\n- Würdenträger und Chronik (z. B. Könige, frühere Vorsitzende, Ehrenmitglieder): Name, Jahr bzw. Zeitraum und Würde, wie im Schützenwesen üblich (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO); Fotos nur mit Einwilligung\n- Ergebnisse von Wettbewerben (z. B. Preis- und Vogelschießen): Name, Platz, Wert und Untereinheit, wie bei öffentlichen Wettbewerben üblich (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO); bei Teilnehmern unter 18 Jahren nur mit Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), sonst erscheint der Platz ohne Namen\n\nSie können der Veröffentlichung Ihres Namens jederzeit widersprechen (Art. 21 DSGVO) und Einwilligungen für die Zukunft widerrufen, z. B. über das Kontaktformular, per E-Mail an vorstand@sv-musterstadt.test oder als Mitglied im Mitgliederbereich. Wir entfernen die Angaben dann von der Webseite.\n\n## 8. Links zu sozialen Netzwerken\n\nWir verlinken unsere Auftritte bei Facebook, Instagram, TikTok. Es sind einfache Links: Erst wenn Sie einen anklicken, verlassen Sie unsere Webseite, und der jeweilige Anbieter verarbeitet Ihre Daten nach seinen eigenen Bestimmungen.\n\n## 9. Ihre Rechte\n\nSie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21).\n\nSie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. bei: [zuständige Aufsichtsbehörde des Bundeslands].\n\nStand: 14.12.2026\n",
-   "privacy_text": "Datenschutzhinweise für die Webseite von Schützenverein Musterstadt 1823 e.V.\n\nDieser Text wurde von HUBIplan aus den Einstellungen der Webseite erzeugt. Bitte prüfen und ergänzen; er ersetzt keine rechtliche Beratung.\n\n## 1. Verantwortlich\n\nSchützenverein Musterstadt 1823 e.V., Am Schützenplatz 3, 12345 Musterstadt\\\nVertreten durch: Vera Vorstand (Vorstand)\\\nE-Mail: vorstand@sv-musterstadt.test, Telefon: 01234 000003\n\n## 2. Hosting\n\nDie Webseite und die Vereinsverwaltung HUBIplan, aus der sie ihre Inhalte bezieht, laufen bei deren Betreiber ([Name und Anschrift des Betreibers]) auf einem Server bei [Hosting-Anbieter, Standort des Rechenzentrums]. Mit dem Betreiber besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).\n\n## 3. Aufruf der Webseite\n\nBeim Aufruf verarbeitet der Server technisch notwendige Daten (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browserkennung), um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Zugriffsprotokolle werden nach [Anzahl] Tagen gelöscht. IP-Adressen werden außerdem kurzzeitig im Arbeitsspeicher gehalten, um zu viele Anfragen zu begrenzen.\n\n## 4. Cookies\n\nDie Webseite setzt keine Cookies für Besucher, keine Analyse- oder Werbe-Cookies und lädt keine Inhalte von Dritten (keine eingebetteten Videos, Karten oder Schriften fremder Anbieter). Ein Cookie gibt es nur für Personen, die eine nicht öffentliche Vorschau der Webseite ansehen (technisch notwendig, § 25 Abs. 2 TDDDG); es läuft nach wenigen Stunden ab.\n\n## 5. Kontakt\n\nÜber das Kontaktformular schicken Sie uns Name, E-Mail-Adresse, Betreff und Nachricht. Wir leiten sie per E-Mail an die gewählte Funktion weiter (die aktuelle Inhaberin bzw. den aktuellen Inhaber oder die Funktionsadresse) und beantworten Ihre Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO).\n\nZum Schutz vor Spam prüfen wir das Formular ohne Drittanbieter: mit einer kleinen Rechenaufgabe, die Ihr Browser löst, einer Zeitprüfung und einer Begrenzung je IP-Adresse. Auffällige Nachrichten werden höchstens 7 Tage zurückgehalten, bis sie geprüft sind. Die versandte Mail bleibt höchstens 7 Tage im Postausgang; danach liegt sie nur noch im Postfach der Empfänger.\n\n## 6. Termine und Kalender-Abo\n\nUnsere öffentlichen Termine können Sie als Kalender abonnieren. Ihr Kalender ruft die Kalenderdatei dann regelmäßig bei uns ab; dabei fallen nur die oben genannten Zugriffsdaten an. Eine Anmeldung ist nicht nötig. Entfernte oder geänderte Termine und Bilder verschwinden bei uns spätestens nach 15 Minuten; Kopien, die Ihr Kalender oder Dritte schon abgerufen haben, können wir nicht löschen.\n\n## 7. Personen auf dieser Webseite\n\n- Vorstand und Ansprechpartner (auch der Untereinheiten): Name und Funktion (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO); Foto, persönliche E-Mail-Adresse und Telefonnummer nur mit Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)\n- Würdenträger und Chronik (z. B. Könige, frühere Vorsitzende, Ehrenmitglieder): Name, Jahr bzw. Zeitraum und Würde, wie im Schützenwesen üblich (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO); Fotos nur mit Einwilligung\n- Ergebnisse von Wettbewerben (z. B. Preis- und Vogelschießen): Name, Platz, Wert und Untereinheit, wie bei öffentlichen Wettbewerben üblich (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO); bei Teilnehmern unter 18 Jahren nur mit Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), sonst erscheint der Platz ohne Namen\n\nSie können der Veröffentlichung Ihres Namens jederzeit widersprechen (Art. 21 DSGVO) und Einwilligungen für die Zukunft widerrufen, z. B. über das Kontaktformular, per E-Mail an vorstand@sv-musterstadt.test oder als Mitglied im Mitgliederbereich. Wir entfernen die Angaben dann von der Webseite.\n\n## 8. Links zu sozialen Netzwerken\n\nWir verlinken unsere Auftritte bei Facebook, Instagram, TikTok. Es sind einfache Links: Erst wenn Sie einen anklicken, verlassen Sie unsere Webseite, und der jeweilige Anbieter verarbeitet Ihre Daten nach seinen eigenen Bestimmungen.\n\n## 9. Ihre Rechte\n\nSie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21).\n\nSie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. bei: [zuständige Aufsichtsbehörde des Bundeslands].\n\nStand: 14.12.2026\n",
+   "privacy_published_at": "2026-12-22T13:08:04.538787Z",
+   "privacy_published_text": "Datenschutzhinweise für die Webseite von Schützenverein Musterstadt 1823 e.V.\n\nDieser Text wurde von HUBIplan aus den Einstellungen der Webseite erzeugt. Bitte prüfen und ergänzen; er ersetzt keine rechtliche Beratung.\n\n## 1. Verantwortlich\n\nSchützenverein Musterstadt 1823 e.V., Am Schützenplatz 3, 12345 Musterstadt\\\nVertreten durch: Vera Vorstand (Vorstand)\\\nE-Mail: vorstand@sv-musterstadt.test, Telefon: 01234 000003\n\n## 2. Hosting\n\nDie Webseite und die Vereinsverwaltung HUBIplan, aus der sie ihre Inhalte bezieht, laufen bei deren Betreiber ([Name und Anschrift des Betreibers]) auf einem Server bei [Hosting-Anbieter, Standort des Rechenzentrums]. Mit dem Betreiber besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).\n\n## 3. Aufruf der Webseite\n\nBeim Aufruf verarbeitet der Server technisch notwendige Daten (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browserkennung), um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Zugriffsprotokolle werden nach [Anzahl] Tagen gelöscht. IP-Adressen werden außerdem kurzzeitig im Arbeitsspeicher gehalten, um zu viele Anfragen zu begrenzen.\n\n## 4. Cookies\n\nDie Webseite setzt keine Cookies für Besucher, keine Analyse- oder Werbe-Cookies und lädt keine Inhalte von Dritten (keine eingebetteten Videos, Karten oder Schriften fremder Anbieter). Ein Cookie gibt es nur für Personen, die eine nicht öffentliche Vorschau der Webseite ansehen (technisch notwendig, § 25 Abs. 2 TDDDG); es läuft nach wenigen Stunden ab.\n\n## 5. Kontakt\n\nÜber das Kontaktformular schicken Sie uns Name, E-Mail-Adresse, Betreff und Nachricht. Wir leiten sie per E-Mail an die gewählte Funktion weiter (die aktuelle Inhaberin bzw. den aktuellen Inhaber oder die Funktionsadresse) und beantworten Ihre Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO).\n\nZum Schutz vor Spam prüfen wir das Formular ohne Drittanbieter: mit einer kleinen Rechenaufgabe, die Ihr Browser löst, einer Zeitprüfung und einer Begrenzung je IP-Adresse. Auffällige Nachrichten werden höchstens 7 Tage zurückgehalten, bis sie geprüft sind. Die versandte Mail bleibt höchstens 7 Tage im Postausgang; danach liegt sie nur noch im Postfach der Empfänger.\n\n## 6. Termine und Kalender-Abo\n\nUnsere öffentlichen Termine können Sie als Kalender abonnieren. Ihr Kalender ruft die Kalenderdatei dann regelmäßig bei uns ab; dabei fallen nur die oben genannten Zugriffsdaten an. Eine Anmeldung ist nicht nötig. Entfernte oder geänderte Termine und Bilder verschwinden bei uns spätestens nach 15 Minuten; Kopien, die Ihr Kalender oder Dritte schon abgerufen haben, können wir nicht löschen.\n\n## 7. Personen auf dieser Webseite\n\n- Vorstand und Ansprechpartner (auch der Untereinheiten): Name und Funktion (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO); Foto, persönliche E-Mail-Adresse und Telefonnummer nur mit Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)\n- Würdenträger und Chronik (z. B. Könige, frühere Vorsitzende, Ehrenmitglieder): Name, Jahr bzw. Zeitraum und Würde, wie im Schützenwesen üblich (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO); Fotos nur mit Einwilligung\n- Ergebnisse von Wettbewerben (z. B. Preis- und Vogelschießen): Name, Platz, Wert und Untereinheit, wie bei öffentlichen Wettbewerben üblich (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO); bei Teilnehmern unter 18 Jahren nur mit Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), sonst erscheint der Platz ohne Namen\n\nSie können der Veröffentlichung Ihres Namens jederzeit widersprechen (Art. 21 DSGVO) und Einwilligungen für die Zukunft widerrufen, z. B. über das Kontaktformular, per E-Mail an vorstand@sv-musterstadt.test oder als Mitglied im Mitgliederbereich. Wir entfernen die Angaben dann von der Webseite.\n\n## 8. Links zu sozialen Netzwerken\n\nWir verlinken unsere Auftritte bei Facebook, Instagram, TikTok. Es sind einfache Links: Erst wenn Sie einen anklicken, verlassen Sie unsere Webseite, und der jeweilige Anbieter verarbeitet Ihre Daten nach seinen eigenen Bestimmungen.\n\n## 9. Ihre Rechte\n\nSie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21).\n\nSie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. bei: [zuständige Aufsichtsbehörde des Bundeslands].\n\nStand: 22.12.2026\n",
+   "privacy_text": "Datenschutzhinweise für die Webseite von Schützenverein Musterstadt 1823 e.V.\n\nDieser Text wurde von HUBIplan aus den Einstellungen der Webseite erzeugt. Bitte prüfen und ergänzen; er ersetzt keine rechtliche Beratung.\n\n## 1. Verantwortlich\n\nSchützenverein Musterstadt 1823 e.V., Am Schützenplatz 3, 12345 Musterstadt\\\nVertreten durch: Vera Vorstand (Vorstand)\\\nE-Mail: vorstand@sv-musterstadt.test, Telefon: 01234 000003\n\n## 2. Hosting\n\nDie Webseite und die Vereinsverwaltung HUBIplan, aus der sie ihre Inhalte bezieht, laufen bei deren Betreiber ([Name und Anschrift des Betreibers]) auf einem Server bei [Hosting-Anbieter, Standort des Rechenzentrums]. Mit dem Betreiber besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).\n\n## 3. Aufruf der Webseite\n\nBeim Aufruf verarbeitet der Server technisch notwendige Daten (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browserkennung), um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Zugriffsprotokolle werden nach [Anzahl] Tagen gelöscht. IP-Adressen werden außerdem kurzzeitig im Arbeitsspeicher gehalten, um zu viele Anfragen zu begrenzen.\n\n## 4. Cookies\n\nDie Webseite setzt keine Cookies für Besucher, keine Analyse- oder Werbe-Cookies und lädt keine Inhalte von Dritten (keine eingebetteten Videos, Karten oder Schriften fremder Anbieter). Ein Cookie gibt es nur für Personen, die eine nicht öffentliche Vorschau der Webseite ansehen (technisch notwendig, § 25 Abs. 2 TDDDG); es läuft nach wenigen Stunden ab.\n\n## 5. Kontakt\n\nÜber das Kontaktformular schicken Sie uns Name, E-Mail-Adresse, Betreff und Nachricht. Wir leiten sie per E-Mail an die gewählte Funktion weiter (die aktuelle Inhaberin bzw. den aktuellen Inhaber oder die Funktionsadresse) und beantworten Ihre Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO).\n\nZum Schutz vor Spam prüfen wir das Formular ohne Drittanbieter: mit einer kleinen Rechenaufgabe, die Ihr Browser löst, einer Zeitprüfung und einer Begrenzung je IP-Adresse. Auffällige Nachrichten werden höchstens 7 Tage zurückgehalten, bis sie geprüft sind. Die versandte Mail bleibt höchstens 7 Tage im Postausgang; danach liegt sie nur noch im Postfach der Empfänger.\n\n## 6. Termine und Kalender-Abo\n\nUnsere öffentlichen Termine können Sie als Kalender abonnieren. Ihr Kalender ruft die Kalenderdatei dann regelmäßig bei uns ab; dabei fallen nur die oben genannten Zugriffsdaten an. Eine Anmeldung ist nicht nötig. Entfernte oder geänderte Termine und Bilder verschwinden bei uns spätestens nach 15 Minuten; Kopien, die Ihr Kalender oder Dritte schon abgerufen haben, können wir nicht löschen.\n\n## 7. Personen auf dieser Webseite\n\n- Vorstand und Ansprechpartner (auch der Untereinheiten): Name und Funktion (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO); Foto, persönliche E-Mail-Adresse und Telefonnummer nur mit Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)\n- Würdenträger und Chronik (z. B. Könige, frühere Vorsitzende, Ehrenmitglieder): Name, Jahr bzw. Zeitraum und Würde, wie im Schützenwesen üblich (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO); Fotos nur mit Einwilligung\n- Ergebnisse von Wettbewerben (z. B. Preis- und Vogelschießen): Name, Platz, Wert und Untereinheit, wie bei öffentlichen Wettbewerben üblich (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO); bei Teilnehmern unter 18 Jahren nur mit Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), sonst erscheint der Platz ohne Namen\n\nSie können der Veröffentlichung Ihres Namens jederzeit widersprechen (Art. 21 DSGVO) und Einwilligungen für die Zukunft widerrufen, z. B. über das Kontaktformular, per E-Mail an vorstand@sv-musterstadt.test oder als Mitglied im Mitgliederbereich. Wir entfernen die Angaben dann von der Webseite.\n\n## 8. Links zu sozialen Netzwerken\n\nWir verlinken unsere Auftritte bei Facebook, Instagram, TikTok. Es sind einfache Links: Erst wenn Sie einen anklicken, verlassen Sie unsere Webseite, und der jeweilige Anbieter verarbeitet Ihre Daten nach seinen eigenen Bestimmungen.\n\n## 9. Ihre Rechte\n\nSie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21).\n\nSie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. bei: [zuständige Aufsichtsbehörde des Bundeslands].\n\nStand: 22.12.2026\n",
    "privacy_url": "",
-   "public_key": "vtgYV1RKYb1Sg1u5-3rVIsn1",
+   "public_key": "dIMbjpbainysXV1nIqS4bikq",
    "seasons": [
     {
      "design": "festive",
-     "end": "2027-01-16",
+     "end": "2027-01-24",
      "header_image": [
-      1
+      80
      ],
      "id": "f1",
      "name": "Schützenfest",
      "notice": "Wir feiern Schützenfest!",
      "preview": true,
-     "start": "2027-01-13",
+     "start": "2027-01-21",
      "style": {
       "font": "festive"
      }

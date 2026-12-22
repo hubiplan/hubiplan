@@ -230,6 +230,8 @@ def as_dict(employment: Employment, pledged: set[int] | None = None) -> dict:
         "valid_from": employment.valid_from,
         "valid_until": employment.valid_until,
         "active": employment.is_active_on(today),
+        "website_consent": employment.website_consent_on is not None,
+        "website_consent_on": employment.website_consent_on,
         "ended": employment.valid_until is not None and employment.valid_until < today,
         "reduced": reduced,
         "person": employment.person_id,
@@ -294,6 +296,18 @@ def _kind(data: dict) -> str:
     if value not in Employment.Kind.values:
         raise serializers.ValidationError({"kind": gettext("Unbekannte Art.")})
     return value
+
+
+def _website_consent(data: dict, current: datetime.date | None = None) -> datetime.date | None:
+    """Einwilligung für die Webseite: Haken setzt den heutigen Tag, ohne Haken ist sie weg."""
+    if "website_consent" not in data:
+        return current
+    value = data["website_consent"]
+    if not isinstance(value, bool):
+        raise serializers.ValidationError(
+            {"website_consent": gettext("Bitte ja oder nein angeben.")}
+        )
+    return (current or timezone.localdate()) if value else None
 
 
 def _role_ids(org, data: dict, employment: Employment | None = None) -> list[Role] | None:
@@ -415,6 +429,7 @@ def create(org, actor, data: dict) -> tuple[Employment, bool]:
         phone=phone,
         valid_from=start,
         valid_until=end,
+        website_consent_on=_website_consent(data),
     )
     record(org, actor, "create", employment, diff({}, snapshot(employment)))
     for role in roles:
@@ -470,6 +485,7 @@ def update(org, actor, pk: int, data: dict) -> Employment:
             setattr(employment, key, _text(data, key, label, required=required, limit=limit))
     if "kind" in data:
         employment.kind = _kind(data)
+    employment.website_consent_on = _website_consent(data, employment.website_consent_on)
     if "valid_from" in data:
         employment.valid_from = _date(data, "valid_from", required=True)
     if "valid_until" in data:
@@ -556,8 +572,9 @@ def reduce_due(now: datetime.datetime | None = None) -> int:
         for employment in due.iterator():
             employment.phone = ""
             employment.person = None
+            employment.website_consent_on = None
             employment.reduced_at = now
-            employment.save(update_fields=["phone", "person", "reduced_at"])
+            employment.save(update_fields=["phone", "person", "website_consent_on", "reduced_at"])
             count += 1
     return count
 

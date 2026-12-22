@@ -349,6 +349,9 @@ class Employment(Versioned):
     phone = EncryptedCharField("Telefon (dienstlich)", max_length=40, blank=True, strict=True)
     valid_from = models.DateField("von", default=timezone.localdate)
     valid_until = models.DateField("bis", null=True, blank=True)
+    # Einwilligung, Name und Tätigkeit auf der Webseite zu nennen (Geschäftsstelle), eingetragen
+    # am; leer = keine. Gezeigt wird nur während der Beschäftigung (website/office.py)
+    website_consent_on = models.DateField("Einwilligung für die Webseite am", null=True, blank=True)
     # Ein Jahr nach dem Ende bleiben nur Name, Tätigkeit und Zeitraum (F6)
     reduced_at = models.DateTimeField(null=True, blank=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)

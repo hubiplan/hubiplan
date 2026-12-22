@@ -27,7 +27,7 @@ from organizations.imprint_generator import (
 from organizations.models import Imprint, SocialLink
 from organizations.platform_public import instance_name
 
-from . import services
+from . import office, services
 from .content_models import WebsiteText
 from .models import Website
 
@@ -128,6 +128,12 @@ def facts(website: Website) -> dict:
         **({"join": True} if website.block_on("join") else {}),
         **({"memorial": True} if website.block_on("memorial") else {}),
         **({"address": True} if website.show_address and website.block_on("board") else {}),
+        # Geschäftsstelle mit Namen (nur mit Einwilligung) auf der Kontaktseite
+        **(
+            {"office_staff": True}
+            if website.block_on("contact") and office.staff(website, timezone.localdate())
+            else {}
+        ),
         **({"instrument": True} if website.show_instrument and module_on(org, "music") else {}),
     }
 
@@ -260,6 +266,11 @@ def website_privacy(website: Website) -> str:
             "Adresse und Telefonnummer"
             + (" sowie Anschrift" if f.get("address") else "")
             + " nur mit Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)"
+        )
+    if f.get("office_staff"):
+        people.append(
+            "Mitarbeitende der Geschäftsstelle: Name und Tätigkeit nur mit Einwilligung "
+            "(Art. 6 Abs. 1 lit. a DSGVO)"
         )
     if f.get("members"):
         people.append(

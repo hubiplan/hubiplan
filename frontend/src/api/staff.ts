@@ -24,6 +24,9 @@ export interface Employment {
   valid_from: string
   valid_until: string | null
   active: boolean
+  /** Einwilligung, Name und Tätigkeit auf der Webseite zu nennen (Geschäftsstelle) */
+  website_consent: boolean
+  website_consent_on: string | null
   ended: boolean
   /** ein Jahr nach dem Ende: nur noch Name, Tätigkeit und Zeitraum */
   reduced: boolean
@@ -69,6 +72,7 @@ export interface EmploymentInput {
   valid_from: string
   valid_until: string | null
   roles: number[]
+  website_consent: boolean
   version?: number
 }
 
