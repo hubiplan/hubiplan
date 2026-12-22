@@ -469,8 +469,16 @@ if [ "$RUN_BACKEND" = 1 ]; then
     # Bekannte Schwachstellen in den festgeschriebenen Python-Paketen (OSV/PyPI, braucht Netz).
     # Gesamtaudit 11.11., H-02. Überspringen nur bewusst: TEST_PIP_AUDIT=0
     if [ "${TEST_PIP_AUDIT:-1}" = 1 ]; then
+        # Befristete Ausnahme: CVE-2026-137940 (Pillow, Absturz in ImageMath) ist erst ab 13.1.0
+        # behoben. HUBIplan nutzt ImageMath nicht (tests/test_pillow_ausnahme.py). Nach dem Datum
+        # schlägt die Prüfung wieder an; mit Pillow 13.1.0 Ausnahme und Test entfernen.
+        AUSNAHME=""
+        if [ "$(date +%Y%m%d)" -le 20270131 ]; then
+            AUSNAHME="--ignore-vuln CVE-2026-137940"
+            echo "Backend: pip-audit übergeht CVE-2026-137940 (Pillow) bis 31.01.2027"
+        fi
         docker run --rm "$CPUS" --entrypoint sh "$BACKEND_IMG" \
-            -c "pip-audit --progress-spinner off --disable-pip --require-hashes -r requirements-dev.txt"
+            -c "pip-audit --progress-spinner off --disable-pip --require-hashes $AUSNAHME -r requirements-dev.txt"
         echo "Backend: pip-audit ok"
     fi
     # Fehlende oder widersprüchliche Migrationen (z. B. zwei parallel gemergte 0007 derselben

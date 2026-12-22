@@ -1440,6 +1440,8 @@ HUBIplan nicht löschen; das steht im erzeugten Datenschutzhinweis.
   Abhängigkeiten. Das Image installiert nichts anderes (`pip --require-hashes --no-deps`).
 - `scripts/test.sh` prüft die festgeschriebenen Pakete mit `pip-audit` auf bekannte
   Schwachstellen und bricht dann ab. Nur bewusst überspringen: `TEST_PIP_AUDIT=0`.
+  Befristete Ausnahme bis 31.01.2027: CVE-2026-137940 in Pillow, behoben erst ab 13.1.0;
+  HUBIplan nutzt die betroffene Funktion `ImageMath` nicht (`tests/test_pillow_ausnahme.py`).
 - Kritische Sicherheitslücken innerhalb weniger Tage einspielen, sonst monatlich.
 - Vor dem Ausrollen lokal testen: `BACKUP_TEST=1 scripts/test.sh` (in WSL).
   Tests laufen nie auf dem Server, sondern lokal über einen Testplatz
