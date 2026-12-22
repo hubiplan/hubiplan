@@ -505,6 +505,10 @@ Ansprechpartnern, Felder wie im Browser; `?suche=` findet Name, Nummer, Ort und 
 höchstens 200 Treffer. Rechte wie im Browser (`partners.view`, `finance.view` oder
 `billing.view`); Bankdaten nur mit Kassen- oder Beitragsrecht. Gepflegt wird im Browser.
 
+Die Einheit nennt `partners.*` und `obligations.*` in `permissions`; danach zeigen die Apps
+„Geschäftspartner“ und „Fristenkalender“. Diese Rechte allein öffnen in der App noch keine
+Verwaltung, sie ergänzen eine vorhandene.
+
 ### Haushalte, Qualifikationen und Fristen
 
 - Haushalte und Firmen stehen in der Akte (`members/<id>/`) unter `households`: je Eintrag `id`,
