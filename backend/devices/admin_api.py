@@ -28,6 +28,8 @@ from access.catalog import (
     FINANCE_VIEW,
     MEMBERS_EDIT,
     MEMBERS_VIEW,
+    PARTNERS_EDIT,
+    PARTNERS_VIEW,
     PHOTOS_EDIT,
     RESULTS_EDIT,
     ROLES_EDIT,
@@ -74,6 +76,12 @@ ADMIN_PERMISSIONS = (
     # Mitarbeitende nachsehen (Modul ``staff``); macht allein noch keine Verwaltung in der App
     ROLES_VIEW,
     ROLES_EDIT,
+    # Geschäftspartner und Fristenkalender nachsehen; auch sie machen allein noch keine
+    # Verwaltung in der App
+    PARTNERS_VIEW,
+    PARTNERS_EDIT,
+    "obligations.view",
+    "obligations.edit",
 )
 # Untereinheiten (Rollen nur dort, z. B. Zugführung): Pfad /api/app/v1/admin/d/<Untereinheit>/
 DEPT_ADMIN_PERMISSIONS = (
@@ -87,7 +95,16 @@ DEPT_ADMIN_PERMISSIONS = (
     "meetings.edit",
     CIRCULARS_EDIT,
 )
-ONLY_READING = {EVENTS_VIEW, ROLES_VIEW, ROLES_EDIT}
+# Bereiche, die es in der App nur zum Nachsehen gibt: Sie kommen zu einer Verwaltung dazu
+LOOKUP_ONLY = {
+    ROLES_VIEW,
+    ROLES_EDIT,
+    PARTNERS_VIEW,
+    PARTNERS_EDIT,
+    "obligations.view",
+    "obligations.edit",
+}
+ONLY_READING = {EVENTS_VIEW, *LOOKUP_ONLY}
 # Freischalten: höchstens 5 Versuche je Gerät in 15 Minuten
 UNLOCK_LIMIT = (5, 15 * 60)
 
@@ -121,7 +138,7 @@ def admin_rights_paused(user) -> bool:
     if getattr(user, "mfa_required_by", None) is None:
         return False
     return any(
-        paused_permissions(user, org, perms) & (set(ADMIN_PERMISSIONS) - {ROLES_VIEW, ROLES_EDIT})
+        paused_permissions(user, org, perms) & (set(ADMIN_PERMISSIONS) - LOOKUP_ONLY)
         for org, perms in organizations_for(user)
     )
 
